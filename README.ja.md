@@ -6,7 +6,12 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-<br>
+</div>
+
+> [!NOTE]
+> **100% AI 個人プロジェクトについて：** 本プロジェクトはコミュニティプロジェクトではなく個人制作のプロジェクトであり、コードおよび翻訳を含め 100% AI で制作されています。AI 制作物に抵抗のある方はご遠慮ください。
+
+<div align="center">
 
 ![MBAACC Story All-in-One — STORY 総合メニュー](docs/images/menu_story_hub.jpg)
 

@@ -6,7 +6,14 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-<br>
+</div>
+
+> [!NOTE]
+> **100% AI Personal Project:** This is a personal project, not a community project. Everything here—including code and translations—was built 100% with AI. If you dislike AI-made projects, feel free to skip it.<br>
+> **100% AI 个人项目说明：** 本项目为个人项目，并非社区项目，全部代码与翻译均为 100% AI 制作。对 AI 反感者请直接忽略。<br>
+> **100% AI 個人プロジェクトについて：** 本プロジェクトはコミュニティプロジェクトではなく個人制作のプロジェクトであり、コードおよび翻訳を含め 100% AI で制作されています。AI 制作物に抵抗のある方はご遠慮ください。
+
+<div align="center">
 
 ![MBAACC Story All-in-One — Story Hub Menu](docs/images/menu_story_hub.jpg)
 

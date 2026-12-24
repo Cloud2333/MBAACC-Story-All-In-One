@@ -6,7 +6,12 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-<br>
+</div>
+
+> [!NOTE]
+> **100% AI 个人项目说明：** 本项目为个人项目，并非社区项目，全部代码与翻译均为 100% AI 制作。对 AI 反感者请直接忽略。
+
+<div align="center">
 
 ![MBAACC Story All-in-One — 七大故事模式总菜单](docs/images/menu_story_hub.jpg)
 
