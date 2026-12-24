@@ -1,0 +1,35 @@
+# Build outputs, staged releases, donor archives & verification artifacts
+.build/
+bin/
+release/
+
+# Pre-v2 loose assets, shadow packs & exported standalone VN packages
+extra/
+packs/
+vn_ingame/packages/
+
+# User saves, logs & local editor artifacts
+Saves/
+*.log
+*.sav
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Native build intermediates
+*.obj
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.tmp
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

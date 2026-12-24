@@ -1,0 +1,238 @@
+"""Compile the Re-ACT VN with shared media and three PC-identical instruction streams."""
+import argparse
+from collections import Counter
+from io import BytesIO
+import os
+from pathlib import Path
+import re
+import sys
+
+from fontTools.ttLib import TTFont
+from PIL import Image, ImageDraw, ImageFont
+
+sys.dont_write_bytecode = True
+from import_vn_trilang import (ROOT, FILES, EN_PATH, PACKAGE, LS, digest, encode,
+                               read, require, editorial_tables, STAFF_ZH, AUDIT_SHA256)
+
+from background_text import letter_card, regions
+from import_vn_trilang import Pack, decode_llif
+from functools import lru_cache
+
+DEFAULT = ROOT / ".build/work/vn_v2"
+LANGS = ("jpn", "eng", "zh")
+FONTS = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+STAFF_FACES = {"eng": "segoeui.ttf", "zh": "msyh.ttc"}
+HEADINGS = (0, 17, 28, 44, 50)
+LOCAL = {"story.json", "text.json", "prologue/story.json", "credits/staff.png", "ui/title_logo.png"}
+EXCLUDED = LOCAL | {"ui/story-font.ttf"}  # Old private SC font is only used by single-root playback.
+
+
+def png(image):
+    data = BytesIO()
+    image.save(data, format="PNG")
+    return data.getvalue()
+
+
+def render_staff(lang, credits):
+    if lang == "jpn":
+        return (PACKAGE / "credits/staff.png").read_bytes()
+    sheet = Image.new("RGB", (512, 4800))
+    draw = ImageDraw.Draw(sheet)
+    face = FONTS / STAFF_FACES[lang]
+    with TTFont(face, fontNumber=0) as font:
+        supported = font.getBestCmap()
+    fonts = [ImageFont.truetype(str(face), n) for n in range(20, 12, -1)]
+    star_font = None
+    for name, line in credits.items():
+        slot = int(name[-2:])
+        left, sep, right = line.partition("　")
+        if slot in HEADINGS:
+            left, right = line.replace("　", "  "), ""
+        elif not sep:
+            left, right = "", line
+        if lang == "zh":
+            require(not re.search(r"[ぁ-ヿ]", left), ("Japanese role", name, left))
+        # Segoe UI lacks the solid star in the Hiiragi credit.
+        candidates = fonts
+        if lang == "eng" and "★" in line:
+            if star_font is None:
+                star_font = ImageFont.truetype(str(FONTS / "YuGothM.ttc"), 20)
+            candidates = [star_font]
+        else:
+            require(all(ord(ch) in supported for ch in left + right), (lang, name, line))
+        for font in candidates:
+            if draw.textlength(left, font) + draw.textlength(right, font) <= 432:
+                break
+        else:
+            raise ValueError(line)
+        for text, x, anchor in ((left, 32, "lm"), (right, 480, "rm")):
+            if text:
+                draw.text((x, slot * 60 + 20), text, font=font, fill="white", anchor=anchor)
+    require([n for n in range(80) if sheet.crop((0, n*60, 512, n*60+60)).getbbox()] ==
+            [int(k[-2:]) for k in credits], "Staff slot drift")
+    return png(sheet)
+
+
+def contact(art, slots, logo_bytes):
+    sheet = Image.new("RGB", (3*528, 132 + 40*len(slots)), "#111a2c")
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype(str(FONTS / "segoeuib.ttf"), 19)
+    with Image.open(BytesIO(logo_bytes)) as image:
+        logo = image.convert("RGBA")
+    logo.thumbnail((500, 82))
+    for column, (lang, data) in enumerate(art.items()):
+        x = column*528 + 8
+        draw.text((x+12, 6), lang.upper(), font=font, fill="#a5d8ff")
+        sheet.paste(logo, (x+(512-logo.width)//2, 36), logo)
+        staff = Image.open(BytesIO(data))
+        for i, slot in enumerate(slots):
+            sheet.paste(staff.crop((0, slot*60, 512, slot*60+40)), (x, 124+i*40))
+    return png(sheet)
+
+
+def display(value):
+    # Same inline reading convention as local_opening.entries. Raw ruby and
+    # explicit hard breaks remain recoverable from the canonical message file.
+    return re.sub(r"<([^,<>]+),([^<>]+)>", r"\1（\2）", value).replace("|", LS)
+
+
+def compile_rows(rows, section, table, pages):
+    used, options, out = set(), Counter(), []
+    for source in rows:
+        row = source.copy()
+        op, key = row[:2]
+        if op == "page":
+            require(key not in used, key)
+            used.add(key)
+            speaker = pages.get(key, {}).get("speaker")
+            row[3] = table["speakers"][speaker] if speaker else ""
+            value = table[section][key]
+            if pages.get(key, {}).get("op") == "MS":
+                row[4] = value.split("|")[0]
+                options[key] = 0
+            else:
+                row[4] = display(value)
+        elif op == "choice":
+            require(key in options, key)
+            options[key] += 1
+            row[3] = table[section][key].split("|")[options[key]].strip()
+        elif op == "chapter-title":
+            row[2] = table["ui"]["chapter." + key]
+        elif op == "ending-title":
+            row[2:4] = [table["ui"][prefix + key] for prefix in ("ending.", "subtitle.")]
+        out.append(row)
+    require(used == table[section].keys(), section)
+    require(all(table[section][k].count("|") == n for k, n in options.items()), options)
+    return {"language": table["meta"]["language"], "instructions": out}
+
+
+def build(output, verify):
+    hashes = {}
+    jp, zh, seed, audit = (read(path, hashes) for path in FILES)
+    require(hashes[FILES[-1]] == AUDIT_SHA256, "Unexpected v1 audit revision")
+    require(hashes[FILES[0]] == "d12dece87bdf12f1952742553737c9cd27b63fa176dcda9b02cade337b18ab51",
+            "Unexpected reviewed Japanese reflow")
+    require(hashes[FILES[2]] == audit["outputs"][FILES[2].name], FILES[2])
+    zh, en, checks = editorial_tables(jp, zh, seed, audit, hashes)
+    manifest = read(PACKAGE / "manifest.json", hashes)
+    require(len(manifest["chapters"]) == 59 and len(audit["pages"]) == 4888, "VN source coverage")
+    files = {}
+
+    def emit(path, raw):
+        if not verify:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not path.exists() or path.read_bytes() != raw:
+                pending = path.with_suffix(path.suffix + ".tmp")
+                pending.write_bytes(raw)
+                pending.replace(path)
+        require(path.read_bytes() == raw, f"Missing or stale: {path}")
+
+    def put(name, raw):
+        require(name not in files, name)
+        emit(output / name, raw)
+        files[name] = {"bytes": len(raw), "sha256": digest(raw)}
+
+    english = encode(en)
+    emit(EN_PATH, english)
+    hashes[EN_PATH] = digest(english)
+    stock = Path(os.environ.get("MB2002_DATA02", ROOT / ".build/mb2002_iso/MeltyBlood/data02.p"))
+    archive = None
+    if stock.is_file() or "MB2002_DATA02" in os.environ:
+        require(digest(stock.read_bytes()) == manifest["source_archives"]["data02.p"]["sha256"], stock)
+        archive = Pack(stock)
+    checks["jpn_backgrounds"] = "stock" if archive else "reconstructed"
+    print("Japanese background source:", checks["jpn_backgrounds"])
+
+    @lru_cache(None)
+    def picture(key):
+        path = PACKAGE / "backgrounds" / (key + ".png")
+        if not path.exists():
+            path = PACKAGE / "prologue/backgrounds" / (key + ".png")
+        return Image.open(path).convert("RGB")
+
+    split = 0
+    logo = (PACKAGE / "ui/title_logo.png").read_bytes()
+    for name, record in manifest["files"].items():
+        raw = logo if name == "ui/title_logo.png" else (PACKAGE / name).read_bytes()
+        require(digest(raw) == record["sha256"] and len(raw) == record["bytes"], name)
+        match = re.fullmatch(r"(?:prologue/)?backgrounds/BG(\d+)(?:_(\d+)_fade\d+_\d+)?\.png", name)
+        if match and match[2]:
+            require(not any(regions(int(n)) for n in match.groups()), f"Lettered fade needs recomposition: {name}")
+        if match and regions(int(match[1])):
+            key = "BG" + match[1]
+            index = int(match[1])
+            source = Image.open(BytesIO(raw)).convert("RGB")
+            if not archive:
+                jp_image = letter_card(index, source, picture, "jpn", jp["ui"])
+            else:
+                data = archive.read(archive.entries[key + ".EX3"])
+                jp_image = Image.open(BytesIO(decode_llif(data) if data.startswith(b"LLIF") else data)).convert("RGB")
+            put("jpn/vn/" + name, png(jp_image))
+            put("eng/vn/" + name, png(letter_card(index, source, picture, "eng", en["ui"])))
+            put("zh/vn/" + name, raw)
+            stale = output / "common/vn" / name
+            if not verify and stale.exists():
+                require(stale.read_bytes() == raw, stale)
+                stale.unlink()
+            split += 1
+        elif name not in EXCLUDED:
+            put("common/vn/" + name, raw)
+    require(split == 50 and len(files) == 337 + 2 * split, "Shared asset inventory")
+    streams = {"story": read(PACKAGE / "story.json")["instructions"],
+               "prologue": read(PACKAGE / "prologue/story.json")["instructions"]}
+    # Common PC index is also used by the native traversal to prove coverage.
+    index = {key: {k: page[k] for k in ("chapter", "package_pc", "source_pc", "event_index", "window", "op", "speaker")}
+             for key, page in audit["pages"].items()}
+    put("common/vn/nodes.json", encode(index))
+    art = {}
+    for lang, table in zip(LANGS, (jp, en, zh), strict=True):
+        base = lang + "/vn/"
+        require(table["meta"]["language"] == lang, lang)
+        for section, rows in streams.items():
+            compiled = compile_rows(rows, section, table, index)
+            put(base + ("story.json" if section == "story" else "prologue/story.json"), encode(compiled))
+        put(base + "text.json", encode({k: display(v) for k, v in table["overrides"].items()}))
+        put(base + "ui.json", encode({k: table[k] for k in ("meta", "ui", "speakers", "credits")}))
+        put(base + "ui/title_logo.png", logo)
+        art[lang] = render_staff(lang, table["credits"])
+        put(base + "credits/staff.png", art[lang])
+    put("review_credits_ui.png", contact(art, [int(k[-2:]) for k in zh["credits"]], logo))
+    inputs = [ROOT / "vn_ingame/background_text.py", *FILES, STAFF_ZH, EN_PATH, *sorted(EN_PATH.parent.glob("vn_en_shard_*.json")), PACKAGE / "manifest.json",
+              ROOT / "vn_ingame/runtime/overlay.h", ROOT / "vn_ingame/runtime/story.h",
+              Path(__file__).resolve(), Path(__file__).with_name("import_vn_trilang.py").resolve()]
+    result = dict(schema="vn-v2", languages=LANGS, chapters=manifest["chapters"], checks=checks,
+                  inputs={p.relative_to(ROOT).as_posix(): hashes[p] if p in hashes else digest(p.read_bytes())
+                          for p in inputs}, files=files)
+    emit(output / "vn_v2_manifest.json", encode(result))
+    actual = {p.relative_to(output).as_posix() for lang in ("common", *LANGS)
+              for p in (output / lang).rglob("*") if p.is_file()}
+    require(actual == files.keys() - {"review_credits_ui.png"}, "Unexpected layer files")
+    print("Verified" if verify else "Built", output, Counter(p.split("/")[0] for p in actual), checks)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=DEFAULT)
+    parser.add_argument("--verify-only", action="store_true")
+    args = parser.parse_args()
+    build(args.output.resolve(), args.verify_only)

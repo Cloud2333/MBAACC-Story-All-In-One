@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "story_units": {
+    "boss_rash_start00.txt": 6,
+    "boss_rash_start01.txt": 5,
+    "boss_rash_start02.txt": 4,
+    "shiki_boss_start.txt": 10,
+    "shiki_boss_rash01.txt": 11,
+    "shiki_boss_rash03.txt": 12,
+    "shiki_boss_rash05.txt": 21,
+    "shiki_boss_rash07.txt": 20,
+    "shiki_boss_rash08.txt": 28,
+    "shiki_boss_end.txt": 20
+  },
+  "adaptations": {
+    "shiki_boss_rash08.txt": {
+      "before": "CG iv_bossG",
+      "after": "XH 9700 1"
+    },
+    "shiki_boss_end.txt": {
+      "remove": "SE Boss_E2AA50 1",
+      "mixed_into": "boss_e2aa08.ogg",
+      "retain": "Boss_E2AA51"
+    }
+  },
+  "routes": {
+    "tables": [
+      "boss_rash_table.txt",
+      "shiki_boss_table.txt"
+    ],
+    "battle": 6,
+    "from": 82,
+    "to": 32
+  },
+  "research": {
+    "BOSSTEST.TXT": {
+      "status": "unused",
+      "matches": [
+        "sion09.txt:MD:1",
+        "sion09.txt:MD:2",
+        "sion09.txt:MD:3",
+        "sion09.txt:MD:4"
+      ]
+    }
+  },
+  "wins": {
+    "aliases": {
+      "b_akiha": "akiha",
+      "b_aoko": "aoko",
+      "b_hermes": "hermes",
+      "b_mech_and_kohaku": "mech_and_kohaku",
+      "b_miyako": "miyako",
+      "b_warakia": "warakia",
+      "b_wlen": "wlen",
+      "g_akiha": "gakiha"
+    },
+    "gakiha_win.txt": {
+      "status": "intentional-empty",
+      "alias": "g_akiha_win.txt",
+      "entries": 21,
+      "evidence": "Identical stock JP, EN and PS2 empty records. Never substitute Akiha."
+    },
+    "g_chaos_win.txt": {
+      "status": "isolated-unused",
+      "entries": 18,
+      "evidence": "Stock JP, EN and PS2 texts duplicate Japanese f_ciel. Neither route uses G-Chaos.",
+      "output": "END\r\n"
+    },
+    "b_arc_win.txt": {
+      "status": "preserve",
+      "entries": 2
+    },
+    "eng/f_ciel_win.txt": {
+      "method": "JP fields and TAB, retain unvoiced English body. Restore missing flag 1 at WIN:18.",
+      "diff": [
+        {
+          "key": "f_ciel_win.txt:WIN:1",
+          "fields": [
+            255,
+            0,
+            0
+          ],
+          "before": "255  0  ０Ｊｅｅｚ…　Ｙｏｕ　ｇｏｔ　ｈｕｒｔ　ｂｅｃａｕｓｅ　ｙｏｕ　ｊｕｓｔ　ｈａｄ　ｔｏ　ｒｅｓｉｓｔ．　■Ｉｆ　ｙｏｕ　ｌｅａｒｎｅｄ　ｙｏｕｒ　ｌｅｓｓｏｎ，　ｔｒｙ　ａｎｄ　ｂｅｈａｖｅ　ｙｏｕｒｓｅｌｆ．",
+          "after": "255  0  0\tＪｅｅｚ…　Ｙｏｕ　ｇｏｔ　ｈｕｒｔ　ｂｅｃａｕｓｅ　ｙｏｕ　ｊｕｓｔ　ｈａｄ　ｔｏ　ｒｅｓｉｓｔ．　■Ｉｆ　ｙｏｕ　ｌｅａｒｎｅｄ　ｙｏｕｒ　ｌｅｓｓｏｎ，　ｔｒｙ　ａｎｄ　ｂｅｈａｖｅ　ｙｏｕｒｓｅｌｆ．"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:2",
+          "fields": [
+            255,
+            0,
+            0
+          ],
+          "before": "255  0  ０Ａｌｒｉｇｈｔ，　ｉｔ＇ｓ　ｆｉｎｉｓｈｅｄ…■Ｎｅｉｔｈｅｒ　ｏｎｅ　ｏｆ　ｕｓ　ｗａｎｔ　ｔｏ　ｄｉｅ，　ｒｉｇｈｔ？■Ｉ＇ｌｌ　ｌｅｔ　ｙｏｕ　ｇｏ　ｔｈｉｓ　ｔｉｍｅ，　ｓｏ　ｂｅ　ｓｕｒｅ　ｔｏ　ｒｅｐｅｎｔ，　ｏｋａｙ？",
+          "after": "255  0  0\tＡｌｒｉｇｈｔ，　ｉｔ＇ｓ　ｆｉｎｉｓｈｅｄ…■Ｎｅｉｔｈｅｒ　ｏｎｅ　ｏｆ　ｕｓ　ｗａｎｔ　ｔｏ　ｄｉｅ，　ｒｉｇｈｔ？■Ｉ＇ｌｌ　ｌｅｔ　ｙｏｕ　ｇｏ　ｔｈｉｓ　ｔｉｍｅ，　ｓｏ　ｂｅ　ｓｕｒｅ　ｔｏ　ｒｅｐｅｎｔ，　ｏｋａｙ？"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:3",
+          "fields": [
+            255,
+            0,
+            1
+          ],
+          "before": "255  0  １Ｔｈｉｓ　ｉｓ　ｔｈｅ　ｄｉｆｆｅｒｅｎｃｅ　ｉｎ　ｓｔｒｅｎｇｔｈ　ｂｅｔｗｅｅｎ　ｕｓ．■Ｄｏ　ｙｏｕ　ｕｎｄｅｒｓｔａｎｄ　ｔｈａｔ　ｍｙ　ｔｉｔｌｅ　ａｓ　ｔｈｅ　７ｔｈ　ｍｅｍｂｅｒ　ｏｆ　ｔｈｅ　■Ｂｕｒｉａｌ　Ａｇｅｎｃｙ　ｉｓｎ＇ｔ　ｊｕｓｔ　ｆｏｒ　ｓｈｏｗ？",
+          "after": "255  0  1\tＴｈｉｓ　ｉｓ　ｔｈｅ　ｄｉｆｆｅｒｅｎｃｅ　ｉｎ　ｓｔｒｅｎｇｔｈ　ｂｅｔｗｅｅｎ　ｕｓ．■Ｄｏ　ｙｏｕ　ｕｎｄｅｒｓｔａｎｄ　ｔｈａｔ　ｍｙ　ｔｉｔｌｅ　ａｓ　ｔｈｅ　７ｔｈ　ｍｅｍｂｅｒ　ｏｆ　ｔｈｅ　■Ｂｕｒｉａｌ　Ａｇｅｎｃｙ　ｉｓｎ＇ｔ　ｊｕｓｔ　ｆｏｒ　ｓｈｏｗ？"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:4",
+          "fields": [
+            255,
+            0,
+            0
+          ],
+          "before": "255  0  ０Ｈｏｌｉｎｅｓｓ…　Ｉ　ａｍ　ａｎ　ａｇｅｎｔ　ｏｆ　ｍｙ　ｌｏｒｄ＇ｓ　ｓｐｉｒｉｔ．■Ｏｋａｙ，　ｅｘｅｃｕｔｉｏｎ　ｃｏｍｐｌｅｔｅ．　Ｉ＇ｍ　ｈｕｎｇｒｙ，　ｔｉｍｅ　ｔｏ　ｈｅａｄ　ｓｔｒａｉｇｈｔ　■ｆｏｒ　Ｍｅｓｓｉａｅｎ！",
+          "after": "255  0  0\tＨｏｌｉｎｅｓｓ…　Ｉ　ａｍ　ａｎ　ａｇｅｎｔ　ｏｆ　ｍｙ　ｌｏｒｄ＇ｓ　ｓｐｉｒｉｔ．■Ｏｋａｙ，　ｅｘｅｃｕｔｉｏｎ　ｃｏｍｐｌｅｔｅ．　Ｉ＇ｍ　ｈｕｎｇｒｙ，　ｔｉｍｅ　ｔｏ　ｈｅａｄ　ｓｔｒａｉｇｈｔ　■ｆｏｒ　Ｍｅｓｓｉａｅｎ！"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:5",
+          "fields": [
+            255,
+            0,
+            1
+          ],
+          "before": "255  0  １Ｔｈａｔ　ｉｓ　ｔｈｅ　ｅｎｄ　ｏｆ　ｔｈｉｓ　ｆｉｇｈｔ．■Ｕｓｅ　ｔｈｅ　ｒｅｓｔ　ｏｆ　ｔｈｅ　ｔｉｍｅ　ｙｏｕ　ｈａｖｅ　ｔｏ　ｒｅｐｅｎｔ．",
+          "after": "255  0  1\tＴｈａｔ　ｉｓ　ｔｈｅ　ｅｎｄ　ｏｆ　ｔｈｉｓ　ｆｉｇｈｔ．■Ｕｓｅ　ｔｈｅ　ｒｅｓｔ　ｏｆ　ｔｈｅ　ｔｉｍｅ　ｙｏｕ　ｈａｖｅ　ｔｏ　ｒｅｐｅｎｔ．"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:6",
+          "fields": [
+            255,
+            0,
+            1
+          ],
+          "before": "255  0  １Ｏｈ，　ａｒｅ　ｙｏｕ　ｄｏｎｅ　ａｌｒｅａｄｙ？■Ｙｏｕ　ｓｕｒｅ　ｔａｌｋ　ｂｉｇ　ｆｏｒ　ｑｕｉｔｔｉｎｇ　ｓｏ　ｅａｓｉｌｙ．",
+          "after": "255  0  1\tＯｈ，　ａｒｅ　ｙｏｕ　ｄｏｎｅ　ａｌｒｅａｄｙ？■Ｙｏｕ　ｓｕｒｅ　ｔａｌｋ　ｂｉｇ　ｆｏｒ　ｑｕｉｔｔｉｎｇ　ｓｏ　ｅａｓｉｌｙ．"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:7",
+          "fields": [
+            255,
+            0,
+            1
+          ],
+          "before": "255  0  １…Ｐｈｅｗ．■Ｉ　ｍｕｓｔ　ｐｒａｉｓｅ　ｙｏｕ．　Ｙｏｕ　ｗｅｒｅ　ｑｕｉｔｅ　ｔｈｅ　ｓｔｒｏｎｇ　ｏｐｐｏｎｅｎｔ．",
+          "after": "255  0  1\t…Ｐｈｅｗ．■Ｉ　ｍｕｓｔ　ｐｒａｉｓｅ　ｙｏｕ．　Ｙｏｕ　ｗｅｒｅ　ｑｕｉｔｅ　ｔｈｅ　ｓｔｒｏｎｇ　ｏｐｐｏｎｅｎｔ．"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:8",
+          "fields": [
+            255,
+            0,
+            0
+          ],
+          "before": "255  0  ０…Ｍｙ　ｒｏｂｅ　ｔｏｒｅ　ａｇａｉｎ．■Ｏｈ　ｄｅａｒ，　ｔｈｉｓ　ｉｓ　ｔｈｅ　ｓｅｖｅｎｔｈ　ｏｎｅ　ｔｈｉｓ　ｍｏｎｔｈ　ａｌｒｅａｄｙ…■Ｓｅｖｅｎ，　Ｉ　ｌｅａｖｅ　ｔｈｅ　ｓｅｗｉｎｇ　ｔｏ　ｙｏｕ．",
+          "after": "255  0  0\t…Ｍｙ　ｒｏｂｅ　ｔｏｒｅ　ａｇａｉｎ．■Ｏｈ　ｄｅａｒ，　ｔｈｉｓ　ｉｓ　ｔｈｅ　ｓｅｖｅｎｔｈ　ｏｎｅ　ｔｈｉｓ　ｍｏｎｔｈ　ａｌｒｅａｄｙ…■Ｓｅｖｅｎ，　Ｉ　ｌｅａｖｅ　ｔｈｅ　ｓｅｗｉｎｇ　ｔｏ　ｙｏｕ．"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:9",
+          "fields": [
+            7,
+            0,
+            0
+          ],
+          "before": "  7  0  ０Ａ　ｈｅａｌｔｈｙ，　ｕｐｓｔａｎｄｉｎｇ　ｃｉｔｉｚｅｎ　ｓｈｏｕｌｄｎ＇ｔ　ｂｅ　ｗａｌｋｉｎｇ　ｔｈｅ　■ｓｔｒｅｅｔｓ　ｌａｔｅ　ａｔ　ｎｉｇｈｔ．■…Ｎｏｗ　ｔｈａｔ　ｙｏｕ＇ｖｅ　ｒｅｆｌｅｃｔｅｄ，　ｈｏｗ　ａｂｏｕｔ　ｙｏｕ　ｃｏｍｅ　ｏｖｅｒ　ｔｏ　■ｍｙ　ｐｌａｃｅ，　Ｔｏｈｎｏ？",
+          "after": "  7  0  0\tＡ　ｈｅａｌｔｈｙ，　ｕｐｓｔａｎｄｉｎｇ　ｃｉｔｉｚｅｎ　ｓｈｏｕｌｄｎ＇ｔ　ｂｅ　ｗａｌｋｉｎｇ　ｔｈｅ　■ｓｔｒｅｅｔｓ　ｌａｔｅ　ａｔ　ｎｉｇｈｔ．■…Ｎｏｗ　ｔｈａｔ　ｙｏｕ＇ｖｅ　ｒｅｆｌｅｃｔｅｄ，　ｈｏｗ　ａｂｏｕｔ　ｙｏｕ　ｃｏｍｅ　ｏｖｅｒ　ｔｏ　■ｍｙ　ｐｌａｃｅ，　Ｔｏｈｎｏ？"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:10",
+          "fields": [
+            1,
+            0,
+            0
+          ],
+          "before": "  1  0  ０Ａｒｅ　ｙｏｕ　ｄｏｎｅ　ａｌｒｅａｄｙ？■Ｙｏｕ　ｒｅａｌｌｙ　ａｒｅ　ｓｌａｃｋｉｎｇ．　Ｔｈｉｓ　ｉｓ　ｗｈａｔ　ｈａｐｐｅｎｓ　ｗｈｅｎ　ｙｏｕ　ｌｅｔ　■Ｔｏｈｎｏ　ｄｏ　ｓｏ　ｍｕｃｈ　ｆｏｒ　ｙｏｕ！",
+          "after": "  1  0  0\tＡｒｅ　ｙｏｕ　ｄｏｎｅ　ａｌｒｅａｄｙ？■Ｙｏｕ　ｒｅａｌｌｙ　ａｒｅ　ｓｌａｃｋｉｎｇ．　Ｔｈｉｓ　ｉｓ　ｗｈａｔ　ｈａｐｐｅｎｓ　ｗｈｅｎ　ｙｏｕ　ｌｅｔ　■Ｔｏｈｎｏ　ｄｏ　ｓｏ　ｍｕｃｈ　ｆｏｒ　ｙｏｕ！"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:11",
+          "fields": [
+            3,
+            0,
+            1
+          ],
+          "before": "  3  0  １…Ｔｈａｔ＇ｓ　ｉｔ？　Ｉ　ａｍ　ｓｕｒｐｒｉｓｅｄ．■Ｆｏｒ　ｙｏｕ　ｔｏ　ｂｅ　ａｂｌｅ　ｔｏ　ｆｉｇｈｔ　ａｇａｉｎｓｔ　ｍｅ　ｗｉｔｈｏｕｔ　ａｎｙ　ｃｏｍｂａｔ　■ｔｒａｉｎｉｎｇ．　Ｉｆ　ｙｏｕ　ｌｅａｖｅ　ｔｈａｔ　ｓｔｒｅｎｇｔｈ　ｕｎｔｒａｉｎｅｄ，　ｉｔ　ｗｉｌｌ　ｂｅ　ｔｈｅ　■ｅｎｄ　ｏｆ　ｙｏｕ，　Ａｋｉｈａ．",
+          "after": "  3  0  1\t…Ｔｈａｔ＇ｓ　ｉｔ？　Ｉ　ａｍ　ｓｕｒｐｒｉｓｅｄ．■Ｆｏｒ　ｙｏｕ　ｔｏ　ｂｅ　ａｂｌｅ　ｔｏ　ｆｉｇｈｔ　ａｇａｉｎｓｔ　ｍｅ　ｗｉｔｈｏｕｔ　ａｎｙ　ｃｏｍｂａｔ　■ｔｒａｉｎｉｎｇ．　Ｉｆ　ｙｏｕ　ｌｅａｖｅ　ｔｈａｔ　ｓｔｒｅｎｇｔｈ　ｕｎｔｒａｉｎｅｄ，　ｉｔ　ｗｉｌｌ　ｂｅ　ｔｈｅ　■ｅｎｄ　ｏｆ　ｙｏｕ，　Ａｋｉｈａ．"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:12",
+          "fields": [
+            255,
+            0,
+            0
+          ],
+          "before": "255  0  ０Ｙｏｕ＇ｒｅ　ｓｔｉｌｌ　ｉｎｅｘｐｅｒｉｅｎｃｅｄ　ａｎｄ　ｙｏｕ　ｗｏｎ＇ｔ　ｇｅｔ　ａｎｙｗｈｅｒｅ　ｂｙ　■ｒｕｓｈｉｎｇ　ｔｈｉｎｇｓ．　Ｈｏｗ　ａｂｏｕｔ　ｙｏｕ　ｇｏ　ｒｅｆｌｅｃｔ　ｏｎ　ｔｈｉｓ　ｏｖｅｒ　ｔｈｅ　■ｎｅｘｔ　ｔｗｏ　ｄａｙｓ？",
+          "after": "255  0  0\tＹｏｕ＇ｒｅ　ｓｔｉｌｌ　ｉｎｅｘｐｅｒｉｅｎｃｅｄ　ａｎｄ　ｙｏｕ　ｗｏｎ＇ｔ　ｇｅｔ　ａｎｙｗｈｅｒｅ　ｂｙ　■ｒｕｓｈｉｎｇ　ｔｈｉｎｇｓ．　Ｈｏｗ　ａｂｏｕｔ　ｙｏｕ　ｇｏ　ｒｅｆｌｅｃｔ　ｏｎ　ｔｈｉｓ　ｏｖｅｒ　ｔｈｅ　■ｎｅｘｔ　ｔｗｏ　ｄａｙｓ？"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:13",
+          "fields": [
+            255,
+            0,
+            0
+          ],
+          "before": "255  0  ０Ｏｈ，　ｙｏｕ＇ｒｅ　ｆｉｎａｌｌｙ　ｇｉｖｉｎｇ　ｕｐ．■Ｔｈｅ　ｎｅｘｔ　ｔｉｍｅ　ｗｅ　ｍｅｅｔ，　Ｉ＇ｄ　ｌｉｋｅ　ｔｏ　ｓｐｅｎｄ　ｏｕｒ　ｔｉｍｅ　ａ　ｌｉｔｔｌｅ　■ｍｏｒｅ　ｐｅａｃｅｆｕｌｌｙ．",
+          "after": "255  0  0\tＯｈ，　ｙｏｕ＇ｒｅ　ｆｉｎａｌｌｙ　ｇｉｖｉｎｇ　ｕｐ．■Ｔｈｅ　ｎｅｘｔ　ｔｉｍｅ　ｗｅ　ｍｅｅｔ，　Ｉ＇ｄ　ｌｉｋｅ　ｔｏ　ｓｐｅｎｄ　ｏｕｒ　ｔｉｍｅ　ａ　ｌｉｔｔｌｅ　■ｍｏｒｅ　ｐｅａｃｅｆｕｌｌｙ．"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:14",
+          "fields": [
+            255,
+            0,
+            0
+          ],
+          "before": "255  0  ０Ｏｈ，　ｍｙ　ｒｏｂｅ　ｆｅｅｌｓ　ｓｕｒｐｒｉｓｉｎｇｌｙ　ｌｉｇｈｔ…■Ｐｅｒｈａｐｓ　Ｉ＇ｖｅ　ｕｓｅｄ　ｔｏｏ　ｍａｎｙ　Ｂｌａｃｋ　Ｋｅｙｓ．■Ｓｅｖｅｎ，　ｗａｓ　ｏｕｒ　ｂｕｄｇｅｔ　ｆｏｒ　ｔｈｅ　ｍｏｎｔｈ　ｃｏｍｐｌｅｔｅｌｙ　ｕｓｅｄ　ｕｐ？",
+          "after": "255  0  0\tＯｈ，　ｍｙ　ｒｏｂｅ　ｆｅｅｌｓ　ｓｕｒｐｒｉｓｉｎｇｌｙ　ｌｉｇｈｔ…■Ｐｅｒｈａｐｓ　Ｉ＇ｖｅ　ｕｓｅｄ　ｔｏｏ　ｍａｎｙ　Ｂｌａｃｋ　Ｋｅｙｓ．■Ｓｅｖｅｎ，　ｗａｓ　ｏｕｒ　ｂｕｄｇｅｔ　ｆｏｒ　ｔｈｅ　ｍｏｎｔｈ　ｃｏｍｐｌｅｔｅｌｙ　ｕｓｅｄ　ｕｐ？"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:15",
+          "fields": [
+            255,
+            0,
+            1
+          ],
+          "before": "255  0  １Ｆｏｒ　ｄｅｍｏｎｓ　ｔｏ　ｂｅ　ａｆｆｉｘｅｄ　ｔｏ　ｙｏｕ　ｉｓ　ａ　ｔｒｉａｌ　ｏｆ　ｔｈｅ　ｈｅａｖｅｎｓ．　■Ｎｏｗ　ｄｉｓａｐｐｅａｒ，　ｈｅｒｅｔｉｃ．　Ｙｏｕ　ｈａｖｅ　ｆａｌｌｅｎ　ｏｆｆ　ｔｈｅ　ｓｃａｌｅｓ　ｏｆ　■ｊｕｄｇｅｍｅｎｔ．",
+          "after": "255  0  1\tＦｏｒ　ｄｅｍｏｎｓ　ｔｏ　ｂｅ　ａｆｆｉｘｅｄ　ｔｏ　ｙｏｕ　ｉｓ　ａ　ｔｒｉａｌ　ｏｆ　ｔｈｅ　ｈｅａｖｅｎｓ．　■Ｎｏｗ　ｄｉｓａｐｐｅａｒ，　ｈｅｒｅｔｉｃ．　Ｙｏｕ　ｈａｖｅ　ｆａｌｌｅｎ　ｏｆｆ　ｔｈｅ　ｓｃａｌｅｓ　ｏｆ　■ｊｕｄｇｅｍｅｎｔ．"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:16",
+          "fields": [
+            255,
+            0,
+            1
+          ],
+          "before": "255  0  １Ｔｈｏｕｇｈ　ｍｙ　ｐｏｗｅｒｓ　ａｒｅ　ｇｏｎｅ，　Ｉ　ａｍ　ｓｔｉｌｌ　ｔｈｅ　ｓｅｖｅｎｔｈ　■ｍｅｍｂｅｒ　ｏｆ　ｔｈｅ　Ｂｕｒｉａｌ　Ａｇｅｎｃｙ．　Ｙｏｕ　ｃａｎｎｏｔ　ｋｉｌｌ　ｍｅ．",
+          "after": "255  0  1\tＴｈｏｕｇｈ　ｍｙ　ｐｏｗｅｒｓ　ａｒｅ　ｇｏｎｅ，　Ｉ　ａｍ　ｓｔｉｌｌ　ｔｈｅ　ｓｅｖｅｎｔｈ　■ｍｅｍｂｅｒ　ｏｆ　ｔｈｅ　Ｂｕｒｉａｌ　Ａｇｅｎｃｙ．　Ｙｏｕ　ｃａｎｎｏｔ　ｋｉｌｌ　ｍｅ．"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:17",
+          "fields": [
+            1,
+            0,
+            1
+          ],
+          "before": "  1  0  １Ｏｕｒ　ｆｉｇｈｔ　ｓｔｉｌｌ　ｉｓｎ＇ｔ　ｓｅｔｔｌｅｄ，　Ｉ　ｓｅｅ．■…Ｉｆ　ｐｏｓｓｉｂｌｅ，　Ｉ　ｗｏｕｌｄ　ｓｕｒｅ　ｗｉｓｈ　ｗｅ　ｃａｎ　ｊｕｓｔ　ｅｎｄ　ｉｔ　ａｌｌ　ｗｉｔｈ　■ｂｏｔｈ　ｏｆ　ｕｓ　ｓｔａｒｉｎｇ　ａｔ　ｅａｃｈ　ｏｔｈｅｒ　ｏｎｌｙ．",
+          "after": "  1  0  1\tＯｕｒ　ｆｉｇｈｔ　ｓｔｉｌｌ　ｉｓｎ＇ｔ　ｓｅｔｔｌｅｄ，　Ｉ　ｓｅｅ．■…Ｉｆ　ｐｏｓｓｉｂｌｅ，　Ｉ　ｗｏｕｌｄ　ｓｕｒｅ　ｗｉｓｈ　ｗｅ　ｃａｎ　ｊｕｓｔ　ｅｎｄ　ｉｔ　ａｌｌ　ｗｉｔｈ　■ｂｏｔｈ　ｏｆ　ｕｓ　ｓｔａｒｉｎｇ　ａｔ　ｅａｃｈ　ｏｔｈｅｒ　ｏｎｌｙ．"
+        },
+        {
+          "key": "f_ciel_win.txt:WIN:18",
+          "fields": [
+            17,
+            0,
+            1
+          ],
+          "before": " 17  0  Ｉ＇ｌｌ　ｌｅｔ　ｙｏｕ　ｇｏ　ｔｈｉｓ　ｔｉｍｅ，　ｂｕｔ　ｎｏｔ　ａｇａｉｎ，　Ｙｕｍｉｄｕｋａ．　■Ｉｆ　ｔｈｅｒｅ＇ｓ　ａｎｙｔｈｉｎｇ　ｙｏｕ　ｒｅｇｒｅｔ，　ｂｅ　ｓｕｒｅ　ｎｏｔ　ｔｏ　ｆａｃｅ　ｍｅ　■ｂｅｆｏｒｅ　ｆｉｘｉｎｇ　ｔｈｅｍ．",
+          "after": " 17  0  1\tＩ＇ｌｌ　ｌｅｔ　ｙｏｕ　ｇｏ　ｔｈｉｓ　ｔｉｍｅ，　ｂｕｔ　ｎｏｔ　ａｇａｉｎ，　Ｙｕｍｉｄｕｋａ．　■Ｉｆ　ｔｈｅｒｅ＇ｓ　ａｎｙｔｈｉｎｇ　ｙｏｕ　ｒｅｇｒｅｔ，　ｂｅ　ｓｕｒｅ　ｎｏｔ　ｔｏ　ｆａｃｅ　ｍｅ　■ｂｅｆｏｒｅ　ｆｉｘｉｎｇ　ｔｈｅｍ．"
+        }
+      ]
+    },
+    "eng/riesex_win.txt:WIN:36": {
+      "source": "eng/ries_win.txt:WIN:36",
+      "fields": [
+        10,
+        0,
+        0
+      ],
+      "cue": "Ries_W0AA21.adx",
+      "jp_rstrip_utf8_sha256": "b0195678bb0695a454f5b7fba0ec1d4ae1f2ca8682718a0a130783bc409e3eaf",
+      "before": "懺悔はいらない。ただ灰に返れ吸血鬼。■煉<れん>獄<ごく>の苦悶の調べが、おまえたちには相応しい。  ",
+      "after": "Ｉ　ｄｏｎ＇ｔ　ｎｅｅｄ　ｙｏｕｒ　ｒｅｐｅｎｔａｎｃｅ．　Ｊｕｓｔ　ｔｕｒｎ　ｔｏ　ａｓｈｅｓ，　ｖａｍｐｉｒｅ．　■Ｔｏ　ｆｅｅｌ　ｔｈｅ　ａｎｇｕｉｓｈ　ｏｆ　ｐｕｒｇａｔｏｒｙ　ｗｉｌｌ　ｓｕｉｔ　ｙｏｕ　ｊｕｓｔ　ｆｉｎｅ．"
+    }
+  },
+  "nameplates": {
+    "map": {
+      "53": 3,
+      "58": 8,
+      "59": 9,
+      "72": 22,
+      "73": 23,
+      "85": 35
+    },
+    "map_cn16.dds": {
+      "jpn": [
+        "G秋葉",
+        "G AKIHA"
+      ],
+      "eng": [
+        "G AKIHA"
+      ],
+      "zh": [
+        "G秋叶",
+        "G AKIHA"
+      ]
+    },
+    "st_name00_16.dds": "st_name00_03.dds",
+    "sources": {
+      "jpn": "steam/jpn",
+      "eng": "steam/eng",
+      "zh": "localized/jpn"
+    }
+  },
+  "menu": {
+    "action": "ARCADE_BOSS_RUSH",
+    "jpn": {
+      "label": "AA ボスラッシュ",
+      "hint": "『Actress Again』PS2版のボスラッシュモード（全8戦）をプレイします。"
+    },
+    "eng": {
+      "label": "AA BOSS RUSH",
+      "hint": "Take on all 8 battles in Boss Rush from the PS2 version of Actress Again."
+    },
+    "zh": {
+      "label": "AA头目连战模式",
+      "hint": "游玩《Actress Again》PS2 版头目连战模式（共 8 场对战）。"
+    }
+  },
+  "audio": {
+    "audit_sha256": "a70acffcf7c3ec3ac409f85088ddab2fa8e9392e381795b2d1318c0b335dcfd1",
+    "ogg_sha256": {
+      "bgm/bgmme09.ogg": "6731374ecc273911f1a294a6312d4ab73820bd99640c81b18075e7d34b2422a0",
+      "bgm/bgmme22.ogg": "1d8e3bd5a91d8ed73c3e5265420b19eaa8e71a0850fa01c11ed695829c894d88",
+      "bgm/bgmme44.ogg": "40e83ac4838129f4f061cf8343e1a87e665a8b65bef8326ef2bc60bc458cea0a",
+      "bgm/bgmme58.ogg": "ccab19ee0a6183dee05ba24db82894d7dff122a568f39c153e69ee22cae513c6",
+      "bgm/bgmme71.ogg": "990596147ed083c3b2a5e720da30b4387cf0a80d9bf5226914ad3e9e56b1ef3d",
+      "bgm/bgmme72.ogg": "d685e3175c577df6686dbfa1e2a639a2d3a82afe0d873e73d4f84feb3715f833",
+      "bgm/bgmme73.ogg": "1fb3002cdf67149b0c1584478f85d0bd9fd1a30c9dca157b22170241ffa4f852",
+      "bgm/bgmme75.ogg": "34f81bcefee5a1149b77a55c7bc978f3a640b5b85ce9fed692b383370f5afd6a",
+      "se/story_se/boss_e2aa00.ogg": "04023f3074fb0e014219c8a8af1ad82d443b6976a41901b074fd8d8bbc25e502",
+      "se/story_se/boss_e2aa01.ogg": "269f918bbad4862ea7c9780d688af1fe069ace598c23ef2f287aa6f7238191bd",
+      "se/story_se/boss_e2aa02.ogg": "07a58b1b81d946596252cfa287a7ddb4af5891258a400346ec370d6b01c79fb9",
+      "se/story_se/boss_e2aa03.ogg": "15819d55efcc203c588e7d599b13cc917378e39716626cfe198a5cd94816be96",
+      "se/story_se/boss_e2aa04.ogg": "691d20a526730c03ab6899f558a9d3b7482c4e8532083bcdc4e4b70d7663c572",
+      "se/story_se/boss_e2aa05.ogg": "12ca19db86d97a0601015beae381e60dce42f0bf3e2032d3345a253b06df1bf8",
+      "se/story_se/boss_e2aa06.ogg": "39985bb285f8e07481de90bafeb4ba6380d2345fcb52ea00e695559a323102be",
+      "se/story_se/boss_e2aa07.ogg": "10c70083d57db4262ff5a022c695b8cdd7a5da845e9c6a8b3c28d75a122b8f83",
+      "se/story_se/boss_e2aa08.ogg": "cf1ec6286490b1076b59e2cae9547e70d63934d8e70a4338eefa8f93de520fa7",
+      "se/story_se/boss_e2aa09.ogg": "eb3ed8b146fda4f2ed9307341856590beae2d0dd2601b71e78cb3c77448e3aff",
+      "se/story_se/boss_e2aa10.ogg": "98def1d49874556a7e506ffa098f0b97039f1fb08ce9b784dd927e50d9ea9572",
+      "se/story_se/boss_e2aa11.ogg": "6b9ced9d673289d2b4ef580116f7c5a35949489ad003fa21b2170df218855af1",
+      "se/story_se/boss_e2aa12.ogg": "4117d0161b9f2edc0dcc6d1a781a04a02b062aefe4227a84c35489087795b3c4",
+      "se/story_se/boss_e2aa13.ogg": "719d03d6b143572c248f28b05061d36eb4ab4b57d4f3772d84bd1b49efffc70e",
+      "se/story_se/boss_e2aa14.ogg": "a163da0a149930cf64fde0c3dc7aa5c1f47db01575aa01c3f6d4af54b1489293",
+      "se/story_se/boss_e2aa15.ogg": "c7467a7eca28ccc326b89e28c974f784b6bbe0dce1fdbccc6f7623311d36eba2",
+      "se/story_se/boss_e2aa16.ogg": "562dc075e3bfffb599bfc2638c18138522ad41ddfbf640bd24f4a0d6410f9c36",
+      "se/story_se/boss_e2aa17.ogg": "8c5b025f83357454a5d94e7e476d6bc7ccd0551984943d4cd7253e3b2d893ee9",
+      "se/story_se/boss_e2aa18.ogg": "3382057c42b14d90f63bd8058cf6a4e3d092faef6d256e81a1b338b692609737",
+      "se/story_se/boss_e2aa19.ogg": "ef1fad5b317f03a9754e6619fdf9b96213aeef58fcef9d89bedbd005a3ac9a67",
+      "se/story_se/boss_e2aa51.ogg": "ff9b82b65683f1554acc579254c9575933f67e39edb0793ec3de635bd59080f1",
+      "se/story_se/boss_s2aa000.ogg": "4cb98422072edef4dc29c7e278e7e568ad91edcfbda64f41419e107c3767de7a",
+      "se/story_se/boss_s2aa001.ogg": "4dc05cc20aec8ea34da5f1868f88372891655800d52c7fd95a015442d9c1ceb3",
+      "se/story_se/boss_s2aa002.ogg": "26a8c4131d2c7357d6b7d2194b1e7b014ed4f2de75d6862e3382525a757fe4cc",
+      "se/story_se/boss_s2aa003.ogg": "a3b6f70cb82732b9597b4650a9c118d1cf2f50494c2d013682ed9007a88cb4a4",
+      "se/story_se/boss_s2aa004.ogg": "de3408ae1a075b1d5e6ae359b52e863820c317c98080bc53339ce5788c69782b",
+      "se/story_se/boss_s2aa005.ogg": "9ccccc7e7ffc93517d60fd0ff7a46ffbc3f090ab33b4a77c68f1bbbc737345eb",
+      "se/story_se/boss_s2aa006.ogg": "a058c8dc90ead6b96f1fdd2468bc5b2a1ef58384d8c745472764030121a042a3",
+      "se/story_se/boss_s2aa007.ogg": "05e2d9f2cdaad13ba3bf65a4f6e3cdc694468f1a4f1c594c413610613c78870b",
+      "se/story_se/boss_s2aa008.ogg": "a04fbefefeb8166c09e4fb4928741d0da339ebe12e8ce5063ba183818d532c1b",
+      "se/story_se/boss_s2aa009.ogg": "9fd11569ef8d83903c149e47680e231f9f0fe06953194c4bee04283de9d4c9e1",
+      "se/story_se/boss_s2aa010.ogg": "f12c6665e6e68da11626160fbe5f451d97c7953f433e2bea0606051bfcb07ea4",
+      "se/story_se/boss_s2aa011.ogg": "bd11cd34571351d7d26c77fbd3e7feb629bedd40f09873933072372b25aca17c",
+      "se/story_se/boss_s2aa012.ogg": "30f7d09269c66aeddf8b7401a1ecf8e8acad3b0e491971b18e0baae17d07daa5",
+      "se/story_se/boss_s2aa013.ogg": "75d89b3acd62e3ba6c33d1c3bb1a207ab57242487c0768d3dc894650b0e614cd",
+      "se/story_se/boss_s2aa014.ogg": "584dce2c9ba06c9a9033e5408fdcbaa144a39469f351b139d554f37575b64452",
+      "se/story_se/boss_s2aa015.ogg": "7da82fe161a0a275b20e5963bbc8e8a94e9be6ec1fd4685426ec4aab867e596f",
+      "se/story_se/boss_s2aa016.ogg": "65ac665123f2fbe80900037f574a8a34914dbeb562b117970965a1afc83fbc62",
+      "se/story_se/boss_s2aa017.ogg": "988ec26f8ea517aaba4ddfda1967ded540e57fa4fa05513d68da114449434ce1",
+      "se/story_se/boss_s2aa018.ogg": "cb7c7e2d69c8c61fd4ed9b0183340c99c342a0955825d8cd7e39f902c8f244cd",
+      "se/story_se/boss_s2aa019.ogg": "dfe2ff10a243f4f426c2d9cc6ec8df2460513f3fb11e876a5dda17f46fe1881e",
+      "se/story_se/boss_s2aa020.ogg": "3fd0e607528e50f679ca08f2a3fd45f8ba78e2e88d4929e50b66f91dac8a1391",
+      "se/story_se/boss_s2aa022.ogg": "e8d11d1d84bd96c915962bba0616ddb81066925a2070231e1e9231b75bfa6ebe",
+      "se/story_se/boss_s2aa023.ogg": "07b38974f054994017ebf8ca7139204c48ab2b0173d3e1a827c5711271192cc8",
+      "se/story_se/boss_s2aa024.ogg": "b1585fc5ae37b8e36517ad00d9f7b8861641ea744c304651c475555139ffa784",
+      "se/story_se/boss_s2aa025.ogg": "1a4dcb940de1ba819350791c5232342e2f8a29ceaf92f2976626e3b109bc5928",
+      "se/story_se/boss_s2aa026.ogg": "1e17583033c9306e7352ee8669e3df8af4027caabe87883be7cef0c52d7657eb",
+      "se/story_se/boss_s2aa027.ogg": "3c9450438a0d9743ac6cc139603944957dd36ee1705a81e9a325fbf7dd066647",
+      "se/story_se/boss_s2aa028.ogg": "8377ce5b5edab9594f83a108715144a433ce9c848c8cefddd46b6c3ca51b8d33",
+      "se/story_se/boss_s2aa029.ogg": "fcac5cd79a47e2782b4cb21bba4cabb3ba9fbb0441bef4bfd695d2ee0dd8d702",
+      "se/story_se/boss_s2aa030.ogg": "bcc21643779cf0dbf26a1bc53deba97a2ff54313e38938e842589fd87dcbbc9b",
+      "se/story_se/boss_s2aa031.ogg": "a588133698ded62f11e2ca4951e51096fbd8b67b730972be43b2e5715159e71d",
+      "se/story_se/boss_s2aa032.ogg": "66f88c19e8a5b3836ed0826ce6f800c6dc8b4578af69daf63e47279a6a3dbe2e",
+      "se/story_se/boss_s2aa033.ogg": "8458bc1804139b2c1a3056271c5174cad3522a078c1a86eae11af166fa4881e0",
+      "se/story_se/boss_s2aa034.ogg": "507bbecc12b5948d273c2558f09e1a12a0b5ac3dd2f4f0a54328492cff2a6672",
+      "se/story_se/boss_s2aa035.ogg": "648b7133ae6bbb881bbf6feb662c17eb011e542c233952f5333912fe5466c429",
+      "se/story_se/boss_s2aa036.ogg": "733be09211da467eb3002c62375682d5f77c8867f4bb26f1e84ae138e7b6cf19",
+      "se/story_se/boss_s2aa037.ogg": "3acbe13d85240310e6ae480fe609e99d3e91f6419c5dd4193182f94b260e18a2",
+      "se/story_se/boss_s2aa038.ogg": "2dda57c47381499fa081e2a2bcfa7562590eecad56b65f05c9332b84b39035a2",
+      "se/story_se/boss_s2aa039.ogg": "25b251c69f2be3275e87dd983df29f697310f47ef7168957aaa0c39bd7cce193",
+      "se/story_se/boss_s2aa040.ogg": "c0fdb4b89805200bf981cdf025f9cfcae070bf988befc5a0588e3470f31e0c5a",
+      "se/story_se/boss_s2aa041.ogg": "bdbc991409abea5b489ec5dded56e49f17e95a277f6883eff654025250737857",
+      "se/story_se/boss_s2aa042.ogg": "f72f008af249b952062bf09b7dbfa0a1dbbae3fc1953c463ead607ca2864e81d",
+      "se/story_se/boss_s2aa043.ogg": "697882a08fce112d5a1684978c2611542fbcc7d1526b8cf3988a2e91e9292b74",
+      "se/story_se/boss_s2aa044.ogg": "67fe6d4ac01c16674f157246e33e3b8dc81328b7676610f903b731e90060e941",
+      "se/story_se/boss_s2aa045.ogg": "95dca59cfe2e8a709bb469b81b774587c543e5acb6d87eccd2d8ea0e071d47b5",
+      "se/story_se/boss_s2aa046.ogg": "8107a7419eff03c3bbf9d0326fe908f3897b053270ed3a20905fe614c70fc725",
+      "se/story_se/boss_s2aa047.ogg": "1d11380da1a3b1f54f11af314ffc128ae5788b464029bd374445d0683509a02e",
+      "se/story_se/boss_s2aa048.ogg": "f4e495b92298ec4e2743cebb622bffa5332e50885bde32895ff4b83874eb1134",
+      "se/story_se/boss_s2aa049.ogg": "efa96d3efcd04e1022903cf39346e2cf911c747a011b34268625fc91cae660c4",
+      "se/story_se/boss_s2aa050.ogg": "bbc63802bc42b682fec3bc9c50fb68bb3ee46d5d7b351111eebc2fb9006c41b1",
+      "se/story_se/boss_s2aa051.ogg": "e76749248bfcf75c43123c10eb39fa98bcf0f0b05e760b9cd99c9159573420a3",
+      "se/story_se/boss_s2aa052.ogg": "853a94a1d0e33d1fae6311878b12e63f8d2de34b13db17b912a74980a2c66b84",
+      "se/story_se/boss_s2aa053.ogg": "b1ab3473b649f205d4603d653e25eb953764789c4dcb7fcb9982cc20abd36f72",
+      "se/story_se/boss_s2aa054.ogg": "f613894f71a92dfe0f34138703f5914b4b5e1e050323c171c09f420635df94e2",
+      "se/story_se/boss_s2aa055.ogg": "bf3459daabc2b119b4ccca9731db3492edd825c950c2f49c3b80dd0ce164b708",
+      "se/story_se/boss_s2aa056.ogg": "6519574e600579f6bd5b929345460456d1a6d1403509bbda69ebd4057cd61849",
+      "se/story_se/boss_s2aa057.ogg": "71254af1be57fb3bd153d6520c534c1dc8744be89c1e76be724e1ee8c98ae571",
+      "se/story_se/boss_s2aa058.ogg": "7d9a8a94fbc2db39b5eb681a996b70a0635deb380d347c270b6305f4a5a60821",
+      "se/story_se/boss_s2aa059.ogg": "c881862cacf048a9af43967b8fc550ccf58e7064da1480a04bbad5beb681e4ea",
+      "se/story_se/boss_s2aa060.ogg": "ecfc585832516a4a1cbb584f355d7e901f36096bdf6fa5da565b827b9355cef3",
+      "se/story_se/boss_s2aa061.ogg": "a0cc29e6abc90f16c51ed5e8d77b312145bf5baf396d2fa89dce96203c9aac2c",
+      "se/story_se/boss_s2aa062.ogg": "b0fafa0f3e2fd3d78cc22bcb017acf7c84a854610e1564532719f799977994fb",
+      "se/story_se/boss_s2aa063.ogg": "73075c412fe359f0cfb98e0028846a2c8846aee5424c7697e9911dc5598b6599",
+      "se/story_se/boss_s2aa064.ogg": "d1855fbf5fab75bd643754d8cf17b6e48597fa8e58ca98c603c38ff1fa4738d7",
+      "se/story_se/boss_s2aa065.ogg": "3981d09fe84c9f8fdec24220fb608efe991dc33778a0cfb5ccebd2ac151982c9",
+      "se/story_se/boss_s2aa066.ogg": "5ee4624f2b42633a066be2551d8db2edc8b49811eb011eb4f480b5262fa6a112",
+      "se/story_se/boss_s2aa067.ogg": "744b23e3dd935d1f1f3b1cfaa91a3326a16fecfff93d4a778deb5f2e9340f06a",
+      "se/story_se/boss_s2aa068.ogg": "1b15032433b817472678dbff445e4bb97bf579b106c29ee2b40d334cbf2fabc6",
+      "se/story_se/boss_s2aa069.ogg": "9eed21451d99cbccc8384dcfa9c2ce7fd2917f6741fc621180b6e3acaee32b6c",
+      "se/story_se/boss_s2aa070.ogg": "a79bc60a5d29176b0f87f5c886638fb96b382cb3cb1accbfb7ba0a5528527d30",
+      "se/story_se/boss_s2aa071.ogg": "830b5b7d5d84f07b2ca0ebced23d99e03688942fdfe709d2fa2f9bc3a50b0126",
+      "se/story_se/boss_s2aa072.ogg": "3c5e1624580d730cced98a6f876f4e4c02a7b13cd827e32a0c9cb0759aafc62d",
+      "se/story_se/boss_s2aa073.ogg": "6c09bc3b19b48d702e6fa7e873b1c9b22aaaf205b74ea293b68e3c680b0890df",
+      "se/story_se/boss_s2aa074.ogg": "d3470398d3019301f6819f3e2bb7fd209b61ee882c4a6aab7a696747e685b0e3",
+      "se/story_se/boss_s2aa075.ogg": "922da6e29eab65cb5298b7353b020baca8a920114f248b498d7f2925c8a5f142",
+      "se/story_se/boss_s2aa076.ogg": "b54e92bac9a3f024412b095ff5d0c6aef6e607647bbeb13556ca40a22dfeef0f",
+      "se/story_se/boss_s2aa077.ogg": "ee6e024e1e97a43a99c81f774709f34c4b1c3fac1b05a7024b2b46d24eb35edf",
+      "se/story_se/boss_s2aa078.ogg": "005c26f96cbb9071c24f79a63db84239fa720b506f2213fb8e5edd43461b8655",
+      "se/story_se/boss_s2aa079.ogg": "23162ce3a95b0ea783916c0cf6ec4bf3047afafeff23b3094f955d7a62e2051b",
+      "se/story_se/boss_s2aa080.ogg": "760ebc4a5f7f38e42d3f263d810cf4c88522bf774e916dc9a2bdaae30305f797",
+      "se/story_se/boss_s2aa081_082.ogg": "b6bef349a3a22952905079351ba8c17bb4e3063247e47563ddee85630d5082a7",
+      "se/story_se/boss_s2aa083.ogg": "bd11ae0f4e94a088d283650468e3f8c56c0423a978fe079c6d608c4aecec2a67",
+      "se/story_se/boss_s2aa084.ogg": "fc21f13ac72c45b5a7c91df91a2514f2e60564e52f323eb19234fb6d077a3b78",
+      "se/story_se/boss_s2aa085.ogg": "ed19fb506935635fb1254ea15e2a9a2eee9718b2000dd1803fb030e0ff156d83",
+      "se/story_se/boss_s2aa086.ogg": "8ead4ec60d79efc53d92c9e68aa48972cde91d3e591184d6ff6acc6acca5ad75",
+      "se/story_se/boss_s2aa087.ogg": "baa8bb73a5a5817436b6ab1d3448a1fea06523759f7632d15f361ed8f4ad6017",
+      "se/story_se/boss_s2aa088.ogg": "7d87dd14bb79ff251b216b5d4189b14b1fcbb71ba36e64616f329f3f360476a0",
+      "se/story_se/boss_s2aa089.ogg": "78a4c703946f5fca5d21cf35dcf0a524f753f976fedf4529649cbfbbd3bcd71e",
+      "se/story_se/boss_s2aa090.ogg": "30ab1c6fd8c44699dea5c58f530903c4568b3fbfdcf2991d3c44357e587a2752",
+      "se/story_se/boss_s2aa091.ogg": "5e33842ba237e63dc1e3e08d74f333c56c05b143ab95373f4e01ab54dc1e79b2",
+      "se/story_se/boss_s2aa092.ogg": "e160633fd6702397ca5483f9faba982e9aae0393cef6e4a38c0b90a5f24f5304",
+      "se/story_se/boss_s2aa093.ogg": "de38b6f120869d391fd9687ea42f8b5a1929f181bbca4c224e98dbb2eb7722ea",
+      "se/story_se/boss_s2aa094.ogg": "c1ece946ed42cf2acf67f93a12a177d33a6085e11895195329c13490818b8f8b",
+      "se/story_se/boss_s2aa095.ogg": "f95488ec7b1cabacae7cfc6b043b8c726d0fef86ef422ad1a2cb778d885887f2",
+      "se/story_se/boss_s2aa096.ogg": "94a0c400fe5e3b8881367b57569ae1de7bee645c97720c12776bd0a316bf3a2f",
+      "se/story_se/boss_s2aa097.ogg": "b355e63983c0fb101fd89146d0be71a7b728141f10acbca6939b868c75976c18",
+      "se/story_se/boss_s2aa098.ogg": "8fffa602ee96828a7fccf956ee8602ddd9a644628bd94866f3479d04491fe543",
+      "se/story_se/boss_s2aa099.ogg": "f5a56fed2c49905813dc4761748d0f4e35bef44a5378f78ee8db46639d045760",
+      "se/story_se/boss_s2aa100.ogg": "4b54bd80eaa025393393764383e9055e0adc990fe5e3e8e15fd494e8ce144558",
+      "se/story_se/boss_s2aa101.ogg": "decebadb80276813d0e60a7a6a3202e2994d222adce7ed89135f953a4cdc164a",
+      "se/story_se/boss_s2aa102.ogg": "83ed8c163681b5a6e81c9c70669ef3dc671a61f185b625d2aafe5a11e02f8c27",
+      "se/story_se/boss_s2aa104.ogg": "b1e67c413caae7b3d56efdcd44253e58b57bce15e37f5720566b22bf663d3c2c",
+      "se/story_se/boss_s2aa150.ogg": "37222a9d25b583fe2734cbad18161d29fa2d00b61fc95d639cccfa3133ff248e",
+      "se/story_se/boss_s3aa000.ogg": "f72f46b67673c63531d70a1602c9edc851a8b2d0006aecfd82b87a79dbb3cc47",
+      "se/story_se/boss_s3aa001.ogg": "96a124ed05fa6308aff0d461021eb41c87df2dc218dfd038920a46e0430e086e",
+      "se/story_se/boss_s3aa002.ogg": "314d9414ebb7f7d530e00d90c3e373d4c40825ca2566907c71d49a298b41a713",
+      "se/story_se/boss_s3aa003.ogg": "75bbeb5beca7fef2e9fda83b29c0e698c94a4facc64948c17f17e6bd97b31529",
+      "se/story_se/boss_s3aa004.ogg": "37fc124b16376dd139de479180fd6a795767ce61977a59e010e6e7d8a10d885c",
+      "se/story_se/boss_s3aa005.ogg": "397ea6735fe11130fc4bca6f7c32f1de80e65f9c7b36e1ec14fc54b7024f6442",
+      "se/story_se/boss_s4aa000.ogg": "377563b9f1a36d023816d21c721c9318977dd171484476031e2fa9a662fa91bf",
+      "se/story_se/boss_s4aa001.ogg": "6da8904ea0a77ebda3e5c7363301bc81a5f24db49e4887cb006b937978b81272",
+      "se/story_se/boss_s4aa002.ogg": "05e552d23b30c5e56c2c4144805e307195195d6b37cd74473ef986d39c987538",
+      "se/story_se/boss_s4aa003.ogg": "e7ec69dab1e8dc8534317bc1d373715ca9a9a94709df06efbc6ffdca514f14af",
+      "se/story_se/boss_s4aa004.ogg": "ca6b6b6c36e8207af9fa53d52e789007471621e1e19d435455d0dddda49507d8",
+      "se/story_se/boss_s5aa000.ogg": "902c24a424d8aa5fe866f93b1e31ca435c6dfb0233097f173e6267e9c7607d52",
+      "se/story_se/boss_s5aa001.ogg": "6c0f5727e650cf93c5af651d8374cd4f58b3b4c809a94fef89406d41ea63fcef",
+      "se/story_se/boss_s5aa002.ogg": "b2cf0b2665b8ccddaff61151a1d8da39581a359eb8d1d1873a074feb2a3463d6",
+      "se/story_se/boss_s5aa003.ogg": "577a2b3f4a87c01bdcca1afe81202752ba7f26581899f6b13a0f9753e3a19fb0"
+    }
+  },
+  "stock_sha256": {
+    "0003.p": "848fc09e2a5839f2a37256e025ade49161c564b59b0f5e013d6e841623fcb31e",
+    "0004.p": "39b3df9df78689b638642f10e9981a12624079869fc89a463a6549ae41b972ce",
+    "0007.p": "f37f47a23deaf29146397b4c27002c2fded5b1a57786d475f41aa3f13cd09d5c"
+  }
+}

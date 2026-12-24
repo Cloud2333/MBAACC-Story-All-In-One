@@ -1,0 +1,1813 @@
+{
+  "source_root": ".build/tmfools2013/site",
+  "package_root": "extra/heroine12",
+  "note": "JP and ZH are relative JSON Pointer references into the two source catalogs. Text is editorial copy. Retain unchanged lettering, dates and credit marks. Check handwritten notes and name readings against artwork before typesetting.",
+  "reconciliation": {
+    "site": 515,
+    "packaged": 514,
+    "referenced": 514,
+    "unreferenced_duplicate": "bt_pagebreak .gif",
+    "identical_to": "bt_pagebreak.gif",
+    "sha256": "339f87a53b115ad11eb6463b2eb8631ff75109916333f7cd39a5a255412cb244"
+  },
+  "counts": {
+    "image": 120,
+    "hub": 18
+  },
+  "images": [
+    {
+      "path": "image/0007a20d3413d99dcefca466fc9b4072.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/0007a20d3413d99dcefca466fc9b4072.jpg",
+      "jp_sha256": "ee6b51e74b4a4c454a4cc0c3c0f0724e349661bbe23a0a30453189d412b8e80c",
+      "zh_sha256": "e0ac328c5d76e0890ee007c96b4a83cdcbd21375ed85375f30c8110691ad3255",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/0007a20d3413d99dcefca466fc9b4072.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/0007a20d3413d99dcefca466fc9b4072.jpg",
+      "eng": "Month / Day / On Duty"
+    },
+    {
+      "path": "image/02e77ff35281e5c3f176dfc27ed3463d.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/02e77ff35281e5c3f176dfc27ed3463d.jpg",
+      "jp_sha256": "0811fe9c851f64a7553a161778d5b6bad95f0c1a1ab387f01a8873a598136f11",
+      "zh_sha256": "9594943240c1e7047bfc9054f6e83884ea17a68639f17d2739f395f2c650ea74",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/02e77ff35281e5c3f176dfc27ed3463d.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/02e77ff35281e5c3f176dfc27ed3463d.jpg",
+      "eng": "Episode 8\nA Tragedy of Heaven, Void and Blood\nChoking on my heroine dreams"
+    },
+    {
+      "path": "image/064136ce7044f39324904da11dda1176.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/064136ce7044f39324904da11dda1176.jpg",
+      "jp_sha256": "153eaade62c10b1225cc85f09e58360f7762c3c9352ccec47d444bf2e263b63d",
+      "zh_sha256": "545f63cb994eb5d5594212448045321b6d681fd592baddd6a0464e850434141e",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/064136ce7044f39324904da11dda1176.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/064136ce7044f39324904da11dda1176.jpg",
+      "eng": "Red & White Idol Sakurako Megabayashi"
+    },
+    {
+      "path": "image/0679fb7a66f6eefe53b1cba47c1f10ae.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/0679fb7a66f6eefe53b1cba47c1f10ae.jpg",
+      "jp_sha256": "655221ec0f6cf0bf8388b57d6268fac7c38dc6050c8a56a6607c21f714a980ac",
+      "zh_sha256": "571104520a731387641363cb60eaee36a8ce3f79268a55985a8d6f3fe6282198",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/0679fb7a66f6eefe53b1cba47c1f10ae.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/0679fb7a66f6eefe53b1cba47c1f10ae.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript & Battle Kinoko Nasu\nGold Heroine\nUltimate Satsuki\nDesign & Art\nTakashi Takeuchi\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nModel: Otoyuki Sunatori\nBattle FX: Hirokazu Koyama"
+    },
+    {
+      "path": "image/088071cb9016c36238a831cc5449cab6.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/088071cb9016c36238a831cc5449cab6.jpg",
+      "jp_sha256": "a58cb86672c362c8ba5bfdb64c0f3a7e171480446ebaaed5b36379a0dc67a93b",
+      "zh_sha256": "1b0e6156a0ef9edeb8eabc3578172550d4fa21e4ab0abd15f2d72f7654371205",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/088071cb9016c36238a831cc5449cab6.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/088071cb9016c36238a831cc5449cab6.jpg",
+      "eng": "Episode 12\nMy Little Sister Can't Be This Red!!"
+    },
+    {
+      "path": "image/0c84cd4f18c51fe9532c6eb6dd5bff63.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/0c84cd4f18c51fe9532c6eb6dd5bff63.jpg",
+      "jp_sha256": "c7ba2c969604d7720f4aaf0e0acb02fd14aea08f36be6f903d40af329479408c",
+      "zh_sha256": "6566f95389f0fc5473279fae45e19a864058a720aa11fb2c63497301faccb8d9",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/0c84cd4f18c51fe9532c6eb6dd5bff63.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/0c84cd4f18c51fe9532c6eb6dd5bff63.jpg",
+      "eng": "Red is a pain"
+    },
+    {
+      "path": "image/0df0ec7227f9e54e909566067134d5fe.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/0df0ec7227f9e54e909566067134d5fe.jpg",
+      "jp_sha256": "955de2b6e1af352ce0950f8a7c8ab1b4f8f2cd7550a437e0df854f095e2fbda6",
+      "zh_sha256": "c1b4e917eda584d29e709c8cf02cd601ec15951205a3ddc28aef205f0992713b",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/0df0ec7227f9e54e909566067134d5fe.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/0df0ec7227f9e54e909566067134d5fe.jpg",
+      "eng": "Choking on my heroine dreams"
+    },
+    {
+      "path": "image/10576e0674889d5ab89afd4aa7574e8e.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/10576e0674889d5ab89afd4aa7574e8e.jpg",
+      "jp_sha256": "e95148fbd2f453f2f51c668fb18e2fd27cc8bd747606bb3fb4b05023885e9c0b",
+      "zh_sha256": "96ffc5be3d43e6ed5fbeddb131f3c7bed1cdf7ada7b847027e725f14b99c130e",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/10576e0674889d5ab89afd4aa7574e8e.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/10576e0674889d5ab89afd4aa7574e8e.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript ACPI\nBattle: Kinoko Nasu\nGold Heroine\nBeheading Bunny Shiki Ryougi\nDesign & Art\nTomonori Sudo\nColor: Mika Matsuoka, Mikako Senzaki / Compositing: Yuichi Terao, Sae Yoshikawa\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama"
+    },
+    {
+      "path": "image/11526e5d9a8ef8b3197eabf62fd68c1e.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/11526e5d9a8ef8b3197eabf62fd68c1e.jpg",
+      "jp_sha256": "6c756b7720f2bfe8e941449ba92eea7e764e9d8797cd316fa24c1f87d9abc146",
+      "zh_sha256": "f6dbc9ec7f207f10a9d8f1bf205704785c0929916eb689d7979d410ba9367c6e",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/11526e5d9a8ef8b3197eabf62fd68c1e.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/11526e5d9a8ef8b3197eabf62fd68c1e.jpg",
+      "eng": "Red is a pain"
+    },
+    {
+      "path": "image/139be52e548518d449d21c157875940a.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/139be52e548518d449d21c157875940a.jpg",
+      "jp_sha256": "7f62bf15db25b5d86df4f1c17de424937f78b6c8db7b27393611af2acb80d25e",
+      "zh_sha256": "72d0de0fc93955badd1b7c7dd2b13d52d5c9c97905f64277837ad6003eac226d",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/139be52e548518d449d21c157875940a.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/139be52e548518d449d21c157875940a.jpg",
+      "eng": "Episode 6\nSeven Lost Years!\nDangerous XXX—An Infinite Wait for Its Return!"
+    },
+    {
+      "path": "image/154712c22bb3ff7768a8dcc05aa041af.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/154712c22bb3ff7768a8dcc05aa041af.jpg",
+      "jp_sha256": "12ed31d435d4c11b90d8d159e08db8c14be98030a4c13578765eb08c3d37fd81",
+      "zh_sha256": "137cb01d4d4621003a6ed3f0f5516676fae60340e124649ac33a5f96da69daf2",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/154712c22bb3ff7768a8dcc05aa041af.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/154712c22bb3ff7768a8dcc05aa041af.jpg",
+      "eng": "CCC48 Red Lancer"
+    },
+    {
+      "path": "image/1588b8410f5881ed8205f488169de23a.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/1588b8410f5881ed8205f488169de23a.jpg",
+      "jp_sha256": "eb4a20b96e1fd4e69db1f12f446274ad45e6cc10cbc64578d29bd29f020ee80a",
+      "zh_sha256": "64153807b6b2d556d7af98d44fe8da4635450052d76b84589b1738ba4447def5",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/1588b8410f5881ed8205f488169de23a.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/1588b8410f5881ed8205f488169de23a.jpg",
+      "eng": "Interviewer Akiha"
+    },
+    {
+      "path": "image/15c9c42a88fe19e534d6efd247185a89.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/15c9c42a88fe19e534d6efd247185a89.jpg",
+      "jp_sha256": "d6772cb75d1dc0ec1ee3ed907916a44d3e26ed83c5e3dee582a37ead9e120a38",
+      "zh_sha256": "948436a9905a01a9c8fad372ab290df4f6ea847bd08c89b1292aea70ee375010",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/15c9c42a88fe19e534d6efd247185a89.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/15c9c42a88fe19e534d6efd247185a89.jpg",
+      "eng": "Next update: April 1, 2 AM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nArmed Gorgon\nArt: Shimokoshi\nSee you next time!"
+    },
+    {
+      "path": "image/1730d503e06a25c252ca8928f7f7ad38.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/1730d503e06a25c252ca8928f7f7ad38.jpg",
+      "jp_sha256": "adb52811702581afc0f074776fd153ef326e2ec1693bfd051cbbb3e5fa20838d",
+      "zh_sha256": "6c970c32c150253a006e5018a413624753ec1d90972c053f0dd1dce264f741a0",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/1730d503e06a25c252ca8928f7f7ad38.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/1730d503e06a25c252ca8928f7f7ad38.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: French-Bread\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON\nRed is a pain"
+    },
+    {
+      "path": "image/197a416cda5f8458979155e291761bed.png",
+      "size": [
+        387,
+        290
+      ],
+      "original": "image/197a416cda5f8458979155e291761bed.png",
+      "jp_sha256": "76ffdc9d59cd6e76c3e5366c19e27bad2ee013cc4428af6f6d2067c157c5b88c",
+      "zh_sha256": "26e5515f882ee16666731695310df20733afb38d680bfcca0fae41dfd7dff725",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/197a416cda5f8458979155e291761bed.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/197a416cda5f8458979155e291761bed.png",
+      "eng": "Fake boobs"
+    },
+    {
+      "path": "image/1c8b96af825447319b1a10d30a368fbe.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/1c8b96af825447319b1a10d30a368fbe.jpg",
+      "jp_sha256": "bbdeb5e13300d8f01515b6e03c241ef09c95baf16097634874a1bb2a73267698",
+      "zh_sha256": "fcd9e7e0e853c10d60a5ef83829d47879a5f8feeedc1703b369bd07b292dd322",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/1c8b96af825447319b1a10d30a368fbe.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/1c8b96af825447319b1a10d30a368fbe.jpg",
+      "eng": "Back Alley Satsuki: The Twelve Palaces of Heroines\nUltimate Satsuki\nArt: Takashi Takeuchi\nModel: Otoyuki Sunatori\nThanks for watching!"
+    },
+    {
+      "path": "image/241a21a06f0fcaa2a3c34c28e3401d3e.png",
+      "size": [
+        387,
+        290
+      ],
+      "original": "image/241a21a06f0fcaa2a3c34c28e3401d3e.png",
+      "jp_sha256": "ca047bf3b0bc887ea961cfca3e24c3c17d706fbd4d5e3159c4fceb57b78d0ad0",
+      "zh_sha256": "5f99422235c41a7dc656e30eb40b2f5d3c60bc6168d463ec4bba5043a27a0693",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/241a21a06f0fcaa2a3c34c28e3401d3e.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/241a21a06f0fcaa2a3c34c28e3401d3e.png",
+      "eng": "Fake boobs"
+    },
+    {
+      "path": "image/2680bdb31daaaa81bc40ebec530b3461.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/2680bdb31daaaa81bc40ebec530b3461.jpg",
+      "jp_sha256": "0325009bfe69bde9bedd6c718758edc4718126273a1b36dafa47e688bad571d0",
+      "zh_sha256": "548847d6b9a1dd6ddecd584bc29c21e0da7750c781aaaae70170f815bfca93e2",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/2680bdb31daaaa81bc40ebec530b3461.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/2680bdb31daaaa81bc40ebec530b3461.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: ufotable\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON"
+    },
+    {
+      "path": "image/2cbe2dd6c9119fe600a750a164e245ce.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/2cbe2dd6c9119fe600a750a164e245ce.jpg",
+      "jp_sha256": "ee49ef69785f884d2324ac21c517364233c9d604c1267a01f7ca762238ff8c29",
+      "zh_sha256": "4488b6d97f475b7bde32f3d3c3eda70834f77e7047146705c5c2cdb5c92a30dd",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/2cbe2dd6c9119fe600a750a164e245ce.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/2cbe2dd6c9119fe600a750a164e245ce.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON\nRed is a pain"
+    },
+    {
+      "path": "image/330b554ea80589dd79bd45b2fd284a46.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/330b554ea80589dd79bd45b2fd284a46.jpg",
+      "jp_sha256": "d364dd64b2468cdc74d91ebb50ed015b1c882ea70d131b48c86741e3a0a4d815",
+      "zh_sha256": "ea493ace0f793cb3cab26ddfccb660bad092cfee80578c2a50e8045d3ec1a3bd",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/330b554ea80589dd79bd45b2fd284a46.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/330b554ea80589dd79bd45b2fd284a46.jpg",
+      "eng": "Next update: April 1, 1 AM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nMousney Idol AYAKA\nArt: Nakahara\nSee you next time!"
+    },
+    {
+      "path": "image/3481c166a5cdf54721d9cc16c98579fa.png",
+      "size": [
+        215,
+        106
+      ],
+      "original": "image/3481c166a5cdf54721d9cc16c98579fa.png",
+      "jp_sha256": "7cbe2eab7dfa728e355ac0ac1377d8315e6ca1598affa92294bd26fee5b2fdb4",
+      "zh_sha256": "e3ab18faa906a072201bac8e4f0ae338b5f84c71c193f470c635072711624d7a",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/3481c166a5cdf54721d9cc16c98579fa.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/3481c166a5cdf54721d9cc16c98579fa.png",
+      "eng": "Choose Fighter 4"
+    },
+    {
+      "path": "image/357db298bbfc5b7e6c4a755c43026804.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/357db298bbfc5b7e6c4a755c43026804.jpg",
+      "jp_sha256": "417d43a7222a0764f535d5f135ae17afd6823b6ca2789cfacac4f7e9b8762b9c",
+      "zh_sha256": "6c73aad69a49f8f496a54fd0fe8a9e554d933906f4fac320cdd9f7537e7f7c56",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/357db298bbfc5b7e6c4a755c43026804.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/357db298bbfc5b7e6c4a755c43026804.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript Yuichiro Higashide\nGold Heroine\nKamikaze Magical Girl Jeanne\nDesign & Art\nOtotsugu Konoe\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi"
+    },
+    {
+      "path": "image/391d0422c61111b2fde39e96feb134e5.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/391d0422c61111b2fde39e96feb134e5.jpg",
+      "jp_sha256": "bbffa7bd5b1db88342d5a62b0e1a9283fc69feba15e7c8ef9642cfcc3b0c6212",
+      "zh_sha256": "e3147b7d29fb8e59e62c22428b655c749f8125aca2811b9ed80087ff64436e5b",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/391d0422c61111b2fde39e96feb134e5.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/391d0422c61111b2fde39e96feb134e5.jpg",
+      "eng": "Episode 13\nNew Series Begins!\nShock! The Entire Back Alley Cast Is Replaced!"
+    },
+    {
+      "path": "image/40a2758dc085bcbcf97690871a2777d8.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/40a2758dc085bcbcf97690871a2777d8.jpg",
+      "jp_sha256": "a032a6b670b0859fc80ce940d53977fa1f71da4d25b333aec412b90eb7c1d335",
+      "zh_sha256": "154283ecf2cd53ad243dc609ee421aeac983e144b59924118ae8fe9ab69ed19e",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/40a2758dc085bcbcf97690871a2777d8.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/40a2758dc085bcbcf97690871a2777d8.jpg",
+      "eng": "Episode 6\nBack Alley Sweets! Caramel on Konjac?!"
+    },
+    {
+      "path": "image/42ead76435982121789645b49afaa537.png",
+      "size": [
+        1269,
+        77
+      ],
+      "original": "image/42ead76435982121789645b49afaa537.png",
+      "jp_sha256": "a6abc8a2f132d59e110a7932d9516150d1e34b16c6cf1551b0bd96047874f93e",
+      "zh_sha256": "17ada94bf5dc3fcf27b2ae81740444597fc90f702e1acb7741dd3a7fd1954c70",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/42ead76435982121789645b49afaa537.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/42ead76435982121789645b49afaa537.png",
+      "eng": "Never Give Up"
+    },
+    {
+      "path": "image/47bcf90c674cd0aede5d561fcee1b83c.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/47bcf90c674cd0aede5d561fcee1b83c.jpg",
+      "jp_sha256": "2869809391bf2c849591c68599b61d94575dfef7da77ffb3c791ec05d73cbbf9",
+      "zh_sha256": "dc74d749d3a68cf6c1ab21d01feeecaef8485f9e8dcb85f47c1138b4ad1349af",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/47bcf90c674cd0aede5d561fcee1b83c.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/47bcf90c674cd0aede5d561fcee1b83c.jpg",
+      "eng": "Red is a pain"
+    },
+    {
+      "path": "image/4af24d9c2ac45a9271e19616e5862d66.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/4af24d9c2ac45a9271e19616e5862d66.jpg",
+      "jp_sha256": "0afad75dc9052278cce7e4ec34fba5156e7eb4fa8b4aea4ae91c5a987a4ce813",
+      "zh_sha256": "b7b4aa381c86ae3fc43ba5a875f50985a0326710fcbcfc4047dfb4eb79201f07",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/4af24d9c2ac45a9271e19616e5862d66.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/4af24d9c2ac45a9271e19616e5862d66.jpg",
+      "eng": "Sickly Kid Sister Idol in Quarantine Kanata Ishizue"
+    },
+    {
+      "path": "image/516841617e13f4c56bb36d73f70bff9c.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/516841617e13f4c56bb36d73f70bff9c.jpg",
+      "jp_sha256": "286125e573c436d52252a7661bbf3e6bd9a5af14dc661fbba5a5316471a44de0",
+      "zh_sha256": "c6228beb10d7dcf8ac083099c60c581e4f8ca5914b1ac26b68618e7531876935",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/516841617e13f4c56bb36d73f70bff9c.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/516841617e13f4c56bb36d73f70bff9c.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript Kinoko Nasu\nGold Heroine\nSickly Kid Sister Idol in Quarantine Kanata Ishizue\nDesign & Art\nHirokazu Koyama\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi"
+    },
+    {
+      "path": "image/52e5287ac24a03957ad807e6effec3b7.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/52e5287ac24a03957ad807e6effec3b7.jpg",
+      "jp_sha256": "3db507940517a9bf35f2e9b48444a3ffab31ae054e9233038117b91510d4a0cf",
+      "zh_sha256": "703d9777ec17935b450a85d74b63b53085992f5becf6a2547085d4bb1f0e2fe9",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/52e5287ac24a03957ad807e6effec3b7.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/52e5287ac24a03957ad807e6effec3b7.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: French-Bread\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON\nRed is a pain"
+    },
+    {
+      "path": "image/53729e5cf0a91d996b72c60c1ce5df10.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/53729e5cf0a91d996b72c60c1ce5df10.jpg",
+      "jp_sha256": "ee3a073beaba641a15c8605ee57d2745e672cda336490dc8f925f011e94ed0b5",
+      "zh_sha256": "15756f9641141736f982f0fc0b4d2411028a892fa489d3aac638b62fe976128a",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/53729e5cf0a91d996b72c60c1ce5df10.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/53729e5cf0a91d996b72c60c1ce5df10.jpg",
+      "eng": "Satsuki Falls!"
+    },
+    {
+      "path": "image/54a167ab3b105c7f344c1d174f217b76.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/54a167ab3b105c7f344c1d174f217b76.jpg",
+      "jp_sha256": "1742a7d115006ed141dd3ead5de6a459209f43acba1f89dd2679aa0a246f8e5c",
+      "zh_sha256": "cf809d1cf783f521956610a64cb4ff838aeceda59a8e642be420b3986d058ba6",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/54a167ab3b105c7f344c1d174f217b76.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/54a167ab3b105c7f344c1d174f217b76.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript Eiichiro Mashin\nBattle: Kinoko Nasu\nGold Heroine\nRed & White Idol Sakurako Megabayashi\nDesign & Art\nTakao Aotsuki\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama"
+    },
+    {
+      "path": "image/55fdc2e0789b8ab18c7e6603620469b3.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/55fdc2e0789b8ab18c7e6603620469b3.jpg",
+      "jp_sha256": "a83704454e21ff98c86f2917c819d4c91d747fbd071d8efad15fdfa50d8338ad",
+      "zh_sha256": "859791c753442f8154f05b96b2588e8f64db79a6ced4c9f0dfc25647b044fbd9",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/55fdc2e0789b8ab18c7e6603620469b3.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/55fdc2e0789b8ab18c7e6603620469b3.jpg",
+      "eng": "Beheading Bunny Shiki Ryougi"
+    },
+    {
+      "path": "image/5b41da62da6bd04fd4b664810d0fdb83.png",
+      "size": [
+        1269,
+        77
+      ],
+      "original": "image/5b41da62da6bd04fd4b664810d0fdb83.png",
+      "jp_sha256": "36c339df5867c458d00a4a94e9cbd6e1e9ca618c9cd755fb0c9dd66f1c80b0a8",
+      "zh_sha256": "94acfaa361734dfd1bba77e28110d10592a24343550ae2036caa7fe0c42d6f30",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/5b41da62da6bd04fd4b664810d0fdb83.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/5b41da62da6bd04fd4b664810d0fdb83.png",
+      "eng": "Send Ries"
+    },
+    {
+      "path": "image/63e53fb298367172efdd79602c23ef4e.png",
+      "size": [
+        215,
+        106
+      ],
+      "original": "image/63e53fb298367172efdd79602c23ef4e.png",
+      "jp_sha256": "b014370c8094b0e44fa8e69eecba3c702c96b11d5e4e00b4a61d1468d4ee7e3c",
+      "zh_sha256": "1a47df1db1a9ff9986015e08f76a0a39de27a5fe33dc0ca27f87631b30e5087c",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/63e53fb298367172efdd79602c23ef4e.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/63e53fb298367172efdd79602c23ef4e.png",
+      "eng": "Choose Fighter 5"
+    },
+    {
+      "path": "image/6454590913362d5691cd7040670b1a18.png",
+      "size": [
+        387,
+        290
+      ],
+      "original": "image/6454590913362d5691cd7040670b1a18.png",
+      "jp_sha256": "ea8a8c7ba46aaa2c71bd3bf0862fd91e12b3274890660e3a7ec51d5eb635dca7",
+      "zh_sha256": "68ae960d6342ab5ffcc0a69fbd7b45ad05b328068967ad0dc1592ac86b2cdb46",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/6454590913362d5691cd7040670b1a18.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/6454590913362d5691cd7040670b1a18.png",
+      "eng": "Fake boobs"
+    },
+    {
+      "path": "image/645a855726c8ae67b25603a8b838d207.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/645a855726c8ae67b25603a8b838d207.jpg",
+      "jp_sha256": "a3a6aea792c08b3d69c2d58a479bfb196dd83ac53462a1fee9327402d7c36090",
+      "zh_sha256": "12a22e0845dc6cc792d730e78427219ea0bb1a9d6ad4eba19e6f4111714b3426",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/645a855726c8ae67b25603a8b838d207.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/645a855726c8ae67b25603a8b838d207.jpg",
+      "eng": "Next update: April 1, 8 AM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nIdol Emperor Red Saber\nArt: Robina\nSee you next time!"
+    },
+    {
+      "path": "image/6fcacf9c8516d599037318ce68ab97c6.png",
+      "size": [
+        1269,
+        77
+      ],
+      "original": "image/6fcacf9c8516d599037318ce68ab97c6.png",
+      "jp_sha256": "d3013e5f6edabf7ce211a70a76a26bf9731542562e250c43e38c6679658c4c1d",
+      "zh_sha256": "ead3e1062c379219faa4576b9403b0cf205349f0636b3a3ce0c47949c7cccc9d",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/6fcacf9c8516d599037318ce68ab97c6.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/6fcacf9c8516d599037318ce68ab97c6.png",
+      "eng": "Retry"
+    },
+    {
+      "path": "image/701da75d00deeae8fbf2f711b4c769d1.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/701da75d00deeae8fbf2f711b4c769d1.jpg",
+      "jp_sha256": "cb59733b5ed080d4cbd2d6bf0c0fa86ac9f8e711dc0384e71a46e791e549d06e",
+      "zh_sha256": "c16478621523dfc767957ab1cc912c7dc0b49ae4ef02ff69eebbfc1c6bc881b8",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/701da75d00deeae8fbf2f711b4c769d1.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/701da75d00deeae8fbf2f711b4c769d1.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript Eiichiro Mashin\nGold Heroine\nArmed Gorgon\nDesign & Art\nShimokoshi\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi"
+    },
+    {
+      "path": "image/70b862801c7463c4d72d3196f94146cc.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/70b862801c7463c4d72d3196f94146cc.jpg",
+      "jp_sha256": "45bef9fd7a82e540b786c6c67235157eece7b6fa407a78ca87b8bf1a7ac125e4",
+      "zh_sha256": "baaa6a6e6b32397a243d8a06281ad395f7bccfe39ea082dbd1824d2b1d9757ca",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/70b862801c7463c4d72d3196f94146cc.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/70b862801c7463c4d72d3196f94146cc.jpg",
+      "eng": "Next update: April 1, 8 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nKamikaze Magical Girl Jeanne\nArt: Ototsugu Konoe\nSee you next time!"
+    },
+    {
+      "path": "image/763e17fe628afc9c27fc2955ab63e74c.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/763e17fe628afc9c27fc2955ab63e74c.jpg",
+      "jp_sha256": "42525f84f937c19aa6eac6fbf6fa6bf10e7cb763117c0824c3ba2985a42499cf",
+      "zh_sha256": "a6154e978ca7abdc5260e784781dab317e14dc629d1bb0a2fa50814a6edf4268",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/763e17fe628afc9c27fc2955ab63e74c.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/763e17fe628afc9c27fc2955ab63e74c.jpg",
+      "eng": "Schoolgirl Idol Homura Hinooka"
+    },
+    {
+      "path": "image/783f057bc098d3946815b6d3564136cb.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/783f057bc098d3946815b6d3564136cb.jpg",
+      "jp_sha256": "b2d54b5686a3a24231d825331e2f141e2f759744fd94e9c744217d0455439c14",
+      "zh_sha256": "186e0f318e986fd95c4995dd97696bc50bd0542d4260bc02f68a3a421f723043",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/783f057bc098d3946815b6d3564136cb.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/783f057bc098d3946815b6d3564136cb.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript ACPI\nBattle: Kinoko Nasu\nGold Heroine\nUnidentified Flying Idol Aoko Aozaki\nDesign & Art\nShizuki Morii\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama"
+    },
+    {
+      "path": "image/78b9271af33bee7b3941f8ff2eb7c299.png",
+      "size": [
+        800,
+        50
+      ],
+      "original": "image/78b9271af33bee7b3941f8ff2eb7c299.png",
+      "jp_sha256": "b5ecf6d13e4e0583dc3dedc4f785936a427733e3824814a93ef3b0265251797e",
+      "zh_sha256": "7cf1c61da5cf52a82beab64547b63b9d413bd6b0728df674802de0f598662a91",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/78b9271af33bee7b3941f8ff2eb7c299.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/78b9271af33bee7b3941f8ff2eb7c299.png",
+      "eng": "Take your little games outside."
+    },
+    {
+      "path": "image/7931b2f6ccbe32a3f7235046fbe75a11.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/7931b2f6ccbe32a3f7235046fbe75a11.jpg",
+      "jp_sha256": "56e25742652d6d6f85fdb0413e321c354459b5417038f57733dd341718d0f5a8",
+      "zh_sha256": "ae84e5476fb08b5998bcb9edc58890b7c7ddcdcb7bb246916281e945d2825361",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/7931b2f6ccbe32a3f7235046fbe75a11.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/7931b2f6ccbe32a3f7235046fbe75a11.jpg",
+      "eng": "Episode 9\nSchoolgirl Pyromancer!\nThat Was Flare, Not Fire!"
+    },
+    {
+      "path": "image/7cb14c192133c082b10471aefb5b328e.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/7cb14c192133c082b10471aefb5b328e.jpg",
+      "jp_sha256": "01cd63fa6bc635501dea88e5e1d8ee80886e18b0aa1bebf374654b89a1226545",
+      "zh_sha256": "7f70feec39eda9ba5a4d4a7c3b9f18d9714381f56b4ecedccc470162f823eb98",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/7cb14c192133c082b10471aefb5b328e.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/7cb14c192133c082b10471aefb5b328e.jpg",
+      "eng": "Bring it on!! / Thump! Thump! Thump! / BA-AAAM! / BOOOING!"
+    },
+    {
+      "path": "image/7df56e8de8caa8614196a28df1ab2130.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/7df56e8de8caa8614196a28df1ab2130.jpg",
+      "jp_sha256": "5f566756e3a7c4ee440287619b192f2b8b659524a9d5707187abe4d7d3993f14",
+      "zh_sha256": "764d1dac917d83b514d8abc71d596b4452d59403f69b18d8cd7660aeef0150f7",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/7df56e8de8caa8614196a28df1ab2130.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/7df56e8de8caa8614196a28df1ab2130.jpg",
+      "eng": "Mousney Idol AYAKA"
+    },
+    {
+      "path": "image/7dff8787b5c612ca722944f1e98690b3.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/7dff8787b5c612ca722944f1e98690b3.jpg",
+      "jp_sha256": "bc0599aabaeb7a0c11494e9e113195bc5a39d735ba1d0eb1034ffe196fdcd1f9",
+      "zh_sha256": "f1a81b19b615544919bd15346e6281bf6c52865474b68b2666fb638a8270d292",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/7dff8787b5c612ca722944f1e98690b3.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/7dff8787b5c612ca722944f1e98690b3.jpg",
+      "eng": "Episode 3\nImperator...?\nRed or White? Make Up Your Mind!"
+    },
+    {
+      "path": "image/7ee00819ec545ee67f5887df30a68c9b.png",
+      "size": [
+        387,
+        290
+      ],
+      "original": "image/7ee00819ec545ee67f5887df30a68c9b.png",
+      "jp_sha256": "1042046e86c33db1371e0a17b1e1bfcb275978f32752d74544f5fff93e084b34",
+      "zh_sha256": "509bacd6d1f62bed39e27042e2a88510ecf336ed1d2b1ca4d42fcf67bbfcb96a",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/7ee00819ec545ee67f5887df30a68c9b.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/7ee00819ec545ee67f5887df30a68c9b.png",
+      "eng": "Fake boobs"
+    },
+    {
+      "path": "image/7f2afb6454b068eb06b6f9ee803165b5.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/7f2afb6454b068eb06b6f9ee803165b5.jpg",
+      "jp_sha256": "7d5222c61138d5942ed3cca19f636cea6b33e962bc2e5ab82038543d111ae131",
+      "zh_sha256": "7eb591ba064c5ffd0b64c2d0b8fecf9aae4988a11c80533b8dc3db9bc3726095",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/7f2afb6454b068eb06b6f9ee803165b5.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/7f2afb6454b068eb06b6f9ee803165b5.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON"
+    },
+    {
+      "path": "image/8550bf42f1facf086a1d9878a0fe95b2.png",
+      "size": [
+        1269,
+        77
+      ],
+      "original": "image/8550bf42f1facf086a1d9878a0fe95b2.png",
+      "jp_sha256": "c1645911af06b824ed05b7a5f049b7b0c097d85cd2d082dc49cb5ed86d4d8576",
+      "zh_sha256": "a553861ab6156b82aabb32eb2040ec392c4c66ef1d83b67f9a7abc1d91713cb1",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/8550bf42f1facf086a1d9878a0fe95b2.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/8550bf42f1facf086a1d9878a0fe95b2.png",
+      "eng": "Send Satsuki"
+    },
+    {
+      "path": "image/85e612c6e35f169900acb757b01096f9.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/85e612c6e35f169900acb757b01096f9.jpg",
+      "jp_sha256": "30a9eca851cd957a27707667d6fb853334bcbf8d20fa12acbdaeba0d61736bf0",
+      "zh_sha256": "ec99e801a166bd249baaa3bfc6dc99997d18e266d4ba69419e0f497ab131d49b",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/85e612c6e35f169900acb757b01096f9.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/85e612c6e35f169900acb757b01096f9.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: Marvelous AQL\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON"
+    },
+    {
+      "path": "image/8682f0c321d5c0148d494e7ad355a609.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/8682f0c321d5c0148d494e7ad355a609.jpg",
+      "jp_sha256": "b60aad356efa9e1175b04add3b6fbc2ea0e96e540e471ab33a0efea081dc1e6e",
+      "zh_sha256": "2932c0007ab899509d291984fd4fea838e601ec82909468e57e6339ec5956c8e",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/8682f0c321d5c0148d494e7ad355a609.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/8682f0c321d5c0148d494e7ad355a609.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON"
+    },
+    {
+      "path": "image/86f42a9a6479883b317b0261d30eb987.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/86f42a9a6479883b317b0261d30eb987.jpg",
+      "jp_sha256": "a4804b73e35ac76e6516ee973439f723593bdb6d9d063af8f61e5a0c3dc18eb0",
+      "zh_sha256": "72582fd5a07632087e2eb953bf1ae76edb1de5ee4db528f1e49736200024f9cb",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/86f42a9a6479883b317b0261d30eb987.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/86f42a9a6479883b317b0261d30eb987.jpg",
+      "eng": "GAME OVER / Gah-meh OH-beh-rah!"
+    },
+    {
+      "path": "image/8a89421f8d52041551978ef63e11861d.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/8a89421f8d52041551978ef63e11861d.jpg",
+      "jp_sha256": "b36f01519472a4a43368702e3fcaee8a0fb604770c97a47266480884696979b0",
+      "zh_sha256": "dd405dd1ecd6581dc452219f1eb6d2fb31f79f9c9d61aea0cf04175bb5b6df5e",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/8a89421f8d52041551978ef63e11861d.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/8a89421f8d52041551978ef63e11861d.jpg",
+      "eng": "Red is a pain"
+    },
+    {
+      "path": "image/8a963c48ce21988500489d84d5beed91.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/8a963c48ce21988500489d84d5beed91.jpg",
+      "jp_sha256": "69b70e9d5e30ae9ae2ef1b35b6fe5fb8a1c191aa2fccc9b6580da1469391ca47",
+      "zh_sha256": "995f9b6b1f5103b6e0ecaafa29c9cd02504b1214ad4a4557e8daaa909683fc3a",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/8a963c48ce21988500489d84d5beed91.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/8a963c48ce21988500489d84d5beed91.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript Keikenchi\nBattle: Kinoko Nasu\nGold Heroine\nIdol Emperor Red Saber\nDesign & Art\nRobina\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama"
+    },
+    {
+      "path": "image/8ddced72a0a6576242a80d0a0f68ba00.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/8ddced72a0a6576242a80d0a0f68ba00.jpg",
+      "jp_sha256": "8a34f50a2069bc24f2e2c0b49d67135965fdae75dd301f0cd39976fcaa2f9b01",
+      "zh_sha256": "07dc77f5acf8a217ea34e4fe22746e216d013efbd89c218cc776639b2f3812db",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/8ddced72a0a6576242a80d0a0f68ba00.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/8ddced72a0a6576242a80d0a0f68ba00.jpg",
+      "eng": "Back Alley Satsuki: The Twelve Palaces of Heroines\nNext Episode"
+    },
+    {
+      "path": "image/8e80f390545224adcb444b348649b37d.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/8e80f390545224adcb444b348649b37d.jpg",
+      "jp_sha256": "2679e767963e2cf1003e3b66215a63eb3f7eab1ffa1b415126fb554d8be9dd37",
+      "zh_sha256": "17a47c07c6d02ac34182f762cf42dbec53c49d816aa02deeada577d8d7203f74",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/8e80f390545224adcb444b348649b37d.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/8e80f390545224adcb444b348649b37d.jpg",
+      "eng": "Episode 4\nCut! It's Just a Head Coming Off!"
+    },
+    {
+      "path": "image/8e995a399240f296a45ecdf4337bbb51.png",
+      "size": [
+        215,
+        106
+      ],
+      "original": "image/8e995a399240f296a45ecdf4337bbb51.png",
+      "jp_sha256": "110d2cb91e639422ad7be5dd06e3a34afff38db0a831c09501d3ae543caf1917",
+      "zh_sha256": "affc17a0b0dc6c065e8b163bf72cca2712b8b9ac315fbf3e1e29497765c572c1",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/8e995a399240f296a45ecdf4337bbb51.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/8e995a399240f296a45ecdf4337bbb51.png",
+      "eng": "Choose Fighter 2"
+    },
+    {
+      "path": "image/8f2b11e596921c09a63b6c9d1ac225a9.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/8f2b11e596921c09a63b6c9d1ac225a9.jpg",
+      "jp_sha256": "09fc411e50e613fa234a78404d1abf0385cdc569ee5bd49dd3f6f666ccb19de8",
+      "zh_sha256": "2b388e4203bec130597ea84cd325924b5877276eb3c2370992221126bcf96b43",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/8f2b11e596921c09a63b6c9d1ac225a9.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/8f2b11e596921c09a63b6c9d1ac225a9.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript Meteo Hoshizora\nGold Heroine\nSchoolgirl Idol Homura Hinooka\nDesign & Art\nBUNBUN\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi"
+    },
+    {
+      "path": "image/92a9311d60484021657e7851a61989fc.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/92a9311d60484021657e7851a61989fc.jpg",
+      "jp_sha256": "3fd4ac9063d54335da7acaa85538fdcba37167b3eeab2de89d7bb3fdb24f87bd",
+      "zh_sha256": "c0352b825c8c98c63d025efe3948500403d206cca0d0df33e4268ce929cd64ec",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/92a9311d60484021657e7851a61989fc.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/92a9311d60484021657e7851a61989fc.jpg",
+      "eng": "Episode 12\nLicense to Kill!\nSatsuki Dies by Diploma!"
+    },
+    {
+      "path": "image/94244bd77ff702300d32974ea1055a26.png",
+      "size": [
+        1269,
+        77
+      ],
+      "original": "image/94244bd77ff702300d32974ea1055a26.png",
+      "jp_sha256": "8a4467b0a8f146ff86e44d931f3b1e399688e9475fa8a601f2c023886b26a654",
+      "zh_sha256": "12848da7f21aa71fa3c2c804771e2a84a9aac57c3f9b2a0c20268eab074e87a2",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/94244bd77ff702300d32974ea1055a26.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/94244bd77ff702300d32974ea1055a26.png",
+      "eng": "Send Ciel"
+    },
+    {
+      "path": "image/95247846cf7e91341d02c8a2c06b2ebb.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/95247846cf7e91341d02c8a2c06b2ebb.jpg",
+      "jp_sha256": "187e2b293bff7eb4937301090269a016136f57c5f0b0d8a422228a1355b71fc1",
+      "zh_sha256": "6e2ff1788e94e916d576e1518d3dcb75ac0adfe34319520853d33b256a73b34c",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/95247846cf7e91341d02c8a2c06b2ebb.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/95247846cf7e91341d02c8a2c06b2ebb.jpg",
+      "eng": "Ciel covers her eyes. BANG! Ciel: My eyes! My eyes! Aah! My eyes! Urk! My eyes!"
+    },
+    {
+      "path": "image/989ef2a0922c87f6697e462074ab20c0.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/989ef2a0922c87f6697e462074ab20c0.jpg",
+      "jp_sha256": "f92d5fbba259824dd6a27bec221f1fe97095a0538f651b161ec82b6cbc72ed98",
+      "zh_sha256": "4d2328de60d07a23b1ad01e96976c0fdb1d7a85c01658501cc22301dedce3f34",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/989ef2a0922c87f6697e462074ab20c0.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/989ef2a0922c87f6697e462074ab20c0.jpg",
+      "eng": "Next update: April 1, 3 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nFluffy Idol Fluffcueid\nArt: B-suke\nSee you next time!"
+    },
+    {
+      "path": "image/9c10738b870f0272adb1684a445f2746.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/9c10738b870f0272adb1684a445f2746.jpg",
+      "jp_sha256": "888d1c5c49a57ad685a1ea96faec5d8861a9b0b5c13849a50428294c53d8ca38",
+      "zh_sha256": "cd7ca910320a9dd849de1017462906a1ff235fc89b6a90ebc49deb9ef29a1e61",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/9c10738b870f0272adb1684a445f2746.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/9c10738b870f0272adb1684a445f2746.jpg",
+      "eng": "Episode 13\nFarewell, Satsuki!\nBronze Forever!"
+    },
+    {
+      "path": "image/9c6b50f755e3209b0f0a10fa4342794a.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/9c6b50f755e3209b0f0a10fa4342794a.jpg",
+      "jp_sha256": "131bf7f0e936bf770729af4fd2e19e42a341c3f45d12d821527cdb6826e1599e",
+      "zh_sha256": "6c29dd2a2c83f70607a4ba8cba977bee17a4ed6b42baf6ab16d4b8d1953f68b8",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/9c6b50f755e3209b0f0a10fa4342794a.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/9c6b50f755e3209b0f0a10fa4342794a.jpg",
+      "eng": "I've only just begun to climb this endless hill of heroines..."
+    },
+    {
+      "path": "image/9d3fa79d272ae290b4b9e6188062db7b.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/9d3fa79d272ae290b4b9e6188062db7b.jpg",
+      "jp_sha256": "5ef9358d7e8de301268e771fdcb82e7cc9ea955f56d6104bbfa360299f09e485",
+      "zh_sha256": "5af81dd569d3207d33f2a89fb9fb8ed16bf534d89f20314f21656fb76681711e",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/9d3fa79d272ae290b4b9e6188062db7b.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/9d3fa79d272ae290b4b9e6188062db7b.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript Kinoko Nasu\nGold Heroine\nCCC48 Red Lancer (Center)\nDesign & Art\nWada Arco\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama"
+    },
+    {
+      "path": "image/9eab79c9e2977fa051814e4f60aaa0f0.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/9eab79c9e2977fa051814e4f60aaa0f0.jpg",
+      "jp_sha256": "407728953119e4309be48ed1b6f281c37c167c828355494dcdb83e17f81160a5",
+      "zh_sha256": "2c952b42266852df15013b666319798ef74461e15926144ab40238730771c178",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/9eab79c9e2977fa051814e4f60aaa0f0.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/9eab79c9e2977fa051814e4f60aaa0f0.jpg",
+      "eng": "Episode 4\nA True Gold Heroine!\nPeerless Swordplay! Fear the Critical Hit!"
+    },
+    {
+      "path": "image/a0f589b6230ca14f6967689230041cec.png",
+      "size": [
+        387,
+        290
+      ],
+      "original": "image/a0f589b6230ca14f6967689230041cec.png",
+      "jp_sha256": "7a45326348c113694144e46151d62dc5def1fe8b1dd858f0e14823b0b755d119",
+      "zh_sha256": "b25f2ef31bec13808b46f2f2df5bbf30b7a80f4da416cb13d82d320ea276ebfe",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/a0f589b6230ca14f6967689230041cec.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/a0f589b6230ca14f6967689230041cec.png",
+      "eng": "Fake boobs"
+    },
+    {
+      "path": "image/a1163278fe95b063a2d175ace62bff96.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/a1163278fe95b063a2d175ace62bff96.jpg",
+      "jp_sha256": "8d191a5e58f8db4cfb5ef6500d45bf0ac81628c5c14d5268baac86f39b4a378f",
+      "zh_sha256": "7938d00fe929a1d10121d9352a2641e176573a001b711a07d8effcc118531e03",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/a1163278fe95b063a2d175ace62bff96.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/a1163278fe95b063a2d175ace62bff96.jpg",
+      "eng": "Episode 8\nA Tragedy of Heaven, Void and Blood"
+    },
+    {
+      "path": "image/a1f8474bf65fcfce88059b728ac89590.png",
+      "size": [
+        360,
+        270
+      ],
+      "original": "image/a1f8474bf65fcfce88059b728ac89590.png",
+      "jp_sha256": "17719a0f8e1b192854b49335e4bacc8f8e38ae1440320f9c54895e9ac61f3ca1",
+      "zh_sha256": "249a0442940452626794651d92d858d638c70f72b1e83e66baf221e7fa8277a8",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/a1f8474bf65fcfce88059b728ac89590.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/a1f8474bf65fcfce88059b728ac89590.png",
+      "eng": "Serves you right! LOL"
+    },
+    {
+      "path": "image/a221b7ccbb28da4c0446a57f4895a0b2.png",
+      "size": [
+        800,
+        50
+      ],
+      "original": "image/a221b7ccbb28da4c0446a57f4895a0b2.png",
+      "jp_sha256": "333238b22663af37c630e40121a9a7de509e8b90e5a18eafcc653cb25a3bcc47",
+      "zh_sha256": "1eb1096c6fb5d4442959a26d6a89d8373cdaefb760c1ca7afa7c78400ec5d54f",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/a221b7ccbb28da4c0446a57f4895a0b2.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/a221b7ccbb28da4c0446a57f4895a0b2.png",
+      "eng": "Drop dead. Drop dead. Drop dead."
+    },
+    {
+      "path": "image/a5d5287c481586e8ebfe2343885e3dbb.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/a5d5287c481586e8ebfe2343885e3dbb.jpg",
+      "jp_sha256": "9c16b2ad459ad94ed0c21ee548f90c3460b5610ab947c12ff270c20d2672e969",
+      "zh_sha256": "293003ed72d8d1c5481e7e0254c8c6d3030788e47bfcab45b0bd4e6d226dde9f",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/a5d5287c481586e8ebfe2343885e3dbb.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/a5d5287c481586e8ebfe2343885e3dbb.jpg",
+      "eng": "Fluffy Idol Fluffcueid"
+    },
+    {
+      "path": "image/a62ddba556118bf1685f77d9e66ec891.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/a62ddba556118bf1685f77d9e66ec891.jpg",
+      "jp_sha256": "719ad6a9aecd81816dc3cab63c30df3e2176f107545d62450150fc3bc793e9fb",
+      "zh_sha256": "9662a27a1292fb12d44d3de46cb0a9228d7f2a24a8c3a7602063ca20ef5e9821",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/a62ddba556118bf1685f77d9e66ec891.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/a62ddba556118bf1685f77d9e66ec891.jpg",
+      "eng": "Episode 10\nThese Seeds Are Tomorrow’s Hope! Tomorrow Matters More!"
+    },
+    {
+      "path": "image/a76b0e1c7878f9e2698bb35202e47779.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/a76b0e1c7878f9e2698bb35202e47779.jpg",
+      "jp_sha256": "cf4d8bca2f3e2627fcacf455726510b7346c7e1cd102f2478b2da45066e3fc80",
+      "zh_sha256": "f0fde23057aa7630eb70bde3bf9e19d6e50bef72eca41222eeaab25bf749aabf",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/a76b0e1c7878f9e2698bb35202e47779.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/a76b0e1c7878f9e2698bb35202e47779.jpg",
+      "eng": "Next update: April 1, 1 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nSickly Kid Sister Idol in Quarantine Kanata Ishizue\nArt: Hirokazu Koyama\nSee you next time!"
+    },
+    {
+      "path": "image/a789c809a14fe28b9d03d3b5ade7402c.png",
+      "size": [
+        1269,
+        77
+      ],
+      "original": "image/a789c809a14fe28b9d03d3b5ade7402c.png",
+      "jp_sha256": "3698d27b6403db3b92b73f5ae87587bc84f230503ce7597a937ed8606b292080",
+      "zh_sha256": "84fb1976bb0005267d1fa932d525a7c935962b8d6315e1297dbc1bff4d8d8290",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/a789c809a14fe28b9d03d3b5ade7402c.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/a789c809a14fe28b9d03d3b5ade7402c.png",
+      "eng": "Start"
+    },
+    {
+      "path": "image/ab26e035bb9677dfd033be220025e774.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/ab26e035bb9677dfd033be220025e774.jpg",
+      "jp_sha256": "0aaf4be114aba6d901eb8e31b2353f848e045a6abd0c14e58dc06e33868194ca",
+      "zh_sha256": "25aed7424cdc642fe63a0b2aad9cd9816216e8812b4d691a20d2a981245bb182",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/ab26e035bb9677dfd033be220025e774.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/ab26e035bb9677dfd033be220025e774.jpg",
+      "eng": "Kamikaze Magical Girl Jeanne"
+    },
+    {
+      "path": "image/adb555683957535c344544fe8e391c44.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/adb555683957535c344544fe8e391c44.jpg",
+      "jp_sha256": "d8e28bf7350aeb1c5159f13a7bc412a7e5cd1d7cf39760d5841001198fbfb0fc",
+      "zh_sha256": "0f07f00589e90ee0a7a3683e7301c240e1bf395e73994e782f123bfe99371c6e",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/adb555683957535c344544fe8e391c44.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/adb555683957535c344544fe8e391c44.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: Lerche\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON"
+    },
+    {
+      "path": "image/ae484e31db84d0c33ca46b8e257a5ce1.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/ae484e31db84d0c33ca46b8e257a5ce1.jpg",
+      "jp_sha256": "56d20487aa7038aefeb95c0427294168dfd1b1fbd52c79c8de485558f9187c59",
+      "zh_sha256": "f82ff403624554855ba7f8ff35f0984a3f3f89b53c37f33d5a1aac70eb3cb4a7",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/ae484e31db84d0c33ca46b8e257a5ce1.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/ae484e31db84d0c33ca46b8e257a5ce1.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: Marvelous AQL\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON"
+    },
+    {
+      "path": "image/b38ed9dbb69f9e9e12914e901705b5ba.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/b38ed9dbb69f9e9e12914e901705b5ba.jpg",
+      "jp_sha256": "063ffb1aee2d981cc76850e0885fde90df1ad8aa2a93b64c3458da490207b253",
+      "zh_sha256": "3f06f06d5ebb3580e64b6afbccc3cf17f1207660d00fbf9947e2ced024034de7",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/b38ed9dbb69f9e9e12914e901705b5ba.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/b38ed9dbb69f9e9e12914e901705b5ba.jpg",
+      "eng": "Ultimate Satsuki"
+    },
+    {
+      "path": "image/b55c8de70992c5f04f944422ff7a60d1.png",
+      "size": [
+        1269,
+        77
+      ],
+      "original": "image/b55c8de70992c5f04f944422ff7a60d1.png",
+      "jp_sha256": "4adee1f35b75b999c3fb889faa637b9751b0b7b88cdca09a2e7fcc15167b1ea4",
+      "zh_sha256": "961183fd6a1f4125b3546791870cfe2bec3700e71c216f8b760d681332cd1358",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/b55c8de70992c5f04f944422ff7a60d1.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/b55c8de70992c5f04f944422ff7a60d1.png",
+      "eng": "Send Heroine X"
+    },
+    {
+      "path": "image/b74b525f24636542aba10e408a61ce21.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/b74b525f24636542aba10e408a61ce21.jpg",
+      "jp_sha256": "2504e26c15deb299c334fd82d9c3bcaef39ecb9949689a4f27a43dce9b68fbfc",
+      "zh_sha256": "1e5c56ab6d86b137252110eb2538b05d35ac52a2e80f5067d889f523c1eddb03",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/b74b525f24636542aba10e408a61ce21.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/b74b525f24636542aba10e408a61ce21.jpg",
+      "eng": "Food is calories!"
+    },
+    {
+      "path": "image/b89f3a2870eb99765c6b1ef9cb6b531f.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/b89f3a2870eb99765c6b1ef9cb6b531f.jpg",
+      "jp_sha256": "309c82a0fa6770430acbaf433078cac955b112766e7ae61a28a7ebb13b8b2f23",
+      "zh_sha256": "1fcd14fd8387b0aed2dadbbdc6cb8cdbbe6ad57357f0ab18d6e7b6456fceebce",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/b89f3a2870eb99765c6b1ef9cb6b531f.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/b89f3a2870eb99765c6b1ef9cb6b531f.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript Keikenchi\nGold Heroine\nInterviewer Akiha\nDesign & Art\nBLACK\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama"
+    },
+    {
+      "path": "image/b99a40307737de5dad49dc52b661baec.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/b99a40307737de5dad49dc52b661baec.jpg",
+      "jp_sha256": "61c55a8a0865231b95a2de4ab13f966982649899614437defa9bbdac5031fae6",
+      "zh_sha256": "dbabc0db58a895b0519d40558220c3a08a4f5fd5ef67a1b754a72558e103bcab",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/b99a40307737de5dad49dc52b661baec.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/b99a40307737de5dad49dc52b661baec.jpg",
+      "eng": "Episode 5\nAn Assassin from CCC!\nSupersonic Bloodbath!"
+    },
+    {
+      "path": "image/bb862e5a007f187053d11da30016e7eb.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/bb862e5a007f187053d11da30016e7eb.jpg",
+      "jp_sha256": "996ca3dc6a7d9c52c722124d96a6cc4cab08d804284787a2314072f6b3b7585c",
+      "zh_sha256": "f55c37b9fe0b73e8d7565cc2b6a67b670db9c6f918513b7c66a9dd10f4017017",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/bb862e5a007f187053d11da30016e7eb.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/bb862e5a007f187053d11da30016e7eb.jpg",
+      "eng": "Episode 2\nForever Blue (in the Face)"
+    },
+    {
+      "path": "image/bbe0c4f7a1dfd690e1b1452105ef2ba8.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/bbe0c4f7a1dfd690e1b1452105ef2ba8.jpg",
+      "jp_sha256": "58fc745b10f7429a6cecffbec7574248552c625afb9aa090e17b477592a8c9d2",
+      "zh_sha256": "7a35239692e8c31ed04eb6b548002335f81c1d7ae7e2f7fab76dfa34ea76ce15",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/bbe0c4f7a1dfd690e1b1452105ef2ba8.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/bbe0c4f7a1dfd690e1b1452105ef2ba8.jpg",
+      "eng": "Next update: April 1, 10 AM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nCCC48 Red Lancer\nArt: Wada Arco\nSee you next time!"
+    },
+    {
+      "path": "image/c1b279dc12fe1084f58aec574c3c719c.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/c1b279dc12fe1084f58aec574c3c719c.jpg",
+      "jp_sha256": "4c30f09933c90f85614934e2e01e9e7d01a481c4bd72fd42784ce383c2bae2bf",
+      "zh_sha256": "275ecb1068f19c406ff64b88b95a63266062c5d41633cb4083e9024e7d3f77de",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/c1b279dc12fe1084f58aec574c3c719c.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/c1b279dc12fe1084f58aec574c3c719c.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript ACPI\nGold Heroine\nFluffy Idol Fluffcueid\nDesign & Art\nB-suke\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi"
+    },
+    {
+      "path": "image/c5243d2245ee9c8e57f8e8b04766119c.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/c5243d2245ee9c8e57f8e8b04766119c.jpg",
+      "jp_sha256": "73e3eba3773c8e798946fe286e62586ce05a164303109174e063ec6344bbbab5",
+      "zh_sha256": "2f69ddfb083f2696bdf998d7c2af0036fed85b25a657e31915b6466be0ebc5f5",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/c5243d2245ee9c8e57f8e8b04766119c.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/c5243d2245ee9c8e57f8e8b04766119c.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON\nRed is a pain"
+    },
+    {
+      "path": "image/c552d734f691f2e76c64f9459b1011a8.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/c552d734f691f2e76c64f9459b1011a8.jpg",
+      "jp_sha256": "e7e534d76a671ff204c594a3b908640d5e4bbc5458c9ffbde11c12961e4de090",
+      "zh_sha256": "7df446abbad75e88c058e07965440d5fab928ea43b628b7ef84a4dca0239a486",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/c552d734f691f2e76c64f9459b1011a8.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/c552d734f691f2e76c64f9459b1011a8.jpg",
+      "eng": "Episode 7\nBeams or Fists?"
+    },
+    {
+      "path": "image/c7664dfd66adae525ffd67d60d19a6f9.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/c7664dfd66adae525ffd67d60d19a6f9.jpg",
+      "jp_sha256": "b3398f37cbd6770ed60b29d8dc139f90d9c9e46dc6755677e06e58ff0cc8e3d6",
+      "zh_sha256": "329aab6eccf44e44af3c5c088024d0f10a5b92a43d6660ff71d604b1097be621",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/c7664dfd66adae525ffd67d60d19a6f9.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/c7664dfd66adae525ffd67d60d19a6f9.jpg",
+      "eng": "Tap! Swipe! Tap! Flick! Tap! Flick! Swipe! Clack! / Flick! Tap! Flick! Tap! Swipe! / ..."
+    },
+    {
+      "path": "image/c767707195967f3096302a6c9bb77760.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/c767707195967f3096302a6c9bb77760.jpg",
+      "jp_sha256": "6e5c0708d637b1f8558ca37d6c40ec4d3d740984e2b9bf1b1c4f30339948a9d4",
+      "zh_sha256": "cb4f5a47256e2a2ff55adaff6f7f9500c96ab73db679d7f4ba1d63e264377821",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/c767707195967f3096302a6c9bb77760.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/c767707195967f3096302a6c9bb77760.jpg",
+      "eng": "Next update: April 1, 6 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nSchoolgirl Idol Homura Hinooka\nArt: BUNBUN\nSee you next time!"
+    },
+    {
+      "path": "image/c89296b501df010fe0e7e8d664514dd1.png",
+      "size": [
+        215,
+        106
+      ],
+      "original": "image/c89296b501df010fe0e7e8d664514dd1.png",
+      "jp_sha256": "bc62bb97d21e679d5cc13df9f0c0572082efa6e387235858ecd4cf025d86656d",
+      "zh_sha256": "60512c83e62b29316e209c0b4b530ae3e00614a944b4b8834e79e05b3cb94eb2",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/c89296b501df010fe0e7e8d664514dd1.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/c89296b501df010fe0e7e8d664514dd1.png",
+      "eng": "Choose Fighter 3"
+    },
+    {
+      "path": "image/c9e25c164e0db749b55a0afedde5844b.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/c9e25c164e0db749b55a0afedde5844b.jpg",
+      "jp_sha256": "70e7afe4e94961dd64b00ae09f9eb44c53e2026a5be7ea5de7ea1deac55ac855",
+      "zh_sha256": "f9e00610f726059a351770bc4d70e1026e9fb09730e9817a0e19ce7651aa0556",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/c9e25c164e0db749b55a0afedde5844b.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/c9e25c164e0db749b55a0afedde5844b.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON"
+    },
+    {
+      "path": "image/cd63edffdc66b45636f08378173e49cc.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/cd63edffdc66b45636f08378173e49cc.jpg",
+      "jp_sha256": "f0150b2c2fcd145939340860bb455657bd8ce88f4c7dd4eed27d7cd672899e98",
+      "zh_sha256": "04fbfad0ce473451d9581ceef0df3c383ee202e94f21d9e28cee111e3a1cff4b",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/cd63edffdc66b45636f08378173e49cc.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/cd63edffdc66b45636f08378173e49cc.jpg",
+      "eng": "Next update: April 1, 2 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nUnidentified Flying Idol Aoko Aozaki\nArt: Shizuki Morii\nSee you next time!"
+    },
+    {
+      "path": "image/cdf21d3d360dd9532274417dd011f382.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/cdf21d3d360dd9532274417dd011f382.jpg",
+      "jp_sha256": "7d3e440511d4291c0f70e5b1a55473d7639a97dbc211fe8975c11a37f6d958c4",
+      "zh_sha256": "2b2fae9ae64a0ce7ca846c0fc0560149f6cac55efeb056c4a87fe438eaecebf8",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/cdf21d3d360dd9532274417dd011f382.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/cdf21d3d360dd9532274417dd011f382.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON"
+    },
+    {
+      "path": "image/ced8b4053508e655508c35e32eba8380.png",
+      "size": [
+        1269,
+        77
+      ],
+      "original": "image/ced8b4053508e655508c35e32eba8380.png",
+      "jp_sha256": "53ed11c1a5f2f10dac49aa70f78398119812e7d0ca20e300b935d9f6b7d7d156",
+      "zh_sha256": "d497f5450a0c9977505f8934af8c081210a3a53a85e664809ff0341a154fb7b4",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/ced8b4053508e655508c35e32eba8380.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/ced8b4053508e655508c35e32eba8380.png",
+      "eng": "Continue"
+    },
+    {
+      "path": "image/cffb858007fc3776d6fe9799e9275f33.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/cffb858007fc3776d6fe9799e9275f33.jpg",
+      "jp_sha256": "a2fa5748cc996813f18cf9c7c8a08759aea8072082e3640e17b73c6cef46f5aa",
+      "zh_sha256": "600d5f4bafdcba6ceba3487684b66acae6264188778448b30ab403f0f5f43f4b",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/cffb858007fc3776d6fe9799e9275f33.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/cffb858007fc3776d6fe9799e9275f33.jpg",
+      "eng": "Month / Day / On Duty"
+    },
+    {
+      "path": "image/d002fc8bf54c29f9369610198ad0d230.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/d002fc8bf54c29f9369610198ad0d230.jpg",
+      "jp_sha256": "6b9af2469edc8762dd63693a54466f70cec20bb450ceb2069ebccf33341a3b9a",
+      "zh_sha256": "1a16320b43d6386c98416baba856b5ba867962b1ac09cbbe1fd65b75e72af97e",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/d002fc8bf54c29f9369610198ad0d230.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/d002fc8bf54c29f9369610198ad0d230.jpg",
+      "eng": "Idol Emperor Red Saber"
+    },
+    {
+      "path": "image/d10b4d2ab8d5438a33cd4a5d6cdaa7b3.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/d10b4d2ab8d5438a33cd4a5d6cdaa7b3.jpg",
+      "jp_sha256": "2914e3762d6cb21b66f11f1e596381c819087a34614c90e086f7bb4d79c8b6fd",
+      "zh_sha256": "2d6d6660d7f190f6b3d564ec41ebb3d5fa69541e038fcc4441e70014bbf649d8",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/d10b4d2ab8d5438a33cd4a5d6cdaa7b3.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/d10b4d2ab8d5438a33cd4a5d6cdaa7b3.jpg",
+      "eng": "Series & Supervision: Kinoko Nasu\nScript Eiichiro Mashin\nBattle: Kinoko Nasu\nGold Heroine\nMousney Idol AYAKA\nDesign & Art\nNakahara\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama"
+    },
+    {
+      "path": "image/e104c15b046527d09912eea4c62c688f.png",
+      "size": [
+        215,
+        106
+      ],
+      "original": "image/e104c15b046527d09912eea4c62c688f.png",
+      "jp_sha256": "a414b7ba929da6de86ca1bb8ed2cab1dc93c02bd172c78ec213b04bb9e4c0a18",
+      "zh_sha256": "415a70d435108ad12540d38805c77a1c434f8e61761361231f6d9705866529c3",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/e104c15b046527d09912eea4c62c688f.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/e104c15b046527d09912eea4c62c688f.png",
+      "eng": "Choose Fighter 1"
+    },
+    {
+      "path": "image/e111be291ada21ef0f6adf072d867348.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/e111be291ada21ef0f6adf072d867348.jpg",
+      "jp_sha256": "0c6d80650715882dd69ea72ae3cadd8b99cd025e96025417ccffd7d5d5c08a73",
+      "zh_sha256": "91fe6c4dfb498bd1231bd0c99ee26e5920b6640a5f0b2a76e1598c8268e9e7bb",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/e111be291ada21ef0f6adf072d867348.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/e111be291ada21ef0f6adf072d867348.jpg",
+      "eng": "Back Alley Satsuki: The Twelve Palaces of Heroines"
+    },
+    {
+      "path": "image/e285d49a532d183037318211a751fa68.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/e285d49a532d183037318211a751fa68.jpg",
+      "jp_sha256": "416952ba75d6d00e8d9ecf1573e3b20bbfb658ca4fe5b1a6fb28fdf5cbd7485b",
+      "zh_sha256": "1646d11aaafcb8accf4ab812c8c7ff616ef74f37e65130361aec29d8e36f9bf6",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/e285d49a532d183037318211a751fa68.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/e285d49a532d183037318211a751fa68.jpg",
+      "eng": "Red is a pain"
+    },
+    {
+      "path": "image/e4466dfdfd9a32fa2e845a876de303c0.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/e4466dfdfd9a32fa2e845a876de303c0.jpg",
+      "jp_sha256": "c6027f15b6544b4877faf347228c2ef05fca425a3039e6ef364560eb01de861e",
+      "zh_sha256": "86d5f06cb8480b8d2fd84cd6ee3fee5d74ce5300c2ec1328e52202e0502efc7f",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/e4466dfdfd9a32fa2e845a876de303c0.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/e4466dfdfd9a32fa2e845a876de303c0.jpg",
+      "eng": "Unidentified Flying Idol Aoko Aozaki"
+    },
+    {
+      "path": "image/e5678fb636e96270afd5711e81a478d3.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/e5678fb636e96270afd5711e81a478d3.jpg",
+      "jp_sha256": "06d060baad77b5dce9bad6edeb750b01d1cc998c3694c33e6b14668c0c4bc0d8",
+      "zh_sha256": "d5dc21eadac5998f43bd22e79d337091065b96502a6d0c2e8ebd9b165ebd5b61",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/e5678fb636e96270afd5711e81a478d3.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/e5678fb636e96270afd5711e81a478d3.jpg",
+      "eng": "Interviews"
+    },
+    {
+      "path": "image/e5bff6381f2e8dfc6aa47e6d067c1559.jpg",
+      "size": [
+        421,
+        538
+      ],
+      "original": "image/e5bff6381f2e8dfc6aa47e6d067c1559.jpg",
+      "jp_sha256": "7bd0d43ebcd04341656b81274430fd4df9e433553d666f2e33ea7080466de759",
+      "zh_sha256": "124ce1e6f1fe317573a2fff6fe67b2ab84a42f3757e4da096ee65b6c76cac344",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/e5bff6381f2e8dfc6aa47e6d067c1559.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/e5bff6381f2e8dfc6aa47e6d067c1559.jpg",
+      "eng": "The big difference from Saber? Sex appeal?"
+    },
+    {
+      "path": "image/ec4214596279839df50e9563998ffbf2.png",
+      "size": [
+        1269,
+        77
+      ],
+      "original": "image/ec4214596279839df50e9563998ffbf2.png",
+      "jp_sha256": "1da4f0c8350f2744fafdff7522869c2738bebb70ac33d8de853da2d047b9b09b",
+      "zh_sha256": "a59140f8cd9407a465d6f7298d239cf1ff66022cca97f273774e22943ca17d86",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/ec4214596279839df50e9563998ffbf2.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/ec4214596279839df50e9563998ffbf2.png",
+      "eng": "Send Sion"
+    },
+    {
+      "path": "image/ed7066a385646453250d46c76bca9774.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/ed7066a385646453250d46c76bca9774.jpg",
+      "jp_sha256": "dbc4bec55ad3bb95a5be6be8fca5bd5f5186b3c70210214cd3554282a19bff04",
+      "zh_sha256": "23ee914b94627c79c0c73f8d868f303509d1f6132d7998f66e354332ce1c2a96",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/ed7066a385646453250d46c76bca9774.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/ed7066a385646453250d46c76bca9774.jpg",
+      "eng": "Episode 5\nWrong Kind of Dragon!"
+    },
+    {
+      "path": "image/f122f1bd368e5d7cd9870b1b47a0de3d.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/f122f1bd368e5d7cd9870b1b47a0de3d.jpg",
+      "jp_sha256": "c812fc3da55b2cb1b192de96492cff800331453290f91cc2973960f62590ae36",
+      "zh_sha256": "f09c0fba7cfb8a23f77069b1b2bca1523eda35fb4b2b9c210fc8714ad8bd0352",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f122f1bd368e5d7cd9870b1b47a0de3d.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f122f1bd368e5d7cd9870b1b47a0de3d.jpg",
+      "eng": "Episode 9\nI Hear Makidera's Quitting the Club"
+    },
+    {
+      "path": "image/f2b20213fabb34ceb4c121502a0cd250.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/f2b20213fabb34ceb4c121502a0cd250.jpg",
+      "jp_sha256": "42f556c7337080ef26ffebc1647287eacd65947894a21df3a98852e334c04374",
+      "zh_sha256": "14c4c05a0d0fe854c41655972aede85eec31e3bc8440aa13dd68916628a06edf",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f2b20213fabb34ceb4c121502a0cd250.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f2b20213fabb34ceb4c121502a0cd250.jpg",
+      "eng": "Episode 11\nDOG IS GOD!\nThe Secret of Revelation!"
+    },
+    {
+      "path": "image/f44d5283be042cc5c4b77536a1ff282b.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/f44d5283be042cc5c4b77536a1ff282b.jpg",
+      "jp_sha256": "92e995886b9f0b82aba261d7bb6ffdbcfcd05e5f778070f2659904e5c2356fc0",
+      "zh_sha256": "3c473b7855654ce6c192f7af831824c271d19364202673b917c06b50f32a1fd1",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f44d5283be042cc5c4b77536a1ff282b.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f44d5283be042cc5c4b77536a1ff282b.jpg",
+      "eng": "Episode 7\nBeams or Fists?"
+    },
+    {
+      "path": "image/f4b0cc3080c6e0274813404ab20bc69d.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/f4b0cc3080c6e0274813404ab20bc69d.jpg",
+      "jp_sha256": "a35507ff6396b55f97ee376d296596c629d65e5aaa6a2cc4806bfd60a0889c69",
+      "zh_sha256": "0d42be415ac6627cf812cc71473047b9b8b30b548334027079d816f515d70c4e",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f4b0cc3080c6e0274813404ab20bc69d.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f4b0cc3080c6e0274813404ab20bc69d.jpg",
+      "eng": "Month / Day / On Duty"
+    },
+    {
+      "path": "image/f532334cf955b5e4bdab0ed692f33af3.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/f532334cf955b5e4bdab0ed692f33af3.jpg",
+      "jp_sha256": "ef90c030511e09e3d695d5d76a0c7e6eae84fd22c710c860387438fe922e7328",
+      "zh_sha256": "e0984546985a0abbcb87f5610698fed7239e8d3e1e41914b9b7f1e8c08dad5d1",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f532334cf955b5e4bdab0ed692f33af3.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f532334cf955b5e4bdab0ed692f33af3.jpg",
+      "eng": "Episode 1\nThe Original, Yet the Newest!\nWill You Ever Get Your Big Break?"
+    },
+    {
+      "path": "image/f55ee0d02e0db377b3e3e44a90dbf9a5.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/f55ee0d02e0db377b3e3e44a90dbf9a5.jpg",
+      "jp_sha256": "14f944a183259e03e52a5982d8dd68d6a9a2e952d9288bb253ec43b6c378cb52",
+      "zh_sha256": "b1f081b79bae0f3eb548ebf80d16cd7de69d6da2d35cebcdadadc8ce3d21ed4d",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f55ee0d02e0db377b3e3e44a90dbf9a5.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f55ee0d02e0db377b3e3e44a90dbf9a5.jpg",
+      "eng": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: Unknown\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON\nRed is a pain"
+    },
+    {
+      "path": "image/f62d2ae3b9cc28c1d00bb4a67b3c3859.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/f62d2ae3b9cc28c1d00bb4a67b3c3859.jpg",
+      "jp_sha256": "bd8b3c65b8620cf5c2cd8657395f4239e68b5f137818eb88e7707b73cc1aea20",
+      "zh_sha256": "369ddabdc681fb52afe0960040e53650dc8f6039687cdceb414422db6540ce07",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f62d2ae3b9cc28c1d00bb4a67b3c3859.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f62d2ae3b9cc28c1d00bb4a67b3c3859.jpg",
+      "eng": "Next update: April 1, 9 AM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nBeheading Bunny Shiki Ryougi\nArt: ufotable\nShiki concept / Haori over shoulders / Sash / Hand detail / Bunny tail / Hakama skirt / Beheading Bunny crest / Bunny fur at wrists and ankles / Platform geta\nSee you next time!"
+    },
+    {
+      "path": "image/f6664abf461f2000807d6cd425e3a163.png",
+      "size": [
+        800,
+        50
+      ],
+      "original": "image/f6664abf461f2000807d6cd425e3a163.png",
+      "jp_sha256": "aee06a09133ce6941837c3f55ea3e4963905b4a8dbee3e245db97b82b8743dba",
+      "zh_sha256": "0e570df8646b3ed34d291f724cfa1d9a5c1635e0728cf427c7adef0360891395",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f6664abf461f2000807d6cd425e3a163.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f6664abf461f2000807d6cd425e3a163.png",
+      "eng": "Ugh, people with lives... Ugh, people with lives..."
+    },
+    {
+      "path": "image/f7aa4a88c01b588875923d3b9d063956.png",
+      "size": [
+        400,
+        383
+      ],
+      "original": "image/f7aa4a88c01b588875923d3b9d063956.png",
+      "jp_sha256": "aff4bd769ea69a9405ee2c62f0e0622d43faf13d221b0e431016263b449ab255",
+      "zh_sha256": "26fdaa62caa31ef949ae71de173da244d296a78faedbb7b024313a12dd3c18fe",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f7aa4a88c01b588875923d3b9d063956.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f7aa4a88c01b588875923d3b9d063956.png",
+      "eng": "Love you, Sacchin!"
+    },
+    {
+      "path": "image/f80acdab2083a12e097c15f61cc76a3d.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/f80acdab2083a12e097c15f61cc76a3d.jpg",
+      "jp_sha256": "5f4cd1a4ac1cfbbee37c3dea9cf0b300b12b959e3c6ec19b8df8bcc4252d4552",
+      "zh_sha256": "647e0a5cd857cc886653b45c7241545684e2346454b28a275b3b09f0605c8eda",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f80acdab2083a12e097c15f61cc76a3d.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f80acdab2083a12e097c15f61cc76a3d.jpg",
+      "eng": "Episode 3\nPraise Makes Me Grow!"
+    },
+    {
+      "path": "image/f922738253852b60a6ca2e87004a60e6.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/f922738253852b60a6ca2e87004a60e6.jpg",
+      "jp_sha256": "e8e10cc5f9b4a6161dde635220c905fd0ba79eb44ff340c57b60a582d5f77ac0",
+      "zh_sha256": "c2008dbbe77ed113a9d008bbda67c02cb3a6209ec9e49c5c6b053e049edad166",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/f922738253852b60a6ca2e87004a60e6.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/f922738253852b60a6ca2e87004a60e6.jpg",
+      "eng": "Episode 2\nCinderella Girl of Sorrow!\nThanks for the Memories, Meisou Mind!"
+    },
+    {
+      "path": "image/fb67ba831e7091f6b4277741a8ae0ee6.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/fb67ba831e7091f6b4277741a8ae0ee6.jpg",
+      "jp_sha256": "3486ad5ae4a2bd41c9078bc8411c902e3ef475e1d01397ed87611df7ec0063af",
+      "zh_sha256": "0e9c85214c0c6dc5f57bb5e767fbdf32fe94386910dd23a5ad95ac8dbdf795bc",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/fb67ba831e7091f6b4277741a8ae0ee6.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/fb67ba831e7091f6b4277741a8ae0ee6.jpg",
+      "eng": "Next update: April 1, 9 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nInterviewer Akiha\nArt: BLACK\nSee you next time!"
+    },
+    {
+      "path": "image/fc23a9fc71dc85bdf9ccfad0bf755f48.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/fc23a9fc71dc85bdf9ccfad0bf755f48.jpg",
+      "jp_sha256": "95bb62b1e3fb23b0d513df270d8171eb9a8891934d483f06662269b1881b6ea5",
+      "zh_sha256": "a1c0d823b1953bc1da171601056061f5cbe4dc6a2465255a8d0b396960750321",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/fc23a9fc71dc85bdf9ccfad0bf755f48.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/fc23a9fc71dc85bdf9ccfad0bf755f48.jpg",
+      "eng": "Next update: April 1, 7 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nRed & White Idol Sakurako Megabayashi\nArt: Takao Aotsuki\nSee you next time!"
+    },
+    {
+      "path": "image/fe122ac48c04e3799f22b25f749a336c.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/fe122ac48c04e3799f22b25f749a336c.jpg",
+      "jp_sha256": "bd83afa70e02f846d23c8ec7417c2bee02fe8da4487112f477915db4c86d766c",
+      "zh_sha256": "dfc67f3568232f92c5e0252973f22f141db35cad3c46415e3dbac983652242f0",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/fe122ac48c04e3799f22b25f749a336c.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/fe122ac48c04e3799f22b25f749a336c.jpg",
+      "eng": "Episode 10\nI Never Got to Say\nThank You"
+    },
+    {
+      "path": "image/ff1d7a6079940848a3502bb0ecd5ed68.jpg",
+      "size": [
+        800,
+        600
+      ],
+      "original": "image/ff1d7a6079940848a3502bb0ecd5ed68.jpg",
+      "jp_sha256": "3601880a3fed34c0c4f9d4293d2c476b2afede058d3543cb47a3b9419f9a01fa",
+      "zh_sha256": "5f4d64c6e9f482cfe9e5633cab587af5658052832aa4cfcc047c5a2be97c5e46",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/ff1d7a6079940848a3502bb0ecd5ed68.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/ff1d7a6079940848a3502bb0ecd5ed68.jpg",
+      "eng": "Armed Gorgon"
+    },
+    {
+      "path": "hub/bg_story.jpg",
+      "size": [
+        893,
+        1817
+      ],
+      "original": "img/bg_story.jpg",
+      "jp_sha256": "8d1e84739d7a1f02252df93b02bb344baf3e3936b62a1838d98fb3ad3cbcc7ef",
+      "zh_sha256": "32b4c7c8a81d35f0d33c0d37f9eef2b82e9b520e5ba4b00405246830c58f5791",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/bg_story.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/bg_story.jpg",
+      "eng": "Back Alley Satsuki: The Twelve Palaces of Heroines\nStory"
+    },
+    {
+      "path": "hub/btn_back_off.png",
+      "size": [
+        81,
+        84
+      ],
+      "original": "img/btn_back_off.png",
+      "jp_sha256": "0259b4d37af09d9dff66a8ca51d21d1c25a6b559f41b31818f4ffa4b00f559e2",
+      "zh_sha256": "bd71380ece3d1cb2b22af5c05e95c02ea1f7d5b0fafe73a0703493e9f26a2b54",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/btn_back_off.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/btn_back_off.png",
+      "eng": "Back"
+    },
+    {
+      "path": "hub/btn_back_on.png",
+      "size": [
+        81,
+        84
+      ],
+      "original": "img/btn_back_on.png",
+      "jp_sha256": "8921350aa585c7de4d634d01e8c940c16898cbe675c74fa7d124f78a3daab2de",
+      "zh_sha256": "80bb8b327f74dd77c59c64d1e24d259aaa97329ba1291cbed570f84054807c4d",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/btn_back_on.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/btn_back_on.png",
+      "eng": "Back"
+    },
+    {
+      "path": "hub/img_chara01.jpg",
+      "size": [
+        836,
+        215
+      ],
+      "original": "img/img_chara01.jpg",
+      "jp_sha256": "62b2763971d31b968dc367315a6a55b18669a403b9dceb626cabc71b598ce2a2",
+      "zh_sha256": "55978d44fcd7301f1f6f4e8478d7df72cf021566fd0454ce6e8423d6a035575a",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/img_chara01.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/img_chara01.jpg",
+      "eng": "Satsuki Yumizuka — A Bronze who came to Tokyo dreaming of a normal part, a normal ending, a normal heroine's life. A top idol? Fat chance. The heroine hiring freeze left her on the back alley indie circuit."
+    },
+    {
+      "path": "hub/img_chara02.jpg",
+      "size": [
+        836,
+        215
+      ],
+      "original": "img/img_chara02.jpg",
+      "jp_sha256": "d5745e02aac4ea948e0e8035d45b6bfcccffb3d0d86a9e901870bdd358074db3",
+      "zh_sha256": "72c3bc1543e12eaf7d3e39e1cfa8acdbb119225564ca5cea4024d5c2dbca39f2",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/img_chara02.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/img_chara02.jpg",
+      "eng": "Sion Eltnam Atlasia — Satsuki's friend. Once Gold, now Silver by rights. For Satsuki's sake she puts up with Bronze life in the alley. Actually, she loves it."
+    },
+    {
+      "path": "hub/img_chara03.jpg",
+      "size": [
+        836,
+        215
+      ],
+      "original": "img/img_chara03.jpg",
+      "jp_sha256": "1c77d4cfc037f1bbc55dc6353553b18ff8c2edb8178c0f25343e5673be7d1f3e",
+      "zh_sha256": "925c2d3e0854d2d7d41054e0d98561eee52117dde1ef3eacfa5744a9df39a4c4",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/img_chara03.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/img_chara03.jpg",
+      "eng": "Riesbyfe Stridberg — Satsuki's friend, on the heroine list despite her lack of interest. Her cool looks and manner fool you. She's the world's biggest slacker. No interest in Gold, but she'll give her all for Satsuki and Sion."
+    },
+    {
+      "path": "hub/img_chara04.jpg",
+      "size": [
+        836,
+        215
+      ],
+      "original": "img/img_chara04.jpg",
+      "jp_sha256": "fd85415337e3cd143bcc981b11238fc95a9cfcdf531c8491819d4ac8547e32f5",
+      "zh_sha256": "324b068a31fe4b0ddc7e39a2339d3662b2529903dd628f26a936aeb88887f871",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/img_chara04.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/img_chara04.jpg",
+      "eng": "Ciel — A mystery heroine who joined like she belonged here. Nobody's more eager. Favorite line? “Let's kill them all.”"
+    },
+    {
+      "path": "hub/img_chara05.jpg",
+      "size": [
+        836,
+        215
+      ],
+      "original": "img/img_chara05.jpg",
+      "jp_sha256": "fa50941ed181d1489e0d37f4b410c3127ceb3bd53c1bec4664000a7d9958f847",
+      "zh_sha256": "3f1018d1ada6951706a1ee4bebdd5a75104d3594deee7520c32824344c2d900b",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/img_chara05.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/img_chara05.jpg",
+      "eng": "Mysterious Heroine X — Masked, so naturally nobody knows who she is. Carries a holy sword. “Leave the Saberfaces to me.” She's itching for a fight."
+    },
+    {
+      "path": "hub/img_chara06.jpg",
+      "size": [
+        836,
+        287
+      ],
+      "original": "img/img_chara06.jpg",
+      "jp_sha256": "972f11b4e9d687ca9432e59d82f067e57813847b421fcbbdb3064883e0ef0d96",
+      "zh_sha256": "d627118d1b50f84f3a15c0a5e40a259a68974f77e8a77c9673b95977e65c907b",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/img_chara06.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/img_chara06.jpg",
+      "eng": "Gold Heroines — Top idols in Shiny Dresses, one for each zodiac animal. They face Satsuki and her band of meddling rebels. Some feel duty-bound to drill rookies hard. Others would purge unruly idols in justice's name. Some know the system's rigged and milk it. Others have no clue what's going on but love the fun. Each fights for her own justice. They'll never see eye to eye. The battle begins."
+    },
+    {
+      "path": "hub/img_logo02.png",
+      "size": [
+        242,
+        110
+      ],
+      "original": "img/img_logo02.png",
+      "jp_sha256": "62e84b6a07e9a22b087eebe95b10dc8fe21462079f9e45104ecf20f4d6a75178",
+      "zh_sha256": "967808d2d9f61376800c35d77554c280d9cf8d3d7fe748fde0c732411d33bff2",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/img_logo02.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/img_logo02.png",
+      "eng": "Back Alley Satsuki: The Twelve Palaces of Heroines"
+    },
+    {
+      "path": "hub/img_logo03.png",
+      "size": [
+        291,
+        132
+      ],
+      "original": "img/img_logo03.png",
+      "jp_sha256": "ad735ccdb6a0d5fefd92291b100b11e8f0624b940fa4725b210ff68ed72309e1",
+      "zh_sha256": "13436d5e64e53d8433de5f39d7d8b1bccc31b8c657fa4c0af62d97e3a3c8e974",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/img_logo03.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/img_logo03.png",
+      "eng": "Back Alley Satsuki: The Twelve Palaces of Heroines"
+    },
+    {
+      "path": "hub/nav_challenge_off.png",
+      "size": [
+        170,
+        177
+      ],
+      "original": "img/nav_challenge_off.png",
+      "jp_sha256": "acd9dabbf99dd2c5f64987fc85009a167b0868de2f3fae2abb4102d0f8399797",
+      "zh_sha256": "a95ace1069b4014dcea54ee532d36db3d7ccfc1dce40425c72fd14732caaa63a",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/nav_challenge_off.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/nav_challenge_off.png",
+      "eng": "Play"
+    },
+    {
+      "path": "hub/nav_challenge_on.png",
+      "size": [
+        170,
+        177
+      ],
+      "original": "img/nav_challenge_on.png",
+      "jp_sha256": "e539bed34d2463eb7332eef44ee21f545aaec1c4f06b6f26e711a8776b8a4277",
+      "zh_sha256": "82801e6c96530950b17dde88946ee035cf04664d208613b9ca4ab041c2a31dde",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/nav_challenge_on.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/nav_challenge_on.png",
+      "eng": "Play"
+    },
+    {
+      "path": "hub/nav_character_off.png",
+      "size": [
+        139,
+        144
+      ],
+      "original": "img/nav_character_off.png",
+      "jp_sha256": "f6bc39af08d1f00deccb21f9e55fd8897a5496ddd1b531d03ac3b9dcefb43675",
+      "zh_sha256": "836265f8473d825ebd7d6e1fe2eb0ffa962fcc0ae991d7ef5d4f03abfd908efc",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/nav_character_off.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/nav_character_off.png",
+      "eng": "Cast"
+    },
+    {
+      "path": "hub/nav_character_on.png",
+      "size": [
+        139,
+        144
+      ],
+      "original": "img/nav_character_on.png",
+      "jp_sha256": "2ef51f680132224d49f83b52e39ff95997287d4c5bbe72508d50aec366edf380",
+      "zh_sha256": "95a02f9dd52f35f423f3248144c821609d2a70b170f4176d4c1d082867909d55",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/nav_character_on.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/nav_character_on.png",
+      "eng": "Cast"
+    },
+    {
+      "path": "hub/nav_story_off.png",
+      "size": [
+        139,
+        144
+      ],
+      "original": "img/nav_story_off.png",
+      "jp_sha256": "c97e46acddd0c9210fadbaff0f9917f78fb1e297c1dde67631507b549295dbe1",
+      "zh_sha256": "d0dff7b84d3d54840fd8a0aa0e4e0513515b0de0fe296adf3c6f884d2b8103e6",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/nav_story_off.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/nav_story_off.png",
+      "eng": "Story"
+    },
+    {
+      "path": "hub/nav_story_on.png",
+      "size": [
+        139,
+        144
+      ],
+      "original": "img/nav_story_on.png",
+      "jp_sha256": "c6fef70b5fbe2fcdcfc959e74d367d3a756a69b11daef6d4d1a8e5ccbc6e1866",
+      "zh_sha256": "295e3b6a1b7c84473aa3a48dfe381657e1c3e4098d3a34a87827b4b9a2b8171b",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/nav_story_on.png",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/nav_story_on.png",
+      "eng": "Story"
+    },
+    {
+      "path": "hub/top.jpg",
+      "size": [
+        900,
+        1021
+      ],
+      "original": "img/top.jpg",
+      "jp_sha256": "e849edd9452ef03ac280c349394c0c5d6d65fd5f26e63494556bb46d943b52a2",
+      "zh_sha256": "3471e8bdebb457803b05d937f5d72d7c076c1b3fa8400f44719deec508f75f61",
+      "jpn": "../../jpn/heroine12/ui_and_hub.json#/image_text/top.jpg",
+      "zh": "../../zh/heroine12/ui_and_hub.json#/image_text/top.jpg",
+      "eng": "Back Alley Satsuki: The Twelve Palaces of Heroines\nThe year is 20XX. Show business is in chaos.\nNew releases come thick and fast. The moe industry knows no bounds.\nMoe stocks run wild. In the cities, heroines with overlapping traits fight turf wars. Sister turns against sister.\n\"This can't go on! I watch anime every day and still can't keep up! The laws of space and time are breaking down!\"\nThey'd broken down ages ago. Still, humanity finally took the hint and adopted a new system.\nOne rule to stem the tide of heroines and restore order to the world.\nThe Holy Grail System, also known as the Regular Star System.\n\nGold Heroines are top idols, guaranteed the leading role.\nSilver Heroines can take a Gold's place if the stars align.\nBronze Heroines barely get screen time. They don't even make the opening credits.\nAnd so the world knew peace.\nBut all heroines are created equal.\nNo heroine stands above another. No heroine may deny another her rights.\nNow five Bronze Heroines rise to spark a revolution in an industry set in its ways!"
+    }
+  ]
+}

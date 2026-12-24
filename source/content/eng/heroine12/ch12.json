@@ -1,0 +1,828 @@
+{
+  "11": {
+    "id": "ch12_0011",
+    "append_r": false,
+    "text": "At long last, the final palace...\nLooking back, we've really been through\na whole lot to get here...",
+    "cuts": []
+  },
+  "13": {
+    "id": "ch12_0015",
+    "append_r": false,
+    "text": "Ayaka, Red Lancer, Homura, Hibiki, Chikagi,\neven Miss Astolfa peeking out\nfrom behind Jeanne...",
+    "cuts": []
+  },
+  "15": {
+    "id": "ch12_0021",
+    "append_r": false,
+    "text": "Every last one of them was a girl far too\nprecious to strike down. We're all heroines\nholding up TYPE-MOON together—\nwhy did we have to fight each other...?",
+    "cuts": [
+      [
+        17,
+        119
+      ]
+    ]
+  },
+  "19": {
+    "id": "ch12_0029",
+    "append_r": false,
+    "text": "U-Um... Ries?\nWhy are you muttering such dramatic, serious\nstuff all of a sudden?",
+    "cuts": []
+  },
+  "21": {
+    "id": "ch12_0033",
+    "append_r": false,
+    "text": "Well, we're almost at the final round, right?\nI figured it was time to start wrapping\nthings up.",
+    "cuts": []
+  },
+  "23": {
+    "id": "ch12_0039",
+    "append_r": false,
+    "text": "Besides, I could've sworn I heard Sion\n(when did she vanish, anyway?) asking\nme to look after you in her place.",
+    "cuts": []
+  },
+  "26": {
+    "id": "ch12_0046",
+    "append_r": false,
+    "text": "(Death flag... Ries, you're\nraising a death flag...!)",
+    "cuts": []
+  },
+  "28": {
+    "id": "ch12_0050",
+    "append_r": false,
+    "text": "Regardless, it's a fact that this is the last one.\nThe Twelfth Palace's zodiac sign is the Boar...\nWait—how does a wild boar idol even work?",
+    "cuts": []
+  },
+  "31": {
+    "id": "ch12_0057",
+    "append_r": false,
+    "text": "Oh well. She may not quite be a worthy match,\nbut leave the final Gold Heroine to me—\nI, Riesbyfe, shall handle her!",
+    "cuts": []
+  },
+  "41": {
+    "id": "ch12_0071",
+    "append_r": false,
+    "text": "Come on, face me, PIG!\n...Wait, huh?",
+    "cuts": [
+      [
+        43,
+        23
+      ]
+    ]
+  },
+  "44": {
+    "id": "ch12_0076",
+    "append_r": false,
+    "text": "Huh? Weird. What is this place?",
+    "cuts": []
+  },
+  "46": {
+    "id": "ch12_0080",
+    "append_r": false,
+    "text": "Let's see... Tohno family interview hall?\nTohno... THE Tohno family?",
+    "cuts": []
+  },
+  "49": {
+    "id": "ch12_0085",
+    "append_r": false,
+    "text": "Welcome to the {Demon Sister Hall|Oni-Imo-Do}.\nPlease fill out this resume right away.",
+    "cuts": [
+      [
+        51,
+        47
+      ]
+    ]
+  },
+  "52": {
+    "id": "ch12_0096",
+    "append_r": false,
+    "text": "Huh? A resume?\nWh-What on earth is this all about?",
+    "cuts": []
+  },
+  "54": {
+    "id": "ch12_0100",
+    "append_r": false,
+    "text": "I ask for your understanding—it is the rule.\nUnless you fill this out, we cannot allow you\nto proceed any further.",
+    "cuts": []
+  },
+  "56": {
+    "id": "ch12_0106",
+    "append_r": true,
+    "text": "Huh? Oh, okay... Um, am I a high school\ndropout?",
+    "cuts": []
+  },
+  "59": {
+    "id": "ch12_0110",
+    "append_r": false,
+    "text": "...I guess so. Hurts to see it in writing...",
+    "cuts": []
+  },
+  "61": {
+    "id": "ch12_0112",
+    "append_r": false,
+    "text": "Once you are finished, please submit your\nresume at reception and head inside.\nHas your companion not finished hers yet?",
+    "cuts": []
+  },
+  "63": {
+    "id": "ch12_0118",
+    "append_r": false,
+    "text": "H-Hey, wait a second—we have to fill this out\nin Japanese? I'm still a little shaky with\nreading and writing Japanese... Sion always\nhandles this stuff for me...",
+    "cuts": []
+  },
+  "65": {
+    "id": "ch12_0124",
+    "append_r": false,
+    "text": "...\nI am terribly sorry, but please wait here.\nForeign nationals are handled in a separate\napplication track.",
+    "cuts": [
+      [
+        67,
+        4
+      ]
+    ]
+  },
+  "68": {
+    "id": "ch12_0131",
+    "append_r": false,
+    "text": "No, wait, I really can't just sit out here...\nCouldn't I at least accompany Satsuki inside\nas her bodyguard?",
+    "cuts": []
+  },
+  "70": {
+    "id": "ch12_0137",
+    "append_r": false,
+    "text": "Pardon my asking, but are you a relative?\nI'm afraid we cannot permit unrelated parties\nto enter.",
+    "cuts": []
+  },
+  "72": {
+    "id": "ch12_0143",
+    "append_r": true,
+    "text": "Huh? Is that so?",
+    "cuts": []
+  },
+  "75": {
+    "id": "ch12_0147",
+    "append_r": false,
+    "text": "Uh, yeah... that's right! I-I am...\nS-Satsuki's... father!!",
+    "cuts": [
+      [
+        78,
+        51
+      ]
+    ]
+  },
+  "80": {
+    "id": "ch12_0155",
+    "append_r": false,
+    "text": "Not my mother?!",
+    "cuts": []
+  },
+  "82": {
+    "id": "ch12_0157",
+    "append_r": false,
+    "text": "In any event, bringing a parent to an interview\nis quite improper. I'm terribly sorry, but it's\nconfiscation... down the chute!",
+    "cuts": []
+  },
+  "85": {
+    "id": "ch12_0160",
+    "append_r": false,
+    "text": "Huh? My screen time ends right here?!\nAfter coming all this way?! Doesn't this feel\nway too scripted?! Wait—WAAAAAH?!",
+    "cuts": []
+  },
+  "88": {
+    "id": "ch12_0167",
+    "append_r": false,
+    "text": "Satsukiii!! Daddy believes you're a girl who\njust *might* pull it off if she really tries!!\nTriees... triees...",
+    "cuts": []
+  },
+  "92": {
+    "id": "ch12_0175",
+    "append_r": false,
+    "text": "Daddy Rieees?!\nWait—by the way, does that mean Sion really\nwas my mommy all along?!",
+    "cuts": []
+  },
+  "94": {
+    "id": "ch12_0181",
+    "append_r": false,
+    "text": "...If you're done with the skit,\nthis way, please.",
+    "cuts": []
+  },
+  "97": {
+    "id": "ch12_0186",
+    "append_r": false,
+    "text": "Oh... Yes, sorry... (Sweats.)",
+    "cuts": []
+  },
+  "100": {
+    "id": "ch12_0189",
+    "append_r": false,
+    "text": "(Ries's screen time really did just end like\nthat... Lesson learned: never, ever raise\na death flag...)",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch12_0197",
+    "append_r": false,
+    "text": "Whoa... The pressure in here is insane...\nWhat is this place, hell? Is this actually hell?",
+    "cuts": []
+  },
+  "106": {
+    "id": "ch12_0203",
+    "append_r": false,
+    "text": "Next, please.",
+    "cuts": []
+  },
+  "109": {
+    "id": "ch12_0206",
+    "append_r": false,
+    "text": "Oh... Yes. Thank you for seeing me.",
+    "cuts": []
+  },
+  "113": {
+    "id": "ch12_0210",
+    "append_r": false,
+    "text": "(A real boar...!) Um... I guess I don't need to\nask, but you're Tohno's little sister... right?",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch12_0218",
+    "append_r": true,
+    "text": "...Believe me, I have plenty of complaints too.",
+    "cuts": []
+  },
+  "120": {
+    "id": "ch12_0222",
+    "append_r": false,
+    "text": "First and foremost, however!\nI demand an explanation for this casting!!",
+    "cuts": []
+  },
+  "122": {
+    "id": "ch12_0226",
+    "append_r": false,
+    "text": "Kohakuuu!! Get out here this instant!!",
+    "cuts": []
+  },
+  "126": {
+    "id": "ch12_0230",
+    "append_r": false,
+    "text": "Oh, so she really IS the mastermind behind\nall this.",
+    "cuts": []
+  },
+  "128": {
+    "id": "ch12_0232",
+    "append_r": false,
+    "text": "...Never mind that for now.\nMiss Yumizuka, I presume?",
+    "cuts": []
+  },
+  "130": {
+    "id": "ch12_0236",
+    "append_r": false,
+    "text": "We are running behind schedule, and I have\nno intention of getting chummy with you.\nI shall begin the interview at once.",
+    "cuts": [
+      [
+        132,
+        84
+      ]
+    ]
+  },
+  "133": {
+    "id": "ch12_0243",
+    "append_r": false,
+    "text": "O-Oh, yes!\n...Um, by the way, what exactly is this\ninterview for?",
+    "cuts": [
+      [
+        135,
+        11
+      ]
+    ]
+  },
+  "137": {
+    "id": "ch12_0249",
+    "append_r": false,
+    "text": "...How shamelessly coy. No doubt you're just\nlike a certain blonde vampire—trying to put\nthe moves on my brother, aren't you?",
+    "cuts": []
+  },
+  "140": {
+    "id": "ch12_0256",
+    "append_r": false,
+    "text": "A man-stealing alley cat? Make that a\nbloodsucking one. You creatures who feed on\nhuman blood have no restraint. No shame.",
+    "cuts": []
+  },
+  "142": {
+    "id": "ch12_0262",
+    "append_r": false,
+    "text": "(Isn't Akiha a Japanese-style\nvampire herself?!)",
+    "cuts": []
+  },
+  "144": {
+    "id": "ch12_0264",
+    "append_r": false,
+    "text": "But as long as these eyes of mine are black,\nyou won't get away with it!",
+    "cuts": [
+      [
+        146,
+        45
+      ]
+    ]
+  },
+  "148": {
+    "id": "ch12_0271",
+    "append_r": false,
+    "text": "Wait, your eyes are super red right now!\n...Er, I mean, as for whether I want to do that\nor not, I guess I'd say I kind of do... and\nkind of don't...",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch12_0278",
+    "append_r": false,
+    "text": "... (Bristles.) Listen carefully, Miss Yumizuka.",
+    "cuts": []
+  },
+  "153": {
+    "id": "ch12_0282",
+    "append_r": false,
+    "text": "Even if he suffers from chronic anemia,\nrefuses to give up his antisocial habit of\ncarrying a knife, and is a cold-blooded\n{clueless fool|utter boor} at heart,",
+    "cuts": []
+  },
+  "155": {
+    "id": "ch12_0294",
+    "append_r": false,
+    "text": "even if he ignores my firm pleas to study\neconomics and is deemed unfit as heir,\nmy brother is {s|.}{t|.}{i|.}{ll|.} the Tohno family's precious heir.",
+    "cuts": [
+      [
+        158,
+        100
+      ],
+      [
+        160,
+        105
+      ],
+      [
+        162,
+        110
+      ],
+      [
+        164,
+        117
+      ]
+    ]
+  },
+  "165": {
+    "id": "ch12_0317",
+    "append_r": false,
+    "text": "(Whoa, his little sister is even more ruthless\nthan Sion warned me...!\nStay alive, Tohno!!)",
+    "cuts": []
+  },
+  "167": {
+    "id": "ch12_0323",
+    "append_r": false,
+    "text": "Supervising the heir is the head of\nhousehold's duty. In short, Shiki Tohno's\nfuture is mine to control!",
+    "cuts": [
+      [
+        169,
+        93
+      ]
+    ]
+  },
+  "170": {
+    "id": "ch12_0331",
+    "append_r": false,
+    "text": "I, Akiha Tohno, head of this family,\nwill let anyone I haven't approved see\nmy brother? Absolutely not!!",
+    "cuts": [
+      [
+        172,
+        88
+      ]
+    ]
+  },
+  "174": {
+    "id": "ch12_0340",
+    "append_r": true,
+    "text": "Oh, hence the interview...",
+    "cuts": []
+  },
+  "177": {
+    "id": "ch12_0344",
+    "append_r": false,
+    "text": "U-Um, just for reference, if I may ask...\nHas anyone actually passed this interview?",
+    "cuts": []
+  },
+  "179": {
+    "id": "ch12_0348",
+    "append_r": false,
+    "text": "...",
+    "cuts": []
+  },
+  "182": {
+    "id": "ch12_0351",
+    "append_r": false,
+    "text": "... (Sweet smile.)",
+    "cuts": []
+  },
+  "184": {
+    "id": "ch12_0353",
+    "append_r": false,
+    "text": "... (Heh.)",
+    "cuts": []
+  },
+  "187": {
+    "id": "ch12_0356",
+    "append_r": false,
+    "text": "Let the interview begin!!",
+    "cuts": []
+  },
+  "190": {
+    "id": "ch12_0359",
+    "append_r": false,
+    "text": "Why do I get the feeling\nI don't stand a chance?!",
+    "cuts": []
+  },
+  "197": {
+    "id": "ch12_0366",
+    "append_r": false,
+    "text": "Th-That was close...\nA mysterious {broom|sweeper} flew in out of nowhere\nand scored a direct hit on his sister, so\nI made it out in one piece...",
+    "cuts": []
+  },
+  "199": {
+    "id": "ch12_0374",
+    "append_r": false,
+    "text": "No matter how you look at it, that was\nKohaku... Thank you... so very mu... (Thud.)",
+    "cuts": [
+      [
+        201,
+        76
+      ]
+    ]
+  },
+  "204": {
+    "id": "ch12_0382",
+    "append_r": false,
+    "text": "Tohno's sister!! If... if it hurts this much,\nmaybe I do want love after all...\nor maybe I don't.",
+    "cuts": []
+  },
+  "206": {
+    "id": "ch12_0388",
+    "append_r": false,
+    "text": "...A-Anyway, I've got to put an end to this\nfighting... Fast!!",
+    "cuts": []
+  },
+  "234": {
+    "id": "ch12_0418",
+    "append_r": false,
+    "text": "Akiha: \"What made you apply to our company?\"",
+    "cuts": []
+  },
+  "236": {
+    "id": "ch12_0420",
+    "append_r": false,
+    "text": "Lady Akiha strikes first!!",
+    "cuts": []
+  },
+  "240": {
+    "id": "ch12_0424",
+    "append_r": false,
+    "text": "Satsuki: \"Huh? U-Um, same class since middle school.\nI started noticing him more and more... H-He got me\nout when I was locked in the gym storeroom, too.\"",
+    "cuts": []
+  },
+  "247": {
+    "id": "ch12_0431",
+    "append_r": false,
+    "text": "Akiha: \"Ugh...!\"",
+    "cuts": []
+  },
+  "249": {
+    "id": "ch12_0433",
+    "append_r": false,
+    "text": "What's that?! I'm so jealous!\nLady Akiha takes a little damage from sheer envy!!",
+    "cuts": []
+  },
+  "254": {
+    "id": "ch12_0440",
+    "append_r": false,
+    "text": "Akiha: \"(Twitch.) ...Your resume lists high\nschool dropout with no work history since.\nCare to explain this?\"",
+    "cuts": []
+  },
+  "260": {
+    "id": "ch12_0448",
+    "append_r": false,
+    "text": "Lady Akiha's brutal reality check!\nSatsuki takes 30 damage!!",
+    "cuts": []
+  },
+  "264": {
+    "id": "ch12_0454",
+    "append_r": false,
+    "text": "Satsuki: \"U-Um, well, about that... how should\nI put it... more like Nasu won't get to work,\nor maybe... isn't the remake out yet...?\"",
+    "cuts": []
+  },
+  "276": {
+    "id": "ch12_0470",
+    "append_r": false,
+    "text": "Satsuki says one word too many! Nasu takes 97 damage!!",
+    "cuts": []
+  },
+  "281": {
+    "id": "ch12_0477",
+    "append_r": false,
+    "text": "Akiha: \"I see. So you've been working\n'home security' since you dropped out.\"",
+    "cuts": []
+  },
+  "283": {
+    "id": "ch12_0479",
+    "append_r": false,
+    "text": "Lady Akiha uses \"Don't Go There\"!!",
+    "cuts": []
+  },
+  "287": {
+    "id": "ch12_0483",
+    "append_r": false,
+    "text": "Satsuki: \"Haha... If only I had a home...\"",
+    "cuts": []
+  },
+  "293": {
+    "id": "ch12_0489",
+    "append_r": false,
+    "text": "Satsuki takes pretty depressing damage!!",
+    "cuts": []
+  },
+  "298": {
+    "id": "ch12_0494",
+    "append_r": false,
+    "text": "Akiha: \"Th-That's enough about school.\nAny dreams you'd like to fulfill here?\"",
+    "cuts": []
+  },
+  "301": {
+    "id": "ch12_0499",
+    "append_r": false,
+    "text": "Perhaps feeling guilty, Lady Akiha\nunleashes a burst of kindness!!",
+    "cuts": []
+  },
+  "304": {
+    "id": "ch12_0504",
+    "append_r": false,
+    "text": "From dealing with her servants' daily pranks,\nLady Akiha's magnanimity has grown almost\ntoo vast to measure!!",
+    "cuts": []
+  },
+  "308": {
+    "id": "ch12_0512",
+    "append_r": false,
+    "text": "Satsuki: \"U-Um, in that case... Tohno...\nNo, I mean... P-Please give me your brother!!\"",
+    "cuts": []
+  },
+  "312": {
+    "id": "ch12_0518",
+    "append_r": false,
+    "text": "There it is! Satsuki's point-blank confession!\nShe'd never say that to his face!!",
+    "cuts": []
+  },
+  "316": {
+    "id": "ch12_0524",
+    "append_r": false,
+    "text": "Akiha: \"DIIIIIIIIIIIIE!!!!!\"",
+    "cuts": []
+  },
+  "319": {
+    "id": "ch12_0527",
+    "append_r": false,
+    "text": "Lady Akiha's ultimate attack!\nYou thought she was magnanimous? Not a chance!",
+    "cuts": []
+  },
+  "323": {
+    "id": "ch12_0533",
+    "append_r": false,
+    "text": "Satsuki: \"WHAAAAAAAAAAT?!?\"",
+    "cuts": []
+  },
+  "993": {
+    "id": "ch12_1203",
+    "append_r": false,
+    "text": "Satsuki's Back Alley Meteor Fist!",
+    "cuts": []
+  },
+  "1070": {
+    "id": "ch12_1280",
+    "append_r": false,
+    "text": "Satsuki's Back Alley Meteor Fist!",
+    "cuts": []
+  },
+  "1154": {
+    "id": "ch12_1364",
+    "append_r": false,
+    "text": "Satsuki's Corpse Toss!",
+    "cuts": []
+  },
+  "1176": {
+    "id": "ch12_1386",
+    "append_r": false,
+    "text": "Satsuki's Corpse Toss!",
+    "cuts": []
+  },
+  "1207": {
+    "id": "ch12_1417",
+    "append_r": false,
+    "text": "Satsuki's Bloodsuck!",
+    "cuts": []
+  },
+  "1266": {
+    "id": "ch12_1476",
+    "append_r": false,
+    "text": "Sion's Etherlite!",
+    "cuts": []
+  },
+  "1280": {
+    "id": "ch12_1490",
+    "append_r": false,
+    "text": "Sion's Overhead!",
+    "cuts": []
+  },
+  "1298": {
+    "id": "ch12_1508",
+    "append_r": false,
+    "text": "Sion's Sigma Riser!",
+    "cuts": []
+  },
+  "1319": {
+    "id": "ch12_1529",
+    "append_r": false,
+    "text": "Sion's Barrel Replica!",
+    "cuts": []
+  },
+  "1357": {
+    "id": "ch12_1567",
+    "append_r": false,
+    "text": "Hermes gathers energy.",
+    "cuts": []
+  },
+  "1381": {
+    "id": "ch12_1591",
+    "append_r": false,
+    "text": "Dust of Osiris uses Tri-Hermes Black Land!",
+    "cuts": []
+  },
+  "1482": {
+    "id": "ch12_1692",
+    "append_r": false,
+    "text": "Riesbyfe's Iron Fist!",
+    "cuts": []
+  },
+  "1500": {
+    "id": "ch12_1710",
+    "append_r": false,
+    "text": "Riesbyfe's Healing Melody!",
+    "cuts": []
+  },
+  "1514": {
+    "id": "ch12_1724",
+    "append_r": false,
+    "text": "Riesbyfe's Shield Melody!",
+    "cuts": []
+  },
+  "1549": {
+    "id": "ch12_1759",
+    "append_r": false,
+    "text": "Ciel's Black Key!",
+    "cuts": []
+  },
+  "1564": {
+    "id": "ch12_1774",
+    "append_r": false,
+    "text": "Ciel's Black Key Barrage!",
+    "cuts": []
+  },
+  "1598": {
+    "id": "ch12_1808",
+    "append_r": false,
+    "text": "Ciel's Seventh Holy Scripture!",
+    "cuts": []
+  },
+  "1644": {
+    "id": "ch12_1854",
+    "append_r": false,
+    "text": "Heroine X's Downward Slash!",
+    "cuts": []
+  },
+  "1658": {
+    "id": "ch12_1868",
+    "append_r": false,
+    "text": "Heroine X's Excalibur!",
+    "cuts": []
+  },
+  "1691": {
+    "id": "ch12_1901",
+    "append_r": true,
+    "text": "Heroine X's Excalibur!",
+    "cuts": [
+      [
+        1710,
+        22
+      ]
+    ]
+  },
+  "1712": {
+    "id": "ch12_1923",
+    "append_r": true,
+    "text": "Ayaka's Prototype Excalibur!",
+    "cuts": [
+      [
+        1720,
+        28
+      ]
+    ]
+  },
+  "1767": {
+    "id": "ch12_1979",
+    "append_r": false,
+    "text": "Ayaka's Witchcraft!",
+    "cuts": []
+  },
+  "1803": {
+    "id": "ch12_2015",
+    "append_r": false,
+    "text": "Ayaka's Prototype Excalibur!",
+    "cuts": []
+  },
+  "1847": {
+    "id": "ch12_2059",
+    "append_r": false,
+    "text": "Red Saber's Hear Me Sing!",
+    "cuts": []
+  },
+  "1869": {
+    "id": "ch12_2081",
+    "append_r": false,
+    "text": "Red Saber's Resurrection!",
+    "cuts": []
+  },
+  "1900": {
+    "id": "ch12_2112",
+    "append_r": false,
+    "text": "Shiki's No Beat, One Beat!",
+    "cuts": []
+  },
+  "1952": {
+    "id": "ch12_2164",
+    "append_r": false,
+    "text": "Aoko's Magic Blow!",
+    "cuts": []
+  },
+  "1968": {
+    "id": "ch12_2180",
+    "append_r": false,
+    "text": "Aoko's Parry!",
+    "cuts": []
+  },
+  "1981": {
+    "id": "ch12_2193",
+    "append_r": false,
+    "text": "Aoko's Slider!",
+    "cuts": []
+  },
+  "2046": {
+    "id": "ch12_2258",
+    "append_r": false,
+    "text": "Aoko's Slider!",
+    "cuts": []
+  },
+  "2048": {
+    "id": "ch12_2260",
+    "append_r": false,
+    "text": "Riesbyfe's Gamaliel, full deployment!",
+    "cuts": []
+  },
+  "2141": {
+    "id": "ch12_2353",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Swat!",
+    "cuts": []
+  },
+  "2157": {
+    "id": "ch12_2369",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Slap!",
+    "cuts": []
+  },
+  "2173": {
+    "id": "ch12_2385",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Double Slap!",
+    "cuts": []
+  },
+  "2198": {
+    "id": "ch12_2410",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Pincer!",
+    "cuts": []
+  },
+  "2252": {
+    "id": "ch12_2464",
+    "append_r": false,
+    "text": "Satsukigami spreads negativity!",
+    "cuts": []
+  },
+  "2283": {
+    "id": "ch12_2495",
+    "append_r": false,
+    "text": "Satsukigami talks trash!",
+    "cuts": []
+  },
+  "2314": {
+    "id": "ch12_2526",
+    "append_r": false,
+    "text": "Satsukigami blocks you!",
+    "cuts": []
+  }
+}

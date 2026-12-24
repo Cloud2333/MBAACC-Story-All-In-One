@@ -1,0 +1,228 @@
+#pragma once
+#include <d3d9.h>
+#include <cstring>
+#pragma push_macro("R")
+#undef R
+#include <mfapi.h>
+#include <mfidl.h>
+#include <mfreadwrite.h>
+#include <wrl/client.h>
+#include <filesystem>
+#pragma pop_macro("R")
+
+#pragma comment(lib, "ole32.lib")
+#pragma comment(lib, "mfplat.lib")
+#pragma comment(lib, "mfreadwrite.lib")
+#pragma comment(lib, "mfuuid.lib")
+#pragma comment(lib, "delayimp.lib")
+
+namespace drama {
+
+// Decode the original H.264 stream only. The game's DirectSound cursor is the
+// common clock for captions and picture, including pauses and duplicate Presents.
+class Video {
+#ifdef DRAMA_VIDEO_AUDIT
+    friend struct VideoAudit;
+#endif
+    using Reader = Microsoft::WRL::ComPtr<IMFSourceReader>;
+    using Sample = Microsoft::WRL::ComPtr<IMFSample>;
+    Reader reader_;
+    Sample current_, next_;
+    Microsoft::WRL::ComPtr<IDirect3DTexture9> texture_;
+    bool com_ = false, mf_ = false, end_ = false, dirty_ = false, hadSample_ = false;
+    LONGLONG nextTime_ = 0, lastTime_ = 0;
+    LONG stride_ = 0, nextStride_ = 0;
+    UINT width_ = 0, height_ = 0, decodedHeight_ = 0, nextHeight_ = 0;
+    static constexpr DWORD stream = DWORD(MF_SOURCE_READER_FIRST_VIDEO_STREAM);
+
+    bool format() {
+        Microsoft::WRL::ComPtr<IMFMediaType> output;
+        GUID subtype{};
+        UINT w = 0, h = 0;
+        if (FAILED(reader_->GetCurrentMediaType(stream, &output)) ||
+            FAILED(output->GetGUID(MF_MT_SUBTYPE, &subtype)) || subtype != MFVideoFormat_RGB32 ||
+            FAILED(MFGetAttributeSize(output.Get(), MF_MT_FRAME_SIZE, &w, &h)) ||
+            !w || w > 4096 || h > 2304) return false;
+        // Keep the container's display aperture. The first decoded sample
+        // can add macroblock padding (640x360 becomes 640x368).
+        if (!width_) {
+            if (w * 9 != h * 16) return false;
+            width_ = w;
+            height_ = h;
+        }
+        if (w != width_ || h < height_ || h - height_ > 15) return false;
+        // Reading ahead may negotiate a new layout while current_ still needs uploading.
+        nextHeight_ = h;
+        nextStride_ = static_cast<LONG>(MFGetAttributeUINT32(output.Get(), MF_MT_DEFAULT_STRIDE, w * 4));
+        return true;
+    }
+
+    bool readNext() {
+        for (unsigned i = 0; !next_ && !end_ && i < 64; ++i) {
+            DWORD flags = 0;
+            if (FAILED(reader_->ReadSample(stream, 0, nullptr, &flags, &nextTime_, &next_)) ||
+                (flags & MF_SOURCE_READERF_ERROR)) return false;
+            // H.264 commonly finalizes the output stride on the first sample.
+            if ((flags & MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED) && !format()) return false;
+            end_ = (flags & MF_SOURCE_READERF_ENDOFSTREAM) != 0;
+        }
+        return next_ || end_;
+    }
+
+    bool firstScanline(BYTE*& scan, DWORD size) const {
+        const auto stride = std::abs(static_cast<LONGLONG>(stride_));
+        if (!scan || !decodedHeight_ || decodedHeight_ < height_ || stride < width_ * 4 ||
+            stride * decodedHeight_ > size || stride * decodedHeight_ > PTRDIFF_MAX) return false;
+        if (stride_ < 0)
+            scan += static_cast<ptrdiff_t>(stride) * static_cast<ptrdiff_t>(decodedHeight_ - 1);
+        return true;
+    }
+
+    bool upload(IDirect3DDevice9* device) {
+        if (!texture_ && FAILED(device->CreateTexture(width_, height_, 1, 0,
+            D3DFMT_X8R8G8B8, D3DPOOL_MANAGED, &texture_, nullptr))) return false;
+        if (!current_) {
+            // A positive first PTS (also after a seek) leaves a black frame until due.
+            D3DLOCKED_RECT dst{};
+            if (FAILED(texture_->LockRect(0, &dst, nullptr, 0))) return false;
+            for (UINT y = 0; y < height_; ++y)
+                std::memset(static_cast<BYTE*>(dst.pBits) + ptrdiff_t(y) * dst.Pitch, 0, width_ * 4);
+            if (FAILED(texture_->UnlockRect(0))) { releaseTexture(); return false; }
+            dirty_ = false;
+            return true;
+        }
+        Microsoft::WRL::ComPtr<IMFMediaBuffer> buffer;
+        if (FAILED(current_->ConvertToContiguousBuffer(&buffer))) return false;
+        Microsoft::WRL::ComPtr<IMF2DBuffer> plane;
+        BYTE* scan = nullptr;
+        LONG pitch = stride_;
+        if (SUCCEEDED(buffer.As(&plane))) {
+            if (FAILED(plane->Lock2D(&scan, &pitch))) return false;
+        } else {
+            DWORD size = 0;
+            if (FAILED(buffer->Lock(&scan, nullptr, &size))) return false;
+            if (!firstScanline(scan, size)) {
+                buffer->Unlock();
+                return false;
+            }
+        }
+        D3DLOCKED_RECT dst{};
+        const auto rowBytes = std::abs(static_cast<LONGLONG>(pitch));
+        const bool locked = scan && rowBytes >= width_ * 4 && rowBytes * height_ <= PTRDIFF_MAX &&
+                            SUCCEEDED(texture_->LockRect(0, &dst, nullptr, 0));
+        bool uploaded = false;
+        if (locked) {
+            for (UINT y = 0; y < height_; ++y)
+                std::memcpy(static_cast<BYTE*>(dst.pBits) + ptrdiff_t(y) * dst.Pitch,
+                            scan + ptrdiff_t(y) * pitch, width_ * 4);
+            uploaded = SUCCEEDED(texture_->UnlockRect(0));
+            if (!uploaded) releaseTexture();
+        }
+        const HRESULT unlocked = plane ? plane->Unlock2D() : buffer->Unlock();
+        dirty_ = !uploaded || FAILED(unlocked);
+        return !dirty_;
+    }
+
+public:
+    Video() = default;
+    Video(const Video&) = delete;
+    Video& operator=(const Video&) = delete;
+    ~Video() { close(); }
+    explicit operator bool() const { return reader_ != nullptr; }
+    IDirect3DTexture9* texture() const { return texture_.Get(); }
+    UINT width() const { return width_; }
+    UINT height() const { return height_; }
+    LONGLONG sampleTime() const {
+        LONGLONG pts = 0;
+        return current_ && SUCCEEDED(current_->GetSampleTime(&pts)) ? pts : -1;
+    }
+    void releaseTexture() { texture_.Reset(); dirty_ = true; }
+    void close() {
+        releaseTexture();
+        next_.Reset();
+        current_.Reset();
+        reader_.Reset();
+        if (mf_) MFShutdown();
+        if (com_) CoUninitialize();
+        mf_ = com_ = end_ = dirty_ = hadSample_ = false;
+        stride_ = nextStride_ = 0;
+        nextTime_ = lastTime_ = 0;
+        width_ = height_ = decodedHeight_ = nextHeight_ = 0;
+    }
+    bool openChapter(const std::filesystem::path& commonRoot, const wchar_t* chapter) {
+        auto path = commonRoot / L"chapters" / chapter;
+        path += L".mp4";
+        return open(path);
+    }
+    bool open(const std::filesystem::path& file) {
+        close();
+        if (openReader(file)) return true;
+        close();
+        return false;
+    }
+
+private:
+    bool openReader(const std::filesystem::path& file) {
+        // Keep the two audio albums and the game available on Windows N.
+        for (const auto* name : {L"mfplat.dll", L"mfreadwrite.dll"}) {
+            auto module = LoadLibraryExW(name, nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+            if (!module) return false;
+            FreeLibrary(module);
+        }
+        const HRESULT init = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+        if (FAILED(init) && init != RPC_E_CHANGED_MODE) return false;
+        com_ = SUCCEEDED(init);
+        if (FAILED(MFStartup(MF_VERSION))) return false;
+        mf_ = true;
+        Microsoft::WRL::ComPtr<IMFAttributes> attrs;
+        Microsoft::WRL::ComPtr<IMFMediaType> rgb;
+        if (FAILED(MFCreateAttributes(&attrs, 1)) ||
+            FAILED(attrs->SetUINT32(MF_SOURCE_READER_ENABLE_VIDEO_PROCESSING, TRUE)) ||
+            FAILED(MFCreateSourceReaderFromURL(file.c_str(), attrs.Get(), &reader_)) ||
+            FAILED(reader_->SetStreamSelection(DWORD(MF_SOURCE_READER_ALL_STREAMS), FALSE)) ||
+            FAILED(reader_->SetStreamSelection(stream, TRUE)) ||
+            FAILED(MFCreateMediaType(&rgb)) ||
+            FAILED(rgb->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Video)) ||
+            FAILED(rgb->SetGUID(MF_MT_SUBTYPE, MFVideoFormat_RGB32)) ||
+            FAILED(reader_->SetCurrentMediaType(stream, nullptr, rgb.Get())) ||
+            !format()) return false;
+        return advance(0);
+    }
+
+public:
+    bool advance(unsigned ms) {
+        if (!reader_) return false;
+        const LONGLONG time = LONGLONG(ms) * 10000;
+        if (time < lastTime_ || time - lastTime_ > 20000000) {
+            PROPVARIANT pos{};
+            pos.vt = VT_I8;
+            pos.hVal.QuadPart = time;
+            if (FAILED(reader_->SetCurrentPosition(GUID_NULL, pos))) return false;
+            next_.Reset();
+            current_.Reset();
+            dirty_ = true;
+            end_ = false;
+        }
+        lastTime_ = time;
+        // Discard late frames without uploading them; keep one pending sample
+        // so a future PTS is never shown early.
+        if (!readNext()) return false;
+        while (next_ && nextTime_ <= time) {
+            current_ = std::move(next_);
+            decodedHeight_ = nextHeight_;
+            stride_ = nextStride_;
+            dirty_ = true;
+            if (!readNext()) return false;
+        }
+        if (current_ || next_) {
+            hadSample_ = true;
+            return true;
+        }
+        return end_ && hadSample_;
+    }
+    bool prepare(IDirect3DDevice9* device, unsigned ms) {
+        return device && advance(ms) && ((!dirty_ && texture_) || upload(device));
+    }
+};
+
+} // namespace drama

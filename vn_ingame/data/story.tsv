@@ -1,0 +1,13 @@
+# UTF-8, fields separated by tabs. Empty media keys are valid.
+start	intro
+page	intro	keeper	旁白	雾从渡口漫上来。码头的灯还亮着，值班室里却已经没有人了。				
+page	keeper	choice	渡口值班员	备用灯在仓库。你先帮我看着水位，等我回来再去接船。	preview_neutral			
+page	choice		旁白	雾里传来两声短铃。对岸还有人等着答复。				
+choice	choice	letter	回铃，让船等候
+choice	choice	signal	提着灯走近渡口
+page	letter	-	旁白	铃声穿过雾。船长回了第三声。				
+page	signal	crossing	渡口值班员	灯在你手上。我们去第二根系缆桩。				
+battle	crossing	dock	return	interrupt
+page	dock	-	旁白	灯光照出了船头，也照出了脚边的水线。				
+page	return	-	旁白	浪头打上来。两人退回了值班室。				
+page	interrupt	-	旁白	手提灯灭了。两人决定等雾散再出门。				

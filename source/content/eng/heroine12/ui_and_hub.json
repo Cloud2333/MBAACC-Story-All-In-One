@@ -1,0 +1,595 @@
+{
+  "title": "Back Alley Satsuki: The Twelve Palaces of Heroines",
+  "subtitle": "Rojiura SATSUKI Chapter Heroine Sanctuary",
+  "top_prologue": [
+    "The year is 20XX. The industry is in utter chaos.",
+    "Entertainment releases pour out one after another. The moe industry expands without end.",
+    "In the financial world, moe stocks thrash wildly; in the cities, heroines with overlapping traits stake out turf, and sisters turn against sisters.",
+    "\"This can't go on! I watch anime every day and still can't keep up with the new shows! The laws of space and time are breaking down!\"",
+    "They were already completely out of whack, of course, but humanity realized its mistake and introduced a new system.",
+    "A rule to halt any further increase in heroines and keep the world properly managed.",
+    "The Holy Grail System—namely, the Regular Star System.",
+    "",
+    "Gold Heroines: top idols guaranteed the absolute leading role.",
+    "Silver Heroines: those who can swap places with a Gold depending on the situation.",
+    "And Bronze Heroines: heroines in name, yet with scant screen time, not even allowed into the opening.",
+    "Through this system, the peace of the world was maintained.",
+    "Yet by nature, all heroines are of equal worth.",
+    "No heroine stands above another, and no heroine may obstruct another's rights.",
+    "To light the signal fire of revolution in an industry frozen solid by clichés, five Bronze Heroines now rise!"
+  ],
+  "palaces": [
+    {
+      "id": 1,
+      "hash": "97d94c94e49e864d7bc0ee5a757a54c6",
+      "zodiac": "Rat",
+      "name": "Palace 1 - Rat",
+      "boss": "Ayaka Sajyou",
+      "ep_title": "Episode 1",
+      "ep_sub": "The Original, Yet the Newest!\nWill You Ever Truly Get Your Time to Shine?!",
+      "battle": true,
+      "x": 451,
+      "y": 57
+    },
+    {
+      "id": 2,
+      "hash": "360e9b6dec33dcf6a1346cf09a276423",
+      "zodiac": "Ox",
+      "name": "Palace 2 - Ox",
+      "boss": "Armed Gorgon",
+      "ep_title": "Episode 2",
+      "ep_sub": "Cinderella Girl of Sorrow!\nThanks for the Memories, Meisou Mind!",
+      "battle": false,
+      "x": 618,
+      "y": 71
+    },
+    {
+      "id": 3,
+      "hash": "14f0d205f5c5de9258e218841ea06b1b",
+      "zodiac": "Tiger",
+      "name": "Palace 3 - Tiger",
+      "boss": "Red Saber",
+      "ep_title": "Episode 3",
+      "ep_sub": "Imperator...?\nAre You Red? Are You White? Which Is It?",
+      "battle": true,
+      "x": 723,
+      "y": 159
+    },
+    {
+      "id": 4,
+      "hash": "9537e91ac541975f5f3617870cb899da",
+      "zodiac": "Rabbit",
+      "name": "Palace 4 - Rabbit",
+      "boss": "Shiki Ryougi",
+      "ep_title": "Episode 4",
+      "ep_sub": "A True Gold Heroine!\nPeerless Swordplay! Fear the Critical Hit!",
+      "battle": true,
+      "x": 787,
+      "y": 314
+    },
+    {
+      "id": 5,
+      "hash": "6ee4002a94c71e9b358caee91cf66f90",
+      "zodiac": "Dragon",
+      "name": "Palace 5 - Dragon",
+      "boss": "Red Lancer",
+      "ep_title": "Episode 5",
+      "ep_sub": "An Assassin from CCC!\nThe Deadly Supersonic of Crimson Blood!",
+      "battle": false,
+      "x": 730,
+      "y": 472
+    },
+    {
+      "id": 6,
+      "hash": "4e67bec2ca1e1f48943ea4f63a60c06b",
+      "zodiac": "Snake",
+      "name": "Palace 6 - Snake",
+      "boss": "Kanata Ishizue",
+      "ep_title": "Episode 6",
+      "ep_sub": "Seven Lost Years!\nDangerous XXX—An Infinite Wait for Its Return!",
+      "battle": false,
+      "x": 622,
+      "y": 591
+    },
+    {
+      "id": 7,
+      "hash": "d22524a232cb7f1170a67b15885a2d3b",
+      "zodiac": "Horse",
+      "name": "Palace 7 - Horse",
+      "boss": "Aoko Aozaki",
+      "ep_title": "Episode 7",
+      "ep_sub": "Would You Like Beams? Or Would You Prefer Fists?",
+      "battle": true,
+      "x": 455,
+      "y": 656
+    },
+    {
+      "id": 8,
+      "hash": "5003e2e8b093e8ee5273b12ebecebe21",
+      "zodiac": "Sheep",
+      "name": "Palace 8 - Sheep",
+      "boss": "Fluffcueid",
+      "ep_title": "Episode 8",
+      "ep_sub": "A Tragedy of Heaven, Void and Blood",
+      "battle": false,
+      "x": 303,
+      "y": 599
+    },
+    {
+      "id": 9,
+      "hash": "10c56caaa9050a725a90df4b06a05f2f",
+      "zodiac": "Monkey",
+      "name": "Palace 9 - Monkey",
+      "boss": "Homura Hinooka",
+      "ep_title": "Episode 9",
+      "ep_sub": "Schoolgirl Pyromancer!\nThat Was Flare, Not Fire!",
+      "battle": false,
+      "x": 206,
+      "y": 489
+    },
+    {
+      "id": 10,
+      "hash": "c7c9df5329b111f49d2f996cc9849575",
+      "zodiac": "Rooster",
+      "name": "Palace 10 - Rooster",
+      "boss": "Sakurako Megabayashi",
+      "ep_title": "Episode 10",
+      "ep_sub": "Thank You.\nNot Even Able to Say Those Simple Words",
+      "battle": true,
+      "x": 190,
+      "y": 334
+    },
+    {
+      "id": 11,
+      "hash": "fd81576e055f92adaf7f77d8e12e90e8",
+      "zodiac": "Dog",
+      "name": "Palace 11 - Dog",
+      "boss": "Jeanne d'Arc",
+      "ep_title": "Episode 11",
+      "ep_sub": "DOG IS GOD!\nThe Secret of Revelation!",
+      "battle": false,
+      "x": 200,
+      "y": 168
+    },
+    {
+      "id": 12,
+      "hash": "fa3f634cf9824be32b3a345a6df22fce",
+      "zodiac": "Boar",
+      "name": "Palace 12 - Boar",
+      "boss": "Akiha Tohno",
+      "ep_title": "Episode 12",
+      "ep_sub": "License to Kill!\nSatsuki Dies by Diploma!",
+      "battle": true,
+      "x": 294,
+      "y": 71
+    },
+    {
+      "id": 13,
+      "hash": "db63b7e51abcf05f33deaad6a6440acd",
+      "zodiac": "Grail",
+      "name": "Top Floor - Greater Grail Chamber",
+      "boss": "Ultimate Satsuki",
+      "ep_title": "Episode 13",
+      "ep_sub": "Farewell, Satsuki...!\nMay Bronze Live Forever!",
+      "battle": true,
+      "x": 426,
+      "y": 296
+    }
+  ],
+  "story_paragraphs": [
+    {
+      "style": "bold",
+      "text": "“TYPE-MOON right now has lost its mind. Something's seriously wrong with it.”"
+    },
+    {
+      "style": "normal",
+      "text": "So said the man who appeared before Satsuki and her friends in the alley they called home.\nHis name was Shirou Emiya, a producer holding half the casting authority in the TYPE-MOON world.\nQuestioning the current heroine system, he proposed a rotation system that would “make everyone a little happier,” only to be forced out of his job by the schemes of the top idols who had quietly seized power.\nSpotting leading-lady heroine power in Bronze Heroine Satsuki, he asked if she would fight alongside him.\nSatsuki wasn't eager, yet he insisted that simply escorting Producer Shirou to the heart of the TV world would make changing the system possible.\nSwept along by Sion's silver tongue and Shirou's desperation, Satsuki became a rebel against the industry."
+    },
+    {
+      "style": "bold",
+      "text": "“For every heroine who never gets a scene...!”"
+    },
+    {
+      "style": "normal",
+      "text": "With that rallying cry, three Bronze Heroines, Satsuki, Sion and Ries, left the alley.\nTheir goal was a distant sanctuary, the Twelve Palaces of Lunar TV.\nThey fought off wave after wave of Black and Silver Heroines,\nworked countless part-time jobs to pay their fares and finally reached the Twelve Palaces."
+    },
+    {
+      "style": "satsuki",
+      "text": "“Yay, we made it! That's our journey over, right?\nNow Shirou can do his protagonist thing and sort it all out overnight!\nHe sure wouldn't shut up about 'hero of justice, hero of justice'!”"
+    },
+    {
+      "style": "normal",
+      "text": "Easygoing Satsuki figured escorting Producer Shirou there was all it would take.\nThen, right outside the gates of the Twelve Palaces, a mysterious Assassin (Hasako) struck him down.\n“But why?” Leaving those last words behind, Producer Shirou dropped without a fuss."
+    },
+    {
+      "style": "satsuki",
+      "text": "“Aw man. Shirou got killed, huh? Guess it can't be helped then.”"
+    },
+    {
+      "style": "normal",
+      "text": "“Guess it wasn't meant to be.” They were all set for a leisurely stroll home.\nBut Assassin Hasako barred their way."
+    },
+    {
+      "style": "hasako",
+      "text": "“Not so fast! You rebels picked today because fate can be rewritten! I'll never let you set foot in the Twelve Palaces!”"
+    },
+    {
+      "style": "normal",
+      "text": "Nobody had asked Hasako to divulge classified information. She did anyway.\nWarming to her subject, she spelled out the rules.\nAny heroine who cleared all twelve palaces and reached the top floor on April 1st would become a Gold Heroine.\n(For every new Gold Heroine, one of the old guard gets demoted at random.)\nSion and Ries were sold. Satsuki, still dreading the fight, was looking for a way out."
+    },
+    {
+      "style": "satsuki",
+      "text": "“Let's leave the dangerous stuff alone and go back to the alley, okay?”"
+    },
+    {
+      "style": "normal",
+      "text": "Satsuki turned her best puppy-dog eyes on Sion.\nToo late. Riesbyfe, Knight of the Iron Fist, had already punched Hasako to death."
+    },
+    {
+      "style": "satsuki",
+      "text": "“Eeeek! What kind of heroine causes a splatter-fest like this?!\nThat's so ruthless, even the midnight (12 AM) broadcast slot could barely air it!\nRies, why are you so merciless with enemies?!”"
+    },
+    {
+      "style": "ries",
+      "text": "“It's fine. Assassin lives don't count as human lives. More importantly, Satsuki, look at this.”"
+    },
+    {
+      "style": "normal",
+      "text": "Riesbyfe played the recording she'd taken from Hasako.\nA hologram showed the Greater Grail on the top floor, the beating heart of the TV station.\nAnd there, tossed into the Grail for fuel, was the other top producer, Shiki Tohno!"
+    },
+    {
+      "style": "satsuki",
+      "text": "“L-Let's go, everyone...! I'm scared, but I've got to save Tohno!”"
+    },
+    {
+      "style": "sion",
+      "text": "“A prime-time slot and the man of your dreams in one fell swoop. Well done, Satsuki. That's how a heroine does it.”"
+    },
+    {
+      "style": "ries",
+      "text": "“Hmm. Can't say I approve of that last goal, but I'm glad you're fired up, Satsuki.”"
+    },
+    {
+      "style": "ciel",
+      "text": "“Absolutely. Let's hurry up and kill them all. Top idols, my foot.”"
+    },
+    {
+      "style": "heroinex",
+      "text": "“Excess heroines must simply be culled. Purging Saber-type heroines falls under my jurisdiction.”"
+    },
+    {
+      "style": "normal",
+      "text": "Somewhere along the way, they'd picked up a couple of dependable allies.\n“Wait. Who are those two?” Still scratching their heads, Satsuki and her friends broke into a run.\nNext stop, the Greater Grail Chamber on the top floor!\nFight for your place among the Gold Heroines, idols of the back alley!"
+    }
+  ],
+  "emb_display_names": {
+    "satsuki": "Satsuki",
+    "sion": "Sion",
+    "ries": "Ries",
+    "ciel": "Ciel",
+    "heroine_x": "Heroine X",
+    "hermes": "Hermes",
+    "ayaka": "Ayaka",
+    "red_saber": "Red Saber",
+    "shiki": "Shiki",
+    "aoko": "Aoko",
+    "giant_sakura": "Giant Sakura",
+    "akiha": "Akiha",
+    "satsukigami": "Satsukigami",
+    "infinity": "Infinity",
+    "missing_button": "Error: Missing button image"
+  },
+  "yokoku_subtitles": {
+    "YOKOKU01": [
+      {
+        "t": 2750,
+        "zh": "Right off the bat, we're already losing that Sanctuary feel!\nHuh, so what is this—B't X? Silent Knight Sho?"
+      },
+      {
+        "t": 9200,
+        "zh": "No, Satsuki! That hill leads to the underworld!"
+      },
+      {
+        "t": 12100,
+        "zh": "Next on Back Alley Satsuki: The Twelve Palaces of Heroines!\nForever Blue—in the Face! Wait, isn't that a corpse already?!"
+      }
+    ],
+    "YOKOKU02": [
+      {
+        "t": 2750,
+        "zh": "Totally unrelated, but have you bought EXTRA CCC yet?\nWhat? She's White Saber now instead of Red Saber?"
+      },
+      {
+        "t": 8900,
+        "zh": "Oh, even Tange-san said that's Saber Bride!"
+      },
+      {
+        "t": 12100,
+        "zh": "Next time: Praise Makes Me Grow!\nMaybe I'm in it as a secret character... As if!"
+      }
+    ],
+    "YOKOKU03": [
+      {
+        "t": 2750,
+        "zh": "Our free-to-play streak runs into an unspeakable foe!\nSion, Ries, Ciel—even Mysterious Heroine X—are forced to pay up one by one!"
+      },
+      {
+        "t": 13100,
+        "zh": "Next time! Cut! It's just a head coming off!\nHuh? That gets us a D rating?!"
+      }
+    ],
+    "YOKOKU04": [
+      {
+        "t": 2750,
+        "zh": "A dragon's roar shakes Palace Five! Glow sticks dance! Shaved ice flies off shelves!\nOtaku faint from anemia! This place feels weirdly like the Budokan!"
+      },
+      {
+        "t": 11900,
+        "zh": "Yet everyone who gathered here somehow looks like they're in pain."
+      },
+      {
+        "t": 14450,
+        "zh": "Next time! Wrong Kind of Dragon!\nIdol law is breaking down!"
+      }
+    ],
+    "YOKOKU05": [
+      {
+        "t": 2750,
+        "zh": "Eating after 10 PM is a maiden's enemy, but I can't resist that stashed mille-feuille!\nFine—I'll just burn off every calorie I ate with sports!"
+      },
+      {
+        "t": 11000,
+        "zh": "Next time! Back Alley Sweets! Caramel on Konjac?!\nSo much for beauty sleep. It's three in the morning."
+      }
+    ],
+    "YOKOKU06": [
+      {
+        "t": 2750,
+        "zh": "Every idol heroine dreams of basking in the spotlight at least once!\nOnly this spotlight is somehow literally hot and dangerous!"
+      },
+      {
+        "t": 10100,
+        "zh": "Eek, Sion! Your back is scorching—it's scorching!"
+      },
+      {
+        "t": 13100,
+        "zh": "Next time: Would You Like Beams? Or Would You Prefer Fists?\nLow birthrates and aging populations accelerate!"
+      }
+    ],
+    "YOKOKU07": [
+      {
+        "t": 2750,
+        "zh": "Does everyone have a dream? I'm inside a dream right now.\nWhat's happening outside? I'm too scared to open my eyes!"
+      },
+      {
+        "t": 10800,
+        "zh": "Next time! A Tragedy of Heaven, Void and Blood.\nThe princess drinks heroine blood, sweet and spicy."
+      }
+    ],
+    "YOKOKU08": [
+      {
+        "t": 2750,
+        "zh": "Faced with Arcueid's overwhelming power, the Bronze Heroines lost two friends.\nFarewell, comrades! We'll march on over both our grief and your corpses!"
+      },
+      {
+        "t": 12100,
+        "zh": "Next time! I Hear Makidera's Quitting the Club!\nEver slept in an alley?!"
+      }
+    ],
+    "YOKOKU09": [
+      {
+        "t": 2750,
+        "zh": "We hit it off with Homura and joined the Nu-Terra settlers!\nNo, Ries! Slash-and-burn doesn't mean torch the seed grain first!"
+      },
+      {
+        "t": 10500,
+        "zh": "Next time! These Seeds Are Tomorrow's Hope!\nTomorrow Matters More! Now that's a Fire Girl!"
+      }
+    ],
+    "YOKOKU10": [
+      {
+        "t": 2750,
+        "zh": "Only two Gold Heroines left! Next up: shameless thighs, shameless cleavage!\nHer difference from Saber is sex appeal. Just who could she be?!"
+      },
+      {
+        "t": 10000,
+        "zh": "What a mysterious, formidable foe! Can we win?\nI won't lose!"
+      },
+      {
+        "t": 14600,
+        "zh": "Next time! Satsuki Falls! Don't miss it!\n...Wait, I fall?!"
+      }
+    ],
+    "YOKOKU11": [
+      {
+        "t": 2750,
+        "zh": "“Going by the original, the last guard should be a bit of a dud, right?”\nThat's what I tell myself as we reach the final palace."
+      },
+      {
+        "t": 10400,
+        "zh": "We finally meet! The last Gold Heroine is..."
+      },
+      {
+        "t": 13100,
+        "zh": "Next time! My Little Sister Can't Be This Red!!\nLovely to meet the family!"
+      }
+    ],
+    "YOKOKU12": [
+      {
+        "t": 2750,
+        "zh": "Thanks for all the support! This project was nothing but crazy stunts, yet we made it!\nThe final boss is obviously Kohaku anyway—one clean win and it's all wrapped up!"
+      },
+      {
+        "t": 11300,
+        "zh": "Next time! New Series Begins! Shock! The Entire Back Alley Cast Is Replaced!\nLooking forward to it! ...There's no way this is right!"
+      }
+    ]
+  },
+  "player_ui": {
+    "prologue": "Prologue",
+    "close": "× Close",
+    "back": "← Back",
+    "story": "Story",
+    "characters": "Characters",
+    "battle": "Battle  ",
+    "cleared": "★ Cleared  ",
+    "fast_forward": "Fast-forward >>",
+    "auto": "Auto",
+    "history": "Dialogue Log",
+    "history_help": "Up/Down or mouse wheel to scroll. Cancel to close.",
+    "pause": "Pause - Episode %d",
+    "resume": "Resume",
+    "auto_on": "Auto On",
+    "auto_off": "Auto Off",
+    "open_history": "View Dialogue Log",
+    "hide_text": "Hide Text",
+    "skip_wait": "Skip Wait",
+    "return_clock": "Back to Palace Clock",
+    "return_story": "Back to Story Menu",
+    "controls": "Left: Auto   Up: Log   Hold Right or Ctrl: Fast-forward",
+    "confirm_clock": "Leave this episode for the Palace Clock?",
+    "confirm_story": "Leave this episode for the Story Menu?",
+    "ok": "OK",
+    "cancel": "Cancel"
+  },
+  "image_text": {
+    "0007a20d3413d99dcefca466fc9b4072.jpg": "Month / Day / On Duty",
+    "02e77ff35281e5c3f176dfc27ed3463d.jpg": "Episode 8\nA Tragedy of Heaven, Void and Blood\nChoking on my heroine dreams",
+    "064136ce7044f39324904da11dda1176.jpg": "Red & White Idol Sakurako Megabayashi",
+    "0679fb7a66f6eefe53b1cba47c1f10ae.jpg": "Series & Supervision: Kinoko Nasu\nScript & Battle Kinoko Nasu\nGold Heroine\nUltimate Satsuki\nDesign & Art\nTakashi Takeuchi\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nModel: Otoyuki Sunatori\nBattle FX: Hirokazu Koyama",
+    "088071cb9016c36238a831cc5449cab6.jpg": "Episode 12\nMy Little Sister Can't Be This Red!!",
+    "0c84cd4f18c51fe9532c6eb6dd5bff63.jpg": "Red is a pain",
+    "0df0ec7227f9e54e909566067134d5fe.jpg": "Choking on my heroine dreams",
+    "10576e0674889d5ab89afd4aa7574e8e.jpg": "Series & Supervision: Kinoko Nasu\nScript ACPI\nBattle: Kinoko Nasu\nGold Heroine\nBeheading Bunny Shiki Ryougi\nDesign & Art\nTomonori Sudo\nColor: Mika Matsuoka, Mikako Senzaki / Compositing: Yuichi Terao, Sae Yoshikawa\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama",
+    "11526e5d9a8ef8b3197eabf62fd68c1e.jpg": "Red is a pain",
+    "139be52e548518d449d21c157875940a.jpg": "Episode 6\nSeven Lost Years!\nDangerous XXX—An Infinite Wait for Its Return!",
+    "154712c22bb3ff7768a8dcc05aa041af.jpg": "CCC48 Red Lancer",
+    "1588b8410f5881ed8205f488169de23a.jpg": "Interviewer Akiha",
+    "15c9c42a88fe19e534d6efd247185a89.jpg": "Next update: April 1, 2 AM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nArmed Gorgon\nArt: Shimokoshi\nSee you next time!",
+    "1730d503e06a25c252ca8928f7f7ad38.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: French-Bread\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON\nRed is a pain",
+    "197a416cda5f8458979155e291761bed.png": "Fake boobs",
+    "1c8b96af825447319b1a10d30a368fbe.jpg": "Back Alley Satsuki: The Twelve Palaces of Heroines\nUltimate Satsuki\nArt: Takashi Takeuchi\nModel: Otoyuki Sunatori\nThanks for watching!",
+    "241a21a06f0fcaa2a3c34c28e3401d3e.png": "Fake boobs",
+    "2680bdb31daaaa81bc40ebec530b3461.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: ufotable\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON",
+    "2cbe2dd6c9119fe600a750a164e245ce.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON\nRed is a pain",
+    "330b554ea80589dd79bd45b2fd284a46.jpg": "Next update: April 1, 1 AM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nMousney Idol AYAKA\nArt: Nakahara\nSee you next time!",
+    "3481c166a5cdf54721d9cc16c98579fa.png": "Choose Fighter 4",
+    "357db298bbfc5b7e6c4a755c43026804.jpg": "Series & Supervision: Kinoko Nasu\nScript Yuichiro Higashide\nGold Heroine\nKamikaze Magical Girl Jeanne\nDesign & Art\nOtotsugu Konoe\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi",
+    "391d0422c61111b2fde39e96feb134e5.jpg": "Episode 13\nNew Series Begins!\nShock! The Entire Back Alley Cast Is Replaced!",
+    "40a2758dc085bcbcf97690871a2777d8.jpg": "Episode 6\nBack Alley Sweets! Caramel on Konjac?!",
+    "42ead76435982121789645b49afaa537.png": "Never Give Up",
+    "47bcf90c674cd0aede5d561fcee1b83c.jpg": "Red is a pain",
+    "4af24d9c2ac45a9271e19616e5862d66.jpg": "Sickly Kid Sister Idol in Quarantine Kanata Ishizue",
+    "516841617e13f4c56bb36d73f70bff9c.jpg": "Series & Supervision: Kinoko Nasu\nScript Kinoko Nasu\nGold Heroine\nSickly Kid Sister Idol in Quarantine Kanata Ishizue\nDesign & Art\nHirokazu Koyama\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi",
+    "52e5287ac24a03957ad807e6effec3b7.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: French-Bread\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON\nRed is a pain",
+    "53729e5cf0a91d996b72c60c1ce5df10.jpg": "Satsuki Falls!",
+    "54a167ab3b105c7f344c1d174f217b76.jpg": "Series & Supervision: Kinoko Nasu\nScript Eiichiro Mashin\nBattle: Kinoko Nasu\nGold Heroine\nRed & White Idol Sakurako Megabayashi\nDesign & Art\nTakao Aotsuki\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama",
+    "55fdc2e0789b8ab18c7e6603620469b3.jpg": "Beheading Bunny Shiki Ryougi",
+    "5b41da62da6bd04fd4b664810d0fdb83.png": "Send Ries",
+    "63e53fb298367172efdd79602c23ef4e.png": "Choose Fighter 5",
+    "6454590913362d5691cd7040670b1a18.png": "Fake boobs",
+    "645a855726c8ae67b25603a8b838d207.jpg": "Next update: April 1, 8 AM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nIdol Emperor Red Saber\nArt: Robina\nSee you next time!",
+    "6fcacf9c8516d599037318ce68ab97c6.png": "Retry",
+    "701da75d00deeae8fbf2f711b4c769d1.jpg": "Series & Supervision: Kinoko Nasu\nScript Eiichiro Mashin\nGold Heroine\nArmed Gorgon\nDesign & Art\nShimokoshi\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi",
+    "70b862801c7463c4d72d3196f94146cc.jpg": "Next update: April 1, 8 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nKamikaze Magical Girl Jeanne\nArt: Ototsugu Konoe\nSee you next time!",
+    "763e17fe628afc9c27fc2955ab63e74c.jpg": "Schoolgirl Idol Homura Hinooka",
+    "783f057bc098d3946815b6d3564136cb.jpg": "Series & Supervision: Kinoko Nasu\nScript ACPI\nBattle: Kinoko Nasu\nGold Heroine\nUnidentified Flying Idol Aoko Aozaki\nDesign & Art\nShizuki Morii\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama",
+    "78b9271af33bee7b3941f8ff2eb7c299.png": "Take your little games outside.",
+    "7931b2f6ccbe32a3f7235046fbe75a11.jpg": "Episode 9\nSchoolgirl Pyromancer!\nThat Was Flare, Not Fire!",
+    "7cb14c192133c082b10471aefb5b328e.jpg": "Bring it on!! / Thump! Thump! Thump! / BA-AAAM! / BOOOING!",
+    "7df56e8de8caa8614196a28df1ab2130.jpg": "Mousney Idol AYAKA",
+    "7dff8787b5c612ca722944f1e98690b3.jpg": "Episode 3\nImperator...?\nRed or White? Make Up Your Mind!",
+    "7ee00819ec545ee67f5887df30a68c9b.png": "Fake boobs",
+    "7f2afb6454b068eb06b6f9ee803165b5.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON",
+    "8550bf42f1facf086a1d9878a0fe95b2.png": "Send Satsuki",
+    "85e612c6e35f169900acb757b01096f9.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: Marvelous AQL\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON",
+    "8682f0c321d5c0148d494e7ad355a609.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON",
+    "86f42a9a6479883b317b0261d30eb987.jpg": "GAME OVER / Gah-meh OH-beh-rah!",
+    "8a89421f8d52041551978ef63e11861d.jpg": "Red is a pain",
+    "8a963c48ce21988500489d84d5beed91.jpg": "Series & Supervision: Kinoko Nasu\nScript Keikenchi\nBattle: Kinoko Nasu\nGold Heroine\nIdol Emperor Red Saber\nDesign & Art\nRobina\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama",
+    "8ddced72a0a6576242a80d0a0f68ba00.jpg": "Back Alley Satsuki: The Twelve Palaces of Heroines\nNext Episode",
+    "8e80f390545224adcb444b348649b37d.jpg": "Episode 4\nCut! It's Just a Head Coming Off!",
+    "8e995a399240f296a45ecdf4337bbb51.png": "Choose Fighter 2",
+    "8f2b11e596921c09a63b6c9d1ac225a9.jpg": "Series & Supervision: Kinoko Nasu\nScript Meteo Hoshizora\nGold Heroine\nSchoolgirl Idol Homura Hinooka\nDesign & Art\nBUNBUN\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi",
+    "92a9311d60484021657e7851a61989fc.jpg": "Episode 12\nLicense to Kill!\nSatsuki Dies by Diploma!",
+    "94244bd77ff702300d32974ea1055a26.png": "Send Ciel",
+    "95247846cf7e91341d02c8a2c06b2ebb.jpg": "Ciel covers her eyes. BANG! Ciel: My eyes! My eyes! Aah! My eyes! Urk! My eyes!",
+    "989ef2a0922c87f6697e462074ab20c0.jpg": "Next update: April 1, 3 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nFluffy Idol Fluffcueid\nArt: B-suke\nSee you next time!",
+    "9c10738b870f0272adb1684a445f2746.jpg": "Episode 13\nFarewell, Satsuki!\nBronze Forever!",
+    "9c6b50f755e3209b0f0a10fa4342794a.jpg": "I've only just begun to climb this endless hill of heroines...",
+    "9d3fa79d272ae290b4b9e6188062db7b.jpg": "Series & Supervision: Kinoko Nasu\nScript Kinoko Nasu\nGold Heroine\nCCC48 Red Lancer (Center)\nDesign & Art\nWada Arco\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama",
+    "9eab79c9e2977fa051814e4f60aaa0f0.jpg": "Episode 4\nA True Gold Heroine!\nPeerless Swordplay! Fear the Critical Hit!",
+    "a0f589b6230ca14f6967689230041cec.png": "Fake boobs",
+    "a1163278fe95b063a2d175ace62bff96.jpg": "Episode 8\nA Tragedy of Heaven, Void and Blood",
+    "a1f8474bf65fcfce88059b728ac89590.png": "Serves you right! LOL",
+    "a221b7ccbb28da4c0446a57f4895a0b2.png": "Drop dead. Drop dead. Drop dead.",
+    "a5d5287c481586e8ebfe2343885e3dbb.jpg": "Fluffy Idol Fluffcueid",
+    "a62ddba556118bf1685f77d9e66ec891.jpg": "Episode 10\nThese Seeds Are Tomorrow’s Hope! Tomorrow Matters More!",
+    "a76b0e1c7878f9e2698bb35202e47779.jpg": "Next update: April 1, 1 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nSickly Kid Sister Idol in Quarantine Kanata Ishizue\nArt: Hirokazu Koyama\nSee you next time!",
+    "a789c809a14fe28b9d03d3b5ade7402c.png": "Start",
+    "ab26e035bb9677dfd033be220025e774.jpg": "Kamikaze Magical Girl Jeanne",
+    "adb555683957535c344544fe8e391c44.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: Lerche\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON",
+    "ae484e31db84d0c33ca46b8e257a5ce1.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: Marvelous AQL\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON",
+    "b38ed9dbb69f9e9e12914e901705b5ba.jpg": "Ultimate Satsuki",
+    "b55c8de70992c5f04f944422ff7a60d1.png": "Send Heroine X",
+    "b74b525f24636542aba10e408a61ce21.jpg": "Food is calories!",
+    "b89f3a2870eb99765c6b1ef9cb6b531f.jpg": "Series & Supervision: Kinoko Nasu\nScript Keikenchi\nGold Heroine\nInterviewer Akiha\nDesign & Art\nBLACK\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama",
+    "b99a40307737de5dad49dc52b661baec.jpg": "Episode 5\nAn Assassin from CCC!\nSupersonic Bloodbath!",
+    "bb862e5a007f187053d11da30016e7eb.jpg": "Episode 2\nForever Blue (in the Face)",
+    "bbe0c4f7a1dfd690e1b1452105ef2ba8.jpg": "Next update: April 1, 10 AM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nCCC48 Red Lancer\nArt: Wada Arco\nSee you next time!",
+    "c1b279dc12fe1084f58aec574c3c719c.jpg": "Series & Supervision: Kinoko Nasu\nScript ACPI\nGold Heroine\nFluffy Idol Fluffcueid\nDesign & Art\nB-suke\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi",
+    "c5243d2245ee9c8e57f8e8b04766119c.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON\nRed is a pain",
+    "c552d734f691f2e76c64f9459b1011a8.jpg": "Episode 7\nBeams or Fists?",
+    "c7664dfd66adae525ffd67d60d19a6f9.jpg": "Tap! Swipe! Tap! Flick! Tap! Flick! Swipe! Clack! / Flick! Tap! Flick! Tap! Swipe! / ...",
+    "c767707195967f3096302a6c9bb77760.jpg": "Next update: April 1, 6 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nSchoolgirl Idol Homura Hinooka\nArt: BUNBUN\nSee you next time!",
+    "c89296b501df010fe0e7e8d664514dd1.png": "Choose Fighter 3",
+    "c9e25c164e0db749b55a0afedde5844b.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON",
+    "cd63edffdc66b45636f08378173e49cc.jpg": "Next update: April 1, 2 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nUnidentified Flying Idol Aoko Aozaki\nArt: Shizuki Morii\nSee you next time!",
+    "cdf21d3d360dd9532274417dd011f382.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON",
+    "ced8b4053508e655508c35e32eba8380.png": "Continue",
+    "cffb858007fc3776d6fe9799e9275f33.jpg": "Month / Day / On Duty",
+    "d002fc8bf54c29f9369610198ad0d230.jpg": "Idol Emperor Red Saber",
+    "d10b4d2ab8d5438a33cd4a5d6cdaa7b3.jpg": "Series & Supervision: Kinoko Nasu\nScript Eiichiro Mashin\nBattle: Kinoko Nasu\nGold Heroine\nMousney Idol AYAKA\nDesign & Art\nNakahara\nAdventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nBattle Direction & Script: Azanashi\nBattle Art: Keikenchi, Takao Aotsuki\nBattle FX: Hirokazu Koyama",
+    "e104c15b046527d09912eea4c62c688f.png": "Choose Fighter 1",
+    "e111be291ada21ef0f6adf072d867348.jpg": "Back Alley Satsuki: The Twelve Palaces of Heroines",
+    "e285d49a532d183037318211a751fa68.jpg": "Red is a pain",
+    "e4466dfdfd9a32fa2e845a876de303c0.jpg": "Unidentified Flying Idol Aoko Aozaki",
+    "e5678fb636e96270afd5711e81a478d3.jpg": "Interviews",
+    "e5bff6381f2e8dfc6aa47e6d067c1559.jpg": "The big difference from Saber? Sex appeal?",
+    "ec4214596279839df50e9563998ffbf2.png": "Send Sion",
+    "ed7066a385646453250d46c76bca9774.jpg": "Episode 5\nWrong Kind of Dragon!",
+    "f122f1bd368e5d7cd9870b1b47a0de3d.jpg": "Episode 9\nI Hear Makidera's Quitting the Club",
+    "f2b20213fabb34ceb4c121502a0cd250.jpg": "Episode 11\nDOG IS GOD!\nThe Secret of Revelation!",
+    "f44d5283be042cc5c4b77536a1ff282b.jpg": "Episode 7\nBeams or Fists?",
+    "f4b0cc3080c6e0274813404ab20bc69d.jpg": "Month / Day / On Duty",
+    "f532334cf955b5e4bdab0ed692f33af3.jpg": "Episode 1\nThe Original, Yet the Newest!\nWill You Ever Get Your Big Break?",
+    "f55ee0d02e0db377b3e3e44a90dbf9a5.jpg": "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS\nSpecial Thanks: Unknown\nProducer: Takashi Takeuchi / Director: Kinoko Nasu / Planning & Production: TYPE-MOON\nRed is a pain",
+    "f62d2ae3b9cc28c1d00bb4a67b3c3859.jpg": "Next update: April 1, 9 AM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nBeheading Bunny Shiki Ryougi\nArt: ufotable\nShiki concept / Haori over shoulders / Sash / Hand detail / Bunny tail / Hakama skirt / Beheading Bunny crest / Bunny fur at wrists and ankles / Platform geta\nSee you next time!",
+    "f6664abf461f2000807d6cd425e3a163.png": "Ugh, people with lives... Ugh, people with lives...",
+    "f7aa4a88c01b588875923d3b9d063956.png": "Love you, Sacchin!",
+    "f80acdab2083a12e097c15f61cc76a3d.jpg": "Episode 3\nPraise Makes Me Grow!",
+    "f922738253852b60a6ca2e87004a60e6.jpg": "Episode 2\nCinderella Girl of Sorrow!\nThanks for the Memories, Meisou Mind!",
+    "fb67ba831e7091f6b4277741a8ae0ee6.jpg": "Next update: April 1, 9 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nInterviewer Akiha\nArt: BLACK\nSee you next time!",
+    "fc23a9fc71dc85bdf9ccfad0bf755f48.jpg": "Next update: April 1, 7 PM\nBack Alley Satsuki: The Twelve Palaces of Heroines\nRed & White Idol Sakurako Megabayashi\nArt: Takao Aotsuki\nSee you next time!",
+    "fe122ac48c04e3799f22b25f749a336c.jpg": "Episode 10\nI Never Got to Say\nThank You",
+    "ff1d7a6079940848a3502bb0ecd5ed68.jpg": "Armed Gorgon",
+    "bg_story.jpg": "Back Alley Satsuki: The Twelve Palaces of Heroines\nStory",
+    "btn_back_off.png": "Back",
+    "btn_back_on.png": "Back",
+    "img_chara01.jpg": "Satsuki Yumizuka — A Bronze who came to Tokyo dreaming of a normal part, a normal ending, a normal heroine's life. A top idol? Fat chance. The heroine hiring freeze left her on the back alley indie circuit.",
+    "img_chara02.jpg": "Sion Eltnam Atlasia — Satsuki's friend. Once Gold, now Silver by rights. For Satsuki's sake she puts up with Bronze life in the alley. Actually, she loves it.",
+    "img_chara03.jpg": "Riesbyfe Stridberg — Satsuki's friend, on the heroine list despite her lack of interest. Her cool looks and manner fool you. She's the world's biggest slacker. No interest in Gold, but she'll give her all for Satsuki and Sion.",
+    "img_chara04.jpg": "Ciel — A mystery heroine who joined like she belonged here. Nobody's more eager. Favorite line? “Let's kill them all.”",
+    "img_chara05.jpg": "Mysterious Heroine X — Masked, so naturally nobody knows who she is. Carries a holy sword. “Leave the Saberfaces to me.” She's itching for a fight.",
+    "img_chara06.jpg": "Gold Heroines — Top idols in Shiny Dresses, one for each zodiac animal. They face Satsuki and her band of meddling rebels. Some feel duty-bound to drill rookies hard. Others would purge unruly idols in justice's name. Some know the system's rigged and milk it. Others have no clue what's going on but love the fun. Each fights for her own justice. They'll never see eye to eye. The battle begins.",
+    "img_logo02.png": "Back Alley Satsuki: The Twelve Palaces of Heroines",
+    "img_logo03.png": "Back Alley Satsuki: The Twelve Palaces of Heroines",
+    "nav_challenge_off.png": "Play",
+    "nav_challenge_on.png": "Play",
+    "nav_character_off.png": "Cast",
+    "nav_character_on.png": "Cast",
+    "nav_story_off.png": "Story",
+    "nav_story_on.png": "Story",
+    "top.jpg": "Back Alley Satsuki: The Twelve Palaces of Heroines\nThe year is 20XX. Show business is in chaos.\nNew releases come thick and fast. The moe industry knows no bounds.\nMoe stocks run wild. In the cities, heroines with overlapping traits fight turf wars. Sister turns against sister.\n\"This can't go on! I watch anime every day and still can't keep up! The laws of space and time are breaking down!\"\nThey'd broken down ages ago. Still, humanity finally took the hint and adopted a new system.\nOne rule to stem the tide of heroines and restore order to the world.\nThe Holy Grail System, also known as the Regular Star System.\n\nGold Heroines are top idols, guaranteed the leading role.\nSilver Heroines can take a Gold's place if the stars align.\nBronze Heroines barely get screen time. They don't even make the opening credits.\nAnd so the world knew peace.\nBut all heroines are created equal.\nNo heroine stands above another. No heroine may deny another her rights.\nNow five Bronze Heroines rise to spark a revolution in an industry set in its ways!"
+  }
+}

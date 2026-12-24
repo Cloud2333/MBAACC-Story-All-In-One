@@ -1,0 +1,916 @@
+{
+  "11": {
+    "id": "ch04_0011",
+    "append_r": false,
+    "text": "Mmm, smooth sailing, smooth sailing!\nI was scared at first, but this is starting\nto feel like a picnic!",
+    "cuts": []
+  },
+  "14": {
+    "id": "ch04_0018",
+    "append_r": false,
+    "text": "Yeah, if we had the time, I'd love to stop for tea.\nCome to think of it, is it daytime or nighttime\nright now?",
+    "cuts": []
+  },
+  "16": {
+    "id": "ch04_0022",
+    "append_r": false,
+    "text": "Given that we're able to go outside at all,\nit wouldn't make sense unless it were night...",
+    "cuts": [
+      [
+        18,
+        44
+      ]
+    ]
+  },
+  "20": {
+    "id": "ch04_0028",
+    "append_r": false,
+    "text": "Yeah, but... it's totally bright out, isn't it?",
+    "cuts": []
+  },
+  "22": {
+    "id": "ch04_0030",
+    "append_r": false,
+    "text": "It is currently around eight in the morning.",
+    "cuts": []
+  },
+  "24": {
+    "id": "ch04_0032",
+    "append_r": false,
+    "text": "Oh? How can you tell?",
+    "cuts": []
+  },
+  "27": {
+    "id": "ch04_0035",
+    "append_r": false,
+    "text": "My stomach clock. This crisp morning emptiness,\ncraving toast and butter beyond all reason—\nthere is no mistaking it.",
+    "cuts": []
+  },
+  "29": {
+    "id": "ch04_0041",
+    "append_r": false,
+    "text": "What incredible precision...",
+    "cuts": []
+  },
+  "37": {
+    "id": "ch04_0049",
+    "append_r": false,
+    "text": "Hmm, looks like the next one's here... Let's see...\nBeheading... Grounds?",
+    "cuts": []
+  },
+  "39": {
+    "id": "ch04_0053",
+    "append_r": false,
+    "text": "Beheading Grounds... That nostalgic yet loathsome\nair of the battlefield. And not even long ago.",
+    "cuts": [
+      [
+        41,
+        74
+      ]
+    ]
+  },
+  "43": {
+    "id": "ch04_0061",
+    "append_r": false,
+    "text": "\nStress really works up my appetite.",
+    "cuts": []
+  },
+  "46": {
+    "id": "ch04_0064",
+    "append_r": false,
+    "text": "Ugh, what a scary-looking place...\nHey, everyone, can't we just go home after all?",
+    "cuts": [
+      [
+        48,
+        35
+      ]
+    ]
+  },
+  "49": {
+    "id": "ch04_0069",
+    "append_r": false,
+    "text": "Still talking so timidly, Yumizuka? If you're\naiming for Gold too, you have to be ready to turn\ninto a demon to match the mood of the place.",
+    "cuts": []
+  },
+  "52": {
+    "id": "ch04_0076",
+    "append_r": false,
+    "text": "A d-demon...?! I-I know I'm half a vampire—\nwhich is basically a blood-demon, sure—\nbut that sort of thing is a little...",
+    "cuts": []
+  },
+  "56": {
+    "id": "ch04_0084",
+    "append_r": false,
+    "text": "Hmm. The bag Ayaka gave us is reacting.",
+    "cuts": []
+  },
+  "59": {
+    "id": "ch04_0089",
+    "append_r": false,
+    "text": "Don't open it, King of Knights!",
+    "cuts": []
+  },
+  "61": {
+    "id": "ch04_0091",
+    "append_r": false,
+    "text": "Huh?",
+    "cuts": []
+  },
+  "63": {
+    "id": "ch04_0093",
+    "append_r": false,
+    "text": "Open it now and what comes out is bound to be\nmore terrifying, and sadder, than either\nof us can imagine.",
+    "cuts": []
+  },
+  "66": {
+    "id": "ch04_0098",
+    "append_r": false,
+    "text": "...Hmm.\nIt doesn't appear to be food anyway,\nso perhaps I should just leave it be.",
+    "cuts": [
+      [
+        68,
+        8
+      ]
+    ]
+  },
+  "71": {
+    "id": "ch04_0107",
+    "append_r": false,
+    "text": "Hey, you noisy lot over there. How long do you\nplan on dragging out this farce? If you're coming,\nhurry up and get over here.",
+    "cuts": []
+  },
+  "74": {
+    "id": "ch04_0114",
+    "append_r": false,
+    "text": "Eek! She's calling us over herself—?!\nS-Sorry, we're coming right away!",
+    "cuts": []
+  },
+  "83": {
+    "id": "ch04_0125",
+    "append_r": false,
+    "text": "Man, every last one of you sure has time to kill.\nIs today that kind of day or something?",
+    "cuts": []
+  },
+  "86": {
+    "id": "ch04_0130",
+    "append_r": false,
+    "text": "W-Wait, a real silver-screen heroine just showed up—!\nThis isn't a game anymore!\nThis is NOT a game, everyone!",
+    "cuts": []
+  },
+  "88": {
+    "id": "ch04_0136",
+    "append_r": false,
+    "text": "Still, Shiki Ryougi... I never dreamed\nyou'd be waiting this early on.",
+    "cuts": []
+  },
+  "90": {
+    "id": "ch04_0146",
+    "append_r": false,
+    "text": "Don't say that, it just makes me feel hollow too.\nTouko wouldn't shut up about me doing a promo\ngig here while plugging the movie.",
+    "cuts": [
+      [
+        92,
+        16
+      ]
+    ]
+  },
+  "93": {
+    "id": "ch04_0154",
+    "append_r": false,
+    "text": "Come on, guard up. I've got plans after this,\nso let's pick up the pace.",
+    "cuts": []
+  },
+  "95": {
+    "id": "ch04_0158",
+    "append_r": false,
+    "text": "A movie? Do you mean a live-action Garden of—",
+    "cuts": []
+  },
+  "97": {
+    "id": "ch04_0160",
+    "append_r": false,
+    "text": "There is no live-action movie.",
+    "cuts": []
+  },
+  "99": {
+    "id": "ch04_0162",
+    "append_r": false,
+    "text": "...Um... If you're here for publicity,\nwhere's the audience?",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch04_0166",
+    "append_r": false,
+    "text": "There were, but not anymore. A whole swarm of\noverexcited cat-like creatures popped up just now,\nso I sent them packing.",
+    "cuts": []
+  },
+  "103": {
+    "id": "ch04_0172",
+    "append_r": false,
+    "text": "A swarm of overexcited cat-like creatures?!",
+    "cuts": []
+  },
+  "105": {
+    "id": "ch04_0174",
+    "append_r": false,
+    "text": "Apparitions, I'd say. Cursed creatures whose hobby,\ninstinct, and very destiny is to loiter around\npopular heroines and lounge about.",
+    "cuts": []
+  },
+  "107": {
+    "id": "ch04_0180",
+    "append_r": false,
+    "text": "Oh, you sent them away? What a waste!",
+    "cuts": []
+  },
+  "109": {
+    "id": "ch04_0182",
+    "append_r": false,
+    "text": "Wait—how did you chase them off, anyway?",
+    "cuts": []
+  },
+  "111": {
+    "id": "ch04_0184",
+    "append_r": false,
+    "text": "Think I'd show my hand\nto someone I'm about to kill?",
+    "cuts": []
+  },
+  "113": {
+    "id": "ch04_0186",
+    "append_r": false,
+    "text": "Oh, what a shame. I was hoping you might\nlet something slip out of your mouth.",
+    "cuts": []
+  },
+  "115": {
+    "id": "ch04_0190",
+    "append_r": false,
+    "text": "The only mouth letting anything slip is\nmy {scabbard's|koiguchi}. Use any weapons you like.\nAs many of you as you like, all at once.",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch04_0200",
+    "append_r": false,
+    "text": "And you?",
+    "cuts": []
+  },
+  "119": {
+    "id": "ch04_0202",
+    "append_r": false,
+    "text": "I'll use this katana. Just got it made, so I've\nbeen dying to chop someone to bit— Ahem.\nAnyway, come at me, all of you.",
+    "cuts": []
+  },
+  "121": {
+    "id": "ch04_0208",
+    "append_r": false,
+    "text": "I'll drill into your bodies just how reckless\nit is for small fry to challenge someone\nway out of their league.",
+    "cuts": []
+  },
+  "123": {
+    "id": "ch04_0214",
+    "append_r": false,
+    "text": "W-Whoa, her bloodlust is popping right out at us\nin 3D...! Still, we have to fight...\nBecause no heroine stands above another...!",
+    "cuts": []
+  },
+  "126": {
+    "id": "ch04_0221",
+    "append_r": false,
+    "text": "Well said, Satsuki! Our foe stands among the very\nstrongest... This is the biggest battle of\nthe early stretch!",
+    "cuts": []
+  },
+  "136": {
+    "id": "ch04_0235",
+    "append_r": false,
+    "text": ".........Huh?\nA-Are we... still alive?",
+    "cuts": []
+  },
+  "138": {
+    "id": "ch04_0239",
+    "append_r": false,
+    "text": "We're alive, all right...\nEven though we definitely died.",
+    "cuts": []
+  },
+  "140": {
+    "id": "ch04_0243",
+    "append_r": false,
+    "text": "Huh, so that life flashing before my eyes\nin 3D just now... that was the real deal.",
+    "cuts": []
+  },
+  "142": {
+    "id": "ch04_0247",
+    "append_r": false,
+    "text": "The taste of defeat... is delicious...",
+    "cuts": []
+  },
+  "145": {
+    "id": "ch04_0250",
+    "append_r": false,
+    "text": "And cut. Good work. Learned a little fear now?\nThat's what they call the back of the blade.",
+    "cuts": []
+  },
+  "148": {
+    "id": "ch04_0257",
+    "append_r": false,
+    "text": "That was NOT the back of the blade! It hurt!\nWe got chopped to pieces!\nI didn't imagine any of that!",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch04_0264",
+    "append_r": false,
+    "text": "Well, obviously. It's not satisfying\nunless I actually cut you.",
+    "cuts": []
+  },
+  "153": {
+    "id": "ch04_0268",
+    "append_r": false,
+    "text": "If a star says she used the back of the\nblade, she did. Even with Zantetsuken\nor the Mystic Eyes of Death Perception.",
+    "cuts": []
+  },
+  "155": {
+    "id": "ch04_0272",
+    "append_r": false,
+    "text": "\"We'll just pretend this scandal never happened.\"\nThat's basic common sense for an idol, isn't it?",
+    "cuts": []
+  },
+  "158": {
+    "id": "ch04_0277",
+    "append_r": false,
+    "text": "Ahaha...\nShould I probably laugh at that one?",
+    "cuts": []
+  },
+  "160": {
+    "id": "ch04_0281",
+    "append_r": false,
+    "text": "Of course. For people who do comedy,\nyour instincts are pretty dull.",
+    "cuts": []
+  },
+  "162": {
+    "id": "ch04_0285",
+    "append_r": false,
+    "text": "She's bringing that up HERE?!\nI thought she had nothing to do with\nCarnival Phantasm!",
+    "cuts": []
+  },
+  "166": {
+    "id": "ch04_0291",
+    "append_r": false,
+    "text": "Yet she saw right through it anyway...\nFear the Mystic Eyes of Death Perception...!",
+    "cuts": []
+  },
+  "170": {
+    "id": "ch04_0297",
+    "append_r": false,
+    "text": "Settings, timelines, corporate politics—nothing\nbothers her... There's no Gold Heroine more\nterrifying to make an enemy of...",
+    "cuts": []
+  },
+  "173": {
+    "id": "ch04_0304",
+    "append_r": false,
+    "text": "Unfortunately, she already IS our enemy...",
+    "cuts": []
+  },
+  "176": {
+    "id": "ch04_0307",
+    "append_r": false,
+    "text": "You've got talent, though. You're a real\npleasure to cut.",
+    "cuts": []
+  },
+  "179": {
+    "id": "ch04_0312",
+    "append_r": false,
+    "text": "W-Wow, I'm so happy...",
+    "cuts": []
+  },
+  "182": {
+    "id": "ch04_0315",
+    "append_r": false,
+    "text": "Really?! Way to go, Satsuki! Looks like we'll be\ngetting gigs as mooks who get cut down in\nperiod dramas from now on!",
+    "cuts": []
+  },
+  "184": {
+    "id": "ch04_0321",
+    "append_r": false,
+    "text": "All right, that's a wrap.",
+    "cuts": []
+  },
+  "186": {
+    "id": "ch04_0323",
+    "append_r": false,
+    "text": "Huh...? Even though we were no match for you\nat all, you're just heading home?",
+    "cuts": []
+  },
+  "188": {
+    "id": "ch04_0329",
+    "append_r": false,
+    "text": "Told you, I've got plans after this. Besides,\nif this is a heroine contest, it's only right\nfor Kokutou to represent our side.",
+    "cuts": []
+  },
+  "190": {
+    "id": "ch04_0335",
+    "append_r": false,
+    "text": "Quite right! Thank you for your hard work!\nEveryone, see her off!",
+    "cuts": []
+  },
+  "193": {
+    "id": "ch04_0340",
+    "append_r": false,
+    "text": "Everyone: \"Great work today!\"",
+    "cuts": []
+  },
+  "204": {
+    "id": "ch04_0351",
+    "append_r": false,
+    "text": "She really did go home...",
+    "cuts": []
+  },
+  "206": {
+    "id": "ch04_0353",
+    "append_r": false,
+    "text": "How is a match like this even ruled?",
+    "cuts": []
+  },
+  "208": {
+    "id": "ch04_0355",
+    "append_r": false,
+    "text": "We're the ones still left standing, so it's a\nCOM-PLETE VIC-TO-RY!",
+    "cuts": [
+      [
+        211,
+        49
+      ],
+      [
+        213,
+        55
+      ],
+      [
+        215,
+        59
+      ],
+      [
+        217,
+        62
+      ],
+      [
+        219,
+        65
+      ]
+    ]
+  },
+  "221": {
+    "id": "ch04_0373",
+    "append_r": false,
+    "text": "I-Is that how it works?",
+    "cuts": []
+  },
+  "223": {
+    "id": "ch04_0375",
+    "append_r": false,
+    "text": "Listen carefully, Yumizuka.\nThere is one very important lesson I want you\nto take home with you today.",
+    "cuts": []
+  },
+  "225": {
+    "id": "ch04_0381",
+    "append_r": false,
+    "text": "Y-Yes!",
+    "cuts": []
+  },
+  "227": {
+    "id": "ch04_0383",
+    "append_r": false,
+    "text": "A win's a win, and money's money—\nneither of them has a color!",
+    "cuts": []
+  },
+  "229": {
+    "id": "ch04_0385",
+    "append_r": false,
+    "text": "Well, we ARE ten-yen Bronze Heroines, though.",
+    "cuts": []
+  },
+  "232": {
+    "id": "ch04_0388",
+    "append_r": false,
+    "text": "Let's make a pact never to bring that up.",
+    "cuts": []
+  },
+  "257": {
+    "id": "ch04_0413",
+    "append_r": false,
+    "text": "Shiki: \"I won't hold back.\nCome at me prepared to die.\"",
+    "cuts": []
+  },
+  "274": {
+    "id": "ch04_0432",
+    "append_r": false,
+    "text": "Shiki sees the lines of death.",
+    "cuts": []
+  },
+  "278": {
+    "id": "ch04_0436",
+    "append_r": false,
+    "text": "Satsuki: \"Starting off with the usual!\"",
+    "cuts": []
+  },
+  "280": {
+    "id": "ch04_0438",
+    "append_r": false,
+    "text": "Satsuki's Back Alley Meteor Fist!",
+    "cuts": []
+  },
+  "282": {
+    "id": "ch04_0440",
+    "append_r": false,
+    "text": "But Shiki was faster.",
+    "cuts": []
+  },
+  "286": {
+    "id": "ch04_0444",
+    "append_r": false,
+    "text": "Satsuki: \"There it goes!\"",
+    "cuts": []
+  },
+  "288": {
+    "id": "ch04_0446",
+    "append_r": false,
+    "text": "There goes Satsuki's head.",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch04_0458",
+    "append_r": false,
+    "text": "Shiki sees the lines of death.",
+    "cuts": []
+  },
+  "304": {
+    "id": "ch04_0462",
+    "append_r": false,
+    "text": "Sion: \"One hit between the eyes will take her down!\"",
+    "cuts": []
+  },
+  "306": {
+    "id": "ch04_0464",
+    "append_r": false,
+    "text": "Sion's Sigma Riser!",
+    "cuts": []
+  },
+  "308": {
+    "id": "ch04_0466",
+    "append_r": false,
+    "text": "But Shiki was faster.",
+    "cuts": []
+  },
+  "312": {
+    "id": "ch04_0470",
+    "append_r": false,
+    "text": "Sion: \"Hacks?!\"",
+    "cuts": []
+  },
+  "314": {
+    "id": "ch04_0472",
+    "append_r": false,
+    "text": "There goes Sion's head.",
+    "cuts": []
+  },
+  "326": {
+    "id": "ch04_0484",
+    "append_r": false,
+    "text": "Shiki sees the lines of death.",
+    "cuts": []
+  },
+  "329": {
+    "id": "ch04_0487",
+    "append_r": false,
+    "text": "Riesbyfe: \"Th-Then how about this?!\"",
+    "cuts": []
+  },
+  "332": {
+    "id": "ch04_0490",
+    "append_r": false,
+    "text": "Shiki: \"Physical defense won't do you any good.\"",
+    "cuts": []
+  },
+  "336": {
+    "id": "ch04_0494",
+    "append_r": false,
+    "text": "Riesbyfe: \"Thank you kindly for the bunny ears!\"",
+    "cuts": []
+  },
+  "338": {
+    "id": "ch04_0496",
+    "append_r": false,
+    "text": "Riesbyfe's head goes flying, Shield Melody and all.",
+    "cuts": []
+  },
+  "350": {
+    "id": "ch04_0508",
+    "append_r": false,
+    "text": "Shiki sees the lines of death.",
+    "cuts": []
+  },
+  "354": {
+    "id": "ch04_0512",
+    "append_r": false,
+    "text": "Ciel: \"Even Ryougi will drop if this hits!\"",
+    "cuts": []
+  },
+  "356": {
+    "id": "ch04_0514",
+    "append_r": false,
+    "text": "Ciel's Black Key Barrage!",
+    "cuts": []
+  },
+  "358": {
+    "id": "ch04_0516",
+    "append_r": false,
+    "text": "But Shiki was faster.",
+    "cuts": []
+  },
+  "362": {
+    "id": "ch04_0520",
+    "append_r": false,
+    "text": "Ciel: \"Fatality?!\"",
+    "cuts": []
+  },
+  "364": {
+    "id": "ch04_0522",
+    "append_r": false,
+    "text": "There goes Ciel's head.",
+    "cuts": []
+  },
+  "373": {
+    "id": "ch04_0531",
+    "append_r": false,
+    "text": "However, Ciel revived via Auto-Recovery.",
+    "cuts": []
+  },
+  "375": {
+    "id": "ch04_0533",
+    "append_r": false,
+    "text": "Shiki: \"That's Ciel for you. Not a scratch! (Grins.)\"",
+    "cuts": []
+  },
+  "377": {
+    "id": "ch04_0535",
+    "append_r": false,
+    "text": "Ciel is stunned in disbelief.",
+    "cuts": []
+  },
+  "380": {
+    "id": "ch04_0538",
+    "append_r": false,
+    "text": "Ciel: \"...(Hmm. Without a heroine who resists\ninstant death, we don't stand a chance...\nSomeone like Arcueid, for instance.)\"",
+    "cuts": []
+  },
+  "388": {
+    "id": "ch04_0550",
+    "append_r": false,
+    "text": "Shiki sees the lines of death.",
+    "cuts": []
+  },
+  "390": {
+    "id": "ch04_0552",
+    "append_r": false,
+    "text": "Heroine X: \"I'd really rather avoid this fight...\"",
+    "cuts": []
+  },
+  "395": {
+    "id": "ch04_0557",
+    "append_r": false,
+    "text": "However, Heroine X was completely fine,\nholed up inside A-va-lon!",
+    "cuts": []
+  },
+  "1055": {
+    "id": "ch04_1219",
+    "append_r": false,
+    "text": "Satsuki's Back Alley Meteor Fist!",
+    "cuts": []
+  },
+  "1132": {
+    "id": "ch04_1296",
+    "append_r": false,
+    "text": "Satsuki's Back Alley Meteor Fist!",
+    "cuts": []
+  },
+  "1216": {
+    "id": "ch04_1380",
+    "append_r": false,
+    "text": "Satsuki's Corpse Toss!",
+    "cuts": []
+  },
+  "1238": {
+    "id": "ch04_1402",
+    "append_r": false,
+    "text": "Satsuki's Corpse Toss!",
+    "cuts": []
+  },
+  "1269": {
+    "id": "ch04_1433",
+    "append_r": false,
+    "text": "Satsuki's Bloodsuck!",
+    "cuts": []
+  },
+  "1328": {
+    "id": "ch04_1492",
+    "append_r": false,
+    "text": "Sion's Etherlite!",
+    "cuts": []
+  },
+  "1342": {
+    "id": "ch04_1506",
+    "append_r": false,
+    "text": "Sion's Overhead!",
+    "cuts": []
+  },
+  "1360": {
+    "id": "ch04_1524",
+    "append_r": false,
+    "text": "Sion's Sigma Riser!",
+    "cuts": []
+  },
+  "1381": {
+    "id": "ch04_1545",
+    "append_r": false,
+    "text": "Sion's Barrel Replica!",
+    "cuts": []
+  },
+  "1419": {
+    "id": "ch04_1583",
+    "append_r": false,
+    "text": "Hermes gathers energy.",
+    "cuts": []
+  },
+  "1443": {
+    "id": "ch04_1607",
+    "append_r": false,
+    "text": "Dust of Osiris uses Tri-Hermes Black Land!",
+    "cuts": []
+  },
+  "1544": {
+    "id": "ch04_1708",
+    "append_r": false,
+    "text": "Riesbyfe's Iron Fist!",
+    "cuts": []
+  },
+  "1562": {
+    "id": "ch04_1726",
+    "append_r": false,
+    "text": "Riesbyfe's Healing Melody!",
+    "cuts": []
+  },
+  "1576": {
+    "id": "ch04_1740",
+    "append_r": false,
+    "text": "Riesbyfe's Shield Melody!",
+    "cuts": []
+  },
+  "1611": {
+    "id": "ch04_1775",
+    "append_r": false,
+    "text": "Ciel's Black Key!",
+    "cuts": []
+  },
+  "1626": {
+    "id": "ch04_1790",
+    "append_r": false,
+    "text": "Ciel's Black Key Barrage!",
+    "cuts": []
+  },
+  "1660": {
+    "id": "ch04_1824",
+    "append_r": false,
+    "text": "Ciel's Seventh Holy Scripture!",
+    "cuts": []
+  },
+  "1706": {
+    "id": "ch04_1870",
+    "append_r": false,
+    "text": "Heroine X's Downward Slash!",
+    "cuts": []
+  },
+  "1720": {
+    "id": "ch04_1884",
+    "append_r": false,
+    "text": "Heroine X's Excalibur!",
+    "cuts": []
+  },
+  "1753": {
+    "id": "ch04_1917",
+    "append_r": true,
+    "text": "Heroine X's Excalibur!",
+    "cuts": [
+      [
+        1772,
+        22
+      ]
+    ]
+  },
+  "1774": {
+    "id": "ch04_1939",
+    "append_r": true,
+    "text": "Ayaka's Prototype Excalibur!",
+    "cuts": [
+      [
+        1782,
+        28
+      ]
+    ]
+  },
+  "1829": {
+    "id": "ch04_1995",
+    "append_r": false,
+    "text": "Ayaka's Witchcraft!",
+    "cuts": []
+  },
+  "1865": {
+    "id": "ch04_2031",
+    "append_r": false,
+    "text": "Ayaka's Prototype Excalibur!",
+    "cuts": []
+  },
+  "1909": {
+    "id": "ch04_2075",
+    "append_r": false,
+    "text": "Red Saber's Hear Me Sing!",
+    "cuts": []
+  },
+  "1931": {
+    "id": "ch04_2097",
+    "append_r": false,
+    "text": "Red Saber's Resurrection!",
+    "cuts": []
+  },
+  "1962": {
+    "id": "ch04_2128",
+    "append_r": false,
+    "text": "Shiki's No Beat, One Beat!",
+    "cuts": []
+  },
+  "2014": {
+    "id": "ch04_2180",
+    "append_r": false,
+    "text": "Aoko's Magic Blow!",
+    "cuts": []
+  },
+  "2030": {
+    "id": "ch04_2196",
+    "append_r": false,
+    "text": "Aoko's Parry!",
+    "cuts": []
+  },
+  "2043": {
+    "id": "ch04_2209",
+    "append_r": false,
+    "text": "Aoko's Slider!",
+    "cuts": []
+  },
+  "2108": {
+    "id": "ch04_2274",
+    "append_r": false,
+    "text": "Aoko's Slider!",
+    "cuts": []
+  },
+  "2110": {
+    "id": "ch04_2276",
+    "append_r": false,
+    "text": "Riesbyfe's Gamaliel, full deployment!",
+    "cuts": []
+  },
+  "2203": {
+    "id": "ch04_2369",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Swat!",
+    "cuts": []
+  },
+  "2219": {
+    "id": "ch04_2385",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Slap!",
+    "cuts": []
+  },
+  "2235": {
+    "id": "ch04_2401",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Double Slap!",
+    "cuts": []
+  },
+  "2260": {
+    "id": "ch04_2426",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Pincer!",
+    "cuts": []
+  },
+  "2314": {
+    "id": "ch04_2480",
+    "append_r": false,
+    "text": "Satsukigami spreads negativity!",
+    "cuts": []
+  },
+  "2345": {
+    "id": "ch04_2511",
+    "append_r": false,
+    "text": "Satsukigami talks trash!",
+    "cuts": []
+  },
+  "2376": {
+    "id": "ch04_2542",
+    "append_r": false,
+    "text": "Satsukigami blocks you!",
+    "cuts": []
+  }
+}

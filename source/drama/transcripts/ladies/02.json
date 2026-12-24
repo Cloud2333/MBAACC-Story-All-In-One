@@ -1,0 +1,390 @@
+{
+  "source_sha256": "2024436648529193ee38fb18108c5b67a4bc2e74d15ff3051c6a232e63c8ee84",
+  "duration_ms": 81987,
+  "scenes": [
+    {
+      "start_ms": 0,
+      "background": "alley_day"
+    },
+    {
+      "start_ms": 34878,
+      "background": "sky"
+    },
+    {
+      "start_ms": 59893,
+      "background": "alley_day"
+    }
+  ],
+  "cues": [
+    {
+      "start_ms": 3085,
+      "end_ms": 4110,
+      "ja": "ヤッホー！",
+      "en": "Yoo-hoo!",
+      "zh": "呀吼！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_soft"
+    },
+    {
+      "start_ms": 4190,
+      "end_ms": 5145,
+      "ja": "呼んだ？",
+      "en": "You rang?",
+      "zh": "找我啊？",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_soft"
+    },
+    {
+      "start_ms": 5225,
+      "end_ms": 5840,
+      "ja": "どうしたの？",
+      "en": "What's up?",
+      "zh": "怎么了？",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_neutral"
+    },
+    {
+      "start_ms": 5920,
+      "end_ms": 8375,
+      "ja": "お呼び立てして申し訳ありません。",
+      "en": "I'm sorry to make you come all this way.",
+      "zh": "劳烦你特意跑一趟，真是抱歉。",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "sion",
+      "portrait": "sion_neutral"
+    },
+    {
+      "start_ms": 8540,
+      "end_ms": 9520,
+      "ja": "実はさつきが……",
+      "en": "It's Satsuki, you see...",
+      "zh": "其实是五月……",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "sion",
+      "portrait": "sion_neutral"
+    },
+    {
+      "start_ms": 9560,
+      "end_ms": 12880,
+      "ja": "あの、わたし、今からプールに行きたいんです！",
+      "en": "Um, I wanna go to the pool right now!",
+      "zh": "那个，我现在想去游泳池！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "satsuki",
+      "portrait": "satsuki_neutral"
+    },
+    {
+      "start_ms": 12950,
+      "end_ms": 13700,
+      "ja": "おっ！",
+      "en": "Ooh!",
+      "zh": "哦！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_surprised"
+    },
+    {
+      "start_ms": 13780,
+      "end_ms": 14860,
+      "ja": "いいね、いいねー！",
+      "en": "Great idea! Love it!",
+      "zh": "不错嘛，不错嘛！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_soft"
+    },
+    {
+      "start_ms": 14860,
+      "end_ms": 15910,
+      "ja": "行こ、行こー！",
+      "en": "Let's go, let's go!",
+      "zh": "走吧，走吧！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_soft"
+    },
+    {
+      "start_ms": 15990,
+      "end_ms": 18770,
+      "ja": "あっ、ちょっ、やだ……！",
+      "en": "Ah, w-wait!\nDon't pull...!",
+      "zh": "啊，等、等等，别拉我……！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "satsuki",
+      "portrait": "satsuki_surprised"
+    },
+    {
+      "start_ms": 16130,
+      "end_ms": 21020,
+      "ja": "ほらほら、いいじゃないいいじゃない！プール、プール！レッツゴー！",
+      "en": "Come on, let's go! Pool, pool, here we come!",
+      "zh": "来嘛来嘛，走啦走啦！泳池，泳池！出发！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_soft"
+    },
+    {
+      "start_ms": 19750,
+      "end_ms": 23920,
+      "ja": "いたたたたた！あ、うわっ、だ、だめです！",
+      "en": "Ow, ow, ow!\nAh! Whoa, n-no!",
+      "zh": "疼疼疼！啊，呜哇，不、不行！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "satsuki",
+      "portrait": "satsuki_distressed"
+    },
+    {
+      "start_ms": 24000,
+      "end_ms": 25940,
+      "ja": "ストップ、アルクェイドさん！",
+      "en": "Stop, Arcueid!",
+      "zh": "快停下，爱尔奎特小姐！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "satsuki",
+      "portrait": "satsuki_surprised"
+    },
+    {
+      "start_ms": 26495,
+      "end_ms": 28590,
+      "ja": "て、手がちぎれるぅ——！",
+      "en": "My arm! You're gonna pull it off!",
+      "zh": "手、手要被扯断了——！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "satsuki",
+      "portrait": "satsuki_distressed"
+    },
+    {
+      "start_ms": 28725,
+      "end_ms": 31340,
+      "ja": "ん？行くんじゃないの、プール？",
+      "en": "Hm? I thought you wanted to go to the pool.",
+      "zh": "嗯？不是要去游泳池吗？",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_surprised"
+    },
+    {
+      "start_ms": 31420,
+      "end_ms": 34820,
+      "ja": "あの、ほら、昼間はお日様が……",
+      "en": "Well, see, the sun's out during the day...",
+      "zh": "那个，你看，白天有太阳……",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "satsuki",
+      "portrait": "satsuki_worried"
+    },
+    {
+      "start_ms": 34910,
+      "end_ms": 40330,
+      "ja": "うん！快晴、快晴！急な雨雲もないし、もう全然平気よね！",
+      "en": "Yep! Clear blue skies, not a rain cloud in sight. Nothing to worry about!",
+      "zh": "嗯！晴空万里，连片雨云都没有，完全不用担心嘛！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_soft"
+    },
+    {
+      "start_ms": 40330,
+      "end_ms": 43240,
+      "ja": "うわぁ！わたし平気じゃないですぅ！",
+      "en": "Aah! But I can't take it!",
+      "zh": "呜哇！可我受不了啊！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "satsuki",
+      "portrait": "satsuki_distressed"
+    },
+    {
+      "start_ms": 43320,
+      "end_ms": 45280,
+      "ja": "え？眩しすぎる？",
+      "en": "Huh? Too bright for you?",
+      "zh": "诶？太刺眼了？",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_surprised"
+    },
+    {
+      "start_ms": 45360,
+      "end_ms": 49650,
+      "ja": "おっかしいなあ、これぐらいなら\n直視できない、普通？",
+      "en": "That's odd. Can't everyone stare\nstraight at the sun when it's this weak?",
+      "zh": "奇怪了，这么点阳光，一般都能直视的吧？",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_neutral"
+    },
+    {
+      "start_ms": 49720,
+      "end_ms": 52265,
+      "ja": "それは人間でも普通にダメです！",
+      "en": "Even humans can't stare straight at the sun!",
+      "zh": "就算是人类，哪能直盯着太阳看啊！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "satsuki",
+      "portrait": "satsuki_surprised"
+    },
+    {
+      "start_ms": 52425,
+      "end_ms": 57350,
+      "ja": "シオン、さすがに彼女は特別すぎて参考にならないんじゃないか？",
+      "en": "Sion, isn't she too exceptional to use as a guide?",
+      "zh": "紫苑，她太特殊了，没法拿来做参考吧？",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "ries",
+      "portrait": "ries_thoughtful"
+    },
+    {
+      "start_ms": 52970,
+      "end_ms": 60040,
+      "ja": "じゃ、さあ、行こう！ほらほら、プール、プール！レッツゴー！",
+      "en": "Come on!\nPool, pool,\nhere we come!",
+      "zh": "好，走吧！快来快来！泳池，泳池！出发！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "arc",
+      "portrait": "arc_soft"
+    },
+    {
+      "start_ms": 55005,
+      "end_ms": 60100,
+      "ja": "あっ、ちょっ、やだ……！いたたたたた！",
+      "en": "Ah, w-wait!\nDon't pull...!\nOw, ow, ow!",
+      "zh": "啊，等、等等，\n别拉我……！\n疼疼疼！",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "satsuki",
+      "portrait": "satsuki_distressed"
+    },
+    {
+      "start_ms": 58600,
+      "end_ms": 59893,
+      "ja": "そのようですね。",
+      "en": "So it would seem.",
+      "zh": "看来是这样。",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "sion",
+      "portrait": "sion_composed"
+    },
+    {
+      "start_ms": 60440,
+      "end_ms": 63255,
+      "ja": "彼女ならではの技術があるのかと思いましたが、",
+      "en": "I was hoping she might have\nsome special technique.",
+      "zh": "我本来还以为她有什么独门技巧，",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "sion",
+      "portrait": "sion_neutral"
+    },
+    {
+      "start_ms": 63560,
+      "end_ms": 65520,
+      "ja": "あれは天然なだけです。",
+      "en": "She's just a natural airhead.",
+      "zh": "原来她只是天生就这么呆罢了。",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "sion",
+      "portrait": "sion_neutral"
+    },
+    {
+      "start_ms": 66060,
+      "end_ms": 67180,
+      "ja": "仕方ない。",
+      "en": "Oh well.",
+      "zh": "没办法。",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "sion",
+      "portrait": "sion_composed"
+    },
+    {
+      "start_ms": 67260,
+      "end_ms": 70170,
+      "ja": "気は進みませんが、次の案を試しましょう。",
+      "en": "Much as it pains me, let's move on to plan B.",
+      "zh": "虽然我不太情愿，还是试试下一个办法吧。",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "sion",
+      "portrait": "sion_thoughtful"
+    },
+    {
+      "start_ms": 70385,
+      "end_ms": 71520,
+      "ja": "というと？",
+      "en": "What's plan B?",
+      "zh": "什么办法？",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "ries",
+      "portrait": "ries_serious"
+    },
+    {
+      "start_ms": 71600,
+      "end_ms": 72915,
+      "ja": "もう一人、",
+      "en": "I know one other person",
+      "zh": "我还认识一个人，",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "sion",
+      "portrait": "sion_neutral"
+    },
+    {
+      "start_ms": 72995,
+      "end_ms": 75500,
+      "ja": "あの手のデタラメに心当たりがあります。",
+      "en": "who's just as impossible.",
+      "zh": "也是这么个不讲常理的家伙。",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "sion",
+      "portrait": "sion_composed"
+    },
+    {
+      "start_ms": 75930,
+      "end_ms": 78340,
+      "ja": "実際に行ってみる方が早いでしょう。",
+      "en": "It'll be quicker if I take you to her.",
+      "zh": "直接去找她比较快。",
+      "review": "text_review",
+      "attribution": "audio_verified",
+      "speaker": "sion",
+      "portrait": "sion_neutral"
+    }
+  ],
+  "acoustic_overlap_candidates": [
+    [
+      40061,
+      41158,
+      0.605
+    ]
+  ]
+}

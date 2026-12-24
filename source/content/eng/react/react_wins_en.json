@@ -1,0 +1,2158 @@
+{
+  "akaakiha": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_01",
+      "Oops, my mistake! I can never hold back\nin this state. I'm sorry if I hurt you."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_02",
+      "Mmm, I feel wonderful. Nothing\nlike fresh, all-natural blood."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_03",
+      "...I don't normally behave like this,\nyou know. I just lost control today.\nDon't get the wrong idea, all right?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_04",
+      "Surprised you're still alive? Relax.\nI won't take your life. I'm hardly that cruel."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_05",
+      "You must lift a hand. I need only glance.\nEven in elegance, I'm your equal."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_06",
+      "Know what becomes of a fly in a web?\nNo one escapes these crimson locks of mine."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_07",
+      "There's a limit to recklessness.\nChoose your opponents more wisely next time."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_08",
+      "Thank you for the meal. That last\ntwinge of pain was cooked to perfection."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw13_09",
+      "...I hate myself. Beating my brother like\nthis is no fun. He'll call me his demon\nsister again... Sigh."
+    ],
+    [
+      15,
+      0,
+      0,
+      "mbac_rw13_10",
+      "Hee hee... I win, Brother. Now,\nshall we settle that little score from\nback then right here?"
+    ],
+    [
+      1,
+      0,
+      0,
+      "mbac_rw13_11",
+      "As a mixed-blood, I can take even you!\nIf Brother doesn't mind my mixed blood,\nI won't just stand by!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_12",
+      "How spineless. I could have\nhandled you as my usual self."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_13",
+      "Drink your blood? Please. Would the head\nof the Tohno family touch such poor cooking?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_14",
+      "I'd better hurry. I'm most comfortable\nlike this, but what if someone sees me?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_15",
+      "Still want to fight? I don't mind,\nbut shall we save it for another day?\nAt this rate you won't even leave ashes."
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw13_16",
+      "Catching a Western disease... How common.\nI might take you on as a servant, Yumizuka."
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw13_17",
+      "Now then, what does a real vampire's\nblood taste like, Yumizuka?"
+    ],
+    [
+      11,
+      0,
+      0,
+      "mbac_rw13_18",
+      "Pull yourself together, Sion!\nIt's your mission to cure vampirism!\nHow can a doctor let the disease win?"
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw13_19",
+      "...Um. I feel a kinship with you, but let this\nbe a lesson. Stay away from the mansion,\nespecially my brother's room!"
+    ]
+  ],
+  "akiha": [
+    [
+      255,
+      0,
+      1,
+      "mbac_rw03_01",
+      "How dull. It's clear who's superior.\nThere's no need to continue."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw03_02",
+      "Still want more?\nI'll indulge you until you're convinced\nand I'm satisfied, however long that takes."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_03",
+      "That was fun. If there's a next time,\nyou'll be first on my list."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_04",
+      "Why, I'm quite the fighter.\nI doubt I'll even need to invert."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw03_05",
+      "It's settled. There's the exit.\nLeave while you're still alive."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_06",
+      "You look unconvinced. Care to try again?\nOf course, the result won't\nchange in a thousand years."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_07",
+      "That should do it. Hee hee...\nWas I a little unladylike?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_08",
+      "Skill and quick thinking beat brute force.\nI trust you feel that in your bones by now."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw03_09",
+      "See, Brother? I can do it if I try.\nCome to me for help next time."
+    ],
+    [
+      4,
+      0,
+      1,
+      "mbac_rw03_10",
+      "I shouldn't have to say this,\nbut I trust you're both expecting\na pay cut at the very least?"
+    ],
+    [
+      6,
+      0,
+      1,
+      "mbac_rw03_11",
+      "Your antics end here, Kohaku!\nRemove those cameras and dispose\nof those dubious drugs at once!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw03_12",
+      "...What a fool I am. Proving who's stronger\nwon't get me a single thing I want."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_13",
+      "Thank you. That was quite refreshing.\nWould you care to spar once a week?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_14",
+      "Well? I've only just started dance\nlessons, but I'm quite good, aren't I?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_15",
+      "Oh, what a wound! Don't worry, I'll send\na nurse right over. Just be careful she\ndoesn't fill you with strange drugs."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_16",
+      "That was time well spent. Good day to you."
+    ],
+    [
+      7,
+      0,
+      1,
+      "mbac_rw03_17",
+      "Brother, sneaking out of the mansion\nagain?! That's it! I'll send you to a\nremote island to reflect for a while!"
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw03_18",
+      "Convinced now, Yumizuka? I've loved him\nand been a mixed-blood far longer than you.\nIf that stings, train another ten years."
+    ],
+    [
+      0,
+      0,
+      1,
+      "mbac_rw03_19",
+      "...Goodbye, Sion.\nThe least I can do is make the end painless."
+    ],
+    [
+      0,
+      0,
+      0,
+      "mbac_rw03_20",
+      "I had the edge today, Sion.\nI haven't mastered Etherlite yet,\nbut I can hold my own in a real fight."
+    ]
+  ],
+  "arc": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw01_01",
+      "All done! Come on, let's see who's next!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw01_02",
+      "Easy win! V for victory, meow!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_03",
+      "Sorry, you never stood a chance.\nWant to beat me? Try again in your next life."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_04",
+      "You really hate giving up. I won this round.\nThat means you lost. Got it?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_05",
+      "Drink your blood? Don't lump me\nin with those third-rate vampires."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_06",
+      "Impressive! You got me to take this\na little seriously. I'll be looking\nforward to our next match!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_07",
+      "...Too much sun? I must be losing my edge\nif that actually counted as a fight."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_08",
+      "Oh, over already? You looked tougher."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw01_09",
+      "Heh heh! V for victory! Impressed, Shiki?\nEven if you go all out, I won't lose again!"
+    ],
+    [
+      10,
+      0,
+      1,
+      "mbac_rw01_10",
+      "Farewell. Your thousand years\nof life end here in the Far East."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw01_11",
+      "Huh? Done already? Hee hee,\nI'm up for more if you are!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw01_12",
+      "Ah, that felt great! Like batting a missile\nback under a clear blue sky with a big\nCRACK! Never tried it, though."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw01_13",
+      "Again? That was fun!\nI could thrash you one more time."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_14",
+      "...Sometimes I just don't get you people.\nWhy offer up your lives\nwhen you know you can't win?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_15",
+      "Sleep now. You're so bad at everything,\nyou'll be happier if it ends here."
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw01_16",
+      "Your first loss! That was fun, Blue.\nNext time, let's both go all out!"
+    ],
+    [
+      2,
+      0,
+      0,
+      "mbac_rw01_17",
+      "Hey, Ciel! I'm hungry! I won today,\nso treat me to something!"
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw01_18",
+      "Little sis gets sharper by the day.\nShiki's worried, but I'm\nglad I've got a new playmate!"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw01_19",
+      "Wow, Len! I'm impressed...\nHuh? You just copied me? Funny,\nI don't remember going that wild."
+    ],
+    [
+      19,
+      0,
+      0,
+      "mbac_rw01_20",
+      "Huh? Done already, Ciel? Aha!\nToo much curry putting a little extra\nmeat on those bones? I'm telling Shiki!"
+    ]
+  ],
+  "ciel": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_01",
+      "Really, resisting only gets you hurt.\nPlease learn to behave yourself."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_02",
+      "That's enough.\nNeither of us wants to die, right?\nI'll let you off this time. Mend your ways."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_03",
+      "Now do you see the difference between us?\nI didn't earn my rank as Number Seven\nin the Burial Agency for nothing."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_04",
+      "Holy is the will I carry out in His name.\nAnd that's my work done!\nI'm starving. Next stop, Messiaen!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_05",
+      "The fighting ends here. Let's spend\nthe remaining time on your confession."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_06",
+      "Oh, that's it? For all that big talk,\nyou give up easily."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_07",
+      "...Whew. Credit where it's due.\nYou were quite the opponent."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_08",
+      "...Tore my vestments again.\nThat's seven sets this month...\nSeven, the sewing's all yours."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw02_09",
+      "Good, upstanding citizens shouldn't be out\nat night! ...Now that you're sorry,\ncare to come over, Tohno?"
+    ],
+    [
+      1,
+      0,
+      0,
+      "mbac_rw02_10",
+      "Done already? You're getting soft! That's\nwhat comes of leaning on Tohno so much!"
+    ],
+    [
+      3,
+      0,
+      1,
+      "mbac_rw02_11",
+      "Amazing. You kept up with me without\ncombat training. Left unchecked,\nthat power will kill you, Akiha."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_12",
+      "You have much to learn. You can't rush\nthese things. Why not let today's lesson\nsimmer for a good two days?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_13",
+      "Finally gave up? I hope we can be\na little more civil next time."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_14",
+      "My robes feel awfully light...\nToo many Black Keys? Seven,\nhave we used up this month's budget?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_15",
+      "Demonic possession is a trial sent by\nHeaven. Begone, failure. You have been\nweighed and cast from the scales."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_16",
+      "Even if this body's no longer exceptional,\nI'm still Number Seven in the Burial Agency.\nYou can't kill me."
+    ],
+    [
+      1,
+      0,
+      1,
+      "mbac_rw02_17",
+      "Another draw... If I had my way,\nwe'd go on bickering to the very end."
+    ],
+    [
+      17,
+      0,
+      1,
+      "mbac_rw02_18",
+      "I'll spare you just this once, Yumizuka.\nIf you have unfinished business,\nstay out of my sight until it's done."
+    ]
+  ],
+  "hisui_and_kohaku": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_01",
+      "Fingers up, Hisui! / Like this, Sister?\n/ Ready, set... V for victory!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_02",
+      "We did it! Sister power!\nWhere there's a will, there's a kill!\n/ ...Sister, this is excessive."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_03",
+      "A word from the winner, Hisui!\n/ ...V for victory."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_04",
+      "...Did we win? / Win? We wiped the floor\nwith them, Hisui! / ...How embarrassing."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_05",
+      "Mission complete! That's how we\nput the town's devils behind bars!\n/ ...Then do be careful, Sister."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_06",
+      "Whew. Are you hurt, Sister?\n/ I'm fine. Close call, though.\n/ ...Yes. Well done, Sister."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw04_07",
+      "How's that for knock-out teamwork,\nMaster Shiki? We out-knocked you!\n/ ...My apologies, Master Shiki."
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw04_08",
+      "Forgive me, Lady Akiha. We resorted\nto force as part of our strike campaign.\n/ Ugh... Hisui, you showed no mercy..."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_09",
+      "Task complete. Forgive my presumption.\n/ Bravo, Hisui! I love how you'll\nclean up anyone if duty calls!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_10",
+      "What a job! Hurt, Hisui? / No.\nBut your sash, Sister... / Oops!\nMaybe I'll wear a dress like yours next time."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_11",
+      "I'm beat. Break, Hisui? / In 30 minutes.\nShall I tell Lady Akiha you're slacking?\n/ Ugh, making a habit of tattling, Hisui?"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw04_12",
+      "Got you! Time for a bath, Miss Len!\n/ ...I sympathize, Lady Len.\nPlease bear with us a little longer."
+    ]
+  ],
+  "hisui": [
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_01",
+      "Um... I hope you're not hurt?"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_02",
+      "...I-I'm terribly sorry. I'm uncomfortable\nbeing touched, and I just..."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_03",
+      "You said this was a serious\nmatch, so I did my very best."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_04",
+      "I-I won...? I did it, Master Shiki!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_05",
+      "...Whew. I'll return\nto cleaning the mansion now."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_06",
+      "...My apologies. You were so forceful\nI fought back with all my might."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_07",
+      "...Oh, how frightening.\nPlease, never do that again."
+    ],
+    [
+      255,
+      3,
+      0,
+      "mbac_rw05_08",
+      "...Don't go falling for me, baby..."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw05_09",
+      "...Forgive me, Master Shiki.\nI overstepped my bounds, but I saw no\nother way to get you back to your room."
+    ],
+    [
+      6,
+      0,
+      0,
+      "mbac_rw05_10",
+      "...Sorry, Sister. I sensed such dreadful\nbloodlust that I struck back at full strength."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_11",
+      "Was that satisfactory...?\nI'm afraid violence isn't my forte."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_12",
+      "You lack composure. I believe\nbetter manners would serve you well."
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw05_13",
+      "You asked for a serious match, so I gave\nit my all. Are you satisfied, Lady Akiha?"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw05_14",
+      "Bath time, Lady Len. I know you dislike it,\nbut you must bear with it."
+    ],
+    [
+      1,
+      0,
+      0,
+      "mbac_rw05_15",
+      "Th-That was close! Why did I sense such\nterrible danger from Lady Arcueid...?"
+    ]
+  ],
+  "kohaku": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_01",
+      "All clean! Having energy to spare\nis no excuse for mischief."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_02",
+      "I did it! A landslide victory!\nEven without Hisui, I'm unbeatable!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_03",
+      "Let's all get along. No fighting!\nI'll have tea ready when you\nwake up. Sleep tight for now!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_04",
+      "My, how dangerous! Let's toss\nthat nasty thing away. Whee!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_05",
+      "Do use the front gate next time.\nI'll give you the warmest welcome I can."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_06",
+      "Surprised? Every maid in the\nTohno household knows a trick or two."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_07",
+      "Satisfied? Hee hee, I'll prescribe\nsomething stronger next time."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw06_08",
+      "Sorry I got rough, Master Shiki.\nCome to the dining room and I'll\nmake it up to you with a feast."
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw06_09",
+      "Hee hee, I win, Lady Akiha!\nAs promised, more cameras and a bigger\nbudget for Master Shiki's medicine!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_10",
+      "Good medicine tastes bitter.\nGood lessons sting. I hope you'll\nmind your manners next time."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_11",
+      "Lovely technique! I'd better train harder\nso I can take over the mansion-- I-I mean,\nprotect Lady Akiha and Master Shiki!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_12",
+      "I've treated your wounds. Come play\nagain when you're feeling better!"
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw06_13",
+      "A-Amazing, Yumizuka! With those cyborg\nreflexes, I'm recruiting you for the Tohno\nUnderground Kingdom!"
+    ],
+    [
+      5,
+      0,
+      0,
+      "mbac_rw06_14",
+      "I win, Hisui! As promised, you'll\nlet me handle the housecleaning now."
+    ],
+    [
+      14,
+      0,
+      0,
+      "mbac_rw06_15",
+      "Still missing something. Maybe I should\ninstall a combining mechanism after all?"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw06_16",
+      "Heh heh! That's game, Miss Len. We'll split\nMaster Shiki's secret stash of strawberry pie!"
+    ]
+  ],
+  "len": [
+    [
+      255,
+      0,
+      0,
+      "silent",
+      ".................."
+    ]
+  ],
+  "miyako": [
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_01",
+      "Mmmmm... Hyaaaaa!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_02",
+      "Hiya! Take that! Yeah! Had enough?\nBajiquan never needs a second blow!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_03",
+      "Yay! I won! I bet Big Brother\nwill tell me I did great!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_04",
+      "I'm on fire! I'm unstoppable! That's what\nyou get for practicing kung fu every day!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_05",
+      "Don't underestimate me just 'cause\nI'm a kid! I might be little now,\nbut I'll grow up in no time!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_06",
+      "Big Brother didn't do anything wrong!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_07",
+      "Quit fussing! A-N-Y-W-A-Y, Big\nBrother's MY big brother!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_08",
+      "Ow, my hand's still tingling from that\npunch. Ugh... Guess my kung fu\nis still not good enough..."
+    ],
+    [
+      15,
+      0,
+      0,
+      "mbac_rw08_09",
+      "...Huh? I don't really get it, but this\nis just Big Brother going wild in his\nown way, right...?"
+    ],
+    [
+      8,
+      0,
+      0,
+      "mbac_rw08_10",
+      "I-I'm not jealous! How come a fake\ngets such pretty hair? Hmph!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_11",
+      "Hard beats soft! Bleeeh! Those wimpy\npunches and kicks don't even tickle!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_12",
+      "Enough training for today.\nNow to keep watch on the Tohno mansion."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_13",
+      "Whew, I'm all sweaty...\nI'm beat. Time for bed. Night!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_14",
+      "No, no! Picking on weaklings isn't cool.\nI'd better find that black cat, quick!"
+    ],
+    [
+      255,
+      1,
+      0,
+      "mbac_rw08_15",
+      "Hey, hey, hey! Had enough?\nBajiquan never needs a second blow!"
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw08_16",
+      "Big Brother's mine! Hee hee,\nI'll have him help with my homework\nwhen we get home!"
+    ]
+  ],
+  "m_hisui": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_01",
+      "Executing sentence."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_02",
+      "Drop that weapon."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_03",
+      "Main power offline. Switching\nto backup rubber band drive."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_04",
+      "Target silenced. Commencing phase two."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_05",
+      "Doctor, standard firepower is inadequate.\nRequesting Class A weapons at next service."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_06",
+      "Mission complete. Returning to base."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_07",
+      "Data collected.\nTransmitting to HQ. Beep beep."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw14_08",
+      "...My apologies, Master Shiki.\nI will suggest safer restraints to the Doctor."
+    ],
+    [
+      5,
+      0,
+      0,
+      "mbac_rw14_09",
+      "Program error. Self-preservation first.\nErasing the target's memories\nand this unit's memory."
+    ],
+    [
+      6,
+      0,
+      0,
+      "mbac_rw14_10",
+      "Program running normally.\nDoctor, are you unharmed?"
+    ]
+  ],
+  "nanaya": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_01",
+      "Pathetic. Try again in your next life."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_02",
+      "Isn't that what it boils down to? You're\ngoing to die anyway. Might as well be here."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_03",
+      "Get it now? That's what it\nmeans to kill something."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_04",
+      "I am the spider. I spin my web\nfrom the threads of afterimages.\nWelcome to my exquisite slaughterhouse."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_05",
+      "Picked a destination? If it's hell,\ngive my regards to Lord Enma."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_06",
+      "Death by beheading. You won't need\nthose six coins for the ferryman."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_07",
+      "Let your soul burst into brilliant colors.\nA light that lurid ought to draw a few moths."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_08",
+      "Too easy. Time to bow out\ntill night falls again."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw15_09",
+      "He who goes without a fuss dies swiftly.\nRest easy, Shiki. I'll make myself\nright at home in your place."
+    ],
+    [
+      10,
+      0,
+      0,
+      "mbac_rw15_10",
+      "Always wanted to fight you one on one.\nNow that's settled, I've got no regrets.\nJust one thing left to do, right?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_11",
+      "I crawl from the pit, cross hill and dale,\nand pass judgment on the high road.\nYama's ledger says your death is certain."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_12",
+      "Lucky you. Only the chosen few\ndraw the worst fortune of all."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_13",
+      "It's your build. If you want\nto match me, you'd better be\nready to grow an extra arm or two."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_14",
+      "Fragile to begin with.\nShatter and fade like summer snow."
+    ]
+  ],
+  "nero": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_01",
+      "Hunger is the hungering self, seamless\nand infinite. Even your hunger for life at\ndeath's door shall link with mine."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_02",
+      "Gluttony? Fool. Even without divine\ninsight, our relationship is plain.\nThe strong devour the weak."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_03",
+      "Limbs stiff, senses dulled.\nI have become you, and now I devour you.\nGnaw your own feet. Drink your own brains."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_04",
+      "My body is a sealed paradise.\nDie as carrion in the wilds or live as part\nof the pack within. I shall honor your choice."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_05",
+      "Farewell to this life. Remember well\nthe world you inhabited, the world\nwhere you leave so many regrets."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_06",
+      "Well fought. Such valor deserves\nto become my flesh and blood."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_07",
+      "I spare you. I have no appetite now.\nStill, those wounds will kill you.\nSing the praises of life while you can."
+    ],
+    [
+      1,
+      0,
+      0,
+      "mbac_rw10_08",
+      "You've grown weak, Princess of the\nTrue Ancestors. As a mere formality, I\nshall avenge my ally."
+    ],
+    [
+      6,
+      0,
+      0,
+      "mbac_rw10_09",
+      "Even hungry beasts can yield to warmth.\nGo, child of man. For some reason,\nmy beasts cannot deal with you."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_10",
+      "An exit is a void. Absence drives the world.\nFruit rots, limbs are lost, lives end.\nEven your pointless death turns the gears."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_11",
+      "Hmm... I expected a fine cut of meat.\nI was wrong. Unfit for Chaos,\nyou may feed the soil instead."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_12",
+      "Hmm. Was there something there?"
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw10_13",
+      "...She escaped? No matter. She is one who\ndestroys order. Absorbing her into my Chaos\nwould bring no benefit whatsoever."
+    ],
+    [
+      20,
+      0,
+      0,
+      "mbac_rw10_14",
+      "S-Such a rare specimen...!\nStop! Come back! Damn it,\nI must have at least a paw print...!"
+    ]
+  ],
+  "satsuki": [
+    [
+      255,
+      0,
+      2,
+      "mbac_rw17_01",
+      "I-I'm sorry! I panicked and hit back.\nY-You're still alive, right...?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw17_02",
+      "Whew, I made it through somehow.\nSigh... I'm even getting used to\nfights like this."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw17_03",
+      "Um, what's a vampire supposed to say\nhere? \"I-I'll spare your life,\nso please keep this a secret\"? Like that?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw17_04",
+      "No way, I won?! Um, I'm really sorry!\nI'll never do it again!"
+    ],
+    [
+      255,
+      0,
+      2,
+      "mbac_rw17_05",
+      "So thirsty... Hold it! Any more\nand they'll die. Blood only once a week.\nBack into hiding for a while..."
+    ],
+    [
+      255,
+      0,
+      2,
+      "mbac_rw17_06",
+      "...I'm getting stronger... Am I really\ngoing to become a full-fledged vampire...?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw17_07",
+      "I'm fine! Whatever life throws at me,\nSatsuki Yumizuka keeps smiling!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw17_08",
+      "Don't underestimate me.\nBelieve it or not, vampires call\nme a once-in-a-generation talent."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw17_09",
+      "What are you staring at?\nNever seen a vampire before?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw17_10",
+      "Talk about bad luck, running into me\nwhen I'm in a foul mood. You're about\nas unlucky as I used to be."
+    ],
+    [
+      7,
+      0,
+      1,
+      "mbac_rw17_11",
+      "T-Tohno, are you okay?! Oh good, he's\njust out cold. Well, nobody's around...\nJust a little sip. Here goes..."
+    ],
+    [
+      2,
+      0,
+      2,
+      "mbac_rw17_12",
+      "Whew, got away. Ciel-senpai gets stricter\nevery day... Am I going to be\nwiped out soon...?"
+    ],
+    [
+      0,
+      0,
+      1,
+      "mbac_rw17_13",
+      "Are you okay, Sion? You're looking pale.\nWant me to walk you home?"
+    ],
+    [
+      18,
+      0,
+      1,
+      "mbac_rw17_14",
+      "You've got a lot to learn, Miss Black Cat.\nI'll train with you anytime, if you like."
+    ],
+    [
+      15,
+      0,
+      0,
+      "mbac_rw17_15",
+      "Hee hee. Well, Mr. Killer?\nFeel how close I've come to you now?"
+    ],
+    [
+      13,
+      0,
+      0,
+      "mbac_rw17_16",
+      "So much power, yet so weak, Akiha.\nI'll take your blood and Tohno, too.\nServe me and I might let you live."
+    ],
+    [
+      11,
+      0,
+      0,
+      "mbac_rw17_17",
+      "Hee hee, what's wrong, Sion?\nWe just became friends! If you're\nthis weak, I might have to eat you."
+    ]
+  ],
+  "shiki": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_01",
+      "Another round? I don't mind at all,\nbut don't you think you should quit?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_02",
+      "Sorry, I couldn't just let you hit me. I held\nback as much as I could. Let's call it even."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_03",
+      "Get it now? That's what it\nmeans to kill something."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_04",
+      "Too much exercise sets off\nmy anemia. I'll be going now."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_05",
+      "Stop right there. Take one more\nstep and there's no turning back."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_06",
+      "Sorry, gotta go. I'll call an ambulance.\nThink it over in the hospital."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_07",
+      "Black cats, crows, hearses...\nWalking under willows, too, I think.\nWe're both pretty unlucky."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_08",
+      "Fight smarter next time. Now you know what\nto watch out for and who to avoid, right?"
+    ],
+    [
+      1,
+      0,
+      0,
+      "mbac_rw07_09",
+      "Whoa, close one! Arcueid, I can't hold back\nagainst you. Quit picking fights just for fun!"
+    ],
+    [
+      2,
+      0,
+      0,
+      "mbac_rw07_10",
+      "Thanks, Senpai. After all that,\nyou went easy on me in the end."
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw07_11",
+      "That was close... Has Akiha\nbeen training behind my back...?"
+    ],
+    [
+      4,
+      0,
+      0,
+      "mbac_rw07_12",
+      "Sorry, you two! I'll head home as soon\nas I'm done. I'll make it up to you then!"
+    ],
+    [
+      5,
+      0,
+      0,
+      "mbac_rw07_13",
+      "Damn it, even Hisui's attacking me?\nWhat's going on? Sorry, Hisui. Even if\nyou're a fake, I shouldn't have hit you."
+    ],
+    [
+      6,
+      0,
+      0,
+      "mbac_rw07_14",
+      "You're... a fake Kohaku, right?\nUh, I'll apologize to the real one later.\nLet me off the hook for now?"
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw07_15",
+      "She looked just like Yumizuka...\nShe sure looked lively running\noff like that. What's going on?"
+    ],
+    [
+      0,
+      0,
+      0,
+      "mbac_rw07_16",
+      "By the way, Sion... Glad you get along\nwith Akiha and the others, but maybe\nease up on the basement experiments?"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw07_17",
+      "Feel better now, Len? I can take\ncare of myself. Thanks for worrying,\nbut don't overdo it either."
+    ]
+  ],
+  "sion": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_01",
+      "Combat over. Fit to continue. Hmph.\nHardly an obstacle worth my time."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_02",
+      "Halting Thought Acceleration.\nReturning to alert status. A fine battle.\nI will put what I've learned to good use."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_03",
+      "Victory is a matter of luck?\nNo situation defies calculation.\nSheer laziness cost you this fight."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_04",
+      "Victory was inevitable. We alchemists\nof Atlas calculate the future.\nI anticipated your every move."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_05",
+      "Don't despair. Take this opportunity\nto reassess yourself."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_06",
+      "That's all? You should have lasted several\nmore seconds... Your will broke first, I see."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_07",
+      "Please stop pestering me. I need field\nexperience, but I don't have all day."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_08",
+      "Feeling numb? Etherlite doubles as\nan anesthetic. You may safely pass out now."
+    ],
+    [
+      9,
+      0,
+      0,
+      "mbac_rw00_09",
+      "Begone, TATARI.\nThere's no place for you in this world."
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw00_10",
+      "Don't make this difficult, Akiha.\nI'd much prefer to have you as an ally."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_11",
+      "That hardly qualified as a match.\nI recommend raising your base stats."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_12",
+      "Predictions use past data to model behavior.\nI suspect you lost because you\nwere unwilling to face the unknown."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_13",
+      "None can match our speed.\nEven the Norse gods couldn't outrun\nHugi, the giant king's thought."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_14",
+      "...Hand-to-hand combat has its merits.\nI'll add mock battles to the\ncurriculum when I return home."
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw00_15",
+      "Still no progress as a vampire, Satsuki?\nWith your gifts, you should beat me.\nAs a friend, do I scold you or feel relieved?"
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw00_16",
+      "Enough. I lack the power to defeat\nyou outright. I'll withdraw\nbefore the Magician gets serious."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw00_17",
+      "I'd rather not fight you, Shiki.\nYou upset my calculations. ...You, I mean.\nNot your Mystic Eyes of Death Perception."
+    ]
+  ],
+  "v_sion": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_01",
+      "Incredible... So this is a vampire's body..."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_02",
+      "Foul blood. Little nourishment, no flavor.\nFrankly, you're cheap stuff."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_03",
+      "Be honored. Your knowledge becomes\nmy memory, your flesh my blood. Death\nearns you the lowest seat in House Eltnam."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_04",
+      "Ah, my limbs are about to burst...\nA raging beast is trying to break free..."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_05",
+      "You're alive! Why would you\ncome anywhere near me?!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_06",
+      "Ah, hah, ah...! Don't show me blood!\nKeep it out of my sight!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_07",
+      "While you doubt, you cannot defeat me.\nI am TATARI, king of Dead Apostles,\nmasquerading as your fears and your future."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw11_08",
+      "Ah... What have I done...? Shiki,\nwhere are you? So dizzy... I can't see\na thing... Where are you, Shiki...?"
+    ],
+    [
+      9,
+      0,
+      0,
+      "mbac_rw11_09",
+      "Ha... Hahahahaha! Begone at once, Zepia!\nOnly I am worthy of the title TATARI!"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw11_10",
+      "At home we see divinity in cats. Dreams and\nlies, nightmares and fears, divinity and\nevil... We hate each other for being alike."
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw11_11",
+      "Satsuki... I haven't lost yet.\nI'll restore your body...\nBut even if I do, what good will it do?!"
+    ]
+  ],
+  "warakia": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_01",
+      "Pardon me.\nA bit too rough for you, it seems."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_02",
+      "Over already?\nAnd I thought I was holding back."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_03",
+      "Too fragile. If you wish to dance with me,\nI suggest you transcend humanity first."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_04",
+      "A stage, stars, flesh and blood. Only a script\nis missing--no matter. I prefer raw emotion\nand the drama of unscripted slaughter."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_05",
+      "Curtain. Fall into the pit and you forfeit\nyour role. Wait there in the dark\nfor an encore that will never come."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_06",
+      "No encore. Have the grace to disappear."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw09_07",
+      "Kee... Kihihihihihi! Dull, dull,\nhumans are so DULL! Destroy yourselves!\nDestroy yourselves! Dullards, self-destruct!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw09_08",
+      "Brute minds shift. All nod 1000 yrs. Learn,\neat, spare, kill, hail 1000 more! Fair venom\nin limbs! Evolve, evolve, evolve to beasts!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw09_09",
+      "The soul blooms and withers! Nectar\nsings of ripeness and rot! A cup for each\nand every one! Ah, how utterly worthless!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_10",
+      "A brief intermission for you.\nBest say your goodbyes before Act Two."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_11",
+      "A fine script. Don't scorn children's tales:\nsuch wit, madness and inescapable farce!\nFitting for humans crushed by their dreams."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_12",
+      "Silence during the performance, please.\nSuch vulgar antics spoil the show."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_13",
+      "Don't strain yourself.\nYou're the last one in the audience.\nRest easy. I'll turn out the lights."
+    ],
+    [
+      0,
+      0,
+      0,
+      "mbac_rw09_14",
+      "You're too weak to inherit TATARI, Sion.\nMingle with mortals once more.\nLet the six passions swallow you whole."
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw09_15",
+      "Hmm, who was that?\nA face I longed to see,\nor a rival I longed to forget? Who indeed?"
+    ],
+    [
+      10,
+      0,
+      0,
+      "mbac_rw09_16",
+      "Centuries since I met an Ancestor!\nWandering Sea outcast, I'd talk till dawn,\nbut we're too old to connect. Best I go."
+    ]
+  ],
+  "warc": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_01",
+      "Done already? Then so is your life."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_02",
+      "You're pretty good. It's your last\nmoment alive. Go out in style!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_03",
+      "How shall I finish you? Cut up? Run over?\nCrushed? Blown up? Dead on the spot?\nI'll tear you to pieces either way!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_04",
+      "You break so easily. Living\nthings are so adorably fragile.\nIsn't there anyone a little sturdier?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_05",
+      "Didn't you notice? The moment you met\nme here, you were already in hell."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_06",
+      "You go on ahead. I'll send\neveryone else along soon."
+    ],
+    [
+      2,
+      0,
+      0,
+      "mbac_rw12_07",
+      "Over already, Ciel? Being impossible\nto kill was your one good point.\nYou're boring. Drop dead."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw12_08",
+      "Ahahahahaha! Your turn, Shiki! Get cut\nto pieces and come back to life like I did!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_09",
+      "Cut apart and you can't even speak?\nHow sad. I touched you to learn about life\nand didn't even get to hear you scream."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_10",
+      "Still feel pain? Spinal cord intact? Brains\nstill in? Good, good. Run in despair through\nthe empty space till your last breath."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_11",
+      "Ha! Torn right to shreds! One light\nstroke and you're shredded squid! Just\nwho do you think you are?!"
+    ],
+    [
+      9,
+      0,
+      0,
+      "mbac_rw12_12",
+      "You're fired, bloodsucker. I don't recall\nhiring a clown. Get out of my castle."
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw12_13",
+      "You filthy lapdogs of order!\nWhy wait for the Sixth Magic? I'll wipe out\nevery last one of you myself!"
+    ]
+  ],
+  "aoko": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_01",
+      "See you! Busy woman here.\nMaybe fate will bring us together again."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_02",
+      "Thanks for the workout! I'll swing by\nwhen I have time. Save me a rematch."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_03",
+      "My name? Sorry, that's a secret.\nI'll tell you if we meet again."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_04",
+      "Tomorrow's another day. Just me\nand my suitcase, going wherever I please.\nI never had a destination to begin with."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_05",
+      "See a tiger-mom type in glasses, cigarette\nin mouth? Sock her for me. Tell her to quit\ndrawing Association funds in my name!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_06",
+      "You never learn. Come after me this often,\nand I'm past annoyed--I'm almost fond of\nyou. Like an old stretched-out tape."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_07",
+      "I'm going ahead. Feel free to follow\nif you still haven't learned."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw22_08",
+      "A bit longer and you'll be quite the catch.\nBye, Shiki! I can't wait to meet you\nout in the sticks someday."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_09",
+      "I'm no textbook hero of justice, but we\nlive on the hidden side. Best not step\nout into the open too much, eh?"
+    ]
+  ],
+  "wlen": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_01",
+      "Farewell to the living you.\nAnd welcome, my newly departed guest."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_02",
+      "Come play in my looking-glass paradise,\nwhere no one ages and the rabbit\nof time can chase you no more."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_03",
+      "Still don't understand?\nThese snowfields are my world.\nNothing can exist here against my will."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_04",
+      "Come closer. I'll treat you to warm\nbread, black tea, a pill for eternal\nsleep and the greatest love of all."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_05",
+      "You're a sheep, a guardian\nof these snowfields.\nAs for a name... How about Dolly?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_06",
+      "I bid you adieu, ladies and gentlemen.\nOur next ball shall follow a little nap."
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw23_07",
+      "Hee hee. That's it, Len.\nNow it's your turn to sleep inside me."
+    ],
+    [
+      20,
+      0,
+      0,
+      "mbac_rw23_08",
+      "Hah, hah, hah...\nThings like that exist outside?!\n...Maybe I should reconsider going out..."
+    ],
+    [
+      20,
+      0,
+      0,
+      "mbac_rw23_09",
+      "Hah, hah, hah...\nThings like that exist outside?!\n...Maybe I should reconsider going out..."
+    ]
+  ],
+  "p_ciel": [
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "Really, resisting only gets you hurt.\nPlease learn to behave yourself."
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "That's enough.\nNeither of us wants to die, right?\nI'll let you off this time. Mend your ways."
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "Now do you see the difference between us?\nI didn't earn my rank as Number Seven\nin the Burial Agency for nothing."
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "Holy is the will I carry out in His name.\nAnd that's my work done!\nI'm starving. Next stop, Messiaen!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "The fighting ends here. Let's spend\nthe remaining time on your confession."
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "Oh, that's it? For all that big talk,\nyou give up easily."
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "...Whew. Credit where it's due.\nYou were quite the opponent."
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "...Tore my vestments again.\nThat's seven sets this month...\nSeven, the sewing's all yours."
+    ],
+    [
+      7,
+      0,
+      0,
+      "silent",
+      "Good, upstanding citizens shouldn't be out\nat night! ...Now that you're sorry,\ncare to come over, Tohno?"
+    ],
+    [
+      1,
+      0,
+      0,
+      "silent",
+      "Done already? You're getting soft! That's\nwhat comes of leaning on Tohno so much!"
+    ],
+    [
+      3,
+      0,
+      1,
+      "silent",
+      "Amazing. You kept up with me without\ncombat training. Left unchecked,\nthat power will kill you, Akiha."
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "You have much to learn. You can't rush\nthese things. Why not let today's lesson\nsimmer for a good two days?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "Finally gave up? I hope we can be\na little more civil next time."
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "My robes feel awfully light...\nToo many Black Keys? Seven,\nhave we used up this month's budget?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "Demonic possession is a trial sent by\nHeaven. Begone, failure. You have been\nweighed and cast from the scales."
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "Even if this body's no longer exceptional,\nI'm still Number Seven in the Burial Agency.\nYou can't kill me."
+    ],
+    [
+      1,
+      0,
+      1,
+      "silent",
+      "Another draw... If I had my way,\nwe'd go on bickering to the very end."
+    ],
+    [
+      17,
+      0,
+      1,
+      "silent",
+      "I'll spare you just this once, Yumizuka.\nIf you have unfinished business,\nstay out of my sight until it's done."
+    ]
+  ]
+}

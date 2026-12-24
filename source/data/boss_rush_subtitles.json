@@ -1,0 +1,88 @@
+{
+  "boss_rash_start01.txt:MD:2": {
+    "voice": "Boss_S4AA001",
+    "jpn": "当園は一律でセーフティーを排除しております。\nなのでコースターとかクレイドルとか、もうばんばん\n飛ぶ。人が。ふむ、ズバリ予算の関係ですな。"
+  },
+  "shiki_boss_rash01.txt:MD:4": {
+    "voice": "Boss_S2AA013",
+    "jpn": "割烹着や妹を踊らせるのは得意にゃんだけどなー。\nｙｏｕのような“どうでもいいものはホント\nどうでもいい”人間性こそ、アタシらの天敵と見た。"
+  },
+  "shiki_boss_rash03.txt:MD:11": {
+    "voice": "Boss_S2AA032",
+    "jpn": "あ、ははは……。",
+    "eng": "Ah, ha ha ha…"
+  },
+  "shiki_boss_rash05.txt:MD:1": {
+    "voice": "Boss_S2AA034",
+    "jpn": "屋敷の地下のハズなのに、空がある……。\n地球空洞説？　シャンバラとかパンゲアとか、\nその手のオカルトか？",
+    "eng": "This should be the basement to the mansion…\nbut there's a sky. The Hollow Earth theory?\nOccult stuff like Shambhala or Pangaea?"
+  },
+  "shiki_boss_rash05.txt:MD:4": {
+    "voice": "Boss_S2AA037",
+    "jpn": "そう、ここは霊<りょ>子<うし>演算器ヘルメスが作り出した\n終末世界。そしてフードを被った\n謎の黒幕こと、私―――。"
+  },
+  "boss_rash_start00.txt:MD:2": {
+    "voice": "Boss_S3AA001",
+    "jpn": "上質なネコ缶の一口は、時に一握りの黄金に勝る\nという……おお……この賞味期限ブッちしてフレーバー\nならぬリキッド状になった肉汁……たまらん……。"
+  },
+  "boss_rash_start00.txt:MD:3": {
+    "voice": "Boss_S3AA002",
+    "jpn": "おっと失礼、私、あまりの興奮に\nお腹をくだしてしまうところでした、にゃにゃにゃ。"
+  },
+  "boss_rash_start00.txt:MD:4": {
+    "voice": "Boss_S3AA003",
+    "jpn": "敵はボスキャラの名をかりた、いずれ劣らぬ\nイロモノたち。このブルターニュ８０年もの\nネコ缶に相応しいファイトを期待しますよ。"
+  },
+  "boss_rash_start02.txt:MD:3": {
+    "voice": "Boss_S5AA002",
+    "jpn": "って、なんだおまえ。この先はわりと物騒だぞ？\nは？この地下迷宮に挑戦する？\nおまえが？最弱のクセに？"
+  },
+  "shiki_boss_rash05.txt:MD:21": {
+    "voice": "Boss_S2AA054",
+    "jpn": "では第三ステージ、開幕です！\nメルティブラッドアクトレスアゲイン編、\n開始ですよー！"
+  },
+  "shiki_boss_rash07.txt:MD:10": {
+    "voice": "Boss_S2AA064",
+    "jpn": "うむ……お手軽なめくりＪＣ、超防御力、超ラッシュ力\n……そのあまりの強さから、街にはＨ秋葉が量産された\nという……まさにＨ地獄……いや天国？"
+  },
+  "shiki_boss_rash07.txt:MD:13": {
+    "voice": "Boss_S2AA067",
+    "jpn": "いや、そのあたりの話は\n大目に見てもらえないかと……。"
+  },
+  "boss_rash_start02.txt:MD:1": {
+    "voice": "Boss_S5AA000",
+    "jpn": "ようやく出口か。ほんと、歴代ボスだかなんだか\n知らないけどしつこいったらなかったぜ。"
+  },
+  "shiki_boss_rash03.txt:MD:10": {
+    "voice": "Boss_S2AA031",
+    "jpn": "にゃーーーー☆つ、次はイバラキ名物\nあんこう鍋とか用意してほしいにゃー☆"
+  },
+  "shiki_boss_rash05.txt:MD:3": {
+    "voice": "Boss_S2AA036",
+    "jpn": "ふっふっふ。さすがは志貴さん、\n説明台詞を言わせれば三本指に入るお方。"
+  },
+  "shiki_boss_rash05.txt:MD:5": {
+    "voice": "Boss_S2AA038",
+    "jpn": "琥珀さんだろ。はじめから分かってますから、\n無理に盛り上げなくていいですよ。"
+  },
+  "shiki_boss_rash05.txt:MD:9": {
+    "voice": "Boss_S2AA042",
+    "jpn": "いや、ほら。秋葉の留守中に騒ぎが起きたら、\n結局叱られるのはこっちだから。"
+  },
+  "shiki_boss_rash07.txt:MD:1": {
+    "voice": "Boss_S2AA055",
+    "jpn": "これでおしまいだな。他にめぼしいボスもいないし、\nいてもどうせネコ関係だろ。"
+  },
+  "shiki_boss_rash07.txt:MD:5": {
+    "voice": "Boss_S2AA059",
+    "jpn": "ごきげんよう。よくここまでやってきましたね、\n兄さん。最後の相手はこの私です。"
+  },
+  "shiki_boss_rash08.txt:MD:9": {
+    "voice": "Boss_S2AA084",
+    "jpn": "第四？ＣでもＦでもないＨでもなくて？\n企画段階で没になったＥ……はないよな？"
+  },
+  "shiki_boss_end.txt:MD:17": {
+    "voice": "Boss_E2AA16",
+    "jpn": "だが心せよ！次からボスラッシュモードは随時開放！\nいかなるキャラの挑戦も受ける！"
+  }
+}

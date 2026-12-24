@@ -1,0 +1,43 @@
+MBAACC Steam 三语言补丁 v2.0
+MELTY BLOOD Actress Again Current Code
+
+安装与升级
+
+1. 完全退出游戏。在 Steam 库中右键游戏，选择「管理 → 浏览本地文件」，找到 MBAA.exe 所在的文件夹。
+2. 首次安装时，如果已有 dinput8.dll，请先把它备份到游戏目录外。同名补丁无法直接叠加。
+3. 从旧版升级时，先把原来的 dinput8.dll 和整个 MBAACC_CN 文件夹一起移到游戏目录外备份。务必保留其中的 Saves 文件夹。
+4. 将本压缩包的内容完整解压到 MBAA.exe 旁边。解压后的 dinput8.dll、MBAACC_CN 文件夹和 MBAA.exe 应在同一层。
+5. 升级用户请在启动前，把备份中的 Saves 整个复制回 MBAACC_CN\Saves。若目标已有存档，请先分别备份，避免覆盖较新的进度。无需复制旧版的 packs、extra、vn_ingame 或旧版 active.json。
+6. 用 Steam 正常启动。补丁保留原版程序和资源包，无需安装 Python。
+
+切换语言
+
+在主菜单打开「选项 → 语言」（OPTIONS → SELECT LANGUAGE），按左右键选择 JAPANESE、ENGLISH 或简体中文。切换后当前页面立即更新，无需重启。按游戏提示确认并返回即可保存。对战、剧情或影片播放期间，请先回到主菜单。
+第一次使用时默认简体中文。语言记录在 System\_App.ini 的 [System] 段，Language=0 为日语，1 为英语，2 为简体中文。原作语音保持不变。原版英文菜单标题、片头和演职员署名等部分美术保留原貌。
+
+故事与对战
+
+打开「故事」可选择以下七项。
+· 《MELTY BLOOD》本篇与 Re-ACT 视觉小说，含剧情分支、战斗和结局。
+· Re-ACT 街机模式，含 18 段配音结局。
+· MBAC Ver.B 街机模式，含追加角色、场景和配乐。
+· AA 头目连战（Boss Rush）。
+· MBAACC 原版街机模式。
+· 广播剧与《小巷子广播》（Back Alley Radio），含两部广播剧共 19 节和两集广播录像（采用 HD 版片源）。录像为 640×360、30 帧/秒，播放需要 Windows 媒体功能。
+· Heroine12《小巷子五月 十二宫篇》。
+
+在「对战」中，VS 胜利台词合并了 MBAACC、MBAC Ver.B 和 Re-ACT 的内容。切换语言会同步改变台词。
+
+播放广播剧时，按上、下切换章节，按左重播当前章节。按 START、确认键或取消键打开暂停菜单，可以继续播放或返回主菜单。键盘也可用 Enter 确认、Esc 取消。
+
+无边框全屏
+
+在「选项 → 显示模式」中选择「无边框全屏」（BORDERLESS），再选择「应用画面设置」（CHANGE SCREEN）。Alt+Enter 可在窗口和上次使用的全屏模式之间切换。
+如需手动调整，请先退出游戏并备份 System\_App.ini。在 [System] 段中，Borderless=1 启用无边框全屏，Borderless=0 关闭。修改垂直同步时游戏可能另行提示重启。
+
+存档、版本与停用
+
+故事进度、自动与手动存档、已读记录、结局解锁等保存在 MBAACC_CN\Saves。备份或换电脑时先退出游戏，再复制整个 Saves 文件夹。
+每个版本的三语资源放在独立的 MBAACC_CN\releases 子目录中。active.json 指向本次使用的完整版本。请让它与同一压缩包中的 dinput8.dll 和资源目录配套，勿混用不同版本的文件。
+如补丁未生效，先检查解压层级和文件是否完整。重新安装前保留存档备份。
+暂时停用时，退出游戏并移走本补丁的 dinput8.dll。如要退回旧版，先备份当前 Saves，再恢复先前备份的 DLL 和配套文件夹。

@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "start_ms": 292333,
+      "end_ms": 296000,
+      "ja": "みてるぞー！！さつきーがんばれー！！",
+      "text": "我在看哦！！五月，加油啊！！",
+      "y": 14,
+      "en": "I'm watching! Go, Satsuki!"
+    },
+    {
+      "start_ms": 321967,
+      "end_ms": 325667,
+      "ja": "かがやいたよな！！私たち！！",
+      "text": "我们当时可真耀眼啊！！",
+      "y": 14,
+      "en": "We really did shine that day, didn't we?!"
+    },
+    {
+      "start_ms": 495600,
+      "end_ms": 499700,
+      "ja": "私は聞きたいぞー！！さつきー！！歌ってみてくれー！！",
+      "text": "我想听啊！！五月，唱一首吧！！",
+      "y": 15,
+      "en": "I wanna hear you sing, Satsuki! Please!"
+    },
+    {
+      "start_ms": 511000,
+      "end_ms": 514867,
+      "ja": "よし、帰りに買って帰るから、待ってろさつき！！",
+      "text": "好，我回去时就买，等着我啊，五月！！",
+      "y": 14,
+      "en": "I'll buy one on my way back! Wait for me, Satsuki!"
+    },
+    {
+      "start_ms": 520633,
+      "end_ms": 523867,
+      "ja": "混じっていないぞ、そんなもの",
+      "text": "才没混进那种东西呢。",
+      "y": 53,
+      "en": "No weird comments here!"
+    },
+    {
+      "start_ms": 562633,
+      "end_ms": 567667,
+      "ja": "路地裏とラジオをかけてるのか、さすがだなさつき！！",
+      "text": "“小巷子”和“广播”的日语读音刚好能接龙啊，不愧是五月！！",
+      "y": 14,
+      "en": "Rojiura (back alley) + radio = Rojiuradio! Nice one, Satsuki!!"
+    },
+    {
+      "start_ms": 583400,
+      "end_ms": 586633,
+      "ja": "や、やってるわけないだろ、そんなこと！！",
+      "text": "我、我怎么可能干那种事啊！！",
+      "y": 14,
+      "en": "I-I'd never do that!"
+    },
+    {
+      "start_ms": 645900,
+      "end_ms": 649067,
+      "ja": "いろいろとだめじゃん",
+      "text": "这不是哪儿都不行嘛。",
+      "y": 14,
+      "en": "Where do I even start with this?"
+    },
+    {
+      "start_ms": 723533,
+      "end_ms": 726733,
+      "ja": "え？これでおわり？",
+      "text": "咦？这就结束了？",
+      "y": 68,
+      "en": "Huh? That's it?"
+    }
+  ],
+  "sign": {
+    "start_ms": 717567,
+    "end_ms": 760000,
+    "y": 101,
+    "ja": "次回放送は 夜があけて 日が暮れたころ！！",
+    "text": "下次开播，就在天亮之后、日落之时！！",
+    "en": "Next show! After the sun comes up... and goes back down again!!"
+  },
+  "source_sha256": "0cf9029b2f406add1edb5eec5df6f4526d8f436b0999e53600668693d9937bf8"
+}

@@ -1,0 +1,520 @@
+{
+  "items": {
+    "SIMPLIFIED_CHINESE": {
+      "id": 138,
+      "action": "SIMPLIFIED_CHINESE",
+      "mode": "base",
+      "labels": {
+        "jpn": "简体中文",
+        "eng": "简体中文",
+        "zh": "简体中文"
+      }
+    },
+    "BORDERLESS": {
+      "id": 161,
+      "action": "BORDERLESS",
+      "mode": "base",
+      "labels": {
+        "jpn": "BORDERLESS",
+        "eng": "BORDERLESS",
+        "zh": "无边框全屏"
+      }
+    },
+    "MENU_STORY": {
+      "id": 293,
+      "action": "MENU_STORY",
+      "mode": "base",
+      "labels": {
+        "jpn": "STORY MODE",
+        "eng": "STORY MODE",
+        "zh": "故事模式"
+      },
+      "hints": {
+        "jpn": "本編、アーケード、ボスラッシュ、ドラマCD・ラジオ、\\n路地裏さつきから選びます。",
+        "eng": "Choose Story, Arcade, Boss Rush, Drama CD & Radio,\\nor Back Alley Satsuki.",
+        "zh": "选择本篇故事、街机模式、头目连战、\\n广播剧与小巷子广播，或小巷子五月。"
+      }
+    },
+    "STORY_MELTY": {
+      "id": 294,
+      "action": "VISUAL_NOVEL",
+      "mode": "vn",
+      "labels": {
+        "jpn": "MELTY BLOOD 本編",
+        "eng": "MELTY BLOOD STORY",
+        "zh": "本篇故事"
+      },
+      "hints": {
+        "jpn": "『MELTY BLOOD』の本編をプレイします。",
+        "eng": "Play the original MELTY BLOOD visual novel.",
+        "zh": "游玩《月姬格斗》本篇故事。"
+      }
+    },
+    "STORY_REACT": {
+      "id": 295,
+      "action": "ARCADE_REACT",
+      "mode": "react",
+      "labels": {
+        "jpn": "Re-ACT アーケード",
+        "eng": "Re-ACT ARCADE",
+        "zh": "Re-ACT街机模式"
+      },
+      "hints": {
+        "jpn": "『Re-ACT』のアーケードモードをプレイします。",
+        "eng": "Play Re-ACT's Arcade Mode.",
+        "zh": "游玩《Re-ACT》街机模式（共 18 条路线）。"
+      }
+    },
+    "STORY_MBAC": {
+      "id": 296,
+      "action": "ARCADE_MBAC",
+      "mode": "mbac",
+      "labels": {
+        "jpn": "AC Ver.B アーケード",
+        "eng": "AC Ver.B ARCADE",
+        "zh": "AC Ver.B街机模式"
+      },
+      "hints": {
+        "jpn": "『Act Cadenza Ver.B』のアーケードモードをプレイします。",
+        "eng": "Play Act Cadenza Ver.B's Arcade Mode.",
+        "zh": "游玩《Act Cadenza Ver.B》街机模式（共 24 条路线）。"
+      }
+    },
+    "ARCADE_BOSS_RUSH": {
+      "id": 297,
+      "action": "ARCADE_BOSS_RUSH",
+      "mode": "boss_rush",
+      "labels": {
+        "jpn": "AA ボスラッシュ",
+        "eng": "AA BOSS RUSH",
+        "zh": "AA头目连战模式"
+      },
+      "hints": {
+        "jpn": "『Actress Again』PS2版のボスラッシュモード（全8戦）をプレイします。",
+        "eng": "Take on all 8 battles in Boss Rush from the PS2 version of Actress Again.",
+        "zh": "游玩《Actress Again》PS2 版头目连战模式（共 8 场对战）。"
+      }
+    },
+    "STORY_AACC": {
+      "id": 298,
+      "action": "ARCADE_MODE",
+      "mode": "base",
+      "labels": {
+        "jpn": "AACC アーケード",
+        "eng": "AACC ARCADE",
+        "zh": "AACC街机模式"
+      },
+      "hints": {
+        "jpn": "ストーリーに沿ってＣＰＵ相手に戦うモードです。",
+        "eng": "A mode where you fight CPU opponents while following a story.",
+        "zh": "在《Actress Again Current Code》中与 CPU 对战，体验各角色的故事（共 31 条路线）。"
+      }
+    },
+    "STORY_DRAMA": {
+      "id": 299,
+      "action": "MENU_DRAMA",
+      "mode": "drama",
+      "labels": {
+        "jpn": "ドラマCD・ラジオ",
+        "eng": "DRAMA CD & RADIO",
+        "zh": "广播剧"
+      },
+      "hints": {
+        "jpn": "ドラマCDの各話やラジオの映像を字幕付きで再生します。",
+        "eng": "Choose a drama CD chapter or radio video with English subtitles.",
+        "zh": "选择广播剧章节或《小巷子广播》录像，欣赏附有中文字幕的原声演出。"
+      }
+    },
+    "STORY_HEROINE12": {
+      "id": 300,
+      "action": "HEROINE12",
+      "mode": "heroine12",
+      "labels": {
+        "jpn": "路地裏さつき ヒロイン十二宮編",
+        "eng": "BACK ALLEY SATSUKI: 12 PALACES",
+        "zh": "小巷子五月 十二宫篇"
+      },
+      "hints": {
+        "jpn": "2013年のエイプリルフール企画『路地裏さつき ヒロイン十二宮編』をプレイします。",
+        "eng": "Play Back Alley Satsuki: The Twelve Palaces of Heroines,\\nthe 2013 April Fools' special.",
+        "zh": "游玩2013年愚人节特别企划《小巷子五月［女主角十二宫篇］》（全13话）。"
+      }
+    },
+    "DRAMA_PYRAMID": {
+      "id": 301,
+      "action": "DRAMA_PYRAMID",
+      "mode": "drama",
+      "labels": {
+        "jpn": "路地裏ピラミッドナイト",
+        "eng": "Back Alley Pyramid Night",
+        "zh": "小巷子金字塔之夜"
+      },
+      "hints": {
+        "jpn": "路地裏ピラミッドナイト\\nドラマCDの各話を字幕付きで再生します。",
+        "eng": "Back Alley Pyramid Night\\nChoose a drama CD chapter with English subtitles.",
+        "zh": "广播剧《小巷子金字塔之夜》（共10节）。\\n为改善小巷子居住环境，一场意外失控的造塔骚动就此展开。"
+      }
+    },
+    "DRAMA_PYRAMID_01": {
+      "id": 302,
+      "action": "DRAMA_PYRAMID_01",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第1話 路地裏の住まい",
+        "eng": "Chapter 1 A Home in the Alley",
+        "zh": "第1节 小巷子的住处"
+      },
+      "hints": {
+        "jpn": "路地裏の住まい\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "A Home in the Alley\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "紫苑提议改善居住环境，征询五月与莉兹的理想住处。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_PYRAMID_02": {
+      "id": 303,
+      "action": "DRAMA_PYRAMID_02",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第2話 ピラミッド出現",
+        "eng": "Chapter 2 A Pyramid Appears",
+        "zh": "第2节 金字塔现身"
+      },
+      "hints": {
+        "jpn": "ピラミッド出現\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "A Pyramid Appears\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "次日夜里小巷子竟耸起巨大金字塔，秋叶与琥珀也闻讯赶到。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_PYRAMID_03": {
+      "id": 304,
+      "action": "DRAMA_PYRAMID_03",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第3話 螺旋階段",
+        "eng": "Chapter 3 The Spiral Staircase",
+        "zh": "第3节 螺旋楼梯"
+      },
+      "hints": {
+        "jpn": "螺旋階段\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "The Spiral Staircase\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "众人踏入正门，沿着漆黑诡异的螺旋楼梯步步深入塔内。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_PYRAMID_04": {
+      "id": 305,
+      "action": "DRAMA_PYRAMID_04",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第4話 さつきの部屋",
+        "eng": "Chapter 4 Satsuki's Room",
+        "zh": "第4节 五月的房间"
+      },
+      "hints": {
+        "jpn": "さつきの部屋\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Satsuki's Room\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "中转层门后竟是五月的少女闺房，猫姬现身并拿日记挑起胜负。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_PYRAMID_05": {
+      "id": 306,
+      "action": "DRAMA_PYRAMID_05",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第5話 演奏ホール",
+        "eng": "Chapter 5 The Concert Hall",
+        "zh": "第5节 演奏厅"
+      },
+      "hints": {
+        "jpn": "演奏ホール\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "The Concert Hall\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "隔音门后是莉兹盼望的演奏厅。琥珀博士却要在这里比试麻将。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_PYRAMID_06": {
+      "id": 307,
+      "action": "DRAMA_PYRAMID_06",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第6話 オシリス改",
+        "eng": "Chapter 6 Osiris Mk. II",
+        "zh": "第6节 奥西里斯改"
+      },
+      "hints": {
+        "jpn": "オシリス改\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Osiris Mk. II\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "继续攀登途中，紫苑道出施工机器人「奥西里斯改」的来历。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_PYRAMID_07": {
+      "id": 308,
+      "action": "DRAMA_PYRAMID_07",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第7話 最上階へ",
+        "eng": "Chapter 7 To the Top Floor",
+        "zh": "第7节 抵达最上层"
+      },
+      "hints": {
+        "jpn": "最上階へ\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "To the Top Floor\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "众人来到最上层墓室，与正在施工的奥西里斯改正面对峙。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_PYRAMID_08": {
+      "id": 309,
+      "action": "DRAMA_PYRAMID_08",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第8話 書き換えられたルール",
+        "eng": "Chapter 8 The Rules Have Changed",
+        "zh": "第8节 被改写的规则"
+      },
+      "hints": {
+        "jpn": "書き換えられたルール\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "The Rules Have Changed\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "奥西里斯改能随意设定墓室里的战斗规则。众人商量如何切断电源，让它停机。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_PYRAMID_09": {
+      "id": 310,
+      "action": "DRAMA_PYRAMID_09",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第9話 ケーブルを切れ",
+        "eng": "Chapter 9 Cut the Cables",
+        "zh": "第9节 切断缆线"
+      },
+      "hints": {
+        "jpn": "ケーブルを切れ\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Cut the Cables\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "紫苑发现整块地板都能无线充电。五月和莉兹破坏充电区，秋叶趁机出手。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_PYRAMID_10": {
+      "id": 311,
+      "action": "DRAMA_PYRAMID_10",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第10話 エピローグ",
+        "eng": "Chapter 10 Epilogue",
+        "zh": "第10节 尾声"
+      },
+      "hints": {
+        "jpn": "エピローグ\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Epilogue\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "金字塔骚动落幕，三人回到熟悉的小巷子，展望未来的日常。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_LADIES": {
+      "id": 312,
+      "action": "DRAMA_LADIES",
+      "mode": "drama",
+      "labels": {
+        "jpn": "Ladies in the water",
+        "eng": "Ladies in the Water",
+        "zh": "水中的女士们"
+      },
+      "hints": {
+        "jpn": "Ladies in the water\\nドラマCDの各話を字幕付きで再生します。",
+        "eng": "Ladies in the Water\\nChoose a drama CD chapter with English subtitles.",
+        "zh": "广播剧《水中的女士们》（共9节）。\\n盛夏酷暑难耐，吸血鬼一行人为了白天出门游泳四处奔波。"
+      }
+    },
+    "DRAMA_LADIES_01": {
+      "id": 313,
+      "action": "DRAMA_LADIES_01",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第1話 泳ぎに行きたい",
+        "eng": "Chapter 1 Let's Go Swimming",
+        "zh": "第1节 想去游泳"
+      },
+      "hints": {
+        "jpn": "泳ぎに行きたい\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Let's Go Swimming\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "盛夏酷暑难耐，五月想和紫苑、莉兹一起在白天去游泳。三人决定请教专家。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_LADIES_02": {
+      "id": 314,
+      "action": "DRAMA_LADIES_02",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第2話 専門家を呼ぼう",
+        "eng": "Chapter 2 Call in the Expert",
+        "zh": "第2节 请来专家"
+      },
+      "hints": {
+        "jpn": "専門家を呼ぼう\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Call in the Expert\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "爱尔奎特兴冲冲赶来，热切拉着众人立刻动身去游泳。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_LADIES_03": {
+      "id": 315,
+      "action": "DRAMA_LADIES_03",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第3話 地下トンネル",
+        "eng": "Chapter 3 The Underground Tunnel",
+        "zh": "第3节 地下隧道"
+      },
+      "hints": {
+        "jpn": "地下トンネル\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "The Underground Tunnel\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "为避开白天的烈日，众人钻入地下隧道向远野邸潜行。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_LADIES_04": {
+      "id": 316,
+      "action": "DRAMA_LADIES_04",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第4話 地下研究室",
+        "eng": "Chapter 4 The Underground Lab",
+        "zh": "第4节 地下研究室"
+      },
+      "hints": {
+        "jpn": "地下研究室\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "The Underground Lab\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "爱尔奎特留在门外，五月、紫苑和莉兹走进琥珀地下堂，听博士介绍防晒霜的用法。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_LADIES_05": {
+      "id": 317,
+      "action": "DRAMA_LADIES_05",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第5話 白昼の出発",
+        "eng": "Chapter 5 Setting Out in Broad Daylight",
+        "zh": "第5节 白天上路"
+      },
+      "hints": {
+        "jpn": "白昼の出発\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Setting Out in Broad Daylight\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "涂好防晒用品后，四人终于趁着大白天驱车出发前往海边。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_LADIES_06": {
+      "id": 318,
+      "action": "DRAMA_LADIES_06",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第6話 通せんぼと大波",
+        "eng": "Chapter 6 A Roadblock and a Tidal Wave",
+        "zh": "第6节 路障与巨浪"
+      },
+      "hints": {
+        "jpn": "通せんぼと大波\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "A Roadblock and a Tidal Wave\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "猫姬拦下前往海边的四人。片场的巨型翡翠倒向海中，掀起巨浪。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_LADIES_07": {
+      "id": 319,
+      "action": "DRAMA_LADIES_07",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第7話 浜辺の余波",
+        "eng": "Chapter 7 Aftermath on the Beach",
+        "zh": "第7节 海滩余波"
+      },
+      "hints": {
+        "jpn": "浜辺の余波\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Aftermath on the Beach\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "海水浑浊不宜游泳，洗掉防水膜的药水又有爆炸的危险。众人只好抓住爱尔奎特。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_LADIES_08": {
+      "id": 320,
+      "action": "DRAMA_LADIES_08",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第8話 夜のプール",
+        "eng": "Chapter 8 The Pool at Night",
+        "zh": "第8节 夜间泳池"
+      },
+      "hints": {
+        "jpn": "夜のプール\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "The Pool at Night\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "秋叶为大家包下夜间泳池。莉兹穿着泳装有些难为情，五月却一把抱起了她。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_LADIES_09": {
+      "id": 321,
+      "action": "DRAMA_LADIES_09",
+      "mode": "drama",
+      "labels": {
+        "jpn": "第9話 プールの外で",
+        "eng": "Chapter 9 Outside the Pool",
+        "zh": "第9节 泳池之外"
+      },
+      "hints": {
+        "jpn": "プールの外で\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Outside the Pool\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "琥珀正在回顾巨型机器人的作战结果，秋叶却踹开了防爆门，要她解释为何偷懒。\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_RADIO": {
+      "id": 322,
+      "action": "DRAMA_RADIO",
+      "mode": "drama",
+      "labels": {
+        "jpn": "ろじうらじお",
+        "eng": "Back Alley Alliance Radio",
+        "zh": "小巷子广播"
+      },
+      "hints": {
+        "jpn": "ろじうらじお\\nラジオの映像を字幕付きで再生します。",
+        "eng": "Back Alley Alliance Radio\\nChoose a radio episode with English subtitles.",
+        "zh": "小巷子广播\\n选择附有中文字幕的《小巷子广播》录像。"
+      }
+    },
+    "DRAMA_RADIO_01": {
+      "id": 323,
+      "action": "DRAMA_RADIO_01",
+      "mode": "drama",
+      "labels": {
+        "jpn": "ろじうらじお 第1回",
+        "eng": "Back Alley Alliance Radio, Episode 1",
+        "zh": "小巷子广播 第1回"
+      },
+      "hints": {
+        "jpn": "ろじうらじお 第1回\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Back Alley Alliance Radio, Episode 1\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "小巷子广播 第1回\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    },
+    "DRAMA_RADIO_02": {
+      "id": 324,
+      "action": "DRAMA_RADIO_02",
+      "mode": "drama",
+      "labels": {
+        "jpn": "ろじうらじお 第2回",
+        "eng": "Back Alley Alliance Radio, Episode 2",
+        "zh": "小巷子广播 第2回"
+      },
+      "hints": {
+        "jpn": "ろじうらじお 第2回\\nポーズで一時停止・メニューへ。上下で選択、左で最初から再生。",
+        "eng": "Back Alley Alliance Radio, Episode 2\\nPause to open the menu. Up/Down to switch, Left to replay.",
+        "zh": "小巷子广播 第2回\\n按暂停键打开暂停菜单，上下选择，向左从头播放。"
+      }
+    }
+  },
+  "albums": [
+    "DRAMA_PYRAMID",
+    "DRAMA_LADIES",
+    "DRAMA_RADIO"
+  ],
+  "language_row": {
+    "jpn": "SELECT LANGUAGE",
+    "eng": "SELECT LANGUAGE",
+    "zh": "选择语言"
+  },
+  "stock_references": {
+    "SELECT_LANGUAGE": "08838C",
+    "VS_RETURN": "08478F",
+    "DIFFICULTY": "086D4E",
+    "CHARACTER_SELECT": "0A38D6"
+  }
+}

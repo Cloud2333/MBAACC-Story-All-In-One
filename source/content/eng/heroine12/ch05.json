@@ -1,0 +1,442 @@
+{
+  "11": {
+    "id": "ch05_0011",
+    "append_r": false,
+    "text": "Whew, what an ordeal. So that's a true main\nheroine—the power of an idol who carries a\ntheatrical film on her shoulders.",
+    "cuts": []
+  },
+  "13": {
+    "id": "ch05_0017",
+    "append_r": false,
+    "text": "Never having to compete with other heroines...\nThat must be the {pride|kyouji} of being one of a kind.\nHonestly, I do envy her a little.",
+    "cuts": []
+  },
+  "16": {
+    "id": "ch05_0028",
+    "append_r": false,
+    "text": "That's what you call \"no room for play.\"\nMust be nice in Rakkyo. They don't even\nhave a multi-heroine system.",
+    "cuts": []
+  },
+  "19": {
+    "id": "ch05_0035",
+    "append_r": false,
+    "text": "Indeed. Her rival is {Azaka|Mikiya's sister}, but a little sister\nis doomed to lose. Hardly worth mentioning.\nShiki's blessed. No knockoffs, either.",
+    "cuts": []
+  },
+  "22": {
+    "id": "ch05_0046",
+    "append_r": false,
+    "text": "You know, Ryougi was kinda like Ries, wasn't she?\nWith how straightforward and cool she is!",
+    "cuts": []
+  },
+  "25": {
+    "id": "ch05_0053",
+    "append_r": false,
+    "text": "R-Really? She wasn't quite my type, but put\nit that way and I'm blushing...",
+    "cuts": []
+  },
+  "28": {
+    "id": "ch05_0060",
+    "append_r": false,
+    "text": "You two, let's leave the chatter there.\nPalace Five, the {Dragon Princess Prison|Ryukiro},\nis coming into view...!",
+    "cuts": []
+  },
+  "34": {
+    "id": "ch05_0074",
+    "append_r": false,
+    "text": "Wait, dragon—as in, a Dragon, right?\nThen that means the next Gold Heroine is—",
+    "cuts": []
+  },
+  "37": {
+    "id": "ch05_0079",
+    "append_r": false,
+    "text": "Indeed. Speak of dragons at TYPE-MOON and there\nis only her—TM's cash cow who even got a theatrical\nfilm, the Red Dragon of Britain. Her name is—",
+    "cuts": []
+  },
+  "40": {
+    "id": "ch05_0086",
+    "append_r": false,
+    "text": "My idol, Saber, King of Knights! As a fellow\nlady knight I've always wanted\nto meet her! I can't wait!",
+    "cuts": []
+  },
+  "43": {
+    "id": "ch05_0093",
+    "append_r": false,
+    "text": "The Saber we all know and love from Fate/Zero!\nOut of everyone, I feel like Saber's the ONE\nperson I could truly see eye to eye with!",
+    "cuts": []
+  },
+  "45": {
+    "id": "ch05_0099",
+    "append_r": false,
+    "text": "Um......... Excuse me?\n...I am standing right here, you know...\nIs there another heroine with the Dragon trait...?",
+    "cuts": [
+      [
+        47,
+        12
+      ]
+    ]
+  },
+  "54": {
+    "id": "ch05_0113",
+    "append_r": false,
+    "text": "Did you think \"dragon\" meant Saber would show up?\nWhen you say dragon, you mean {me|yours truly}—\nCruelty Idol No. 1, the great Lancer has arrived!",
+    "cuts": [
+      [
+        56,
+        80
+      ]
+    ]
+  },
+  "59": {
+    "id": "ch05_0124",
+    "append_r": false,
+    "text": "Kneel, little piglets and squirrels!\nBoys, you may go \"oink, oink!\"\nGirls, you may go \"mew, mew!\"",
+    "cuts": []
+  },
+  "62": {
+    "id": "ch05_0131",
+    "append_r": false,
+    "text": "Did you bring plenty of glow sticks? Did you hit\nthe merch booth for {my|yours truly's} custom T-shirts,\nstationery sets, and homemade marinated octopus?",
+    "cuts": []
+  },
+  "65": {
+    "id": "ch05_0140",
+    "append_r": false,
+    "text": "Oh, but don't get the wrong idea, okay?\nTo {me|yours truly}, you fans are nothing more\nthan walking wallets!",
+    "cuts": []
+  },
+  "69": {
+    "id": "ch05_0149",
+    "append_r": false,
+    "text": "Wooooooaaaaah—!\nEli-chaaaaaan—!",
+    "cuts": []
+  },
+  "72": {
+    "id": "ch05_0154",
+    "append_r": false,
+    "text": "Whoa, you're stupidly cute again today! Hahaha!\nOh, not \"stupidly\" as in crazy cute—I mean\nyou're so STUPID it's cute—!",
+    "cuts": []
+  },
+  "75": {
+    "id": "ch05_0161",
+    "append_r": false,
+    "text": "Whoo! Keep getting richer and richer off our\nwallets! Oh, but feel free to stay flat broke\nin the chest department!",
+    "cuts": []
+  },
+  "77": {
+    "id": "ch05_0167",
+    "append_r": true,
+    "text": "U-Um, well...",
+    "cuts": []
+  },
+  "80": {
+    "id": "ch05_0171",
+    "append_r": false,
+    "text": "It's too loud to make out clearly, but\neither way, they're praising {me|yours truly}, right?",
+    "cuts": []
+  },
+  "83": {
+    "id": "ch05_0178",
+    "append_r": false,
+    "text": "Yes, what irresistible squealing, you foolish\nswine! I'll squeeze you dry even harder!",
+    "cuts": []
+  },
+  "87": {
+    "id": "ch05_0186",
+    "append_r": false,
+    "text": "...I see. This time it's a cringeworthy-type\nheroine. They're somehow managing to keep things\nfrom getting stale, at least.",
+    "cuts": []
+  },
+  "89": {
+    "id": "ch05_0192",
+    "append_r": false,
+    "text": "All right, everything's A-OK on my end! The venue\nis nice and warmed up, too, so I'll polish you off\nnice and quick and clean!",
+    "cuts": []
+  },
+  "92": {
+    "id": "ch05_0199",
+    "append_r": false,
+    "text": "Showdown time, Saber! Forget the other\nBronze Heroines.\nYou and I have a score to settle!",
+    "cuts": []
+  },
+  "95": {
+    "id": "ch05_0206",
+    "append_r": false,
+    "text": ".........Um.\nWho might you be?\nDidn't you sign up with the wrong game company?",
+    "cuts": []
+  },
+  "98": {
+    "id": "ch05_0213",
+    "append_r": false,
+    "text": "What do you mean?! {I|Yours truly} couldn't be\na more proper, full-fledged Servant if I tried!",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch05_0221",
+    "append_r": false,
+    "text": "Listen up! Traditional dragons are passé!\nFlat chests? Back to the dustbin,\ns'il vous plaît! Non, merci!",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch05_0228",
+    "append_r": false,
+    "text": "Easy & Noisy is très chic now!\nHaute cuisine? Non, non!\nA family restaurant, por favor!",
+    "cuts": []
+  },
+  "107": {
+    "id": "ch05_0233",
+    "append_r": false,
+    "text": "In other words, {lesser dragons|demi-dragons} are the\n{common folk's finest feast|hamburger steak}! {I'll|Yours truly will} take over\nthe world with that {slogan|ad copy}!",
+    "cuts": []
+  },
+  "110": {
+    "id": "ch05_0261",
+    "append_r": false,
+    "text": ".........",
+    "cuts": []
+  },
+  "112": {
+    "id": "ch05_0263",
+    "append_r": false,
+    "text": ".........",
+    "cuts": []
+  },
+  "114": {
+    "id": "ch05_0265",
+    "append_r": false,
+    "text": ".........Lou Oshiba?",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch05_0268",
+    "append_r": false,
+    "text": "Hey... What is with that reaction?\n{I'm|Yours truly is} a Gold Heroine, you know!",
+    "cuts": []
+  },
+  "120": {
+    "id": "ch05_0274",
+    "append_r": false,
+    "text": "Give me more \"Impossibllle!\" or\n\"Wh-Who ARE you?!\" or\n\"Just spare my liiiife, pleeease!\"—",
+    "cuts": []
+  },
+  "123": {
+    "id": "ch05_0281",
+    "append_r": false,
+    "text": "Don't you have any wonderful reactions like that?!\nWhy are you all staring at me like I'm some\nsmall animal caught out in the rain?!",
+    "cuts": []
+  },
+  "125": {
+    "id": "ch05_0287",
+    "append_r": false,
+    "text": "Well, factually speaking, that's exactly right.\nYou've gone right past cringe and straight\ninto pitiful.",
+    "cuts": []
+  },
+  "128": {
+    "id": "ch05_0292",
+    "append_r": false,
+    "text": ".........Yeah, totally.\nFinding out she isn't Saber is such a letdown...",
+    "cuts": []
+  },
+  "131": {
+    "id": "ch05_0297",
+    "append_r": false,
+    "text": "Indeed. We have no time to play around with some\nJohnny-come-lately heroine. Let's ignore her\ncompletely and hurry on ahead.",
+    "cuts": []
+  },
+  "134": {
+    "id": "ch05_0304",
+    "append_r": false,
+    "text": "She looks a few {IQ points|brain cells} short, too.\nSame type of heroine as Rin, that one.",
+    "cuts": []
+  },
+  "138": {
+    "id": "ch05_0313",
+    "append_r": false,
+    "text": "Huh...? I wanted to watch a little longer...",
+    "cuts": []
+  },
+  "142": {
+    "id": "ch05_0319",
+    "append_r": false,
+    "text": "Personality aside, that girl's got a cute face.",
+    "cuts": []
+  },
+  "146": {
+    "id": "ch05_0323",
+    "append_r": false,
+    "text": "Wh—What is with you, what's YOUR deal?!\nI went out of my way to come play with you!\nDon't you people have an ounce of kindness?!",
+    "cuts": []
+  },
+  "149": {
+    "id": "ch05_0330",
+    "append_r": false,
+    "text": "{I'm|Yours truly is} the true heroine of CCC—the boss who\nstands in the protagonist's path over and over!\nShouldn't you treat me a little better than this?!",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch05_0337",
+    "append_r": false,
+    "text": "Whaaat? Come on, Lancer, you get beaten\n{X|bleep} times in CCC... Less of a boss and more\nof a routine checkpoint event? Like that?",
+    "cuts": []
+  },
+  "153": {
+    "id": "ch05_0345",
+    "append_r": false,
+    "text": "Heh.\nA boss who gets beaten {X|bleep} times\nin a single game. Ha!",
+    "cuts": [
+      [
+        155,
+        5
+      ]
+    ]
+  },
+  "156": {
+    "id": "ch05_0352",
+    "append_r": false,
+    "text": "Even the protagonist feels\nsorry for her by the end.",
+    "cuts": []
+  },
+  "159": {
+    "id": "ch05_0355",
+    "append_r": false,
+    "text": "Y-You little squirrels casually went and cleared\nthe whole game—?!\nWhen it's only been out for four days?!",
+    "cuts": []
+  },
+  "163": {
+    "id": "ch05_0363",
+    "append_r": false,
+    "text": "Well, we got our copy early.\nThe one perk of life underground in the\nback alley. All according to plan.",
+    "cuts": []
+  },
+  "165": {
+    "id": "ch05_0369",
+    "append_r": false,
+    "text": "And having thoroughly cleared four full runs, I\ncan say with certainty: Red Lancer, you're Silver\nat best. Calling yourself Gold is laughable.",
+    "cuts": []
+  },
+  "168": {
+    "id": "ch05_0376",
+    "append_r": false,
+    "text": "You're a pitiful sacrifice who exists only to be\nbeaten. In fact, I'd welcome you as a new member\nof the Back Alley Alliance. You'd get on with White Len.",
+    "cuts": []
+  },
+  "171": {
+    "id": "ch05_0383",
+    "append_r": false,
+    "text": "Ugh...! No way! I'd sooner die than join you!",
+    "cuts": []
+  },
+  "173": {
+    "id": "ch05_0387",
+    "append_r": false,
+    "text": "Fine—then we settle this with a sing-off!\nLights on, music start!\nI'll leave the judging to the {audience|pigs}!",
+    "cuts": []
+  },
+  "175": {
+    "id": "ch05_0397",
+    "append_r": false,
+    "text": "My opening number is, of course, this track!\nShockingly WAY off the SE.RA.PH hit charts—\nI'll let \"Bloody Demon Girl\" blow you away!",
+    "cuts": []
+  },
+  "177": {
+    "id": "ch05_0403",
+    "append_r": false,
+    "text": "That's really the part where you're supposed to\nsay 'a proud number one'...",
+    "cuts": []
+  },
+  "297": {
+    "id": "ch05_0523",
+    "append_r": false,
+    "text": "We {swept all five|won five straight}.",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch05_0530",
+    "append_r": false,
+    "text": "Hmph. As if there was ever any doubt.\nGive it a hundred years, then challenge\nme to a sing-off.",
+    "cuts": []
+  },
+  "303": {
+    "id": "ch05_0535",
+    "append_r": false,
+    "text": "What a waste of such a pretty voice.\nHow are you a Gold Heroine when you're\nthis tone-deaf?",
+    "cuts": []
+  },
+  "306": {
+    "id": "ch05_0540",
+    "append_r": false,
+    "text": "I slipped the judges loads of gold!\nWhy else call it Gold?!",
+    "cuts": []
+  },
+  "308": {
+    "id": "ch05_0544",
+    "append_r": false,
+    "text": "To think there exists a worse singer than Red\nSaber... Just what on earth is going on in\n{that world|EXTRA}?",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch05_0557",
+    "append_r": false,
+    "text": "What's going on? It's a living hell\ncrawling with tasteless pigs—!",
+    "cuts": []
+  },
+  "312": {
+    "id": "ch05_0561",
+    "append_r": false,
+    "text": "I knew it—the only one who'll ever truly\nswoon over {my|yours truly's} singing is that white pig!",
+    "cuts": []
+  },
+  "315": {
+    "id": "ch05_0568",
+    "append_r": false,
+    "text": "Mr. White Pig?",
+    "cuts": []
+  },
+  "318": {
+    "id": "ch05_0571",
+    "append_r": false,
+    "text": "That's it! The curry was way too spicy anyway,\nso I'm going home! I never even wanted to be in\nthis stupid project in the first place!",
+    "cuts": []
+  },
+  "320": {
+    "id": "ch05_0577",
+    "append_r": false,
+    "text": "Go right ahead and suck up to the crowd all you\nwant! Because against the eighth Gold Heroine,\nyou'll NEEEVER, EVER beat her!",
+    "cuts": [
+      [
+        322,
+        95
+      ]
+    ]
+  },
+  "326": {
+    "id": "ch05_0587",
+    "append_r": false,
+    "text": "Huh, it suddenly went pitch-black?\nAnd all the fans who were gathered here\ndisappeared too...?",
+    "cuts": []
+  },
+  "328": {
+    "id": "ch05_0591",
+    "append_r": true,
+    "text": "The audience must have been part of her\nstandard accessory kit.",
+    "cuts": []
+  },
+  "331": {
+    "id": "ch05_0595",
+    "append_r": false,
+    "text": "At any rate, that makes this round our victory\nas well, Satsuki.",
+    "cuts": []
+  },
+  "334": {
+    "id": "ch05_0598",
+    "append_r": false,
+    "text": "Yeah, that was a nice bonus stage.\nWell then, shall we head on to the next palace?",
+    "cuts": []
+  },
+  "336": {
+    "id": "ch05_0602",
+    "append_r": false,
+    "text": "......(Seeing everyone so confident is reassuring,\nbut... that eighth Gold Heroine we can never beat...\nIt's definitely her, isn't it...)",
+    "cuts": []
+  }
+}

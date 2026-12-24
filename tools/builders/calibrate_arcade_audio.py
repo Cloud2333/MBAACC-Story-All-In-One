@@ -1,0 +1,153 @@
+"""Build MBAACC-referenced levels for the imported arcade audio."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import io
+import json
+import math
+from pathlib import Path
+import statistics
+from tempfile import TemporaryDirectory
+import subprocess
+import sys
+
+import imageio_ffmpeg
+import numpy as np
+import soundfile as sf
+
+MOD = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(MOD / "source/patch"))
+from asset_io import require
+from build_v2_release import GAME, require_files
+from filepac import FilePac
+from story_audio import loudness, read, native_track_loudness
+
+
+def level(job):
+    source, dest, target = job
+    data = source.read_bytes()
+    samples, rate = read(data)
+    original = loudness(samples, rate)
+    if not math.isfinite(original) or original < -45:
+        return source, None, None, target
+    change = target - original
+    if abs(change) <= 0.65:
+        return source, original, original, target
+    filters = [f"volume={change:.5f}dB"]
+    if float(np.abs(samples).max()) * 10 ** (change / 20) > .891:
+        filters.append("alimiter=limit=0.891:attack=5:release=50:level=false:latency=true")
+    result = subprocess.run(
+        [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-xerror", "-f", "f32le",
+         "-ar", str(rate), "-ac", str(samples.shape[1]), "-i", "pipe:0",
+         "-af", ",".join(filters), "-c:a", "libvorbis", "-q:a", "8", "-f", "ogg", "pipe:1"],
+        input=samples.astype("<f4", copy=False).tobytes(), capture_output=True, check=True,
+    ).stdout
+    adjusted, adjusted_rate = read(result)
+    require(adjusted_rate == rate and adjusted.shape == samples.shape, (source, adjusted.shape, samples.shape))
+    require(np.abs(adjusted).max() <= 1.0, source)
+    actual = loudness(adjusted, rate)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(result)
+    return source, original, actual, target
+
+
+def source_groups():
+    # Only these generated file families are owned by this builder.
+    for mode in ("mbac", "react"):
+        for n in (71, 72, 73, 74):
+            yield f"bgm/{mode}_talk{n}.ogg", str(n)
+        for n in (98, 99):
+            yield f"bgm/{mode}_special/bgmme{n}.ogg", str(n)
+        yield f"bgm/{mode}_ed*.ogg", "ending"
+    yield "se/story_se/mbac_*.ogg", "dialogue"
+    yield "se/windemo_se/mbac_*.ogg", "victory"
+    yield "se/battle_se/mbac_*.ogg", "battle"
+    yield "bgm/bgmme*.ogg", "stage"
+
+
+def reconcile(output, pending):
+    """Promote successful encodes, then retire obsolete and now-unadjusted copies."""
+    ready = {p.relative_to(pending) for p in pending.rglob("*.ogg")}
+    previous = {p.relative_to(output) for pattern, _ in source_groups()
+                for p in output.glob(pattern) if p.is_file()}
+    for rel in previous | ready:
+        target = output / rel
+        require(target.resolve().is_relative_to(output) and not target.is_symlink(), target)
+    for rel in sorted(ready):
+        target = output / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        (pending / rel).replace(target)
+    for rel in sorted(previous - ready):
+        (output / rel).unlink()
+    return len(ready)
+
+
+def main(output, include, game=GAME):
+    extra = (MOD / "extra").resolve()
+    output, include, game = output.resolve(), include.resolve(), game.resolve()
+    require(output != extra and not output.is_relative_to(game) and not include.is_relative_to(game),
+            "Use a dedicated calibration output outside Steam and distinct from the source tree")
+    require(include.suffix.lower() not in {".json", ".ogg"}, "Expected a timing include file")
+    require_files(game / "0001.p", game / "0005.p")
+    inputs = {}
+    for pattern, target in source_groups():
+        sources = sorted(extra.glob(pattern))
+        require(sources, f"Missing arcade audio: {extra / pattern}")
+        require_files(*sources)
+        for src in sources:
+            require(src.resolve() != (output / src.relative_to(extra)).resolve(), src)
+            inputs[src] = target
+    imageio_ffmpeg.get_ffmpeg_exe()
+    music = FilePac(game / "0001.p")
+    voice = FilePac(game / "0005.p")
+
+    def audio_reference(folder):
+        names = sorted(name for name in voice.entries
+                       if name.startswith(folder) and name.endswith((".ogg", ".wav")))
+        values = [loudness(*read(voice.read(name))) for name in names]
+        return statistics.median(value for value in values if value >= -45), len(names)
+
+    targets = {str(n): native_track_loudness(music, n) for n in (71, 72, 73, 74, 98, 99)}
+    targets["ending"] = statistics.median(native_track_loudness(music, n) for n in (90, 91, 92, 93, 94))
+    targets["stage"] = statistics.median(native_track_loudness(music, f"{n:02}") for n in range(60)
+                                         if f"bgm/bgmme{n:02}.ogg" in music.entries)
+    targets["dialogue"], dialogue_count = audio_reference("se/story_se/")
+    targets["victory"], victory_count = audio_reference("se/windemo_se/")
+    targets["battle"], battle_count = audio_reference("se/battle_se/")
+
+    require(all(math.isfinite(t) for t in targets.values()), "Invalid stock audio reference")
+    audio = {name.split("/")[-1][:-4]: sf.info(io.BytesIO(voice.read(name)))
+             for name in voice.entries if name.startswith("se/story_se/") and name.endswith(".ogg")}
+    for path in (extra / "se/story_se").glob("mbac_*.ogg"):
+        audio[path.stem] = sf.info(path)
+    lines = ["// Generated from the installed dialogue audio by calibrate_arcade_audio.py."]
+    lines += [f'    {{"{name}", {(info.frames * 60 + info.samplerate - 1) // info.samplerate}}},'
+              for name, info in sorted(audio.items()) if info.frames > info.samplerate / 8]
+    output.parent.mkdir(parents=True, exist_ok=True)
+    include.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".calibrate-", dir=output.parent) as temp:
+        pending = Path(temp)
+        jobs = [(src, pending / src.relative_to(extra), targets[group]) for src, group in inputs.items()]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(level, jobs))
+        report = {
+            "reference_lufs": targets,
+            "reference_voice_count": [dialogue_count, victory_count, battle_count],
+            "recordings": {path.relative_to(extra).as_posix(): [start, actual, target]
+                           for path, start, actual, target in results},
+        }
+        report_text = json.dumps(report, indent=2, allow_nan=False)
+        include.write_text("\n".join(lines) + "\n", encoding="ascii")
+        include.with_suffix(".json").write_text(report_text, encoding="utf-8")
+        count = reconcile(output, pending)
+    print(f"{len(audio)} dialogue timings, {len(results)} imported recordings compared, "
+          f"{count} files adjusted", flush=True)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    cli.add_argument("output", type=Path)
+    cli.add_argument("include", type=Path)
+    cli.add_argument("--game", type=Path, default=GAME)
+    args = cli.parse_args()
+    main(args.output, args.include, args.game)

@@ -1,0 +1,333 @@
+{
+  "speakers": {
+    "sion": {
+      "name": "紫苑",
+      "portrait": "sion_neutral",
+      "name_jp": "シオン",
+      "name_en": "Sion"
+    },
+    "satsuki": {
+      "name": "弓冢五月",
+      "portrait": "satsuki_neutral",
+      "name_jp": "弓塚さつき",
+      "name_en": "Satsuki Yumizuka"
+    },
+    "ries": {
+      "name": "莉兹拜斐",
+      "portrait": "ries_neutral",
+      "name_jp": "リーズバイフェ",
+      "name_en": "Riesbyfe"
+    },
+    "akiha": {
+      "name": "远野秋叶",
+      "portrait": "akiha_neutral",
+      "name_jp": "遠野秋葉",
+      "name_en": "Akiha Tohno"
+    },
+    "kohaku": {
+      "name": "琥珀",
+      "portrait": "kohaku_neutral",
+      "name_jp": "琥珀",
+      "name_en": "Kohaku"
+    },
+    "arc": {
+      "name": "爱尔奎特",
+      "portrait": "arc_neutral",
+      "name_jp": "アルクェイド",
+      "name_en": "Arcueid"
+    },
+    "neco": {
+      "name": "猫姬",
+      "portrait": "neco_neutral",
+      "name_jp": "ネコアルク",
+      "name_en": "Neco-Arc"
+    },
+    "nechaos": {
+      "name": "混沌猫姬",
+      "portrait": "nechaos_neutral",
+      "name_jp": "ネコアルク・カオス",
+      "name_en": "Neco-Arc Chaos"
+    },
+    "hisui": {
+      "name": "翡翠",
+      "portrait": "hisui_neutral",
+      "name_jp": "翡翠",
+      "name_en": "Hisui"
+    },
+    "osiris": {
+      "name": "奥西里斯改",
+      "name_jp": "オシリス改",
+      "name_en": "Osiris Mk. II"
+    },
+    "mask_voice": {
+      "name": "面具语音",
+      "name_jp": "仮面の声",
+      "name_en": "Voice of the Mask"
+    },
+    "amber": {
+      "name": "琥珀博士",
+      "portrait": "kohaku_hooded",
+      "name_jp": "ドクターアンバー",
+      "name_en": "Dr. Amber"
+    }
+  },
+  "portraits": {
+    "sion_neutral": "story/st_face/st_face00_00.dds",
+    "sion_blush": "story/st_face/st_face00_01.dds",
+    "sion_thoughtful": "story/st_face/st_face00_02.dds",
+    "sion_composed": "story/st_face/st_face00_03.dds",
+    "sion_annoyed": "story/st_face/st_face00_04.dds",
+    "sion_surprised": "story/st_face/st_face00_05.dds",
+    "sion_shout": "story/st_face/st_face00_06.dds",
+    "sion_tense": "story/st_face/st_face00_07.dds",
+    "sion_shy": "story/st_face/st_face00_08.dds",
+    "sion_downcast": "story/st_face/st_face00_09.dds",
+    "sion_soft": "story/st_face/st_face00_10.dds",
+    "sion_flustered": "story/st_face/st_face00_11.dds",
+    "arc_soft": "story/st_face/st_face01_00.dds",
+    "arc_neutral": "story/st_face/st_face01_01.dds",
+    "arc_surprised": "story/st_face/st_face01_02.dds",
+    "arc_pout": "story/st_face/st_face01_06.dds",
+    "akiha_neutral": "story/st_face/st_face03_00.dds",
+    "akiha_stern": "story/st_face/st_face03_01.dds",
+    "akiha_soft": "story/st_face/st_face03_03.dds",
+    "akiha_blush": "story/st_face/st_face03_04.dds",
+    "akiha_surprised": "story/st_face/st_face03_05.dds",
+    "akiha_exasperated": "story/st_face/st_face03_07.dds",
+    "akiha_shout": "story/st_face/st_face03_08.dds",
+    "hisui_neutral": "story/st_face/st_face05_00.dds",
+    "hisui_reserved": "story/st_face/st_face05_01.dds",
+    "hisui_uneasy": "story/st_face/st_face05_02.dds",
+    "hisui_gentle": "story/st_face/st_face05_03.dds",
+    "hisui_concerned": "story/st_face/st_face05_04.dds",
+    "hisui_soft": "story/st_face/st_face05_05.dds",
+    "hisui_annoyed": "story/st_face/st_face05_06.dds",
+    "hisui_blush": "story/st_face/st_face05_07.dds",
+    "kohaku_neutral": "story/st_face/st_face06_00.dds",
+    "kohaku_soft": "story/st_face/st_face06_01.dds",
+    "kohaku_hooded": "story/st_face/st_face06_02.dds",
+    "kohaku_troubled": "story/st_face/st_face06_03.dds",
+    "kohaku_shocked": "story/st_face/st_face06_04.dds",
+    "kohaku_emphatic": "story/st_face/st_face06_05.dds",
+    "kohaku_ominous": "story/st_face/st_face06_06.dds",
+    "satsuki_neutral": "story/st_face/st_face17_00.dds",
+    "satsuki_annoyed": "story/st_face/st_face17_01.dds",
+    "satsuki_soft": "story/st_face/st_face17_02.dds",
+    "satsuki_worried": "story/st_face/st_face17_03.dds",
+    "satsuki_uneasy": "story/st_face/st_face17_04.dds",
+    "satsuki_surprised": "story/st_face/st_face17_05.dds",
+    "satsuki_furious": "story/st_face/st_face17_06.dds",
+    "satsuki_distressed": "story/st_face/st_face17_07.dds",
+    "neco_neutral": "story/st_face/st_face20_00.dds",
+    "neco_reverse": "story/st_face/st_face20_01.dds",
+    "neco_shout": "story/st_face/st_face20_02.dds",
+    "neco_toast": "story/st_face/st_face20_03.dds",
+    "neco_cheer": "story/st_face/st_face20_04.dds",
+    "nechaos_neutral": "story/st_face/st_face25_00.dds",
+    "nechaos_reverse": "story/st_face/st_face25_01.dds",
+    "nechaos_shout": "story/st_face/st_face25_02.dds",
+    "nechaos_annoyed": "story/st_face/st_face25_03.dds",
+    "nechaos_surprised": "story/st_face/st_face25_04.dds",
+    "nechaos_downcast": "story/st_face/st_face25_05.dds",
+    "nechaos_grin": "story/st_face/st_face25_06.dds",
+    "ries_neutral": "story/st_face/st_face30_00.dds",
+    "ries_soft": "story/st_face/st_face30_01.dds",
+    "ries_serious": "story/st_face/st_face30_02.dds",
+    "ries_reflective": "story/st_face/st_face30_03.dds",
+    "ries_thoughtful": "story/st_face/st_face30_04.dds",
+    "ries_annoyed": "story/st_face/st_face30_05.dds",
+    "ries_surprised": "story/st_face/st_face30_06.dds",
+    "ries_shy": "story/st_face/st_face30_07.dds",
+    "ries_bashful": "story/st_face/st_face30_08.dds",
+    "ries_eyes_closed": "story/st_face/st_face30_09.dds",
+    "ries_doubtful": "story/st_face/st_face30_10.dds",
+    "ries_confident": "story/st_face/st_face30_11.dds",
+    "ries_stern": "story/st_face/st_face30_13.dds",
+    "ries_shout": "story/st_face/st_face30_15.dds"
+  },
+  "backgrounds": {
+    "alley": "backgrounds/BG01.png",
+    "alley_day": "backgrounds/BG28.png",
+    "city_day": "backgrounds/BG00.png",
+    "sky": "backgrounds/BG07.png",
+    "moon": "backgrounds/BG10.png",
+    "pyramid": "backgrounds/BG14.png",
+    "stairs": "backgrounds/BG125.png",
+    "hall": "backgrounds/BG04.png",
+    "concert": "backgrounds/BG27.png",
+    "vault": "backgrounds/BG22.png",
+    "underground": "backgrounds/BG20.png",
+    "roof": "backgrounds/BG19.png"
+  },
+  "albums": [
+    {
+      "id": "pyramid",
+      "title": "小巷子金字塔之夜",
+      "original": "路地裏ピラミッドナイト",
+      "description": "广播剧《小巷子金字塔之夜》（共10节）。\\n为改善小巷子居住环境，一场意外失控的造塔骚动就此展开。",
+      "cover": "alley",
+      "chapters": [
+        {
+          "title": "小巷子的住处",
+          "original": "Rojiura Pyramid Night -01-",
+          "description": "紫苑提议改善居住环境，征询五月与莉兹的理想住处。",
+          "title_jp": "路地裏の住まい",
+          "title_en": "A Home in the Alley"
+        },
+        {
+          "title": "金字塔现身",
+          "original": "Rojiura Pyramid Night -02-",
+          "description": "次日夜里小巷子竟耸起巨大金字塔，秋叶与琥珀也闻讯赶到。",
+          "title_jp": "ピラミッド出現",
+          "title_en": "A Pyramid Appears"
+        },
+        {
+          "title": "螺旋楼梯",
+          "original": "Rojiura Pyramid Night -03-",
+          "description": "众人踏入正门，沿着漆黑诡异的螺旋楼梯步步深入塔内。",
+          "title_jp": "螺旋階段",
+          "title_en": "The Spiral Staircase"
+        },
+        {
+          "title": "五月的房间",
+          "original": "Rojiura Pyramid Night -04-",
+          "description": "中转层门后竟是五月的少女闺房，猫姬现身并拿日记挑起胜负。",
+          "title_jp": "さつきの部屋",
+          "title_en": "Satsuki's Room"
+        },
+        {
+          "title": "演奏厅",
+          "original": "Rojiura Pyramid Night -05-",
+          "description": "隔音门后是莉兹盼望的演奏厅。琥珀博士却要在这里比试麻将。",
+          "title_jp": "演奏ホール",
+          "title_en": "The Concert Hall"
+        },
+        {
+          "title": "奥西里斯改",
+          "original": "Rojiura Pyramid Night -06-",
+          "description": "继续攀登途中，紫苑道出施工机器人「奥西里斯改」的来历。",
+          "title_jp": "オシリス改",
+          "title_en": "Osiris Mk. II"
+        },
+        {
+          "title": "抵达最上层",
+          "original": "Rojiura Pyramid Night -07-",
+          "description": "众人来到最上层墓室，与正在施工的奥西里斯改正面对峙。",
+          "title_jp": "最上階へ",
+          "title_en": "To the Top Floor"
+        },
+        {
+          "title": "被改写的规则",
+          "original": "Rojiura Pyramid Night -08-",
+          "description": "奥西里斯改能随意设定墓室里的战斗规则。众人商量如何切断电源，让它停机。",
+          "title_jp": "書き換えられたルール",
+          "title_en": "The Rules Have Changed"
+        },
+        {
+          "title": "切断缆线",
+          "original": "Rojiura Pyramid Night -09-",
+          "description": "紫苑发现整块地板都能无线充电。五月和莉兹破坏充电区，秋叶趁机出手。",
+          "title_jp": "ケーブルを切れ",
+          "title_en": "Cut the Cables"
+        },
+        {
+          "title": "尾声",
+          "original": "Rojiura Pyramid Night -10-",
+          "description": "金字塔骚动落幕，三人回到熟悉的小巷子，展望未来的日常。",
+          "title_jp": "エピローグ",
+          "title_en": "Epilogue"
+        }
+      ],
+      "title_jp": "路地裏ピラミッドナイト",
+      "title_en": "Back Alley Pyramid Night"
+    },
+    {
+      "id": "ladies",
+      "title": "水中的女士们",
+      "original": "Ladies in the water",
+      "description": "广播剧《水中的女士们》（共9节）。\\n盛夏酷暑难耐，吸血鬼一行人为了白天出门游泳四处奔波。",
+      "cover": "alley_day",
+      "chapters": [
+        {
+          "title": "想去游泳",
+          "original": "Ladies in the water -01-",
+          "description": "盛夏酷暑难耐，五月想和紫苑、莉兹一起在白天去游泳。三人决定请教专家。",
+          "title_jp": "泳ぎに行きたい",
+          "title_en": "Let's Go Swimming"
+        },
+        {
+          "title": "请来专家",
+          "original": "Ladies in the water -02-",
+          "description": "爱尔奎特兴冲冲赶来，热切拉着众人立刻动身去游泳。",
+          "title_jp": "専門家を呼ぼう",
+          "title_en": "Call in the Expert"
+        },
+        {
+          "title": "地下隧道",
+          "original": "Ladies in the water -03-",
+          "description": "为避开白天的烈日，众人钻入地下隧道向远野邸潜行。",
+          "title_jp": "地下トンネル",
+          "title_en": "The Underground Tunnel"
+        },
+        {
+          "title": "地下研究室",
+          "original": "Ladies in the water -04-",
+          "description": "爱尔奎特留在门外，五月、紫苑和莉兹走进琥珀地下堂，听博士介绍防晒霜的用法。",
+          "title_jp": "地下研究室",
+          "title_en": "The Underground Lab"
+        },
+        {
+          "title": "白天上路",
+          "original": "Ladies in the water -05-",
+          "description": "涂好防晒用品后，四人终于趁着大白天驱车出发前往海边。",
+          "title_jp": "白昼の出発",
+          "title_en": "Setting Out in Broad Daylight"
+        },
+        {
+          "title": "路障与巨浪",
+          "original": "Ladies in the water -06-",
+          "description": "猫姬拦下前往海边的四人。片场的巨型翡翠倒向海中，掀起巨浪。",
+          "title_jp": "通せんぼと大波",
+          "title_en": "A Roadblock and a Tidal Wave"
+        },
+        {
+          "title": "海滩余波",
+          "original": "Ladies in the water -07-",
+          "description": "海水浑浊不宜游泳，洗掉防水膜的药水又有爆炸的危险。众人只好抓住爱尔奎特。",
+          "title_jp": "浜辺の余波",
+          "title_en": "Aftermath on the Beach"
+        },
+        {
+          "title": "夜间泳池",
+          "original": "Ladies in the water -08-",
+          "description": "秋叶为大家包下夜间泳池。莉兹穿着泳装有些难为情，五月却一把抱起了她。",
+          "title_jp": "夜のプール",
+          "title_en": "The Pool at Night"
+        },
+        {
+          "title": "泳池之外",
+          "original": "Ladies in the water -09-",
+          "description": "琥珀正在回顾巨型机器人的作战结果，秋叶却踹开了防爆门，要她解释为何偷懒。",
+          "title_jp": "プールの外で",
+          "title_en": "Outside the Pool"
+        }
+      ],
+      "title_jp": "Ladies in the water",
+      "title_en": "Ladies in the Water"
+    }
+  ],
+  "videos": [
+    {
+      "id": "radio/01",
+      "title": "小巷子广播 第1回",
+      "title_jp": "ろじうらじお 第1回",
+      "title_en": "Back Alley Alliance Radio, Episode 1"
+    },
+    {
+      "id": "radio/02",
+      "title": "小巷子广播 第2回",
+      "title_jp": "ろじうらじお 第2回",
+      "title_en": "Back Alley Alliance Radio, Episode 2"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Diagnostic text for the native battle handoff.
+layout	stacked
+start	prologue
+page	prologue	encounter		序章节点 00。确认后继续到初遇节点。				
+window	prologue	narration	replace	default
+page	encounter	first_battle		初遇节点 01。即将由远野志贵对战紫苑。				
+window	encounter	upper	replace	default
+clear	encounter	narration
+battle	first_battle	chapter02	chapter03	interrupted	7	0	1	3
+page	chapter02	-		胜利，进入分支 02。				
+page	chapter03	-		失败，进入分支 03。				
+page	interrupted	encounter		对局中断。确认后可重新触发。				

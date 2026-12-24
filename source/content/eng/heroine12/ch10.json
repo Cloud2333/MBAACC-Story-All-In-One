@@ -1,0 +1,938 @@
+{
+  "15": {
+    "id": "ch10_0015",
+    "append_r": false,
+    "text": "A warm waffle welcome!",
+    "cuts": []
+  },
+  "17": {
+    "id": "ch10_0017",
+    "append_r": false,
+    "text": "Waffle!",
+    "cuts": []
+  },
+  "22": {
+    "id": "ch10_0022",
+    "append_r": false,
+    "text": "Sorry for the wait!\nHere's the black tea you ordered!",
+    "cuts": []
+  },
+  "28": {
+    "id": "ch10_0030",
+    "append_r": false,
+    "text": "Aw man, I messed up...\nChamomile tea AND rose hip tea—\nI accidentally doubled up on tea with tea...",
+    "cuts": []
+  },
+  "30": {
+    "id": "ch10_0036",
+    "append_r": false,
+    "text": "It's delicious. It really is delicious,\nand yet today even the taste of this tea\nfeels like it's just gliding right past me...",
+    "cuts": []
+  },
+  "33": {
+    "id": "ch10_0043",
+    "append_r": false,
+    "text": "...Huh?\nWhat was it again...?",
+    "cuts": []
+  },
+  "35": {
+    "id": "ch10_0047",
+    "append_r": false,
+    "text": "Ries is right here in front of me, quietly\neating away at her meal like she should be...",
+    "cuts": []
+  },
+  "37": {
+    "id": "ch10_0051",
+    "append_r": false,
+    "text": "The staff working at this cafe are bustling\nabout so cheerfully too...",
+    "cuts": []
+  },
+  "41": {
+    "id": "ch10_0057",
+    "append_r": false,
+    "text": "Wow. That waitress in green\nis wrestling a cell phone.",
+    "cuts": []
+  },
+  "44": {
+    "id": "ch10_0062",
+    "append_r": false,
+    "text": "That's... I see.\nShe must be a first-rate pro wrestler.",
+    "cuts": []
+  },
+  "46": {
+    "id": "ch10_0066",
+    "append_r": false,
+    "text": "I hear a true first-rate wrestler can put on\na real \"pro wrestling\" match even against\nan air-filled rubber doll...",
+    "cuts": []
+  },
+  "48": {
+    "id": "ch10_0070",
+    "append_r": false,
+    "text": "And now, time for a \"Customer Survey\"!!",
+    "cuts": []
+  },
+  "50": {
+    "id": "ch10_0072",
+    "append_r": false,
+    "text": "What's number four on your list of things to\nlook for in a lover?",
+    "cuts": []
+  },
+  "52": {
+    "id": "ch10_0074",
+    "append_r": false,
+    "text": "Technique!!!",
+    "cuts": []
+  },
+  "57": {
+    "id": "ch10_0079",
+    "append_r": false,
+    "text": "What is this \"Kira-boshi\" nonsense?!\nHow utterly ridiculous!",
+    "cuts": []
+  },
+  "59": {
+    "id": "ch10_0081",
+    "append_r": false,
+    "text": "S-Saber?! Huh?! Why are you here...?!\nWait—I don't even understand what that\ncomeback was supposed to mean!",
+    "cuts": []
+  },
+  "61": {
+    "id": "ch10_0087",
+    "append_r": false,
+    "text": "Why, indeed? Wherever fine food exists,\nI shall appear anywhere, any number of times!\nMunch, munch.",
+    "cuts": [
+      [
+        63,
+        86
+      ]
+    ]
+  },
+  "64": {
+    "id": "ch10_0093",
+    "append_r": false,
+    "text": "Didn't Confucius of ancient China say, \"Food\ntranscends ten thousand miles\"?",
+    "cuts": []
+  },
+  "67": {
+    "id": "ch10_0100",
+    "append_r": false,
+    "text": "But this dish is exquisite... Good food really\ndoes have flavor.\nBring me the chef!",
+    "cuts": [
+      [
+        69,
+        65
+      ]
+    ]
+  },
+  "70": {
+    "id": "ch10_0107",
+    "append_r": false,
+    "text": "Heya! It's me, Hibiki Hibino!!\nWhat kinda customers are showin' up today?\nI'm gettin' all excited!",
+    "cuts": []
+  },
+  "72": {
+    "id": "ch10_0113",
+    "append_r": false,
+    "text": "Even Ciel's here?! But she was traded\naway in that equivalent exchange!",
+    "cuts": []
+  },
+  "74": {
+    "id": "ch10_0115",
+    "append_r": false,
+    "text": "Hmm? What do you mean, \"even Ciel,\"\nSatsuki? It's the usual crowd.",
+    "cuts": []
+  },
+  "76": {
+    "id": "ch10_0119",
+    "append_r": false,
+    "text": "Huh? Oh, yeah, that's true...",
+    "cuts": []
+  },
+  "78": {
+    "id": "ch10_0121",
+    "append_r": false,
+    "text": "...Huh? It feels like someone who shouldn't be\nhere is here... No, more than that—it feels\nlike someone who SHOULD be here is missing...",
+    "cuts": []
+  },
+  "80": {
+    "id": "ch10_0127",
+    "append_r": false,
+    "text": "Someone very, very important... Hmm...",
+    "cuts": []
+  },
+  "82": {
+    "id": "ch10_0129",
+    "append_r": false,
+    "text": "Someone important to me...",
+    "cuts": []
+  },
+  "92": {
+    "id": "ch10_0139",
+    "append_r": false,
+    "text": "...Remarkable, Yumizuka... Even trapped inside\nthis ultra-concentrated space of absolute\nbliss, you can still sense a contradiction...",
+    "cuts": []
+  },
+  "94": {
+    "id": "ch10_0145",
+    "append_r": false,
+    "text": "...Heh. Heh heh. Hehehehe...!\nToo bad, though. Even that touching devotion\nis pointless. You'll never escape from in there.",
+    "cuts": []
+  },
+  "96": {
+    "id": "ch10_0151",
+    "append_r": false,
+    "text": "You're pitiful little boats adrift at sea.\nInsects! Impotent, insignificant, ignored!\nBecause right now you're—",
+    "cuts": []
+  },
+  "99": {
+    "id": "ch10_0158",
+    "append_r": false,
+    "text": "In the palm of my hand! I'm the Gold Heroine\nclosest to the Greater Grail!",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch10_0162",
+    "append_r": false,
+    "text": "—Gasp?!\nThis is Imaginary Number Space...?!\nSatsuki, Ries! Please, wake up!",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch10_0169",
+    "append_r": false,
+    "text": "Oh, my. You actually woke up?\nTo keep your consciousness intact in this\nspace—you must have quite the brain, huh?",
+    "cuts": []
+  },
+  "106": {
+    "id": "ch10_0175",
+    "append_r": false,
+    "text": "Do you have four brains or something? Unless\nyou can view yourself objectively on an\nout-of-body level, your very meaning should\ndissolve away in here.",
+    "cuts": []
+  },
+  "109": {
+    "id": "ch10_0182",
+    "append_r": false,
+    "text": "Tch... So you're this palace's Gold Heroine.\nI see... This is more than we can handle.",
+    "cuts": []
+  },
+  "111": {
+    "id": "ch10_0186",
+    "append_r": false,
+    "text": "A world where a heroine with that much\ndarkness in her heart can be a top idol...\nSomething is very wrong here.",
+    "cuts": []
+  },
+  "113": {
+    "id": "ch10_0190",
+    "append_r": false,
+    "text": "It's the masses who allow it who are wrong.\nA system itself is always pure and innocent.\nIt's always humans who pour poison in the cup.",
+    "cuts": []
+  },
+  "115": {
+    "id": "ch10_0196",
+    "append_r": false,
+    "text": "And I am the farthest extreme of what that\nleads to! The villain in the fighting game,\nno route in the anime, and as for CCC—look\nat that whole mess!",
+    "cuts": []
+  },
+  "118": {
+    "id": "ch10_0203",
+    "append_r": false,
+    "text": "Thanks to all that, I've finally made my peace!\nCasting me as the grudge-filled villain?\nBring ☆ it ☆ on! It's come full circle and\nnow I'm actually having fun with it!",
+    "cuts": []
+  },
+  "121": {
+    "id": "ch10_0210",
+    "append_r": false,
+    "text": "Ufufu.\nAnd with that, your glorious winning streak\ncomes to an end right here.",
+    "cuts": []
+  },
+  "124": {
+    "id": "ch10_0217",
+    "append_r": false,
+    "text": "Adding any more Gold Heroines? Even if God\nhimself allowed it, I will never permit it!\nNow sink into your happy little dreams, every\nlast one of you...!",
+    "cuts": []
+  },
+  "126": {
+    "id": "ch10_0223",
+    "append_r": false,
+    "text": "...Fool. Had you chosen a different path,\nyou could have been the one laughing\nwith Satsuki. You could have been friends.",
+    "cuts": []
+  },
+  "128": {
+    "id": "ch10_0229",
+    "append_r": true,
+    "text": "F-Friend? I don't need friends!",
+    "cuts": []
+  },
+  "132": {
+    "id": "ch10_0234",
+    "append_r": false,
+    "text": "And who do you think you're fooling with\nthat cool act?!",
+    "cuts": []
+  },
+  "134": {
+    "id": "ch10_0236",
+    "append_r": false,
+    "text": "Believe it or not, I'm still a Gold Heroine!\nI could knock you out with a single finger!\nOh—yeah, right now, literally, physically.",
+    "cuts": [
+      [
+        136,
+        89
+      ]
+    ]
+  },
+  "138": {
+    "id": "ch10_0244",
+    "append_r": false,
+    "text": "That's why you're a fool. Does might make\nright? Is popularity everything? Answer me,\nThing Called Sakura.",
+    "cuts": []
+  },
+  "141": {
+    "id": "ch10_0251",
+    "append_r": false,
+    "text": "Sakura! Just call me Sakura like a normal\nperson! I'm pretty sure I already said\nsomewhere before to stop naming me like a\nCthulhu monster!!",
+    "cuts": []
+  },
+  "143": {
+    "id": "ch10_0257",
+    "append_r": false,
+    "text": "...A Gold Heroine is a star who'll do anything\nto win. An asura who survives by trampling\nother heroines.",
+    "cuts": []
+  },
+  "145": {
+    "id": "ch10_0263",
+    "append_r": false,
+    "text": "How can someone like that be an idol who\nbrings people joy?",
+    "cuts": []
+  },
+  "147": {
+    "id": "ch10_0267",
+    "append_r": false,
+    "text": "That's why I chose to step down as Melty\nBlood's leading heroine. I'd begun to\nquestion the state of this industry.",
+    "cuts": []
+  },
+  "150": {
+    "id": "ch10_0272",
+    "append_r": false,
+    "text": "Wh-What?! Leading... heroine?!\nThen you weren't originally a Bronze Heroine\nat all, you were—",
+    "cuts": []
+  },
+  "152": {
+    "id": "ch10_0276",
+    "append_r": false,
+    "text": "That is a tale of the distant past.\nOr rather, until the next HD remaster comes\nout. However—",
+    "cuts": []
+  },
+  "154": {
+    "id": "ch10_0282",
+    "append_r": false,
+    "text": "However—today, I shall break that vow.\nOnce more, I will become an asura who knows\nonly power. Not for my own sake,\nbut to protect Satsuki...!",
+    "cuts": []
+  },
+  "161": {
+    "id": "ch10_0293",
+    "append_r": false,
+    "text": "Wh—What is this...?!\nVampirization...? No... Can you even\ncall it that...?!",
+    "cuts": []
+  },
+  "163": {
+    "id": "ch10_0297",
+    "append_r": false,
+    "text": "This is the underworld bird that watches over\nthe planet's end. A future for humanity that\nmust never come to pass. Just like you, a Gold\nHeroine fallen to the dark side.",
+    "cuts": []
+  },
+  "165": {
+    "id": "ch10_0303",
+    "append_r": false,
+    "text": "Hear me. I am Dust of Osiris. My land is\nthe blood-red {Philosopher's Stone|Black Land}.",
+    "cuts": []
+  },
+  "167": {
+    "id": "ch10_0315",
+    "append_r": false,
+    "text": "My cenotaph, my limbs, recorder of\nhumanity. Descend from the crimson sky,\nspiritron computer Hermes!!",
+    "cuts": []
+  },
+  "170": {
+    "id": "ch10_0322",
+    "append_r": false,
+    "text": "Her vampirization is accelerating...!\nNo way... If she changes that far,\nthere's nothing left for her but—",
+    "cuts": []
+  },
+  "172": {
+    "id": "ch10_0328",
+    "append_r": false,
+    "text": "You'd go that far for your companions?!\nYou could escape\nImaginary Number Space alone!",
+    "cuts": []
+  },
+  "174": {
+    "id": "ch10_0332",
+    "append_r": false,
+    "text": "She's no mere companion. She's a dear friend,\none of the very few people in my narrow\nworld who ever relied on me.",
+    "cuts": []
+  },
+  "176": {
+    "id": "ch10_0338",
+    "append_r": false,
+    "text": "Her future is my future. Giving my all\nto protect my own future is the most\nlogical thing in the world!",
+    "cuts": []
+  },
+  "179": {
+    "id": "ch10_0345",
+    "append_r": false,
+    "text": "Ugh...! You're a dark heroine too! What\nmakes you so special?!",
+    "cuts": []
+  },
+  "182": {
+    "id": "ch10_0350",
+    "append_r": false,
+    "text": "Fine, let's play, Osiris!\nI'll squash that puny little mechanical doll\nlike boiling a potato to mush!",
+    "cuts": []
+  },
+  "217": {
+    "id": "ch10_0389",
+    "append_r": false,
+    "text": "Giant Sakura: \"Hehehe! Tiny, so tiny!",
+    "cuts": []
+  },
+  "219": {
+    "id": "ch10_0391",
+    "append_r": false,
+    "text": "If you're bringing a giant robot,\nat least make it Psycho G-sized!\"",
+    "cuts": []
+  },
+  "222": {
+    "id": "ch10_0396",
+    "append_r": false,
+    "text": "Osiris: \"Bigger isn't always better.",
+    "cuts": []
+  },
+  "224": {
+    "id": "ch10_0398",
+    "append_r": false,
+    "text": "...Fuse three pseudo-spiritron engines in parallel.\nHermes, record time in millennia.\"",
+    "cuts": []
+  },
+  "227": {
+    "id": "ch10_0403",
+    "append_r": false,
+    "text": "Osiris: \"...Rise, one {vessel|body}!\"",
+    "cuts": []
+  },
+  "230": {
+    "id": "ch10_0406",
+    "append_r": false,
+    "text": "But Hermes does not move.",
+    "cuts": []
+  },
+  "233": {
+    "id": "ch10_0409",
+    "append_r": false,
+    "text": "Giant Sakura: \"Ahahaha! What a piece of junk!\"",
+    "cuts": []
+  },
+  "236": {
+    "id": "ch10_0412",
+    "append_r": false,
+    "text": "A demonic blow that could crush a mountain!",
+    "cuts": []
+  },
+  "239": {
+    "id": "ch10_0415",
+    "append_r": false,
+    "text": "Osiris: \"...Unfurl, {twin-headed sea chart|wings}!\"",
+    "cuts": []
+  },
+  "242": {
+    "id": "ch10_0418",
+    "append_r": false,
+    "text": "But Hermes does not flap its wings.",
+    "cuts": []
+  },
+  "245": {
+    "id": "ch10_0421",
+    "append_r": false,
+    "text": "Giant Sakura: \"Oh dear. This is how you whip up a wind!\"",
+    "cuts": []
+  },
+  "248": {
+    "id": "ch10_0424",
+    "append_r": false,
+    "text": "A gale that could topple a tower!",
+    "cuts": []
+  },
+  "251": {
+    "id": "ch10_0427",
+    "append_r": false,
+    "text": "Osiris: \"...Unite, {three-pronged record|soul}!\"",
+    "cuts": []
+  },
+  "254": {
+    "id": "ch10_0430",
+    "append_r": false,
+    "text": "But Hermes does not respond.",
+    "cuts": []
+  },
+  "257": {
+    "id": "ch10_0433",
+    "append_r": false,
+    "text": "Giant Sakura: \"Huh? Are you even trying?\"",
+    "cuts": []
+  },
+  "260": {
+    "id": "ch10_0436",
+    "append_r": false,
+    "text": "A divine dribble that could shake the moon!",
+    "cuts": []
+  },
+  "263": {
+    "id": "ch10_0439",
+    "append_r": false,
+    "text": "Hermes is about to fall apart.",
+    "cuts": []
+  },
+  "265": {
+    "id": "ch10_0441",
+    "append_r": false,
+    "text": "Osiris: \"...\"",
+    "cuts": []
+  },
+  "267": {
+    "id": "ch10_0443",
+    "append_r": false,
+    "text": "Hermes has served its purpose.",
+    "cuts": []
+  },
+  "270": {
+    "id": "ch10_0446",
+    "append_r": false,
+    "text": "Giant Sakura: \"Enough playing with toys.",
+    "cuts": []
+  },
+  "272": {
+    "id": "ch10_0448",
+    "append_r": false,
+    "text": "I'll crush you nice and slow, bit by bit.\nFor example, yes... for example...\"",
+    "cuts": []
+  },
+  "275": {
+    "id": "ch10_0453",
+    "append_r": false,
+    "text": "Giant Sakura: \"(...Gotta say something cool...\nA smart-sounding metaphor... u-um, got it!)",
+    "cuts": []
+  },
+  "277": {
+    "id": "ch10_0457",
+    "append_r": false,
+    "text": "That's it! Tightly—like squeezing a rice ball!\"",
+    "cuts": []
+  },
+  "281": {
+    "id": "ch10_0461",
+    "append_r": false,
+    "text": "Sakura's vocabulary hits its limit!",
+    "cuts": []
+  },
+  "283": {
+    "id": "ch10_0463",
+    "append_r": false,
+    "text": "The damage is tremendous, though!",
+    "cuts": []
+  },
+  "288": {
+    "id": "ch10_0468",
+    "append_r": false,
+    "text": "Osiris: \"...\"",
+    "cuts": []
+  },
+  "290": {
+    "id": "ch10_0470",
+    "append_r": false,
+    "text": "Giant Sakura: \"Heh. A flawless victory for me.\"",
+    "cuts": []
+  },
+  "293": {
+    "id": "ch10_0473",
+    "append_r": false,
+    "text": "Osiris: \"...Perhaps not.\nYou lost the moment you took that form.\"",
+    "cuts": []
+  },
+  "295": {
+    "id": "ch10_0477",
+    "append_r": false,
+    "text": "That struck a nerve with Giant Sakura!",
+    "cuts": []
+  },
+  "298": {
+    "id": "ch10_0480",
+    "append_r": false,
+    "text": "Giant Sakura: \"Urk, guh...! Th-That's not true!",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch10_0482",
+    "append_r": false,
+    "text": "From the fighting game to the EXTRA skits,\nI'm supposed to be leveling up steadily!\"",
+    "cuts": []
+  },
+  "303": {
+    "id": "ch10_0487",
+    "append_r": false,
+    "text": "Osiris: \"As a joke boss?\nYour heroine power keeps dropping, Thing Called Sakura.\"",
+    "cuts": []
+  },
+  "305": {
+    "id": "ch10_0491",
+    "append_r": false,
+    "text": "Giant Sakura: \"I told you, use my real name! (Sob.)\"",
+    "cuts": []
+  },
+  "308": {
+    "id": "ch10_0494",
+    "append_r": false,
+    "text": "Osiris: \"One last warning from a fellow fallen heroine...",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch10_0496",
+    "append_r": false,
+    "text": "Ending up treated as a boss character isn't\nbecause people around you don't understand.\"",
+    "cuts": []
+  },
+  "313": {
+    "id": "ch10_0501",
+    "append_r": false,
+    "text": "Osiris: \"...Above all, our own hearts were weak.",
+    "cuts": []
+  },
+  "315": {
+    "id": "ch10_0503",
+    "append_r": false,
+    "text": "Finding hope only in self-destruction...",
+    "cuts": []
+  },
+  "317": {
+    "id": "ch10_0505",
+    "append_r": false,
+    "text": "That is the reason we lost.\"",
+    "cuts": []
+  },
+  "320": {
+    "id": "ch10_0508",
+    "append_r": false,
+    "text": "Giant Sakura: \"G-Guh, that's painfully accurate...!",
+    "cuts": []
+  },
+  "322": {
+    "id": "ch10_0510",
+    "append_r": false,
+    "text": "W-Wait? Why does my hand feel so... hot...?",
+    "cuts": []
+  },
+  "324": {
+    "id": "ch10_0512",
+    "append_r": false,
+    "text": "No, it REALLY is hot! Ouch, ouch, hot, hot!\"",
+    "cuts": []
+  },
+  "328": {
+    "id": "ch10_0516",
+    "append_r": false,
+    "text": "Dust of Osiris and Hermes hit critical energy levels!",
+    "cuts": []
+  },
+  "331": {
+    "id": "ch10_0519",
+    "append_r": false,
+    "text": "A wind howls from the end of the world!",
+    "cuts": []
+  },
+  "334": {
+    "id": "ch10_0522",
+    "append_r": false,
+    "text": "Giant Sakura takes massive damage!",
+    "cuts": []
+  },
+  "337": {
+    "id": "ch10_0525",
+    "append_r": false,
+    "text": "Giant Sakura: \"Ow, ow, owww...!",
+    "cuts": []
+  },
+  "339": {
+    "id": "ch10_0527",
+    "append_r": false,
+    "text": "A suicide attack with a degeneracy reactor?!\nAm I a Space Monster to you?! (Sob.)\"",
+    "cuts": []
+  },
+  "342": {
+    "id": "ch10_0532",
+    "append_r": false,
+    "text": "Giant Sakura is blasted into the underworld!\nGiant Sakura defeated!",
+    "cuts": [
+      [
+        344,
+        45
+      ]
+    ]
+  },
+  "348": {
+    "id": "ch10_0540",
+    "append_r": false,
+    "text": "Osiris: \"...Just as... calculated.\nI'm a heroine fated to end up like this...\nThis was... for the best...\"",
+    "cuts": []
+  },
+  "351": {
+    "id": "ch10_0547",
+    "append_r": false,
+    "text": "Osiris: \"...Farewell, Satsuki, Ries...",
+    "cuts": []
+  },
+  "353": {
+    "id": "ch10_0549",
+    "append_r": false,
+    "text": "...I will... always...\nwish for... your victory...\"",
+    "cuts": []
+  },
+  "357": {
+    "id": "ch10_0555",
+    "append_r": false,
+    "text": "Dust of Osiris crumbles to dust and fades...",
+    "cuts": []
+  },
+  "1027": {
+    "id": "ch10_1225",
+    "append_r": false,
+    "text": "Satsuki's Back Alley Meteor Fist!",
+    "cuts": []
+  },
+  "1104": {
+    "id": "ch10_1302",
+    "append_r": false,
+    "text": "Satsuki's Back Alley Meteor Fist!",
+    "cuts": []
+  },
+  "1188": {
+    "id": "ch10_1386",
+    "append_r": false,
+    "text": "Satsuki's Corpse Toss!",
+    "cuts": []
+  },
+  "1210": {
+    "id": "ch10_1408",
+    "append_r": false,
+    "text": "Satsuki's Corpse Toss!",
+    "cuts": []
+  },
+  "1241": {
+    "id": "ch10_1439",
+    "append_r": false,
+    "text": "Satsuki's Bloodsuck!",
+    "cuts": []
+  },
+  "1300": {
+    "id": "ch10_1498",
+    "append_r": false,
+    "text": "Sion's Etherlite!",
+    "cuts": []
+  },
+  "1314": {
+    "id": "ch10_1512",
+    "append_r": false,
+    "text": "Sion's Overhead!",
+    "cuts": []
+  },
+  "1332": {
+    "id": "ch10_1530",
+    "append_r": false,
+    "text": "Sion's Sigma Riser!",
+    "cuts": []
+  },
+  "1353": {
+    "id": "ch10_1551",
+    "append_r": false,
+    "text": "Sion's Barrel Replica!",
+    "cuts": []
+  },
+  "1391": {
+    "id": "ch10_1589",
+    "append_r": false,
+    "text": "Hermes gathers energy.",
+    "cuts": []
+  },
+  "1415": {
+    "id": "ch10_1613",
+    "append_r": false,
+    "text": "Dust of Osiris uses Tri-Hermes Black Land!",
+    "cuts": []
+  },
+  "1516": {
+    "id": "ch10_1714",
+    "append_r": false,
+    "text": "Riesbyfe's Iron Fist!",
+    "cuts": []
+  },
+  "1534": {
+    "id": "ch10_1732",
+    "append_r": false,
+    "text": "Riesbyfe's Healing Melody!",
+    "cuts": []
+  },
+  "1548": {
+    "id": "ch10_1746",
+    "append_r": false,
+    "text": "Riesbyfe's Shield Melody!",
+    "cuts": []
+  },
+  "1583": {
+    "id": "ch10_1781",
+    "append_r": false,
+    "text": "Ciel's Black Key!",
+    "cuts": []
+  },
+  "1598": {
+    "id": "ch10_1796",
+    "append_r": false,
+    "text": "Ciel's Black Key Barrage!",
+    "cuts": []
+  },
+  "1632": {
+    "id": "ch10_1830",
+    "append_r": false,
+    "text": "Ciel's Seventh Holy Scripture!",
+    "cuts": []
+  },
+  "1678": {
+    "id": "ch10_1876",
+    "append_r": false,
+    "text": "Heroine X's Downward Slash!",
+    "cuts": []
+  },
+  "1692": {
+    "id": "ch10_1890",
+    "append_r": false,
+    "text": "Heroine X's Excalibur!",
+    "cuts": []
+  },
+  "1725": {
+    "id": "ch10_1923",
+    "append_r": true,
+    "text": "Heroine X's Excalibur!",
+    "cuts": [
+      [
+        1744,
+        22
+      ]
+    ]
+  },
+  "1746": {
+    "id": "ch10_1945",
+    "append_r": true,
+    "text": "Ayaka's Prototype Excalibur!",
+    "cuts": [
+      [
+        1754,
+        28
+      ]
+    ]
+  },
+  "1801": {
+    "id": "ch10_2001",
+    "append_r": false,
+    "text": "Ayaka's Witchcraft!",
+    "cuts": []
+  },
+  "1837": {
+    "id": "ch10_2037",
+    "append_r": false,
+    "text": "Ayaka's Prototype Excalibur!",
+    "cuts": []
+  },
+  "1881": {
+    "id": "ch10_2081",
+    "append_r": false,
+    "text": "Red Saber's Hear Me Sing!",
+    "cuts": []
+  },
+  "1903": {
+    "id": "ch10_2103",
+    "append_r": false,
+    "text": "Red Saber's Resurrection!",
+    "cuts": []
+  },
+  "1934": {
+    "id": "ch10_2134",
+    "append_r": false,
+    "text": "Shiki's No Beat, One Beat!",
+    "cuts": []
+  },
+  "1986": {
+    "id": "ch10_2186",
+    "append_r": false,
+    "text": "Aoko's Magic Blow!",
+    "cuts": []
+  },
+  "2002": {
+    "id": "ch10_2202",
+    "append_r": false,
+    "text": "Aoko's Parry!",
+    "cuts": []
+  },
+  "2015": {
+    "id": "ch10_2215",
+    "append_r": false,
+    "text": "Aoko's Slider!",
+    "cuts": []
+  },
+  "2080": {
+    "id": "ch10_2280",
+    "append_r": false,
+    "text": "Aoko's Slider!",
+    "cuts": []
+  },
+  "2082": {
+    "id": "ch10_2282",
+    "append_r": false,
+    "text": "Riesbyfe's Gamaliel, full deployment!",
+    "cuts": []
+  },
+  "2175": {
+    "id": "ch10_2375",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Swat!",
+    "cuts": []
+  },
+  "2191": {
+    "id": "ch10_2391",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Slap!",
+    "cuts": []
+  },
+  "2207": {
+    "id": "ch10_2407",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Double Slap!",
+    "cuts": []
+  },
+  "2232": {
+    "id": "ch10_2432",
+    "append_r": false,
+    "text": "Giant Sakura's Mega Pincer!",
+    "cuts": []
+  },
+  "2286": {
+    "id": "ch10_2486",
+    "append_r": false,
+    "text": "Satsukigami spreads negativity!",
+    "cuts": []
+  },
+  "2317": {
+    "id": "ch10_2517",
+    "append_r": false,
+    "text": "Satsukigami talks trash!",
+    "cuts": []
+  },
+  "2348": {
+    "id": "ch10_2548",
+    "append_r": false,
+    "text": "Satsukigami blocks you!",
+    "cuts": []
+  }
+}
