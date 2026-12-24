@@ -29,6 +29,7 @@ from textures import CHINESE_FACE, opening
 sys.path.insert(0, str(MOD / "tools/builders"))
 import build_eng_extra_art
 import build_jpn_extra_art
+import ex_cutscene_texture
 
 GAME = Path(r"G:\SteamLibrary\steamapps\common\MELTY BLOOD Actress Again Current Code")
 OUTPUT = MOD / ".build/work/legacy_arcades_v2"
@@ -593,7 +594,28 @@ def extra_art(files, game, output, inputs):
                 else:
                     files[key] = data
                     generated[key] = source
+        # Stock Steam English renders Japanese map_bg00XX.dds as the top NextStage banner
+        # alongside English map_bg01/map_bg02. Supply the 24 extended map_bg00XX plates to eng
+        # so NextStage never falls back to NULL (22 stages) or stale stock JP (stages 55/58).
+        jpn_source = Path(build_jpn_extra_art.__file__).resolve().relative_to(MOD).as_posix()
+        for name in sorted(cards):
+            src_key = f"jpn/mbac/art/{name}"
+            dst_key = f"eng/mbac/art/{name}"
+            files[dst_key] = files[src_key]
+            generated[dst_key] = jpn_source
     return generated
+
+
+def g_chaos_pats(files, inputs):
+    script = Path(ex_cutscene_texture.__file__).resolve()
+    jp_page = MOD / "source/content/jpn/mbac/chaos_m00_jp.png"
+    en_mask = MOD / "source/content/eng/mbac/chaos_m00_en_mask.png"
+    zh_pat = EXTRA / "data/g_chaos.pat"
+    for path in (script, jp_page, en_mask, zh_pat):
+        inputs[path.relative_to(MOD).as_posix()] = sha256_file(path)
+    built = ex_cutscene_texture.build_trilang_g_chaos(zh_pat.read_bytes(), jp_page, en_mask)
+    for lang in LANGS:
+        files[f"{lang}/mbac/data/g_chaos.pat"] = built[lang]
 
 
 def art(files, stock, graphics, game, output, inputs):
@@ -709,6 +731,7 @@ def build(game, output):
         test_hashes[lang] = digest(encoded)
     vs = build_vs(banks, files)
     files["art_audit.json"] = dump(art(files, stock, FilePac(game / "0003.p"), game, output, inputs))
+    g_chaos_pats(files, inputs)
     counts = Counter(key.rsplit("/", 1)[0] for key in files if key.endswith(".txt"))
     revised = sorted(p.name for p in (EXTRA / "arcade_revised/story/battle/react").glob("*.txt"))
     manifest = dict(schema=2, counts=counts, inputs=inputs, scripts=origins, vs=vs,

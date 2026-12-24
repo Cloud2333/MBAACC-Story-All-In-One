@@ -1260,8 +1260,50 @@ def check_variant_stages():
                 fail("VARIANT_HOOK", f"Stock MBAA.exe bytes mismatch for {name} at {hex(rva)}")
             if rva not in hook_rvas(name):
                 fail("VARIANT_HOOK", f"source/runtime/hook.cpp missing {name} at {hex(rva)}")
+
+    # Verify active v2 catalog resolves stage select (stsel_en/stsel_jp/stsel_view) and NextStage
+    # banners across all 77 stage slots, 5 stage modes (incl. Training & VS), and all 3 locales,
+    # plus trilingual g_chaos.pat separation and MBAC/Re-ACT ed_chabg98 backdrop routing.
+    stock_0003 = archive_index(ROOT / "0003.p")
+    for mode in ("base", "vs", "mbac", "react", "boss_rush"):
+        for lang in ("jpn", "eng", "zh"):
+            for slot in (*range(60), *range(68, 85)):
+                for key in (f"grp/bgselect/stsel_en/chr_stsel_en{slot:02}.dds",
+                            f"grp/bgselect/stsel_view/chr_stsel_view{slot:02}.dds"):
+                    r = resolve(CATALOG, mode, lang, key)
+                    if r.action == "stock" and key not in stock_0003.entries:
+                        fail("STAGE_SELECT", f"Missing {key} in {mode}/{lang}")
+                if lang != "eng":
+                    jp_key = f"grp/bgselect/stsel_jp/chr_stsel_jp{slot:02}.dds"
+                    r = resolve(CATALOG, mode, lang, jp_key)
+                    if r.action == "stock" and jp_key not in stock_0003.entries:
+                        fail("STAGE_SELECT", f"Missing {jp_key} in {mode}/{lang}")
+                if slot != 0:
+                    for key in (f"grp/nextstage_aa/bg_name/map_bg00{slot:02}.dds",
+                                f"grp/nextstage_aa/bg_name/map_bg01{slot:02}.dds",
+                                f"grp/nextstage_aa/bg_name/map_bg02{slot:02}.png"):
+                        r = resolve(CATALOG, mode, lang, key)
+                        if r.action == "stock" and key not in stock_0003.entries:
+                            fail("NEXT_STAGE", f"Missing {key} in {mode}/{lang}")
+    if "common/mbac/data/g_chaos.pat" in CATALOG.by_id:
+        fail("G_CHAOS", "common/mbac/data/g_chaos.pat must not exist; split per locale")
+    g_chaos_digests = set()
+    for lang in ("jpn", "eng", "zh"):
+        r = resolve(CATALOG, "mbac", lang, "data/g_chaos.pat")
+        expected_rel = f"{lang}/mbac/data/g_chaos.pat"
+        if r.action != "override" or r.rel_path != expected_rel:
+            fail("G_CHAOS", f"mbac/{lang} data/g_chaos.pat resolved to {r}")
+        else:
+            g_chaos_digests.add(CATALOG.by_id[expected_rel].sha256)
+    if len(g_chaos_digests) != 3:
+        fail("G_CHAOS", f"Expected 3 distinct trilingual g_chaos.pat hashes, got {len(g_chaos_digests)}")
+    for mode in ("mbac", "react"):
+        for lang in ("jpn", "eng", "zh"):
+            for leaf in ("ed_chabg98_00.dds", "ed_chabg98a_00.dds"):
+                if resolve(CATALOG, mode, lang, f"grp/ending/ed_bg/{leaf}").action != "override":
+                    fail("ED_BG98", f"Missing {leaf} route in {mode}/{lang}")
     print(f"7. Variant stages: {len(VARIANT_STAGES)} slots (68-84), {len(VARIANT_STAGES) * len(variant_ui_specs)} UI assets, "
-          f"{len(roundcall_slots)} roundcall banners, and 3 stage hooks verified")
+          f"{len(roundcall_slots)} roundcall banners, 3 stage hooks, 77x5x3 stage routes, and trilingual g_chaos.pat verified")
 
 
 def main():

@@ -1,6 +1,7 @@
-"""Replace the lettering page in the original Black G666 PAni archive."""
+"""Build locale-specific Black G666 PAni lettering archives (JP/EN/ZH)."""
 
 import argparse
+from hashlib import sha256
 from pathlib import Path
 import struct
 
@@ -13,6 +14,8 @@ PAGE_SIZE = (512, 512)
 PAGE_BYTES = 512 * 512 * 4
 SIGNATURE = (0, 309, 49, 449)
 SCALE = 4
+JP_ORIG_PAT_SHA256 = "60e04d05da1ad65083975b7632563f33cc22881327e538701ac5e71e4517f795"
+ZH_PAT_SHA256 = "073d52a392281af19ac1fcc49613a76bd7c373712d7a95f8633fed53cb2fe77b"
 
 # The right-to-left brush columns reproduce the timing card's descending layout.
 COLUMNS = (
@@ -42,6 +45,33 @@ def lettering_page(pat):
     raise ValueError("Missing Black G666 brush lettering page")
 
 
+def extract_page(pat):
+    start = lettering_page(pat)
+    return Image.frombytes("RGBA", PAGE_SIZE, pat[start:start + PAGE_BYTES], "raw", "BGRA")
+
+
+def apply_page(pat, page):
+    rgba = page.convert("RGBA")
+    if rgba.size != PAGE_SIZE:
+        raise ValueError(f"Expected {PAGE_SIZE} lettering page, got {rgba.size}")
+    start = lettering_page(pat)
+    stop = start + PAGE_BYTES
+    return pat[:start] + rgba.tobytes("raw", "BGRA") + pat[stop:]
+
+
+def _outline_and_seal(stock, fill):
+    diameter = 2 * 4 * SCALE + 1
+    outline = cv2.dilate(np.asarray(fill), cv2.getStructuringElement(cv2.MORPH_ELLIPSE,
+                                                                     (diameter, diameter)))
+    ink = Image.new("RGBA", PAGE_SIZE, (0, 0, 0, 255))
+    ink.putalpha(Image.fromarray(outline).resize(PAGE_SIZE, Image.Resampling.LANCZOS))
+    white = Image.new("RGBA", PAGE_SIZE, "white")
+    white.putalpha(fill.resize(PAGE_SIZE, Image.Resampling.LANCZOS))
+    ink.alpha_composite(white)
+    ink.paste(stock.crop(SIGNATURE), SIGNATURE[:2])
+    return ink
+
+
 def draw_lettering(stock, font_file):
     brush = ImageFont.truetype(str(font_file), 130 * SCALE)
     fill = Image.new("L", (PAGE_SIZE[0]*SCALE, PAGE_SIZE[1]*SCALE))
@@ -63,17 +93,43 @@ def draw_lettering(stock, font_file):
     for x, y in ((90, 409), (141, 405)):
         draw.polygon([((x+px)*SCALE, (y+py)*SCALE) for px, py in stroke], fill=255)
         draw.ellipse(((x-1)*SCALE, (y+45)*SCALE, (x+11)*SCALE, (y+52)*SCALE), fill=255)
+    return _outline_and_seal(stock, fill)
 
-    diameter = 2 * 4 * SCALE + 1
-    outline = cv2.dilate(np.asarray(fill), cv2.getStructuringElement(cv2.MORPH_ELLIPSE,
-                                                                     (diameter, diameter)))
-    ink = Image.new("RGBA", PAGE_SIZE, (0, 0, 0, 255))
-    ink.putalpha(Image.fromarray(outline).resize(PAGE_SIZE, Image.Resampling.LANCZOS))
-    white = Image.new("RGBA", PAGE_SIZE, "white")
-    white.putalpha(fill.resize(PAGE_SIZE, Image.Resampling.LANCZOS))
-    ink.alpha_composite(white)
-    ink.paste(stock.crop(SIGNATURE), SIGNATURE[:2])
-    return ink
+
+def draw_mask_lettering(stock, mask_file):
+    """Render a monochrome brush-calligraphy mask with matching white fill, 4px outline, and Kohaku seal."""
+    with Image.open(mask_file) as raw:
+        mask = raw.convert("L")
+    bbox = mask.getbbox()
+    if not bbox:
+        raise ValueError(f"Empty brush mask: {mask_file}")
+    cropped = mask.crop(bbox)
+    scale = min((466 * SCALE) / cropped.width, (456 * SCALE) / cropped.height)
+    nw, nh = round(cropped.width * scale), round(cropped.height * scale)
+    resized = cropped.resize((nw, nh), Image.Resampling.LANCZOS)
+    fill = Image.new("L", (PAGE_SIZE[0] * SCALE, PAGE_SIZE[1] * SCALE), 0)
+    ox = (PAGE_SIZE[0] * SCALE - nw) // 2 + 12 * SCALE
+    oy = (PAGE_SIZE[1] * SCALE - nh) // 2
+    fill.paste(resized, (ox, oy))
+    guard = np.asarray(fill)[303 * SCALE:455 * SCALE, 0:55 * SCALE]
+    if int(guard.max()) != 0:
+        raise ValueError(f"Brush lettering overlaps Kohaku signature box: max={int(guard.max())}")
+    return _outline_and_seal(stock, fill)
+
+
+def build_trilang_g_chaos(zh_pat_bytes, jp_page_png, en_mask_png):
+    """Return locale-separated JP (bit-exact original), EN (brush calligraphy), and ZH g_chaos.pat bytes."""
+    if sha256(zh_pat_bytes).hexdigest() != ZH_PAT_SHA256:
+        raise ValueError("Unexpected ZH donor g_chaos.pat SHA-256")
+    with Image.open(jp_page_png) as raw_jp:
+        jp_pat = apply_page(zh_pat_bytes, raw_jp)
+    if sha256(jp_pat).hexdigest() != JP_ORIG_PAT_SHA256:
+        raise ValueError("Reconstructed original Japanese g_chaos.pat SHA-256 mismatch")
+    stock = extract_page(jp_pat)
+    en_pat = apply_page(jp_pat, draw_mask_lettering(stock, en_mask_png))
+    if len({sha256(p).hexdigest() for p in (jp_pat, en_pat, zh_pat_bytes)}) != 3:
+        raise ValueError("Trilingual g_chaos.pat outputs are not distinct")
+    return {"jpn": jp_pat, "eng": en_pat, "zh": zh_pat_bytes}
 
 
 def main():
@@ -85,11 +141,9 @@ def main():
     if args.output_pat.resolve() == args.original_pat.resolve():
         parser.error("write to a separate PAT for verification")
     original = args.original_pat.read_bytes()
-    start = lettering_page(original)
-    stop = start + PAGE_BYTES
-    stock = Image.frombytes("RGBA", PAGE_SIZE, original[start:stop], "raw", "BGRA")
+    stock = extract_page(original)
     translated = draw_lettering(stock, args.brush_font)
-    args.output_pat.write_bytes(original[:start] + translated.tobytes("raw", "BGRA") + original[stop:])
+    args.output_pat.write_bytes(apply_page(original, translated))
 
 
 if __name__ == "__main__":

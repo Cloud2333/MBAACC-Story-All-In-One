@@ -9,6 +9,8 @@ import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "source/patch"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/builders"))
+import ex_cutscene_texture
 import story
 import story_lore
 from asset_io import DATA, MOD, load_translations, read_json
@@ -32,8 +34,13 @@ TARGETS = {3: (3, 29), 6: (6, 35), 20: (20, 34)}
 # Pin sorted (relative DDS path, SHA-256) pairs independently of the manifest.
 ART_BANKS = {
     "jpn": "75a871d15ae7d9518143881bd5931a34534366ea2d6433edcdfa372ea217b449",
-    "eng": "35eb8cd5d5c4ae07d9ffbe3140e7d363113b318b3d06425f53e4e51054c13fe0",
+    "eng": "744e3ce525c297f44c9ae97c49e2171327224e1cb4efa4a3da9e530746b37e5a",
     "zh": "a6c180d929ee61870b13268f6eadc43fb7b7bb614277931949ec16f42cc7ac7b",
+}
+G_CHAOS_PATS = {
+    "jpn": "60e04d05da1ad65083975b7632563f33cc22881327e538701ac5e71e4517f795",
+    "eng": "5f6b288f25876d02a0a5ce85653983c60869a8986d117d48f44484b11aaa5023",
+    "zh": "073d52a392281af19ac1fcc49613a76bd7c373712d7a95f8633fed53cb2fe77b",
 }
 
 
@@ -79,7 +86,7 @@ def check_art(files, manifest):
                 else:
                     require(raw != files[key], "stale English EX plate: " + key)
     labels = {row["output"]: row for row in audit["labels"]}
-    require(len(labels) == len(audit["labels"]) == 120 and
+    require(len(labels) == len(audit["labels"]) == 144 and
             labels.keys() == {k for k in files if "/art/" in k or k.endswith(".dds")}, "DDS inventory")
     counts = Counter()
     for lang in LANGS:
@@ -93,8 +100,12 @@ def check_art(files, manifest):
             if not key.startswith(prefix):
                 continue
             raw = files[key]
-            generated = lang == "jpn" or (lang == "eng" and "/bgselect/" not in key)
-            source = builder if generated else sources[key]
+            if lang == "eng" and "/bg_name/" in key:
+                source = "tools/builders/build_jpn_extra_art.py"
+                require(raw == files["jpn/mbac/art/" + key[len(prefix):]], key)
+            else:
+                generated = lang == "jpn" or (lang == "eng" and "/bgselect/" not in key)
+                source = builder if generated else sources[key]
             image = opening(raw)
             width = 128 if "/st_name/" in key else 512 if "/bg_name/" in key else 256
             require(raw[:4] == b"DDS " and image.size == (width, 32) and image.getbbox() and
@@ -103,8 +114,38 @@ def check_art(files, manifest):
             bank.append((key[len(prefix):], row["sha256"]))
         require(digest(dump(sorted(bank))) == ART_BANKS[lang], "DDS bank changed: " + lang)
         counts[lang] = len(bank)
-    require(counts == {"jpn": 56, "eng": 32, "zh": 32}, counts)
+    require(counts == {"jpn": 56, "eng": 56, "zh": 32}, counts)
     return counts
+
+
+def check_g_chaos(files, manifest):
+    pat_keys = {k for k in files if k.endswith(".pat")}
+    expected_keys = {f"{lang}/mbac/data/g_chaos.pat" for lang in LANGS}
+    require(pat_keys == expected_keys, ("g_chaos.pat inventory", pat_keys ^ expected_keys))
+    script = MOD / "tools/builders/ex_cutscene_texture.py"
+    jp_page = MOD / "source/content/jpn/mbac/chaos_m00_jp.png"
+    en_mask = MOD / "source/content/eng/mbac/chaos_m00_en_mask.png"
+    zh_pat = EXTRA / "data/g_chaos.pat"
+    for path in (script, jp_page, en_mask, zh_pat):
+        rel = path.relative_to(MOD).as_posix()
+        require(manifest["inputs"].get(rel) == digest(path.read_bytes()), rel)
+    rebuilt = ex_cutscene_texture.build_trilang_g_chaos(zh_pat.read_bytes(), jp_page, en_mask)
+    pages = {}
+    base_prefix = base_suffix = base_sig = None
+    for lang in LANGS:
+        raw = files[f"{lang}/mbac/data/g_chaos.pat"]
+        require(raw == rebuilt[lang] and digest(raw) == G_CHAOS_PATS[lang], ("g_chaos.pat", lang))
+        start = ex_cutscene_texture.lettering_page(raw)
+        stop = start + ex_cutscene_texture.PAGE_BYTES
+        page = ex_cutscene_texture.extract_page(raw)
+        sig = page.crop(ex_cutscene_texture.SIGNATURE).tobytes()
+        if base_prefix is None:
+            base_prefix, base_suffix, base_sig = raw[:start], raw[stop:], sig
+        else:
+            require(raw[:start] == base_prefix and raw[stop:] == base_suffix, ("g_chaos container drift", lang))
+            require(sig == base_sig, ("g_chaos Kohaku seal drift", lang))
+        pages[lang] = raw[start:stop]
+    require(len(set(pages.values())) == 3, "g_chaos lettering pages must be distinct per locale")
 
 
 def wins(name, raw):
@@ -595,6 +636,7 @@ def main():
     args = parser.parse_args()
     files, manifest = inventory(args.output.resolve())
     art = check_art(files, manifest)
+    check_g_chaos(files, manifest)
     glyphs = Glyphs(args.game)
     checked, timed, updated = check_arcade(files, manifest, glyphs)
     totals = check_vs(files, manifest, glyphs, args.game)

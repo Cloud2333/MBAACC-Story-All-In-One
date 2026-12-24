@@ -93,7 +93,7 @@ def player_files(dll):
         "MBAACC_CN/licenses/stb_vorbis-LICENSE.txt": license_text.encode(),
         "MBAACC_CN/玩家说明.txt": (MOD / "tools/玩家说明.txt").read_bytes(),
     }
-    require(all(files.values()) and "v2.0".encode() in files["MBAACC_CN/玩家说明.txt"], "Incomplete player files")
+    require(all(files.values()) and "v2.1".encode() in files["MBAACC_CN/玩家说明.txt"], "Incomplete player files")
     return files
 
 

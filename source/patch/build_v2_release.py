@@ -33,7 +33,7 @@ EN_BASE_WIN_SET_SHA256 = "1b00aff8fb966d109700b268dae1be194e59c2a39cf7867a3e98df
 ARCHIVED_WIN_SET_SHA256 = "1b00aff8fb966d109700b268dae1be194e59c2a39cf7867a3e98df7d22dc579c"
 # Standalone proof for the approved master when the matching build inputs
 # are absent. Bind every record and route to the exact set of six stage pins.
-STANDALONE_SHA256 = "47c1ef3ffe810ab793034254ebadbf52fb57dae9364eb6cbe965da20a964c3e8"
+STANDALONE_SHA256 = "320799823530302aacddbbb0c19c9993977971065ec64d911403be40e158f8c9"
 FONTS = ("font.fnt", "fontl.fnt", "fonts.fnt")
 FIGHTS = ("base", "mbac", "react", "boss_rush", "vs", "vn")
 STAGES = ("base", "mbac", "react", "boss_rush", "vs")
@@ -46,7 +46,7 @@ SAKURA = {
 }
 BASE_UI_MANIFEST = "e2b018dc09a267012b1abef1627f536fa77e05b083316764dce63c0a9bf986d1"
 VN_MANIFEST = "d76348f735f2d09a679d1bede08f15f3b1857ac70cfd35b6ab6f19442e823a3f"
-LEGACY_ARCADES_MANIFEST = "8c0d3ee89704cddd4f8a6a07f24d312228e6bd8d58799fdb6cf6368a302324a0"
+LEGACY_ARCADES_MANIFEST = "12a98f1b2e4c53c05a7da2f530cd2b209a1248aae7d3216541c5cde091f3e5eb"
 DRAMA_MANIFEST = "44448a1492a386bf4f635b439076c646b55c072d3eb90d70604b93bbcddfbf48"
 BOSS_RUSH_MANIFEST = "25a370c5154a141d0e55898a13f3ff2f519e9b7cf4039d9fb98d61a4d6dff7e7"
 STAGE_PINS = {
@@ -60,7 +60,7 @@ STAGE_PINS = {
 INPUTS = {
     "base_ui": (9, {"base"}),
     "vn_v2": (457, {"vn"}),
-    "legacy_arcades_v2": (1071, {"mbac", "react", "vs"}),
+    "legacy_arcades_v2": (1098, {"mbac", "react", "vs"}),
     "boss_rush": (498, {"boss_rush"}),
     "drama_v2": (241, {"drama"}),
     "heroine12_v2": (936, {"heroine12"}),
@@ -312,9 +312,17 @@ class Assembler:
                 elif mode == "vs" or local.startswith(("scripts/", "routes/")):
                     self.script(lang, mode, rel, data)
                 elif mode == "mbac":
+                    if local == "data/g_chaos.pat":
+                        self.add(rel, data, ["data/g_chaos.pat"])
+                        continue
                     require(local.startswith("art/"), rel)
                     logical = local[4:]
                     host = art_key(lang, logical)
+                    if lang == "eng" and logical.startswith("grp/bgselect/"):
+                        # MBAA.exe 0x0E2DD5 & 0x0E3054 require stsel_en != NULL in ALL languages
+                        # (both Training and VS), so publish the 24 extended stsel_en plates in common/base/.
+                        self.add("common/base/" + host, data, [(m, host) for m in STAGES], consumers=STAGES)
+                        continue
                     keys = [host]
                     if logical.startswith(("grp/bgselect/", "grp/nextstage_aa/bg_name/")):
                         keys += [(m, host) for m in STAGES]
@@ -390,7 +398,12 @@ class Assembler:
                 targets, decision = [self.blank], "transparent-mask"
             elif key in title_donors:
                 donor = title_donors[key]
-                targets, decision = mapped["mbac", donor.split("/", 2)[2]], "localized-art"
+                if key.startswith("grp/bgselect/stsel_en/"):
+                    targets, decision = ["common/base/" + key], "localized-art"
+                else:
+                    targets, decision = mapped["mbac", donor.split("/", 2)[2]], "localized-art"
+            elif key == "data/g_chaos.pat":
+                targets, decision = mapped["mbac", "data/g_chaos.pat"], "localized-art"
             elif key == "boss_rush/audio-audit.json":
                 targets, decision = [], "authoring-only"
             elif key.startswith(("ui_mbac/", "ui_react/")) and key.split("/")[1].startswith(
@@ -465,6 +478,9 @@ class Assembler:
         elif key.startswith("grp/ending/ed_bg/"):
             page = int(key.split("ed_chabg")[1][:2])
             mode = "react" if page < 60 or page == 98 else "mbac"
+            if page == 98:
+                consumers = ("mbac", "react")
+                aliases.append(("mbac", local))
         elif key.startswith("grp/nextstage_aa/p_name/map_pn00"):
             lang, consumers = "zh", ARCADES
         elif key.startswith("grp/nextstage_aa/bg_name/map_bg00"):
@@ -780,6 +796,48 @@ def validate(catalog, payload, game=GAME, *, archived=False, packs=None):
                     f"Legacy win portrait or ED leaked into {mode}: {key}")
     require(records["eng/boss_rush/grp/nextstage_aa/c_name/map_cn16.dds"].sha256 ==
             "d1ac8105f19a3f3c4664cf3e3fb12ab676c186bae6930ba042acee6b83b31b2a", "G AKIHA")
+    # Verify trilingual Black G666 PAni separation (no shared Chinese leak in common/mbac/).
+    require("common/mbac/data/g_chaos.pat" not in records, "Shared g_chaos.pat leak")
+    expected_g_chaos = {
+        "jpn": "60e04d05da1ad65083975b7632563f33cc22881327e538701ac5e71e4517f795",
+        "eng": "5f6b288f25876d02a0a5ce85653983c60869a8986d117d48f44484b11aaa5023",
+        "zh": "073d52a392281af19ac1fcc49613a76bd7c373712d7a95f8633fed53cb2fe77b",
+    }
+    for lang, digest_expected in expected_g_chaos.items():
+        route = resolve(catalog, "mbac", lang, "data/g_chaos.pat")
+        rel = f"{lang}/mbac/data/g_chaos.pat"
+        require(route.action == "override" and route.rel_path == rel
+                and records[rel].sha256 == digest_expected, ("g_chaos.pat route/hash", lang))
+    # Verify opening ending black backdrop resolves in BOTH Re-ACT and MBAC (XH 9800 1).
+    for mode in ("mbac", "react"):
+        for lang in LOCALES:
+            for leaf in ("ed_chabg98_00.dds", "ed_chabg98a_00.dds"):
+                require(resolve(catalog, mode, lang, f"grp/ending/ed_bg/{leaf}").action == "override",
+                        f"Missing {leaf} in {mode}/{lang}")
+    # Verify all 77 stage slots resolve stage-select and NextStage plates across all 5 modes & 3 locales.
+    stock_gfx = open_pac(game / "0003.p", packs)
+    stage_slots = (*range(60), *range(68, 85))
+    for mode in STAGES:
+        for lang in LOCALES:
+            for s in stage_slots:
+                for key in (f"grp/bgselect/stsel_en/chr_stsel_en{s:02}.dds",
+                            f"grp/bgselect/stsel_view/chr_stsel_view{s:02}.dds"):
+                    r = resolve(catalog, mode, lang, key)
+                    require(r.action == "override" or key in stock_gfx.entries,
+                            f"Missing {key} in {mode}/{lang}")
+                if lang != "eng":
+                    jp_key = f"grp/bgselect/stsel_jp/chr_stsel_jp{s:02}.dds"
+                    r = resolve(catalog, mode, lang, jp_key)
+                    require(r.action == "override" or jp_key in stock_gfx.entries,
+                            f"Missing {jp_key} in {mode}/{lang}")
+                if s != 0:
+                    for key in (f"grp/nextstage_aa/bg_name/map_bg00{s:02}.dds",
+                                f"grp/nextstage_aa/bg_name/map_bg01{s:02}.dds",
+                                f"grp/nextstage_aa/bg_name/map_bg02{s:02}.png",
+                                f"grp/nextstage_aa/info_bg/map_infobg{s:02}.dds"):
+                        r = resolve(catalog, mode, lang, key)
+                        require(r.action == "override" or key in stock_gfx.entries,
+                                f"Missing {key} in {mode}/{lang}")
 
 
 def verify_master(root, game):
