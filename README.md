@@ -8,7 +8,7 @@
 
 <br>
 
-![MBAACC Story All-in-One — Story Hub Menu](docs/images/preview_hub.jpg)
+![MBAACC Story All-in-One — Story Hub Menu](docs/images/menu_story_hub.jpg)
 
 </div>
 
@@ -16,13 +16,41 @@
 
 ## Screenshots
 
-<p align="center">
-  <img src="docs/images/preview_system_arcades.jpg" alt="Options Live Language Switching & Legacy Arcade Character Select" width="100%">
-</p>
+### Options — Live Language Switching & Borderless Fullscreen (`JP` / `EN`)
+![](docs/images/options_trilang.jpg)
 
-<p align="center">
-  <img src="docs/images/preview_stories_showcase.jpg" alt="Story Modes Showcase (Japanese & English)" width="100%">
-</p>
+### Arcade Editions
+
+#### MELTY BLOOD Re-ACT Arcade
+![](docs/images/arcade_react.jpg)
+
+#### MELTY BLOOD Act Cadenza Ver.B Arcade
+![](docs/images/arcade_mbac.jpg)
+
+#### Actress Again Boss Rush (`JP` / `EN`)
+![](docs/images/arcade_boss_rush.jpg)
+
+### Story & Extra Modes
+
+#### MELTY BLOOD Story — Original Visual Novel (`JP` / `EN`)
+![](docs/images/story_vn.jpg)
+
+#### Drama CD (`JP` / `EN`)
+![](docs/images/story_drama.jpg)
+
+#### Back-Alley Radio (`JP` / `EN`)
+![](docs/images/story_radio.jpg)
+
+#### Heroine12: Back-Alley Satsuki — 12 Palaces (`JP` / `EN`)
+![](docs/images/story_heroine12.jpg)
+
+### Localized CG & Artwork Comparisons (`JP` / `EN` / `ZH`)
+
+#### Original Visual Novel — Localized Scene & Chapter Cards
+![](docs/images/cg_vn_localized.jpg)
+
+#### Heroine12 — Localized Character CGs & End Cards
+![](docs/images/cg_heroine12_localized.jpg)
 
 ---
 
@@ -146,6 +174,13 @@ This repository contains the complete source code, trilingual text/content sourc
 4. `boss_rush`: `python -B tools/builders/prepare_boss_rush.py --v2-output`
 5. `drama_v2`: `python -B tools/builders/build_drama.py --v2-output`
 6. `heroine12_v2`: `python -B tools/builders/build_heroine12.py --v2-output`
+
+### Standalone DLL Build (Fresh Git Clone)
+This repository tracks the generated lookup header `.build/work/base_ui/trilang_tables.inc`, so anyone can compile `bin\dinput8.dll` directly from a fresh `git clone` using only Visual Studio x86 MSVC (no Python or donor archives required):
+
+```bat
+build.cmd --dll-only
+```
 
 ### Master Build, Packaging & Read-Only Checks
 ```bat

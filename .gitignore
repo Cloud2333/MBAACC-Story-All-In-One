@@ -1,5 +1,11 @@
 # Build outputs, staged releases, donor archives & verification artifacts
-.build/
+# Keep only the generated C++ menu lookup header so a fresh clone can compile dinput8.dll directly.
+.build/*
+!.build/work/
+.build/work/*
+!.build/work/base_ui/
+.build/work/base_ui/*
+!.build/work/base_ui/trilang_tables.inc
 bin/
 release/
 

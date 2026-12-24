@@ -8,7 +8,7 @@
 
 <br>
 
-![MBAACC Story All-in-One — 七大故事模式总菜单](docs/images/preview_hub.jpg)
+![MBAACC Story All-in-One — 七大故事模式总菜单](docs/images/menu_story_hub.jpg)
 
 </div>
 
@@ -16,13 +16,41 @@
 
 ## 实机预览
 
-<p align="center">
-  <img src="docs/images/preview_system_arcades.jpg" alt="选项三语实时热切、无边框全屏与旧作街机选人" width="100%">
-</p>
+### 选项界面 — 实时语言切换与无边框全屏（日 / 英）
+![](docs/images/options_trilang.jpg)
 
-<p align="center">
-  <img src="docs/images/preview_stories_showcase.jpg" alt="无印 VN、AA 头目连战、广播剧 CD 与小巷子五月实机对照" width="100%">
-</p>
+### 各街机版本独立预览
+
+#### MELTY BLOOD Re-ACT 街机模式
+![](docs/images/arcade_react.jpg)
+
+#### MELTY BLOOD Act Cadenza Ver.B 街机模式
+![](docs/images/arcade_mbac.jpg)
+
+#### Actress Again 头目连战 Boss Rush（日 / 英）
+![](docs/images/arcade_boss_rush.jpg)
+
+### 视觉小说、广播剧与拓展模式
+
+#### MELTY BLOOD 无印本篇视觉小说（日 / 英）
+![](docs/images/story_vn.jpg)
+
+#### 广播剧 CD（日 / 英）
+![](docs/images/story_drama.jpg)
+
+#### 《小巷子广播》视频电台（日 / 英）
+![](docs/images/story_radio.jpg)
+
+#### Heroine12《小巷子五月 十二宫篇》（日 / 英）
+![](docs/images/story_heroine12.jpg)
+
+### 三语本地化 CG 与标题卡对照（日 / 英 / 简中）
+
+#### 原版无印 VN — 本地化场景与章节标题卡
+![](docs/images/cg_vn_localized.jpg)
+
+#### Heroine12 — 本地化角色插画与片尾卡
+![](docs/images/cg_heroine12_localized.jpg)
 
 ---
 
@@ -146,6 +174,13 @@
 4. `boss_rush`：`python -B tools/builders/prepare_boss_rush.py --v2-output`
 5. `drama_v2`：`python -B tools/builders/build_drama.py --v2-output`
 6. `heroine12_v2`：`python -B tools/builders/build_heroine12.py --v2-output`
+
+### 独立编译 `dinput8.dll`（拉取源码即可直接编译）
+本仓库已同步保留编译所需的 `.build/work/base_ui/trilang_tables.inc`，无需 Python 或原版素材，仅需 Visual Studio x86 MSVC 即可直接编译出 `bin\dinput8.dll`：
+
+```bat
+build.cmd --dll-only
+```
 
 ### 主装配、打包与只读验收命令
 ```bat

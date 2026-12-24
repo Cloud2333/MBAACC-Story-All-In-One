@@ -8,7 +8,7 @@
 
 <br>
 
-![MBAACC Story All-in-One — STORY 総合メニュー](docs/images/preview_hub.jpg)
+![MBAACC Story All-in-One — STORY 総合メニュー](docs/images/menu_story_hub.jpg)
 
 </div>
 
@@ -16,13 +16,41 @@
 
 ## スクリーンショット
 
-<p align="center">
-  <img src="docs/images/preview_system_arcades.jpg" alt="オプション言語切替・ボーダーレス＆旧作アーケードキャラ選択" width="100%">
-</p>
+### オプション画面 — リアルタイム言語切替＆ボーダーレスフルスクリーン（日 / 英）
+![](docs/images/options_trilang.jpg)
 
-<p align="center">
-  <img src="docs/images/preview_stories_showcase.jpg" alt="無印 VN・ボスラッシュ・ドラマCD・路地裏さつき 実機比較" width="100%">
-</p>
+### 各アーケードモード別プレビュー
+
+#### MELTY BLOOD Re-ACT アーケード
+![](docs/images/arcade_react.jpg)
+
+#### MELTY BLOOD Act Cadenza Ver.B アーケード
+![](docs/images/arcade_mbac.jpg)
+
+#### Actress Again ボスラッシュ（日 / 英）
+![](docs/images/arcade_boss_rush.jpg)
+
+### ストーリー＆エクストラモード
+
+#### MELTY BLOOD 無印ビジュアルノベル（日 / 英）
+![](docs/images/story_vn.jpg)
+
+#### ドラマCD（日 / 英）
+![](docs/images/story_drama.jpg)
+
+#### 路地裏ラジオ（日 / 英）
+![](docs/images/story_radio.jpg)
+
+#### Heroine12『路地裏さつき ヒロイン十二宮編』（日 / 英）
+![](docs/images/story_heroine12.jpg)
+
+### 3言語ローカライズ CG・タイトルカード比較（日 / 英 / 簡体字中国語）
+
+#### 無印 VN — ローカライズ背景テキスト＆チャプターカード
+![](docs/images/cg_vn_localized.jpg)
+
+#### Heroine12 — ローカライズキャラクターCG＆エンドカード
+![](docs/images/cg_heroine12_localized.jpg)
 
 ---
 
@@ -146,6 +174,13 @@ Steam オリジナルの実行ファイル（`MBAA.exe`）や `.p` アーカイ�
 4. `boss_rush`：`python -B tools/builders/prepare_boss_rush.py --v2-output`
 5. `drama_v2`：`python -B tools/builders/build_drama.py --v2-output`
 6. `heroine12_v2`：`python -B tools/builders/build_heroine12.py --v2-output`
+
+### `dinput8.dll` 単体ビルド（`git clone` のみで即ビルド可能）
+本リポジトリにはビルドに必要な生成ヘッダ `.build/work/base_ui/trilang_tables.inc` が同梱されているため、Python や原版素材なしで Visual Studio x86 MSVC のみから直接 `bin\dinput8.dll` をビルドできます：
+
+```bat
+build.cmd --dll-only
+```
 
 ### メインビルド・パッケージング・読み取り専用検証
 ```bat
