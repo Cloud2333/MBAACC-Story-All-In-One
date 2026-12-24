@@ -9,7 +9,7 @@
 </div>
 
 > [!NOTE]
-> **100% AI Personal Project:** This is a personal project, not a community project. Everything here—including code and translations—was built 100% with AI. If you dislike AI-made projects, feel free to skip it. People who know nothing will just call AI trash anyway, so it is much easier to tell them to get lost up front—that is why this notice is here.<br>
+> **100% AI Personal Project:** This is a personal project, not a community project. Everything here—including code and translations—was built 100% with AI. If you dislike AI-made projects, feel free to skip it. People who know nothing will just call it AI slop anyway, so it is much easier to tell them to get lost up front—that is why this notice is here.<br>
 > **100% AI 个人项目说明：** 本项目为个人项目，并非社区项目，全部代码与翻译均为 100% AI 制作。对 AI 反感者请直接忽略。反正什么都不懂的人只会说 AI 垃圾，还不如早点让这些人滚蛋更方便些，所以特地标注这些说明。<br>
 > **100% AI 個人プロジェクトについて：** 本プロジェクトはコミュニティプロジェクトではなく個人制作のプロジェクトであり、コードおよび翻訳を含め 100% AI で制作されています。AI 制作物に抵抗のある方はご遠慮ください。どうせ何もわかっていない人は「AIはゴミ」と言うだけなので、そういう人には最初からとっとと消えてもらった方が手っ取り早いため、わざわざこの注意書きを載せています。
 
