@@ -38,7 +38,7 @@
 
 ### 各アーケードモード
 
-#### Re-ACT / Act Cadenza Ver.B / MBAACC（簡体字中国語 / 韓国語 / ロシア語）
+#### Re-ACT / Act Cadenza Ver.B / AA Boss Rush（簡体字中国語 / 韓国語 / ロシア語）
 ![](docs/images/arcade_editions.jpg)
 
 #### Actress Again ボスラッシュ（日 / 英 / 中 / 韓 / 露）

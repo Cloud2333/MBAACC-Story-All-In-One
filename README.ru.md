@@ -38,7 +38,7 @@
 
 ### Аркадные издания
 
-#### Re-ACT / Act Cadenza Ver.B / MBAACC (`ZH` / `KO` / `RU`)
+#### Re-ACT / Act Cadenza Ver.B / AA Boss Rush (`ZH` / `KO` / `RU`)
 ![](docs/images/arcade_editions.jpg)
 
 #### Actress Again Boss Rush (`JP` / `EN` / `ZH` / `KO` / `RU`)

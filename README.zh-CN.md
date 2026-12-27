@@ -38,7 +38,7 @@
 
 ### 各街机版本预览
 
-#### Re-ACT / Act Cadenza Ver.B / MBAACC（简中 / 韩 / 俄）
+#### Re-ACT / Act Cadenza Ver.B / AA Boss Rush（简中 / 韩 / 俄）
 ![](docs/images/arcade_editions.jpg)
 
 #### Actress Again 头目连战 Boss Rush（日 / 英 / 简中 / 韩 / 俄）
