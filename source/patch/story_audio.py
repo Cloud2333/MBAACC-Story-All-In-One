@@ -1,4 +1,5 @@
 """Native audio levels shared by the VN exporter and arcade builders."""
+from functools import lru_cache
 import io
 import json
 import math
@@ -18,12 +19,19 @@ def read(data):
     return sf.read(io.BytesIO(data), dtype="float32", always_2d=True)
 
 
+@lru_cache(maxsize=16)
+def _meter(rate):
+    return pyloudnorm.Meter(rate)
+
+
 def loudness(samples, rate):
     divisor = math.gcd(rate, 16000)
-    samples = resample_poly(samples, 16000 // divisor, rate // divisor)
+    up, down = 16000 // divisor, rate // divisor
+    if up != down:
+        samples = resample_poly(samples, up, down)
     if len(samples) < 6400:
         samples = np.pad(samples, ((0, 6400 - len(samples)), (0, 0)))
-    return pyloudnorm.Meter(16000).integrated_loudness(samples)
+    return _meter(16000).integrated_loudness(samples)
 
 
 def story_bgm_levels(profile, dialogue, ending):
@@ -52,14 +60,19 @@ def story_levels(profile, game):
     music = FilePac(game / "0001.p")
     sounds = FilePac(game / "0005.p")
 
-    targets = {
-        "dialogue": statistics.median(native_track_loudness(music, track) for track in range(71, 75)),
-        "ending": statistics.median(native_track_loudness(music, track) for track in range(90, 95)),
-        "battle": statistics.median(native_track_loudness(music, f"{track:02}") for track in range(60)
-                                    if f"bgm/bgmme{track:02}.ogg" in music.entries),
-    }
-    effects = [loudness(*read(sounds.read(name))) for name in sounds.entries
-               if name.startswith("se/normal_se/") and name.endswith((".wav", ".ogg"))]
+    with music.batch_reader() as read_music:
+        def track_loudness(track):
+            return loudness(*read(read_music(f"bgm/bgmme{track}.ogg")))
+
+        targets = {
+            "dialogue": statistics.median(track_loudness(track) for track in range(71, 75)),
+            "ending": statistics.median(track_loudness(track) for track in range(90, 95)),
+            "battle": statistics.median(track_loudness(f"{track:02}") for track in range(60)
+                                        if f"bgm/bgmme{track:02}.ogg" in music.entries),
+        }
+    with sounds.batch_reader() as read_sound:
+        effects = [loudness(*read(read_sound(name))) for name in sounds.entries
+                   if name.startswith("se/normal_se/") and name.endswith((".wav", ".ogg"))]
     targets["effects"] = float(np.quantile([value for value in effects if value >= -45], 0.9))
 
     rows = story_bgm_levels(profile, targets["dialogue"], targets["ending"])

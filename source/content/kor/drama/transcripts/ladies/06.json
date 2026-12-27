@@ -1,0 +1,1012 @@
+{
+  "cues": [
+    {
+      "start_ms": 11330,
+      "end_ms": 13385,
+      "speaker": "neco",
+      "kor": "기분들은 어떠신가냥~!"
+    },
+    {
+      "start_ms": 13465,
+      "end_ms": 16560,
+      "speaker": "neco",
+      "kor": "아주 신나게 놀고 온 듯한 상쾌한 입냄새의 마드모아젤들,"
+    },
+    {
+      "start_ms": 17220,
+      "end_ms": 20265,
+      "speaker": "neco",
+      "kor": "아침으로 생고기 풀코스라도 드셨냥?"
+    },
+    {
+      "start_ms": 20350,
+      "end_ms": 22370,
+      "speaker": "ries",
+      "kor": "아, 그렇게 냄새가 심한가?"
+    },
+    {
+      "start_ms": 22450,
+      "end_ms": 25255,
+      "speaker": "neco",
+      "kor": "난 딱히 싫진 않지만냥."
+    },
+    {
+      "start_ms": 25335,
+      "end_ms": 26985,
+      "speaker": "neco",
+      "kor": "그건 그렇고,"
+    },
+    {
+      "start_ms": 27065,
+      "end_ms": 29240,
+      "speaker": "neco",
+      "kor": "즐거운 드라이브 중에 미안하지만냥,"
+    },
+    {
+      "start_ms": 29870,
+      "end_ms": 33630,
+      "speaker": "neco",
+      "kor": "이 도로는 저 앞 해안에서 로케 촬영 중이라 통행금지랍니다."
+    },
+    {
+      "start_ms": 34045,
+      "end_ms": 36520,
+      "speaker": "arc",
+      "kor": "어? 그런 표지판이 있었나?"
+    },
+    {
+      "start_ms": 36600,
+      "end_ms": 40920,
+      "speaker": "neco",
+      "kor": "갈림길에 동료가 서 있었는데 못 본 거냥?"
+    },
+    {
+      "start_ms": 41320,
+      "end_ms": 43860,
+      "speaker": "neco",
+      "kor": "그런가냥~. 으음, 그럼,"
+    },
+    {
+      "start_ms": 43940,
+      "end_ms": 45660,
+      "speaker": "neco",
+      "kor": "잠깐 면허증 좀 보여 줄래?"
+    },
+    {
+      "start_ms": 45940,
+      "end_ms": 49660,
+      "speaker": "arc",
+      "kor": "혹시 고양이가 쥐잡기 단속한다는 말장난이야?"
+    },
+    {
+      "start_ms": 49740,
+      "end_ms": 51110,
+      "speaker": "neco",
+      "kor": "야옹?!"
+    },
+    {
+      "start_ms": 51190,
+      "end_ms": 54620,
+      "speaker": "neco",
+      "kor": "아니, 전혀? 그런 거 절대 아니거든냥!"
+    },
+    {
+      "start_ms": 54700,
+      "end_ms": 57260,
+      "speaker": "sion",
+      "kor": "일반인은 고양이의 존재가 시야에 들어오면"
+    },
+    {
+      "start_ms": 57650,
+      "end_ms": 59400,
+      "speaker": "sion",
+      "kor": "무의식중에 위험을 감지해서"
+    },
+    {
+      "start_ms": 59480,
+      "end_ms": 62905,
+      "speaker": "sion",
+      "kor": "분기점에서 이 길로 들어오는 걸 피했던 거군요."
+    },
+    {
+      "start_ms": 63140,
+      "end_ms": 65690,
+      "speaker": "ries",
+      "kor": "징글귀염 서브리미널 결계..."
+    },
+    {
+      "start_ms": 66175,
+      "end_ms": 70200,
+      "speaker": "ries",
+      "kor": "이렇게 귀여운 걸 인식 못 하다니 아깝네."
+    },
+    {
+      "start_ms": 70310,
+      "end_ms": 73620,
+      "speaker": "satsuki",
+      "kor": "그래서 저기... 로케라면 영화 같은 건가요?"
+    },
+    {
+      "start_ms": 74050,
+      "end_ms": 76050,
+      "speaker": "neco",
+      "kor": "이그잭틀리!"
+    },
+    {
+      "start_ms": 76130,
+      "end_ms": 79690,
+      "speaker": "neco",
+      "kor": "모에와 전대물과 거대 로봇, 그리고 말 그대로의 캣파이트를"
+    },
+    {
+      "start_ms": 79690,
+      "end_ms": 83155,
+      "speaker": "neco",
+      "kor": "무작위로 집어넣은 일대 제행무상 거작!"
+    },
+    {
+      "start_ms": 83235,
+      "end_ms": 86765,
+      "speaker": "neco",
+      "kor": "'초고층 네코알크 로보 대 메가히스이'!"
+    },
+    {
+      "start_ms": 86845,
+      "end_ms": 89510,
+      "speaker": "neco",
+      "kor": "새해 벽두부터 전 미 대륙이 울 예정!"
+    },
+    {
+      "start_ms": 89705,
+      "end_ms": 90475,
+      "speaker": "neco",
+      "kor": "체키라웃!"
+    },
+    {
+      "start_ms": 90555,
+      "end_ms": 91680,
+      "speaker": "arc",
+      "kor": "설날 영화?"
+    },
+    {
+      "start_ms": 92275,
+      "end_ms": 96435,
+      "speaker": "neco",
+      "kor": "참고로 벌써 전 세계 극장 패스, DVD 직행 확정!"
+    },
+    {
+      "start_ms": 96515,
+      "end_ms": 99425,
+      "speaker": "ries",
+      "kor": "개인적으론 가슴 설레는 내용이지만,"
+    },
+    {
+      "start_ms": 99505,
+      "end_ms": 102170,
+      "speaker": "ries",
+      "kor": "영업적으로는 호쾌하게 무작정 밀어붙이네."
+    },
+    {
+      "start_ms": 102610,
+      "end_ms": 104265,
+      "speaker": "ries",
+      "kor": "하지만 안심하게."
+    },
+    {
+      "start_ms": 104345,
+      "end_ms": 107420,
+      "speaker": "ries",
+      "kor": "혹시 발매되면 내가 반드시 한 장 살 테니까."
+    },
+    {
+      "start_ms": 107465,
+      "end_ms": 108820,
+      "speaker": "neco",
+      "kor": "진짜냐?!"
+    },
+    {
+      "start_ms": 108900,
+      "end_ms": 111120,
+      "speaker": "neco",
+      "kor": "너 같은 유저들만 있으면,"
+    },
+    {
+      "start_ms": 111515,
+      "end_ms": 113740,
+      "speaker": "neco",
+      "kor": "그레이트 캣츠 빌리지 미디어 믹스 부서도"
+    },
+    {
+      "start_ms": 113740,
+      "end_ms": 116580,
+      "speaker": "neco",
+      "kor": "앞날이 탄탄대로일 텐데냥~."
+    },
+    {
+      "start_ms": 116660,
+      "end_ms": 118640,
+      "speaker": "neco",
+      "kor": "응, 마음에 들었어!"
+    },
+    {
+      "start_ms": 118720,
+      "end_ms": 121100,
+      "speaker": "neco",
+      "kor": "면허증은 봐주지."
+    },
+    {
+      "start_ms": 121300,
+      "end_ms": 123080,
+      "speaker": "neco",
+      "kor": "아니, 너희 같은 경우엔"
+    },
+    {
+      "start_ms": 123220,
+      "end_ms": 125805,
+      "speaker": "neco",
+      "kor": "태연한 얼굴로 살인 면허를 내밀며"
+    },
+    {
+      "start_ms": 125805,
+      "end_ms": 127570,
+      "speaker": "neco",
+      "kor": "날 죽일지도 모르거든."
+    },
+    {
+      "start_ms": 127650,
+      "end_ms": 128720,
+      "speaker": "neco",
+      "kor": "얼른 가라~."
+    },
+    {
+      "start_ms": 128800,
+      "end_ms": 131785,
+      "speaker": "satsuki",
+      "kor": "어?! 우리를 안 막으시는 거예요?"
+    },
+    {
+      "start_ms": 131865,
+      "end_ms": 134720,
+      "speaker": "neco",
+      "kor": "막을 수만 있다면 막고 싶지냥~."
+    },
+    {
+      "start_ms": 134800,
+      "end_ms": 137000,
+      "speaker": "neco",
+      "kor": "어차피 상성표 최하위인 내가"
+    },
+    {
+      "start_ms": 137165,
+      "end_ms": 139370,
+      "speaker": "neco",
+      "kor": "막을 수 있을 리가 없잖아."
+    },
+    {
+      "start_ms": 139450,
+      "end_ms": 141470,
+      "speaker": "neco",
+      "kor": "특히 거기 이집트 니삭스는"
+    },
+    {
+      "start_ms": 142015,
+      "end_ms": 145500,
+      "speaker": "neco",
+      "kor": "흡혈귀화하면 분사할 지경의 성능이잖냥~."
+    },
+    {
+      "start_ms": 145580,
+      "end_ms": 147620,
+      "speaker": "neco",
+      "kor": "무한 콤보가 사라졌나 싶었더니,"
+    },
+    {
+      "start_ms": 148020,
+      "end_ms": 150420,
+      "speaker": "neco",
+      "kor": "간편 5000 대미지 콤보인가요."
+    },
+    {
+      "start_ms": 150500,
+      "end_ms": 152520,
+      "speaker": "neco",
+      "kor": "주인공 행세도 적당히 해라!"
+    },
+    {
+      "start_ms": 152715,
+      "end_ms": 154685,
+      "speaker": "satsuki",
+      "kor": "우와하하, 대단해 대단해!"
+    },
+    {
+      "start_ms": 154765,
+      "end_ms": 160340,
+      "speaker": "satsuki",
+      "kor": "여름 해변에 덤까지 따라왔네요! 저기, 다 같이 촬영 현장 구경 가요!"
+    },
+    {
+      "start_ms": 160420,
+      "end_ms": 162430,
+      "speaker": "ries",
+      "kor": "응, 나도 찬성."
+    },
+    {
+      "start_ms": 162510,
+      "end_ms": 164020,
+      "speaker": "ries",
+      "kor": "재밌겠어."
+    },
+    {
+      "start_ms": 164100,
+      "end_ms": 165920,
+      "speaker": "ries",
+      "kor": "그런데 거기 뷰티."
+    },
+    {
+      "start_ms": 166000,
+      "end_ms": 167275,
+      "speaker": "ries",
+      "kor": "촬영 현장에는"
+    },
+    {
+      "start_ms": 167355,
+      "end_ms": 169815,
+      "speaker": "ries",
+      "kor": "너처럼 괴상한 녀석이 잔뜩 있나?"
+    },
+    {
+      "start_ms": 169895,
+      "end_ms": 170660,
+      "speaker": "neco",
+      "kor": "응,"
+    },
+    {
+      "start_ms": 170740,
+      "end_ms": 173850,
+      "speaker": "neco",
+      "kor": "나조차 진저리가 날 만큼."
+    },
+    {
+      "start_ms": 174035,
+      "end_ms": 177780,
+      "speaker": "ries",
+      "kor": "으음... 해변 가득한 고양이..."
+    },
+    {
+      "start_ms": 179820,
+      "end_ms": 183050,
+      "speaker": "ries",
+      "kor": "해변에 와 보니 그곳이 천국이었다니..."
+    },
+    {
+      "start_ms": 183585,
+      "end_ms": 187595,
+      "speaker": "ries",
+      "kor": "파라다이스 같은 바닷가, 줄여서 파라이소..."
+    },
+    {
+      "start_ms": 188445,
+      "end_ms": 192120,
+      "speaker": "arc",
+      "kor": "으음, 난 뭐 어느 쪽이든 상관없어."
+    },
+    {
+      "start_ms": 192200,
+      "end_ms": 193250,
+      "speaker": "arc",
+      "kor": "시온은?"
+    },
+    {
+      "start_ms": 193355,
+      "end_ms": 196135,
+      "speaker": "sion",
+      "kor": "반대하는 분이 없다면 저는 상관없습니다."
+    },
+    {
+      "start_ms": 196215,
+      "end_ms": 197650,
+      "speaker": "neco",
+      "kor": "호호오?"
+    },
+    {
+      "start_ms": 197730,
+      "end_ms": 201770,
+      "speaker": "neco",
+      "kor": "그렇게나 견학하고 싶다면 가 보시지."
+    },
+    {
+      "start_ms": 201850,
+      "end_ms": 206135,
+      "speaker": "neco",
+      "kor": "하지만 목숨은 보장 못 한다냥, 폭주 걸즈!"
+    },
+    {
+      "start_ms": 206135,
+      "end_ms": 207370,
+      "speaker": "arc",
+      "kor": "왜?"
+    },
+    {
+      "start_ms": 207450,
+      "end_ms": 210290,
+      "speaker": "arc",
+      "kor": "근처에서 수영만 할 뿐 촬영에 끼는 것도 아니고,"
+    },
+    {
+      "start_ms": 210645,
+      "end_ms": 211430,
+      "speaker": "arc",
+      "kor": "괜찮잖아?"
+    },
+    {
+      "start_ms": 211510,
+      "end_ms": 213260,
+      "speaker": "neco",
+      "kor": "그게 말이지냥..."
+    },
+    {
+      "start_ms": 213360,
+      "end_ms": 216985,
+      "speaker": "neco",
+      "kor": "모래사장 여기저기에 폭발용 냐팜탄을 묻어 뒀는데,"
+    },
+    {
+      "start_ms": 217405,
+      "end_ms": 221140,
+      "speaker": "neco",
+      "kor": "어디다 묻었는지 모르게 돼 버렸단 말이지냥~!"
+    },
+    {
+      "start_ms": 221220,
+      "end_ms": 221835,
+      "speaker": "satsuki",
+      "kor": "어?!"
+    },
+    {
+      "start_ms": 221285,
+      "end_ms": 222885,
+      "speaker": "arc",
+      "kor": "어?!"
+    },
+    {
+      "start_ms": 223040,
+      "end_ms": 224760,
+      "speaker": "sion",
+      "kor": "만약을 위해 묻습니다만,"
+    },
+    {
+      "start_ms": 224840,
+      "end_ms": 227835,
+      "speaker": "sion",
+      "kor": "네이팜탄이라면 그 거대한 화염이 치솟는?"
+    },
+    {
+      "start_ms": 227915,
+      "end_ms": 232905,
+      "speaker": "neco",
+      "kor": "맞아! 엄청 멋지게 커다란 불기둥이 솟는 그거~!"
+    },
+    {
+      "start_ms": 232985,
+      "end_ms": 238810,
+      "speaker": "neco",
+      "kor": "하나마다 드럼통 한 통 분량은 썼으니 이젠 병기급이라 해도 과언이 아니지!"
+    },
+    {
+      "start_ms": 238890,
+      "end_ms": 241165,
+      "speaker": "neco",
+      "kor": "그거 밟으면 재가 되거든!"
+    },
+    {
+      "start_ms": 241580,
+      "end_ms": 245065,
+      "speaker": "neco",
+      "kor": "드럼통에 적힌 Z 이니셜은 제트의 Z!"
+    },
+    {
+      "start_ms": 245145,
+      "end_ms": 248615,
+      "speaker": "ries",
+      "kor": "말도 안 돼, 왜 표시를 제대로 안 해 둔 거야!"
+    },
+    {
+      "start_ms": 248695,
+      "end_ms": 252980,
+      "speaker": "neco",
+      "kor": "그야 위치를 알고 있으면 자기도 모르게 피하게 되잖아?"
+    },
+    {
+      "start_ms": 253060,
+      "end_ms": 256440,
+      "speaker": "neco",
+      "kor": "우리 감독님, 그런 티를 내면 바로 화낸단 말이야!"
+    },
+    {
+      "start_ms": 256830,
+      "end_ms": 259205,
+      "speaker": "neco",
+      "kor": "유난히 자연스러운 연기에 집착하거든~."
+    },
+    {
+      "start_ms": 259000,
+      "end_ms": 262260,
+      "speaker": "satsuki",
+      "kor": "잘라 버려요, 그런 착각 예술가!"
+    },
+    {
+      "start_ms": 262340,
+      "end_ms": 266615,
+      "speaker": "neco",
+      "kor": "재가 되는 정도야 괜찮잖냥. 흡혈귀니까."
+    },
+    {
+      "start_ms": 266825,
+      "end_ms": 270890,
+      "speaker": "neco",
+      "kor": "아, 그리고 곧 거대 로봇끼리 격투 신 찍을 거라,"
+    },
+    {
+      "start_ms": 270970,
+      "end_ms": 272055,
+      "speaker": "neco",
+      "kor": "위험해냥~!"
+    },
+    {
+      "start_ms": 272135,
+      "end_ms": 274600,
+      "speaker": "sion",
+      "kor": "무슨 영화를 찍고 있는지 궁금합니다만"
+    },
+    {
+      "start_ms": 274680,
+      "end_ms": 276685,
+      "speaker": "sion",
+      "kor": "그건 제쳐 두고,"
+    },
+    {
+      "start_ms": 277050,
+      "end_ms": 279895,
+      "speaker": "sion",
+      "kor": "아무리 거대하다고 해도 고작 특촬이잖아요?"
+    },
+    {
+      "start_ms": 279975,
+      "end_ms": 282150,
+      "speaker": "neco",
+      "kor": "흐흥~, 그게 말이지~,"
+    },
+    {
+      "start_ms": 282230,
+      "end_ms": 284435,
+      "speaker": "neco",
+      "kor": "CG 만들 돈이 없어서냥~,"
+    },
+    {
+      "start_ms": 284700,
+      "end_ms": 287535,
+      "speaker": "neco",
+      "kor": "거대 메카가 실물이다냥!"
+    },
+    {
+      "start_ms": 287615,
+      "end_ms": 289880,
+      "speaker": "neco",
+      "kor": "다리만 해도 10미터쯤 되고,"
+    },
+    {
+      "start_ms": 290170,
+      "end_ms": 291950,
+      "speaker": "neco",
+      "kor": "금속제!"
+    },
+    {
+      "start_ms": 292095,
+      "end_ms": 296180,
+      "speaker": "neco",
+      "kor": "그래서 살짝 밟히기만 해도 무지하게 아파~!"
+    },
+    {
+      "start_ms": 296260,
+      "end_ms": 297510,
+      "speaker": "neco",
+      "kor": "아니, 죽어."
+    },
+    {
+      "start_ms": 297590,
+      "end_ms": 300120,
+      "speaker": "neco",
+      "kor": "자, 여기서도 보이지?"
+    },
+    {
+      "start_ms": 302035,
+      "end_ms": 303370,
+      "speaker": "arc",
+      "kor": "아! 진짜네!"
+    },
+    {
+      "start_ms": 303605,
+      "end_ms": 308085,
+      "speaker": "satsuki",
+      "kor": "엄청 큰 메이드가 산 너머에서 이쪽을 보고 있어!"
+    },
+    {
+      "start_ms": 308165,
+      "end_ms": 312630,
+      "speaker": "ries",
+      "kor": "저건 언젠가의 오토마타... 아티스틱하군..."
+    },
+    {
+      "start_ms": 313670,
+      "end_ms": 317750,
+      "speaker": "sion",
+      "kor": "모래땅에 저토록 복잡한 구조의 거대 건축물을 세우다니..."
+    },
+    {
+      "start_ms": 318335,
+      "end_ms": 321085,
+      "speaker": "sion",
+      "kor": "피라미드에도 필적하는 고도의 기술이군요."
+    },
+    {
+      "start_ms": 321510,
+      "end_ms": 325565,
+      "speaker": "ries",
+      "kor": "하지만 저렇게 큰 걸 만들 바에야"
+    },
+    {
+      "start_ms": 325645,
+      "end_ms": 328395,
+      "speaker": "ries",
+      "kor": "CG가 더 싸게 먹히지 않았나?"
+    },
+    {
+      "start_ms": 328570,
+      "end_ms": 332450,
+      "speaker": "neco",
+      "kor": "사실 저거, 얻어 온 거라 공짜다냥!"
+    },
+    {
+      "start_ms": 332530,
+      "end_ms": 333730,
+      "speaker": "satsuki",
+      "kor": "얻어 온 거예요?!"
+    },
+    {
+      "start_ms": 334100,
+      "end_ms": 337240,
+      "speaker": "sion",
+      "kor": "저 정도 로봇을 무료로 제공하다니,"
+    },
+    {
+      "start_ms": 337800,
+      "end_ms": 339600,
+      "speaker": "sion",
+      "kor": "어느 거대 조직이죠?"
+    },
+    {
+      "start_ms": 339650,
+      "end_ms": 345015,
+      "speaker": "neco",
+      "kor": "음~, 자세한 건 일급비밀이라 말 못 해냥~."
+    },
+    {
+      "start_ms": 345180,
+      "end_ms": 346745,
+      "speaker": "neco",
+      "kor": "애증이 교차하는 얀데레한테"
+    },
+    {
+      "start_ms": 346770,
+      "end_ms": 349550,
+      "speaker": "neco",
+      "kor": "살짝 달콤한 소금을 선물 받아서 말이지냥,"
+    },
+    {
+      "start_ms": 349680,
+      "end_ms": 352140,
+      "speaker": "neco",
+      "kor": "기분이 들떠 버리네요~."
+    },
+    {
+      "start_ms": 356370,
+      "end_ms": 357570,
+      "speaker": "arc",
+      "kor": "뭐야, 저 소리?"
+    },
+    {
+      "start_ms": 357765,
+      "end_ms": 358715,
+      "speaker": "neco",
+      "kor": "어라?"
+    },
+    {
+      "start_ms": 358795,
+      "end_ms": 361500,
+      "speaker": "neco",
+      "kor": "이건 긴급 극비 통신용 '고양이 춤'식"
+    },
+    {
+      "start_ms": 361500,
+      "end_ms": 364345,
+      "speaker": "neco",
+      "kor": "압축 언어의 아름다운 울림!"
+    },
+    {
+      "start_ms": 365185,
+      "end_ms": 366680,
+      "speaker": "ries",
+      "kor": "이 세상의 것 같지 않은"
+    },
+    {
+      "start_ms": 366680,
+      "end_ms": 368200,
+      "speaker": "ries",
+      "kor": "엉터리 불협화음에"
+    },
+    {
+      "start_ms": 368510,
+      "end_ms": 370100,
+      "speaker": "ries",
+      "kor": "식스센스가 각성할 듯한"
+    },
+    {
+      "start_ms": 370145,
+      "end_ms": 372520,
+      "speaker": "ries",
+      "kor": "중독성이 느긋하게 얽혀들어..."
+    },
+    {
+      "start_ms": 372600,
+      "end_ms": 374120,
+      "speaker": "neco",
+      "kor": "업무 연락이다냥."
+    },
+    {
+      "start_ms": 374200,
+      "end_ms": 376080,
+      "speaker": "neco",
+      "kor": "음~, 뭐라냥?"
+    },
+    {
+      "start_ms": 376340,
+      "end_ms": 381300,
+      "speaker": "neco",
+      "kor": "메가히스이가 냐팜탄을 밟아 대파, 60초 후 붕괴 예정."
+    },
+    {
+      "start_ms": 381380,
+      "end_ms": 385945,
+      "speaker": "neco",
+      "kor": "전원 대피, 감독은 배와 운명을 함께한다."
+    },
+    {
+      "start_ms": 386420,
+      "end_ms": 387845,
+      "speaker": "neco",
+      "kor": "라고 하네!"
+    },
+    {
+      "start_ms": 387925,
+      "end_ms": 389150,
+      "speaker": "neco",
+      "kor": "냐핫!"
+    },
+    {
+      "start_ms": 388160,
+      "end_ms": 389685,
+      "speaker": "satsuki",
+      "kor": "에에에에엣?!"
+    },
+    {
+      "start_ms": 389765,
+      "end_ms": 391400,
+      "speaker": "ries",
+      "kor": "잠깐! 벌써 기울고 있어!"
+    },
+    {
+      "start_ms": 391455,
+      "end_ms": 392795,
+      "speaker": "sion",
+      "kor": "진정하세요, 리즈."
+    },
+    {
+      "start_ms": 392875,
+      "end_ms": 398630,
+      "speaker": "sion",
+      "kor": "저 각도라면 바다 쪽으로 쓰러지니 이쪽을 직격할 확률은 0.01% 이하입니다."
+    },
+    {
+      "start_ms": 398710,
+      "end_ms": 400470,
+      "speaker": "satsuki",
+      "kor": "그래도 파도는 오잖아?!"
+    },
+    {
+      "start_ms": 400970,
+      "end_ms": 405975,
+      "speaker": "sion",
+      "kor": "확실히. 하지만 거대하다 해도 결국 촬영용 빈 껍데기일 뿐,"
+    },
+    {
+      "start_ms": 406080,
+      "end_ms": 408435,
+      "speaker": "sion",
+      "kor": "그렇게 큰 파도는 안 오지 않을까 싶은데요."
+    },
+    {
+      "start_ms": 408515,
+      "end_ms": 411695,
+      "speaker": "neco",
+      "kor": "아니요, 속이 꽉 차 있는데요?"
+    },
+    {
+      "start_ms": 411775,
+      "end_ms": 413710,
+      "speaker": "neco",
+      "kor": "주로 폭발하는 것들로."
+    },
+    {
+      "start_ms": 414305,
+      "end_ms": 416490,
+      "speaker": "neco",
+      "kor": "리얼로 충전, 줄여서 리얼충!"
+    },
+    {
+      "start_ms": 416695,
+      "end_ms": 420350,
+      "speaker": "arc",
+      "kor": "큰일이다! 아무리 나라도 큰 파도는 힘들어!"
+    },
+    {
+      "start_ms": 420430,
+      "end_ms": 423435,
+      "speaker": "arc",
+      "kor": "다들 꽉 잡아! 밟는다!"
+    },
+    {
+      "start_ms": 424635,
+      "end_ms": 425600,
+      "speaker": "neco",
+      "kor": "냐아~악!"
+    },
+    {
+      "start_ms": 425680,
+      "end_ms": 427655,
+      "speaker": "neco",
+      "kor": "멈춰라! 도망치면 쏜다!"
+    },
+    {
+      "start_ms": 427735,
+      "end_ms": 431420,
+      "speaker": "neco",
+      "kor": "아아아악! 로켓 펀치가 어딘가로 날아가 버렸어~!"
+    },
+    {
+      "start_ms": 433875,
+      "end_ms": 436915,
+      "speaker": "satsuki",
+      "kor": "앗! 메이드가 바다로 쓰러지고 있어~!"
+    },
+    {
+      "start_ms": 436995,
+      "end_ms": 439220,
+      "speaker": "arc",
+      "kor": "삿칭! 제1파 오니까 창문 닫아!"
+    },
+    {
+      "start_ms": 439575,
+      "end_ms": 440775,
+      "speaker": "arc",
+      "kor": "그리고 기도해!"
+    },
+    {
+      "start_ms": 440925,
+      "end_ms": 442800,
+      "speaker": "satsuki",
+      "kor": "네, 넵!"
+    },
+    {
+      "start_ms": 457190,
+      "end_ms": 459850,
+      "speaker": "satsuki",
+      "kor": "벽! 벽이 덮쳐 오고 있어, 시온!"
+    },
+    {
+      "start_ms": 460325,
+      "end_ms": 464520,
+      "speaker": "satsuki",
+      "kor": "으악! 대체 무슨 짓을 해야 저런 해일이 일어나?!"
+    },
+    {
+      "start_ms": 464625,
+      "end_ms": 466540,
+      "speaker": "ries",
+      "kor": "높이 50미터는 되겠어!"
+    },
+    {
+      "start_ms": 466620,
+      "end_ms": 468580,
+      "speaker": "ries",
+      "kor": "시온, 무슨 수 없나!"
+    },
+    {
+      "start_ms": 468660,
+      "end_ms": 471875,
+      "speaker": "sion",
+      "kor": "물론이죠. 오시리스의 모래 필살기 중 하나인"
+    },
+    {
+      "start_ms": 471955,
+      "end_ms": 475190,
+      "speaker": "sion",
+      "kor": "붉은 모래 파도를 일으키는\n'엔드 롤'이라는 기술인데,"
+    },
+    {
+      "start_ms": 475355,
+      "end_ms": 477425,
+      "speaker": "sion",
+      "kor": "기본적으로 가드가 안정적입니다."
+    },
+    {
+      "start_ms": 477505,
+      "end_ms": 479240,
+      "speaker": "sion",
+      "kor": "참고로 괄호 안의 명칭은"
+    },
+    {
+      "start_ms": 479320,
+      "end_ms": 481615,
+      "speaker": "sion",
+      "kor": "각각 별의 관측법에서 유래한..."
+    },
+    {
+      "start_ms": 481695,
+      "end_ms": 483800,
+      "speaker": "ries",
+      "kor": "큰일이다! 프리즈했어!"
+    },
+    {
+      "start_ms": 483880,
+      "end_ms": 486100,
+      "speaker": "ries",
+      "kor": "곤란해지면 꼭 이러지, 넌!"
+    },
+    {
+      "start_ms": 486240,
+      "end_ms": 488690,
+      "speaker": "arc",
+      "kor": "아~, 이건 무리~!"
+    },
+    {
+      "start_ms": 488770,
+      "end_ms": 491930,
+      "speaker": "arc",
+      "kor": "다들 대충격 방어, 단단히 해~!"
+    },
+    {
+      "start_ms": 493545,
+      "end_ms": 495815,
+      "speaker": "arc",
+      "kor": "그럼! 운이 좋으면 또 보자!"
+    },
+    {
+      "start_ms": 495895,
+      "end_ms": 497100,
+      "speaker": "arc",
+      "kor": "대시!"
+    },
+    {
+      "start_ms": 498650,
+      "end_ms": 502885,
+      "speaker": "satsuki",
+      "kor": "에엣?! 혼자 차 문을 부수고 뛰어가 버렸잖아, 저 사람~!"
+    },
+    {
+      "start_ms": 502965,
+      "end_ms": 504960,
+      "speaker": "satsuki",
+      "kor": "으아아아아악!"
+    }
+  ]
+}

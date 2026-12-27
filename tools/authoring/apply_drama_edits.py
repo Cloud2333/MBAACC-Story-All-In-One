@@ -8,15 +8,17 @@ from pathlib import Path
 import subprocess
 import sys
 
+sys.dont_write_bytecode = True
+
 MOD = Path(__file__).resolve().parents[2]
 BUILDERS = MOD / "tools/builders"
 AUTHOR = MOD / "source/drama"
 DEFAULT_OUTPUT = MOD / "extra/drama"
-STOCK = Path("G:/SteamLibrary/steamapps/common/MELTY BLOOD Actress Again Current Code")
 
 sys.path.insert(0, str(MOD / "source/patch"))
 sys.path.insert(0, str(BUILDERS))
-from asset_io import read_json as load_json
+from asset_io import default_game_dir, read_json as load_json
+STOCK = default_game_dir()
 from build_drama import stage_assets
 
 
@@ -276,7 +278,7 @@ def main() -> None:
     build_script = BUILDERS / "build_drama.py"
     print(f"Rebuilding {args.output} ...")
     subprocess.run(
-        [sys.executable, "-X", "utf8", str(build_script), "--game", str(args.game),
+        [sys.executable, "-B", "-X", "utf8", str(build_script), "--game", str(args.game),
          "--authoring", str(args.authoring), "--output", str(args.output)],
         check=True,
     )

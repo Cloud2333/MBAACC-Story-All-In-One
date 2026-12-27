@@ -6,14 +6,16 @@
 #include <gdiplus.h>
 #include <algorithm>
 #include <array>
+#include <climits>
 #include <cmath>
 #include <cstdint>
-#include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <initializer_list>
 #include <map>
 #include <memory>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <tuple>
@@ -62,54 +64,28 @@ struct CachedBitmap {
     int inkTop = -1;
     int inkBottom = -1;
 
-    Gdiplus::Bitmap* frameAt(unsigned tickMs) const {
-        if (frames.empty()) return nullptr;
-        if (frames.size() == 1) return frames[0].get();
+    size_t frameIndex(unsigned tickMs) const {
+        if (frames.size() <= 1) return 0;
         if (totalDurationMs > 0 && delaysMs.size() == frames.size()) {
             unsigned t = tickMs % totalDurationMs;
             for (size_t i = 0; i < frames.size(); ++i) {
-                if (t < delaysMs[i]) return frames[i].get();
+                if (t < delaysMs[i]) return i;
                 t -= delaysMs[i];
             }
-            return frames.back().get();
+            return frames.size() - 1;
         }
-        const size_t idx = (tickMs / 600u) % frames.size();
-        return frames[idx].get();
+        return (tickMs / 600u) % frames.size();
+    }
+
+    Gdiplus::Bitmap* frameAt(unsigned tickMs) const {
+        return frames.empty() ? nullptr : frames[frameIndex(tickMs)].get();
     }
 };
 
-// One press can arrive twice, via GetAsyncKeyState and the host's mapped pad
-// poll. Menu directions can also be repeats. Never repeat a playback toggle.
+// Fast-forward skip gate for Ctrl / sustained Right hold.
 struct InputEdges {
-    unsigned previous = 0;
-    unsigned latchedDirections = 0;
-    bool wasReading = false;
-    bool wasAccepted = false;
     bool skipArmed = false;
     ULONGLONG rightSince = 0;
-
-    vn_ingame::PadInput filter(vn_ingame::PadInput event, unsigned held, bool accept, bool reading) {
-        using vn_ingame::PadInput;
-        const unsigned bit = vn_ingame::menuInputBit(event);
-        const bool repeated = (previous & bit) != 0;
-        constexpr unsigned directions = vn_ingame::menuInputBit(PadInput::Up) | vn_ingame::menuInputBit(PadInput::Down)
-                                      | vn_ingame::menuInputBit(PadInput::Left) | vn_ingame::menuInputBit(PadInput::Right);
-        // The host supplies the physical key levels even between repeat events.
-        // A direction carried from reading into a choice, or still held while
-        // input is suppressed / refocusing, must first go up.
-        latchedDirections &= held;
-        if (!accept) {
-            latchedDirections |= (held | bit) & directions;
-        } else {
-            if (wasReading && !reading) latchedDirections |= previous & held & directions;
-            if (!wasAccepted) latchedDirections |= previous & held & directions;
-        }
-        wasReading = reading;
-        wasAccepted = accept;
-        previous = held | bit;
-        if (!accept || (bit & latchedDirections) || repeated) return PadInput::None;
-        return event;
-    }
 
     void reset() { *this = InputEdges{}; }
 
@@ -127,6 +103,8 @@ struct InputEdges {
 };
 
 class Player {
+    struct FrameSignature;
+    using LayerFrames = std::array<size_t, 1 + ScriptVM::NumImages + ScriptVM::NumMsgs>;
 public:
     static constexpr int Width = 800;
     static constexpr int Height = 600;
@@ -148,7 +126,8 @@ public:
     bool open(const std::filesystem::path& commonRoot, const std::filesystem::path& rootDir,
               const std::string& localeCode, const std::filesystem::path& savesDir) {
         close();
-        if (localeCode != "jpn" && localeCode != "eng" && localeCode != "zh") return false;
+        if (localeCode != "jpn" && localeCode != "eng" && localeCode != "zh" &&
+            localeCode != "kor" && localeCode != "rus") return false;
         locale_ = localeCode;
         commonRoot_ = commonRoot;
         if (!loadManifest(rootDir / L"manifest.json")) return false;
@@ -157,23 +136,26 @@ public:
             if (Gdiplus::GdiplusStartup(&gdiToken_, &input, nullptr) != Gdiplus::Ok) return false;
         }
         root_ = rootDir;
-        fontName_ = locale_ == "jpn" ? L"Yu Gothic" : locale_ == "eng" ? L"Segoe UI" : L"Microsoft YaHei";
-        if (!availableFont(fontName_) && locale_ == "jpn") fontName_ = L"MS Gothic";
-        if (!availableFont(fontName_) && locale_ == "zh") fontName_ = L"Microsoft YaHei UI";
-        if (!availableFont(fontName_)) { close(); return false; }
+        auto pickFont = [](std::initializer_list<const wchar_t*> candidates) -> const wchar_t* {
+            for (const wchar_t* name : candidates) {
+                if (availableFont(name)) return name;
+            }
+            return nullptr;
+        };
+        if (locale_ == "jpn") fontName_ = pickFont({L"Yu Gothic", L"Meiryo", L"MS Gothic", L"MS PGothic"});
+        else if (locale_ == "eng") fontName_ = pickFont({L"Segoe UI", L"Arial"});
+        else if (locale_ == "kor") fontName_ = pickFont({L"Malgun Gothic", L"Gulim", L"Dotum"});
+        else if (locale_ == "rus") fontName_ = pickFont({L"Segoe UI", L"Arial", L"Tahoma"});
+        else fontName_ = pickFont({L"Microsoft YaHei", L"Microsoft YaHei UI", L"SimHei", L"SimSun"});
+        if (!fontName_) { close(); return false; }
         savePath_ = savesDir / L"heroine12.json";
 
         loadProgress();
 
-        initCanvas();
-        if (!frameBuf_ || !transFromBuf_ || !transToBuf_ || !measureBmp_ || !measureGfx_ || !measureFmt_ ||
-            frameBuf_->GetLastStatus() != Gdiplus::Ok || transFromBuf_->GetLastStatus() != Gdiplus::Ok ||
-            transToBuf_->GetLastStatus() != Gdiplus::Ok || measureBmp_->GetLastStatus() != Gdiplus::Ok ||
-            measureGfx_->GetLastStatus() != Gdiplus::Ok || measureFmt_->GetLastStatus() != Gdiplus::Ok) {
+        if (!initCanvas()) {
             close();
             return false;
         }
-        if (!headless_) audio_.init();
 
         vm_.setLocale(locale_);
         vm_.setAudio(&audio_, commonRoot_ / L"sound");
@@ -200,28 +182,28 @@ public:
         storyMaxScroll_ = 800.0f;
         charaScroll_ = 0.0f;
         charaMaxScroll_ = 800.0f;
-        pauseOpen_ = pauseConfirm_ = false;
+        scrollClamped_ = false;
+        pauseOpen_ = pauseConfirm_ = confirmYes_ = false;
+        pauseSel_ = 0;
         backlogOpen_ = false;
+        backlogScrollY_ = backlogMaxScrollY_ = 0.0f;
         autoPlay_ = hideUi_ = fastForwardActive_ = false;
+        clockBackdrop_.reset();
         transFromGen_ = 0;
-        transFromAnimated_ = false;
-        renderedYokokuSub_.clear();
+        transFromFrames_ = {};
         lastDrawn_ = {};
         dirty_ = true;
         lastViewRect_ = {};
         exitRequested_ = false;
         elapsedMs_ = 0;
+        elapsedAccum_ = 0.0;
         opened_ = true;
         return true;
     }
 
     void close() {
+        opened_ = false;
         audio_.shutdown();
-        vm_.reset();
-        vm_.setYokokuSubtitles({});
-        vm_.setEmbDisplayMap({});
-        vm_.setAudio(nullptr, {});
-        vm_.setProviders({});
         embDisplayMap_.clear();
         yokokuSubs_.clear();
         cleared_.clear();
@@ -232,8 +214,11 @@ public:
         focused_ = true;
         releaseTexture();
         chapterBitmaps_.clear();
+        missingImages_.clear();
+        hasRetryableMisses_ = false;
         hubBitmaps_.clear();
         titleBackdrop_.reset();
+        clockBackdrop_.reset();
         frameBuf_.reset();
         transFromBuf_.reset();
         transToBuf_.reset();
@@ -246,16 +231,25 @@ public:
         centeredInkCache_.clear();
         subtitleText_.clear();
         subtitleLines_.clear();
+        fontName_ = nullptr;
+        scrollClamped_ = false;
+        elapsedMs_ = 0;
+        elapsedAccum_ = 0.0;
         transFromGen_ = 0;
-        transFromAnimated_ = false;
-        renderedYokokuSub_.clear();
+        transFromFrames_ = {};
         lastDrawn_ = {};
         dirty_ = true;
         if (gdiToken_) {
             Gdiplus::GdiplusShutdown(gdiToken_);
             gdiToken_ = 0;
         }
-        opened_ = false;
+        // Reset may allocate a JS environment. Release graphics and audio first,
+        // even on the exception path from Present.
+        vm_.setYokokuSubtitles({});
+        vm_.setEmbDisplayMap({});
+        vm_.setAudio(nullptr, {});
+        vm_.setProviders({});
+        vm_.reset();
     }
 
     void releaseTexture() {
@@ -354,7 +348,7 @@ public:
         if (s == Screen::Story) storyScroll_ = 0.0f;
         if (s == Screen::Characters) charaScroll_ = 0.0f;
         transFromGen_ = 0;
-        transFromAnimated_ = false;
+        transFromFrames_ = {};
         dirty_ = true;
     }
 
@@ -366,6 +360,13 @@ public:
         swprintf_s(fname, L"%02d.json", p.id);
         audio_.stopAll();
         chapterBitmaps_.clear();
+        for (auto it = missingImages_.begin(); it != missingImages_.end();) {
+            if (!it->first.first) it = missingImages_.erase(it);
+            else ++it;
+        }
+        hasRetryableMisses_ = std::any_of(missingImages_.begin(), missingImages_.end(), [](const auto& kv) {
+            return kv.second.attempts < MaxImageAttempts;
+        });
         if (!vm_.loadChapter(root_ / L"chapters" / fname, p.id)) {
             enterScreen(Screen::Clock);
             return false;
@@ -378,10 +379,14 @@ public:
         backlogScrollY_ = backlogMaxScrollY_ = 0;
         pauseConfirm_ = false;
         transFromGen_ = 0;
-        transFromAnimated_ = false;
+        transFromFrames_ = {};
         dirty_ = true;
         // Run initial setup frame immediately so opening screen / Start button appears!
         vm_.update(0.0, false, false);
+        if (vm_.fault() != ScriptVM::Fault::None) {
+            enterScreen(Screen::Clock);
+            return false;
+        }
         return true;
     }
 
@@ -402,8 +407,14 @@ public:
               bool mouseMoved = false, double mouseVx = -1.0, double mouseVy = -1.0,
               bool mouseLeftClick = false, bool mouseRightClick = false) {
         if (!opened_ || !focused_ || !std::isfinite(dtMs) || dtMs < 0.0) return;
-        elapsedMs_ += static_cast<unsigned>((std::max)(0.0, dtMs));
-        if (headless_) audio_.tickHeadless(static_cast<unsigned>((std::max)(0.0, dtMs)));
+        elapsedAccum_ += (std::min)(dtMs, static_cast<double>(UINT_MAX));
+        const double wholeMs = std::floor(elapsedAccum_);
+        elapsedAccum_ -= wholeMs;
+        const unsigned stepMs = wholeMs >= static_cast<double>(UINT_MAX)
+            ? UINT_MAX
+            : static_cast<unsigned>(wholeMs);
+        elapsedMs_ += stepMs;
+        if (headless_) audio_.tickHeadless(stepMs);
 
         // Exact main.js hover crossfade timing: 300ms fade-in, 100ms fade-out!
         const float stepIn = static_cast<float>((std::max)(0.0, dtMs) / 300.0);
@@ -500,6 +511,10 @@ public:
         const bool effFastForward = fastForwardHeld && readingBefore && reading();
         fastForwardActive_ = effFastForward;
         vm_.update(dtMs, autoPlay_, effFastForward);
+        if (vm_.fault() != ScriptVM::Fault::None) {
+            enterScreen(Screen::Clock);
+            return;
+        }
         if (vm_.finished()) {
             const int doneId = vm_.chapterId();
             if (doneId >= 1 && doneId <= 13) {
@@ -517,8 +532,13 @@ public:
     // Render current 800x600 virtual frame into frameBuf_ (also usable headlessly to save PNG!)
     bool renderToFrameBuffer() {
         if (!opened_ || !frameBuf_) return false;
-        renderedYokokuSub_.clear();
+        return renderSnapshot(computeFrameSignature());
+    }
+
+private:
+    bool renderSnapshot(const FrameSignature& snapshot) {
         Gdiplus::Graphics g(frameBuf_.get());
+        if (g.GetLastStatus() != Gdiplus::Ok) return false;
         setupGraphics(g);
 
         switch (screen_) {
@@ -526,11 +546,12 @@ public:
         case Screen::Story:      renderStory(g); break;
         case Screen::Characters: renderCharacters(g); break;
         case Screen::Clock:      renderClock(g); break;
-        case Screen::Chapter:    renderChapter(g); break;
+        case Screen::Chapter:    renderChapter(g, snapshot); break;
         }
         return true;
     }
 
+public:
     // Save current 800x600 frameBuf_ to PNG (for offline verification / visual audits)
     bool saveFramePng(const std::filesystem::path& outPath) {
         if (!renderToFrameBuffer()) return false;
@@ -546,7 +567,8 @@ public:
             releaseTexture();
             device_ = device;
         }
-        const FrameSignature currentSig = computeFrameSignature();
+        if (hasRetryableMisses_) retryMissingImages(GetTickCount64());
+        auto currentSig = computeFrameSignature();
         if (dirty_ || !texture_ || currentSig != lastDrawn_) {
             if (!texture_) {
                 if (FAILED(device->CreateTexture(Width, Height, 1, 0, D3DFMT_A8R8G8B8,
@@ -555,15 +577,16 @@ public:
                 }
             }
             scrollClamped_ = false;
-            if (!renderToFrameBuffer()) return false;
+            if (!renderSnapshot(currentSig)) return false;
             if (!player_common::uploadBitmapToTexture(*frameBuf_, texture_, Width, Height,
                                                       [this] { releaseTexture(); })) {
                 return false;
             }
-            lastDrawn_ = currentSig;
-            if (screen_ == Screen::Chapter) lastDrawn_.yokokuSub = renderedYokokuSub_;
+            lastDrawn_ = std::move(currentSig);
             dirty_ = scrollClamped_;
+#ifdef HEROINE12_VM_AUDIT
             ++uploadCount_;
+#endif
         }
 
         D3DVIEWPORT9 view{};
@@ -620,21 +643,23 @@ public:
 private:
     struct ViewRectF { float left = 0, top = 0, right = 0, bottom = 0; };
 
-    void initCanvas() {
+    bool initCanvas() {
         frameBuf_ = std::make_unique<Gdiplus::Bitmap>(Width, Height, PixelFormat32bppARGB);
         transFromBuf_ = std::make_unique<Gdiplus::Bitmap>(Width, Height, PixelFormat32bppARGB);
         transToBuf_ = std::make_unique<Gdiplus::Bitmap>(Width, Height, PixelFormat32bppARGB);
         measureBmp_ = std::make_unique<Gdiplus::Bitmap>(64, 64, PixelFormat32bppARGB);
-        if (measureBmp_ && measureBmp_->GetLastStatus() == Gdiplus::Ok) {
-            measureGfx_ = std::make_unique<Gdiplus::Graphics>(measureBmp_.get());
-            if (measureGfx_ && measureGfx_->GetLastStatus() == Gdiplus::Ok) {
-                measureGfx_->SetTextRenderingHint(Gdiplus::TextRenderingHintAntiAliasGridFit);
-            }
-            measureFmt_ = std::make_unique<Gdiplus::StringFormat>(Gdiplus::StringFormat::GenericTypographic());
-            if (measureFmt_ && measureFmt_->GetLastStatus() == Gdiplus::Ok) {
-                measureFmt_->SetFormatFlags(measureFmt_->GetFormatFlags() | Gdiplus::StringFormatFlagsMeasureTrailingSpaces);
-            }
-        }
+        if (!frameBuf_ || !transFromBuf_ || !transToBuf_ || !measureBmp_ ||
+            frameBuf_->GetLastStatus() != Gdiplus::Ok || transFromBuf_->GetLastStatus() != Gdiplus::Ok ||
+            transToBuf_->GetLastStatus() != Gdiplus::Ok || measureBmp_->GetLastStatus() != Gdiplus::Ok)
+            return false;
+        measureGfx_ = std::make_unique<Gdiplus::Graphics>(measureBmp_.get());
+        if (!measureGfx_ || measureGfx_->GetLastStatus() != Gdiplus::Ok) return false;
+        setupGraphics(*measureGfx_);
+        if (measureGfx_->GetLastStatus() != Gdiplus::Ok) return false;
+        measureFmt_ = std::make_unique<Gdiplus::StringFormat>(Gdiplus::StringFormat::GenericTypographic());
+        return measureFmt_ && measureFmt_->GetLastStatus() == Gdiplus::Ok &&
+            measureFmt_->SetFormatFlags(measureFmt_->GetFormatFlags() |
+                Gdiplus::StringFormatFlagsMeasureTrailingSpaces) == Gdiplus::Ok;
     }
 
     static void setupGraphics(Gdiplus::Graphics& g) {
@@ -649,7 +674,9 @@ private:
         return family.GetLastStatus() == Gdiplus::Ok && family.IsStyleAvailable(Gdiplus::FontStyleBold);
     }
     const wchar_t* uiFontName() const { return fontName_; }
-    const wchar_t* inkSample() const { return locale_ == "eng" ? L"Hg" : L"国"; }
+    const wchar_t* inkSample() const {
+        return (locale_ == "eng" || locale_ == "rus") ? L"Hg" : locale_ == "kor" ? L"가" : L"国";
+    }
     const std::wstring& ui(const char* key) const { return ui_.at(key); }
     std::filesystem::path artPath(const wchar_t* dir, const std::wstring& name) const {
         auto path = root_ / dir / name;
@@ -657,8 +684,20 @@ private:
         return std::filesystem::is_regular_file(path, error) ? path : commonRoot_ / dir / name;
     }
 
+    static bool bitmapDimensions(double width, double height, int& w, int& h) {
+        // GDI+ takes signed INT dimensions and byte stride. Validate before narrowing.
+        if (!std::isfinite(width) || !std::isfinite(height) || width <= 0 || height <= 0 ||
+            width > INT_MAX / 4 || height > INT_MAX) return false;
+        const size_t cols = static_cast<size_t>(std::ceil(width));
+        const size_t rows = static_cast<size_t>(std::ceil(height));
+        if (cols > SIZE_MAX / sizeof(uint32_t) / rows || cols * rows > 16u * 1024 * 1024) return false;
+        w = static_cast<int>(cols);
+        h = static_cast<int>(rows);
+        return true;
+    }
+
     static uint32_t fontKey(const FontState& f) {
-        return (static_cast<uint32_t>(f.size) << 2) | (f.bold ? 2u : 0u) | (f.italic ? 1u : 0u);
+        return (static_cast<uint32_t>(fontPixels(f.size)) << 2) | (f.bold ? 2u : 0u) | (f.italic ? 1u : 0u);
     }
 
     const Gdiplus::Font& glyphFont(const FontState& f) {
@@ -666,16 +705,20 @@ private:
         if (!font) {
             const int style = (f.bold ? Gdiplus::FontStyleBold : 0) | (f.italic ? Gdiplus::FontStyleItalic : 0);
             const auto family = uiFontName();
-            font = std::make_unique<Gdiplus::Font>(family, static_cast<float>(f.size), style, Gdiplus::UnitPixel);
-            if (font->GetLastStatus() != Gdiplus::Ok)
-                font = std::make_unique<Gdiplus::Font>(uiFontName(), static_cast<float>(f.size),
+            font = std::make_unique<Gdiplus::Font>(family, static_cast<float>(fontPixels(f.size)), style, Gdiplus::UnitPixel);
+            if (!font || font->GetLastStatus() != Gdiplus::Ok)
+                font = std::make_unique<Gdiplus::Font>(uiFontName(), static_cast<float>(fontPixels(f.size)),
                     f.bold ? Gdiplus::FontStyleBold : Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+            if (!font || font->GetLastStatus() != Gdiplus::Ok) {
+                font.reset();
+                throw std::runtime_error("Heroine12 font creation failed");
+            }
         }
         return *font;
     }
 
     double measureGlyphWidth(const std::wstring& text, const FontState& f) {
-        if (!measureGfx_ || !measureFmt_) return static_cast<double>(text.size()) * f.size;
+        if (!measureGfx_ || !measureFmt_) return static_cast<double>(text.size()) * fontPixels(f.size);
         const auto& font = glyphFont(f);
         auto& widths = advances_[&font];
         if (text.size() == 1) {
@@ -683,8 +726,9 @@ private:
             if (it != widths.end()) return it->second;
         }
         Gdiplus::RectF box{};
-        measureGfx_->MeasureString(text.c_str(), static_cast<INT>(text.size()), &font,
-                                   Gdiplus::PointF(0, 0), measureFmt_.get(), &box);
+        if (text.size() > INT_MAX || measureGfx_->MeasureString(text.c_str(), static_cast<INT>(text.size()), &font,
+                Gdiplus::PointF(0, 0), measureFmt_.get(), &box) != Gdiplus::Ok ||
+            !std::isfinite(box.Width) || box.Width < 0) return 0;
         double width = box.Width;
         if (width < 1 && !text.empty()) width = text[0] == L'\u3000' ? f.size : f.size * 0.35;
         if (text.size() == 1) widths[text[0]] = width;
@@ -699,21 +743,24 @@ private:
         const auto it = bounds.find(text);
         if (it != bounds.end()) return it->second;
         constexpr int pad = 4;
-        const int w = static_cast<int>(std::ceil(measureGlyphWidth(text, f))) + 2 * pad;
-        const int h = f.size * 2 + 2 * pad;
+        int w, h;
+        const double width = measureGlyphWidth(text, f);
+        if (width <= 0 || !bitmapDimensions(width + 2 * pad, 2 * fontPixels(f.size) + 2 * pad, w, h)) return {};
         std::vector<uint32_t> pixels(static_cast<size_t>(w) * h);
         {
             Gdiplus::Bitmap bmp(w, h, w * 4, PixelFormat32bppARGB, reinterpret_cast<BYTE*>(pixels.data()));
+            if (bmp.GetLastStatus() != Gdiplus::Ok) return {};
             Gdiplus::Graphics g(&bmp);
+            if (g.GetLastStatus() != Gdiplus::Ok) return {};
             setupGraphics(g);
             Gdiplus::SolidBrush white(Gdiplus::Color(255, 255, 255, 255));
-            g.DrawString(text.c_str(), -1, &font, Gdiplus::PointF(float(pad), float(pad)),
-                         Gdiplus::StringFormat::GenericTypographic(), &white);
+            if (g.DrawString(text.c_str(), -1, &font, Gdiplus::PointF(float(pad), float(pad)),
+                         Gdiplus::StringFormat::GenericTypographic(), &white) != Gdiplus::Ok) return {};
         }
         int top = h, bottom = 0;
         for (int y = 0; y < h; ++y) {
             for (int x = 0; x < w; ++x) {
-                if ((pixels[y * w + x] >> 24) < 64) continue;
+                if ((pixels[static_cast<size_t>(y) * w + x] >> 24) < 64) continue;
                 top = (std::min)(top, y);
                 bottom = y + 1;
                 break;
@@ -797,7 +844,10 @@ private:
                 const std::string keyHash = md5Hex(entry.key());
                 std::vector<ScriptVM::YokokuCue> cues;
                 for (const auto& c : entry.value()) {
-                    cues.push_back({c.value("t", 0u), utf8ToWide(c.value("zh", std::string()))});
+                    // V2 manifests store the selected translation in the historical
+                    // "zh" field, even in non-Chinese packs. Prefer an explicit locale.
+                    const auto key = c.contains(locale_) ? locale_ : "zh";
+                    cues.push_back({c.value("t", 0u), utf8ToWide(c.value(key, std::string()))});
                 }
                 yokokuSubs_[keyHash] = std::move(cues);
             }
@@ -841,8 +891,7 @@ private:
         auto src = std::make_unique<Gdiplus::Bitmap>(path.c_str());
         if (!src || src->GetLastStatus() != Gdiplus::Ok || !src->GetWidth() || !src->GetHeight()) return nullptr;
         auto cb = std::make_unique<CachedBitmap>();
-        cb->width = static_cast<int>(src->GetWidth());
-        cb->height = static_cast<int>(src->GetHeight());
+        if (!bitmapDimensions(src->GetWidth(), src->GetHeight(), cb->width, cb->height)) return {};
 
         UINT dimCount = src->GetFrameDimensionsCount();
         UINT frameCount = 1;
@@ -876,7 +925,7 @@ private:
         for (UINT f = 0; f < frameCount && f < 8; ++f) {
             if (frameCount > 1 && src->SelectActiveFrame(&dimId, f) != Gdiplus::Ok) return {};
             auto copy = std::make_unique<Gdiplus::Bitmap>(cb->width, cb->height, PixelFormat32bppARGB);
-            if (copy->GetLastStatus() != Gdiplus::Ok) return {};
+            if (!copy || copy->GetLastStatus() != Gdiplus::Ok) return {};
             Gdiplus::Graphics cg(copy.get());
             if (cg.GetLastStatus() != Gdiplus::Ok ||
                 cg.SetCompositingMode(Gdiplus::CompositingModeSourceCopy) != Gdiplus::Ok ||
@@ -915,10 +964,73 @@ private:
         return cb;
     }
 
+    // Key misses by resolved leaf so a different mapping retries immediately.
+    // Bound retries per (hub, leaf) and only mark dirty when a missing image actually recovers.
+    struct ImageMiss {
+        int attempts = 0;
+        ULONGLONG nextRetryAt = 0;
+    };
+    static constexpr int MaxImageAttempts = 3; // initial load + 2 retries
+    std::map<std::pair<bool, std::wstring>, ImageMiss> missingImages_;
+    bool hasRetryableMisses_ = false;
+
+    void retryMissingImages(ULONGLONG now) {
+        bool anyRetryable = false;
+        for (auto it = missingImages_.begin(); it != missingImages_.end();) {
+            if (it->second.attempts >= MaxImageAttempts) {
+                ++it;
+                continue;
+            }
+            if (now < it->second.nextRetryAt) {
+                anyRetryable = true;
+                ++it;
+                continue;
+            }
+            const bool hub = it->first.first;
+            const auto& leaf = it->first.second;
+            auto bitmap = loadBitmapFile(artPath(hub ? L"hub" : L"image", leaf));
+            if (bitmap) {
+                if (hub) hubBitmaps_[leaf] = std::move(bitmap);
+                it = missingImages_.erase(it);
+                dirty_ = true;
+            } else {
+                ++it->second.attempts;
+                it->second.nextRetryAt = now + 250;
+                if (it->second.attempts < MaxImageAttempts) anyRetryable = true;
+                ++it;
+            }
+        }
+        hasRetryableMisses_ = anyRetryable;
+    }
+
+    std::unique_ptr<CachedBitmap> tryImage(bool hub, const std::wstring& leaf) {
+        const auto now = GetTickCount64();
+        const auto key = std::make_pair(hub, leaf);
+        auto it = missingImages_.find(key);
+        if (it != missingImages_.end() &&
+            (it->second.attempts >= MaxImageAttempts || now < it->second.nextRetryAt)) {
+            return {};
+        }
+        auto bitmap = loadBitmapFile(artPath(hub ? L"hub" : L"image", leaf));
+        if (!bitmap) {
+            if (it == missingImages_.end()) {
+                missingImages_.emplace(key, ImageMiss{1, now + 250});
+                hasRetryableMisses_ = true;
+            } else {
+                ++it->second.attempts;
+                it->second.nextRetryAt = now + 250;
+            }
+        } else if (it != missingImages_.end()) {
+            missingImages_.erase(it);
+            dirty_ = true;
+        }
+        return bitmap;
+    }
+
     const CachedBitmap* getHubImage(const std::wstring& filename) {
         auto it = hubBitmaps_.find(filename);
         if (it != hubBitmaps_.end()) return it->second.get();
-        auto cb = loadBitmapFile(artPath(L"hub", filename));
+        auto cb = tryImage(true, filename);
         if (!cb) return nullptr;
         const auto* ptr = cb.get();
         hubBitmaps_[filename] = std::move(cb);
@@ -933,7 +1045,7 @@ private:
         if (rel.empty()) return nullptr;
         const auto pos = rel.find_last_of("/\\");
         const std::string leaf = (pos != std::string::npos) ? rel.substr(pos + 1) : rel;
-        auto cb = loadBitmapFile(artPath(L"image", utf8ToWide(leaf)));
+        auto cb = tryImage(false, utf8ToWide(leaf));
         if (!cb) return nullptr;
         const auto* ptr = cb.get();
         chapterBitmaps_[k] = std::move(cb);
@@ -1085,13 +1197,12 @@ private:
         backlogOpen_ = true;
         audio_.suspend(true);
         backlogItems_.clear();
-        Gdiplus::Graphics g(measureBmp_.get());
-        setupGraphics(g);
+        if (!measureGfx_) throw std::runtime_error("Heroine12 graphics unavailable");
         Gdiplus::Font font(uiFontName(), 16.0f, Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
         float y = 0;
         for (auto& text : vm_.historySnapshot()) {
             Gdiplus::RectF bounds{};
-            g.MeasureString(text.c_str(), -1, &font, backlogLayout(0), &bounds);
+            measureGfx_->MeasureString(text.c_str(), -1, &font, backlogLayout(0), &bounds);
             const float height = std::ceil(bounds.Height);
             backlogItems_.push_back({std::move(text), y, height});
             y += height + 10;
@@ -1184,6 +1295,7 @@ private:
     // Measure exact rendered glyph ink bounds once per (text, size, style) so
     // button labels center cleanly both horizontally and vertically inside any rect.
     Gdiplus::RectF measureButtonInk(const std::wstring& text, const Gdiplus::Font& font) {
+        if (!std::isfinite(font.GetSize()) || font.GetSize() <= 0 || font.GetSize() > MaxFontPixels) return {};
         const int sizeTenths = static_cast<int>(std::lround(font.GetSize() * 10.0f));
         const int style = static_cast<int>(font.GetStyle());
         const auto key = std::make_tuple(text, sizeTenths, style);
@@ -1191,21 +1303,24 @@ private:
         if (it != centeredInkCache_.end()) return it->second;
 
         Gdiplus::RectF box{};
-        if (measureGfx_) {
+        if (!measureGfx_ || text.size() > INT_MAX ||
             measureGfx_->MeasureString(text.c_str(), static_cast<INT>(text.size()), &font, Gdiplus::PointF(0, 0),
-                                       Gdiplus::StringFormat::GenericTypographic(), &box);
-        }
+                Gdiplus::StringFormat::GenericTypographic(), &box) != Gdiplus::Ok ||
+            box.Width < 0 || box.Height < 0) return {};
         constexpr int pad = 6;
-        const int w = (std::max)(8, static_cast<int>(std::ceil(box.Width)) + 2 * pad);
-        const int h = (std::max)(8, static_cast<int>(std::ceil((std::max)(box.Height, font.GetSize() * 1.8f))) + 2 * pad);
+        int w, h;
+        if (!bitmapDimensions(double(box.Width) + 2 * pad,
+                double((std::max)(box.Height, font.GetSize() * 1.8f)) + 2 * pad, w, h)) return {};
         std::vector<uint32_t> pixels(static_cast<size_t>(w) * h, 0);
         {
             Gdiplus::Bitmap bmp(w, h, w * 4, PixelFormat32bppARGB, reinterpret_cast<BYTE*>(pixels.data()));
+            if (bmp.GetLastStatus() != Gdiplus::Ok) return {};
             Gdiplus::Graphics g(&bmp);
+            if (g.GetLastStatus() != Gdiplus::Ok) return {};
             setupGraphics(g);
             Gdiplus::SolidBrush white(Gdiplus::Color(255, 255, 255, 255));
-            g.DrawString(text.c_str(), -1, &font, Gdiplus::PointF(static_cast<float>(pad), static_cast<float>(pad)),
-                         Gdiplus::StringFormat::GenericTypographic(), &white);
+            if (g.DrawString(text.c_str(), -1, &font, Gdiplus::PointF(static_cast<float>(pad), static_cast<float>(pad)),
+                         Gdiplus::StringFormat::GenericTypographic(), &white) != Gdiplus::Ok) return {};
         }
         int minX = w, maxX = -1, minY = h, maxY = -1;
         for (int y = 0; y < h; ++y) {
@@ -1234,7 +1349,8 @@ private:
             drawCenteredButtonText(g, text, smaller, rect, fill, outline, outlinePx);
             return;
         }
-        const float drawX = std::round(rect.X + (rect.Width - ink.Width) * 0.5f - ink.X);
+        // On a half-pixel tie, leave the spare pixel to the right for the outline.
+        const float drawX = std::floor(rect.X + (rect.Width - ink.Width) * 0.5f - ink.X);
         const float drawY = std::round(rect.Y + (rect.Height - ink.Height) * 0.5f - ink.Y);
         drawOutlinedText(g, text, font, drawX, drawY, fill, outline, outlinePx,
                          Gdiplus::StringFormat::GenericTypographic());
@@ -1316,7 +1432,9 @@ private:
 
         auto stage = std::make_unique<Gdiplus::Bitmap>(srcW, srcH, PixelFormat32bppARGB);
         {
+            if (!stage || stage->GetLastStatus() != Gdiplus::Ok) return nullptr;
             Gdiplus::Graphics sg(stage.get());
+            if (sg.GetLastStatus() != Gdiplus::Ok) return nullptr;
             sg.SetCompositingMode(Gdiplus::CompositingModeSourceCopy);
             sg.DrawImage(bg->frameAt(0), Gdiplus::Rect(0, 0, srcW, srcH),
                          srcX, 0, srcW, srcH, Gdiplus::UnitPixel);
@@ -1326,7 +1444,9 @@ private:
 
         auto out = std::make_unique<Gdiplus::Bitmap>(Width, Height, PixelFormat32bppARGB);
         {
+            if (!out || out->GetLastStatus() != Gdiplus::Ok) return nullptr;
             Gdiplus::Graphics og(out.get());
+            if (og.GetLastStatus() != Gdiplus::Ok) return nullptr;
             og.SetCompositingMode(Gdiplus::CompositingModeSourceCopy);
             og.SetInterpolationMode(Gdiplus::InterpolationModeHighQualityBicubic);
             og.SetPixelOffsetMode(Gdiplus::PixelOffsetModeHalf);
@@ -1335,6 +1455,30 @@ private:
         }
         titleBackdrop_ = std::move(out);
         return titleBackdrop_.get();
+    }
+
+    Gdiplus::Bitmap* ensureClockBackdrop() {
+        if (clockBackdrop_) return clockBackdrop_.get();
+        const auto* bg = getHubImage(L"bg_body02.jpg");
+        const auto* logo = getHubImage(L"img_logo03.png");
+        const auto* clk = getHubImage(L"bg_db63b7e51abcf05f33deaad6a6440acd.jpg");
+        if (!bg || !bg->frameAt(0) || !logo || !logo->frameAt(0) || !clk || !clk->frameAt(0)) return nullptr;
+
+        auto out = std::make_unique<Gdiplus::Bitmap>(Width, Height, PixelFormat32bppARGB);
+        if (!out || out->GetLastStatus() != Gdiplus::Ok) return nullptr;
+        {
+            Gdiplus::Graphics og(out.get());
+            if (og.GetLastStatus() != Gdiplus::Ok) return nullptr;
+            setupGraphics(og);
+            og.Clear(Gdiplus::Color(255, 2, 0, 54));
+            drawCroppedBg(og, L"bg_body02.jpg");
+            const float lh = 60.0f;
+            const float lw = logo->width * (lh / float(logo->height));
+            og.DrawImage(logo->frameAt(0), Gdiplus::RectF((Width - lw) * 0.5f, 4.0f, lw, lh));
+            og.DrawImage(clk->frameAt(0), Gdiplus::RectF(102.0f, 70.0f, 596.0f, 450.0f));
+        }
+        clockBackdrop_ = std::move(out);
+        return clockBackdrop_.get();
     }
 
     // ---- Hub Screens Rendering ----
@@ -1450,8 +1594,8 @@ private:
         }
         storyMaxScroll_ = (std::max)(0.0f, (y + storyScroll_) - 560.0f);
         if (storyScroll_ > storyMaxScroll_) {
+            if (storyScroll_ - storyMaxScroll_ > 0.01f) scrollClamped_ = true;
             storyScroll_ = storyMaxScroll_;
-            scrollClamped_ = true;
         }
         g.Restore(st);
 
@@ -1497,8 +1641,8 @@ private:
         }
         charaMaxScroll_ = (std::max)(0.0f, (y + charaScroll_) - 580.0f);
         if (charaScroll_ > charaMaxScroll_) {
+            if (charaScroll_ - charaMaxScroll_ > 0.01f) scrollClamped_ = true;
             charaScroll_ = charaMaxScroll_;
-            scrollClamped_ = true;
         }
         g.Restore(st);
 
@@ -1513,19 +1657,23 @@ private:
 
     void renderClock(Gdiplus::Graphics& g) {
         g.Clear(Gdiplus::Color(255, 2, 0, 54));
-        drawCroppedBg(g, L"bg_body02.jpg");
-
-        // Authentic clock.html top logo!
-        if (const auto* logo = getHubImage(L"img_logo03.png")) {
-            const float lh = 60.0f;
-            const float lw = logo->width * (lh / float(logo->height));
-            g.DrawImage(logo->frameAt(0), Gdiplus::RectF((Width - lw) * 0.5f, 4.0f, lw, lh));
-        }
-
-        // Authentic Zodiac Clock stone dial (exact 1102:832 ratio, ZERO overlaid number badges or neon circles!)
         constexpr float cx = 102.0f, cy = 70.0f, cw = 596.0f, ch = 450.0f;
-        if (const auto* clk = getHubImage(L"bg_db63b7e51abcf05f33deaad6a6440acd.jpg")) {
-            g.DrawImage(clk->frameAt(0), Gdiplus::RectF(cx, cy, cw, ch));
+        if (auto* backdrop = ensureClockBackdrop()) {
+            g.DrawImage(backdrop, Gdiplus::Rect(0, 0, Width, Height));
+        } else {
+            drawCroppedBg(g, L"bg_body02.jpg");
+
+            // Authentic clock.html top logo!
+            if (const auto* logo = getHubImage(L"img_logo03.png")) {
+                const float lh = 60.0f;
+                const float lw = logo->width * (lh / float(logo->height));
+                g.DrawImage(logo->frameAt(0), Gdiplus::RectF((Width - lw) * 0.5f, 4.0f, lw, lh));
+            }
+
+            // Authentic Zodiac Clock stone dial (exact 1102:832 ratio, ZERO overlaid number badges or neon circles!)
+            if (const auto* clk = getHubImage(L"bg_db63b7e51abcf05f33deaad6a6440acd.jpg")) {
+                g.DrawImage(clk->frameAt(0), Gdiplus::RectF(cx, cy, cw, ch));
+            }
         }
 
         // Exact main.js 300ms fade-in / 100ms fade-out luminous stone carving glow on selected palace!
@@ -1544,14 +1692,7 @@ private:
 
         if (clockSel_ >= 0 && static_cast<size_t>(clockSel_) < palaces_.size()) {
             const auto& p = palaces_[static_cast<size_t>(clockSel_)];
-            Gdiplus::Font fMain(uiFontName(), 17.5f, Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
-            Gdiplus::Font fSub(uiFontName(), 13.5f, Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-
-            drawOutlinedText(g, p.heading, fMain, cx + 16.0f, 535.0f,
-                             Gdiplus::Color(255, 252, 232, 152), Gdiplus::Color(220, 0, 0, 0), 1);
-
-            drawOutlinedText(g, p.subtitle, fSub, cx + 16.0f, 561.0f,
-                             Gdiplus::Color(245, 236, 238, 248), Gdiplus::Color(220, 0, 0, 0), 1);
+            Gdiplus::Font fStatus(uiFontName(), 13.5f, Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
 
             Gdiplus::StringFormat right;
             right.SetAlignment(Gdiplus::StringAlignmentFar);
@@ -1562,7 +1703,43 @@ private:
             wchar_t prog[32];
             swprintf_s(prog, L"%zu / 13", cleared_.size());
             status += prog;
-            drawOutlinedText(g, status, fSub, cx + cw - 16.0f, 537.0f,
+
+            Gdiplus::RectF statusBox{};
+            g.MeasureString(status.c_str(), -1, &fStatus, Gdiplus::PointF(0, 0), &statusBox);
+            const float innerW = cw - 32.0f;
+            const float headingMaxW = (std::max)(120.0f, innerW - (statusBox.Width + 2.0f) - 14.0f);
+
+            float mainSize = 17.5f;
+            while (mainSize > 11.0f) {
+                Gdiplus::Font probe(uiFontName(), mainSize, Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
+                Gdiplus::RectF box{};
+                if (g.MeasureString(p.heading.c_str(), -1, &probe, Gdiplus::PointF(0, 0), &box) == Gdiplus::Ok &&
+                    box.Width + 2.0f <= headingMaxW) {
+                    break;
+                }
+                mainSize -= 0.5f;
+            }
+            float subSize = 13.5f;
+            while (subSize > 10.5f) {
+                Gdiplus::Font probe(uiFontName(), subSize, Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+                Gdiplus::RectF box{};
+                if (g.MeasureString(p.subtitle.c_str(), -1, &probe, Gdiplus::PointF(0, 0), &box) == Gdiplus::Ok &&
+                    box.Width + 2.0f <= innerW) {
+                    break;
+                }
+                subSize -= 0.5f;
+            }
+
+            Gdiplus::Font fMain(uiFontName(), mainSize, Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
+            Gdiplus::Font fSub(uiFontName(), subSize, Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+
+            drawOutlinedText(g, p.heading, fMain, cx + 16.0f, 535.0f + (17.5f - mainSize) * 0.5f,
+                             Gdiplus::Color(255, 252, 232, 152), Gdiplus::Color(220, 0, 0, 0), 1);
+
+            drawOutlinedText(g, p.subtitle, fSub, cx + 16.0f, 561.0f + (13.5f - subSize) * 0.5f,
+                             Gdiplus::Color(245, 236, 238, 248), Gdiplus::Color(220, 0, 0, 0), 1);
+
+            drawOutlinedText(g, status, fStatus, cx + cw - 16.0f, 537.0f,
                              cleared ? Gdiplus::Color(255, 246, 214, 120) : Gdiplus::Color(220, 186, 206, 238),
                              Gdiplus::Color(220, 0, 0, 0), 1, &right);
         }
@@ -1718,7 +1895,7 @@ private:
             if (!hideInk_)
 #endif
             for (const auto& seg : m.segments) {
-                const float y = static_cast<float>(seg.y + m.textOffsetY);
+                const float y = static_cast<float>(seg.y);
                 // GridFit can floor a fractional origin. Match the integer
                 // origin of the cached raster for automatically centered ink.
                 const auto origin = [&](float shift) {
@@ -1730,7 +1907,8 @@ private:
                     auto ruby = seg.font;
                     ruby.size = ruby.rubySize;
                     const float rx = static_cast<float>(seg.x + (seg.width - seg.rubyWidth) * 0.5);
-                    const float ry = origin(rubyTop(seg.font));
+                    const float ry = origin(rubyTop(seg.font)) +
+                        (((locale_ == "rus" || locale_ == "eng") && m.dialogueFrame && !m.anchored && seg.y > m.segments.front().y) ? 2.0f : 0.0f);
                     drawRun(seg.ruby, ruby, rx, ry);
                 }
             }
@@ -1776,7 +1954,7 @@ private:
             const bool onBlankLine = m.anchored && m.curX == m.marginL &&
                                      last.y < m.curY + m.activeLineSpacing();
             const float lineY = static_cast<float>(
-                m.y + (onBlankLine ? (m.curY + m.activeLineSpacing()) : last.y) + m.textOffsetY);
+                m.y + (onBlankLine ? (m.curY + m.activeLineSpacing()) : last.y));
             const float originY = lineY + (m.dialogueFrame && !m.anchored
                 ? std::round(baseTop(last.font)) : baseTop(last.font));
             const auto [tTop, tBottom] = measureInk(inkSample(), last.font);
@@ -1812,7 +1990,9 @@ private:
         subtitleText_ = text;
         subtitleLines_.clear();
         subtitleFont_.bold = true;
-        constexpr double maxWidth = 732.0;
+        const bool western = locale_ == "eng" || locale_ == "rus";
+        const bool wordWrap = western || locale_ == "kor";
+        const double maxWidth = western ? Width - 48.0 : 732.0;
         std::vector<TextCell> cells;
         cells.reserve(text.size());
         size_t newlines = 0;
@@ -1829,13 +2009,20 @@ private:
             for (auto& cell : cells)
                 if (cell.ch != L"\n") cell.width = measureGlyphWidth(cell.ch, subtitleFont_);
             auto rows = wrapRows(cells, maxWidth, 0, 0, true);
+            if (rows.empty()) break;
             if (rows.size() > 2 && size > 14 && newlines < 2) continue;
+            if (western && size > 14 && !newlines && rows.size() > 1 &&
+                std::any_of(rows.begin() + 1, rows.end(), [&](const TextRow& row) {
+                    return row.begin > 0 && cells[row.begin - 1].ch != L" ";
+                })) continue;
             if (rows.size() == 2 && !newlines) {
                 const double total = rows[0].width + rows[1].width;
                 double best = 1e9, x = 0;
                 for (size_t i = 1; i < cells.size(); ++i) {
                     x += cells[i - 1].width;
                     const wchar_t l = cells[i - 1].ch.back(), r = cells[i].ch.front();
+                    // Keep quoted words, contractions and hyphenated names intact.
+                    if (wordWrap && l != L' ') continue;
                     if (x > maxWidth || total - x > maxWidth || !legalBreak(l, r) ||
                         (l < 128 && r < 128 && std::isalnum(l) && std::isalnum(r))) continue;
                     const double score = std::abs(total - 2 * x) -
@@ -1852,7 +2039,8 @@ private:
             for (const auto& row : rows) {
                 auto& line = subtitleLines_.emplace_back();
                 for (size_t i = row.begin; i < row.end; ++i) line += cells[i].ch;
-                if (measureGlyphWidth(line, subtitleFont_) > maxWidth) fits = false;
+                // The 2 px outline and offset shadow extend beyond the advance.
+                if (measureGlyphWidth(line, subtitleFont_) + (western ? 8.0 : 0.0) > maxWidth) fits = false;
             }
             if (fits) break;
         }
@@ -1875,27 +2063,28 @@ private:
         }
     }
 
-    bool hasAnimatedLayerSet(const ImageLayerState& base,
+    LayerFrames layerFrames(const ImageLayerState& base,
                              const std::array<ImageLayerState, ScriptVM::NumImages>& imgs,
                              const std::array<MsgLayerState, ScriptVM::NumMsgs>& msgs) {
-        const auto animatedImage = [&](const ImageLayerState& st) {
-            if (!st.visible || st.opacity <= 0.001 || st.storage.empty()) return false;
-            const auto* cb = getChapterImage(st.storage);
-            return cb && cb->frames.size() > 1;
-        };
-        if (animatedImage(base)) return true;
-        for (int i = 0; i < ScriptVM::NumImages; ++i) {
-            if (hideUi_ && isHiddenUiImageLayer(imgs[i])) continue;
-            if (animatedImage(imgs[i])) return true;
-        }
-        if (!hideUi_) {
-            for (const auto& m : msgs) {
-                if (!m.visible || !m.frameImage || m.frameStorage.empty() || m.opacity <= 0.001) continue;
-                const auto* cb = getChapterImage(m.frameStorage);
-                if (cb && cb->frames.size() > 1) return true;
+        LayerFrames frames{};
+        // Zero denotes absent, so recovery from a missing image also triggers a redraw.
+        const auto sample = [&](size_t slot, const std::string& storage) {
+            if (!storage.empty()) {
+                if (const auto* cb = getChapterImage(storage)) frames[slot] = 1 + cb->frameIndex(elapsedMs_);
             }
+        };
+        if (base.visible && base.opacity > 0.001) sample(0, base.storage);
+        for (size_t i = 0; i < imgs.size(); ++i) {
+            const auto& img = imgs[i];
+            if (img.visible && img.opacity > 0.001 && !(hideUi_ && isHiddenUiImageLayer(img)))
+                sample(1 + i, img.storage);
         }
-        return false;
+        if (!hideUi_) for (size_t i = 0; i < msgs.size(); ++i) {
+            const auto& m = msgs[i];
+            if (m.visible && m.frameImage && m.opacity > 0.001)
+                sample(1 + imgs.size() + i, m.frameStorage);
+        }
+        return frames;
     }
 
     Gdiplus::Bitmap* currentWaitGlyphBitmap() {
@@ -1914,6 +2103,7 @@ private:
         size_t clearedCount = 0;
         uint64_t vmRev = 0;
         unsigned animTime = 0;
+        LayerFrames fore{}, from{};
         bool hideUi = false;
         bool pauseOpen = false;
         bool pauseConfirm = false;
@@ -1933,6 +2123,7 @@ private:
                    confirmYes == o.confirmYes && backlogOpen == o.backlogOpen &&
                    autoPlay == o.autoPlay && fastForward == o.fastForward &&
                    canSkipWait == o.canSkipWait && hideInk == o.hideInk &&
+                   fore == o.fore && from == o.from &&
                    waitGlyphBmp == o.waitGlyphBmp && yokokuSub == o.yokokuSub;
         }
         bool operator!=(const FrameSignature& o) const { return !(*this == o); }
@@ -1988,16 +2179,17 @@ private:
             if (!hideUi_) sig.yokokuSub = vm_.currentYokokuSubtitle();
             const auto* btns = vm_.activeButtons();
             const bool bobbing = !hideUi_ && !vm_.trans().active && btns && btns->size() > 1;
-            const bool animatedImgs = hasAnimatedLayerSet(vm_.baseFore(), vm_.imgFore(), vm_.msgFore()) ||
-                (vm_.trans().active && hasAnimatedLayerSet(vm_.trans().fromBase, vm_.trans().fromImages, vm_.trans().fromMsgs));
-            if (bobbing || animatedImgs) sig.animTime = elapsedMs_;
+            sig.fore = layerFrames(vm_.baseFore(), vm_.imgFore(), vm_.msgFore());
+            const auto& tr = vm_.trans();
+            if (tr.active) sig.from = layerFrames(tr.fromBase, tr.fromImages, tr.fromMsgs);
+            if (bobbing) sig.animTime = elapsedMs_;
             break;
         }
         }
         return sig;
     }
 
-    void renderChapter(Gdiplus::Graphics& g) {
+    void renderChapter(Gdiplus::Graphics& g, const FrameSignature& snapshot) {
         g.Clear(Gdiplus::Color(255, 0, 0, 0));
         const auto& tr = vm_.trans();
         const auto& qk = vm_.quake();
@@ -2014,18 +2206,20 @@ private:
             const bool curHideInk = false;
 #endif
             if (transFromGen_ != tr.generation || transFromHideUi_ != hideUi_ ||
-                transFromHideInk_ != curHideInk || transFromAnimated_) {
+                transFromHideInk_ != curHideInk || transFromFrames_ != snapshot.from) {
                 Gdiplus::Graphics gf(transFromBuf_.get());
+                if (gf.GetLastStatus() != Gdiplus::Ok) throw std::runtime_error("Heroine12 graphics creation failed");
                 setupGraphics(gf);
                 gf.Clear(Gdiplus::Color(255, 0, 0, 0));
                 renderLayerSet(gf, tr.fromBase, tr.fromImages, tr.fromMsgs, false);
                 transFromGen_ = tr.generation;
                 transFromHideUi_ = hideUi_;
                 transFromHideInk_ = curHideInk;
-                transFromAnimated_ = hasAnimatedLayerSet(tr.fromBase, tr.fromImages, tr.fromMsgs);
+                transFromFrames_ = snapshot.from;
             }
             {
                 Gdiplus::Graphics gt(transToBuf_.get());
+                if (gt.GetLastStatus() != Gdiplus::Ok) throw std::runtime_error("Heroine12 graphics creation failed");
                 setupGraphics(gt);
                 gt.Clear(Gdiplus::Color(255, 0, 0, 0));
                 renderLayerSet(gt, vm_.baseFore(), vm_.imgFore(), vm_.msgFore(), false);
@@ -2074,7 +2268,7 @@ private:
             }
         } else {
             transFromGen_ = 0;
-            transFromAnimated_ = false;
+            transFromFrames_ = {};
             renderLayerSet(g, vm_.baseFore(), vm_.imgFore(), vm_.msgFore(), true);
         }
 
@@ -2092,8 +2286,7 @@ private:
                                    fastForwardActive_ ? Gdiplus::Color(255, 255, 218, 120) : Gdiplus::Color(255, 224, 242, 255),
                                    Gdiplus::Color(200, 0, 0, 0), 1);
         }
-        const auto ySub = vm_.currentYokokuSubtitle();
-        renderedYokokuSub_ = ySub;
+        const auto& ySub = snapshot.yokokuSub;
         if (!ySub.empty()) drawSubtitle(g, ySub);
 
         if (backlogOpen_) renderBacklog(g);
@@ -2212,16 +2405,15 @@ private:
     std::map<std::tuple<std::wstring, int, int>, Gdiplus::RectF> centeredInkCache_;
 #ifdef HEROINE12_VM_AUDIT
     bool hideInk_ = false;
-#endif
     size_t uploadCount_ = 0;
+#endif
     bool dirty_ = true;
     bool scrollClamped_ = false;
-    std::wstring renderedYokokuSub_;
     FrameSignature lastDrawn_{};
     uint64_t transFromGen_ = 0;
     bool transFromHideUi_ = false;
     bool transFromHideInk_ = false;
-    bool transFromAnimated_ = false;
+    LayerFrames transFromFrames_{};
     std::wstring subtitleText_;
     std::vector<std::wstring> subtitleLines_;
     FontState subtitleFont_;
@@ -2248,6 +2440,7 @@ private:
     std::unique_ptr<Gdiplus::Graphics> measureGfx_;
     std::unique_ptr<Gdiplus::StringFormat> measureFmt_;
     std::unique_ptr<Gdiplus::Bitmap> titleBackdrop_;
+    std::unique_ptr<Gdiplus::Bitmap> clockBackdrop_;
 
     std::unordered_map<std::wstring, std::unique_ptr<CachedBitmap>> hubBitmaps_;
     std::unordered_map<std::string, std::unique_ptr<CachedBitmap>> chapterBitmaps_;
@@ -2278,6 +2471,7 @@ private:
     bool autoPlay_ = false;
     bool fastForwardActive_ = false;
     unsigned elapsedMs_ = 0;
+    double elapsedAccum_ = 0.0;
 
     AudioMixer audio_;
     ScriptVM vm_;

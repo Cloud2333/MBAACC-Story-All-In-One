@@ -1,0 +1,202 @@
+{
+  "cues": [
+    {
+      "start_ms": 3085,
+      "end_ms": 4110,
+      "speaker": "arc",
+      "kor": "야호!"
+    },
+    {
+      "start_ms": 4190,
+      "end_ms": 5145,
+      "speaker": "arc",
+      "kor": "불렀어?"
+    },
+    {
+      "start_ms": 5225,
+      "end_ms": 5840,
+      "speaker": "arc",
+      "kor": "무슨 일이야?"
+    },
+    {
+      "start_ms": 5920,
+      "end_ms": 8375,
+      "speaker": "sion",
+      "kor": "불러내서 죄송합니다."
+    },
+    {
+      "start_ms": 8540,
+      "end_ms": 9520,
+      "speaker": "sion",
+      "kor": "사실 사츠키가..."
+    },
+    {
+      "start_ms": 9560,
+      "end_ms": 12880,
+      "speaker": "satsuki",
+      "kor": "저기, 저, 지금 당장 수영장에 가고 싶어요!"
+    },
+    {
+      "start_ms": 12950,
+      "end_ms": 13700,
+      "speaker": "arc",
+      "kor": "오!"
+    },
+    {
+      "start_ms": 13780,
+      "end_ms": 14860,
+      "speaker": "arc",
+      "kor": "좋아, 좋아~!"
+    },
+    {
+      "start_ms": 14860,
+      "end_ms": 15910,
+      "speaker": "arc",
+      "kor": "가자, 가자~!"
+    },
+    {
+      "start_ms": 15990,
+      "end_ms": 18770,
+      "speaker": "satsuki",
+      "kor": "앗, 자, 잠깐만요...!"
+    },
+    {
+      "start_ms": 16130,
+      "end_ms": 21020,
+      "speaker": "arc",
+      "kor": "자자, 괜찮잖아! 수영장, 수영장! 렛츠 고!"
+    },
+    {
+      "start_ms": 19750,
+      "end_ms": 23920,
+      "speaker": "satsuki",
+      "kor": "아파파파파! 아, 으악, 아, 안 돼요!"
+    },
+    {
+      "start_ms": 24000,
+      "end_ms": 25940,
+      "speaker": "satsuki",
+      "kor": "스톱, 알퀘이드 씨!"
+    },
+    {
+      "start_ms": 26495,
+      "end_ms": 28590,
+      "speaker": "satsuki",
+      "kor": "소, 손이 떨어지겠어요~!"
+    },
+    {
+      "start_ms": 28725,
+      "end_ms": 31340,
+      "speaker": "arc",
+      "kor": "응? 갈 거 아니었어, 수영장?"
+    },
+    {
+      "start_ms": 31420,
+      "end_ms": 34820,
+      "speaker": "satsuki",
+      "kor": "저기, 그게, 낮에는 해님이..."
+    },
+    {
+      "start_ms": 34910,
+      "end_ms": 40330,
+      "speaker": "arc",
+      "kor": "응! 쾌청, 쾌청! 갑작스런 비구름도 없으니 완전 괜찮네!"
+    },
+    {
+      "start_ms": 40330,
+      "end_ms": 43240,
+      "speaker": "satsuki",
+      "kor": "으아앙! 저는 안 괜찮아요~!"
+    },
+    {
+      "start_ms": 43320,
+      "end_ms": 45280,
+      "speaker": "arc",
+      "kor": "어? 너무 눈부셔?"
+    },
+    {
+      "start_ms": 45360,
+      "end_ms": 49650,
+      "speaker": "arc",
+      "kor": "이상하네, 이 정도면 보통 맨눈으로 못 보나?"
+    },
+    {
+      "start_ms": 49720,
+      "end_ms": 52265,
+      "speaker": "satsuki",
+      "kor": "그건 인간도 당연히 못 해요!"
+    },
+    {
+      "start_ms": 52425,
+      "end_ms": 57350,
+      "speaker": "ries",
+      "kor": "시온, 얜 너무 특별해서 참고 안 되지 않아?"
+    },
+    {
+      "start_ms": 52970,
+      "end_ms": 60040,
+      "speaker": "arc",
+      "kor": "자, 그럼 가자! 어서 어서, 수영장, 수영장! 렛츠 고!"
+    },
+    {
+      "start_ms": 55005,
+      "end_ms": 60100,
+      "speaker": "satsuki",
+      "kor": "앗, 잠깐, 싫어……! 아야야야야!"
+    },
+    {
+      "start_ms": 58600,
+      "end_ms": 59893,
+      "speaker": "sion",
+      "kor": "그런 것 같네요."
+    },
+    {
+      "start_ms": 60440,
+      "end_ms": 63255,
+      "speaker": "sion",
+      "kor": "그녀만의 특별한 기술이 있나 싶었습니다만,"
+    },
+    {
+      "start_ms": 63560,
+      "end_ms": 65520,
+      "speaker": "sion",
+      "kor": "저건 그냥 타고난 엉뚱함일 뿐이군요."
+    },
+    {
+      "start_ms": 66060,
+      "end_ms": 67180,
+      "speaker": "sion",
+      "kor": "어쩔 수 없네요."
+    },
+    {
+      "start_ms": 67260,
+      "end_ms": 70170,
+      "speaker": "sion",
+      "kor": "내키진 않지만, 다음 방안을 시도해 보죠."
+    },
+    {
+      "start_ms": 70385,
+      "end_ms": 71520,
+      "speaker": "ries",
+      "kor": "그게 뭔데?"
+    },
+    {
+      "start_ms": 71600,
+      "end_ms": 72915,
+      "speaker": "sion",
+      "kor": "한 명 더,"
+    },
+    {
+      "start_ms": 72995,
+      "end_ms": 75500,
+      "speaker": "sion",
+      "kor": "저런 상식 밖의 인물이 짚이는 데가 있습니다."
+    },
+    {
+      "start_ms": 75930,
+      "end_ms": 78340,
+      "speaker": "sion",
+      "kor": "직접 가 보는 편이 빠르겠군요."
+    }
+  ]
+}

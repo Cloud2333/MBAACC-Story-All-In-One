@@ -12,25 +12,15 @@ int& hostPosX() { return displayGlobal(kHostPosX); }
 int& hostPosY() { return displayGlobal(kHostPosY); }
 
 struct DisplayState {
-    bool borderless = false;
+    std::atomic<bool> borderless{false};
     bool lastFullscreenBorderless = false;
     bool targetBorderless = false;
-    bool pendingBorderless = false;
-    volatile LONG hasPendingBorderless = 0;
+    std::atomic<int> pendingBorderless{-1}; // -1 = none, 0 = disabled, 1 = enabled
     int savedWindowPosX = 0, savedWindowPosY = 0;
     bool hasSavedWindowPos = false;
     bool restoreSavedPosPending = false;
     LONG savedExStyle = 0;
     bool savedExStyleValid = false;
-
-    void reset() noexcept {
-        borderless = lastFullscreenBorderless = targetBorderless = pendingBorderless = false;
-        InterlockedExchange(&hasPendingBorderless, 0);
-        savedWindowPosX = savedWindowPosY = 0;
-        hasSavedWindowPos = restoreSavedPosPending = false;
-        savedExStyle = 0;
-        savedExStyleValid = false;
-    }
 } g_display;
 
 DWORD originalFillD3dParams = 0, liveBackBufferResume = 0, altEnterResume = 0;
@@ -43,24 +33,26 @@ thread_local int g_threadCursorState = -1;
 void setThreadCursorVisible(bool visible, bool force = true) noexcept {
     const int target = visible ? 1 : 0;
     if (!force && g_threadCursorState == target) return;
+    bool reached = false;
     for (int i = 0; i < 32; ++i) {
         const int count = ShowCursor(visible);
-        if (count == (visible ? 0 : -1)) break;
+        if (count == (visible ? 0 : -1)) { reached = true; break; }
         if ((count >= 0) == visible) {
             ShowCursor(!visible);
+            reached = true;
             break;
         }
     }
-    g_threadCursorState = target;
+    g_threadCursorState = reached ? target : -1;
 }
 
 int currentDisplayMode() {
-    return !hostWindowed() ? 0 : (g_display.borderless ? 2 : 1);
+    return !hostWindowed() ? 0 : (g_display.borderless.load(std::memory_order_acquire) ? 2 : 1);
 }
 
 void restoreWindowPosition() {
-    hostPosX() = (std::max)(0, g_display.savedWindowPosX);
-    hostPosY() = (std::max)(0, g_display.savedWindowPosY);
+    hostPosX() = g_display.savedWindowPosX;
+    hostPosY() = g_display.savedWindowPosY;
 }
 
 int __cdecl loadAppIniHook() {
@@ -69,19 +61,20 @@ int __cdecl loadAppIniHook() {
     g_display.savedWindowPosY = hostPosY();
     g_display.hasSavedWindowPos = true;
     wchar_t path[MAX_PATH];
-    g_display.borderless = appendPath(path, gameDirectory, L"System\\_App.ini")
+    const bool borderless = appendPath(path, gameDirectory, L"System\\_App.ini")
         && GetPrivateProfileIntW(L"System", L"Borderless", 0, path) != 0;
-    if (g_display.borderless) hostWindowed() = 1;
-    g_display.lastFullscreenBorderless = g_display.targetBorderless =
-        g_display.pendingBorderless = g_display.borderless;
-    InterlockedExchange(&g_display.hasPendingBorderless, 0);
+    g_display.borderless.store(borderless, std::memory_order_release);
+    if (borderless) hostWindowed() = 1;
+    g_display.lastFullscreenBorderless = g_display.targetBorderless = borderless;
+    g_display.pendingBorderless.store(-1, std::memory_order_release);
     return result;
 }
 
 int __cdecl saveAppIniHook() {
-    if (!hostWindowed()) g_display.borderless = false;
+    if (!hostWindowed()) g_display.borderless.store(false, std::memory_order_release);
+    const bool isBorderless = g_display.borderless.load(std::memory_order_acquire);
     const int x = hostPosX(), y = hostPosY();
-    const bool swapPosition = g_display.borderless && g_display.hasSavedWindowPos;
+    const bool swapPosition = isBorderless && g_display.hasSavedWindowPos;
     if (swapPosition) restoreWindowPosition();
     const int result = reinterpret_cast<int(__cdecl*)()>(gameImage + kSaveAppIni)();
     if (swapPosition) {
@@ -91,7 +84,7 @@ int __cdecl saveAppIniHook() {
     wchar_t path[MAX_PATH];
     if (appendPath(path, gameDirectory, L"System\\_App.ini")) {
         if (i18n::active()->catalog) i18n::saveLanguageIni();
-        WritePrivateProfileStringW(L"System", L"Borderless", g_display.borderless ? L" 1" : L" 0", path);
+        WritePrivateProfileStringW(L"System", L"Borderless", isBorderless ? L" 1" : L" 0", path);
     }
     return result;
 }
@@ -117,7 +110,7 @@ struct D3dInitParams {
 };
 
 void __cdecl adjustD3dParams(D3dInitParams* out) {
-    if (!g_display.borderless || !hostWindowed()) return;
+    if (!g_display.borderless.load(std::memory_order_acquire) || !hostWindowed()) return;
     const RECT rc = displayMonitor(out->hwnd);
     out->windowed = 1;
     out->width = rc.right - rc.left;
@@ -177,8 +170,7 @@ int __fastcall readScreenCfgHook(void* opts, void*, int* res, int* cur, int* sel
 }
 
 void queueBorderless(bool enabled) {
-    g_display.pendingBorderless = enabled;
-    InterlockedExchange(&g_display.hasPendingBorderless, 1);
+    g_display.pendingBorderless.store(enabled ? 1 : 0, std::memory_order_release);
 }
 
 int __fastcall confirmScreenCfgHook(void* opts, void*, int* res, int* cur, int* sel) {
@@ -191,8 +183,9 @@ int __fastcall confirmScreenCfgHook(void* opts, void*, int* res, int* cur, int* 
 }
 
 void __stdcall resolveLiveBackBufferSize(int windowed, int* width, int* height) {
-    const bool pending = InterlockedExchange(&g_display.hasPendingBorderless, 0) != 0;
-    g_display.targetBorderless = windowed && (pending ? g_display.pendingBorderless : g_display.borderless);
+    const int pending = g_display.pendingBorderless.exchange(-1, std::memory_order_acq_rel);
+    const bool want = pending >= 0 ? (pending != 0) : g_display.borderless.load(std::memory_order_acquire);
+    g_display.targetBorderless = windowed && want;
     if (g_display.targetBorderless) {
         HWND hwnd = displayGlobal<HWND>(kHostHwnd);
         const RECT rc = displayMonitor(hwnd ? hwnd : displayGlobal<HWND>(kHostMainHwnd));
@@ -246,23 +239,25 @@ __declspec(naked) void altEnterHook() {
 
 BOOL __fastcall onModeChangedHook(HWND* window, int windowed) {
     const bool wasWindowed = hostWindowed() != 0;
-    const bool wasBorderless = g_display.borderless;
+    const bool wasBorderless = g_display.borderless.load(std::memory_order_acquire);
     RECT rc{};
-    if (wasWindowed && !wasBorderless && window && *window && GetWindowRect(*window, &rc)) {
+    if (wasWindowed && !wasBorderless && window && *window && !IsIconic(*window) &&
+        GetWindowRect(*window, &rc)) {
         g_display.savedWindowPosX = rc.left;
         g_display.savedWindowPosY = rc.top;
         g_display.hasSavedWindowPos = true;
     }
-    g_display.borderless = windowed && g_display.targetBorderless;
-    if (g_display.borderless || !windowed) g_display.lastFullscreenBorderless = g_display.borderless;
+    const bool nowBorderless = windowed && g_display.targetBorderless;
+    g_display.borderless.store(nowBorderless, std::memory_order_release);
+    if (nowBorderless || !windowed) g_display.lastFullscreenBorderless = nowBorderless;
     g_display.restoreSavedPosPending =
-        windowed && !g_display.borderless && (wasBorderless || !wasWindowed) && g_display.hasSavedWindowPos;
+        windowed && !nowBorderless && (wasBorderless || !wasWindowed) && g_display.hasSavedWindowPos;
     return reinterpret_cast<BOOL(__fastcall*)(HWND*, int)>(gameImage + kOnModeChanged)(window, windowed);
 }
 
 void __fastcall applyWindowStyleHook(HWND* window, void*) {
     HWND hwnd = window ? *window : nullptr;
-    if (hostWindowed() && g_display.borderless && hwnd) {
+    if (hostWindowed() && g_display.borderless.load(std::memory_order_acquire) && hwnd) {
         const RECT rc = displayMonitor(hwnd);
         if (!g_display.savedExStyleValid) {
             g_display.savedExStyle = GetWindowLongA(hwnd, GWL_EXSTYLE);
@@ -283,7 +278,7 @@ void __fastcall applyWindowStyleHook(HWND* window, void*) {
         SetWindowLongA(hwnd, GWL_EXSTYLE, g_display.savedExStyle);
         g_display.savedExStyleValid = false;
     }
-    if (hostWindowed() && g_display.restoreSavedPosPending && g_display.hasSavedWindowPos) {
+    if (hostWindowed() && g_display.restoreSavedPosPending) {
         restoreWindowPosition();
         g_display.restoreSavedPosPending = false;
     }

@@ -1,0 +1,178 @@
+{
+  "cues": [
+    {
+      "start_ms": 9850,
+      "end_ms": 13815,
+      "speaker": "sion",
+      "kor": "이, 이거 또 엄청나게 호화롭군요."
+    },
+    {
+      "start_ms": 13905,
+      "end_ms": 16695,
+      "speaker": "ries",
+      "kor": "마치 바벨탑 안에 들어온 것 같군."
+    },
+    {
+      "start_ms": 17020,
+      "end_ms": 20920,
+      "speaker": "ries",
+      "kor": "어둠 속에서 하늘로 이어지는 나선 계단 같아."
+    },
+    {
+      "start_ms": 21025,
+      "end_ms": 22810,
+      "speaker": "satsuki",
+      "kor": "으, 응..."
+    },
+    {
+      "start_ms": 23170,
+      "end_ms": 26135,
+      "speaker": "satsuki",
+      "kor": "그나저나 이 음악은 뭘까?"
+    },
+    {
+      "start_ms": 26215,
+      "end_ms": 30565,
+      "speaker": "sion",
+      "kor": "모르겠습니다. 이런 설정은 전혀 기억에 없는데."
+    },
+    {
+      "start_ms": 30645,
+      "end_ms": 35160,
+      "speaker": "akiha",
+      "kor": "최신 기술과 소재로 만든 유적이라고 해야 할까요."
+    },
+    {
+      "start_ms": 35575,
+      "end_ms": 37900,
+      "speaker": "akiha",
+      "kor": "그나저나 분위기에 영 안 어울리는 음악이네요."
+    },
+    {
+      "start_ms": 38095,
+      "end_ms": 42980,
+      "speaker": "kohaku",
+      "kor": "네, 이 띡띡거리는 음악, 계단을 조금만 헛디뎌도 즉사..."
+    },
+    {
+      "start_ms": 43365,
+      "end_ms": 46905,
+      "speaker": "kohaku",
+      "kor": "뭐 그런 룰이라도 걸려 있으면 재밌겠지요?"
+    },
+    {
+      "start_ms": 49490,
+      "end_ms": 51155,
+      "speaker": "satsuki",
+      "kor": "방금 건"
+    },
+    {
+      "start_ms": 51235,
+      "end_ms": 54070,
+      "speaker": "ries",
+      "kor": "정답이란 뜻인가."
+    },
+    {
+      "start_ms": 55280,
+      "end_ms": 60920,
+      "speaker": "akiha",
+      "kor": "곤란하네. 일이 일인지라 직접 시험해 볼 수도 없고..."
+    },
+    {
+      "start_ms": 61035,
+      "end_ms": 64375,
+      "speaker": "sion",
+      "kor": "벽 전체에 모종의 센서가 설치되어 있는데,"
+    },
+    {
+      "start_ms": 64660,
+      "end_ms": 67640,
+      "speaker": "sion",
+      "kor": "어떤 성질의 것인지까지는 알 수 없습니다."
+    },
+    {
+      "start_ms": 67885,
+      "end_ms": 71750,
+      "speaker": "ries",
+      "kor": "아, 저 눈 모양 무늬가 센서였던 건가."
+    },
+    {
+      "start_ms": 72195,
+      "end_ms": 73995,
+      "speaker": "ries",
+      "kor": "난 또 빔이라도\n나오는 줄."
+    },
+    {
+      "start_ms": 73795,
+      "end_ms": 76700,
+      "speaker": "satsuki",
+      "kor": "그런 무시무시한 상상은 금지!"
+    },
+    {
+      "start_ms": 76780,
+      "end_ms": 81825,
+      "speaker": "satsuki",
+      "kor": "그렇게 길지도\n않은 것 같으니 일단\n얌전히 올라가요!"
+    },
+    {
+      "start_ms": 81905,
+      "end_ms": 85560,
+      "speaker": "akiha",
+      "kor": "어쨌든 보통 사람이 올 곳이 아닌 건 분명하네요."
+    },
+    {
+      "start_ms": 85765,
+      "end_ms": 88790,
+      "speaker": "akiha",
+      "kor": "코하쿠, 넌 밖으로 돌아가 있으렴."
+    },
+    {
+      "start_ms": 89105,
+      "end_ms": 92425,
+      "speaker": "akiha",
+      "kor": "나나 유미즈카 씨는 몰라도, 거친 일엔 서투르잖아?"
+    },
+    {
+      "start_ms": 92425,
+      "end_ms": 93130,
+      "speaker": "kohaku",
+      "kor": "네?"
+    },
+    {
+      "start_ms": 93210,
+      "end_ms": 97140,
+      "speaker": "kohaku",
+      "kor": "아키하 님 혼자 가시는 건 너무 위험하옵니다."
+    },
+    {
+      "start_ms": 97285,
+      "end_ms": 103575,
+      "speaker": "ries",
+      "kor": "아니, 그녀 말이 맞아. 성격이야 어떻든 자네도 연약한 여성이니."
+    },
+    {
+      "start_ms": 103655,
+      "end_ms": 109325,
+      "speaker": "ries",
+      "kor": "위험에 노출시킬 순 없지. 경호원으로서 책임지고 배웅해 주마."
+    },
+    {
+      "start_ms": 109405,
+      "end_ms": 114170,
+      "speaker": "kohaku",
+      "kor": "그러신가요? 그럼 잘 부탁드리겠사옵니다."
+    },
+    {
+      "start_ms": 115920,
+      "end_ms": 120740,
+      "speaker": "akiha",
+      "kor": "내가 눈을 뗐다고 이상한 꿍꿍이 부릴 생각은 마."
+    },
+    {
+      "start_ms": 120740,
+      "end_ms": 126135,
+      "speaker": "kohaku",
+      "kor": "당치도 않사옵니다. 아키하 님께서야말로 부디 몸조심하세요."
+    }
+  ]
+}

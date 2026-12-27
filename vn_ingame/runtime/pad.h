@@ -8,24 +8,6 @@ constexpr unsigned menuInputBit(PadInput input) {
     return input == PadInput::None ? 0 : 1u << (static_cast<unsigned>(input) - 1);
 }
 
-inline unsigned titleMenuHeld(const unsigned char* record) {
-    unsigned held = 0;
-    if (record[1] & 1) held |= menuInputBit(PadInput::Confirm);
-    if (record[2] & 1) held |= menuInputBit(PadInput::Back);
-    const auto direction = record[0] & 0x0F;
-    if (direction == 1 || direction == 4 || direction == 7) held |= menuInputBit(PadInput::Left);
-    if (direction == 3 || direction == 6 || direction == 9) held |= menuInputBit(PadInput::Right);
-    return held;
-}
-
-inline unsigned menuDirectionsHeld(const unsigned char* record) {
-    unsigned held = titleMenuHeld(record);
-    const auto direction = record[0] & 0x0F;
-    if (direction == 7 || direction == 8 || direction == 9) held |= menuInputBit(PadInput::Up);
-    if (direction == 1 || direction == 2 || direction == 3) held |= menuInputBit(PadInput::Down);
-    return held;
-}
-
 // Cardinal pad state that preserves an already-held cardinal direction across
 // adjacent diagonals without introducing perpendicular misfires (e.g. Down ->
 // Down-Right in Pause must keep Down held and never trigger Right to close).
@@ -76,34 +58,6 @@ inline unsigned menuFreshEdges(const unsigned char* record, bool horizontalOnly 
     return edges;
 }
 
-inline PadInput titleMenuPress(unsigned held, unsigned previous) {
-    const unsigned pressed = held & ~previous;
-    if (pressed & menuInputBit(PadInput::Back)) return PadInput::Back;
-    if (pressed & menuInputBit(PadInput::Confirm)) return PadInput::Confirm;
-    constexpr unsigned horizontal = menuInputBit(PadInput::Left) | menuInputBit(PadInput::Right);
-    if ((held & horizontal) == horizontal) return PadInput::None;
-    if (pressed & menuInputBit(PadInput::Left)) return PadInput::Left;
-    if (pressed & menuInputBit(PadInput::Right)) return PadInput::Right;
-    return PadInput::None;
-}
-
-// MBAACC's menu input record uses bit 1 for a new mapped button press and
-// bit 7 on the direction byte for a new direction or the stock menu repeat.
-inline PadInput decodeMenuPad(const unsigned char* record) {
-    if (record[2] & 2) return PadInput::Back;
-    if (record[1] & 2) return PadInput::Confirm;
-    const auto direction = record[0x22];
-    if (direction & 0x80) {
-        switch (direction & 0x0F) {
-        case 8: return PadInput::Up;
-        case 2: return PadInput::Down;
-        case 4: return PadInput::Left;
-        case 6: return PadInput::Right;
-        }
-    }
-    return PadInput::None;
-}
-
 inline bool menuPadHeld(const unsigned char* record) {
     const auto direction = record[0] & 0x0F;
     return ((record[1] | record[2]) & 1) || (direction >= 1 && direction <= 9 && direction != 5);
@@ -128,25 +82,22 @@ public:
 
     PadInput update(unsigned long long now, unsigned held, unsigned freshPadEdges,
                     bool accept, unsigned screenId, MenuPadRepeat repeat = {}) {
-        constexpr unsigned kConfirmBit = menuInputBit(PadInput::Confirm);
-        constexpr unsigned kBackBit = menuInputBit(PadInput::Back);
-        constexpr unsigned kUpBit = menuInputBit(PadInput::Up);
-        constexpr unsigned kDownBit = menuInputBit(PadInput::Down);
-        constexpr unsigned kLeftBit = menuInputBit(PadInput::Left);
-        constexpr unsigned kRightBit = menuInputBit(PadInput::Right);
-        constexpr unsigned kVert = kUpBit | kDownBit;
-        constexpr unsigned kHoriz = kLeftBit | kRightBit;
+        constexpr unsigned kVert = menuInputBit(PadInput::Up) | menuInputBit(PadInput::Down);
+        constexpr unsigned kHoriz = menuInputBit(PadInput::Left) | menuInputBit(PadInput::Right);
         constexpr unsigned kDirs = kVert | kHoriz;
+
+        const auto markReleased = [&](unsigned idx) {
+            hasReleased_[idx] = true;
+            releasedAt_[idx] = now;
+        };
+        const auto inCooldown = [&](unsigned idx, unsigned cooldownMs) {
+            return hasReleased_[idx] && now >= releasedAt_[idx] && now - releasedAt_[idx] < cooldownMs;
+        };
 
         const unsigned released = previousHeld_ & ~held;
         if (released) {
-            for (unsigned i = 0; i < 6; ++i) {
-                const unsigned bit = 1u << i;
-                if (released & bit) {
-                    hasReleased_[i] = true;
-                    releasedAt_[i] = now;
-                }
-            }
+            for (unsigned i = 0; i < 6; ++i)
+                if (released & (1u << i)) markReleased(i);
         }
 
         latched_ &= held;
@@ -160,71 +111,37 @@ public:
             repeatDir_ = PadInput::None;
             return PadInput::None;
         }
-        if (!initialized_) {
-            initialized_ = true;
-            wasAccepted_ = true;
-            screenId_ = screenId;
-        } else if (!wasAccepted_) {
-            latched_ |= held;
-            wasAccepted_ = true;
-            screenId_ = screenId;
-            repeatDir_ = PadInput::None;
-        } else if (screenId != screenId_) {
-            latched_ |= previousHeld_ & held;
-            screenId_ = screenId;
-            repeatDir_ = PadInput::None;
+        if (initialized_) {
+            if (!wasAccepted_) {
+                latched_ |= held;
+                repeatDir_ = PadInput::None;
+            } else if (screenId != screenId_) {
+                latched_ |= previousHeld_ & held;
+                repeatDir_ = PadInput::None;
+            }
         }
+        initialized_ = true;
+        wasAccepted_ = true;
+        screenId_ = screenId;
 
         const unsigned effective = held | (freshPadEdges & ~previousHeld_ & ~latched_);
         const unsigned pressed = (effective & ~previousHeld_) & ~latched_;
         previousHeld_ = held;
 
-        auto buttonBlocked = [&](PadInput button) -> bool {
+        constexpr PadInput kButtons[2] = {PadInput::Back, PadInput::Confirm};
+        for (PadInput button : kButtons) {
+            const unsigned bit = menuInputBit(button);
+            if (!(pressed & bit)) continue;
             const unsigned idx = static_cast<unsigned>(button) - 1;
-            return idx < 2 && hasReleased_[idx] && now >= releasedAt_[idx] &&
-                   now - releasedAt_[idx] < repeat.buttonCooldownMs;
-        };
-
-        if (pressed & kBackBit) {
-            if (!buttonBlocked(PadInput::Back)) {
-                if (held & kBackBit) {
-                    latched_ |= kBackBit;
-                } else {
-                    hasReleased_[1] = true;
-                    releasedAt_[1] = now;
-                }
-                repeatDir_ = PadInput::None;
-                return PadInput::Back;
+            if (inCooldown(idx, repeat.buttonCooldownMs)) {
+                latched_ |= bit;
+                continue;
             }
-            latched_ |= kBackBit;
+            if (held & bit) latched_ |= bit;
+            else markReleased(idx);
+            repeatDir_ = PadInput::None;
+            return button;
         }
-        if (pressed & kConfirmBit) {
-            if (!buttonBlocked(PadInput::Confirm)) {
-                if (held & kConfirmBit) {
-                    latched_ |= kConfirmBit;
-                } else {
-                    hasReleased_[0] = true;
-                    releasedAt_[0] = now;
-                }
-                repeatDir_ = PadInput::None;
-                return PadInput::Confirm;
-            }
-            latched_ |= kConfirmBit;
-        }
-
-        auto dirBlocked = [&](PadInput dir) -> bool {
-            const unsigned idx = static_cast<unsigned>(dir) - 1;
-            if (idx < 2 || idx >= 6) return false;
-            if (hasReleased_[idx] && now >= releasedAt_[idx] &&
-                now - releasedAt_[idx] < repeat.retriggerCooldownMs)
-                return true;
-            const unsigned axisIdx = idx - 2; // 0:Up 1:Down 2:Left 3:Right
-            const unsigned oppIdx = 2 + (axisIdx ^ 1u);
-            if (hasReleased_[oppIdx] && now >= releasedAt_[oppIdx] &&
-                now - releasedAt_[oppIdx] < repeat.snapbackCooldownMs)
-                return true;
-            return false;
-        };
 
         unsigned dirPressed = pressed & kDirs;
         if ((effective & kHoriz) == kHoriz) dirPressed &= ~kHoriz;
@@ -234,15 +151,13 @@ public:
         for (PadInput dir : kOrder) {
             const unsigned bit = menuInputBit(dir);
             if (!(dirPressed & bit)) continue;
-            if (dirBlocked(dir)) {
+            const unsigned idx = static_cast<unsigned>(dir) - 1;
+            if (inCooldown(idx, repeat.retriggerCooldownMs) ||
+                inCooldown(idx ^ 1u, repeat.snapbackCooldownMs)) {
                 latched_ |= bit;
                 continue;
             }
-            if (!(held & bit)) {
-                const unsigned idx = static_cast<unsigned>(dir) - 1;
-                hasReleased_[idx] = true;
-                releasedAt_[idx] = now;
-            }
+            if (!(held & bit)) markReleased(idx);
             repeatDir_ = ((held & bit) && (repeat.allowedDirs & bit)) ? dir : PadInput::None;
             repeatNextAt_ = now + repeat.initialDelayMs;
             return dir;
@@ -255,8 +170,7 @@ public:
             if (!(repeat.allowedDirs & bit) || !(held & bit) || (latched_ & bit) || opposed) {
                 repeatDir_ = PadInput::None;
             } else if (now >= repeatNextAt_) {
-                const unsigned interval = (bit & kHoriz) ? repeat.horizIntervalMs : repeat.repeatIntervalMs;
-                repeatNextAt_ = now + interval;
+                repeatNextAt_ = now + ((bit & kHoriz) ? repeat.horizIntervalMs : repeat.repeatIntervalMs);
                 return repeatDir_;
             }
         }

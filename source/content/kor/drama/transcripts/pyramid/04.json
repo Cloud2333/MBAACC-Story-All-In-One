@@ -1,0 +1,1276 @@
+{
+  "cues": [
+    {
+      "start_ms": 5240,
+      "end_ms": 6890,
+      "speaker": "ries",
+      "kor": "문이 있군."
+    },
+    {
+      "start_ms": 6995,
+      "end_ms": 11130,
+      "speaker": "akiha",
+      "kor": "여기까지 외길이었는데, 이 방밖에 없는 걸까요?"
+    },
+    {
+      "start_ms": 11245,
+      "end_ms": 13775,
+      "speaker": "sion",
+      "kor": "중간 기착지 같은 곳일까요."
+    },
+    {
+      "start_ms": 13870,
+      "end_ms": 16200,
+      "speaker": "sion",
+      "kor": "함정은 없습니다. 열어 보죠."
+    },
+    {
+      "start_ms": 16200,
+      "end_ms": 20600,
+      "speaker": "satsuki",
+      "kor": "어라... 이 문, 어쩐지 낯이 익은데..."
+    },
+    {
+      "start_ms": 23300,
+      "end_ms": 25085,
+      "speaker": "ries",
+      "kor": "여긴 어디지?"
+    },
+    {
+      "start_ms": 25165,
+      "end_ms": 29125,
+      "speaker": "sion",
+      "kor": "보아하니 여자아이의 방 같은데요."
+    },
+    {
+      "start_ms": 29205,
+      "end_ms": 30995,
+      "speaker": "akiha",
+      "kor": "여자아이의 방?"
+    },
+    {
+      "start_ms": 31075,
+      "end_ms": 33780,
+      "speaker": "sion",
+      "kor": "그러고 보니 사츠키가 그렇게 희망했었죠."
+    },
+    {
+      "start_ms": 31955,
+      "end_ms": 35235,
+      "speaker": "satsuki",
+      "kor": "아, 아악! 안 돼! 다들 보지 마~!"
+    },
+    {
+      "start_ms": 35270,
+      "end_ms": 36260,
+      "speaker": "ries",
+      "kor": "무슨 일이지, 사츠키?"
+    },
+    {
+      "start_ms": 36260,
+      "end_ms": 39430,
+      "speaker": "satsuki",
+      "kor": "여, 여기 내 방이란 말이야~!"
+    },
+    {
+      "start_ms": 40120,
+      "end_ms": 42935,
+      "speaker": "ries",
+      "kor": "음, 일단 요청대로 만들긴 했군."
+    },
+    {
+      "start_ms": 43235,
+      "end_ms": 46135,
+      "speaker": "ries",
+      "kor": "방 연결 구조는 상식을 벗어났지만."
+    },
+    {
+      "start_ms": 46405,
+      "end_ms": 47805,
+      "speaker": "sion",
+      "kor": "그렇네요."
+    },
+    {
+      "start_ms": 47885,
+      "end_ms": 52640,
+      "speaker": "sion",
+      "kor": "매번 사츠키의 방을 거쳐야 위층으로 갈 수 있으니 좀 불편하겠군요."
+    },
+    {
+      "start_ms": 52640,
+      "end_ms": 53620,
+      "speaker": "satsuki",
+      "kor": "조금이 아니야!"
+    },
+    {
+      "start_ms": 53650,
+      "end_ms": 55310,
+      "speaker": "satsuki",
+      "kor": "엄청나게 불편하다고!"
+    },
+    {
+      "start_ms": 56840,
+      "end_ms": 59385,
+      "speaker": "akiha",
+      "kor": "여러분, 수다는 여기까지예요."
+    },
+    {
+      "start_ms": 59860,
+      "end_ms": 61035,
+      "speaker": "akiha",
+      "kor": "조심하세요."
+    },
+    {
+      "start_ms": 61115,
+      "end_ms": 63415,
+      "speaker": "akiha",
+      "kor": "순순히 보내 줄 생각은 없는 모양이네요."
+    },
+    {
+      "start_ms": 63495,
+      "end_ms": 65095,
+      "speaker": "satsuki",
+      "kor": "어?"
+    },
+    {
+      "start_ms": 65380,
+      "end_ms": 66780,
+      "speaker": "ries",
+      "kor": "무언가 내려온다."
+    },
+    {
+      "start_ms": 66860,
+      "end_ms": 68940,
+      "speaker": "satsuki",
+      "kor": "이건 불법 건축이야~!"
+    },
+    {
+      "start_ms": 69020,
+      "end_ms": 72825,
+      "speaker": "satsuki",
+      "kor": "내 방 천장 속엔 이런 곤돌라 없다고~!"
+    },
+    {
+      "start_ms": 72875,
+      "end_ms": 75895,
+      "speaker": "neco",
+      "kor": "그렇게 말하지 마라냥, 미스 노 퓨처."
+    },
+    {
+      "start_ms": 76000,
+      "end_ms": 77760,
+      "speaker": "neco",
+      "kor": "부실 주택 하나둘쯤은"
+    },
+    {
+      "start_ms": 78170,
+      "end_ms": 82330,
+      "speaker": "neco",
+      "kor": "요즘 세상에 사회 문제도 못 되냥."
+    },
+    {
+      "start_ms": 83565,
+      "end_ms": 86280,
+      "speaker": "sion",
+      "kor": "저... 저 녹다 만 찰떡아이스 같은 생물은?!"
+    },
+    {
+      "start_ms": 86475,
+      "end_ms": 88175,
+      "speaker": "neco",
+      "kor": "후후후."
+    },
+    {
+      "start_ms": 88255,
+      "end_ms": 91045,
+      "speaker": "neco",
+      "kor": "소개해 주셔서 영광입니다."
+    },
+    {
+      "start_ms": 91125,
+      "end_ms": 92175,
+      "speaker": "neco",
+      "kor": "그래!"
+    },
+    {
+      "start_ms": 92270,
+      "end_ms": 94670,
+      "speaker": "neco",
+      "kor": "내 이름은 네코알크!"
+    },
+    {
+      "start_ms": 94910,
+      "end_ms": 97190,
+      "speaker": "neco",
+      "kor": "이 소녀 감성 방의 지배자이자,"
+    },
+    {
+      "start_ms": 97585,
+      "end_ms": 101530,
+      "speaker": "neco",
+      "kor": "작화 붕괴의 저주를 한 몸에 받는 박복한 미녀!"
+    },
+    {
+      "start_ms": 101610,
+      "end_ms": 102535,
+      "speaker": "neco",
+      "kor": "입장료는,"
+    },
+    {
+      "start_ms": 102615,
+      "end_ms": 104890,
+      "speaker": "neco",
+      "kor": "멸치 세 마리, 잘 먹겠습니다!"
+    },
+    {
+      "start_ms": 105170,
+      "end_ms": 109195,
+      "speaker": "satsuki",
+      "kor": "잠깐, 나가! 여기 내 방이란 말이야!"
+    },
+    {
+      "start_ms": 109430,
+      "end_ms": 113315,
+      "speaker": "neco",
+      "kor": "응~? 내가 천장 위에서 숨죽여 기다리고 있는데,"
+    },
+    {
+      "start_ms": 113395,
+      "end_ms": 115865,
+      "speaker": "neco",
+      "kor": "나중에 쳐들어온 건 당신들이죠?"
+    },
+    {
+      "start_ms": 115945,
+      "end_ms": 122170,
+      "speaker": "neco",
+      "kor": "혹시 폭력으로 터줏대감 고양이를 쫓아내려는 그쪽 업계 분이신가냥?!"
+    },
+    {
+      "start_ms": 122560,
+      "end_ms": 125655,
+      "speaker": "neco",
+      "kor": "나까지 잡혀갈 각오로 사람 부를 거예요?"
+    },
+    {
+      "start_ms": 125975,
+      "end_ms": 126835,
+      "speaker": "ries",
+      "kor": "좋아."
+    },
+    {
+      "start_ms": 126915,
+      "end_ms": 127820,
+      "speaker": "ries",
+      "kor": "고양이다."
+    },
+    {
+      "start_ms": 127900,
+      "end_ms": 130940,
+      "speaker": "ries",
+      "kor": "이리 와라~! 이리 와~!"
+    },
+    {
+      "start_ms": 131020,
+      "end_ms": 134720,
+      "speaker": "satsuki",
+      "kor": "아, 잠깐, 리즈 씨! 고양이랑 놀 때가 아니에요...!"
+    },
+    {
+      "start_ms": 134760,
+      "end_ms": 138100,
+      "speaker": "neco",
+      "kor": "잠깐, 시, 싫어... 진짜 무서워~!"
+    },
+    {
+      "start_ms": 138400,
+      "end_ms": 139370,
+      "speaker": "neco",
+      "kor": "누구 없냥~!"
+    },
+    {
+      "start_ms": 139450,
+      "end_ms": 142860,
+      "speaker": "neco",
+      "kor": "이 애정 표현이 록냥맨 같은 여자 좀 막아 주세냥~!"
+    },
+    {
+      "start_ms": 142940,
+      "end_ms": 144600,
+      "speaker": "sion",
+      "kor": "리즈, 진정해요!"
+    },
+    {
+      "start_ms": 144680,
+      "end_ms": 147480,
+      "speaker": "sion",
+      "kor": "개인적인 욕망은 나중으로 미루세요!"
+    },
+    {
+      "start_ms": 147865,
+      "end_ms": 150030,
+      "speaker": "ries",
+      "kor": "아차, 나도 모르게..."
+    },
+    {
+      "start_ms": 150110,
+      "end_ms": 151780,
+      "speaker": "ries",
+      "kor": "미안하다, 다들."
+    },
+    {
+      "start_ms": 151860,
+      "end_ms": 153830,
+      "speaker": "ries",
+      "kor": "저 고양이가 너무 기괴하게 사랑스러워서"
+    },
+    {
+      "start_ms": 154150,
+      "end_ms": 156025,
+      "speaker": "ries",
+      "kor": "제정신을 잃고 말았군."
+    },
+    {
+      "start_ms": 156105,
+      "end_ms": 158665,
+      "speaker": "akiha",
+      "kor": "기절하고 싶은 심정이라면 이해가 가지만,"
+    },
+    {
+      "start_ms": 158825,
+      "end_ms": 161295,
+      "speaker": "akiha",
+      "kor": "세상엔 별 취향을 가진 분도 다 있네요."
+    },
+    {
+      "start_ms": 163335,
+      "end_ms": 165350,
+      "speaker": "neco",
+      "kor": "참 나, 진짜..."
+    },
+    {
+      "start_ms": 165430,
+      "end_ms": 167895,
+      "speaker": "neco",
+      "kor": "펀치로 고양이를 부르다니냥,"
+    },
+    {
+      "start_ms": 168115,
+      "end_ms": 169900,
+      "speaker": "neco",
+      "kor": "드럼으로 폭풍을 부른 이래"
+    },
+    {
+      "start_ms": 169900,
+      "end_ms": 172345,
+      "speaker": "neco",
+      "kor": "최고로 참신한 개념이다냥, 어이!"
+    },
+    {
+      "start_ms": 174025,
+      "end_ms": 176295,
+      "speaker": "neco",
+      "kor": "곤돌라 모터가 고장 났잖아."
+    },
+    {
+      "start_ms": 176375,
+      "end_ms": 177805,
+      "speaker": "sion",
+      "kor": "그거 잘됐군요."
+    },
+    {
+      "start_ms": 177885,
+      "end_ms": 181550,
+      "speaker": "sion",
+      "kor": "그나저나 이 근처에서 공사 로봇 못 보셨나요?"
+    },
+    {
+      "start_ms": 181630,
+      "end_ms": 183490,
+      "speaker": "neco",
+      "kor": "음~? 나 말이야~,"
+    },
+    {
+      "start_ms": 183520,
+      "end_ms": 186610,
+      "speaker": "neco",
+      "kor": "계속 천장 위에서 기다려서 모른다냥~."
+    },
+    {
+      "start_ms": 186610,
+      "end_ms": 189110,
+      "speaker": "akiha",
+      "kor": "참으로 한가한 생물이네요."
+    },
+    {
+      "start_ms": 189255,
+      "end_ms": 193520,
+      "speaker": "satsuki",
+      "kor": "저기, 저희 앞으로 나아가야 하는데,"
+    },
+    {
+      "start_ms": 193600,
+      "end_ms": 195360,
+      "speaker": "satsuki",
+      "kor": "지나가게 해 주실래요?"
+    },
+    {
+      "start_ms": 195440,
+      "end_ms": 197120,
+      "speaker": "neco",
+      "kor": "공짜로~?"
+    },
+    {
+      "start_ms": 197200,
+      "end_ms": 197955,
+      "speaker": "satsuki",
+      "kor": "응."
+    },
+    {
+      "start_ms": 198035,
+      "end_ms": 202220,
+      "speaker": "neco",
+      "kor": "냥, 냥, 냐앙! 공짜로 부탁한다고 일일이 보내 주면"
+    },
+    {
+      "start_ms": 202500,
+      "end_ms": 204795,
+      "speaker": "neco",
+      "kor": "전개가 너무 순탄해져 버리니까,"
+    },
+    {
+      "start_ms": 204905,
+      "end_ms": 205500,
+      "speaker": "neco",
+      "kor": "안 돼냥~!"
+    },
+    {
+      "start_ms": 205500,
+      "end_ms": 207545,
+      "speaker": "satsuki",
+      "kor": "어떻게 좀 안 될까요~!"
+    },
+    {
+      "start_ms": 207625,
+      "end_ms": 211160,
+      "speaker": "satsuki",
+      "kor": "안 그러면 리즈 씨를 놓아 버릴 거예요!"
+    },
+    {
+      "start_ms": 214025,
+      "end_ms": 215925,
+      "speaker": "ries",
+      "kor": "아, 한 수 떠올랐다."
+    },
+    {
+      "start_ms": 216040,
+      "end_ms": 219995,
+      "speaker": "ries",
+      "kor": "때려도, 안 때려도, 징그러운 고양이."
+    },
+    {
+      "start_ms": 220085,
+      "end_ms": 222530,
+      "speaker": "ries",
+      "kor": "못 참겠구먼."
+    },
+    {
+      "start_ms": 223255,
+      "end_ms": 227220,
+      "speaker": "neco",
+      "kor": "노오옷! 이런 무법이 용서될 수 있냥~!"
+    },
+    {
+      "start_ms": 227645,
+      "end_ms": 229265,
+      "speaker": "neco",
+      "kor": "아니, 절대 안 되지!"
+    },
+    {
+      "start_ms": 229345,
+      "end_ms": 230890,
+      "speaker": "neco",
+      "kor": "따라서 이 방의 룰은"
+    },
+    {
+      "start_ms": 231290,
+      "end_ms": 233490,
+      "speaker": "neco",
+      "kor": "비폭력으로 결정이다냥~!"
+    },
+    {
+      "start_ms": 233490,
+      "end_ms": 236160,
+      "speaker": "neco",
+      "kor": "뇨오이, 뇨오이, 뇨오이!"
+    },
+    {
+      "start_ms": 236160,
+      "end_ms": 237990,
+      "speaker": "akiha",
+      "kor": "개념적 폭력은 허용되나요?"
+    },
+    {
+      "start_ms": 238020,
+      "end_ms": 239760,
+      "speaker": "neco",
+      "kor": "셔럽!"
+    },
+    {
+      "start_ms": 240020,
+      "end_ms": 244795,
+      "speaker": "neco",
+      "kor": "아무튼 앞으로 가고 싶거든 나한테 이기고 가라!"
+    },
+    {
+      "start_ms": 244875,
+      "end_ms": 247520,
+      "speaker": "neco",
+      "kor": "승자는 남고, 패자는 떠난다."
+    },
+    {
+      "start_ms": 247600,
+      "end_ms": 248650,
+      "speaker": "neco",
+      "kor": "알기 쉽지요?"
+    },
+    {
+      "start_ms": 248815,
+      "end_ms": 250135,
+      "speaker": "neco",
+      "kor": "아, 그래요?"
+    },
+    {
+      "start_ms": 250215,
+      "end_ms": 255545,
+      "speaker": "akiha",
+      "kor": "좋아요. 당신 같은 부류는 그게 더 손쉽게 구제할 수 있으니까요."
+    },
+    {
+      "start_ms": 255990,
+      "end_ms": 258420,
+      "speaker": "akiha",
+      "kor": "그래서 승부 방식은요?"
+    },
+    {
+      "start_ms": 258500,
+      "end_ms": 260950,
+      "speaker": "neco",
+      "kor": "음~, 그러게냥~."
+    },
+    {
+      "start_ms": 261380,
+      "end_ms": 263830,
+      "speaker": "neco",
+      "kor": "좋아, 이 방 안에서는"
+    },
+    {
+      "start_ms": 263910,
+      "end_ms": 266035,
+      "speaker": "neco",
+      "kor": "상대가 물리적으로 '아프냥~'"
+    },
+    {
+      "start_ms": 266115,
+      "end_ms": 267880,
+      "speaker": "neco",
+      "kor": "하게 만들면 패배."
+    },
+    {
+      "start_ms": 267960,
+      "end_ms": 270135,
+      "speaker": "neco",
+      "kor": "울면서 도망쳐도 패배."
+    },
+    {
+      "start_ms": 270215,
+      "end_ms": 273480,
+      "speaker": "neco",
+      "kor": "죽으면 당연히 패배라는 걸로, 올라이?"
+    },
+    {
+      "start_ms": 273560,
+      "end_ms": 276315,
+      "speaker": "satsuki",
+      "kor": "음... 알겠습니다!"
+    },
+    {
+      "start_ms": 276395,
+      "end_ms": 278905,
+      "speaker": "neco",
+      "kor": "그럼 먼저 내 턴이다."
+    },
+    {
+      "start_ms": 279385,
+      "end_ms": 280925,
+      "speaker": "neco",
+      "kor": "비기!"
+    },
+    {
+      "start_ms": 281005,
+      "end_ms": 285850,
+      "speaker": "neco",
+      "kor": "이 방에 있던 일기장 낭독~!"
+    },
+    {
+      "start_ms": 285930,
+      "end_ms": 288985,
+      "speaker": "satsuki",
+      "kor": "어? 아, 아악, 싫어~!"
+    },
+    {
+      "start_ms": 289030,
+      "end_ms": 291140,
+      "speaker": "sion",
+      "kor": "안 됩니다, 사츠키! 손대면 패배입니다!"
+    },
+    {
+      "start_ms": 291065,
+      "end_ms": 293550,
+      "speaker": "satsuki",
+      "kor": "하, 하, 하지만 읽으면 안 돼~!"
+    },
+    {
+      "start_ms": 293630,
+      "end_ms": 295280,
+      "speaker": "neco",
+      "kor": "어머나 어머나,"
+    },
+    {
+      "start_ms": 295360,
+      "end_ms": 297580,
+      "speaker": "neco",
+      "kor": "벌써 기권하실 건가냥?"
+    },
+    {
+      "start_ms": 297660,
+      "end_ms": 299170,
+      "speaker": "neco",
+      "kor": "프린세스 배드 엔드는"
+    },
+    {
+      "start_ms": 299455,
+      "end_ms": 301880,
+      "speaker": "neco",
+      "kor": "참을성이 영 없구냥~."
+    },
+    {
+      "start_ms": 301960,
+      "end_ms": 302295,
+      "speaker": "sion",
+      "kor": "타임!"
+    },
+    {
+      "start_ms": 302295,
+      "end_ms": 306510,
+      "speaker": "neco",
+      "kor": "뭐라냥~?! 멋대로 룰을 추가했어~!"
+    },
+    {
+      "start_ms": 306665,
+      "end_ms": 308640,
+      "speaker": "neco",
+      "kor": "의논할 상대가 없는 나로선"
+    },
+    {
+      "start_ms": 308640,
+      "end_ms": 311100,
+      "speaker": "neco",
+      "kor": "불리한 기분도 들지만..."
+    },
+    {
+      "start_ms": 311180,
+      "end_ms": 312880,
+      "speaker": "neco",
+      "kor": "좋아, 허락하지!"
+    },
+    {
+      "start_ms": 313290,
+      "end_ms": 315105,
+      "speaker": "neco",
+      "kor": "조금씩 룰을 불려 놓다가"
+    },
+    {
+      "start_ms": 315390,
+      "end_ms": 317050,
+      "speaker": "neco",
+      "kor": "나중에 추가 확장팩을 내서"
+    },
+    {
+      "start_ms": 317050,
+      "end_ms": 319235,
+      "speaker": "neco",
+      "kor": "떼돈 벌 예정이라냥~!"
+    },
+    {
+      "start_ms": 319315,
+      "end_ms": 321125,
+      "speaker": "ries",
+      "kor": "고양이가 바보라 다행이군."
+    },
+    {
+      "start_ms": 321205,
+      "end_ms": 322950,
+      "speaker": "sion",
+      "kor": "사츠키, 진정해요."
+    },
+    {
+      "start_ms": 323030,
+      "end_ms": 324645,
+      "speaker": "sion",
+      "kor": "정신적인 대미지 따위는"
+    },
+    {
+      "start_ms": 324725,
+      "end_ms": 326660,
+      "speaker": "sion",
+      "kor": "우리가 흡혈귀가 된 것에 비하면"
+    },
+    {
+      "start_ms": 326730,
+      "end_ms": 328845,
+      "speaker": "sion",
+      "kor": "보잘것없는 일입니다."
+    },
+    {
+      "start_ms": 329360,
+      "end_ms": 333070,
+      "speaker": "satsuki",
+      "kor": "말은 그렇게 해도 마음의 상처는 별개라고!"
+    },
+    {
+      "start_ms": 333150,
+      "end_ms": 341305,
+      "speaker": "satsuki",
+      "kor": "시온도 몰래 쓰는 비밀병기 노트를 남이 보면 싫잖아? 전에 잠깐 적혀 있던..."
+    },
+    {
+      "start_ms": 341720,
+      "end_ms": 347780,
+      "speaker": "satsuki",
+      "kor": "'내가 고안한 초병기, 16차원 관측포. 겨누면 상대는 죽는다'...라든가!"
+    },
+    {
+      "start_ms": 347780,
+      "end_ms": 351480,
+      "speaker": "sion",
+      "kor": "아, 안 썼습니다! 그런 건 쓴 적 없어요!"
+    },
+    {
+      "start_ms": 351560,
+      "end_ms": 353430,
+      "speaker": "sion",
+      "kor": "거짓말하지 마세요, 사츠키!"
+    },
+    {
+      "start_ms": 353840,
+      "end_ms": 359885,
+      "speaker": "neco",
+      "kor": "우헛! 남 일인데도 듣기만 해도 마음이 찌릿찌릿해지는 노트다냥~!"
+    },
+    {
+      "start_ms": 359965,
+      "end_ms": 363320,
+      "speaker": "sion",
+      "kor": "사츠키, 머릿속을 비우세요. 무심입니다, 무심!"
+    },
+    {
+      "start_ms": 363400,
+      "end_ms": 366680,
+      "speaker": "sion",
+      "kor": "그리고 노트에 관한 기억도 새하얗게 지워 주세요."
+    },
+    {
+      "start_ms": 367800,
+      "end_ms": 370030,
+      "speaker": "akiha",
+      "kor": "시온도 참 못 말리겠네."
+    },
+    {
+      "start_ms": 370190,
+      "end_ms": 373875,
+      "speaker": "akiha",
+      "kor": "그나저나 리즈 씨, 아까 계단 말인데요,"
+    },
+    {
+      "start_ms": 373955,
+      "end_ms": 376375,
+      "speaker": "akiha",
+      "kor": "저 녀석으로 시험해 볼 수 없을까요?"
+    },
+    {
+      "start_ms": 376780,
+      "end_ms": 379575,
+      "speaker": "ries",
+      "kor": "계단에 함정이 있는지 확인하자는 건가?"
+    },
+    {
+      "start_ms": 379705,
+      "end_ms": 384025,
+      "speaker": "ries",
+      "kor": "흠... 과연. 시험하기엔 적임자군."
+    },
+    {
+      "start_ms": 384515,
+      "end_ms": 388485,
+      "speaker": "ries",
+      "kor": "무슨 짓을 해도 닳지 않는\n저 얼굴이 매력적이긴 한데."
+    },
+    {
+      "start_ms": 388565,
+      "end_ms": 389915,
+      "speaker": "ries",
+      "kor": "지금은 포기하지."
+    },
+    {
+      "start_ms": 390005,
+      "end_ms": 394060,
+      "speaker": "satsuki",
+      "kor": "하지만 순순히 방 밖으로 나가 줄까?"
+    },
+    {
+      "start_ms": 394140,
+      "end_ms": 396760,
+      "speaker": "sion",
+      "kor": "그 점에 대해선 제게 생각이 있습니다."
+    },
+    {
+      "start_ms": 397285,
+      "end_ms": 401530,
+      "speaker": "sion",
+      "kor": "다만 첫 번째 공격은 사츠키가 버텨 주셔야 합니다."
+    },
+    {
+      "start_ms": 401810,
+      "end_ms": 404065,
+      "speaker": "satsuki",
+      "kor": "하, 하지만 내 일기를 읽으려 하잖아?!"
+    },
+    {
+      "start_ms": 404330,
+      "end_ms": 406810,
+      "speaker": "akiha",
+      "kor": "특별히 못 들은 척해 드릴게요."
+    },
+    {
+      "start_ms": 406810,
+      "end_ms": 408350,
+      "speaker": "satsuki",
+      "kor": "척만 하시는 거예요~?!"
+    },
+    {
+      "start_ms": 408430,
+      "end_ms": 413615,
+      "speaker": "satsuki",
+      "kor": "으으, 게다가 아키하 씨가 들으면 다른 의미로 무서울 것 같은데..."
+    },
+    {
+      "start_ms": 413695,
+      "end_ms": 415855,
+      "speaker": "sion",
+      "kor": "급한 불부터 꺼야 합니다."
+    },
+    {
+      "start_ms": 415965,
+      "end_ms": 417900,
+      "speaker": "sion",
+      "kor": "버티는 겁니다, 사츠키."
+    },
+    {
+      "start_ms": 418350,
+      "end_ms": 419735,
+      "speaker": "neco",
+      "kor": "으응~?"
+    },
+    {
+      "start_ms": 419815,
+      "end_ms": 422870,
+      "speaker": "neco",
+      "kor": "실력 행사로 나를 막아 보겠냥?"
+    },
+    {
+      "start_ms": 423020,
+      "end_ms": 424665,
+      "speaker": "neco",
+      "kor": "얼마든지 좋아~."
+    },
+    {
+      "start_ms": 424745,
+      "end_ms": 427085,
+      "speaker": "neco",
+      "kor": "이번만큼은 마음껏 때려도 돼."
+    },
+    {
+      "start_ms": 427165,
+      "end_ms": 429100,
+      "speaker": "neco",
+      "kor": "자, 어서 어서."
+    },
+    {
+      "start_ms": 429530,
+      "end_ms": 434170,
+      "speaker": "satsuki",
+      "kor": "아아악! 알았어요! 참을게요!"
+    },
+    {
+      "start_ms": 434330,
+      "end_ms": 437850,
+      "speaker": "satsuki",
+      "kor": "하지만 읽어도 되는 건 하루 치뿐이에요!"
+    },
+    {
+      "start_ms": 437970,
+      "end_ms": 440450,
+      "speaker": "neco",
+      "kor": "음, 좋지."
+    },
+    {
+      "start_ms": 440530,
+      "end_ms": 442080,
+      "speaker": "neco",
+      "kor": "나도 악귀는 아니다."
+    },
+    {
+      "start_ms": 442160,
+      "end_ms": 444505,
+      "speaker": "neco",
+      "kor": "고양이 나름의 자비가 있지."
+    },
+    {
+      "start_ms": 444585,
+      "end_ms": 447990,
+      "speaker": "neco",
+      "kor": "하루 치를 버티면 이 공격은 멈춰 주마."
+    },
+    {
+      "start_ms": 451435,
+      "end_ms": 453280,
+      "speaker": "neco",
+      "kor": "모 월 모 일."
+    },
+    {
+      "start_ms": 453360,
+      "end_ms": 457105,
+      "speaker": "neco",
+      "kor": "오늘도 토오노 군은 용돈을 못 받았는지,"
+    },
+    {
+      "start_ms": 457185,
+      "end_ms": 460500,
+      "speaker": "neco",
+      "kor": "시엘 선배가 도시락을 나눠 줘서 먹고 있었다."
+    },
+    {
+      "start_ms": 460580,
+      "end_ms": 462475,
+      "speaker": "satsuki",
+      "kor": "아아아아아..."
+    },
+    {
+      "start_ms": 462555,
+      "end_ms": 464365,
+      "speaker": "sion",
+      "kor": "사츠키, 힘내세요!"
+    },
+    {
+      "start_ms": 464905,
+      "end_ms": 469430,
+      "speaker": "neco",
+      "kor": "나도 도시락을 싸서 갖다 줘 볼까?"
+    },
+    {
+      "start_ms": 469780,
+      "end_ms": 473945,
+      "speaker": "neco",
+      "kor": "그런데 토오노 군은 뭘 좋아할까?"
+    },
+    {
+      "start_ms": 474155,
+      "end_ms": 478615,
+      "speaker": "neco",
+      "kor": "과일 샌드위치 같은 거 먹어 줄까나?"
+    },
+    {
+      "start_ms": 478745,
+      "end_ms": 482465,
+      "speaker": "akiha",
+      "kor": "어머, 즐거워 보이는 일기네요."
+    },
+    {
+      "start_ms": 482545,
+      "end_ms": 484300,
+      "speaker": "akiha",
+      "kor": "유미즈카 씨?"
+    },
+    {
+      "start_ms": 484380,
+      "end_ms": 488920,
+      "speaker": "ries",
+      "kor": "윽... 모든 일의 원흉은 역시 그 소년인가."
+    },
+    {
+      "start_ms": 490105,
+      "end_ms": 492030,
+      "speaker": "neco",
+      "kor": "하지만 만약 안 좋아하면,"
+    },
+    {
+      "start_ms": 492110,
+      "end_ms": 494840,
+      "speaker": "neco",
+      "kor": "민폐겠지, 곤란해하겠지."
+    },
+    {
+      "start_ms": 494840,
+      "end_ms": 500820,
+      "speaker": "neco",
+      "kor": "그래도 만드는 것만으론\n누구한테도 민폐는 아니니까,"
+    },
+    {
+      "start_ms": 500900,
+      "end_ms": 503575,
+      "speaker": "neco",
+      "kor": "사랑엔 실패가 따르는 법이고,"
+    },
+    {
+      "start_ms": 504040,
+      "end_ms": 507600,
+      "speaker": "neco",
+      "kor": "좋아, 큰맘 먹고 멜론을 사러 가자!"
+    },
+    {
+      "start_ms": 507680,
+      "end_ms": 513925,
+      "speaker": "neco",
+      "kor": "왜냐하면 연애도 과일도\n달콤한 쪽이 강한 법이니까!"
+    },
+    {
+      "start_ms": 515030,
+      "end_ms": 518905,
+      "speaker": "neco",
+      "kor": "이상, 이모티콘이랑 하트는 생략했습니다."
+    },
+    {
+      "start_ms": 520605,
+      "end_ms": 523900,
+      "speaker": "ries",
+      "kor": "음, 수고했다, 사츠키."
+    },
+    {
+      "start_ms": 525280,
+      "end_ms": 527915,
+      "speaker": "satsuki",
+      "kor": "다음은 제 차례네요."
+    },
+    {
+      "start_ms": 527995,
+      "end_ms": 531060,
+      "speaker": "neco",
+      "kor": "오우, 왠지 눈빛이 심상치 않은데,"
+    },
+    {
+      "start_ms": 531060,
+      "end_ms": 532975,
+      "speaker": "neco",
+      "kor": "어디 덤벼 봐!"
+    },
+    {
+      "start_ms": 533550,
+      "end_ms": 536080,
+      "speaker": "satsuki",
+      "kor": "여기는 제 방입니다."
+    },
+    {
+      "start_ms": 536200,
+      "end_ms": 539610,
+      "speaker": "satsuki",
+      "kor": "왜냐하면 이 방 문에는"
+    },
+    {
+      "start_ms": 539885,
+      "end_ms": 543560,
+      "speaker": "satsuki",
+      "kor": "분명히 '사츠키의 방'이라고 문패가 걸려 있거든요."
+    },
+    {
+      "start_ms": 543560,
+      "end_ms": 544820,
+      "speaker": "neco",
+      "kor": "뭐라냥~?!"
+    },
+    {
+      "start_ms": 544900,
+      "end_ms": 547715,
+      "speaker": "neco",
+      "kor": "아차! 바꿔 다는 걸 깜빡했다~!"
+    },
+    {
+      "start_ms": 547930,
+      "end_ms": 551310,
+      "speaker": "neco",
+      "kor": "아니, 그럴 리가 없다냥!"
+    },
+    {
+      "start_ms": 551390,
+      "end_ms": 557655,
+      "speaker": "neco",
+      "kor": "'그레이트 캣츠의 방'이라고 터무니없이 엄숙한 금 간판이 걸려 있었을 텐데냥!"
+    },
+    {
+      "start_ms": 558210,
+      "end_ms": 561520,
+      "speaker": "satsuki",
+      "kor": "훗... 그렇게 생각한다면 직접 확인해 보든가?"
+    },
+    {
+      "start_ms": 561600,
+      "end_ms": 563940,
+      "speaker": "neco",
+      "kor": "(카카캇, 바보 같으니!)"
+    },
+    {
+      "start_ms": 564020,
+      "end_ms": 566030,
+      "speaker": "neco",
+      "kor": "(수 싸움이라면 내가 한 수 위지!)"
+    },
+    {
+      "start_ms": 566110,
+      "end_ms": 569238,
+      "speaker": "neco",
+      "kor": "(확인하는 척하면서 몰래 바꿔 달아 주마!)"
+    },
+    {
+      "start_ms": 569410,
+      "end_ms": 570280,
+      "speaker": "neco",
+      "kor": "어라~?"
+    },
+    {
+      "start_ms": 570360,
+      "end_ms": 573210,
+      "speaker": "neco",
+      "kor": "잘못 본 거 아니냥~?"
+    },
+    {
+      "start_ms": 574205,
+      "end_ms": 576790,
+      "speaker": "neco",
+      "kor": "어머, 아무것도 안 걸려 있냥."
+    },
+    {
+      "start_ms": 576925,
+      "end_ms": 578940,
+      "speaker": "satsuki",
+      "kor": "거기는 방 밖이니까,"
+    },
+    {
+      "start_ms": 579020,
+      "end_ms": 581975,
+      "speaker": "satsuki",
+      "kor": "폭력 허용이라는 뜻이죠."
+    },
+    {
+      "start_ms": 582500,
+      "end_ms": 584400,
+      "speaker": "satsuki",
+      "kor": "전례 없는 파워로 날리는,"
+    },
+    {
+      "start_ms": 584530,
+      "end_ms": 588125,
+      "speaker": "satsuki",
+      "kor": "분노에 불타는 삿칭 펀~치!"
+    },
+    {
+      "start_ms": 588195,
+      "end_ms": 589945,
+      "speaker": "neco",
+      "kor": "으아아아악!"
+    },
+    {
+      "start_ms": 590215,
+      "end_ms": 591895,
+      "speaker": "neco",
+      "kor": "어머."
+    },
+    {
+      "start_ms": 591975,
+      "end_ms": 593875,
+      "speaker": "ries",
+      "kor": "오, 고양이가 깜빡거린다."
+    },
+    {
+      "start_ms": 593955,
+      "end_ms": 594915,
+      "speaker": "sion",
+      "kor": "사라졌나요?"
+    },
+    {
+      "start_ms": 594995,
+      "end_ms": 596750,
+      "speaker": "akiha",
+      "kor": "또 나타났어요."
+    },
+    {
+      "start_ms": 598665,
+      "end_ms": 602655,
+      "speaker": "neco",
+      "kor": "1도트의 엑스터시를 느꼈달까~,"
+    },
+    {
+      "start_ms": 602735,
+      "end_ms": 605730,
+      "speaker": "neco",
+      "kor": "잔기가 1기 줄어든 것 같냥."
+    },
+    {
+      "start_ms": 605810,
+      "end_ms": 606830,
+      "speaker": "neco",
+      "kor": "정말이지..."
+    },
+    {
+      "start_ms": 606910,
+      "end_ms": 610615,
+      "speaker": "neco",
+      "kor": "완전 빌어먹게 유감스러운 기분냥..."
+    },
+    {
+      "start_ms": 610750,
+      "end_ms": 614025,
+      "speaker": "sion",
+      "kor": "이건... 죽었다는 뜻일까요?"
+    },
+    {
+      "start_ms": 614105,
+      "end_ms": 618615,
+      "speaker": "akiha",
+      "kor": "그런 모양이네요. 은근히 무서운 곳이군요, 여기."
+    },
+    {
+      "start_ms": 618710,
+      "end_ms": 619820,
+      "speaker": "ries",
+      "kor": "자, 갈까."
+    },
+    {
+      "start_ms": 619900,
+      "end_ms": 623930,
+      "speaker": "neco",
+      "kor": "에엑~?! 저기, 승부는요..."
+    },
+    {
+      "start_ms": 624115,
+      "end_ms": 627190,
+      "speaker": "satsuki",
+      "kor": "죽었으니까 네 패배야."
+    },
+    {
+      "start_ms": 629395,
+      "end_ms": 632250,
+      "speaker": "neco",
+      "kor": "삿칭... 무서워..."
+    }
+  ]
+}

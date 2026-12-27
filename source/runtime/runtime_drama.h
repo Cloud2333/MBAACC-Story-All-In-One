@@ -42,22 +42,10 @@ struct DramaState {
         suppress2pStartOnEnter = false;
         audioRecord = nullptr;
         audioPath[0] = L'\0';
+        clock = {};
+        sampleAt = 0;
     }
 } g_drama;
-
-// Compatibility aliases for check_drama_native.cpp.
-int& dramaRequested = g_drama.requested;
-int& dramaPlaying = g_drama.playing;
-bool& dramaWaitForRelease = g_drama.waitForRelease;
-bool& dramaReturnToStory = g_drama.returnToStory;
-DramaButton& dramaButton = g_drama.button;
-drama::Presentation*& dramaPresentation = g_drama.presentation;
-int& dramaStage = g_drama.stage;
-int& dramaStageSubmitted = g_drama.stageSubmitted;
-BgmCursor& dramaClock = g_drama.clock;
-bool& dramaPaused = g_drama.paused;
-bool& dramaSampleReady = g_drama.sampleReady;
-bool& dramaSamplePlaying = g_drama.samplePlaying;
 
 bool sampleDramaAudio() {
     const auto previous = g_drama.clock.playedBytes;
@@ -427,7 +415,10 @@ bool dramaAtEnd(DWORD time, DWORD duration, bool playing) {
 
 void updateDramaPlayback(IDirect3DDevice9* device) {
     std::lock_guard<std::mutex> overlayLock(overlayDeviceMutex);
-    if (deviceLost) return;
+    if (deviceLost) {
+        g_drama.sampleAt = GetTickCount64();
+        return;
+    }
     const int submittedStage = g_drama.stageSubmitted;
     g_drama.stageSubmitted = drama::NoStage;
     const bool opening = g_drama.requested >= 0;
@@ -490,6 +481,7 @@ void updateDramaPlayback(IDirect3DDevice9* device) {
     } else {
         const bool playing = g_drama.sampleReady ? g_drama.samplePlaying : sampleDramaAudio();
         const auto time = g_drama.clock.time(1000);
+        if (!g_drama.sampleReady) g_drama.presentation->advance(time);
         if (dramaAtEnd(time, g_drama.presentation->duration(), playing)) {
             if (!dramaAutoContinues(requested)) {
                 closeDramaPlayback();

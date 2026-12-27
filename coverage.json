@@ -1,25 +1,4 @@
 {
-  "menu_labels": 138,
-  "settings_values": 73,
-  "binding_actions": 12,
-  "menu_descriptions": 129,
-  "game_messages": 134,
-  "story_translations": 3095,
-  "story_scripts": 224,
-  "mbac_scripts": 147,
-  "react_scripts": 148,
-  "story_nameplates": 40,
-  "menu_textures": 180,
-  "move_names": 1424,
-  "pre_fight_move_cards": 95,
-  "apm_move_cards": 186,
-  "command_condition_labels": 27,
-  "training_panel_texts": 108,
-  "extra_descriptions": 373,
-  "japanese_story_units": 3095,
-  "added_glyphs": 966,
-  "lore_reviewed_pages": 429,
-  "lore_term_updates": 90,
   "pack_directory": "packs/8eed505cef594c3d1c01",
   "archives": {
     "0003.p": {
@@ -39,8 +18,6 @@
       "localized_sha256": "457936fee83d57a9ada427c33a9fca1c84c1920c26d93573f0790e2755456898"
     }
   },
-  "compact_latin_cells": 0,
-  "loose_story_scripts": 402,
   "compact_latin_codes": {},
   "latin_runs": {
     "TATARI": "f560f561f562f563",

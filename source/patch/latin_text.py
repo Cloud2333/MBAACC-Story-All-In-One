@@ -1,7 +1,6 @@
 """Display translated Latin and digits at half width in both text renderers."""
 
 import re
-import struct
 import json
 from collections.abc import Mapping
 from functools import cache, lru_cache
@@ -12,8 +11,8 @@ from types import MappingProxyType
 from PIL import Image, ImageDraw, ImageFont
 
 from catalog import canonical, require
-from font_cn import (BITMAPS, CARRIER_SLOTS, DIALOGUE_WEIGHT, MISSING, TABLE_WORDS,
-                     BitmapFont, available_carriers, index, pack_pixels)
+from font_cn import (BITMAPS, CARRIER_SLOTS, DIALOGUE_WEIGHT, MISSING,
+                     BitmapFont, available_carriers, pack_pixels)
 from story import (CLAUSE_END, KINSOKU_END, KINSOKU_START, UNBREAKABLE,
                    replace_spans, scan, wrap_glyphs)
 
@@ -83,15 +82,11 @@ def verify_carriers(cells, runs):
 class DialogueLatin:
     """Lay out a run at the face's natural advances, then slice it for the native bitmap reader."""
 
-    def __init__(self, font_files, previous, runs, face_path, *, rebuild=False):
+    def __init__(self, font_files, previous, runs, face_path):
         verify_carriers(previous, runs)
-        # The archival builder rasterizes new fonts from scratch. Do not decode
-        # already-packed runs from the old atlas in this one mode.
-        if rebuild:
-            previous, runs = {}, {}
         self.fonts = {key: BitmapFont(data) for key, data in font_files.items()}
-        self.previous = {cell: bytes.fromhex(code) for cell, code in (previous or {}).items()}
-        self.unpack = {code: cell.encode('ascii') for cell, code in self.previous.items()}
+        self.unpack = {bytes.fromhex(code): cell.encode('ascii')
+                       for cell, code in (previous or {}).items()}
         self.free = available_carriers(self.fonts.values())
         self.alnum = {chr(ord(char) + 0xFEE0).encode('cp932'): char for char in LETTERS}
         self.alnum.update({char.encode('ascii'): char for char in LETTERS})
@@ -131,9 +126,6 @@ class DialogueLatin:
             result.extend(self.pack_text(text))
             current = end
         return bytes(result)
-
-    def cell_codes(self):
-        return {cell: code.hex() for cell, code in self.previous.items()}
 
     def register_run(self, text, raw):
         # Input to the next build may already be packed. Decode the complete run
@@ -215,7 +207,8 @@ class DialogueLatin:
                         if spelled and self.runs.get(spelled.decode('ascii'), b'').startswith(cell):
                             token = spelled.decode('ascii')
                             data = self.runs[token]
-                            assert b''.join(units[i:i+len(data)//2]) == data
+                            require(b''.join(units[i:i+len(data)//2]) == data,
+                                    f"Latin run mismatch at cell {i}: {token!r}")
                             i += len(data)//2
                             if len(data) > 2 * limit:
                                 # A single serial number can be longer than the box.
@@ -249,42 +242,6 @@ class DialogueLatin:
             if updated != body:
                 changes.append((item.begin, item.end, updated))
         return replace_spans(raw, changes)
-
-    def fonts_with_latin(self):
-        result = {}
-        runs = [(text, list(encoded_units(raw))) for text, raw in self.new_runs.items()]
-        for name, font in self.fonts.items():
-            table = font.table.copy()
-            bitmaps = bytearray(font.raw[BITMAPS:])
-            for text, codes in runs:
-                width = font.width * len(codes)
-                if font.group == 8:
-                    strip = small_run(text, width)
-                else:
-                    strip = Image.new('L', (4 * width, 120))
-                    left, _, right, _ = self.face.getbbox(text, anchor='ls')
-                    x = (strip.width - (right - left)) // 2 - left
-                    baseline = 83
-                    ImageDraw.Draw(strip).text((x, baseline), text, font=self.face, anchor='ls', fill=255)
-                    # Keep the common baseline, fitting the descenders into the
-                    # space below it without narrowing the glyph outlines.
-                    canvas = strip.crop((0, 0, strip.width, 4 * font.height))
-                    tail = strip.crop((0, baseline, strip.width, baseline + 26))
-                    canvas.paste(tail.resize((strip.width, canvas.height-baseline),
-                                             Image.Resampling.LANCZOS), (0, baseline))
-                    strip = canvas.resize((width, font.height), Image.Resampling.LANCZOS)
-                for i, code in enumerate(codes):
-                    table[index(code)] = len(bitmaps) // font.stride
-                    tile = strip.crop((i * font.width, 0, (i+1) * font.width, font.height))
-                    if font.group == 8:
-                        bitmaps.extend(tile.convert('1', dither=Image.Dither.NONE).tobytes())
-                    else:
-                        pixels = list(tile.getdata())
-                        bitmaps.extend(((a + 8) // 17) << 4 | ((b + 8) // 17)
-                                       for a, b in zip(pixels[::2], pixels[1::2]))
-            result[name] = (struct.pack('<3H2B', len(bitmaps) // font.stride, font.width, font.height,
-                                        font.group, font.shades) + struct.pack(f'<{TABLE_WORDS}H', *table) + bitmaps)
-        return result
 
 
 # Three columns of ink and a one-pixel gutter per character in the 8x8 monochrome font.

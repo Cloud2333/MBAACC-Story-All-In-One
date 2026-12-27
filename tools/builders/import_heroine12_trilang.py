@@ -72,25 +72,61 @@ def render(nodes):
 # Reviewed v2 dialogue only. Keys are (chapter, native PC), values are
 # (exact frozen v1 text, replacement). All original ZH cue offsets still apply.
 ZH_CHAPTER_OVERRIDES = {
+    (1, 46): (
+        "这儿　就是那个女人的家　对吧！！",
+        "这里　就是那个女人的　House吧！！"),
     (1, 55): (
         "写作「{玄人|专业人士}门」，读作「Proto门」。\n可是……就这片死气沉沉的废墟，\n也好意思叫「宫殿」？",
         "「玄人」就是{专业人士|Pro no hiTO}，取头尾拼成\n「Proto门」，对吧。可是……\n就这片死气沉沉的废墟，也好意思叫「宫殿」？"),
+    (1, 64): (
+        "随手一画，MIB立马上门！\n捏着嗓子笑一声，法务部立刻找上你！\n哦，太可怕了！！",
+        "随手一画，MIB立马上门！\n捏着嗓子笑一声，法务部就判你出局！\n哦，Terrible！！"),
     (1, 73): (
         "……不对，那位是个水管工。\n虽说他救过王国，救过南国，\n到头来连银河都给救了。",
         "……不对，那位明明只是个水管工，\n却救过王国，救过南国，\n到头来连银河都救了。"),
+    (1, 80): (
+        "喂——！刚才是谁在这儿说个没完，\n非得把美国和京都那两家\n全得罪光了才甘心啊——！",
+        "喂——！刚才谁在那儿说个没完！\n非得让美国和京都那两家的法务部\n一起找上门才甘心吗——！"),
+    (1, 104): (
+        "……怎么说呢，真不起眼啊……\n我个人倒是又Love又Live的，\n可她这黄金女主角也太缺含金量了吧！！",
+        "……怎么说呢，真不起眼啊……\n我个人倒是很想看她来场Love Live！\n可她这黄金女主角也太缺含金量了吧！！"),
+    (1, 145): (
+        "我不吭声，你们还说上瘾了！？\n小心我学那只老鼠告你们哦！\n不，还是直接咒死你们来得快！！",
+        "我不吭声，你们还说上瘾了！？\n小心我祭出老鼠家的法务部告你们哦！\n不，还是直接咒死你们来得快！！"),
     (1, 161): (
         "你也是TM的女主角，\n应该早就看出问题在哪了吧？",
         "你既然也是TM女主角之一，\n应该也明白现状是不对的吧？"),
+    (1, 268): (
+        "这个就送给你们吧。\n毕竟按RPG的规矩，打完一仗，\n总该触发个「获得道具」的事件嘛。",
+        "这个就送给你们吧。\n按RPG的规矩，打完一仗，\n总得立个「获得道具」的Flag嘛。"),
     (1, 526): ("四周只剩「暂停」的回声。", "「暂停」的呼声在四周徒劳地回荡。"),
+    (1, 609): (
+        "绫香　挨这一下够死好几回了。",
+        "绫香　惨遭过量击杀！"),
+    (1, 953): (
+        "希耶尔　被勾起了惨痛的回忆！",
+        "希耶尔的　心理阴影发作了！"),
+    (1, 955): (
+        "绫香「活该，哈哈哈！」",
+        "绫香「活该哈哈哈哈哈」"),
     (1, 1082): (
         "希耶尔　孩子气的决胜术式（Finality）！",
         "希耶尔　毫无风度的决胜术式（Finality）！"),
     (1, 1087): ("绫香「你就没点人情味吗——（泪）！」", "绫香「你们就这么无情，连滴眼泪都没有吗——（泪）！」"),
+    (1, 1169): (
+        "女主角X潇洒地离去了！",
+        "女主角X　耍完酷就走了！"),
     (1, 2133): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
     (1, 2479): ("女主角X的　挥砍！", "女主角X的　下劈！"),
+    (2, 57): (
+        "（就算骨子里冷酷得像个恶魔，\n　也能把所有女孩都变成灰姑娘……\n　这才是偶像大师的风范啊！）",
+        "（哪怕骨子里冷酷得像个恶魔，\n　也能把所有女孩都捧成「灰姑娘女孩」……\n　这才是「偶像大师」啊！）"),
     (2, 93): (
         "……也就是年长又可靠的大姐姐属性。\n这么一来，魅力翻一倍，再翻一倍。\n嘿嘿嘿！按这个公式算……",
         "……也就是年长又可靠的大姐姐属性。\n这么一来，魅力翻一倍，再翻一倍。\n哞嘻嘻！按这个公式算……"),
+    (2, 136): (
+        "眼镜力和我不相上下……不，等等，\n眼镜系数超过300……列为处决对象！\n请瞄准了再扣扳机！",
+        "眼镜力和我不相上下……不，等等，\n眼镜系数超过300，执行对象！\n请慎重瞄准，扣下扳机！"),
     (2, 152): (
         "怎么能这样……！切题倒是切题，\n可这一身重甲裹得严严实实，\n露肤度Zero，谁爱看啊！",
         "怎么能这样……！切题倒是切题，\n可这一身重甲裹得严严实实，\n露肤/Zero，谁爱看啊！"),
@@ -102,13 +138,36 @@ ZH_CHAPTER_OVERRIDES = {
     (3, 338): (
         "红Saber　死抓着麦克风不放！\n全员受到伤害！五月一行　全灭了。",
         "红Saber　死抓着麦克风不放！\n全员受到伤害！五月　全灭了。"),
+    (3, 405): (
+        "红Saber　唱得更来劲了！",
+        "红Saber的　兴奋度上升了！"),
+    (3, 559): (
+        "红Saber　唱得更来劲了！",
+        "红Saber的　兴奋度上升了！"),
+    (3, 787): (
+        "希耶尔「皇帝唱不了歌，就只剩招人烦了」",
+        "希耶尔「不会唱歌的皇帝，只是个烦人角色罢了」"),
+    (3, 1274): (
+        "红Saber　唱得更来劲了！",
+        "红Saber的　兴奋度上升了！"),
+    (3, 1504): (
+        "红Saber　唱得更来劲了！",
+        "红Saber的　兴奋度上升了！"),
     (3, 1555): ("女主角X「你说谁是蓝色家里蹲！！", "女主角X「你说谁是蓝色尼特！！"),
     (3, 2544): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
     (3, 2891): ("女主角X的　挥砍！", "女主角X的　下劈！"),
     (4, 11): (
         "嗯，一切顺利！\n一开始还挺害怕的，\n现在倒是越来越像出来郊游了呢！",
         "嗯，顺利顺利。一开始还挺害怕的，\n现在倒是越来越像出来郊游了呢！"),
+    (4, 274): ("式　看得见死线。", "式　看得见死之线。"),
+    (4, 300): ("式　看得见死线。", "式　看得见死之线。"),
+    (4, 326): ("式　看得见死线。", "式　看得见死之线。"),
+    (4, 350): ("式　看得见死线。", "式　看得见死之线。"),
+    (4, 388): ("式　看得见死线。", "式　看得见死之线。"),
     (4, 306): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
+    (4, 362): (
+        "希耶尔「终结技！？」",
+        "希耶尔「Fatality！终结技！？」"),
     (4, 1360): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
     (4, 1706): ("女主角X的　挥砍！", "女主角X的　下劈！"),
     (5, 16): (
@@ -117,6 +176,12 @@ ZH_CHAPTER_OVERRIDES = {
     (5, 43): (
         "就是《Zero》里那位Saber小姐吧！\n我总觉得，如果是Saber小姐，\n她一定能懂我的！",
         "就是《Zero》里那位Saber小姐吧！\n我总觉得，唯独和Saber小姐，\n我一定能互相理解！"),
+    (5, 72): (
+        "哇，今天也傻可爱啊哈哈哈！\n啊，可不是说你可爱得要命，\n是说你傻得太可爱啦——！",
+        "哇，今天也可爱得要死啊哈哈哈！\n啊，不是说可爱得要死，\n是说蠢得要死，所以才可爱啦——！"),
+    (5, 75): (
+        "咻——！尽管掏空我们的钱包，\n让自己富起来吧——！\n啊，不过胸前就请继续一贫如洗。",
+        "咻——！尽管掏空我们的钱包，\n让自己富得流油吧——！\n啊，唯独胸围请继续保持赤贫。"),
     (5, 120): (
         "「不可能——！」「你是何方神圣——！？」\n还有「求求你饶我一命啊啊啊！」",
         "多来点「不可能——！」「你是何方神圣——！？」\n还有「求求你饶我一命啊啊啊！」之类的，"),
@@ -148,6 +213,9 @@ ZH_CHAPTER_OVERRIDES = {
     (8, 365): (
         "那可太好了！\n这下地球的能源问题，\n还有卫宫家的恩格尔系数问题都解决了！",
         "那可太好了！这下地球的能源问题，\n还有卫宫家那个「饿格尔系数」问题，\n都解决了！"),
+    (8, 442): (
+        "好啦，其他人也顺道一起上路吧？\n真对不住呀，可裸眼必须死。\n来，念首辞世俳句吧。",
+        "好啦，其他人也顺道一起上路吧？\n真对不住呀。裸眼者，死！\n来，咏出你的辞世俳句吧！"),
     (9, 109): (
         "你们要找的黄金女主角，\n是甜食系啦、肉食系啦、森系女孩啦，\n那一类的吗？",
         "你们要找的黄金女主角，是那种\n追潮流的「甜品妹」啦、肉食系啦、\n森系女孩啦，诸如此类的吗？"),
@@ -157,6 +225,12 @@ ZH_CHAPTER_OVERRIDES = {
     (9, 204): (
         "嗯哼——！\n好像找到感觉了！\n接下来要砰砰砰连发喽——！",
         "嗯哼——！好像找到感觉了！\n接下来要PON PON地连发喽——！"),
+    (9, 221): (
+        "再这样下去，恐怕连整个愚人节企划\n都得让她改得面目全非。\n事已至此，总得抵抗一下才行。",
+        "再这样下去，整个{愚人节|April Fool}企划\n怕是都要被她大笔一挥，彻底{改写|Rewrite}了。\n事已至此，总得抵抗一下才行。"),
+    (10, 115): (
+        "而我就是最极端的例子。\n格斗游戏里演反派，动画里没我的线，\n到了《CCC》更是闹成那样！",
+        "我就是最惨的活样板！\n格斗游戏里演反派，动画里压根没我的线，\n到了《CCC》更是……你们也看见了！"),
     (10, 134): (
         "别看我这样，我可是黄金女主角哦！？\n动一根手指就能把你撂倒！\n啊，嗯，现在是字面意思。",
         "别看我这样，我可是黄金女主角哦！？\n动一根手指就能把你撂倒！\n啊，嗯，现在是真的，物理意义上。"),
@@ -183,6 +257,9 @@ ZH_CHAPTER_OVERRIDES = {
         "奥西里斯「……正如……计算所示。\n　　　　　我是注定迎来这种未来的女主角……\n　　　　　这样……就好……了……」"),
     (10, 1332): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
     (10, 1678): ("女主角X的　挥砍！", "女主角X的　下劈！"),
+    (11, 76): (
+        "说白了，小说才出了第一卷，\n正经戏还好说，\n哪来得及连搞笑的路子也定下来呀——！",
+        "说白了，小说才出了一卷啊！\n正经戏还好说，连我该负责玩什么梗\n都还没定下来呢——！"),
     (12, 65): (
         "…………\n很抱歉，请先在这里等候。\n外籍人士另有安排。",
         "…………\n很抱歉，请先在这里等候。\n外籍人士走的是单独招聘通道。"),
@@ -212,12 +289,18 @@ ZH_CHAPTER_OVERRIDES = {
     (13, 152): (
         "这、这是什么离谱的结论啊——！\n为什么大家一当上神，\n就只知道走极端了啊——！？",
         "这、这是什么离谱的结论啊——！\n为什么大家一当上神，\n就只剩下非此即彼的想法了啊——！？"),
+    (13, 307): (
+        "不能忘记那些形象一落千丈的正牌女主角，\n也不能忘记那些愿意陪我们\n一起胡闹的创作者们。",
+        "不能忘记那些股价一路狂跌的正牌女主角，\n也不能忘记那些愿意陪我们\n一起胡闹的创作者们。"),
     (13, 392): (
         "五月神「……到此为止了。\n　　　　想让配角当上第一女主角，\n　　　　这个愿望打从一开始就是错的」",
         "五月神「……到此为止了。\n　　　　你想让次要女主角成为第一女主角，\n　　　　这个愿望打从一开始就是错的」"),
     (13, 413): (
         "五月神「就在这里消失吧。\n　　　　一切痛苦都将不复存在」",
         "五月神「就在这里消失吧。\n　　　　一切痛苦，都已经不存在了」"),
+    (13, 464): (
+        "五月「呜啊啊啊啊——！\n　　　高涨吧，我的软萌力！」",
+        "五月「呜啊啊啊啊——！\n　　　燃烧吧，我的软萌力！」"),
     (13, 1471): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
     (13, 1817): ("女主角X的　挥砍！", "女主角X的　下劈！"),
 }
@@ -485,13 +568,13 @@ def art_copy(hubs):
         1: (44, "ネズミー系アイドル AYAKA", "老鼠系偶像 AYAKA", "Mousney Idol AYAKA"),
         2: (119, "アームド・ゴルゴーン", "武装戈尔贡", "Armed Gorgon"),
         3: (95, "アイドル皇帝 赤セイバー", "偶像皇帝 红Saber", "Idol Emperor Red Saber"),
-        4: (31, "首きりバニー 両儀式", "斩首兔女郎 两仪式", "Beheading Bunny Shiki Ryougi"),
+        4: (31, "首きりバニー 両儀式", "斩首兔女郎 两仪式", "Beheading Bunny Ryougi Shiki"),
         5: (10, "CCC48 赤ランサー", "CCC48 红Lancer", "CCC48 Red Lancer"),
-        6: (26, "病弱隔離妹アイドル 石杖カナタ", "病弱隔离系妹妹偶像 石杖火铊", "Sickly Kid Sister Idol in Quarantine Kanata Ishizue"),
-        7: (100, "未確認飛行アイドル 蒼崎青子", "未确认飞行偶像 苍崎青子", "Unidentified Flying Idol Aoko Aozaki"),
+        6: (26, "病弱隔離妹アイドル 石杖カナタ", "病弱隔离系妹妹偶像 石杖火铊", "Sickly Kid Sister Idol in Quarantine Ishizue Kanata"),
+        7: (100, "未確認飛行アイドル 蒼崎青子", "未确认飞行偶像 苍崎青子", "Unidentified Flying Idol Aozaki Aoko"),
         8: (70, "ふわふわアイドル モコゥエイド", "毛茸茸偶像 毛绒奎特", "Fluffy Idol Fluffcueid"),
-        9: (39, "JKアイドル 日ノ岡ほむら", "JK偶像 日之冈焰", "Schoolgirl Idol Homura Hinooka"),
-        10: (2, "紅白系アイドル メガ林桜子", "红白系偶像 巨型林樱子", "Red & White Idol Sakurako Megabayashi"),
+        9: (39, "JKアイドル 日ノ岡ほむら", "JK偶像 日之冈焰", "Schoolgirl Idol Hinooka Homura"),
+        10: (2, "紅白系アイドル メガ林桜子", "红白系偶像 巨型林樱子", "Red & White Idol Megabayashi Sakurako"),
         11: (74, "神風魔法少女 ジャンヌ", "神风魔法少女 贞德", "Kamikaze Magical Girl Jeanne"),
         12: (11, "面接官 秋葉", "面试官 秋叶", "Interviewer Akiha"),
         13: (77, "アルティメットさつき", "终极五月", "Ultimate Satsuki"),
@@ -568,7 +651,7 @@ But all heroines are created equal.
 No heroine stands above another. No heroine may deny another her rights.
 Now five Bronze Heroines rise to spark a revolution in an industry set in its ways!"""
     add([137], *plus(title, cover))
-    for i, line in enumerate("""弓塚さつき　トップアイドル……は無理でも、フツーに出番があってフツーにエンディングがある、フツーのヒロインを夢見て上京したブロンズヒロイン。ヒロイン就職氷河期の憂き目にあい、路地裏でインディーズ活動中。|弓冢五月　虽说顶级偶像……大概没戏，但怀揣着“有普通戏份、有普通结局的普通女主角”梦想来到东京的青铜女主角。惨遭女主角就业冰河期的打击，目前正在小巷子从事地下独立偶像活动。|Satsuki Yumizuka — A Bronze who came to Tokyo dreaming of a normal part, a normal ending, a normal heroine's life. A top idol? Fat chance. The heroine hiring freeze left her on the back alley indie circuit.
+    for i, line in enumerate("""弓塚さつき　トップアイドル……は無理でも、フツーに出番があってフツーにエンディングがある、フツーのヒロインを夢見て上京したブロンズヒロイン。ヒロイン就職氷河期の憂き目にあい、路地裏でインディーズ活動中。|弓冢五月　虽说顶级偶像……大概没戏，但怀揣着“有普通戏份、有普通结局的普通女主角”梦想来到东京的青铜女主角。惨遭女主角就业冰河期的打击，目前正在小巷子从事地下独立偶像活动。|Yumizuka Satsuki — A Bronze who came to Tokyo dreaming of a normal part, a normal ending, a normal heroine's life. A top idol? Fat chance. The heroine hiring freeze left her on the back alley indie circuit.
 シオン　さつきの友人。過去にゴールドヒロインだった経歴を持つ。本来はシルバーヒロインだが、さつきへの友情でブロンズヒロインとして路地裏生活に甘んじている。というか、むしろ満喫している。|紫苑　五月的友人，过去曾有过担任黄金女主角的履历。原本是白银女主角，却出于对五月的友情，甘愿作为青铜女主角过着小巷子生活。倒不如说，她其实乐在其中。|Sion Eltnam Atlasia — Satsuki's friend. Once Gold, now Silver by rights. For Satsuki's sake she puts up with Bronze life in the alley. Actually, she loves it.
 リーズバイフェ　さつきの友人。本人にその気はないが、ヒロイン登録されている。クールな外見・言動から勘違いされがちだが、最強の面倒くさがり屋。自分がゴールドになる気はさらさらないが、さつきとシオンを全力で応援する。|莉兹拜斐　五月的友人。本人虽然毫无此意，却依然被登记为女主角。常因冷酷的外表与言行遭人误解，实则是史上最强的怕麻烦星人。自己丝毫不想成为黄金女主角，但会全力支持五月与紫苑。|Riesbyfe Stridberg — Satsuki's friend, on the heroine list despite her lack of interest. Her cool looks and manner fool you. She's the world's biggest slacker. No interest in Gold, but she'll give her all for Satsuki and Sion.
 シエル　当たり前のように参加している謎のヒロイン。いちばんやる気に満ちあふれている。口癖は「皆殺しにしましょう」|希耶尔　一位神秘的女主角，自然而然就混进了队伍。论干劲，谁也比不过她。口头禅是“把她们统统杀光吧”。|Ciel — A mystery heroine who joined like she belonged here. Nobody's more eager. Favorite line? “Let's kill them all.”
@@ -582,8 +665,8 @@ Now five Bronze Heroines rise to spark a revolution in an industry set in its wa
 ろび～な|Robina|Robina
 須藤友徳|须藤友德|Tomonori Sudo
 ワダアルコ|Wada Arco|Wada Arco
-こやまひろかず|Koyama Hirokazu|Hirokazu Koyama
-森井しづき|Morii Shizuki|Shizuki Morii
+こやまひろかず|小山广和|Hirokazu Koyama
+森井しづき|森井静希|Shizuki Morii
 Ｂすけ|B-suke|B-suke
 BUNBUN|BUNBUN|BUNBUN
 蒼月タカオ|苍月誉雄|Takao Aotsuki
@@ -631,17 +714,17 @@ BLACK|BLACK|BLACK
         if n in (1,3,4,5,7,10,12,13):
             battle = plus(("戦闘パート 演出・スクリプト アザナシ", "战斗部分 导演・脚本 Azanashi", "Battle Direction & Script: Azanashi"),
                           ("戦闘パート グラフィック 経験値 蒼月タカオ","战斗部分 美术 经验值 苍月誉雄","Battle Art: Keikenchi, Takao Aotsuki") if n!=13 else notes,
-                          ("戦闘パート エフェクト こやまひろかず","战斗部分 特效 Koyama Hirokazu","Battle FX: Hirokazu Koyama"))
+                          ("戦闘パート エフェクト こやまひろかず","战斗部分 特效 小山广和","Battle FX: Hirokazu Koyama"))
         extra = ("",)*3 if n!=4 else ("仕上げ 松岡美佳・千崎美賀子 コンポジット 寺尾優一・吉川冴","上色 松冈美佳・千崎美贺子 摄影合成 寺尾优一・吉川冴","Color: Mika Matsuoka, Mikako Senzaki / Compositing: Yuichi Terao, Sae Yoshikawa")
         credit_art = ("CCC48 赤ランサー（センター）", "CCC48 红Lancer（C位）", "CCC48 Red Lancer (Center)") if n == 5 else art
         add([credit], *plus(("シリーズ構成・監修 奈須きのこ", "系列构成・监督 奈须蘑菇", "Series & Supervision: Kinoko Nasu"),
                             [" ".join(pair) for pair in zip(writer_labels,scripts[writer])], combat,
                             ("ゴールドヒロイン", "黄金女主角", "Gold Heroine"), credit_art, ("デザイン・作画", "设计・作画", "Design & Art"), artist, extra,
                             ("アドベンチャーパート 演出・スクリプト 清兵衛 グラフィック 武内崇 こやまひろかず BLACK 蒼月タカオ 下越",
-                             "冒险部分 导演・脚本 清兵卫 美术 武内崇 Koyama Hirokazu BLACK 苍月誉雄 下越",
+                             "冒险部分 导演・脚本 清兵卫 美术 武内崇 小山广和 BLACK 苍月誉雄 下越",
                              "Adventure Direction & Script: Seibee / Art: Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi"),battle))
     general = ("音楽・効果音 KATE\nスクリプトエンジン O2 Engine（ノベルスフィア）\nプログラムサポート 笠井翔 b123400\n次回予告ナレーション 南央美\n公式webラジオ「ゆみづからじお！」南央美 仙台エリ 本多陽子 スタジオノワ フロンティアワークス\n公式携帯サイト のきつ（サツキスト） OKSG\n次回予告 森井しづき\n広報 笹谷徳郎\nデザイン WINFANWORKS",
-               "音乐・音效 KATE\n脚本引擎 O2 Engine（NovelSphere）\n程序支持 笠井翔 b123400\n下回预告旁白 南央美\n官方网络广播《弓冢广播！》南央美 仙台绘里 本多阳子 Studio NOIX Frontier Works\n官方手机站 Nokitsu（五月教徒） OKSG\n下回预告 Morii Shizuki\n宣传 笹谷德郎\n设计 WINFANWORKS",
+               "音乐・音效 KATE\n脚本引擎 O2 Engine（NovelSphere）\n程序支持 笠井翔 b123400\n下回预告旁白 南央美\n官方网络广播《弓冢广播！》南央美 仙台绘里 本多阳子 Studio NOIX Frontier Works\n官方手机站 Nokitsu（五月教徒） OKSG\n下回预告 森井静希\n宣传 笹谷德郎\n设计 WINFANWORKS",
                "Music & SFX: KATE\nO2 Engine (NovelSphere)\nProgramming Support: Sho Kasai, b123400\nPreview Voice: Omi Minami\nWeb Radio: Yumizuka Radio! — Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nOfficial Mobile Site: Nokitsu (Satsukist), OKSG\nPreviews: Shizuki Morii\nPR: Tokuro Sasatani\nDesign: WINFANWORKS")
     for i in [13,17,18,28,47,49,50,75,76,85,90,92,110]:
         thanks = {
@@ -654,7 +737,7 @@ BLACK|BLACK|BLACK
             110: ("アンノウン", "Unknown", "Unknown"),
         }.get(i)
         card_general = tuple("\n".join(ln for ln in g.splitlines()
-                                       if not ln.startswith(("次回予告 森井", "下回预告 Morii", "Previews: Shizuki")))
+                                       if not ln.startswith(("次回予告 森井", "下回预告 森井", "Previews: Shizuki")))
                              for g in general) if i == 47 else general
         add([i], *plus(card_general, (("スペシャルサンクス "+thanks[0], "特别鸣谢 "+thanks[1], "Special Thanks: "+thanks[2]) if thanks else ("",)*3),
                        ("制作プロデューサー 武内崇 監督 奈須きのこ 企画・制作 TYPE-MOON",
@@ -873,7 +956,7 @@ EN_RESUME = {'ch01_0022': ['No... ', '... I '],
  'ch01_2831': [''],
  'ch01_2853': [''],
  'ch02_0012': ['Two di'],
- 'ch02_0038': ['Wrong ', 'Wrestl'],
+ 'ch02_0038': ['Wrong ', 'Pro wr'],
  'ch02_0183': ['Moo-ho'],
  'ch02_0199': ['AAAAAH'],
  'ch02_0295': ['Care f'],
@@ -884,7 +967,7 @@ EN_RESUME = {'ch01_0022': ['No... ', '... I '],
  'ch03_0034': ['Makide'],
  'ch03_0057': ['Nasu?!'],
  'ch03_0082': ['Before'],
- 'ch03_0122': [' is so', ' so un', ' unbea', 'bearab', 'able!!'],
+ 'ch03_0122': [' is so', ' so ha', ' hard ', ' to be', ' bear!'],
  'ch03_0256': [' S C A', ' C A P', ' A P E', ' P E!!', ' E!!', '!!'],
  'ch03_0345': ['I see ', '(Thud.'],
  'ch03_3288': [''],

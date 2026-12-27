@@ -29,6 +29,7 @@ inline std::vector<bool> protectedBreaks(std::wstring_view whole) {
     }();
     std::vector<bool> protectedAt(whole.size() + 1);
     for (size_t at = 0; at < whole.size(); ++at) {
+        if (whole[at] < 0x80) continue;
         const auto group = wordsByInitial.find(whole[at]);
         if (group == wordsByInitial.end()) continue;
         for (auto word : group->second) {
@@ -42,17 +43,20 @@ inline std::vector<bool> protectedBreaks(std::wstring_view whole) {
 struct ReflowBreak {
     int pos = 0;
     bool hang = false;
+    bool trimSpace = false;
+    int indent = 0;
 };
 
 inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, const std::wstring& text,
                                                     const Gdiplus::Font& font, float width, bool balancePreview,
-                                                    const std::vector<bool>& protectedAt, bool hangJapanese = false) {
+                                                    const std::vector<bool>& protectedAt, bool hangJapanese = false,
+                                                    bool wordWrap = false, bool hardWrap = false) {
     using namespace Gdiplus;
-    constexpr std::wstring_view breakAfter = L"，、；：。！？!?」』”）】";
+    constexpr std::wstring_view breakAfter = L"，、；：。！？!?」』”»）】";
     constexpr std::wstring_view avoidBefore =
-        L"，、；：。！？!?,.：:;％%）)]》】〉」』”’"
+        L"，、；：。！？!?,.：:;％%）)]》】〉」』”»’"
         L"ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶー・々〆ゝゞヽヾ〜～";
-    constexpr std::wstring_view avoidAfter = L"「『“‘（(【[《〈";
+    constexpr std::wstring_view avoidAfter = L"「『“«‘（(【[《〈";
     const int length = static_cast<int>(text.size());
     if (!length) return {};
     const std::wstring_view whole(text);
@@ -66,11 +70,41 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
         constexpr std::wstring_view numerals = L"一二三四五六七八九十百千万億数";
         return (c >= L'0' && c <= L'9') || (c >= L'０' && c <= L'９') || numerals.find(c) != numerals.npos;
     };
+    const auto isLowSurrogate = [](wchar_t c) { return c >= 0xDC00 && c <= 0xDFFF; };
+    const auto isWordChar = [](wchar_t c) {
+        return (c >= L'A' && c <= L'Z') || (c >= L'a' && c <= L'z') ||
+               (c >= L'0' && c <= L'9') || (c >= 0x00C0 && c <= 0x024F) ||
+               (c >= 0x0400 && c <= 0x052F) || c == L'\'' || c == L'\u2019';
+    };
+    const auto symbolRunLength = [&](int at, wchar_t ch) {
+        int lo = at, hi = at;
+        while (lo > 0 && text[lo - 1] == ch) --lo;
+        while (hi < length && text[hi] == ch) ++hi;
+        return hi - lo;
+    };
+    const auto canBreakSymbolRun = [&](int at) {
+        const wchar_t before = text[at - 1], after = text[at];
+        if (isLowSurrogate(after) || isWordChar(before) || isWordChar(after)) return false;
+        if (avoidAfter.find(before) != whole.npos) return false;
+        if (before == after && before != L' ') {
+            return hardWrap || symbolRunLength(at, before) >= 4;
+        }
+        if (avoidBefore.find(after) != whole.npos) return false;
+        if (!hardWrap) {
+            const int beforeRun = before != L' ' ? symbolRunLength(at - 1, before) : 0;
+            const int afterRun = after != L' ' ? symbolRunLength(at, after) : 0;
+            if (beforeRun < 4 && afterRun < 4) return false;
+        }
+        return true;
+    };
     const auto canBreak = [&](int at) {
         const auto before = text[at - 1], after = text[at];
-        if (protectedAt[at] || (latin(before) && latin(after)) ||
+        if (isLowSurrogate(after) || protectedAt[at] || (latin(before) && latin(after)) ||
             (katakana(before) && katakana(after)) || (jpNum(before) && katakana(after)) ||
             after == L' ' || avoidBefore.find(after) != whole.npos || avoidAfter.find(before) != whole.npos) return false;
+        // Keep contractions, hyphenated names, quotes and ellipses intact.
+        // A closed em dash is also a boundary, except inside a dash run.
+        if (wordWrap) return before == L' ' || (before == L'—' && after != L'—');
         if (after == L'…' && before != L'…' && breakAfter.find(before) == whole.npos) return false;
         if (before == after && (after == L'…' || after == L'—' || after == L'―')) {
             int first = at - 1;
@@ -84,10 +118,10 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
     format.SetFormatFlags(format.GetFormatFlags() | StringFormatFlagsLineLimit);
     const float lineHeight = font.GetHeight(&canvas) + 1.0f;
     const RectF lineBox(0, 0, width, lineHeight);
+    StringFormat indentFormat(StringFormat::GenericTypographic());
+    indentFormat.SetFormatFlags(indentFormat.GetFormatFlags() | StringFormatFlagsMeasureTrailingSpaces);
     float indentWidth = 0.0f;
     if (hangJapanese) {
-        StringFormat indentFormat(StringFormat::GenericTypographic());
-        indentFormat.SetFormatFlags(indentFormat.GetFormatFlags() | StringFormatFlagsMeasureTrailingSpaces);
         RectF bounds;
         const wchar_t fullSpace = L'\u3000';
         indentWidth = canvas.MeasureString(&fullSpace, 1, &font, PointF(0, 0), &indentFormat, &bounds) == Ok &&
@@ -106,10 +140,27 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
             text[start] == L'「' || text[start] == L'『' ||
             (text[start] == L'\u3000' && (start + 1 >= end || text[start + 1] != L'\u3000'))
         );
+        int indentEnd = start;
+        if (wordWrap) {
+            while (indentEnd < end && text[indentEnd] == L' ') ++indentEnd;
+        }
+        const int leadingSpaces = indentEnd < end ? indentEnd - start : 0;
+        const bool explicitIndent = wordWrap && leadingSpaces >= 2;
+        int wrapIndent = 0;
+        RectF indentBox = lineBox;
+        if (explicitIndent) {
+            RectF bounds;
+            if (canvas.MeasureString(text.data() + start, leadingSpaces, &font, PointF(0, 0),
+                                     &indentFormat, &bounds) == Ok &&
+                bounds.Width >= 1.0f && bounds.Width < width * 0.5f) {
+                wrapIndent = leadingSpaces;
+                indentBox = RectF(0, 0, (std::max)(1.0f, width - bounds.Width), lineHeight);
+            }
+        }
         const auto layout = [&](bool phraseBreaks) {
             std::vector<int> breaks;
             for (int first = start; first < end;) {
-                const RectF& activeBox = (hang && first > start) ? contBox : lineBox;
+                const RectF& activeBox = first > start ? (hang ? contBox : wrapIndent > 0 ? indentBox : lineBox) : lineBox;
                 auto& count = fitted[first];
                 if (count < 0) {
                     RectF bounds;
@@ -117,9 +168,78 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
                 }
                 const int limit = (std::min)(end, first + (std::max)(1, count));
                 if (limit == end) break;
+                const int minSplit = (wordWrap && first == start && indentEnd < end) ? indentEnd : first;
                 int split = limit;
-                while (split > first && !canBreak(split)) --split;
-                if (split == first) split = limit; // An indivisible run wider than this box.
+                while (split > minSplit && !canBreak(split)) --split;
+                if (split <= minSplit && wordWrap) {
+                    // 1. Long decorative bar/punctuation runs (e.g. "────...", "……...") wrap cleanly
+                    //    without splitting normal Latin/Cyrillic or Korean words.
+                    split = limit;
+                    while (split > minSplit && !canBreakSymbolRun(split)) --split;
+                    // 2. When a whitespace-delimited token exceeds width, allow breaking after
+                    //    U+002D '-', keeping '-' at the end of the broken line.
+                    if (split <= minSplit) {
+                        int hyphenFloor = minSplit;
+                        while (hyphenFloor < end && (avoidAfter.find(text[hyphenFloor]) != whole.npos ||
+                                                     text[hyphenFloor] == L'"' || text[hyphenFloor] == L'\''))
+                            ++hyphenFloor;
+                        while (hyphenFloor < end && text[hyphenFloor] == L'-') ++hyphenFloor;
+                        split = limit;
+                        while (split > hyphenFloor &&
+                               !(text[split - 1] == L'-' && text[split] != L'-' &&
+                                 !protectedAt[split] && !isLowSurrogate(text[split]) &&
+                                 avoidBefore.find(text[split]) == whole.npos)) --split;
+                        if (split <= hyphenFloor) split = minSplit;
+                    }
+                    // 3. An eojeol wider than an empty row may break between Hangul syllables
+                    //    (keeping repeated 2-syllable units like "아직아직..." whole).
+                    if (split <= minSplit) {
+                        const auto syllable = [](wchar_t ch) { return ch >= 0xAC00 && ch <= 0xD7A3; };
+                        split = limit;
+                        while (split > minSplit && !(syllable(text[split - 1]) && syllable(text[split]))) --split;
+                        if (split > minSplit) {
+                            int runStart = split;
+                            while (runStart > minSplit && syllable(text[runStart - 1])) --runStart;
+                            int runEnd = split;
+                            while (runEnd < end && syllable(text[runEnd])) ++runEnd;
+                            const int runLen = runEnd - runStart;
+                            if (runLen >= 6 && (runLen & 1) == 0) {
+                                bool pairRepeat = text[runStart] != text[runStart + 1];
+                                for (int k = 2; pairRepeat && k < runLen; ++k) {
+                                    if (text[runStart + k] != text[runStart + (k & 1)]) pairRepeat = false;
+                                }
+                                if (pairRepeat && ((split - runStart) & 1) != 0 && split - 1 > runStart) --split;
+                            }
+                        }
+                    }
+                    // 4. At the minimum font size (or fixed-size surfaces), fall back to
+                    //    codepoint-boundary character wrapping so no single token overflows.
+                    if (split <= minSplit && hardWrap) {
+                        split = limit;
+                        while (split > minSplit && isLowSurrogate(text[split])) --split;
+                        if (split <= minSplit) {
+                            split = (std::min)(end, (std::max)(limit, minSplit) + 1);
+                            while (split < end && isLowSurrogate(text[split])) ++split;
+                        }
+                        if (split >= end) break;
+                    }
+                    // 5. While font fitting above the floor, keep indivisible Latin/Cyrillic words
+                    //    whole so the caller can shrink the font size to fit them intact.
+                    if (split <= minSplit) {
+                        split = (std::max)(limit, minSplit) + 1;
+                        while (split < end && !canBreak(split)) ++split;
+                        if (split >= end) break;
+                    }
+                }
+                if (split <= minSplit) {
+                    split = limit;
+                    while (split > minSplit && isLowSurrogate(text[split])) --split;
+                    if (split <= minSplit) {
+                        split = (std::min)(end, (std::max)(limit, minSplit) + 1);
+                        while (split < end && isLowSurrogate(text[split])) ++split;
+                    }
+                    if (split >= end) break;
+                }
                 if (phraseBreaks) {
                     const int spare = balancePreview ? 6 : 4;
                     const int floor = (std::max)(first + 1, limit - spare);
@@ -143,30 +263,43 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
             return breaks;
         };
         auto breaks = layout(false);
-        if (!breaks.empty()) {
+        if (!wordWrap && !breaks.empty()) {
             auto phrased = layout(true);
             if (phrased.size() <= breaks.size()) breaks.swap(phrased);
         }
-        // Rebalance an automatic one-word English tail within its own
-        // paragraph. Never move an authored break or add another line.
-        if (!breaks.empty() && end - breaks.back() <= 10 && text[breaks.back() - 1] == L' ') {
+        // Only rebalance the last two lines. Measure shaped strings rather
+        // than counting letters. The previous line can only get shorter,
+        // and the replacement tail must fit the same one-line box.
+        // Skip rebalancing for explicitly indented lines (>= 2 leading spaces)
+        // so leading indent width is never treated as content width.
+        if (wordWrap && !breaks.empty() && !explicitIndent) {
             const int from = breaks.size() == 1 ? start : breaks[breaks.size() - 2];
-            const int floor = from + (end - from) / 2;
-            int best = breaks.back();
-            for (int pos = best - 1; pos >= floor && pos > from; --pos) {
-                if (text[pos - 1] != L' ' || !latin(text[pos]) || !canBreak(pos)) continue;
-                best = pos;
-                if (end - best >= 17) break;
-            }
-            if (best != breaks.back()) {
+            const int minPos = (from == start && indentEnd < end) ? indentEnd : from;
+            const auto measure = [&](int first, int last) {
                 RectF bounds;
                 int count = 0;
-                const RectF& tailBox = hang ? contBox : lineBox;
-                canvas.MeasureString(text.data() + best, end - best, &font, tailBox, &format, &bounds, &count);
-                if (count == end - best) breaks.back() = best;
+                if (canvas.MeasureString(text.data() + first, last - first, &font, lineBox,
+                                         &format, &bounds, &count) != Ok || count != last - first)
+                    return width + 1;
+                return bounds.Width;
+            };
+            int best = breaks.back();
+            const float tail = measure(best, end);
+            if (tail < width * .45f || text.find(L' ', best) >= static_cast<size_t>(end)) {
+                float score = width;
+                for (int pos = best; pos > minPos; --pos) {
+                    if (!canBreak(pos)) continue;
+                    const float right = measure(pos, end);
+                    if (right > width) break;
+                    const float left = measure(from, pos);
+                    const float difference = std::abs(left - right);
+                    if (difference < score) { best = pos; score = difference; }
+                    if (left <= right) break;
+                }
+                breaks.back() = best;
             }
         }
-        for (int split : breaks) allBreaks.push_back({split, hang});
+        for (int split : breaks) allBreaks.push_back({split, hang, wordWrap && text[split - 1] == L' ', wrapIndent});
         start = end + static_cast<int>(end < length);
     }
     return allBreaks;
@@ -177,14 +310,17 @@ inline std::wstring applyReflowBreaks(const std::wstring& text, int visibleLengt
     const int length = static_cast<int>(text.size());
     visibleLength = (std::clamp)(visibleLength, 0, length);
     if (!visibleLength) return {};
+    size_t extra = breaks.size() * 2;
+    for (const auto& br : breaks) extra += static_cast<size_t>((std::max)(0, br.indent));
     std::wstring visible;
-    visible.reserve(static_cast<size_t>(visibleLength) + breaks.size() * 2);
+    visible.reserve(static_cast<size_t>(visibleLength) + extra);
     int first = 0;
     for (const auto& br : breaks) {
         if (br.pos >= visibleLength) break;
-        visible.append(text, first, br.pos - first);
+        visible.append(text, first, br.pos - first - int(br.trimSpace));
         visible += L'\n';
         if (br.hang) visible += L'\u3000';
+        else if (br.indent > 0) visible.append(static_cast<size_t>(br.indent), L' ');
         first = br.pos;
     }
     visible.append(text, first, visibleLength - first);
@@ -193,18 +329,54 @@ inline std::wstring applyReflowBreaks(const std::wstring& text, int visibleLengt
 
 inline std::wstring reflowDialogue(Gdiplus::Graphics& canvas, const std::wstring& text, int visibleLength,
                                    const Gdiplus::Font& font, float width, bool balancePreview,
-                                   const std::vector<bool>& protectedAt, bool hangJapanese = false) {
+                                   const std::vector<bool>& protectedAt, bool hangJapanese = false,
+                                   bool wordWrap = false, bool hardWrap = false) {
     const int length = static_cast<int>(text.size());
     visibleLength = (std::clamp)(visibleLength, 0, length);
     if (!visibleLength) return {};
-    const auto breaks = computeReflowBreaks(canvas, text, font, width, balancePreview, protectedAt, hangJapanese);
+    const auto breaks = computeReflowBreaks(canvas, text, font, width, balancePreview, protectedAt, hangJapanese, wordWrap, hardWrap);
     return applyReflowBreaks(text, visibleLength, breaks);
 }
 
 inline std::wstring reflowDialogue(Gdiplus::Graphics& canvas, const std::wstring& text, int visibleLength,
                                    const Gdiplus::Font& font, float width, bool balancePreview = false,
-                                   bool hangJapanese = false) {
-    return reflowDialogue(canvas, text, visibleLength, font, width, balancePreview, protectedBreaks(text), hangJapanese);
+                                   bool hangJapanese = false, bool wordWrap = false, bool hardWrap = false) {
+    return reflowDialogue(canvas, text, visibleLength, font, width, balancePreview, protectedBreaks(text), hangJapanese, wordWrap, hardWrap);
+}
+
+inline bool startsWithSpeechQuote(std::wstring_view text) {
+    const auto first = text.find_first_not_of(L" \t\r\n\v\f\u00a0\u2028\u2029\u3000");
+    return first != text.npos && speechOpen.find(text[first]) != text.npos;
+}
+
+inline void quoteSpeech(std::wstring& text, int& visible, std::string_view code) {
+    if (text.empty()) return;
+    const bool complete = visible == static_cast<int>(text.size());
+    const auto open = speechOpen.find(text.front());
+    size_t depth = 0;
+    if (open != text.npos && speechEnd(text, open, depth) != text.npos) return;
+    const auto last = text.find_last_of(speechClose);
+    const auto close = last != text.npos && closingQuoteEdge(text, last) ? speechClose.find(text[last]) : text.npos;
+    // Respect a single authored edge even if it differs from the locale default.
+    const auto pair = open != text.npos ? open : close != text.npos ? close :
+        code == "rus" ? 2u : code == "eng" ? 1u : 0u;
+    if (open == text.npos) {
+        text.insert(0, 1, speechOpen[pair]);
+        ++visible;
+    }
+    if (close == text.npos) {
+        text.push_back(speechClose[pair]);
+        if (complete) ++visible;
+    }
+}
+
+inline const std::wstring& dialogueMessage(const DialoguePanel& panel, bool react, size_t index,
+                                           std::string_view code, int& visible, std::wstring& quoted) {
+    if (!react || index >= 2 || panel.speaker.empty() || panel.authoredQuotes || panel.text.empty() ||
+        (code == "jpn" && panel.text.front() == L'　')) return panel.text;
+    quoted = panel.text;
+    quoteSpeech(quoted, visible, code);
+    return quoted;
 }
 
 enum class Action { None, Next, History, Auto, Skip, Save, Load, Slot, Choice1, Choice2, Choice3, Choice4, Hint };
@@ -228,13 +400,32 @@ public:
         std::error_code error;
         const auto absolute = std::filesystem::absolute(folder, error);
         if (error || !session_.flushHistory() || !next.open(absolute, locale, code, saves, prologueBattle)) return false;
+        auto titleLogo = locale / L"ui/title_logo.png";
         if (!code.empty()) {
             for (const auto& label : legacyLabels())
                 if (!next.labels().count(label.first)) return false;
             for (const auto* required : {L"ui/dialogue.png", L"ui/dialogue_lower.png", L"ui/page_turn.png",
                                         L"ui/title_background.png", L"audio-levels.json"})
                 if (!std::filesystem::is_regular_file(folder / required, error)) return false;
-            if (!std::filesystem::is_regular_file(locale / L"ui/title_logo.png", error)) return false;
+            // Identical title art can be stored once under the shared VN root.
+            if (!std::filesystem::is_regular_file(titleLogo, error)) {
+                titleLogo = folder / L"ui/title_logo.png";
+                if (!std::filesystem::is_regular_file(titleLogo, error)) return false;
+            }
+        }
+        std::unordered_map<std::filesystem::path, float> audioGains;
+        std::ifstream levels(folder / L"audio-levels.json");
+        if (!code.empty() && !levels) return false;
+        if (levels) {
+            try {
+                const auto gains = nlohmann::json::parse(levels).get<std::unordered_map<std::string, long>>();
+                audioGains.reserve(gains.size());
+                for (const auto& [cue, attenuation] : gains)
+                    audioGains.emplace(absolute / std::filesystem::u8path(cue),
+                                       std::pow(10.0f, (std::clamp)(attenuation, -10000L, 2000L) / 2000.0f));
+            } catch (const nlohmann::json::exception&) {
+                return false;
+            }
         }
         close();
         session_ = std::move(next);
@@ -245,21 +436,25 @@ public:
         panelFits_ = {};
         uiFace_ = L"Microsoft YaHei UI";
         storyFace_ = uiFace_;
+        auto pickFace = [](std::initializer_list<const wchar_t*> candidates, const wchar_t* fallback) {
+            for (const auto* candidate : candidates) {
+                Gdiplus::FontFamily family(candidate);
+                if (family.GetLastStatus() == Gdiplus::Ok && family.IsStyleAvailable(Gdiplus::FontStyleRegular))
+                    return candidate;
+            }
+            return fallback;
+        };
         if (code == "eng") {
             uiFace_ = L"Segoe UI";
             storyFace_ = uiFace_;
+        } else if (code == "kor") {
+            uiFace_ = storyFace_ = pickFace({L"Malgun Gothic", L"Gulim", L"Dotum"}, L"Malgun Gothic");
+        } else if (code == "rus") {
+            uiFace_ = storyFace_ = pickFace({L"Segoe UI", L"Arial", L"Tahoma"}, L"Segoe UI");
         } else if (code == "zh") {
             uiFace_ = L"Microsoft YaHei";
             storyFace_ = uiFace_;
         } else if (code == "jpn") {
-            auto pickFace = [](std::initializer_list<const wchar_t*> candidates, const wchar_t* fallback) {
-                for (const auto* candidate : candidates) {
-                    Gdiplus::FontFamily family(candidate);
-                    if (family.GetLastStatus() == Gdiplus::Ok && family.IsStyleAvailable(Gdiplus::FontStyleRegular))
-                        return candidate;
-                }
-                return fallback;
-            };
             uiFace_ = pickFace({L"Yu Gothic UI", L"Yu Gothic", L"MS Gothic"}, L"MS Gothic");
             // Use fullwidth Japanese metrics (Yu Gothic / MS Gothic) for story body so U+3000
             // paragraph indents and opening brackets 「 align on an exact 1-em grid.
@@ -276,18 +471,7 @@ public:
         hasPaintedMenuFade_ = false;
         entrySelection_ = 0;
         dirty_ = true;
-        audioGains_.clear();
-        std::ifstream levels(folder / L"audio-levels.json");
-        if (levels) {
-            try {
-                const auto gains = nlohmann::json::parse(levels).get<std::map<std::string, long>>();
-                for (const auto& [cue, attenuation] : gains)
-                    audioGains_.emplace(absolute / std::filesystem::u8path(cue), std::pow(10.0f, (std::clamp)(attenuation, -10000L, 2000L) / 2000.0f));
-            } catch (const nlohmann::json::exception&) {
-                close();
-                return false;
-            }
-        }
+        audioGains_ = std::move(audioGains);
         if (session_.stackedLayout()) {
             dialogueFrame_.set(folder / L"ui" / L"dialogue.png");
             lowerDialogueFrame_.set(folder / L"ui" / L"dialogue_lower.png");
@@ -295,7 +479,7 @@ public:
         pageTurn_.set(folder / L"ui" / L"page_turn.png");
         activeTint_ = 0;
         if (session_.reactLayout() && (entryOpen_ || !code.empty())) {
-            entryLogo_.set(locale / L"ui" / L"title_logo.png");
+            entryLogo_.set(titleLogo);
             entryBackground_.set(folder / L"ui" / L"title_background.png");
             if (!entryBackground_.bitmap) entryBackground_.set(folder / L"backgrounds" / L"BG14.png");
         }
@@ -347,6 +531,12 @@ public:
         creditsArt_ = {};
         sceneLayer_ = {};
         outgoingLayer_.reset();
+        layerOpacity_ = 1.0f;
+        layerFading_ = false;
+        fadeOpacity_ = 1.0f;
+        shakeFrame_ = 0;
+        rollFrame_ = creditStartFrame_ = 0;
+        creditsSkipped_ = false;
         panelPortraits_ = {};
         voice_.close();
         sound_.close();
@@ -531,10 +721,7 @@ public:
                 }
                 historyEnd_ = historyEntries_.size();
             } else {
-                const auto paused = now >= historyOpenedAt_ ? now - historyOpenedAt_ : 0;
-                since_ += paused;
-                advanceAt_ += paused;
-                if (outgoingBackground_) fadeStarted_ += paused;
+                shiftClocks(now >= historyOpenedAt_ ? now - historyOpenedAt_ : 0);
             }
             dirty_ = true;
             return;
@@ -587,9 +774,15 @@ public:
                 activeTint_ = (*page.screenTint & 0x00FFFFFFu) | (alpha << 24);
                 dirty_ = true;
             }
-            if (outgoingLayer_ || (!page.layer.empty() && sceneLayer_.bitmap)) {
-                layerOpacity_ = progress;
-                dirty_ = true;
+            if (layerFading_) {
+                if (progress != layerOpacity_) {
+                    layerOpacity_ = progress;
+                    dirty_ = true;
+                }
+                if (progress >= 1.0f) {
+                    outgoingLayer_.reset();
+                    layerFading_ = false;
+                }
             }
             if (elapsed >= (page.sceneFrames * 1000 + 59) / 60 && session_.advance()) show(now);
             return;
@@ -651,6 +844,12 @@ public:
     }
 
 private:
+#ifdef VN_INGAME_AUDIT
+    friend struct OverlayAudit;
+#endif
+    bool westernLayout() const { return localeCode_ == "eng" || localeCode_ == "rus"; }
+    bool usesWordWrap() const { return westernLayout() || localeCode_ == "kor"; }
+
     enum class BattleHandoff { Idle, Requested, Dispatched };
     enum class MenuScreen { Story, Entry, Save, Load, Pause, History, Endings };
     static constexpr ULONGLONG MenuFadeDuration = 160, SkipDelay = 35;
@@ -707,10 +906,13 @@ private:
 
     float paintStoryText(Gdiplus::Graphics& canvas, const std::wstring& text, int length,
                         const Gdiplus::Font& font, const Gdiplus::RectF& visible,
-                        const Gdiplus::Brush& ink, const Gdiplus::Brush* shadow, bool turn, bool measureOnly = false) const {
+                        const Gdiplus::Brush& ink, const Gdiplus::Brush* shadow, bool turn,
+                        bool measureOnly = false, bool prewrapped = false) const {
         using namespace Gdiplus;
         if (!length) return 0;
         StringFormat format(StringFormat::GenericTypographic());
+        // Lines were fitted before reveal. A second GDI+ wrap can split a long word.
+        if (prewrapped) format.SetFormatFlags(format.GetFormatFlags() | StringFormatFlagsNoWrap);
         RectF layout(visible.X, visible.Y, visible.Width, 4096), bounds;
         canvas.MeasureString(text.c_str(), length, &font, layout, &format, &bounds);
         float bottom = bounds.GetBottom();
@@ -744,7 +946,8 @@ private:
         // A leading Segoe UI "j" extends 3 px left of its advance origin.
         // Allow ink in the existing panel padding without changing line breaks.
         RectF inkClip = visible;
-        if (localeCode_ == "eng") inkClip.Inflate(3.0f, 0.0f);
+        if (westernLayout()) inkClip.Inflate(3.0f, 0.0f);
+        else inkClip.Width += 2.0f;
         canvas.SetClip(inkClip);
         if (shadow) {
             RectF offset = layout;
@@ -889,18 +1092,39 @@ private:
         returnToTitle();
     }
 
+    void shiftClocks(ULONGLONG paused) {
+        since_ += paused;
+        advanceAt_ += paused;
+        if (outgoingBackground_) fadeStarted_ += paused;
+    }
+
     void returnToTitle() {
         session_.restart();
         voice_.close();
         sound_.close();
         music_.close();
         currentMusic_.clear();
+        creditsStaff_ = {};
+        creditsEnd_ = {};
+        creditsArt_ = {};
+        sceneLayer_ = {};
+        portrait_ = {};
+        background_ = {};
+        panelPortraits_ = {};
         activeTint_ = previousTint_ = 0;
         outgoingBackground_.reset();
         outgoingLayer_.reset();
         fadeOpacity_ = 1.0f;
         layerOpacity_ = 1.0f;
-        auto_ = skip_ = false;
+        layerFading_ = false;
+        rollFrame_ = creditStartFrame_ = 0;
+        creditsSkipped_ = false;
+        shakeFrame_ = 0;
+        letters_ = 0;
+        choiceSelection_ = 0;
+        battleHandoff_ = BattleHandoff::Idle;
+        auto_ = skip_ = history_ = padMenu_ = false;
+        saveMode_ = Action::None;
         entryOpen_ = true;
         endingsOpen_ = false;
         entrySelection_ = 0;
@@ -909,12 +1133,9 @@ private:
 
     void updateCredits(ULONGLONG now, bool skip) {
         const auto& credits = *session_.page().credits;
-        const auto elapsed = (now - since_) * 60 / 1000;
+        const auto elapsed = (now >= since_ ? now - since_ : 0) * 60 / 1000;
         const auto frame = creditStartFrame_ + elapsed;
         if (frame >= credits.frames) {
-            creditsStaff_ = {};
-            creditsEnd_ = {};
-            creditsArt_ = {};
             returnToTitle();
         } else if (skip && frame < credits.frames - 60) {
             if (creditsSkipped_ || !credits.glow.empty()) {
@@ -964,10 +1185,7 @@ private:
     }
 
     void closeSaveScreen(ULONGLONG now) {
-        const auto paused = now >= saveOpenedAt_ ? now - saveOpenedAt_ : 0;
-        since_ += paused;
-        advanceAt_ += paused;
-        if (outgoingBackground_) fadeStarted_ += paused;
+        shiftClocks(now >= saveOpenedAt_ ? now - saveOpenedAt_ : 0);
         saveMode_ = Action::None;
         dirty_ = true;
     }
@@ -1156,12 +1374,28 @@ private:
                           RectF(0, 660, Width, 27), &centered, &ink.secondary);
     }
 
+    float endingTitleSize(Gdiplus::Graphics& canvas, const wchar_t* text, float width) const {
+        float size = westernLayout() ? 17.0f : localeCode_ == "kor" ? 22.0f : 23.0f;
+        if (!usesWordWrap()) return size;
+        for (; size > 12; --size) {
+            const auto font = storyFont(size);
+            Gdiplus::RectF bounds;
+            if (canvas.MeasureString(text, -1, &font, Gdiplus::PointF(), &bounds) == Gdiplus::Ok &&
+                bounds.Width <= width) break;
+        }
+        return size;
+    }
+
     void paintEndingList(Gdiplus::Graphics& canvas) const {
         using namespace Gdiplus;
         const MenuInk ink;
         const RectF box(78, 35, 804, 650);
         menuFrame(canvas, ink, box, ui("endings"));
-        const Font title = storyFont(localeCode_ == "eng" ? 17.0f : 23.0f);
+        constexpr float subtitleX = 406;
+        const float titleX = box.X + 33, titleWidth = subtitleX - titleX - 8;
+        StringFormat titleFormat;
+        titleFormat.SetFormatFlags(StringFormatFlagsNoWrap);
+        titleFormat.SetTrimming(StringTrimmingEllipsisCharacter);
         const Font english(L"Times New Roman", 21, FontStyleItalic, UnitPixel);
         const Font state(uiFace_, 17, FontStyleRegular, UnitPixel);
         StringFormat right;
@@ -1171,10 +1405,12 @@ private:
         for (const auto& ending : session_.endingTitles()) {
             const bool completed = session_.clearedEnding(ending.node);
             cleared += completed;
-            canvas.DrawString(completed ? ending.title.c_str() : ui("unknown"), -1, &title,
-                              PointF(box.X + 33, y + 13), completed ? &ink.text : &ink.secondary);
+            const auto* label = completed ? ending.title.c_str() : ui("unknown");
+            const auto title = storyFont(endingTitleSize(canvas, label, titleWidth));
+            canvas.DrawString(label, -1, &title, RectF(titleX, y + 13, titleWidth, 46), &titleFormat,
+                              completed ? &ink.text : &ink.secondary);
             if (completed)
-                canvas.DrawString(ending.subtitle.c_str(), -1, &english, PointF(406, y + 16), &ink.secondary);
+                canvas.DrawString(ending.subtitle.c_str(), -1, &english, PointF(subtitleX, y + 16), &ink.secondary);
             canvas.DrawString(completed ? ui("cleared") : ui("locked"), -1, &state,
                               RectF(box.GetRight() - 152, y + 16, 120, 25), &right,
                               completed ? &ink.text : &ink.secondary);
@@ -1202,14 +1438,14 @@ private:
         StringFormat alignRight;
         alignRight.SetAlignment(StringAlignmentFar);
         canvas.DrawString(caption.c_str(), -1, &detailFont, RectF(665, 63, 230, 26), &alignRight, &ink.secondary);
+        const wchar_t* checkpointLabels[] = {ui("before_battle"), ui("before_choice")};
+        static_assert(_countof(checkpointLabels) == AutomaticSlots);
         const unsigned rows = slotsOnPage(page);
         for (unsigned i = 0; i < rows; ++i) {
             const float y = 115.0f + 99.0f * i;
             const bool selected = first + i == slot_;
             if (selected) paintMenuCursor(canvas, ink, listX + 4, y + 26);
             const auto& info = slotCards_[i];
-            const wchar_t* checkpointLabels[] = {ui("before_battle"), ui("before_choice")};
-            static_assert(_countof(checkpointLabels) == AutomaticSlots);
             const auto id = first <= SaveSlots ? ui("slot") + std::to_wstring(first + i) :
                 std::wstring(checkpointLabels[i]);
             canvas.DrawString(id.c_str(), -1, selected ? &selectedLabel : &label,
@@ -1242,10 +1478,59 @@ private:
             canvas.DrawString(selected->time.c_str(), -1, &detailFont,
                               RectF(previewX + 15, 122, previewW - 30, 24), &alignRight, &ink.secondary);
             constexpr float minShotHeight = 125;
+            const auto protectedAt = protectedBreaks(selected->text);
+            const auto hasKorAutoOrphan = [](const std::wstring& wrapped, const std::wstring& src) {
+                auto isTrail = [](wchar_t c) {
+                    return c == L' ' || c == L'.' || c == L',' || c == L'!' || c == L'?' ||
+                           c == L'「' || c == L'」' || c == L'『' || c == L'』' || c == L'"' ||
+                           c == L'\'' || c == L'“' || c == L'”' || c == L'’' || c == L')' || c == L'(';
+                };
+                // Walk source paragraphs separated by authored \n / \u2028 in lockstep with wrapped lines.
+                size_t si = 0, wi = 0;
+                while (si <= src.size() && wi <= wrapped.size()) {
+                    size_t sEnd = si;
+                    while (sEnd < src.size() && src[sEnd] != L'\n' && src[sEnd] != L'\u2028') ++sEnd;
+                    size_t wStart = wi;
+                    size_t nonWsSrc = 0;
+                    for (size_t k = si; k < sEnd; ++k) if (!iswspace(src[k])) ++nonWsSrc;
+                    size_t matched = 0, wEnd = wi;
+                    while (wEnd < wrapped.size() && matched < nonWsSrc) {
+                        if (!iswspace(wrapped[wEnd])) ++matched;
+                        ++wEnd;
+                    }
+                    while (wEnd < wrapped.size() && wrapped[wEnd] != L'\n') ++wEnd;
+                    // Only inspect paragraphs where reflow inserted at least one automatic newline.
+                    if (wrapped.find(L'\n', wStart) < wEnd) {
+                        for (size_t ls = wStart; ls < wEnd;) {
+                            size_t le = wrapped.find(L'\n', ls);
+                            if (le == std::wstring::npos || le > wEnd) le = wEnd;
+                            size_t core = 0;
+                            for (size_t k = ls; k < le; ++k) if (!isTrail(wrapped[k])) ++core;
+                            if (core <= 1) return true;
+                            ls = le + 1;
+                        }
+                    }
+                    si = sEnd + 1;
+                    wi = wEnd + 1;
+                }
+                return false;
+            };
             for (;;) {
                 const auto font = storyFont(summarySize);
+                const bool atFloor = summarySize <= 13;
                 summary = reflowDialogue(canvas, selected->text, static_cast<int>(selected->text.size()),
-                                         font, summaryWidth, true, localeCode_ == "jpn");
+                                         font, summaryWidth, true, protectedAt, localeCode_ == "jpn",
+                                         usesWordWrap(), atFloor);
+                if (localeCode_ == "rus" && !atFloor && summary != selected->text &&
+                    selected->text.find(L"——") != std::wstring::npos &&
+                    selected->text.find_first_not_of(L"«»—\n") == std::wstring::npos) {
+                    summarySize -= 1;
+                    continue;
+                }
+                if (localeCode_ == "kor" && !atFloor && hasKorAutoOrphan(summary, selected->text)) {
+                    summarySize -= 1;
+                    continue;
+                }
                 RectF bounds;
                 canvas.MeasureString(summary.c_str(), -1, &font, RectF(0, 0, summaryWidth, 4096),
                                      &summaryFormat, &bounds);
@@ -1330,12 +1615,14 @@ private:
         StringFormat bodyFormat(StringFormat::GenericTypographic());
         // Clip each row explicitly so the text column retains glyph overhangs.
         bodyFormat.SetFormatFlags(bodyFormat.GetFormatFlags() | StringFormatFlagsNoClip);
+        if (usesWordWrap()) bodyFormat.SetFormatFlags(bodyFormat.GetFormatFlags() | StringFormatFlagsNoWrap);
         bodyFormat.SetTrimming(StringTrimmingEllipsisCharacter);
         float used = 0;
         for (size_t i = historyEntries_.size() - historyEnd_; i < historyEntries_.size(); ++i) {
             const auto& page = session_.page(session_.trail()[historyEntries_[i]]);
-            auto text = session_.reactLayout() ?
-                reflowDialogue(canvas, page.text, static_cast<int>(page.text.size()), font, textWidth, false, localeCode_ == "jpn") : page.text;
+            auto text = (session_.reactLayout() || usesWordWrap()) ?
+                reflowDialogue(canvas, page.text, static_cast<int>(page.text.size()), font, textWidth,
+                               false, localeCode_ == "jpn", usesWordWrap(), true) : page.text;
             RectF bounds;
             canvas.MeasureString(text.c_str(), -1, &font, RectF(0, 0, textWidth, 4096), &bodyFormat, &bounds);
             const float height = (std::max)(42.0f, std::ceil(bounds.Height) + 16);
@@ -1348,9 +1635,7 @@ private:
         clip.SetTrimming(StringTrimmingEllipsisCharacter);
         for (auto row = rows.rbegin(); row != rows.rend(); ++row) {
             const auto& page = *row->page;
-            const auto first = page.text.find_first_not_of(L" \t\r\n\v\f\u00a0\u2028\u2029\u3000");
-            const bool quote = first != std::wstring::npos &&
-                (page.text[first] == L'「' || page.text[first] == L'“' || page.text[first] == L'"');
+            const bool quote = startsWithSpeechQuote(page.text);
             const auto* speaker = page.speaker.empty() ? (quote ? ui("dialogue") : ui("narration")) : page.speaker.c_str();
             canvas.DrawString(speaker, -1, &heading, RectF(left + 12, y + 10, divider - left - 22, 28),
                               &clip, &ink.secondary);
@@ -1406,18 +1691,39 @@ private:
         using namespace Gdiplus;
         canvas.Clear(Color(3, 3, 3));
         const Font heading(L"Times New Roman", 46, FontStyleRegular, UnitPixel);
-        const Font label(uiFace_, 22, FontStyleRegular, UnitPixel);
         const SolidBrush bright(Color(245, 245, 245)), muted(Color(164, 169, 181));
         StringFormat center;
         center.SetAlignment(StringAlignmentCenter);
         canvas.DrawString(ui("game_over"), -1, &heading, RectF(0, 257, Width, 66), &center, &bright);
+        StringFormat singleLine;
+        singleLine.SetAlignment(StringAlignmentCenter);
+        singleLine.SetFormatFlags(StringFormatFlagsNoWrap);
         const wchar_t* options[] = {ui("back"), ui("load_game")};
+        constexpr float kBtnWidth = 240.0f;
+        constexpr float kBtnMaxText = 232.0f;
+        float labelSize = 22.0f;
+        while (labelSize > 16.0f) {
+            const Font probe(uiFace_, labelSize, FontStyleRegular, UnitPixel);
+            bool fits = true;
+            for (const wchar_t* opt : options) {
+                RectF box{};
+                if (canvas.MeasureString(opt, -1, &probe, PointF(0, 0), &singleLine, &box) == Ok &&
+                    box.Width > kBtnMaxText) {
+                    fits = false;
+                    break;
+                }
+            }
+            if (fits) break;
+            labelSize -= 1.0f;
+        }
+        const Font label(uiFace_, labelSize, FontStyleRegular, UnitPixel);
+        const float textY = 366.0f + (22.0f - labelSize) * 0.5f;
         for (size_t i = 0; i < _countof(options); ++i) {
-            const auto x = 298.0f + 184.0f * static_cast<float>(i);
+            const auto x = 234.0f + 252.0f * static_cast<float>(i);
             const bool selected = i == choiceSelection_;
-            canvas.DrawString(options[i], -1, &label, RectF(x, 366, 180, 36), &center,
+            canvas.DrawString(options[i], -1, &label, RectF(x, textY, kBtnWidth, 36.0f), &singleLine,
                               selected ? &bright : &muted);
-            if (selected) canvas.FillRectangle(&bright, x + 58, 400.0f, 64.0f, 1.0f);
+            if (selected) canvas.FillRectangle(&bright, x + 88.0f, 400.0f, 64.0f, 1.0f);
         }
     }
 
@@ -1477,10 +1783,7 @@ private:
     }
 
     void closePadMenu(ULONGLONG now) {
-        const auto paused = now >= padMenuSince_ ? now - padMenuSince_ : 0;
-        since_ += paused;
-        advanceAt_ += paused;
-        if (outgoingBackground_) fadeStarted_ += paused;
+        shiftClocks(now >= padMenuSince_ ? now - padMenuSince_ : 0);
         padMenu_ = false;
         dirty_ = true;
     }
@@ -1541,12 +1844,16 @@ private:
         else activeTint_ = (*page.screenTint & 0x00FFFFFFu) | (previousTint_ & 0xFF000000u);
         outgoingLayer_.reset();
         layerOpacity_ = 1.0f;
+        layerFading_ = false;
         if (sceneLayer_.path != presentation.layer) {
-            if (animate && page.sceneFrames && !page.layer.empty()) {
+            const bool animateLayer = animate && page.sceneFrames && !page.layer.empty();
+            if (animateLayer) {
                 outgoingLayer_ = std::move(sceneLayer_.bitmap);
                 layerOpacity_ = 0.0f;
             }
             sceneLayer_.set(presentation.layer);
+            layerFading_ = outgoingLayer_ != nullptr || (animateLayer && sceneLayer_.bitmap != nullptr);
+            if (!layerFading_) layerOpacity_ = 1.0f;
         }
         portrait_.set(presentation.layered ? std::filesystem::path{} : page.portrait);
         if (!animate) outgoingBackground_.reset();
@@ -1661,13 +1968,18 @@ private:
                     canvas.MeasureString(panel.speaker.c_str(), -1, &speakerFont, PointF(nameX, nameY), &name);
                     const auto& accent = active ? speakerAccent : speakerDimAccent;
                     const SolidBrush marker(accent);
-                    canvas.FillRectangle(&marker, left, nameY + 5.0f, 2.0f, 14.0f);
+                    const float accentCenter = nameY + (westernLayout() ? 15.0f
+                        : localeCode_ == "jpn" ? 14.0f
+                        : localeCode_ == "kor" ? 13.5f : 12.5f);
+                    const float barY = std::floor(accentCenter - 7.0f + 0.5f);
+                    const float lineY = std::floor(accentCenter + 0.5f);
+                    canvas.FillRectangle(&marker, left, barY, 2.0f, 14.0f);
                     const float lineStart = name.GetRight() + 8.0f;
                     const float lineEnd = (std::min)(box.GetRight() - 12.0f, lineStart + 61.0f);
                     if (lineEnd > lineStart) {
-                        LinearGradientBrush line(PointF(lineStart, nameY + 15), PointF(lineEnd, nameY + 15),
+                        LinearGradientBrush line(PointF(lineStart, lineY), PointF(lineEnd, lineY),
                                                  accent, Color(0, 170, 199, 231));
-                        canvas.FillRectangle(&line, lineStart, nameY + 15, lineEnd - lineStart, 1.0f);
+                        canvas.FillRectangle(&line, lineStart, lineY, lineEnd - lineStart, 1.0f);
                     }
                     canvas.DrawString(panel.speaker.c_str(), -1, &speakerFont,
                                       PointF(nameX + 1, nameY + 1), &shadow);
@@ -1678,33 +1990,22 @@ private:
             const float textTop = react ? box.Y + (index < 2 ? 13.0f : 0.0f)
                 : stacked ? (index == 0 ? 48.0f : index == 1 ? 504.0f : 36.0f) : box.Y + 10;
             const float y = textTop + (showSpeaker ? 27 : 0);
-            const float rightInset = react ? (portrait ? 13.0f : 20.0f) : 24.0f;
+            const bool western = westernLayout();
+            const bool wordWrap = western || localeCode_ == "kor";
+            const float rightInset = western ? 12.0f : react ? (portrait ? 13.0f : 20.0f) : 24.0f;
             const float textWidth = box.GetRight() - left - rightInset;
             const RectF visible(left, y, textWidth, box.GetBottom() - y - 10);
             const size_t available = static_cast<size_t>(page.window) == index
                 ? panel.text.size() - page.text.size() + letters_ : panel.text.size();
             if (!available) continue;
-            const bool wrap = react && index < 2 && !panel.speaker.empty() && !panel.authoredQuotes &&
-                !(localeCode_ == "jpn" && panel.text.front() == L'　');
             std::wstring quoted;
             int length = static_cast<int>(available);
-            if (wrap) {
-                quoted = panel.text;
-                // A single unmatched English edge gets its own matching partner.
-                const bool straight = localeCode_ == "eng" && (quoted.front() == L'"' || quoted.back() == L'"');
-                if (quoted.front() != L'「' && quoted.front() != L'“' && !(straight && quoted.front() == L'"')) {
-                    quoted.insert(0, 1, straight ? L'"' : localeCode_ == "eng" ? L'“' : L'「');
-                    ++length;
-                }
-                if (quoted.back() != L'」' && quoted.back() != L'”' && !(straight && quoted.back() == L'"')) {
-                    quoted.push_back(straight ? L'"' : quoted.front() == L'“' ? L'”' : L'」');
-                    if (available == panel.text.size()) ++length;
-                }
-            }
-            const auto& message = wrap ? quoted : panel.text;
+            const auto& message = dialogueMessage(panel, react, index, localeCode_, length, quoted);
             const Brush& ink = react && !active ? inactiveInk : white;
             const bool turn = active && static_cast<size_t>(page.window) == index && readyForPageTurn();
-            if (react) {
+            // Authored breaks include append/gesture boundaries and dramatic
+            // pauses. Reflow each paragraph without changing reveal offsets.
+            if (react || wordWrap) {
                 auto& fit = panelFits_[index];
                 const bool marker = pageTurn_.bitmap && (static_cast<size_t>(page.window) != index ||
                     (page.choices.empty() && page.battleResults.empty()));
@@ -1720,21 +2021,23 @@ private:
                     fit.height = visible.Height;
                     fit.marker = marker;
                     fit.hangJapanese = hangJapanese;
-                    fit.size = 27.0f;
+                    fit.size = react ? 27.0f : 28.0f;
                     for (;;) {
                         const auto candidate = storyFont(fit.size);
+                        const bool atFloor = fit.size <= 16.0f;
                         fit.breaks = computeReflowBreaks(canvas, message, candidate, textWidth,
-                                                         false, fit.protectedAt, hangJapanese);
-                        if (fit.size <= 16.0f) break;
+                                                         false, fit.protectedAt, hangJapanese, wordWrap, atFloor);
+                        if (atFloor) break;
                         const auto full = applyReflowBreaks(message, static_cast<int>(message.size()), fit.breaks);
                         if (paintStoryText(canvas, full, static_cast<int>(full.size()), candidate, visible,
-                                           ink, &shadow, marker, true) <= 0) break;
+                                           ink, &shadow, marker, true, wordWrap) <= 0) break;
                         fit.size -= 1.0f;
                     }
                 }
                 const auto fitted = storyFont(fit.size);
                 const auto lines = applyReflowBreaks(message, length, fit.breaks);
-                paintStoryText(canvas, lines, static_cast<int>(lines.size()), fitted, visible, ink, &shadow, turn);
+                paintStoryText(canvas, lines, static_cast<int>(lines.size()), fitted, visible,
+                               ink, react ? &shadow : nullptr, turn, false, wordWrap);
             } else paintStoryText(canvas, message, length, textFont, visible, ink, nullptr, turn);
             if (react && index == static_cast<size_t>(Window::Lower) && page.window == Window::Lower &&
                 !page.choices.empty() && letters_ == page.text.size()) {
@@ -1765,7 +2068,11 @@ private:
         Graphics canvas(&bitmap);
         const auto& page = session_.page();
         if (!entryOpen_ && page.credits) { paintCredits(canvas, *page.credits); return; }
-        canvas.Clear(Color(11, 18, 26));
+        if (!sceneOnly && !saveScreenOpen() && gameOverOpen()) {
+            canvas.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit);
+            paintGameOver(canvas);
+            return;
+        }
         LinearGradientBrush sky(Point(0, 0), Point(0, Height), Color(31, 49, 66), Color(10, 16, 23));
         canvas.FillRectangle(&sky, 0, 0, static_cast<int>(Width), static_cast<int>(Height));
         const auto shift = page.shakeMode && !sceneOnly && !navigationOpen()
@@ -1844,7 +2151,6 @@ private:
             else paintEntryMenu(canvas);
             return;
         }
-        if (!sceneOnly && gameOverOpen()) { paintGameOver(canvas); return; }
         SolidBrush panel(Color(232, 12, 16, 25)), border(Color(130, 161, 182));
         SolidBrush title(Color(191, 214, 224)), white(Color(243, 243, 235));
         const bool nativeBattle = !simulateBattles_ && !page.battleResults.empty();
@@ -1928,14 +2234,15 @@ private:
             using namespace Gdiplus;
             Graphics canvas(frame);
             const float opacity = menuTime_ < menuFadeUntil_
-                ? static_cast<float>(menuFadeUntil_ - menuTime_) / MenuFadeDuration : 0.0f;
+                ? (std::clamp)(static_cast<float>(menuFadeUntil_ - menuTime_) / MenuFadeDuration, 0.0f, 1.0f)
+                : 0.0f;
             if (previousMenuFrame_) {
                 ImageAttributes blend;
                 player_common::setAlphaAttributes(blend, opacity);
                 canvas.DrawImage(previousMenuFrame_.get(), Rect(0, 0, Width, Height),
                                  0, 0, Width, Height, UnitPixel, &blend);
             } else {
-                const SolidBrush dim(Color(static_cast<BYTE>(opacity * 255), 0, 0, 0));
+                const SolidBrush dim(Color(static_cast<BYTE>(opacity * 255.0f), 0, 0, 0));
                 canvas.FillRectangle(&dim, 0, 0, static_cast<INT>(Width), static_cast<INT>(Height));
             }
         }
@@ -1988,6 +2295,7 @@ private:
     unsigned backgroundFadeMode_ = 0;
     float fadeOpacity_ = 1.0f;
     float layerOpacity_ = 1.0f;
+    bool layerFading_ = false;
     std::array<Picture, 3> panelPortraits_{};
     float cueGain(const std::filesystem::path& cue) const {
         const auto level = audioGains_.find(cue);

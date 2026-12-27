@@ -1,0 +1,2488 @@
+{
+  "klabels": [
+    {
+      "operand": "0x03620A",
+      "stock": "DEFAULT",
+      "zh": "恢复默认"
+    },
+    {
+      "operand": "0x0362B0",
+      "stock": "EXIT",
+      "zh": "返回"
+    },
+    {
+      "operand": "0x03749A",
+      "stock": "DEFAULT",
+      "zh": "恢复默认"
+    },
+    {
+      "operand": "0x037540",
+      "stock": "EXIT",
+      "zh": "返回"
+    },
+    {
+      "operand": "0x04CC62",
+      "stock": "CREATE ROOM",
+      "zh": "创建房间"
+    },
+    {
+      "operand": "0x04CD29",
+      "stock": "ROOM NAME",
+      "zh": "房间名称"
+    },
+    {
+      "operand": "0x04CDF0",
+      "stock": "ROOM CAPACITY",
+      "zh": "房间人数"
+    },
+    {
+      "operand": "0x04D029",
+      "stock": "PRIVATE SLOT(s)",
+      "zh": "私人席位"
+    },
+    {
+      "operand": "0x04D2A5",
+      "stock": "WIN COUNT",
+      "zh": "获胜回合数"
+    },
+    {
+      "operand": "0x04D458",
+      "stock": "TIMER SPEED",
+      "zh": "计时速度"
+    },
+    {
+      "operand": "0x04D64E",
+      "stock": "ROTATION TYPE",
+      "zh": "轮换方式"
+    },
+    {
+      "operand": "0x04D801",
+      "stock": "PLAYER SKILL",
+      "zh": "玩家水平"
+    },
+    {
+      "operand": "0x04D9F7",
+      "stock": "LATENCY",
+      "zh": "网络延迟"
+    },
+    {
+      "operand": "0x04EA4C",
+      "stock": "BEGIN SEARCH",
+      "zh": "开始搜索"
+    },
+    {
+      "operand": "0x04EB09",
+      "stock": "WIN COUNT",
+      "zh": "获胜回合数"
+    },
+    {
+      "operand": "0x04ECE9",
+      "stock": "TIMER SPEED",
+      "zh": "计时速度"
+    },
+    {
+      "operand": "0x04EF09",
+      "stock": "PLAYER SKILL",
+      "zh": "玩家水平"
+    },
+    {
+      "operand": "0x04F0E9",
+      "stock": "LATENCY FILTER",
+      "zh": "延迟筛选"
+    },
+    {
+      "operand": "0x055A2C",
+      "stock": "BEGIN MATCHING",
+      "zh": "开始匹配"
+    },
+    {
+      "operand": "0x055AE9",
+      "stock": "AREA SETTINGS",
+      "zh": "地区设置"
+    },
+    {
+      "operand": "0x055C49",
+      "stock": "RP SETTINGS",
+      "zh": "排位积分设置"
+    },
+    {
+      "operand": "0x055DE9",
+      "stock": "CONNECTION FILTER",
+      "zh": "连接筛选"
+    },
+    {
+      "operand": "0x056009",
+      "stock": "COMPLETION RATE",
+      "zh": "完赛率"
+    },
+    {
+      "operand": "0x056169",
+      "stock": "TRAINING STANDBY",
+      "zh": "训练中等待"
+    },
+    {
+      "operand": "0x0838A1",
+      "stock": "VERSUS",
+      "zh": "对战模式"
+    },
+    {
+      "operand": "0x084215",
+      "stock": "ARCADE",
+      "zh": "故事模式"
+    },
+    {
+      "operand": "0x0842BB",
+      "stock": "TRAINING",
+      "zh": "训练模式"
+    },
+    {
+      "operand": "0x084318",
+      "stock": "OPTION",
+      "zh": "选项"
+    },
+    {
+      "operand": "0x084375",
+      "stock": "RANKING",
+      "zh": "排行榜"
+    },
+    {
+      "operand": "0x0843D2",
+      "stock": "NETWORK MODE",
+      "zh": "网络对战"
+    },
+    {
+      "operand": "0x08448C",
+      "stock": "RETURN TITLE",
+      "zh": "返回标题"
+    },
+    {
+      "operand": "0x0844E9",
+      "stock": "EXIT GAME",
+      "zh": "退出游戏"
+    },
+    {
+      "operand": "0x08459B",
+      "stock": "PLAYER VS PLAYER",
+      "zh": "玩家对战"
+    },
+    {
+      "operand": "0x0845FF",
+      "stock": "PLAYER VS CPU",
+      "zh": "挑战电脑"
+    },
+    {
+      "operand": "0x084663",
+      "stock": "CPU VS CPU",
+      "zh": "电脑互战"
+    },
+    {
+      "operand": "0x0846C7",
+      "stock": "REPLAY",
+      "zh": "观看录像"
+    },
+    {
+      "operand": "0x08478F",
+      "stock": "RETURN",
+      "zh": "返回"
+    },
+    {
+      "operand": "0x084F3C",
+      "stock": "MAIN MENU",
+      "zh": "主菜单"
+    },
+    {
+      "operand": "0x086D4E",
+      "stock": "DIFFICULTY",
+      "zh": "难度"
+    },
+    {
+      "operand": "0x086DB8",
+      "stock": "EASIEST",
+      "zh": "最易"
+    },
+    {
+      "operand": "0x086DF5",
+      "stock": "EASY",
+      "zh": "简单"
+    },
+    {
+      "operand": "0x086E32",
+      "stock": "NORMAL",
+      "zh": "普通"
+    },
+    {
+      "operand": "0x086E6F",
+      "stock": "HARD",
+      "zh": "困难"
+    },
+    {
+      "operand": "0x086EAC",
+      "stock": "HARDEST",
+      "zh": "最难"
+    },
+    {
+      "operand": "0x086F08",
+      "stock": "DAMAGE LEVEL",
+      "zh": "伤害倍率"
+    },
+    {
+      "operand": "0x086F72",
+      "stock": "LOWEST",
+      "zh": "最低"
+    },
+    {
+      "operand": "0x086FAF",
+      "stock": "LOW",
+      "zh": "低"
+    },
+    {
+      "operand": "0x087029",
+      "stock": "HIGH",
+      "zh": "高"
+    },
+    {
+      "operand": "0x087066",
+      "stock": "HIGHEST",
+      "zh": "最高"
+    },
+    {
+      "operand": "0x0870B9",
+      "stock": "WIN COUNT",
+      "zh": "街机获胜回合数"
+    },
+    {
+      "operand": "0x0871F0",
+      "stock": "WIN COUNT(VS)",
+      "zh": "对战获胜回合数"
+    },
+    {
+      "operand": "0x087327",
+      "stock": "TIMER SPEED",
+      "zh": "计时速度"
+    },
+    {
+      "operand": "0x087391",
+      "stock": "INFINITY",
+      "zh": "无限"
+    },
+    {
+      "operand": "0x08753C",
+      "stock": "BGM VOLUME",
+      "zh": "音乐音量"
+    },
+    {
+      "operand": "0x0875A6",
+      "stock": "OFF",
+      "zh": "静音"
+    },
+    {
+      "operand": "0x0876FD",
+      "stock": "SE VOLUME",
+      "zh": "音效与语音"
+    },
+    {
+      "operand": "0x087767",
+      "stock": "OFF",
+      "zh": "静音"
+    },
+    {
+      "operand": "0x087AC9",
+      "stock": "STAGE ANIMATION",
+      "zh": "场景动画"
+    },
+    {
+      "operand": "0x087D21",
+      "stock": "CHARACTER FILTER",
+      "zh": "角色滤镜"
+    },
+    {
+      "operand": "0x087F40",
+      "stock": "REPLAY SAVE",
+      "zh": "录像保存"
+    },
+    {
+      "operand": "0x087FAA",
+      "stock": "MANUAL",
+      "zh": "手动"
+    },
+    {
+      "operand": "0x087FE7",
+      "stock": "AUTO",
+      "zh": "自动"
+    },
+    {
+      "operand": "0x08803A",
+      "stock": "VIEW FPS",
+      "zh": "显示帧率"
+    },
+    {
+      "operand": "0x088134",
+      "stock": "FRAME RATE",
+      "zh": "帧率"
+    },
+    {
+      "operand": "0x088292",
+      "stock": "SCREEN FILTER",
+      "zh": "画面滤镜"
+    },
+    {
+      "operand": "0x08838C",
+      "stock": "SELECT LANGUAGE",
+      "zh": "选择语言"
+    },
+    {
+      "operand": "0x0883F6",
+      "stock": "JAPANESE",
+      "zh": "简体中文"
+    },
+    {
+      "operand": "0x088433",
+      "stock": "ENGLISH",
+      "zh": "英语"
+    },
+    {
+      "operand": "0x088486",
+      "stock": "KEYBOARD SETTING",
+      "zh": "键盘设置"
+    },
+    {
+      "operand": "0x0884E3",
+      "stock": "CONTROLLER SETTING",
+      "zh": "手柄设置"
+    },
+    {
+      "operand": "0x0885A4",
+      "stock": "RESOLUTION",
+      "zh": "分辨率"
+    },
+    {
+      "operand": "0x088715",
+      "stock": "SCREEN MODE",
+      "zh": "显示模式"
+    },
+    {
+      "operand": "0x0887BC",
+      "stock": "WINDOW",
+      "zh": "窗口"
+    },
+    {
+      "operand": "0x08880F",
+      "stock": "V-SYNC",
+      "zh": "垂直同步"
+    },
+    {
+      "operand": "0x088909",
+      "stock": "CHANGE SCREEN",
+      "zh": "应用画面设置"
+    },
+    {
+      "operand": "0x0889CA",
+      "stock": "DEFAULT",
+      "zh": "恢复默认"
+    },
+    {
+      "operand": "0x088A27",
+      "stock": "EXIT",
+      "zh": "返回"
+    },
+    {
+      "operand": "0x0A33B0",
+      "stock": "CONTINUE",
+      "zh": "继续"
+    },
+    {
+      "operand": "0x0A3474",
+      "stock": "COMMAND LIST",
+      "zh": "出招表"
+    },
+    {
+      "operand": "0x0A34D1",
+      "stock": "VIEW SCREEN",
+      "zh": "查看画面"
+    },
+    {
+      "operand": "0x0A352E",
+      "stock": "KEYBOARD SETTING",
+      "zh": "键盘设置"
+    },
+    {
+      "operand": "0x0A358B",
+      "stock": "CONTROLLER SETTING",
+      "zh": "手柄设置"
+    },
+    {
+      "operand": "0x0A366F",
+      "stock": "RESET ROUND",
+      "zh": "重播本回合"
+    },
+    {
+      "operand": "0x0A36FE",
+      "stock": "NEXT ROUND",
+      "zh": "下一回合"
+    },
+    {
+      "operand": "0x0A3765",
+      "stock": "PREVIOUS ROUND",
+      "zh": "上一回合"
+    },
+    {
+      "operand": "0x0A3826",
+      "stock": "RETURN REPLAY FILE SELECT",
+      "zh": "返回录像列表"
+    },
+    {
+      "operand": "0x0A38D6",
+      "stock": "CHARACTER SELECT",
+      "zh": "角色选择"
+    },
+    {
+      "operand": "0x0A39C6",
+      "stock": "RETURN MAIN MENU",
+      "zh": "返回主菜单"
+    },
+    {
+      "operand": "0x0D3FAB",
+      "stock": "REPLAY TIME DISPLAY",
+      "zh": "回放时间显示"
+    },
+    {
+      "operand": "0x0D4097",
+      "stock": "REPLAY TYPE",
+      "zh": "回放时机"
+    },
+    {
+      "operand": "0x0D41BD",
+      "stock": "REPLAY SLOT",
+      "zh": "回放槽位"
+    },
+    {
+      "operand": "0x0D4305",
+      "stock": "DEFAULT",
+      "zh": "恢复默认"
+    },
+    {
+      "operand": "0x0D43B6",
+      "stock": "RETURN",
+      "zh": "返回"
+    },
+    {
+      "operand": "0x0D48FB",
+      "stock": "ENEMY ACTION",
+      "zh": "对手动作"
+    },
+    {
+      "operand": "0x0D4BDA",
+      "stock": "ENEMY DEFENCE",
+      "zh": "对手防御"
+    },
+    {
+      "operand": "0x0D4DAD",
+      "stock": "ENEMY DEFENCE TYPE",
+      "zh": "防御类型"
+    },
+    {
+      "operand": "0x0D4F2D",
+      "stock": "AIR RECOVERY",
+      "zh": "空中受身"
+    },
+    {
+      "operand": "0x0D5100",
+      "stock": "DOWN RECOVERY",
+      "zh": "地面受身"
+    },
+    {
+      "operand": "0x0D532E",
+      "stock": "THROW RECOVERY",
+      "zh": "拆投"
+    },
+    {
+      "operand": "0x0D5596",
+      "stock": "REDUCE DAMAGE",
+      "zh": "减伤输入"
+    },
+    {
+      "operand": "0x0D5716",
+      "stock": "DEFAULT",
+      "zh": "恢复默认"
+    },
+    {
+      "operand": "0x0D57C5",
+      "stock": "RETURN",
+      "zh": "返回"
+    },
+    {
+      "operand": "0x0D63F5",
+      "stock": "BATTLE SETTING",
+      "zh": "对战设置"
+    },
+    {
+      "operand": "0x0D64B9",
+      "stock": "ENEMY STATUS",
+      "zh": "对手状态"
+    },
+    {
+      "operand": "0x0D66A7",
+      "stock": "ENEMY SETTING",
+      "zh": "对手设置"
+    },
+    {
+      "operand": "0x0D6768",
+      "stock": "DUMMY SETTING",
+      "zh": "训练假人设置"
+    },
+    {
+      "operand": "0x0D67CB",
+      "stock": "DUMMY RECORDING SLOT",
+      "zh": "假人录制槽位"
+    },
+    {
+      "operand": "0x0D6930",
+      "stock": "DUMMY RECORDING START",
+      "zh": "开始录制动作"
+    },
+    {
+      "operand": "0x0D6A83",
+      "stock": "TRAINING DISPLAY",
+      "zh": "训练信息显示"
+    },
+    {
+      "operand": "0x0D6BD6",
+      "stock": "COMMAND LIST",
+      "zh": "出招表"
+    },
+    {
+      "operand": "0x0D6D29",
+      "stock": "KEYBOARD SETTING",
+      "zh": "键盘设置"
+    },
+    {
+      "operand": "0x0D6DCF",
+      "stock": "CONTROLLER SETTING",
+      "zh": "手柄设置"
+    },
+    {
+      "operand": "0x0D6F22",
+      "stock": "VIEW SCREEN",
+      "zh": "查看画面"
+    },
+    {
+      "operand": "0x0D7075",
+      "stock": "CHARACTER SELECT",
+      "zh": "角色选择"
+    },
+    {
+      "operand": "0x0D7165",
+      "stock": "RETURN MAIN MENU",
+      "zh": "返回主菜单"
+    },
+    {
+      "operand": "0x0D7230",
+      "stock": "RETURN NETWORK MENU",
+      "zh": "返回网络菜单"
+    },
+    {
+      "operand": "0x0D72A1",
+      "stock": "RETURN TO THE ROOM",
+      "zh": "返回房间"
+    },
+    {
+      "operand": "0x0D73D7",
+      "stock": "RESTART",
+      "zh": "重新开始"
+    },
+    {
+      "operand": "0x0D747D",
+      "stock": "CONTINUE",
+      "zh": "继续"
+    },
+    {
+      "operand": "0x0D91DB",
+      "stock": "LIFE",
+      "zh": "体力"
+    },
+    {
+      "operand": "0x0D9377",
+      "stock": "MAGIC CIRCUIT",
+      "zh": "魔术回路"
+    },
+    {
+      "operand": "0x0D9531",
+      "stock": "GUARD GAUGE",
+      "zh": "防御槽"
+    },
+    {
+      "operand": "0x0D96CA",
+      "stock": "GUARD QUALITY",
+      "zh": "防御强度"
+    },
+    {
+      "operand": "0x0D98BE",
+      "stock": "COUNTER HIT",
+      "zh": "破招命中"
+    },
+    {
+      "operand": "0x0D9ACB",
+      "stock": "CRITICAL HIT",
+      "zh": "致命一击"
+    },
+    {
+      "operand": "0x0D9C11",
+      "stock": "DEFAULT",
+      "zh": "恢复默认"
+    },
+    {
+      "operand": "0x0D9CC0",
+      "stock": "RETURN",
+      "zh": "返回"
+    },
+    {
+      "operand": "0x0DA21B",
+      "stock": "ATTACK DISPLAY",
+      "zh": "攻击数据"
+    },
+    {
+      "operand": "0x0DA309",
+      "stock": "INPUT DISPLAY",
+      "zh": "输入显示"
+    },
+    {
+      "operand": "0x0DA44F",
+      "stock": "DEFAULT",
+      "zh": "恢复默认"
+    },
+    {
+      "operand": "0x0DA4FE",
+      "stock": "RETURN",
+      "zh": "返回"
+    },
+    {
+      "operand": "0x0DB869",
+      "stock": "ONCE AGAIN",
+      "zh": "再战一场"
+    },
+    {
+      "operand": "0x0DB906",
+      "stock": "CHARACTER SELECT",
+      "zh": "角色选择"
+    },
+    {
+      "operand": "0x0DB964",
+      "stock": "SAVE REPLAY",
+      "zh": "保存录像"
+    },
+    {
+      "operand": "0x0DB9F3",
+      "stock": "RETURN MAIN MENU",
+      "zh": "返回主菜单"
+    },
+    {
+      "operand": "0x12982C",
+      "stock": "YES",
+      "zh": "是"
+    },
+    {
+      "operand": "0x129881",
+      "stock": "NO",
+      "zh": "否"
+    },
+    {
+      "operand": "0x12994F",
+      "stock": "  OK  ",
+      "zh": "确定"
+    }
+  ],
+  "settings_values": {
+    "OPTION": "选项",
+    "OFF": "关",
+    "ON": "开",
+    "NORMAL": "标准",
+    "SLOW": "慢",
+    "FAST": "快",
+    "FASTEST": "最快",
+    "1/2": "减半",
+    "FULL SCREEN": "全屏",
+    "BORDERLESS": "无边框全屏",
+    "EDGE": "边缘",
+    "FULL": "整体",
+    "LINEAR": "线性",
+    "- None -": "未绑定",
+    "UP": "上",
+    "DOWN": "下",
+    "LEFT": "左",
+    "RIGHT": "右",
+    "Space": "空格",
+    "Num Enter": "小键盘回车",
+    "Left Ctrl": "左 Ctrl",
+    "Left Shift": "左 Shift",
+    "Left Alt": "左 Alt",
+    "Right Ctrl": "右 Ctrl",
+    "Right Shift": "右 Shift",
+    "Right Alt": "右 Alt",
+    "Num 0": "小键盘 0",
+    "Num 1": "小键盘 1",
+    "Num 2": "小键盘 2",
+    "Num 3": "小键盘 3",
+    "Num 4": "小键盘 4",
+    "Num 5": "小键盘 5",
+    "Num 6": "小键盘 6",
+    "Num 7": "小键盘 7",
+    "Num 8": "小键盘 8",
+    "Num 9": "小键盘 9",
+    "Num *": "小键盘 *",
+    "Num -": "小键盘 -",
+    "Num +": "小键盘 +",
+    "Num .": "小键盘 .",
+    "Num /": "小键盘 /",
+    "Button11": "按钮 11",
+    "Button12": "按钮 12",
+    "Button13": "按钮 13",
+    "Button14": "按钮 14",
+    "Button15": "按钮 15",
+    "Button16": "按钮 16",
+    "POV_0": "十字键上",
+    "POV_90": "十字键右",
+    "POV_180": "十字键下",
+    "POV_270": "十字键左",
+    "Axis_X(+)": "X 轴+",
+    "Axis_X(-)": "X 轴-",
+    "Axis_Y(+)": "Y 轴+",
+    "Axis_Y(-)": "Y 轴-",
+    "Axis_Z(+)": "Z 轴+",
+    "Axis_Z(-)": "Z 轴-",
+    "Axis_RX(+)": "RX 轴+",
+    "Axis_RX(-)": "RX 轴-",
+    "Axis_RY(+)": "RY 轴+",
+    "Axis_RY(-)": "RY 轴-",
+    "Axis_RZ(+)": "RZ 轴+",
+    "Axis_RZ(-)": "RZ 轴-",
+    "Slider(+)": "滑杆+",
+    "Slider(-)": "滑杆-",
+    "1P KEYBOARD SETTING": "1P 键盘设置",
+    "1P CONTROLLER SETTING": "1P 手柄设置",
+    "2P KEYBOARD SETTING": "2P 键盘设置",
+    "2P CONTROLLER SETTING": "2P 手柄设置",
+    "3P KEYBOARD SETTING": "3P 键盘设置",
+    "3P CONTROLLER SETTING": "3P 手柄设置",
+    "4P KEYBOARD SETTING": "4P 键盘设置",
+    "4P CONTROLLER SETTING": "4P 手柄设置"
+  },
+  "binding_actions": {
+    "UP": "向上",
+    "DOWN": "向下",
+    "LEFT": "向左",
+    "RIGHT": "向右",
+    "A": "A 轻攻击",
+    "B": "B 中攻击",
+    "C": "C 重攻击",
+    "D": "D 盾防",
+    "QA": "快速动作",
+    "FN1": "功能键 1",
+    "FN2": "功能键 2",
+    "A+B": "A+B 同时输入"
+  },
+  "training_values": {
+    "TRAINING MENU": "训练菜单",
+    "BATTLE SETTING MENU": "对战设置",
+    "ENEMY SETTING MENU": "对手设置",
+    "TRAINING DISPLAY MENU": "训练信息显示",
+    "DUMMY SETTING MENU": "训练假人设置",
+    "Check": "确认",
+    "OFF": "关",
+    "ON": "开",
+    "NORMAL": "普通",
+    "RANDOM": "随机",
+    "STAND": "站立",
+    "JUMP": "跳跃",
+    "CROUCH": "蹲下",
+    "CPU": "电脑操控",
+    "MANUAL": "手动操控",
+    "DUMMY": "训练假人",
+    "ALL GUARD": "全防御",
+    "STATUS GUARD": "按状态防御",
+    "ALL SHIELD": "全盾防",
+    "STATUS SHIELD": "按状态盾防",
+    "DODGE": "回避",
+    "COMBO": "连招后",
+    "NEUTRAL": "原地",
+    "BACK": "向后",
+    "FORWARD": "向前",
+    "RANDOM1": "随机方向",
+    "RANDOM2": "方向时机随机",
+    "ALL-FAST FRAME": "立即拆投",
+    "ALL-LATE FRAME": "延迟拆投",
+    "ALL-RANDOM FRAME": "随机时机拆投",
+    "RANDOM-FAST FRAME": "随机立即拆投",
+    "RANDOM-LATE FRAME": "随机延迟拆投",
+    "RANDOM-RANDOM FRAME": "随机拆投与时机",
+    "ALL": "始终",
+    "FIRST HIT": "首击破招",
+    "LOW COUNTER": "弱破招",
+    "HIGH COUNTER": "强破招",
+    "RANDOM LOW": "随机弱破招",
+    "RANDOM HIGH": "随机强破招",
+    "NO RECOVER": "不恢复",
+    "MAX": "积累至满值",
+    "Immediately MAX": "积累至近满",
+    "UNLIMITED": "保持满值",
+    "RECOVER": "可行动时播放",
+    "WAIT": "等待手动播放",
+    "SELECT SLOT": "指定槽位",
+    "ACTION A": "A 键动作",
+    "ACTION B": "B 键动作",
+    "ACTION C": "C 键动作",
+    "ACTION D": "D 键动作",
+    "RECOVER A": "A 键反击",
+    "RECOVER B": "B 键反击",
+    "RECOVER C": "C 键反击",
+    "RECOVER D": "D 键反击",
+    "RECOVER  25%": "恢复至 25%",
+    "RECOVER  50%": "恢复至 50%",
+    "RECOVER  75%": "恢复至 75%",
+    "RECOVER 100%": "恢复至 100%",
+    "(NO DATA)": "（空）",
+    "SLOT 01 ": "槽位 01 ",
+    "SLOT 02 ": "槽位 02 ",
+    "SLOT 03 ": "槽位 03 ",
+    "SLOT 04 ": "槽位 04 ",
+    "SLOT 05 ": "槽位 05 ",
+    "SLOT 06 ": "槽位 06 ",
+    "SLOT 07 ": "槽位 07 ",
+    "SLOT 08 ": "槽位 08 ",
+    "SLOT 09 ": "槽位 09 ",
+    "SLOT 10 ": "槽位 10 "
+  },
+  "text_sites": [
+    {
+      "operand": "0x005A45",
+      "literal": "0x181F1C",
+      "use": "Format",
+      "stock_length": 0,
+      "jpn": "%s\n\n続行しますか？",
+      "eng": "%s\n\nContinue?",
+      "zh": "%s\n\n是否继续？"
+    },
+    {
+      "operand": "0x005A69",
+      "literal": "0x181F30",
+      "use": "Caption",
+      "stock_length": 0,
+      "jpn": "エラー",
+      "eng": "Error",
+      "zh": "错误"
+    },
+    {
+      "operand": "0x05EF36",
+      "literal": "0x185654",
+      "use": "Counted",
+      "stock_length": 12,
+      "jpn": "マッチング中",
+      "eng": "Matching",
+      "zh": "正在匹配"
+    },
+    {
+      "operand": "0x05EF42",
+      "literal": "0x185644",
+      "use": "Counted",
+      "stock_length": 14,
+      "jpn": "マッチング中・",
+      "eng": "Matching.",
+      "zh": "正在匹配."
+    },
+    {
+      "operand": "0x05EF54",
+      "literal": "0x185630",
+      "use": "Counted",
+      "stock_length": 16,
+      "jpn": "マッチング中・・",
+      "eng": "Matching..",
+      "zh": "正在匹配.."
+    },
+    {
+      "operand": "0x05EF66",
+      "literal": "0x185670",
+      "use": "Counted",
+      "stock_length": 18,
+      "jpn": "マッチング中・・・",
+      "eng": "Matching...",
+      "zh": "正在匹配..."
+    },
+    {
+      "operand": "0x07E9DD",
+      "literal": "0x1865B8",
+      "use": "Counted",
+      "stock_length": 56,
+      "jpn": "相手との通信状態を確認しています。しばらくお待ちください",
+      "eng": "Checking connection with opponent. Please wait",
+      "zh": "正在确认与对手的通信状态，请稍候"
+    },
+    {
+      "operand": "0x07E9E9",
+      "literal": "0x1865F4",
+      "use": "Counted",
+      "stock_length": 58,
+      "jpn": "相手との通信状態を確認しています。しばらくお待ちください・",
+      "eng": "Checking connection with opponent. Please wait.",
+      "zh": "正在确认与对手的通信状态，请稍候."
+    },
+    {
+      "operand": "0x07E9F8",
+      "literal": "0x186630",
+      "use": "Counted",
+      "stock_length": 60,
+      "jpn": "相手との通信状態を確認しています。しばらくお待ちください・・",
+      "eng": "Checking connection with opponent. Please wait..",
+      "zh": "正在确认与对手的通信状态，请稍候.."
+    },
+    {
+      "operand": "0x07EA0A",
+      "literal": "0x186670",
+      "use": "Counted",
+      "stock_length": 62,
+      "jpn": "相手との通信状態を確認しています。しばらくお待ちください・・・",
+      "eng": "Checking connection with opponent. Please wait...",
+      "zh": "正在确认与对手的通信状态，请稍候..."
+    },
+    {
+      "operand": "0x085084",
+      "literal": "0x1869A8",
+      "use": "Prompt",
+      "stock_length": 0,
+      "jpn": "ゲームを終了します、よろしいですか？",
+      "eng": "Quit the game?",
+      "zh": "确定要退出游戏吗？"
+    },
+    {
+      "operand": "0x0850A7",
+      "literal": "0x186930",
+      "use": "Prompt",
+      "stock_length": 0,
+      "jpn": "タイトル画面へ戻ります、よろしいですか？",
+      "eng": "Return to the title screen?",
+      "zh": "确定要返回标题画面吗？"
+    },
+    {
+      "operand": "0x089B30",
+      "literal": "0x186EEC",
+      "use": "Prompt",
+      "stock_length": 0,
+      "jpn": "V-Sync変更の反映のためにゲームを再起動してよろしいですか？",
+      "eng": "Restart the game to apply the V-Sync change?",
+      "zh": "为使垂直同步设置生效，是否重启游戏？"
+    },
+    {
+      "operand": "0x091499",
+      "literal": "0x1869A8",
+      "use": "Prompt",
+      "stock_length": 0,
+      "jpn": "ゲームを終了します、よろしいですか？",
+      "eng": "Quit the game?",
+      "zh": "确定要退出游戏吗？"
+    },
+    {
+      "operand": "0x096962",
+      "literal": "0x187450",
+      "use": "Counted",
+      "stock_length": 27,
+      "jpn": " 「フォルダが存在しません」",
+      "eng": " [Folder not found]",
+      "zh": " 「文件夹不存在」"
+    },
+    {
+      "operand": "0x096970",
+      "literal": "0x187404",
+      "use": "Counted",
+      "stock_length": 35,
+      "jpn": " 「リプレイファイルが存在しません」",
+      "eng": " [Replay file not found]",
+      "zh": " 「录像文件不存在」"
+    },
+    {
+      "operand": "0x096AFF",
+      "literal": "0x18742C",
+      "use": "Counted",
+      "stock_length": 6,
+      "jpn": "シオン",
+      "eng": "Sion",
+      "zh": "紫苑"
+    },
+    {
+      "operand": "0x096B64",
+      "literal": "0x1874AC",
+      "use": "Counted",
+      "stock_length": 12,
+      "jpn": "アルクェイド",
+      "eng": "Arcueid",
+      "zh": "爱尔奎特"
+    },
+    {
+      "operand": "0x096BC6",
+      "literal": "0x1874A4",
+      "use": "Counted",
+      "stock_length": 6,
+      "jpn": "シエル",
+      "eng": "Ciel",
+      "zh": "希耶尔"
+    },
+    {
+      "operand": "0x096C28",
+      "literal": "0x1874BC",
+      "use": "Counted",
+      "stock_length": 8,
+      "jpn": "遠野秋葉",
+      "eng": "Tohno Akiha",
+      "zh": "远野秋叶"
+    },
+    {
+      "operand": "0x096C8A",
+      "literal": "0x18747C",
+      "use": "Counted",
+      "stock_length": 4,
+      "jpn": "翡翠",
+      "eng": "Hisui",
+      "zh": "翡翠"
+    },
+    {
+      "operand": "0x096CEC",
+      "literal": "0x187474",
+      "use": "Counted",
+      "stock_length": 4,
+      "jpn": "琥珀",
+      "eng": "Kohaku",
+      "zh": "琥珀"
+    },
+    {
+      "operand": "0x096D4E",
+      "literal": "0x187484",
+      "use": "Counted",
+      "stock_length": 10,
+      "jpn": "翡翠＆琥珀",
+      "eng": "Hisui & Kohaku",
+      "zh": "翡翠＆琥珀"
+    },
+    {
+      "operand": "0x096DB0",
+      "literal": "0x187500",
+      "use": "Counted",
+      "stock_length": 8,
+      "jpn": "遠野志貴",
+      "eng": "Tohno Shiki",
+      "zh": "远野志贵"
+    },
+    {
+      "operand": "0x096E12",
+      "literal": "0x187514",
+      "use": "Counted",
+      "stock_length": 8,
+      "jpn": "有間都古",
+      "eng": "Arima Miyako",
+      "zh": "有间都古"
+    },
+    {
+      "operand": "0x096E74",
+      "literal": "0x1874D0",
+      "use": "Counted",
+      "stock_length": 12,
+      "jpn": "ワラキアの夜",
+      "eng": "Wallachia",
+      "zh": "瓦拉齐亚之夜"
+    },
+    {
+      "operand": "0x096ED6",
+      "literal": "0x1874E8",
+      "use": "Counted",
+      "stock_length": 12,
+      "jpn": "ネロ・カオス",
+      "eng": "Nrvnqsr Chaos",
+      "zh": "尼禄·卡奥斯"
+    },
+    {
+      "operand": "0x096F38",
+      "literal": "0x187554",
+      "use": "Counted",
+      "stock_length": 12,
+      "jpn": "吸血鬼シオン",
+      "eng": "Vampire Sion",
+      "zh": "吸血鬼紫苑"
+    },
+    {
+      "operand": "0x096F9A",
+      "literal": "0x18756C",
+      "use": "Counted",
+      "stock_length": 16,
+      "jpn": "暴走アルクェイド",
+      "eng": "Red Arcueid",
+      "zh": "暴走爱尔奎特"
+    },
+    {
+      "operand": "0x096FFC",
+      "literal": "0x187528",
+      "use": "Counted",
+      "stock_length": 8,
+      "jpn": "赤主秋葉",
+      "eng": "Vermilion Akiha",
+      "zh": "赤主秋叶"
+    },
+    {
+      "operand": "0x09705E",
+      "literal": "0x187540",
+      "use": "Counted",
+      "stock_length": 10,
+      "jpn": "メカヒスイ",
+      "eng": "Mech-Hisui",
+      "zh": "机械翡翠"
+    },
+    {
+      "operand": "0x0970C0",
+      "literal": "0x1875B0",
+      "use": "Counted",
+      "stock_length": 8,
+      "jpn": "七夜志貴",
+      "eng": "Nanaya Shiki",
+      "zh": "七夜志贵"
+    },
+    {
+      "operand": "0x097116",
+      "literal": "0x1875C4",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "弓塚さつき",
+      "eng": "Yumizuka Satsuki",
+      "zh": "弓冢五月"
+    },
+    {
+      "operand": "0x09713E",
+      "literal": "0x187590",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "レン",
+      "eng": "Len",
+      "zh": "莲"
+    },
+    {
+      "operand": "0x097166",
+      "literal": "0x1875A0",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "完全武装シエル",
+      "eng": "Powered Ciel",
+      "zh": "完全武装希耶尔"
+    },
+    {
+      "operand": "0x09718E",
+      "literal": "0x18760C",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "ネコアルク",
+      "eng": "Neco-Arc",
+      "zh": "猫姬"
+    },
+    {
+      "operand": "0x0971B6",
+      "literal": "0x187620",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "蒼崎青子",
+      "eng": "Aozaki Aoko",
+      "zh": "苍崎青子"
+    },
+    {
+      "operand": "0x0971DE",
+      "literal": "0x1875E0",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "白レン",
+      "eng": "White Len",
+      "zh": "白莲"
+    },
+    {
+      "operand": "0x097206",
+      "literal": "0x1875F0",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "ネコアルク・カオス",
+      "eng": "Neco-Arc Chaos",
+      "zh": "混沌猫姬"
+    },
+    {
+      "operand": "0x09722E",
+      "literal": "0x187660",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "軋間紅摩",
+      "eng": "Kishima Kouma",
+      "zh": "轧间红摩"
+    },
+    {
+      "operand": "0x097256",
+      "literal": "0x187674",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "遠野秋葉（制服）",
+      "eng": "Tohno Akiha (Uniform)",
+      "zh": "远野秋叶（制服）"
+    },
+    {
+      "operand": "0x09727E",
+      "literal": "0x187630",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "リーズバイフェ",
+      "eng": "Riesbyfe",
+      "zh": "莉兹拜斐"
+    },
+    {
+      "operand": "0x0972A6",
+      "literal": "0x187650",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "ロア",
+      "eng": "Roa",
+      "zh": "罗亚"
+    },
+    {
+      "operand": "0x0972CE",
+      "literal": "0x1876D0",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "ネコ＆メカヒスイ",
+      "eng": "Neco & Mech-Hisui",
+      "zh": "猫姬＆机械翡翠"
+    },
+    {
+      "operand": "0x0972F6",
+      "literal": "0x1876EC",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "琥珀＆メカヒスイ",
+      "eng": "Kohaku & Mech-Hisui",
+      "zh": "琥珀＆机械翡翠"
+    },
+    {
+      "operand": "0x09731E",
+      "literal": "0x187690",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "両儀式",
+      "eng": "Ryougi Shiki",
+      "zh": "两仪式"
+    },
+    {
+      "operand": "0x097343",
+      "literal": "0x1876AC",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "真祖アルクェイド",
+      "eng": "Archetype: Earth",
+      "zh": "真祖爱尔奎特"
+    },
+    {
+      "operand": "0x097365",
+      "literal": "0x187698",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "不明なキャラクター",
+      "eng": "Unknown character",
+      "zh": "未知角色"
+    },
+    {
+      "operand": "0x097865",
+      "literal": "0x187698",
+      "use": "CString",
+      "stock_length": 0,
+      "jpn": "不明なキャラクター",
+      "eng": "Unknown character",
+      "zh": "未知角色"
+    },
+    {
+      "operand": "0x097E13",
+      "literal": "0x187830",
+      "use": "ReplayError",
+      "stock_length": 255,
+      "jpn": "リプレイファイルのバージョンが違います",
+      "eng": "Incompatible replay version",
+      "zh": "录像文件版本不匹配"
+    },
+    {
+      "operand": "0x097E3E",
+      "literal": "0x187890",
+      "use": "ReplayError",
+      "stock_length": 0,
+      "jpn": "親フォルダが存在しません、一度ファイルメニューを終了させてください",
+      "eng": "Parent folder not found. Close the file menu first.",
+      "zh": "上级文件夹不存在，请先关闭文件菜单"
+    },
+    {
+      "operand": "0x097E45",
+      "literal": "0x187870",
+      "use": "ReplayError",
+      "stock_length": 0,
+      "jpn": "フォルダが存在しません",
+      "eng": "Folder not found",
+      "zh": "文件夹不存在"
+    },
+    {
+      "operand": "0x097E52",
+      "literal": "0x1877E0",
+      "use": "ReplayError",
+      "stock_length": 255,
+      "jpn": "ファイルが存在しないか、不明なファイルです",
+      "eng": "Missing or unrecognized file",
+      "zh": "文件不存在或为未知文件"
+    },
+    {
+      "operand": "0x098862",
+      "literal": "0x187900",
+      "use": "ReplayError",
+      "stock_length": 0,
+      "jpn": "一つ上のフォルダへ",
+      "eng": "Go up one folder",
+      "zh": "返回上一级文件夹"
+    },
+    {
+      "operand": "0x09DE23",
+      "literal": "0x187AE4",
+      "use": "ReplayError",
+      "stock_length": 0,
+      "jpn": "リプレイファイルのサイズが大きすぎる",
+      "eng": "Replay file too large",
+      "zh": "录像文件体积过大"
+    },
+    {
+      "operand": "0x0F0A7D",
+      "literal": "0x18A0A4",
+      "use": "Title",
+      "stock_length": 13,
+      "jpn": " 起動メニュー",
+      "eng": " Startup Menu",
+      "zh": " 启动菜单"
+    },
+    {
+      "operand": "0x107786",
+      "literal": "0x18AF08",
+      "use": "Error",
+      "stock_length": 0,
+      "jpn": "BGデータが正常に展開できません、データのバージョンが古い可能性があります",
+      "eng": "Could not unpack background data. It may be out of date.",
+      "zh": "无法正常展开背景数据，数据版本可能过旧"
+    },
+    {
+      "operand": "0x10EAE6",
+      "literal": "0x18B14C",
+      "use": "Error",
+      "stock_length": 0,
+      "jpn": "Direct3Dオブジェクトが作成できませんでした",
+      "eng": "Could not create a Direct3D object.",
+      "zh": "无法创建 Direct3D 对象"
+    },
+    {
+      "operand": "0x10EC57",
+      "literal": "0x18B178",
+      "use": "Error",
+      "stock_length": 0,
+      "jpn": "ディスプレイアダプタ情報が取得できません",
+      "eng": "Could not retrieve display adapter information.",
+      "zh": "无法获取显示适配器信息"
+    },
+    {
+      "operand": "0x10ED1E",
+      "literal": "0x18B1A4",
+      "use": "Error",
+      "stock_length": 0,
+      "jpn": "この環境ではDirect3Dが使用できません",
+      "eng": "Direct3D is unavailable on this system.",
+      "zh": "当前环境无法使用 Direct3D"
+    }
+  ],
+  "gametext": {
+    "TRAINING_COMBO": {
+      "jpn": "コンボ数",
+      "eng": "Combo Count"
+    },
+    "TRAINING_DAMAGE": {
+      "jpn": "ダメージ",
+      "eng": "Damage"
+    },
+    "TRAINING_VS_DAMAGE": {
+      "jpn": "VSダメージ",
+      "eng": "VS Damage"
+    },
+    "TRAINING_HOSEI": {
+      "jpn": "補正値",
+      "eng": "Proration"
+    },
+    "TRAINING_PENALTY": {
+      "jpn": "リバースペナルティ",
+      "eng": "Reverse Penalty"
+    },
+    "TRAINING_DAGEKI_MUTEKI": {
+      "jpn": "打撃無敵発生",
+      "eng": "Hit Invulnerability Activated"
+    },
+    "TRAINING_NAGE_MUTEKI": {
+      "jpn": "投げ無敵発生",
+      "eng": "Throw Invulnerability Activated"
+    },
+    "TRAINING_YARARE": {
+      "jpn": "やられ判定無し状態",
+      "eng": "No Beaten Detection State"
+    },
+    "TRAINING_ARMOR": {
+      "jpn": "スーパーアーマー",
+      "eng": "Super Armor"
+    },
+    "TRAINING_ARMOR_ON": {
+      "jpn": "スーパーアーマー発生",
+      "eng": "Super Armor Activated"
+    },
+    "TRAINING_REPLAY_INIT": {
+      "jpn": "Slot%d に記録されているリプレイデータを初期化します。よろしいですか？",
+      "eng": "Reset replay data recorded to Slot%d?"
+    },
+    "TRAINING_REPLAY_WRITE": {
+      "jpn": "Slot%d にはリプレイデータが記録されています。上書きしてもよろしいですか？",
+      "eng": "Overwrite replay data recorded to Slot%d. Is it okay to overwrite this?"
+    },
+    "TRAINING_RETURN_CHARA": {
+      "jpn": "キャラクターセレクトへ戻ります、よろしいですか？",
+      "eng": "Return to character select?"
+    },
+    "TRAINING_RETURN_MAIN": {
+      "jpn": "メインメニューへ戻ります、よろしいですか？",
+      "eng": "Return to the Main Menu?"
+    },
+    "BATTLE_RETURN_NET": {
+      "jpn": "ネット対戦メニューへ戻ります、よろしいですか？",
+      "eng": "Return to the Network Match menu?"
+    },
+    "BATTLE_RETURN_MAIN": {
+      "jpn": "メインメニューへ戻ります、よろしいですか？",
+      "eng": "Return to the Main Menu?"
+    },
+    "BATTLE_RETURN_CHARA": {
+      "jpn": "キャラクターセレクトへ戻ります、よろしいですか？",
+      "eng": "Return to character select?"
+    },
+    "BATTLE_RETURN_REPLAY": {
+      "jpn": "リプレイファイル選択画面へ戻ります、よろしいですか？",
+      "eng": "Return to the replay file select screen?"
+    },
+    "BATTLE_RETURN_RANK": {
+      "jpn": "ネットワークメニューに戻ります、よろしいですか？",
+      "eng": "Return to the Network Menu?"
+    },
+    "BATTLE_RETURN_PLAYER": {
+      "jpn": "ルームに戻ります、よろしいですか？",
+      "eng": "Return to the room?"
+    },
+    "NETWORK_ERROR1": {
+      "jpn": "アドレスファミリがサポートされていませんでした。",
+      "eng": "The address family was not supported."
+    },
+    "NETWORK_ERROR2": {
+      "jpn": "接続先アプリケーションが見つかりませんでした。",
+      "eng": "The application of the access point could not be found."
+    },
+    "NETWORK_ERROR3": {
+      "jpn": "サーバー側にデータが送信できませんでした。",
+      "eng": "Could not send data to the server."
+    },
+    "NETWORK_ERROR4": {
+      "jpn": "無効なバッファを渡しました。",
+      "eng": "Sent an invalid buffer."
+    },
+    "NETWORK_ERROR5": {
+      "jpn": "パラメータがわかりませんでした。",
+      "eng": "Could not understand parameters."
+    },
+    "NETWORK_ERROR6": {
+      "jpn": "使用しているソケットは使用中です。",
+      "eng": "The socket to be used is currently being used."
+    },
+    "NETWORK_ERROR7": {
+      "jpn": "使用できるソケット数が多すぎます。",
+      "eng": "There are too many sockets that can be used."
+    },
+    "NETWORK_ERROR8": {
+      "jpn": "メモリが不足しています。",
+      "eng": "Insufficient memory."
+    },
+    "NETWORK_ERROR9": {
+      "jpn": "接続してないソケットを使用しました。",
+      "eng": "Used a socket that was not connected."
+    },
+    "NETWORK_ERROR10": {
+      "jpn": "タイムアウトが発生しました。",
+      "eng": "A timeout has occurred."
+    },
+    "NETWORK_ERROR11": {
+      "jpn": "アドレスに無効な部分があります。",
+      "eng": "There was an invalid portion of the address."
+    },
+    "NETWORK_ERROR12": {
+      "jpn": "接続が中断されました。",
+      "eng": "The connection has been severed."
+    },
+    "NETWORK_ERROR13": {
+      "jpn": "不明なエラー。",
+      "eng": "Unknown error."
+    },
+    "SCRIPT_ERROR": {
+      "jpn": "文章ファイルが読まれていません",
+      "eng": "The text file was not read."
+    },
+    "CHARADATA_ERROR": {
+      "jpn": "スレッドの生成に失敗",
+      "eng": "Failed thread activation."
+    },
+    "KEYCONFIG_UP": {
+      "jpn": "レバー上方向として使用するボタンです。",
+      "eng": "The button to be used for the up lever."
+    },
+    "KEYCONFIG_DOWN": {
+      "jpn": "レバー下方向として使用するボタンです。",
+      "eng": "The button to be used for the down lever."
+    },
+    "KEYCONFIG_LEFT": {
+      "jpn": "レバー左方向として使用するボタンです。",
+      "eng": "The button to be used for the left lever."
+    },
+    "KEYCONFIG_RIGHT": {
+      "jpn": "レバー右方向として使用するボタンです。",
+      "eng": "The button to be used for the right lever."
+    },
+    "KEYCONFIG_PAUSE": {
+      "jpn": "メニューの呼び出しやポーズを行うボタンです。",
+      "eng": "The button that calls up menus and pauses."
+    },
+    "KEYCONFIG_ENTER": {
+      "jpn": "メニュー等の決定ボタンです。\\n※Aボタンと同じボタンに設定することを推奨します。",
+      "eng": "The confirm button for menus.\\n※Recommend setting this to the same button as the A button."
+    },
+    "KEYCONFIG_CANCEL": {
+      "jpn": "メニュー等のキャンセルボタンです。\\n※Bボタンと同じボタンに設定することを推奨します。",
+      "eng": "The cancel button for menus.\\n※Recommend setting this to the same button as the B button."
+    },
+    "KEYCONFIG_A": {
+      "jpn": "「弱攻撃」に使用するボタンです。",
+      "eng": "The button for \"weak attacks\"."
+    },
+    "KEYCONFIG_B": {
+      "jpn": "「中攻撃」に使用するボタンです。",
+      "eng": "The button for \"medium attacks\"."
+    },
+    "KEYCONFIG_C": {
+      "jpn": "「強攻撃」に使用するボタンです。",
+      "eng": "The button for \"strong attacks\"."
+    },
+    "KEYCONFIG_D": {
+      "jpn": "「シールド」に使用するボタンです。",
+      "eng": "The button for \"shield\"."
+    },
+    "KEYCONFIG_QA": {
+      "jpn": "「クイックアクション」に使用するボタンです。",
+      "eng": "The button for \"quick action\"."
+    },
+    "KEYCONFIG_FC1": {
+      "jpn": "ファンクションボタン１です。\\n※設定をしなくてもプレイに影響はありません。\\n※他のボタンと同じボタンに割り当てないようにしてください。",
+      "eng": "Function button 1.\\n※Will not affect gameplay if not set.\\n※Please make sure not to set this to another button."
+    },
+    "KEYCONFIG_FC2": {
+      "jpn": "ファンクションボタン２です。\\n※設定をしなくてもプレイに影響はありません。\\n※他のボタンと同じボタンに割り当てないようにしてください。",
+      "eng": "Function button 2.\\n※Will not affect gameplay if not set.\\n※Please make sure not to set this to another button."
+    },
+    "KEYCONFIG_EX": {
+      "jpn": "ＡボタンとＢボタンを同時に押す動作を行うボタンです\\n※設定をしなくてもプレイに影響はありません。\\n※他のボタンと同じボタンに割り当てないようにしてください。",
+      "eng": "Presses both the A button and B button at the same time.\\n※Will not affect gameplay if not set.\\n※Please make sure not to set this to another button."
+    },
+    "LICENSE_ERROR": {
+      "jpn": "ライセンスＩＤエラー",
+      "eng": "License ID error."
+    },
+    "LICENSE_ERROR_FINISH": {
+      "jpn": "ライセンスＩＤの読み込みに失敗しました。終了します。",
+      "eng": "Failed reading the license ID. Now quitting."
+    },
+    "STARTUP_ERROR1": {
+      "jpn": "Direct3Dの初期化に失敗しました。",
+      "eng": "Failed setting Direct3D to defaults."
+    },
+    "STARTUP_ERROR2": {
+      "jpn": "データファイルのロードに失敗しました。\\nインストールし直して下さい。",
+      "eng": "Failed loading the data file. \\nPlease reinstall."
+    },
+    "STARTUP_ERROR3": {
+      "jpn": "Direct3Dデバイスの作成に失敗しました。",
+      "eng": "Failed creating the Direct3D device."
+    },
+    "STARTUP_ERROR4": {
+      "jpn": "本作品はビデオカードがShader 3.0以上への対応が必須です。\\nこの画面が表示される場合は、お使いのPCがShader 3.0以上に対応しておりません。\\nこのまま操作を続行しても、画面のブラックアウト、半透明の不正表示、フリーズなどの不具合が発生し正常に動作いたしません。\\n(使用グラフィックカード : %s)\\n\\n操作を続行しますか？",
+      "eng": "This product requires a video card with Shader 3.0 or greater.\\nIf this screen appears, the PC used does not have a Shader of 3.0 or better.\\nIf operations continue, screen blackouts, transparency errors, and freezes may occur.\\n(Used graphics card: %s)\\n\\nContinue operation?"
+    },
+    "STARTUP_ERROR5": {
+      "jpn": "ビデオカード確認画面",
+      "eng": "Video Card Confrimation Screen"
+    },
+    "WINNERDEMO_MENU1": {
+      "jpn": "戦闘時間が長すぎたため、この対戦のリプレイは保存できません。",
+      "eng": "Because the match time was too long, cannot save this match's replay data."
+    },
+    "WINNERDEMO_MENU2": {
+      "jpn": "リプレイデータ「%s」を保存しました",
+      "eng": "Saved replay data in %s."
+    },
+    "WINNERDEMO_MENU3": {
+      "jpn": "リプレイデータが保存できませんでした",
+      "eng": "Could not save replay data."
+    },
+    "WINNERDEMO_MENU4": {
+      "jpn": "リプレイデータは「%s」に保存されています",
+      "eng": "Replay data was saved in %s."
+    },
+    "WINNERDEMO_MENU5": {
+      "jpn": "対戦を終了してネット対戦メニューに戻ります。よろしいですか？",
+      "eng": "End the match and return to the network match menu?"
+    },
+    "WINNERDEMO_MENU6": {
+      "jpn": "ネット対戦メニューに戻ります。よろしいですか？",
+      "eng": "Return to network match menu?"
+    },
+    "CHARASELECT_RETURN_MAIN": {
+      "jpn": "メインメニューへ戻ります、よろしいですか？",
+      "eng": "Return to the Main Menu?"
+    },
+    "GAMEMENU_RETURN_TITLE": {
+      "jpn": "タイトル画面へ戻ります、よろしいですか？",
+      "eng": "Return to the title screen?"
+    },
+    "GAMEMENU_RETURN_END": {
+      "jpn": "ゲームを終了します、よろしいですか？",
+      "eng": "Quit the game?"
+    },
+    "KEYSETTING_PRESS_KEY": {
+      "jpn": "キーを入力してください",
+      "eng": "Enter any key"
+    },
+    "KEYSETTING_PRESS_BUTTON": {
+      "jpn": "\\@COLOR@<255,255,255,0>ああ\\@COLOR@<255,255,255,255>キーを入力してください\\n「BACKボタン」で割り当て解除",
+      "eng": "\\@COLOR@<255,255,255,0>ああああああ\\@COLOR@<255,255,255,255>Enter any key\\nPress [BACK] to remove assigned key"
+    },
+    "REPLAYLIST_DELETE": {
+      "jpn": "リプレイファイルを削除します、よろしいですか？",
+      "eng": "Remove the replay file, Do you really want?"
+    },
+    "REPLAYLIST_GUIDE": {
+      "jpn": "決定：再生  キャンセル：戻る  START：削除",
+      "eng": "Decide:Play   Cancel:Exit   START:Delete"
+    },
+    "NET_MESSAGE_INIT": {
+      "jpn": "初期化中",
+      "eng": "Initializing..."
+    },
+    "NET_MESSAGE_INITDOWNLOAD": {
+      "jpn": "ダウンロード中",
+      "eng": "Downloading..."
+    },
+    "NET_MESSAGE_INITUPLOAD": {
+      "jpn": "アップロード中",
+      "eng": "Uploading..."
+    },
+    "NET_MESSAGE_SEARCH": {
+      "jpn": "検索中",
+      "eng": "Searching..."
+    },
+    "NET_MESSAGE_RTTCHECKING": {
+      "jpn": "通信速度測定中",
+      "eng": "Determining Connection Quality..."
+    },
+    "NET_MESSAGE_CONNECT": {
+      "jpn": "接続中",
+      "eng": "Connecting..."
+    },
+    "NET_MESSAGE_CREATE": {
+      "jpn": "ルーム作成中",
+      "eng": "Creating Room..."
+    },
+    "NET_MESSAGE_MATCHING": {
+      "jpn": "マッチング中",
+      "eng": "Matching..."
+    },
+    "NET_MESSAGE_CANCEL": {
+      "jpn": "キャンセル中",
+      "eng": "Canceling..."
+    },
+    "NET_MESSAGE_SYNC": {
+      "jpn": "同期中",
+      "eng": "Synchronizing..."
+    },
+    "NET_MESSAGE_SERVERCONNECT": {
+      "jpn": "通信中",
+      "eng": "Transmitting..."
+    },
+    "NET_MESSAGE_REPLAYUPLOADING": {
+      "jpn": "リプレイアップロード中",
+      "eng": "Uploading Replay..."
+    },
+    "NET_MESSAGE_REPLAYDOWNLOADING": {
+      "jpn": "リプレイダウンロード中",
+      "eng": "Downloading Replay..."
+    },
+    "NET_MESSAGE_MATCHING_SUCCESS": {
+      "jpn": "対戦相手が見つかりました。",
+      "eng": "Found opponent."
+    },
+    "NET_MESSAGE_ERROR_INIT": {
+      "jpn": "ネットワークの初期化に失敗しました。",
+      "eng": "Failed to initialize the network settings."
+    },
+    "NET_MESSAGE_ERROR_DISCONNECT": {
+      "jpn": "Steamサーバーとの接続が切れました。\\nメインメニューに戻ります。",
+      "eng": "Your connection to Steam server has been disconnected.\\nReturn to Main Menu."
+    },
+    "NET_MESSAGE_ERROR_RATING_AGE": {
+      "jpn": "あなたのアカウントはパレンタルロックが設定されているため、\\nオンラインサービスを利用できません。",
+      "eng": "Due to parental control settings on your \\naccount, you cannot connect to the network."
+    },
+    "NET_MESSAGE_ERROR_CREATE": {
+      "jpn": "ルーム作成中にエラーが発生しました。",
+      "eng": "An error occurred while creating the room."
+    },
+    "NET_MESSAGE_ERROR_SESSIONNAME": {
+      "jpn": "ルーム名が不適切です。",
+      "eng": "The room name is inappropriate."
+    },
+    "NET_MESSAGE_ERROR_MATCHING": {
+      "jpn": "マッチングに失敗しました。",
+      "eng": "Failed to find a match."
+    },
+    "NET_MESSAGE_ERROR_SEARCH": {
+      "jpn": "ルーム検索中にエラーが発生しました。",
+      "eng": "An error occurred while connecting to the room."
+    },
+    "NET_MESSAGE_ERROR_RTTFILTER": {
+      "jpn": "通信速度制限により入室できません。",
+      "eng": "Due to connection quality limits, you cannot enter this room."
+    },
+    "NET_MESSAGE_ERROR_CONNECT": {
+      "jpn": "ルームへの接続に失敗しました。",
+      "eng": "Failed to connect to the room."
+    },
+    "NET_MESSAGE_ERROR_OVER": {
+      "jpn": "ルームが満員です。",
+      "eng": "The room is full."
+    },
+    "NET_MESSAGE_ERROR_VERSION": {
+      "jpn": "ゲームバージョンが一致しません。接続に失敗しました。",
+      "eng": "The game versions do not match. Failed to connect."
+    },
+    "NET_MESSAGE_ERROR_REPLAYVERSION": {
+      "jpn": "バージョン情報が一致しないため、このリプレイは利用できません。",
+      "eng": "The version information does not match, and therefore this replay cannot be viewed."
+    },
+    "NET_MESSAGE_ERROR_RANKMATCH_LOSTBATTELER": {
+      "jpn": "通信が切断されたか、対戦相手からの応答がありません。",
+      "eng": "Either the connection was lost, or the opponent is not responding."
+    },
+    "NET_MESSAGE_ERROR_RANKMATCH_LEAVEBATTELER": {
+      "jpn": "対戦中のプレイヤーとの接続が切断されました。",
+      "eng": "The connection with your opponent was lost."
+    },
+    "NET_MESSAGE_ERROR_PLAYERMATCH_HOSTLOST": {
+      "jpn": "通信が切断されたか、ルームオーナーからの応答がありません。",
+      "eng": "Either the connection was lost, or the host is not responding."
+    },
+    "NET_MESSAGE_ERROR_PLAYERMATCH_KICKED": {
+      "jpn": "ルームオーナーからキックされました。",
+      "eng": "You have been booted from the room."
+    },
+    "NET_MESSAGE_ERROR_PLAYERMATCH_BREAKUP": {
+      "jpn": "ルームが解散されました。",
+      "eng": "The room has been disbanded."
+    },
+    "NET_MESSAGE_ERROR_PLAYERMATCH_LEAVEBATTELER": {
+      "jpn": "対戦中のプレイヤーとの接続が切断されました。",
+      "eng": "The connection with your opponent was lost."
+    },
+    "NET_MESSAGE_ERROR_PLAYERMATCH_SPECTATE_OVER": {
+      "jpn": "通信遅延のため、ホストとの接続が切断されました。\\n観戦を継続できません。NETWORK MENUに戻ります。",
+      "eng": "Unable to continue observing this match due to connectivity issues. \\nNow returning to the Network Menu."
+    },
+    "NET_MESSAGE_ERROR_SIGNCHANGE": {
+      "jpn": "プレイヤーのサインイン状態に変更がありました。\\nタイトル画面に戻ります。",
+      "eng": "The sign-in status of the player has changed. Now returning to the Main Menu."
+    },
+    "NET_MESSAGE_ERROR_WEEKRANK": {
+      "jpn": "ランキングの取得に失敗しました。",
+      "eng": "Failed to acquire the ranking."
+    },
+    "NET_MESSAGE_CLOUD_ERROR_00": {
+      "jpn": "Cloud機能が有効になっていません。",
+      "eng": "Steam Cloud synchronization is not enabled."
+    },
+    "NET_MESSAGE_CLOUD_ERROR_01": {
+      "jpn": "Cloud機能が有効になっていないユーザーです。",
+      "eng": "User has not enabled Steam Cloud synchronization."
+    },
+    "NET_MESSAGE_CLOUD": {
+      "jpn": "途中でCloud機能の設定を変更した場合\\n一度ネットワークモードを入りなおしてください。",
+      "eng": "Please exit and re-enter the network mode if you\\nmake any changes to the Steam Cloud synchronization settings."
+    },
+    "NET_MESSAGE_RANK_CLOUD": {
+      "jpn": "設定でsteamクラウドを有効化してください。",
+      "eng": "Please enable Steam Cloud synchronization."
+    },
+    "NET_MESSAGE_PLAYER_CLOUD": {
+      "jpn": "設定でsteamクラウドを有効化することを推奨します。",
+      "eng": "Steam Cloud synchronization is recommended for this feature."
+    },
+    "NET_MESSAGE_RESULT_CLOUD": {
+      "jpn": "設定でsteamクラウドが有効化されていないため、戦績は反映できませんでした。",
+      "eng": "Steam Cloud synchronization is not enabled, as such the battle results are not saved."
+    },
+    "NET_MESSAGE_ASK_INFO_CREATE": {
+      "jpn": "プレイヤー情報が見つかりません。新規に作成しますか？",
+      "eng": "Unable to locate player information. Would you like to create a new profile?"
+    },
+    "NET_MESSAGE_ASK_INFO_RETRY": {
+      "jpn": "プレイヤー情報の取得に失敗しました。再取得しますか？",
+      "eng": "Failed to retrieve player information. Would you like to try again?"
+    },
+    "NET_MESSAGE_ASK_INFO_RECREATE": {
+      "jpn": "新規作成する場合プレイヤー情報はリセットされます。よろしいですか？",
+      "eng": "Creating a new profile will delete your existing information on the server. \\nAre you sure you wish to proceed?"
+    },
+    "NET_MESSAGE_ASK_INFO_RESTORE": {
+      "jpn": "サーバーにあなたのプレイヤー情報が存在します。復元しますか?",
+      "eng": "Player information has been found on the server. Would you like to retrieve it?"
+    },
+    "NET_MESSAGE_ASK_INFO_RETURN": {
+      "jpn": "メインメニューに戻ります。よろしいですか？",
+      "eng": "Now returning to the Main Menu."
+    },
+    "NET_MESSAGE_ASK_REPLAYSAVE": {
+      "jpn": "今のリプレイを保存しますか？",
+      "eng": "Would you like to save this replay?"
+    },
+    "NET_MESSAGE_ASK_REPLAYDOWNLOAD": {
+      "jpn": "このプレイヤーのリプレイデータをダウンロードしますか？",
+      "eng": "Would you like to download this player's replay data?"
+    },
+    "NET_MESSAGE_ASK_OUTROOM": {
+      "jpn": "ルームから退室します。よろしいですか？",
+      "eng": "Are you sure you want to exit the room?"
+    },
+    "NET_MESSAGE_ASK_OUTROOMFORHOST": {
+      "jpn": "ルームを解散します。よろしいですか？",
+      "eng": "Are you sure you want to disband this room?"
+    },
+    "NET_MESSAGE_ASK_KICK": {
+      "jpn": "このメンバーを退室させますか？",
+      "eng": "Would you like to boot this player?"
+    },
+    "NET_MESSAGE_ASK_TRAININGWAIT": {
+      "jpn": "トレーニング待ち受けを開始しますか？",
+      "eng": "Start Standby Training?"
+    },
+    "NET_MESSAGE_PLAYERCOMING": {
+      "jpn": "プレイヤーが入室しました。ルームに戻ってください。",
+      "eng": "Player has entered the room."
+    },
+    "NET_MESSAGE_ROOMZERO": {
+      "jpn": "ルームが見つかりませんでした。",
+      "eng": "Could not find a room."
+    },
+    "NET_MESSAGE_INVITE": {
+      "jpn": "現在進行中のゲームを中断し、招待を受けたセッションに移動します。\\n進行状況は保存されません。",
+      "eng": "Accepting invitation. \\nAny unsaved progress will be lost once the invitation is accepted."
+    },
+    "NET_MESSAGE_INVITE_ERROR": {
+      "jpn": "処理中のため招待を受けることができません。",
+      "eng": "Unable to accept the invitation due to unknown errors."
+    },
+    "NET_MESSAGE_INVITE_SESSIONDOING": {
+      "jpn": "セッションに参加中のため招待を受けることができません。",
+      "eng": "You are in the middle of a session and are unable to accept this request."
+    },
+    "NET_MESSAGE_ERROR_INFOUPDATE": {
+      "jpn": "プレイヤー情報のアップデートに失敗しました。",
+      "eng": "Failed to update player information."
+    },
+    "NET_MESSAGE_SCOREUP_ASK_RETRY": {
+      "jpn": "再試行しますか？",
+      "eng": "Would you like to try again?"
+    },
+    "NET_MESSAGE_SCOREUP_UPLOAD": {
+      "jpn": "獲得したスコアをアップロードしますか？\\n（最高得点を更新した場合のみサーバーのランキングに登録されます）",
+      "eng": "Would you like to upload your score? \\n(Only the highest score will be uploaded to the rankings.)"
+    },
+    "NET_MESSAGE_SCOREUP_SERVER_ACCESS": {
+      "jpn": "スコアをアップロード中です...",
+      "eng": "Uploading your score..."
+    },
+    "NET_MESSAGE_SCOREUP_ERROR_UPLOAD": {
+      "jpn": "スコアのアップロードに失敗しました。",
+      "eng": "Failed to upload your score..."
+    },
+    "NET_MESSAGE_RANKING_GET": {
+      "jpn": "取得中",
+      "eng": "Loading"
+    },
+    "NET_MESSAGE_CONNECT_CHECK": {
+      "jpn": "相手との通信状態を確認しています。しばらくお待ちください",
+      "eng": "Connecting Check. Please Wait"
+    }
+  },
+  "information_inis": {
+    "gamemenuinfo.ini": {
+      "jpn": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\n\r\nARCADE_MODE = ストーリーに沿ってＣＰＵ相手に戦うモードです。\r\nARCADE_OFFLINE = オプションの設定で戦います。スコアのアップロードはできません。\r\nARCADE_ONLINE = 決められた設定で戦います。コンティニューはできません。\\nSteamサーバーに接続している場合、スコアをアップロードできます。\r\n\r\nVERSUS = プレイヤー同士、あるいはＣＰＵと対戦するモードです。\r\nVS_PLAYER = プレイヤー同士で対戦するモードです。\r\nVS_CPU = ＣＰＵと対戦するモードです。\r\nVS_CvC = ＣＰＵ同士の対戦を観戦するモードです。\r\nVS_REPLAY = 保存したリプレイデータを観戦するモードです。\r\nVS_RETURN = 前に戻ります。\r\n\r\nTRAINING_MODE = 必殺技や連続技の練習をするモードです。\r\nOPTION_MODE = ゲームの設定を変更します。\r\nRANKING_VIEW = アーケードモードのランキングを表示します。\r\n\r\nNETWORK_MODE = ネットワーク上の相手と対戦するモードです。\r\n\r\nRETURN_TITLE = タイトル画面に戻ります。\r\nEXIT_GAME = ゲームを終了します。\r\n\r\nExit = 終了\r\n",
+      "eng": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\n\r\nARCADE_MODE = A mode where you fight CPU opponents while following a story.\r\nARCADE_OFFLINE = Regular arcade mode. Scores will not be uploaded onto the servers.\r\nARCADE_ONLINE = Arcade mode with fixed rules and no continues. \\nIf the client is connected to Steam, scores will be uploaded onto the servers.\r\n\r\nVERSUS = A mode where you fight against players or the CPU.\r\nVS_PLAYER = A mode where you fight against other players.\r\nVS_CPU = A mode where you fight against the CPU.\r\nVS_CvC = A mode where the CPU fights against each other.\r\nVS_REPLAY = A mode where you can view saved replay data.\r\nVS_RETURN = Return to previous.\r\n\r\nTRAINING_MODE = A mode where you can practice special moves and combos.\r\nOPTION_MODE = Change game settings here.\r\nRANKING_VIEW = Displays rankings from Arcade Mode.\r\n\r\nNETWORK_MODE = A mode where you play against opponents over a network.\r\n\r\nRETURN_TITLE = Returns to the title.\r\nEXIT_GAME = Ends the game.\r\n\r\nExit = Exit\r\n"
+    },
+    "keysettinginfo.ini": {
+      "jpn": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n\r\n[Information]\r\n\r\nUP = レバー上方向として使用するボタンです。\r\nDOWN = レバー下方向として使用するボタンです。\r\nLEFT = レバー左方向として使用するボタンです。\r\nRIGHT = レバー右方向として使用するボタンです。\r\n\r\nSTART = メニューの呼び出しやポーズを行うボタンです。\r\n\r\nENTER = メニュー等の決定ボタンです。\\n※Aボタンと同じボタンに設定することを推奨します。\r\nCANCEL = メニュー等のキャンセルボタンです。\\n※Bボタンと同じボタンに設定することを推奨します。\r\n\r\nA = 「弱攻撃」に使用するボタンです。\r\nKEYBOARD_A = 「弱攻撃」に使用するボタンです。\\nまた、メニュー等の決定ボタンです。\r\nB = 「中攻撃」に使用するボタンです。\r\nKEYBOARD_B = 「中攻撃」に使用するボタンです。\\nまた、メニュー等のキャンセルボタンです。\r\nC = 「強攻撃」に使用するボタンです。\r\nD = 「シールド」に使用するボタンです。\r\nQA = 「クイックアクション」に使用するボタンです。\r\n\r\nFN1 = ファンクションボタン１です。※設定をしなくてもプレイに影響はありません。\\n「トレーニング」でボタンを押し続けている間、CPUを操作できます。\r\nFN2 = ファンクションボタン２です。※設定をしなくてもプレイに影響はありません。\\n「トレーニング」でリスタートに使用します。\r\nA+B = ＡボタンとＢボタンを同時に押す動作を行うボタンです。\\n※設定をしなくてもプレイに影響はありません。\r\n\r\nDEFAULT = 全ての項目を初期設定に戻します。\r\nEXIT = メインメニューに戻ります。\r\n",
+      "eng": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n\r\n[Information]\r\n\r\nUP = The button to be used for the up lever.\r\nDOWN = The button to be used for the down lever.\r\nLEFT = The button to be used for the left lever.\r\nRIGHT = The button to be used for the right lever.\r\n\r\nSTART = The button that calls up menus and pauses.\r\n\r\nENTER = The confirm button for menus.\\n※Recommend setting this to the same button as the A button.\r\nCANCEL = The cancel button for menus.\\n※Recommend setting this to the same button as the B button.\r\n\r\nA = The button for \"weak attacks\".\r\nKEYBOARD_A = The button for \"weak attacks\" as well as \\n\"Confirm\" for menu navigation.\r\nB = The button for \"medium attacks\".\r\nKEYBOARD_B = The button for \"medium attacks\" as well as \\n\"Cancel\" for menu navigation.\r\nC = The button for \"strong attacks\".\r\nD = The button for \"shield\".\r\nQA = The button for \"quick action\".\r\n\r\nFN1 = Function button 1. ※Will not affect gameplay if not set. \\nHold this button to control the CPU in \"TRAINING\" mode.\r\nFN2 = Function button 2. ※Will not affect gameplay if not set. \\nReset the stage in \"TRAINING\" mode.\r\nA+B = Presses both the A button and B button at the same time.\\n※Will not affect gameplay if not set.\r\n\r\nDEFAULT = Return all settings to default values.\r\nEXIT = Return to the main menu.\r\n"
+    },
+    "netvskillinfoword.ini": {
+      "jpn": "\r\n\"\"\r\n\"Network Information\"\r\n\r\n\"接続時間：\"\r\n\r\n\r\n\"決定・キャンセルボタンで再開します。\"\r\n\"決定・キャンセルボタンで戻ります。\"\r\n\"決定・キャンセルボタンを押して下さい。\"\r\n\"決定・キャンセルボタンでネットワークメニューに戻ります。\"\r\n\r\n\r\n\r\n\r\n\"Network Information\"\r\n\"接続を切断中です…。\"\r\n\r\n\r\n\r\n\"接続を切断しました。\"\r\n\"接続が切断されました。\"\r\n\"接続先が消失したため接続を中断しました。\"\r\n\"対戦をキャンセルしました。\"\r\n\"対戦をキャンセルされました。\"\r\n\r\n\r\n\r\n\"接続を切断しネットワーク対戦を終了します、よろしいですか？\"\r\n\"ネットワークメニューに戻ります、よろしいですか？\"\r\n\"この対戦をキャンセルします、よろしいですか？\"\r\n\"ルームに戻ります、よろしいですか？\"\r\n\r\n\"\\\\END\\\\\"\r\n",
+      "eng": "\r\n\"\"\r\n\"Network Information\"\r\n\r\n\"Connection Time:\"\r\n\r\n\r\n\"Restarts with the Confirm/Cancel buttons.\"\r\n\"Returns with the Confirm/Cancel buttons.\"\r\n\"Please press the Confirm/Cancel button.\"\r\n\"Returns to the Network Menu with Accept/Cancel.\"\r\n\r\n\r\n\r\n\r\n\"Network Information\"\r\n\"Severing connection...\"\r\n\r\n\r\n\r\n\"Severed the connection.\"\r\n\"Connection has been severed.\"\r\n\"The connection has been severed because the access point has disappeared.\"\r\n\"Cancelled the match\"\r\n\"The match has been cancelled.\"\r\n\r\n\r\n\r\n\"This will sever the connection and stop the network match. Is this okay?\"\r\n\"Will return to the Network Menu. Is this okay?\"\r\n\"This match will be cancelled. Is this okay?\"\r\n\"Will return to the Room. Is this okay?\"\r\n\r\n\"\\\\END\\\\\"\r\n"
+    },
+    "netvsselect.ini": {
+      "jpn": "[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\n\r\n\r\nNET_VS_ROOT_DIRECT_CONNECT_MODE = 相手と直接接続して対戦します。\r\n\r\nNET_VS_ROOT_MATCHING_MODE = マッチングサーバーへ接続します。\r\n\r\nNET_VS_ROOT_ROOM_MODE = ルームサーバーへ接続します。\r\n\r\nNET_VS_ROOT__RETURN_TITLE = メインメニューに戻ります。\r\n\r\n\r\n\r\n\r\n\r\nNET_VS_P2P_HOST_MODE = ホストとして起動します。\r\n\r\nNET_VS_P2P_CLIENT_MODE = クライアントとして起動します。\r\n\r\n\r\nNET_VS_P2P_CONNECT_TO_HOST_FROM_INPUT = 直接指定してホストに接続します。\r\n\r\nNET_VS_P2P_CONNECT_TO_HOST_FROM_CLIP_BOARD = クリップボードデータでホストに接続します。\r\n\r\nNET_VS_P2P_CONNECT_TO_HOST_FROM_HISTORY = 接続履歴からホストに接続します。\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nNET_VS_RETURN_ROOT = ネットワークメニューに戻ります。\r\n\r\n\r\n\r\n\r\n\r\nNET_VS_P2P_ACCEPT_CLIENT_PORT = 開放されているTCP/UDPポートを指定します。\r\n\r\n\r\n\r\nNET_VS_P2P_CONNECT_HOST_IP_ADDRESS = 接続先ホストのIPアドレスを指定します。\r\n\r\nNET_VS_P2P_CONNECT_HOST_USE_PORT = 接続先ホストの開放されているTCP/UDPポートを指定します。\r\n\r\n\r\n\r\nNET_VS_P2P_CONNECT_TO_HOST_FROM_HISTORY_SELECT = 選択されている接続履歴のホストに接続します。\r\n\r\n\r\nNET_VS_MATCHING_ARCADE_MODE = アーケードモードを進めながら乱入対戦が起こるのを待ちます。\r\n\r\nNET_VS_MATCHING_ACCEPT_CLIENT_USE_PORT = 開放されているTCP/UDPポートを指定します。\r\n\r\n\r\n\r\nNET_VS_MATCHING_START_HOST_MODE = 開放されているポートを使用して待ち受けを開始します。\r\nNET_VS_MATCHING_START_CLIENT_MODE = ポートを開放しない状態で待ち受けを開始します。(GUEST同士の対戦が発生しません)\r\n\r\nNET_VS_MATCHING_RETURN_MATCHING = マッチングメニューに戻ります。\r\n\r\n\r\n\r\n\r\nNET_VS_P2P_ACCEPT_CLIENT = この設定でクライアントの接続を待ちます。\r\n\r\nNET_VS_P2P_CONNECT_HOST = この設定でホストに接続します。\r\n\r\nNET_VS_P2P_RETURN_P2P = 直接接続メニューに戻ります。\r\n\r\nNET_VS_P2P_RETURN_CLIENT = クライアントモード接続メニューに戻ります。\r\n",
+      "eng": "[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\n\r\n\r\nNET_VS_ROOT_DIRECT_CONNECT_MODE = Connect directly to an opponent and enter a match.\r\n\r\nNET_VS_ROOT_MATCHING_MODE = Connect to the matching server.\r\n\r\nNET_VS_ROOT_ROOM_MODE = Connect to the room server.\r\n\r\nNET_VS_ROOT__RETURN_TITLE = Return to the Main Menu.\r\n\r\n\r\n\r\n\r\n\r\nNET_VS_P2P_HOST_MODE = Begin as a host.\r\n\r\nNET_VS_P2P_CLIENT_MODE = Begin as a client.\r\n\r\n\r\nNET_VS_P2P_CONNECT_TO_HOST_FROM_INPUT = Connect to an intended host.\r\n\r\nNET_VS_P2P_CONNECT_TO_HOST_FROM_CLIP_BOARD = Connect to a host using clipboard data.\r\n\r\nNET_VS_P2P_CONNECT_TO_HOST_FROM_HISTORY = Connect to a host using connection history.\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nNET_VS_RETURN_ROOT = Return to the Network Menu.\r\n\r\n\r\n\r\n\r\n\r\nNET_VS_P2P_ACCEPT_CLIENT_PORT = Designate an opened TCP/UDP port.\r\n\r\n\r\n\r\nNET_VS_P2P_CONNECT_HOST_IP_ADDRESS = Designate the host's IP address.\r\n\r\nNET_VS_P2P_CONNECT_HOST_USE_PORT = Designate an opened TCP/UDP port of the host.\r\n\r\n\r\n\r\nNET_VS_P2P_CONNECT_TO_HOST_FROM_HISTORY_SELECT = Connect to the host selected in the history.\r\n\r\n\r\nNET_VS_MATCHING_ARCADE_MODE = Progress through the arcade mode while waiting for an opponent challenge.\r\n\r\nNET_VS_MATCHING_ACCEPT_CLIENT_USE_PORT = Designate an opened TCP/UDP port.\r\n\r\n\r\n\r\nNET_VS_MATCHING_START_HOST_MODE = Use an open port and begin waiting for a challenger.\r\nNET_VS_MATCHING_START_CLIENT_MODE = Do not open a port and begin waiting for a challenger.(A match between GUESTs will not occur)\r\n\r\nNET_VS_MATCHING_RETURN_MATCHING = Return to the matching menu.\r\n\r\n\r\n\r\n\r\nNET_VS_P2P_ACCEPT_CLIENT = Wait to connect to a client with these settings.\r\n\r\nNET_VS_P2P_CONNECT_HOST = Connect to a host with these settings.\r\n\r\nNET_VS_P2P_RETURN_P2P = Return to the direct connection menu.\r\n\r\nNET_VS_P2P_RETURN_CLIENT = Return to the client mode connection menu.\r\n"
+    },
+    "netvsselectword.ini": {
+      "jpn": "\r\n\r\n\r\n\r\n\"IP ADDRESS  ゜[SA:A04]: \"\r\n\"TCP/UDP PORT NO : \"\r\n\"LAST DATE ゜[SA:A05] : \"\r\n\"PAGE \"\r\n\r\n\r\n\"My Host Information\"\r\n\"GLOBAL IP゜[SA:A03]  : \"\r\n\"LOCAL IP ゜[SA:A04] : \"\r\n\"TCP/UDP PORT  : \"\r\n\r\n\r\n\r\n\r\n\r\n\"開放するTCP/UDPポートを入力してください。\"\r\n\r\n\"接続先のIPアドレスを入力してください。\"\r\n\"接続先のTCP/UDPポートを入力してください。\"\r\n\r\n\r\n\r\n\r\n\"Information\"\r\n\"接続履歴がありませんでした。\"\r\n\r\n\r\n\"Information\"\r\n\"クリップボードから正しく取得できませんでした。\"\r\n\r\n\r\n\r\n\r\n\"決定・キャンセルボタンで戻ります。\"\r\n\r\n\r\n\"決定・キャンセルボタンで戻る事ができます。\"\r\n\"決定ボタンを押しても再開します。キャンセルボタンで戻ります。\"\r\n\r\n\"決定・キャンセルボタンで回線を切断して戻ります。\"\r\n\r\n\"決定・キャンセルボタンでネットワークメニューに戻ります。\"\r\n\"決定・キャンセルボタンでネットワークメニューに戻ります。\"\r\n\"決定・キャンセルボタンを押して下さい。\"\r\n\"決定・キャンセルボタンでネットワークメニューに戻ります。\"\r\n\"決定・キャンセルボタンを押して下さい。\"\r\n\r\n\r\n\r\n\r\n\r\n\"対戦待機中です…\"\r\n\"対戦待機中です…\"\r\n\r\n\r\n\r\n\r\n\"ただいま接続を待っています…\"\r\n\r\n\r\n\r\n\"Network Information\"\r\n\"現在接続処理中です。\"\r\n\"数秒後にクライアントの受付けを再開します。\"\r\n\r\n\r\n\"ホストに接続を行っています。\"\r\n\r\n\"通信処理中です…しばらくお待ち下さい。\"\r\n\r\n\"接続処理を中止しました。\"\r\n\r\n\"接続が完了しました。\"\r\n\r\n\r\n\r\n\"マッチングモード中です…\"\r\n\"\"\r\n\"サーバーに接続を行っています…。しばらくお待ち下さい。\"\r\n\"サーバーに接続しました。\"\r\n\r\n\"ログインユーザー数:%d人  (GUEST MODEユーザー数:%d人)\"\r\n\r\n\r\n\"ログアウト中です…\"\r\n\"サーバーからログアウトしています…。しばらくお待ち下さい。\"\r\n\r\n\"ログアウトしました。\"\r\n\r\n\r\n\"再度マッチングを行いますか？\"\r\n\"マッチングサーバーに戻り対戦開始を待つ\"\r\n\"マッチングを終了する\"\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\"対戦相手以外と接続したため拒否しました。\"\r\n\"対戦相手とバージョンが違うため接続を拒否しました。\"\r\n\"対戦相手とバージョンが違うため切断されました。\"\r\n\"マッチング対戦のキャンセルが発生しました。\"\r\n\"接続処理でタイムアウトが発生しました。\"\r\n\"待ち受けに失敗しました。\"\r\n\"クライアントの接続テストに失敗したため切断しました。\"\r\n\"ホストの接続テストに失敗したため切断しました。\"\r\n\"相手のライセンスＩＤが正常に処理できませんでした。\"\r\n\"自分のライセンスＩＤが正常に処理できませんでした。\"\r\n\"相手と同一のライセンスＩＤの可能性があります。\"\r\n\"接続回線速度が遅いために切断しました。\"\r\n\"リンクエラーが発生しました。\"\r\n\"エラーが発生しました。\"\r\n\"接続先が対戦中のためキャンセルされました。\"\r\n\"エラーが発生しました。\"\r\n\"クリップボードから正しく取得できませんでした。\"\r\n\"接続履歴がありませんでした。\"\r\n\r\n\"接続回線速度が遅いために切断しました。\"\r\n\r\n\r\n\"サーバーに接続できませんでした\"\r\n\r\n\r\n\r\n\r\n\r\n\"本体のバージョンが違います。アップデートをして下さい。\"\r\n\"ログインに失敗しました。しばらくしてから接続し直して下さい。\"\r\n\"ログアウトに失敗しました。\"\r\n\"サーバーから強制切断されました。\"\r\n\"サーバー通信タイムアウトが発生しました。\"\r\n\"サーバー送信エラーが発生しました。\"\r\n\r\n\r\n\r\n\"クライアントからのマッチング接続に失敗しました。\"\r\n\"ホストへのマッチング接続に失敗しました。\"\r\n\"対戦相手の待ち受けに失敗しました。\"\r\n\r\n\"マッチング中にエラーが発生しました。\"\r\n\r\n\r\n\r\n\r\n\r\n\r\n\"マッチング中にエラーが発生しました。\"\r\n\r\n\r\n\r\n\"乱入接続開始処理に失敗しました。\"\r\n\"対戦相手の接続がありませんでした。(TCPポートが開放されてない可能性があります)\"\r\n\"対戦相手に接続出来ませんでした。\"\r\n\"対戦相手と正常に接続されませんでした。\"\r\n\"対戦相手が一定時間内に接続可能状態になりませんでした。\"\r\n\"UDPソケットの初期化処理に失敗しました。\"\r\n\"接続データ処理エラーが発生しました。\"\r\n\"UDP接続テストエラーが発生しました。\"\r\n\"UDP接続テストエラーが発生しました。(UDPポートが開放されてない可能性があります)\"\r\n\"UDP通信速度テストでエラーが発生しました。\"\r\n\"相手とのUDP通信速度が低いため、対戦を中止しました。\"\r\n\"乱入対戦開始処理に失敗しました。\"\r\n\"マッチングサーバーとの接続が切れました。\"\r\n\"乱入対戦の中止が発生しました。\"\r\n\"乱入対戦開始処理中に相手との接続が切れました。\"\r\n\r\n\r\n\r\n\r\n\"\"\r\n\r\n\"\\\\END\\\\\"\r\n",
+      "eng": "\r\n\r\n\r\n\r\n\"IP ADDRESS  ゜[SA:A04]: \"\r\n\"TCP/UDP PORT NO : \"\r\n\"LAST DATE ゜[SA:A05] : \"\r\n\"PAGE \"\r\n\r\n\r\n\"My Host Information\"\r\n\"GLOBAL IP゜[SA:A03]  : \"\r\n\"LOCAL IP ゜[SA:A04] : \"\r\n\"TCP/UDP PORT  : \"\r\n\r\n\r\n\r\n\r\n\r\n\"Please input the TCP/UDP port you wish to open.\"\r\n\r\n\"Please input the IP address of the access point you wish to connect to.\"\r\n\"Please input the TCP/UDP port you wish to connect to.\"\r\n\r\n\r\n\r\n\r\n\"Information\"\r\n\"There is no connection history.\"\r\n\r\n\r\n\"Information\"\r\n\"Could not retrieve properly from the clipboard.\"\r\n\r\n\r\n\r\n\r\n\"Return with the Confirm/Cancel button.\"\r\n\r\n\r\n\"You can return with the Confirm/Cancel button.\"\r\n\"Will restart with the Confirm button. Return with the Cancel button.\"\r\n\r\n\"Sever the connection and return with the Confirm/Cancel button.\"\r\n\r\n\"Return to the network menu with Confirm/Cancel button.\"\r\n\"Return to the network menu with Confirm/Cancel button.\"\r\n\"Please press the Confirm/Cancel button.\"\r\n\"Return to the Network Menu with the Confirm/Cancel button.\"\r\n\"Please press the Confirm/Cancel button.\"\r\n\r\n\r\n\r\n\r\n\r\n\"Waiting for a match...\"\r\n\"Waiting for a match...\"\r\n\r\n\r\n\r\n\r\n\"Currently waiting to connect...\"\r\n\r\n\r\n\r\n\"Network Information\"\r\n\"Currently processing connection.\"\r\n\"Will restart client reception in a few seconds.\"\r\n\r\n\r\n\"Connecting to a host.\"\r\n\r\n\"Processing connection... Please wait a moment.\"\r\n\r\n\"Connection processing has been stopped.\"\r\n\r\n\"Connection completed.\"\r\n\r\n\r\n\r\n\"Currently in Matching Mode...\"\r\n\"\"\r\n\"Connecting to the server... Please wait a moment.\"\r\n\"Connected to the server.\"\r\n\r\n\"Number of players logged in: %d(Guest Mode Users: %d)\"\r\n\r\n\r\n\"Currently logging out...\"\r\n\"Logging out of the server... Please wait a moment.\"\r\n\r\n\"Logged out.\"\r\n\r\n\r\n\"Perform matching again?\"\r\n\"Return to the matching server and wait for a match to begin.\"\r\n\"Quit matching.\"\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\"Denied because a connection other than to the opponent had been made.\"\r\n\"Denied because your version is different from the opponent's.\"\r\n\"Disconnected because your version is different from the opponent's.\"\r\n\"Matching has been cancelled.\"\r\n\"A timeout has occurred from processing the connection.\"\r\n\"Challenger waiting has failed.\"\r\n\"Disconnected since the connection test to the client has failed.\"\r\n\"Disconnected since the connection to the host has failed.\"\r\n\"Could not properly process the opponent's license ID.\"\r\n\"Could not properly process your license ID.\"\r\n\"There is a possibility both you and your opponent have the same license ID.\"\r\n\"Disconnected since the connection speed was too slow.\"\r\n\"A link error has occurred.\"\r\n\"An error has occurred.\"\r\n\"Cancelled because the access point is in a match.\"\r\n\"An error has occurred.\"\r\n\"Could not retrieve properly from the clipboard.\"\r\n\"There is no connection history.\"\r\n\r\n\"Disconnected since the connection speed was too slow.\"\r\n\r\n\r\n\"Could not connect to the server.\"\r\n\r\n\r\n\r\n\r\n\r\n\"Versioning is different. Please update.\"\r\n\"Login has failed. Please attempt to connect again after a moment.\"\r\n\"Logout has failed.\"\r\n\"You have been forced to disconnect from the server.\"\r\n\"A server connection timeout has occurred.\"\r\n\"A server signal reception error has occurred.\"\r\n\r\n\r\n\r\n\"Matching connection from the client has failed.\"\r\n\"Matching connection to the host has failed.\"\r\n\"Challenger awaiting has failed.\"\r\n\r\n\"An error has occurred during matching.\"\r\n\r\n\r\n\r\n\r\n\r\n\r\n\"An error has occurred during matching.\"\r\n\r\n\r\n\r\n\"Challenger raid connection processing has failed.\"\r\n\"There was no connection from the opponent.(It is possible the TCP port has not been opened.)\"\r\n\"Could not connect to the opponent.\"\r\n\"Could not connect properly to the opponent.\"\r\n\"The opponent was not able to connect within the designated time.\"\r\n\"Processing default settings for the UDP socket has failed\"\r\n\"A connection data processing error has occurred.\"\r\n\"A UDP connection test error has occurred.\"\r\n\"A UDP connection test error has occurred.(It is possible the TCP port has not been opened.)\"\r\n\"An error has occurred during the UDP connection speed test.\"\r\n\"The match has stopped because the opponent's UDP connection speed was slow.\"\r\n\"Challenger raid match start processing has failed.\"\r\n\"The connection to the matching server has been severed.\"\r\n\"Challenger raids have ceased.\"\r\n\"During challenger raid match start processing, connection to the opponent has been severed.\"\r\n\r\n\r\n\r\n\r\n\"\"\r\n\r\n\"\\\\END\\\\\"\r\n"
+    },
+    "optioninfo.ini": {
+      "jpn": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n\r\n[Information]\r\n\r\nDifficulty = ＣＰＵの強さを５段階に設定します。\r\nDamageLevel = ゲーム全体の攻撃力を設定します。\r\nWinCount = アーケードモードでの勝利本数を１～３本先取に設定します。\r\nWinCount(VS) = VSモードでの勝利本数を１～３本先取に設定します。\r\nTimeSpeed = タイマーのカウントスピードを設定します。\\n\\@COLOR@<255,0,0,255>　INFINITY設定ではリプレイの保存に制限がかかります。\r\n\r\nSeVolume = 効果音と音声の音量を調節します。\r\nBgmVolume = ＢＧＭの音量を調節します。\r\n\r\nStageAnimation = ステージアニメの有無を設定します。\r\nCharaFilter = ドットキャラクターに掛かるフィルターの設定をします。\r\nReplaySave = リプレイデータの保存の仕方を設定します。\r\nViewFPS = フレームレートの表示・非表示を設定します。\r\nFrameSkip = フレームスキップを設定します。\r\n\r\nASPECT_RATIO = FULL SCREEN時のディスプレイに対するアスペクト比を設定します。\\n\\@COLOR@<255,0,0,255>※ビデオカード側で設定されている場合、そちらが優先されます。\r\n\r\nSCREEN_FILTER = 画面全体に掛かるフィルターの設定をします。\r\nSELECT_LANGUAGE = テキストの言語を設定します。\r\n\r\nResolution = 画面解像度を設定します。\\n\\@COLOR@<255,0,0,255>　※CHANGE SCREENを選択するまで変更されません。\r\nScreenMode = 画面表示モードを設定します。\\n\\@COLOR@<255,0,0,255>　※CHANGE SCREENを選択するまで変更されません。\r\nVsync = 垂直同期のOn/Offを設定します。\\n\\@COLOR@<255,0,0,255>　※CHANGE SCREENを選択するまで変更されません。\r\nChangeScreen = スクリーン設定を実行します。\\n\\@COLOR@<255,0,0,255>　※V-Syncの設定を反映する場合、ゲームを再起動します。\r\n\r\nKEYBOARD_SETTING = ボタン割り当て設定を行います。\r\nCONTROLLER_SETTING = ボタン割り当て設定を行います。\r\n\r\nDefault = 全ての項目を初期設定に戻します。\r\nExit = メインメニューに戻ります。\r\n\r\n",
+      "eng": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n\r\n[Information]\r\n\r\nDifficulty = Sets the CPU strength to one of the 5 difficulties.\r\nDamageLevel = Sets the overall attack strength of the game.\r\nWinCount = Set the number of rounds needed to win in an Arcade Mode.\r\nWinCount(VS) = Set the number of rounds needed to win in an VS Mode.\r\nTimeSpeed = Sets the counting speed of the timer. \\n\\@COLOR@<255,0,0,255>　If set to Infinity, there will be a limit put on the saved replay.\r\n\r\nSeVolume = Adjust the sound effect and voice volumes.\r\nBgmVolume = Adjust the BGM volume.\r\n\r\nStageAnimation = Set the stage animation.\r\nCharaFilter = Applies a filter on the pixel sprites.\r\nReplaySave = Set how the replay data is saved.\r\nViewFPS = Hide/Display the framerate.\r\nFrameSkip = Settings for frameskipping.\r\n\r\nASPECT_RATIO = Change the aspect ratio on Full Screen display. \\n\\@COLOR@<255,0,0,255>※ If set by the video card, that setting will be prioritized.\r\n\r\nSCREEN_FILTER = Applies a filter on the entire screen.\r\nSELECT_LANGUAGE = Change the language of all texts.\r\n\r\nResolution = Set the screen resolution. \\n\\@COLOR@<255,0,0,255>　※Will not change until Change Screen has been selected.\r\nScreenMode = Set the screen display mode. \\n\\@COLOR@<255,0,0,255>　※Will not change until Change Screen has been selected.\r\nVsync = Set the V-Sync of the On/Off. \\n\\@COLOR@<255,0,0,255>　※Will not change until Change Screen has been selected.\r\nChangeScreen = Apply screen settings.\\n\\@COLOR@<255,0,0,255>　※The game will have to be restarted for the changes to V-Sync to take effect.\r\n\r\nKEYBOARD_SETTING = Configure the button layout on the controller.\r\nCONTROLLER_SETTING = Configure the button layout on the controller.\r\n\r\nDefault = Return all settings to default values.\r\nExit = Return to the main menu.\r\n\r\n"
+    },
+    "pauseinfo.ini": {
+      "jpn": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\n\r\nCONTINUE = ゲームに戻ります。\r\nCOMMAND_LIST = コマンドリストを表示します。\r\nVIEW_SCREEN = ゲーム画面を表示します。\r\nCHARACTER_SELECT = キャラクター選択画面に戻ります。\r\n\r\nRETURN_TITLE = メインメニューに戻ります。\r\nRETURN_NET_MENU = ネットワークメニューに戻ります。\r\n\r\n\r\nRESET_ROUND = ラウンドを初めから再生します。\r\nNEXT_ROUND = 次のラウンドを初めから再生します。\r\nPREVIOUS_ROUND = １つ前のラウンドを初めから再生します。\r\n\r\nRETURN_REPLAY_FILE_SELECT = リプレイ選択画面に戻ります。\r\n\r\nKEYBOARD_SETTING = ボタン割り当て設定を行います。\r\nCONTROLLER_SETTING = ボタン割り当て設定を行います。\r\n",
+      "eng": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\n\r\nCONTINUE = Return to the game.\r\nCOMMAND_LIST = Display the command list.\r\nVIEW_SCREEN = Display the game screen.\r\nCHARACTER_SELECT = Return to the character select screen.\r\n\r\nRETURN_TITLE = Return to the Main Menu.\r\nRETURN_NET_MENU = Return to the Network Menu.\r\n\r\n\r\nRESET_ROUND = Play the round from the beginning.\r\nNEXT_ROUND = Play from the start of the next round.\r\nPREVIOUS_ROUND = Play from the start of the previous round.\r\n\r\nRETURN_REPLAY_FILE_SELECT = Return to the replay select screen.\r\n\r\nKEYBOARD_SETTING = Configure the button layout on the controller.\r\nCONTROLLER_SETTING = Configure the button layout on the controller.\r\n"
+    },
+    "steamnetworkinfo.ini": {
+      "jpn": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\n\r\nSTEAM_NET_RANK_MENU = ランクマッチを開始します。規定のレギュレーションで実力を競います。\\n対戦戦績がランキングに登録されます。\r\nSTEAM_NET_PLAYER_MENU = プレイヤーマッチを開始します。様々なルールで対戦を楽しめます。\r\nSTEAM_NET_RANKING_MENU = ランキングを閲覧します。\r\n\r\nSTEAM_NET_RANK_CHARASELECT = ランクマッチで使用するキャラクターを選択してください。\r\nSTEAM_NET_RANK_QUICK SEARCH = 条件を指定せずに対戦相手を検索しマッチングします。\r\nSTEAM_NET_RANK_CUSTOM SEARCH = 条件を指定して対戦相手を検索し、候補者をマッチングします。\r\nSTEAM_NET_RANK_PLAYER INFO = プレイヤー情報を閲覧します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE0 = マッチングを開始します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE1 = マッチング対象とするプレイヤーのエリア設定を行います。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE1_0 = ＞エリア設定を設定しません。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE1_1 = ＞同じ地域のプレイヤーを指定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE2 = マッチング対象とするプレイヤーのランクマッチポイントを指定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE2_0 = ＞マッチング対象のランクマッチポイントを指定しません。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE2_1 = ＞自分と近いランクマッチポイントのプレイヤーを対象に指定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE2_2 = ＞自分より上のランクマッチポイントのプレイヤーを対象に指定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3 = マッチング対象とするプレイヤーの通信速度(数値が大きいほど快適)を指定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3_0 = ＞回線フィルターを設定しません。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3_1 = ＞回線フィルターを1以上に設定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3_2 = ＞回線フィルターを2以上に設定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3_3 = ＞回線フィルターを3以上に設定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3_4 = ＞回線フィルターを4に設定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE4 = マッチング対象とするプレイヤーの試合完遂率を指定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE4_0 = ＞試合完遂率を設定しません。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE4_1 = ＞試合完遂率の高いプレイヤーを指定します。\r\nSTEAM_NET_RANK_CUSTOM_GUIDE5 = トレーニング待ちうけの状態を指定します。\r\nSTEAM_NET_RANK_ROOM_GUIDE = 対戦相手が見つかりました。対戦を開始します。\r\n\r\nSTEAM_NET_PLAYER_QUICK SEARCH = 条件を指定せずに自動で対戦相手を検索します。\r\nSTEAM_NET_PLAYER_CUSTOM SEARCH = 条件を設定して対戦相手を検索します。\r\nSTEAM_NET_PLAYER_CREATE ROOM = オーナーとなって、対戦ルームを新規作成します。\r\n\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE0 = 検索を開始します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1 = 勝利ラウンド数を検索条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_0 = ＞勝利ラウンド数を指定しません。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_1 = ＞1ラウンド先取を条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_2 = ＞2ラウンド先取を条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_3 = ＞3ラウンド先取を条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_4 = ＞4ラウンド先取を条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_5 = ＞5ラウンド先取を条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE2 = 1ラウンドあたりの制限時間を検索条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE3 = ルームの推奨プレイヤースキルを検索条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE3_0 = ＞プレイヤースキルを指定しません。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE3_1 = ＞初心者推奨部屋を検索条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE3_2 = ＞中級者推奨部屋を検索条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE3_3 = ＞上級者推奨部屋を検索条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE4 = ルームの回線品質を検索条件に追加します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE4_0 = ＞回線品質を指定している部屋も検索します。\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE4_1 = ＞回線品質を指定してない部屋のみを条件に追加します。\r\n\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM0 = ルームを作成します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM1 = ルーム名を設定します。決定ボタンでルーム名を入力できます。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2 = ルームメンバーの最大数を設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2_0 = ＞最大2人までルームに入れます。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2_1 = ＞最大3人までルームに入れます。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2_2 = ＞最大4人までルームに入れます。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2_3 = ＞最大5人までルームに入れます。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2_4 = ＞最大6人までルームに入れます。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3 = 招待用の専用枠の数を設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_0 = ＞プライベートスロットを設定しません。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_1 = ＞プライベートスロットを1人分設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_2 = ＞プライベートスロットを2人分設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_3 = ＞プライベートスロットを3人分設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_4 = ＞プライベートスロットを4人分設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_5 = ＞プライベートスロットを5人分設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4 = 勝利ラウンド数を設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4_0 = ＞1ラウンド先取で勝利する設定にします。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4_1 = ＞2ラウンド先取で勝利する設定にします。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4_2 = ＞3ラウンド先取で勝利する設定にします。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4_3 = ＞4ラウンド先取で勝利する設定にします。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4_4 = ＞5ラウンド先取で勝利する設定にします。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM5 = 1ラウンドあたりの制限時間を設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM6 = ローテーションタイプ(対戦の順番)を設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM6_0 = ＞敗者が交代する設定にします。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM6_1 = ＞勝者が交代する設定にします。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM6_2 = ＞ランダムで交代する設定にします。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM7 = 作成する部屋の推奨プレイヤースキルを設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM7_0 = ＞推奨プレイヤースキルを設定しません。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM7_1 = ＞初心者推奨部屋に設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM7_2 = ＞中級者推奨部屋に設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM7_3 = ＞上級者推奨部屋に設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8 = ルームオーナーが対戦者に希望する回線品質を設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8_0 = ＞回線品質を設定しません。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8_1 = ＞回線品質1以上に設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8_2 = ＞回線品質2以上に設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8_3 = ＞回線品質3以上に設定します。\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8_4 = ＞回線品質4に設定します。\r\n\r\nSTEAM_NET_ROOM_LIST_INFO0 = 決定：入室  キャンセル：戻る  START：再検索\r\n\r\nSTEAM_NET_PLAYER_ROOM_INFO0 = 決定：戦闘準備完了/戦闘準備完了キャンセル  キャンセル：退室  START：メニュー\r\n\r\nSTEAM_NET_RANK_PLAYER_INFO0 = 左右キー：ページ送り  キャンセル：戻る\r\n\r\nSTEAM_NET_RANKING_BOARD_INFO0 = 決定：プレイヤープロフィール表示  キャンセル：戻る  START：メニュー\\n左右キー：ページ送り\r\nSTEAM_NET_RANKING_MENU_00 = フレンドフィルター\r\nSTEAM_NET_RANKING_MENU_01 = 自分の順位にカーソルを移動\r\nSTEAM_NET_RANKING_MENU_02 = 1位にカーソルを移動\r\n\r\nSTEAM_NET_RANK_ROOM_INFO0 = 決定：戦闘準備完了/戦闘準備完了キャンセル  キャンセル：退室\r\n\r\nSTEAM_NET_RANK_ROOM_MESSAGE0 = 対戦相手が見つかりました。対戦を開始します。\r\nSTEAM_NET_RANK_ROOM_MESSAGE1 = 対戦相手の準備が整うまでしばらくお待ちください。\r\n\r\nKICK = カーソルを合わせているプレイヤーを退出させます。\r\nPASS = 自分の対戦権を他のプレイヤーに渡します。\r\nINVITE = 自分のSteamフレンドをルームに招待します。\r\nMESSAGE = ルームに表示できる簡易メッセージを表示します。\r\nRETURN = メニューを閉じます。\r\n\r\nSTEAM_NET_PLAYER_INFO0 = ランクマッチ、プレイヤーマッチを合わせた勝率を表示します。\r\nSTEAM_NET_PLAYER_INFO1 = ランクマッチの勝率を表示します。\r\nSTEAM_NET_PLAYER_INFO2 = プレイヤーマッチの勝率を表示します。\r\nSTEAM_NET_PLAYER_INFO3 = ランクマッチポイントを表示します。\r\nSTEAM_NET_PLAYER_INFO4 = 回線切断数を表示します。\r\nSTEAM_NET_PLAYER_INFO5 = 最大連勝数を表示します。\r\n\r\nSTEAM_NET_PLAYER_INFO_GUIDE0 = 左右キー：ページ送り START：項目説明 キャンセル：戻る\r\nSTEAM_NET_PLAYER_INFO_GUIDE1 = 各キャラクターの使用数と勝率を表示します。\\n左右キー：ページ送り START：項目説明 キャンセル：戻る\r\n\r\nSTEAM_NET_PLAYER_MESSAGE0 = よろしくお願いします\r\nSTEAM_NET_PLAYER_MESSAGE1 = こんにちは！\r\nSTEAM_NET_PLAYER_MESSAGE2 = 準備OKですか？\r\nSTEAM_NET_PLAYER_MESSAGE3 = OK！\r\nSTEAM_NET_PLAYER_MESSAGE4 = ちょっと待って！\r\nSTEAM_NET_PLAYER_MESSAGE5 = ありがとう！\r\nSTEAM_NET_PLAYER_MESSAGE6 = 退室します\r\nSTEAM_NET_PLAYER_MESSAGE7 = おめでとう！\r\nSTEAM_NET_PLAYER_MESSAGE8 = どういたしまして\r\nSTEAM_NET_PLAYER_MESSAGE9 = お疲れ様でした\r\nSTEAM_NET_PLAYER_MESSAGE10 = ごめんなさい\r\nSTEAM_NET_PLAYER_MESSAGE11 = ドンマイ\r\nSTEAM_NET_PLAYER_MESSAGE12 = お待たせしました\r\nSTEAM_NET_PLAYER_MESSAGE13 = ラスト一戦でお願いします\r\n\r\nSTEAM_NET_PLAYER_ROOM_GUIDE0 = 対戦候補者の参加を待っています。\r\nSTEAM_NET_PLAYER_ROOM_GUIDE1 = 対戦候補者の準備が整うまでしばらくお待ちください。\r\nSTEAM_NET_PLAYER_ROOM_GUIDE2 = 対戦が終了するまでしばらくお待ちください。\r\n\r\nSTEAM_NET_RESULT0 = 対戦結果を表示しています。\r\n\r\nSTEAM_NET_RETURN_MAINMENU = メインメニューに戻ります。\r\nSTEAM_NET_RETURN_NET_MENU = ネットワークメニューに戻ります。\r\n\r\n",
+      "eng": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\n\r\nSTEAM_NET_RANK_MENU = Begin a Ranked Match. Matches will be fought under a fixed set of rules,\\nand the results will affect the rankings.\r\nSTEAM_NET_PLAYER_MENU = Begin a Player Match. Enjoy casual fights against other players with a variety of rules.\r\nSTEAM_NET_RANKING_MENU = View the RANKING BOARD.\r\n\r\nSTEAM_NET_RANK_CHARASELECT = Please select a character.\r\nSTEAM_NET_RANK_QUICK SEARCH = Quickly find a match without setting any parameters.\r\nSTEAM_NET_RANK_CUSTOM SEARCH = Filter your matchings with the customizable parameters.\r\nSTEAM_NET_RANK_PLAYER INFO = View player information.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE0 = Matching…\r\nSTEAM_NET_RANK_CUSTOM_GUIDE1 = Filter by geographic location.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE1_0 = ＞No Filter\r\nSTEAM_NET_RANK_CUSTOM_GUIDE1_1 = ＞Same Region\r\nSTEAM_NET_RANK_CUSTOM_GUIDE2 = Filter by the RP ratings of potential opponents.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE2_0 = ＞No Filter\r\nSTEAM_NET_RANK_CUSTOM_GUIDE2_1 = ＞Only opponents of equal rating level of you\r\nSTEAM_NET_RANK_CUSTOM_GUIDE2_2 = ＞Opponents with higher rating level than you\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3 = Filter by the connection quality. Larger number = less latency.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3_0 = ＞No Filter\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3_1 = ＞Set filter to allow only connections of rating 1 and above.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3_2 = ＞Set filter to allow only connections of rating 2 and above.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3_3 = ＞Set filter to allow only connections of rating 3 and above.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE3_4 = ＞Set filter to allow only connections of rating 4.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE4 = Filter by the match completion percentage.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE4_0 = ＞Disable the filter for this setting.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE4_1 = ＞Decent ratio and above only.\r\nSTEAM_NET_RANK_CUSTOM_GUIDE5 = Set the Training Standby's status.\r\nSTEAM_NET_RANK_ROOM_GUIDE = Opponent found. Initiating match-up.\r\n\r\nSTEAM_NET_PLAYER_QUICK SEARCH = Automatically search for opponents without specifying any filters.\r\nSTEAM_NET_PLAYER_CUSTOM SEARCH = Search for opponents under a customizable filter.\r\nSTEAM_NET_PLAYER_CREATE ROOM = Create a new online room and be the room owner.\r\n\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE0 = Begin searching.\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1 = Filter matches by the number of rounds to win.\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_0 = ＞No Filter\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_1 = ＞1 round only. \r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_2 = ＞First to win 2 rounds wins.\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_3 = ＞First to win 3 rounds wins.\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_4 = ＞First to win 4 rounds wins.\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE1_5 = ＞First to win 5 rounds wins.\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE2 = Filter matches by timer speed.\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE3 = Filter matches by the recommended player skill.\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE3_0 = ＞No Filter\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE3_1 = ＞Beginners only\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE3_2 = ＞Moderately skilled only\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE3_3 = ＞Veterans only\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE4 = Filter matches by the network connection quality.\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE4_0 = ＞No Filter\r\nSTEAM_NET_PLAYER_CUSTOM_GUIDE4_1 = ＞Only allow rooms which have set connection quality filters to be seen.\r\n\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM0 = Create a room.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM1 = Set the name of the room. Press Decide Button to change the room name.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2 = Set the maximum number of players that can join the room.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2_0 = ＞Up to 2 players in the room.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2_1 = ＞Up to 3 players in the room.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2_2 = ＞Up to 4 players in the room.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2_3 = ＞Up to 5 players in the room.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM2_4 = ＞Up to 6 players in the room.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3 = Reserve number of slots for invitation-only.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_0 = ＞All slots open to public.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_1 = ＞Reserve 1 slot for invitation only.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_2 = ＞Reserve 2 slots for invitation only.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_3 = ＞Reserve 3 slots for invitation only.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_4 = ＞Reserve 4 slots for invitation only.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM3_5 = ＞Reserve 5 slots for invitation only.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4 = Set the number of rounds to win a match.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4_0 = ＞1 round only. \r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4_1 = ＞First to win 2 rounds wins.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4_2 = ＞First to win 3 rounds wins.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4_3 = ＞First to win 4 rounds wins.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM4_4 = ＞First to win 5 rounds wins.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM5 = Set the time limit per round.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM6 = Set the rotation type (order in which the next player comes up).\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM6_0 = ＞Loser switches\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM6_1 = ＞Winner switches\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM6_2 = ＞Random\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM7 = Set the recommended player skill level of the room.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM7_0 = ＞Any\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM7_1 = ＞Beginners recommended\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM7_2 = ＞Moderately skilled players recommended\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM7_3 = ＞Veterans recommended\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8 = Set the desired connection quality for potential entrants.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8_0 = ＞No Filter\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8_1 = ＞Only with connection quality rating of 1 and above.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8_2 = ＞Only with connection quality rating of 2 and above.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8_3 = ＞Only with connection quality rating of 3 and above.\r\nSTEAM_NET_PLAYER_CREATE_CUSTOM8_4 = ＞Only with connection quality rating of 4 and above.\r\n\r\nSTEAM_NET_ROOM_LIST_INFO0 = Decide:Entering a room   Cancel:Exit   START:Search again\r\n\r\nSTEAM_NET_PLAYER_ROOM_INFO0 = Decide:Ready/Unready   Cancel:Exit   START:Menu\r\n\r\nSTEAM_NET_RANK_PLAYER_INFO0 = Left and right keys:Feed page   Cancel:Exit\r\n\r\nSTEAM_NET_RANKING_BOARD_INFO0 = Decide:Player Profile   Cancel:Exit   START:Menu\\nLeft and right keys:Feed pages\r\nSTEAM_NET_RANKING_MENU_00 = Friends Filter\r\nSTEAM_NET_RANKING_MENU_01 = Your ranking\r\nSTEAM_NET_RANKING_MENU_02 = Move to first place\r\n\r\nSTEAM_NET_RANK_ROOM_INFO0 = Decide:Ready/Unready   Cancel:Exit\r\n\r\nSTEAM_NET_RANK_ROOM_MESSAGE0 = Opponent found. Now beginning battle.\r\nSTEAM_NET_RANK_ROOM_MESSAGE1 = Please wait while the opponents prepare to battle.\r\n\r\nKICK = Kicks the target player out of the room.\r\nPASS = Skip your current battle turn and pass it on to the next player.\r\nINVITE = Send invitation to your friends to join your room.\r\nMESSAGE = Communicate with other players with these messages.\r\nRETURN = Close the menu.\r\n\r\nSTEAM_NET_PLAYER_INFO0 = Display total win rate including both Rank Match and Player Match.\r\nSTEAM_NET_PLAYER_INFO1 = Display Rank Match win rate.\r\nSTEAM_NET_PLAYER_INFO2 = Display Player Match win rate.\r\nSTEAM_NET_PLAYER_INFO3 = Display Ranking Points (RP).\r\nSTEAM_NET_PLAYER_INFO4 = Display the total number of in-match disconnections.\r\nSTEAM_NET_PLAYER_INFO5 = Display the highest win streak.\r\n\r\nSTEAM_NET_PLAYER_INFO_GUIDE0 = Left and right keys:Feed pages   START:Details   Cancel:Exit  \r\nSTEAM_NET_PLAYER_INFO_GUIDE1 = Display character usage rate and respective win rates.\\nLeft and right keys:Feed pages   START:Details   Cancel:Exit  \r\n\r\nSTEAM_NET_PLAYER_MESSAGE0 = Good luck, have fun!\r\nSTEAM_NET_PLAYER_MESSAGE1 = Hello!\r\nSTEAM_NET_PLAYER_MESSAGE2 = Are you ready?\r\nSTEAM_NET_PLAYER_MESSAGE3 = OK!\r\nSTEAM_NET_PLAYER_MESSAGE4 = Hang on a sec!\r\nSTEAM_NET_PLAYER_MESSAGE5 = Thank you!\r\nSTEAM_NET_PLAYER_MESSAGE6 = Leaving the room\r\nSTEAM_NET_PLAYER_MESSAGE7 = Congrats!\r\nSTEAM_NET_PLAYER_MESSAGE8 = You're welcomed\r\nSTEAM_NET_PLAYER_MESSAGE9 = Nice fight\r\nSTEAM_NET_PLAYER_MESSAGE10 = Sorry\r\nSTEAM_NET_PLAYER_MESSAGE11 = No worries\r\nSTEAM_NET_PLAYER_MESSAGE12 = Sorry, I'm back\r\nSTEAM_NET_PLAYER_MESSAGE13 = Last game!\r\n\r\nSTEAM_NET_PLAYER_ROOM_GUIDE0 = Waiting for players to join.\r\nSTEAM_NET_PLAYER_ROOM_GUIDE1 = Please wait while the opponent gets ready.\r\nSTEAM_NET_PLAYER_ROOM_GUIDE2 = Please wait until the match is over.\r\n\r\nSTEAM_NET_RESULT0 = Displaying match results.\r\n\r\nSTEAM_NET_RETURN_MAINMENU = Return to the Main Menu.\r\nSTEAM_NET_RETURN_NET_MENU = Return to the Network Menu.\r\n\r\n"
+    },
+    "training.ini": {
+      "jpn": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\nPLAYER_SETTING = \\@COLOR@<015,183,255,255>トレーニングの詳細\\@COLOR@<255,255,255,255>を設定します。\r\n\r\nENEMY_STATUS = \\@COLOR@<015,183,255,255>敵キャラクターの動作状態\\@COLOR@<255,255,255,255>を設定します。\r\nENEMY_STATUS_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>立ち状態になります。\r\nENEMY_STATUS_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ジャンプ状態になります。\r\nENEMY_STATUS_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>しゃがみ状態になります。\r\nENEMY_STATUS_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ＣＰＵが操作します。\r\nENEMY_STATUS_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>コントローラーで操作します。\r\nENEMY_STATUS_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミーに記録した行動を取ります。\r\n\r\nENEMY_SETTING = \\@COLOR@<015,183,255,255>敵キャラクターの詳細\\@COLOR@<255,255,255,255>を設定します。\r\n\r\nDUMMY_SETTING = \\@COLOR@<015,183,255,255>ダミーの詳細\\@COLOR@<255,255,255,255>を設定します。\r\nDUMMY_RECORDING_SLOT = \\@COLOR@<015,183,255,255>ダミーを記録するスロット\\@COLOR@<255,255,255,255>を設定します。\r\n\r\nDUMMY_RECORDING_SLOT_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミースロット１\r\nDUMMY_RECORDING_SLOT_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミースロット２\r\nDUMMY_RECORDING_SLOT_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミースロット３\r\nDUMMY_RECORDING_SLOT_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミースロット４\r\nDUMMY_RECORDING_SLOT_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミースロット５\r\nDUMMY_RECORDING_SLOT_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミースロット６\r\nDUMMY_RECORDING_SLOT_6 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミースロット７\r\nDUMMY_RECORDING_SLOT_7 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミースロット８\r\nDUMMY_RECORDING_SLOT_8 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミースロット９\r\nDUMMY_RECORDING_SLOT_9 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ダミースロット１０\r\n\r\nDUMMY_RECORDING = \\@COLOR@<015,183,255,255>スロットに記録\\@COLOR@<255,255,255,255>を開始します。\r\n\r\nTRAINING_DISPLAY = \\@COLOR@<015,183,255,255>トレーニングの表示情報\\@COLOR@<255,255,255,255>を設定します。\r\n\r\nCOMMAND_LIST = \\@COLOR@<015,183,255,255>キャラクターのコマンドリスト\\@COLOR@<255,255,255,255>を表示します。\r\n\r\nVIEW_SCREEN = \\@COLOR@<015,183,255,255>ゲーム画面\\@COLOR@<255,255,255,255>を表示します。\r\n\r\nCHARACTER_SELECT = \\@COLOR@<015,183,255,255>キャラクターセレクト\\@COLOR@<255,255,255,255>に戻ります。\r\nEXIT = \\@COLOR@<015,183,255,255>メインメニュー\\@COLOR@<255,255,255,255>に戻ります。\r\nEXIT_RANK = \\@COLOR@<015,183,255,255>ネットワークメニュー\\@COLOR@<255,255,255,255>に戻ります。\r\nEXIT_PLAYER = \\@COLOR@<015,183,255,255>ルーム\\@COLOR@<255,255,255,255>に戻ります。\r\n\r\nRESTART = \\@COLOR@<015,183,255,255>トレーニング\\@COLOR@<255,255,255,255>をやり直します。\r\nCONTINUE = \\@COLOR@<015,183,255,255>トレーニング\\@COLOR@<255,255,255,255>に戻ります。\r\n\r\n\r\nPS_LIFE = \\@COLOR@<015,183,255,255>体力の状態\\@COLOR@<255,255,255,255>を設定します。\r\nPS_LIFE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>体力は自動で最大まで回復します。\r\nPS_LIFE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>体力は自動で７５％まで回復します。\r\nPS_LIFE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>体力は自動で５０％まで回復します。\r\nPS_LIFE_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>体力は自動で２５％まで回復します。\r\nPS_LIFE_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>体力は回復しません。ＫＯが発生します。\r\n\r\nPS_MAGIC_CIRCUIT = \\@COLOR@<015,183,255,255>マジックサーキットの状態\\@COLOR@<255,255,255,255>を設定します。\r\nPS_MAGIC_CIRCUIT_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>通常状態です。\r\nPS_MAGIC_CIRCUIT_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ＭＡＸ状態まで溜まります。\r\nPS_MAGIC_CIRCUIT_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ＭＡＸ直前まで溜まります。\r\nPS_MAGIC_CIRCUIT_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ＭＡＸ状態から減りません。\r\n\r\nPS_GUARD_GAUGE = \\@COLOR@<015,183,255,255>ガードゲージの最大値\\@COLOR@<255,255,255,255>を設定します。\r\nPS_GUARD_GAUGE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>１００％にします。\r\nPS_GUARD_GAUGE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>７５％にします。\r\nPS_GUARD_GAUGE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>５０％にします。\r\nPS_GUARD_GAUGE_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>２５％にします。\r\nPS_GUARD_GAUGE_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>０％にします。\r\n\r\nPS_GUARD_QUALITY = \\@COLOR@<015,183,255,255>ガードゲージの防御値\\@COLOR@<255,255,255,255>を設定します。\r\nPS_GUARD_QUALITY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>１００％にします。\r\nPS_GUARD_QUALITY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>７５％にします。\r\nPS_GUARD_QUALITY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>５０％にします。\r\nPS_GUARD_QUALITY_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>２５％にします。\r\nPS_GUARD_QUALITY_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>０％にします。\r\n\r\nPS_COUNTER_HIT = \\@COLOR@<015,183,255,255>カウンターヒットの状態\\@COLOR@<255,255,255,255>を設定します。\r\nPS_COUNTER_HIT_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>通常状態です。\r\nPS_COUNTER_HIT_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>攻撃がカウンターになります。\r\nPS_COUNTER_HIT_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>攻撃がローカウンターになります。\r\nPS_COUNTER_HIT_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>攻撃がハイカウンターになります。\r\nPS_COUNTER_HIT_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>攻撃がランダムでカウンターになります。\r\nPS_COUNTER_HIT_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>攻撃がランダムでローカウンターになります。\r\nPS_COUNTER_HIT_6 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>攻撃がランダムでハイカウンターになります。\r\n\r\nPS_CRITICAL_HIT = \\@COLOR@<015,183,255,255>クリティカルヒットの状態\\@COLOR@<255,255,255,255>を設定します。\r\nPS_CRITICAL_HIT_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>クリティカルヒットが発生します。\r\nPS_CRITICAL_HIT_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>クリティカルヒットが発生しません。\r\n\r\nPS_DEFAULT = \\@COLOR@<015,183,255,255>標準設定\\@COLOR@<255,255,255,255>に戻します。\r\nPS_RETURN = \\@COLOR@<015,183,255,255>トレーニングメニュー\\@COLOR@<255,255,255,255>に戻ります。\r\n\r\n\r\nES_ENEMY_ACTION = \\@COLOR@<015,183,255,255>敵キャラクターの行動\\@COLOR@<255,255,255,255>を設定します。\r\nES_ENEMY_ACTION_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>行動しません。\r\nES_ENEMY_ACTION_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Ａボタンでの行動を一定間隔で行います。\r\nES_ENEMY_ACTION_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Ｂボタンでの行動を一定間隔で行います。\r\nES_ENEMY_ACTION_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Ｃボタンでの行動を一定間隔で行います。\r\nES_ENEMY_ACTION_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Ｄボタンでの行動を一定間隔で行います。\r\nES_ENEMY_ACTION_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Ａボタンでの行動で反撃を行います。\r\nES_ENEMY_ACTION_6 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Ｂボタンでの行動で反撃を行います。\r\nES_ENEMY_ACTION_7 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Ｃボタンでの行動で反撃を行います。\r\nES_ENEMY_ACTION_8 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Ｄボタンでの行動で反撃を行います。\r\n\r\nES_ENEMY_DEFENCE = \\@COLOR@<015,183,255,255>敵キャラクターの防御行動\\@COLOR@<255,255,255,255>を設定します。\r\nES_ENEMY_DEFENCE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>防御を行いません。\r\nES_ENEMY_DEFENCE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>全ての攻撃をガードします。\r\nES_ENEMY_DEFENCE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>設定した動作状態でガードします。\r\nES_ENEMY_DEFENCE_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>全ての攻撃にシールドを行います。\r\nES_ENEMY_DEFENCE_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>全ての攻撃に設定した動作状態でシールドを行います。\r\nES_ENEMY_DEFENCE_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>全ての攻撃に避け行動を行います。\r\n\r\nES_ENEMY_DEFENCETYPE = \\@COLOR@<015,183,255,255>敵キャラクターの防御タイミング\\@COLOR@<255,255,255,255>を設定します。\r\nES_ENEMY_DEFENCETYPE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>通常状態です。\r\nES_ENEMY_DEFENCETYPE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>コンボ後のタイミングに設定した防御行動を行います。\r\nES_ENEMY_DEFENCETYPE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ランダムで設定した防御行動を行います。\r\n\r\nES_AIR_RECOVERY = \\@COLOR@<015,183,255,255>敵キャラクターの空中での受身の取り方\\@COLOR@<255,255,255,255>を設定します。\r\nES_AIR_RECOVERY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>垂直に受身を取ります。\r\nES_AIR_RECOVERY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>後方に受身を取ります。\r\nES_AIR_RECOVERY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>前方に受身を取ります。\r\nES_AIR_RECOVERY_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>受身方向がランダムになります。\r\nES_AIR_RECOVERY_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>受身方向やタイミングがランダムになります。\r\nES_AIR_RECOVERY_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>空中受身を取りません。\r\n\r\nES_DOWN_RECOVERY = \\@COLOR@<015,183,255,255>敵キャラクターの地上での受身の取り方\\@COLOR@<255,255,255,255>を設定します。\r\nES_DOWN_RECOVERY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>垂直に受身を取ります。\r\nES_DOWN_RECOVERY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>後方に受身を取ります。\r\nES_DOWN_RECOVERY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>前方に受身を取ります。\r\nES_DOWN_RECOVERY_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>受身方向がランダムになります。\r\nES_DOWN_RECOVERY_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>受身方向やタイミングがランダムになります。\r\nES_DOWN_RECOVERY_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>地上受身を取りません。\r\n\r\nES_THROW_RECOVERY = \\@COLOR@<015,183,255,255>敵キャラクターの投げ抜けの状態\\@COLOR@<255,255,255,255>を設定します。\r\nES_THROW_RECOVERY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>通常状態です。\r\nES_THROW_RECOVERY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>投げ抜けを行います。\r\nES_THROW_RECOVERY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>投げ抜けを遅いタイミングで行います。\r\nES_THROW_RECOVERY_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>投げ抜けをランダムなタイミングで行います。\r\nES_THROW_RECOVERY_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ランダムで投げ抜けを行います。\r\nES_THROW_RECOVERY_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ランダムで投げ抜けを遅いタイミングで行います。\r\nES_THROW_RECOVERY_6 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ランダムで投げ抜けをランダムなタイミングで行います。\r\n\r\nES_REDUCE_DAMAGE = \\@COLOR@<015,183,255,255>敵キャラクターのレデュースダメージのタイミング\\@COLOR@<255,255,255,255>を設定します。\r\nES_REDUCE_DAMAGE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>通常状態です。\r\nES_REDUCE_DAMAGE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>全ての攻撃に行います。\r\nES_REDUCE_DAMAGE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ランダムに行います。\r\n\r\nES_DEFAULT = \\@COLOR@<015,183,255,255>標準設定\\@COLOR@<255,255,255,255>に戻します。\r\nES_RETURN = \\@COLOR@<015,183,255,255>トレーニングメニュー\\@COLOR@<255,255,255,255>に戻ります。\r\n\r\n\r\nTD_ATTACK_DISPLAY = \\@COLOR@<015,183,255,255>攻撃情報の表示\\@COLOR@<255,255,255,255>を設定します。\r\nTD_ATTACK_DISPLAY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>表示しません。\r\nTD_ATTACK_DISPLAY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>コンボ数やダメージの情報を表示します。\r\nTD_ATTACK_DISPLAY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ヒットした攻撃の情報を表示します。\r\n\r\nTD_INPUT_DISPLAY = \\@COLOR@<015,183,255,255>入力情報の表示\\@COLOR@<255,255,255,255>を設定します。\r\nTD_INPUT_DISPLAY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>表示しません。\r\nTD_INPUT_DISPLAY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>表示します。\r\nTD_INPUT_DISPLAY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>表示します。\r\n\r\nTD_DEFAULT = \\@COLOR@<015,183,255,255>標準設定\\@COLOR@<255,255,255,255>に戻します。\r\nTD_RETURN = \\@COLOR@<015,183,255,255>トレーニングメニュー\\@COLOR@<255,255,255,255>に戻ります。\r\n\r\nDS_REPLAY_TIME_DISPLAY = \\@COLOR@<015,183,255,255>ダミーの再生時間表示\\@COLOR@<255,255,255,255>を設定します。\r\nDS_REPLAY_TIME_DISPLAY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>表示します。\r\nDS_REPLAY_TIME_DISPLAY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>表示しません。\r\n\r\nDS_REPLAY_TYPE = \\@COLOR@<015,183,255,255>ダミーの再生タイミング\\@COLOR@<255,255,255,255>を設定します。\r\nDS_REPLAY_TYPE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>自動で繰り返します。ファンクションボタン２を押した瞬間にも行います。\r\nDS_REPLAY_TYPE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>行動可能になった瞬間に行います。ファンクションボタン２を押した瞬間にも行います。\r\nDS_REPLAY_TYPE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ファンクションボタン２を押した瞬間に行います。\r\n\r\nDS_REPLAY_SLOT = \\@COLOR@<015,183,255,255>ダミーで使用するスロット\\@COLOR@<255,255,255,255>を設定します。\r\nDS_REPLAY_SLOT_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>記録に設定したスロットを使用します。\r\nDS_REPLAY_SLOT_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>ランダムで選択します。\r\n\r\nKEYBOARD_SETTING = \\@COLOR@<015,183,255,255>ボタン割り当て設定\\@COLOR@<255,255,255,255>を行います。\r\nCONTROLLER_SETTING = \\@COLOR@<015,183,255,255>ボタン割り当て設定\\@COLOR@<255,255,255,255>を行います。\r\n\r\nDS_DEFAULT = \\@COLOR@<015,183,255,255>標準設定\\@COLOR@<255,255,255,255>に戻します。\r\nDS_RETURN = \\@COLOR@<015,183,255,255>トレーニングメニュー\\@COLOR@<255,255,255,255>に戻ります。\r\n",
+      "eng": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\nPLAYER_SETTING = Set \\@COLOR@<015,183,255,255>Training Details\\@COLOR@<255,255,255,255>.\r\n\r\nENEMY_STATUS = Set the\\@COLOR@<015,183,255,255>movement state\\@COLOR@<255,255,255,255> of the enemy character.\r\nENEMY_STATUS_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to stand still.\r\nENEMY_STATUS_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to jump.\r\nENEMY_STATUS_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to crouch.\r\nENEMY_STATUS_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>CPU will control the enemy.\r\nENEMY_STATUS_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy will be controlled by another controller.\r\nENEMY_STATUS_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Uses the movements recorded in the dummy.\r\n\r\nENEMY_SETTING = Set \\@COLOR@<015,183,255,255>enemy character details\\@COLOR@<255,255,255,255>.\r\n\r\nDUMMY_SETTING = Sets \\@COLOR@<015,183,255,255>dummy details\\@COLOR@<255,255,255,255>.\r\nDUMMY_RECORDING_SLOT = Set the\\@COLOR@<015,183,255,255>dummy slot to record to\\@COLOR@<255,255,255,255>.\r\n\r\nDUMMY_RECORDING_SLOT_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy Slot 1\r\nDUMMY_RECORDING_SLOT_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy Slot 2\r\nDUMMY_RECORDING_SLOT_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy Slot 3\r\nDUMMY_RECORDING_SLOT_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy Slot 4\r\nDUMMY_RECORDING_SLOT_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy Slot 5\r\nDUMMY_RECORDING_SLOT_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy Slot 6\r\nDUMMY_RECORDING_SLOT_6 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy Slot 7\r\nDUMMY_RECORDING_SLOT_7 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy Slot 8\r\nDUMMY_RECORDING_SLOT_8 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy Slot 9\r\nDUMMY_RECORDING_SLOT_9 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Dummy Slot 10\r\n\r\nDUMMY_RECORDING = Begin \\@COLOR@<015,183,255,255>recording to slot\\@COLOR@<255,255,255,255>.\r\n\r\nTRAINING_DISPLAY = Set the \\@COLOR@<015,183,255,255>training information display\\@COLOR@<255,255,255,255>.\r\n\r\nCOMMAND_LIST = Display the \\@COLOR@<015,183,255,255>character command list\\@COLOR@<255,255,255,255>.\r\n\r\nVIEW_SCREEN = Display the \\@COLOR@<015,183,255,255>game screen\\@COLOR@<255,255,255,255>.\r\n\r\nCHARACTER_SELECT = Return to \\@COLOR@<015,183,255,255>character select\\@COLOR@<255,255,255,255>.\r\nEXIT = Return to \\@COLOR@<015,183,255,255>Main Menu\\@COLOR@<255,255,255,255>.\r\nEXIT_RANK = Return to the \\@COLOR@<015,183,255,255>Network Menu\\@COLOR@<255,255,255,255>.\r\nEXIT_PLAYER = Return to the \\@COLOR@<015,183,255,255>room\\@COLOR@<255,255,255,255>.\r\n\r\nRESTART = Restart \\@COLOR@<015,183,255,255>training\\@COLOR@<255,255,255,255>.\r\nCONTINUE = Return to \\@COLOR@<015,183,255,255>training\\@COLOR@<255,255,255,255>.\r\n\r\n\r\nPS_LIFE = Set \\@COLOR@<015,183,255,255>health state\\@COLOR@<255,255,255,255>.\r\nPS_LIFE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Recover health to maximum value.\r\nPS_LIFE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Recover to 75% of health.\r\nPS_LIFE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Recover to 50% of health.\r\nPS_LIFE_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Recover to 25% of health.\r\nPS_LIFE_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Do not recover health. KOs will occur.\r\n\r\nPS_MAGIC_CIRCUIT = Set \\@COLOR@<015,183,255,255>Magic Circuit state\\@COLOR@<255,255,255,255>.\r\nPS_MAGIC_CIRCUIT_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>>Normal state.\r\nPS_MAGIC_CIRCUIT_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>>Fill to MAX state.\r\nPS_MAGIC_CIRCUIT_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>>>Fill to just before MAX state.\r\nPS_MAGIC_CIRCUIT_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>>Will not reduce from MAX state.\r\n\r\nPS_GUARD_GAUGE = Set the \\@COLOR@<015,183,255,255>Guard Gauge's maximum value\\@COLOR@<255,255,255,255>.\r\nPS_GUARD_GAUGE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to 100%.\r\nPS_GUARD_GAUGE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to 75%.\r\nPS_GUARD_GAUGE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to 50%.\r\nPS_GUARD_GAUGE_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to 25%.\r\nPS_GUARD_GAUGE_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to 0%.\r\n\r\nPS_GUARD_QUALITY = Set the \\@COLOR@<015,183,255,255>Guard Gauge's defense value\\@COLOR@<255,255,255,255>.\r\nPS_GUARD_QUALITY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to 100%.\r\nPS_GUARD_QUALITY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to 75%.\r\nPS_GUARD_QUALITY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to 50%.\r\nPS_GUARD_QUALITY_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to 25%.\r\nPS_GUARD_QUALITY_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Set to 0%.\r\n\r\nPS_COUNTER_HIT = Set the \\@COLOR@<015,183,255,255>counter hit state\\@COLOR@<255,255,255,255>.\r\nPS_COUNTER_HIT_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Normal state.\r\nPS_COUNTER_HIT_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>The attack will be a counter.\r\nPS_COUNTER_HIT_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>The attack will be a low counter.\r\nPS_COUNTER_HIT_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>The attack will be a high counter.\r\nPS_COUNTER_HIT_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>The attack will randomly trigger a counter.\r\nPS_COUNTER_HIT_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>The attack will randomly trigger a low counter.\r\nPS_COUNTER_HIT_6 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>The attack will randomly trigger a high counter.\r\n\r\nPS_CRITICAL_HIT = Set the \\@COLOR@<015,183,255,255>critical hit state\\@COLOR@<255,255,255,255>.\r\nPS_CRITICAL_HIT_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Critical hits occur.\r\nPS_CRITICAL_HIT_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Critical hits will not occur.\r\n\r\nPS_DEFAULT = Return to \\@COLOR@<015,183,255,255>preparation settings\\@COLOR@<255,255,255,255>.\r\nPS_RETURN = Return to the \\@COLOR@<015,183,255,255>Training Menu\\@COLOR@<255,255,255,255>.\r\n\r\n\r\nES_ENEMY_ACTION = Set the \\@COLOR@<015,183,255,255>enemy character's actions\\@COLOR@<255,255,255,255>.\r\nES_ENEMY_ACTION_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>No action.\r\nES_ENEMY_ACTION_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs action on the A button at specific intervals.\r\nES_ENEMY_ACTION_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs action on the B button at specific intervals.\r\nES_ENEMY_ACTION_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs action on the C button at specific intervals.\r\nES_ENEMY_ACTION_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs action on the D button at specific intervals.\r\nES_ENEMY_ACTION_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs counterattack with action on the A button.\r\nES_ENEMY_ACTION_6 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs counterattack with action on the B button.\r\nES_ENEMY_ACTION_7 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs counterattack with action on the C button.\r\nES_ENEMY_ACTION_8 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs counterattack with action on the D button.\r\n\r\nES_ENEMY_DEFENCE = Set the \\@COLOR@<015,183,255,255>enemy character's defensive actions\\@COLOR@<255,255,255,255>.\r\nES_ENEMY_DEFENCE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Will not defend.\r\nES_ENEMY_DEFENCE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Will guard against all attacks.\r\nES_ENEMY_DEFENCE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Will guard using the movements set.\r\nES_ENEMY_DEFENCE_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Will shield against all attacks.\r\nES_ENEMY_DEFENCE_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Will shield against all attacks using the movements set.\r\nES_ENEMY_DEFENCE_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Will take dodging action for all attacks.\r\n\r\nES_ENEMY_DEFENCETYPE = Set the \\@COLOR@<015,183,255,255>defensive timing for the enemy character\\@COLOR@<255,255,255,255>.\r\nES_ENEMY_DEFENCETYPE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Normal state.\r\nES_ENEMY_DEFENCETYPE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>After a combo, takes the defensive action set.\r\nES_ENEMY_DEFENCETYPE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Takes defensive action that has been set randomly.\r\n\r\nES_AIR_RECOVERY = Set how the\\@COLOR@<015,183,255,255> enemy character will perform air recovery\\@COLOR@<255,255,255,255>.\r\nES_AIR_RECOVERY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs vertical air recovery.\r\nES_AIR_RECOVERY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs back air recovery.\r\nES_AIR_RECOVERY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs front air recovery.\r\nES_AIR_RECOVERY_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs air recovery in a random direction.\r\nES_AIR_RECOVERY_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs air recovery in a random direction and timing.\r\nES_AIR_RECOVERY_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Will not perform air recovery.\r\n\r\nES_DOWN_RECOVERY = Set how the \\@COLOR@<015,183,255,255>enemy character will perform a ground recovery\\@COLOR@<255,255,255,255>.\r\nES_DOWN_RECOVERY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a vertical ground recovery.\r\nES_DOWN_RECOVERY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a rear ground recovery.\r\nES_DOWN_RECOVERY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a front ground recovery.\r\nES_DOWN_RECOVERY_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a ground recovery in a random direction.\r\nES_DOWN_RECOVERY_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a recovery in a random direction and timing.\r\nES_DOWN_RECOVERY_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Will not perform ground recovery.\r\n\r\nES_THROW_RECOVERY = Set how the \\@COLOR@<015,183,255,255>enemy character will perform a throw escape\\@COLOR@<255,255,255,255>.\r\nES_THROW_RECOVERY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Normal state.\r\nES_THROW_RECOVERY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a throw escape.\r\nES_THROW_RECOVERY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a throw escape with slow timing.\r\nES_THROW_RECOVERY_3 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a throw escape with random timing.\r\nES_THROW_RECOVERY_4 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a throw escape at random.\r\nES_THROW_RECOVERY_5 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a throw escape at random with slow timing.\r\nES_THROW_RECOVERY_6 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Performs a throw escape at random with random timing.\r\n\r\nES_REDUCE_DAMAGE = Set the \\@COLOR@<015,183,255,255>enemie's reduce damage timing\\@COLOR@<255,255,255,255>.\r\nES_REDUCE_DAMAGE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Normal state.\r\nES_REDUCE_DAMAGE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Activates with all attacks.\r\nES_REDUCE_DAMAGE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Activates at random.\r\n\r\nES_DEFAULT = Return to \\@COLOR@<015,183,255,255>preparation settings\\@COLOR@<255,255,255,255>.\r\nES_RETURN = Return to the \\@COLOR@<015,183,255,255>Training Menu\\@COLOR@<255,255,255,255>.\r\n\r\n\r\nTD_ATTACK_DISPLAY = Set \\@COLOR@<015,183,255,255>attack information displays\\@COLOR@<255,255,255,255>.\r\nTD_ATTACK_DISPLAY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>>Do not display.\r\nTD_ATTACK_DISPLAY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Display Combo count and damage information.\r\nTD_ATTACK_DISPLAY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Display information on attacks that hit.\r\n\r\nTD_INPUT_DISPLAY = Set \\@COLOR@<015,183,255,255>input information display\\@COLOR@<255,255,255,255>.\r\nTD_INPUT_DISPLAY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Do not display.\r\nTD_INPUT_DISPLAY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Display.\r\nTD_INPUT_DISPLAY_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Display.\r\n\r\nTD_DEFAULT = Return to \\@COLOR@<015,183,255,255>preparation settings\\@COLOR@<255,255,255,255>.\r\nTD_RETURN = Return to the \\@COLOR@<015,183,255,255>Training Menu\\@COLOR@<255,255,255,255>.\r\n\r\nDS_REPLAY_TIME_DISPLAY = Set the \\@COLOR@<015,183,255,255>dummy playback time display\\@COLOR@<255,255,255,255>.\r\nDS_REPLAY_TIME_DISPLAY_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Display.\r\nDS_REPLAY_TIME_DISPLAY_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Do not display.\r\n\r\nDS_REPLAY_TYPE = Set the \\@COLOR@<015,183,255,255>dummy's playback timing.\\@COLOR@<255,255,255,255>.\r\nDS_REPLAY_TYPE_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Plays back automatically. Can also playback by pushing Function button 2.\r\nDS_REPLAY_TYPE_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Plays back the moment it is able to move. Can also playback by pushing Function button 2.\r\nDS_REPLAY_TYPE_2 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255> Plays the moment Function button 2 is pressed.\r\n\r\nDS_REPLAY_SLOT = Set the \\@COLOR@<015,183,255,255>slot to be used by the dummy\\@COLOR@<255,255,255,255>.\r\nDS_REPLAY_SLOT_0 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Use the slot set to memory.\r\nDS_REPLAY_SLOT_1 = \\@COLOR@<128,128,128,255>＞\\@COLOR@<255,255,255,255>Sets randomly.\r\n\r\nKEYBOARD_SETTING = \\@COLOR@<015,183,255,255>Configure the button layout\\@COLOR@<255,255,255,255> on the controller.\r\nCONTROLLER_SETTING = \\@COLOR@<015,183,255,255>Configure the button layout\\@COLOR@<255,255,255,255> on the controller.\r\n\r\nDS_DEFAULT = Return to \\@COLOR@<015,183,255,255>preparation settings\\@COLOR@<255,255,255,255>.\r\nDS_RETURN = Return to the \\@COLOR@<015,183,255,255>Training Menu\\@COLOR@<255,255,255,255>.\r\n"
+    },
+    "vsresultinfo.ini": {
+      "jpn": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\n\r\nONCE_AGAIN = もう一度対戦します。\r\n\r\nRETURN_TITLE = メインメニューに戻ります。\r\n\r\nEXIT_VS_GAME = ネットワークメニューに戻ります。\r\n\r\nSAVE_REPLAY = リプレイデータを保存します。\r\nCHARACTER_SELECT = キャラクター選択画面に戻ります。\r\n\r\nREPLAY_FILE_SELECT = リプレイ選択画面に戻ります。\r\n",
+      "eng": "\r\n[Font]\r\nName = MS UI Gothic\r\nHeight = 24\r\n\r\n[Information]\r\n\r\nONCE_AGAIN = Rematch\r\n\r\nRETURN_TITLE = Return to the Main Menu.\r\n\r\nEXIT_VS_GAME = Return to the Network Menu.\r\n\r\nSAVE_REPLAY = Save replay data.\r\nCHARACTER_SELECT = Return to the character select screen.\r\n\r\nREPLAY_FILE_SELECT = Return to the replay selection screen.\r\n"
+    }
+  },
+  "fixed_menu": {
+    "＞": "＞",
+    "OK！": "OK！",
+    "IP ADDRESS": "IP 地址 ",
+    "LAST DATE": "上次连接 ",
+    "GLOBAL IP": "公网 IP ",
+    "LOCAL IP": "本机 IP ",
+    "Network Information": "网络信息",
+    "Information": "提示",
+    "My Host Information": "本机信息",
+    "TCP/UDP PORT NO : ": "TCP/UDP 端口：",
+    "TCP/UDP PORT  : ": "TCP/UDP 端口：",
+    "PAGE ": "页码 ",
+    "投げ抜けを遅いタイミングで行います。": "延迟拆投。",
+    "敵キャラクターの投げ抜けの状態": "对手的拆投状态",
+    "ガードゲージの防御値": "防御槽的防御值",
+    "ガードゲージの最大値": "防御槽的最大值",
+    "ドンマイ": "别在意！",
+    "接続時間：": "连接时间：",
+    "決定・キャンセルボタンで再開します。": "按确定/取消键继续游戏。",
+    "決定・キャンセルボタンで戻ります。": "按确定/取消键返回。",
+    "決定・キャンセルボタンを押して下さい。": "请按确定或取消键。",
+    "決定・キャンセルボタンでネットワークメニューに戻ります。": "按确定/取消键返回网络菜单。",
+    "接続を切断中です…。": "正在断开连接……",
+    "接続を切断しました。": "已断开连接。",
+    "接続が切断されました。": "连接已断开。",
+    "接続先が消失したため接続を中断しました。": "由于对方已断开，连接已中断。",
+    "対戦をキャンセルしました。": "已取消对战。",
+    "対戦をキャンセルされました。": "对战已被对方取消。",
+    "接続を切断しネットワーク対戦を終了します、よろしいですか？": "将断开连接并结束网络对战，确定吗？",
+    "ネットワークメニューに戻ります、よろしいですか？": "将返回网络菜单，确定吗？",
+    "この対戦をキャンセルします、よろしいですか？": "要取消本次对战吗？",
+    "ルームに戻ります、よろしいですか？": "要返回房间吗？",
+    "開放するTCP/UDPポートを入力してください。": "请输入要开放的 TCP/UDP 端口号。",
+    "接続先のIPアドレスを入力してください。": "请输入连接目标的 IP 地址。",
+    "接続先のTCP/UDPポートを入力してください。": "请输入连接目标的 TCP/UDP 端口号。",
+    "接続履歴がありませんでした。": "没有历史连接记录。",
+    "クリップボードから正しく取得できませんでした。": "未能从剪贴板正确读取内容。",
+    "決定・キャンセルボタンで戻る事ができます。": "可按确定/取消键返回。",
+    "決定ボタンを押しても再開します。キャンセルボタンで戻ります。": "按确定键也可继续，按取消键返回。",
+    "決定・キャンセルボタンで回線を切断して戻ります。": "按确定/取消键断开连接并返回。",
+    "対戦待機中です…": "正在等待对战……",
+    "ただいま接続を待っています…": "正在等待连接……",
+    "現在接続処理中です。": "正在进行连接处理。",
+    "数秒後にクライアントの受付けを再開します。": "数秒后将重新开始接收客户端连接。",
+    "ホストに接続を行っています。": "正在连接至主机。",
+    "通信処理中です…しばらくお待ち下さい。": "正在通信处理中……请稍候。",
+    "接続処理を中止しました。": "已中止连接处理。",
+    "接続が完了しました。": "连接已完成。",
+    "マッチングモード中です…": "正处于匹配模式……",
+    "サーバーに接続を行っています…。しばらくお待ち下さい。": "正在连接服务器……请稍候。",
+    "サーバーに接続しました。": "已连接至服务器。",
+    "ログインユーザー数:": "已登录用户数：",
+    "人  (GUEST MODEユーザー数:": "人  (访客模式用户数：",
+    "人)": "人)",
+    "ログアウト中です…": "正在登出……",
+    "サーバーからログアウトしています…。しばらくお待ち下さい。": "正在从服务器登出……请稍候。",
+    "ログアウトしました。": "已登出。",
+    "再度マッチングを行いますか？": "要重新进行匹配吗？",
+    "マッチングサーバーに戻り対戦開始を待つ": "返回匹配服务器并等待对战开始",
+    "マッチングを終了する": "结束匹配",
+    "対戦相手以外と接続したため拒否しました。": "因接入者并非对战对手，已拒绝连接。",
+    "対戦相手とバージョンが違うため接続を拒否しました。": "因与对手版本不同，已拒绝连接。",
+    "対戦相手とバージョンが違うため切断されました。": "因与对手版本不同，连接已断开。",
+    "マッチング対戦のキャンセルが発生しました。": "匹配对战已被取消。",
+    "接続処理でタイムアウトが発生しました。": "连接处理超时。",
+    "待ち受けに失敗しました。": "等待连接失败。",
+    "クライアントの接続テストに失敗したため切断しました。": "因客户端连接测试失败，已断开连接。",
+    "ホストの接続テストに失敗したため切断しました。": "因主机连接测试失败，已断开连接。",
+    "相手のライセンスＩＤが正常に処理できませんでした。": "无法正常处理对方的许可证 ID。",
+    "自分のライセンスＩＤが正常に処理できませんでした。": "无法正常处理己方的许可证 ID。",
+    "相手と同一のライセンスＩＤの可能性があります。": "可能与对方使用了相同的许可证 ID。",
+    "接続回線速度が遅いために切断しました。": "因连接网速过慢，已断开连接。",
+    "リンクエラーが発生しました。": "发生链接错误。",
+    "エラーが発生しました。": "发生错误。",
+    "接続先が対戦中のためキャンセルされました。": "因对方正在对战中，已取消连接。",
+    "サーバーに接続できませんでした": "无法连接至服务器。",
+    "本体のバージョンが違います。アップデートをして下さい。": "游戏版本不一致，请进行更新。",
+    "ログインに失敗しました。しばらくしてから接続し直して下さい。": "登录失败，请稍后再试。",
+    "ログアウトに失敗しました。": "登出失败。",
+    "サーバーから強制切断されました。": "已被服务器强制断开连接。",
+    "サーバー通信タイムアウトが発生しました。": "服务器通信超时。",
+    "サーバー送信エラーが発生しました。": "服务器发送错误。",
+    "クライアントからのマッチング接続に失敗しました。": "来自客户端的匹配连接失败。",
+    "ホストへのマッチング接続に失敗しました。": "至主机的匹配连接失败。",
+    "対戦相手の待ち受けに失敗しました。": "等待对战对手连接失败。",
+    "マッチング中にエラーが発生しました。": "匹配过程中发生错误。",
+    "乱入接続開始処理に失敗しました。": "乱入连接启动失败。",
+    "対戦相手の接続がありませんでした。(TCPポートが開放されてない可能性があります)": "未收到对手的连接。（可能是 TCP 端口未开放）",
+    "対戦相手に接続出来ませんでした。": "无法连接至对手。",
+    "対戦相手と正常に接続されませんでした。": "未能与对手正常建立连接。",
+    "対戦相手が一定時間内に接続可能状態になりませんでした。": "对手在规定时间内未进入可连接状态。",
+    "UDPソケットの初期化処理に失敗しました。": "UDP 套接字初始化失败。",
+    "接続データ処理エラーが発生しました。": "连接数据处理错误。",
+    "UDP接続テストエラーが発生しました。": "UDP 连接测试错误。",
+    "UDP接続テストエラーが発生しました。(UDPポートが開放されてない可能性があります)": "UDP 连接测试错误。（可能是 UDP 端口未开放）",
+    "UDP通信速度テストでエラーが発生しました。": "UDP 通信速度测试出错。",
+    "相手とのUDP通信速度が低いため、対戦を中止しました。": "因与对方的 UDP 通信速度过低，已中止对战。",
+    "乱入対戦開始処理に失敗しました。": "乱入对战启动失败。",
+    "マッチングサーバーとの接続が切れました。": "与匹配服务器的连接已断开。",
+    "乱入対戦の中止が発生しました。": "乱入对战已中止。",
+    "乱入対戦開始処理中に相手との接続が切れました。": "乱入对战启动过程中与对手断开了连接。",
+    "ランクマッチを開始します。規定のレギュレーションで実力を競います。": "开始排位赛。将在规定规则下较量实力。",
+    "対戦戦績がランキングに登録されます。": "对战战绩将会记入排行榜。",
+    "プレイヤーマッチを開始します。様々なルールで対戦を楽しめます。": "开始玩家对战。可在各种规则下畅享对战乐趣。",
+    "ランキングを閲覧します。": "浏览排行榜。",
+    "ランクマッチで使用するキャラクターを選択してください。": "请选择在排位赛中使用的角色。",
+    "条件を指定せずに対戦相手を検索しマッチングします。": "不指定条件搜索对战对手并进行匹配。",
+    "条件を指定して対戦相手を検索し、候補者をマッチングします。": "指定条件搜索对战对手并匹配候选玩家。",
+    "プレイヤー情報を閲覧します。": "查看玩家信息。",
+    "マッチングを開始します。": "开始匹配。",
+    "マッチング対象とするプレイヤーのエリア設定を行います。": "设置匹配目标玩家的地区筛选。",
+    "＞エリア設定を設定しません。": "＞不限地区。",
+    "＞同じ地域のプレイヤーを指定します。": "＞限定同地区玩家。",
+    "マッチング対象とするプレイヤーのランクマッチポイントを指定します。": "设置匹配目标玩家的排位积分范围。",
+    "＞マッチング対象のランクマッチポイントを指定しません。": "＞不限对手的排位积分。",
+    "＞自分と近いランクマッチポイントのプレイヤーを対象に指定します。": "＞匹配排位积分相近的玩家。",
+    "＞自分より上のランクマッチポイントのプレイヤーを対象に指定します。": "＞匹配排位积分高于自己的玩家。",
+    "マッチング対象とするプレイヤーの通信速度(数値が大きいほど快適)を指定します。": "设置匹配目标玩家的连接质量（数值越高越流畅）。",
+    "＞回線フィルターを設定しません。": "＞不设置网络筛选。",
+    "＞回線フィルターを1以上に設定します。": "＞网络筛选设为 1 及以上。",
+    "＞回線フィルターを2以上に設定します。": "＞网络筛选设为 2 及以上。",
+    "＞回線フィルターを3以上に設定します。": "＞网络筛选设为 3 及以上。",
+    "＞回線フィルターを4に設定します。": "＞网络筛选设为 4。",
+    "マッチング対象とするプレイヤーの試合完遂率を指定します。": "设置匹配目标玩家的比赛完赛率。",
+    "＞試合完遂率を設定しません。": "＞不限比赛完赛率。",
+    "＞試合完遂率の高いプレイヤーを指定します。": "＞只匹配完赛率高的玩家。",
+    "トレーニング待ちうけの状態を指定します。": "设置训练模式下的待战状态。",
+    "対戦相手が見つかりました。対戦を開始します。": "已找到对战对手，即将开始对战。",
+    "条件を指定せずに自動で対戦相手を検索します。": "不指定条件自动搜索对战对手。",
+    "条件を設定して対戦相手を検索します。": "设置条件后搜索对战对手。",
+    "オーナーとなって、対戦ルームを新規作成します。": "作为房主新建一个对战房间。",
+    "検索を開始します。": "开始搜索。",
+    "勝利ラウンド数を検索条件に追加します。": "将获胜回合数加入搜索条件。",
+    "＞勝利ラウンド数を指定しません。": "＞不限获胜回合数。",
+    "＞1ラウンド先取を条件に追加します。": "＞将“先胜1回合”加入搜索条件。",
+    "＞2ラウンド先取を条件に追加します。": "＞将“先胜2回合”加入搜索条件。",
+    "＞3ラウンド先取を条件に追加します。": "＞将“先胜3回合”加入搜索条件。",
+    "＞4ラウンド先取を条件に追加します。": "＞将“先胜4回合”加入搜索条件。",
+    "＞5ラウンド先取を条件に追加します。": "＞将“先胜5回合”加入搜索条件。",
+    "1ラウンドあたりの制限時間を検索条件に追加します。": "将每回合时间限制加入搜索条件。",
+    "ルームの推奨プレイヤースキルを検索条件に追加します。": "将房间推荐水平加入搜索条件。",
+    "＞プレイヤースキルを指定しません。": "＞不限玩家水平。",
+    "＞初心者推奨部屋を検索条件に追加します。": "＞将“推荐新手房”加入搜索条件。",
+    "＞中級者推奨部屋を検索条件に追加します。": "＞将“推荐中级房”加入搜索条件。",
+    "＞上級者推奨部屋を検索条件に追加します。": "＞将“推荐高级房”加入搜索条件。",
+    "ルームの回線品質を検索条件に追加します。": "将房间网络质量加入搜索条件。",
+    "＞回線品質を指定している部屋も検索します。": "＞同时搜索指定了网络质量的房间。",
+    "＞回線品質を指定してない部屋のみを条件に追加します。": "＞仅搜索未指定网络质量的房间。",
+    "ルームを作成します。": "创建房间。",
+    "ルーム名を設定します。決定ボタンでルーム名を入力できます。": "设置房间名称，按确定键可输入房间名。",
+    "ルームメンバーの最大数を設定します。": "设置房间人数上限。",
+    "＞最大2人までルームに入れます。": "＞房间最多可容纳 2 人。",
+    "＞最大3人までルームに入れます。": "＞房间最多可容纳 3 人。",
+    "＞最大4人までルームに入れます。": "＞房间最多可容纳 4 人。",
+    "＞最大5人までルームに入れます。": "＞房间最多可容纳 5 人。",
+    "＞最大6人までルームに入れます。": "＞房间最多可容纳 6 人。",
+    "招待用の専用枠の数を設定します。": "设置用于好友邀请的预留席位数量。",
+    "＞プライベートスロットを設定しません。": "＞不设置私人席位。",
+    "＞プライベートスロットを1人分設定します。": "＞设置 1 个私人席位。",
+    "＞プライベートスロットを2人分設定します。": "＞设置 2 个私人席位。",
+    "＞プライベートスロットを3人分設定します。": "＞设置 3 个私人席位。",
+    "＞プライベートスロットを4人分設定します。": "＞设置 4 个私人席位。",
+    "＞プライベートスロットを5人分設定します。": "＞设置 5 个私人席位。",
+    "勝利ラウンド数を設定します。": "设置获胜回合数。",
+    "＞1ラウンド先取で勝利する設定にします。": "＞设为先胜1回合。",
+    "＞2ラウンド先取で勝利する設定にします。": "＞设为先胜2回合。",
+    "＞3ラウンド先取で勝利する設定にします。": "＞设为先胜3回合。",
+    "＞4ラウンド先取で勝利する設定にします。": "＞设为先胜4回合。",
+    "＞5ラウンド先取で勝利する設定にします。": "＞设为先胜5回合。",
+    "1ラウンドあたりの制限時間を設定します。": "设置每回合时间限制。",
+    "ローテーションタイプ(対戦の順番)を設定します。": "设置轮换规则（对战顺序）。",
+    "＞敗者が交代する設定にします。": "＞设为败者下场轮换。",
+    "＞勝者が交代する設定にします。": "＞设为胜者下场轮换。",
+    "＞ランダムで交代する設定にします。": "＞设为随机轮换。",
+    "作成する部屋の推奨プレイヤースキルを設定します。": "设置所建房间的推荐水平。",
+    "＞推奨プレイヤースキルを設定しません。": "＞不设置推荐水平。",
+    "＞初心者推奨部屋に設定します。": "＞设为新手推荐房。",
+    "＞中級者推奨部屋に設定します。": "＞设为中级推荐房。",
+    "＞上級者推奨部屋に設定します。": "＞设为高级推荐房。",
+    "ルームオーナーが対戦者に希望する回線品質を設定します。": "设置房主希望对手具备的网络质量。",
+    "＞回線品質を設定しません。": "＞不限制网络质量。",
+    "＞回線品質1以上に設定します。": "＞设为网络质量 1 及以上。",
+    "＞回線品質2以上に設定します。": "＞设为网络质量 2 及以上。",
+    "＞回線品質3以上に設定します。": "＞设为网络质量 3 及以上。",
+    "＞回線品質4に設定します。": "＞设为网络质量 4。",
+    "決定：入室  キャンセル：戻る  START：再検索": "确定：进入房间  取消：返回  START：重新搜索",
+    "決定：戦闘準備完了/戦闘準備完了キャンセル  キャンセル：退室  START：メニュー": "确定：准备就绪/取消准备  取消：退出房间  START：菜单",
+    "左右キー：ページ送り  キャンセル：戻る": "左右键：翻页  取消：返回",
+    "決定：プレイヤープロフィール表示  キャンセル：戻る  START：メニュー": "确定：查看玩家资料  取消：返回  START：菜单",
+    "左右キー：ページ送り": "左右键：翻页",
+    "フレンドフィルター": "好友筛选",
+    "自分の順位にカーソルを移動": "将光标移至自己的排名",
+    "1位にカーソルを移動": "将光标移至第 1 名",
+    "決定：戦闘準備完了/戦闘準備完了キャンセル  キャンセル：退室": "确定：准备就绪/取消准备  取消：退出房间",
+    "対戦相手の準備が整うまでしばらくお待ちください。": "请稍候，等待对手准备就绪。",
+    "カーソルを合わせているプレイヤーを退出させます。": "将光标选中的玩家请出房间。",
+    "自分の対戦権を他のプレイヤーに渡します。": "将自己的上场权让给其他玩家。",
+    "自分のSteamフレンドをルームに招待します。": "邀请自己的 Steam 好友加入房间。",
+    "ルームに表示できる簡易メッセージを表示します。": "显示可在房间内发送的快捷消息。",
+    "メニューを閉じます。": "关闭菜单。",
+    "ランクマッチ、プレイヤーマッチを合わせた勝率を表示します。": "显示排位赛与玩家对战合计的胜率。",
+    "ランクマッチの勝率を表示します。": "显示排位赛胜率。",
+    "プレイヤーマッチの勝率を表示します。": "显示玩家对战胜率。",
+    "ランクマッチポイントを表示します。": "显示排位积分。",
+    "回線切断数を表示します。": "显示断线次数。",
+    "最大連勝数を表示します。": "显示最高连胜数。",
+    "左右キー：ページ送り START：項目説明 キャンセル：戻る": "左右键：翻页 START：项目说明 取消：返回",
+    "各キャラクターの使用数と勝率を表示します。": "显示各角色的使用次数与胜率。",
+    "よろしくお願いします": "请多指教",
+    "こんにちは！": "你好！",
+    "準備OKですか？": "准备好了吗？",
+    "ちょっと待って！": "等一下！",
+    "ありがとう！": "谢谢！",
+    "退室します": "我先退房了",
+    "おめでとう！": "恭喜！",
+    "どういたしまして": "不客气",
+    "お疲れ様でした": "辛苦了",
+    "ごめんなさい": "不好意思",
+    "お待たせしました": "久等了",
+    "ラスト一戦でお願いします": "再来最后一局吧！",
+    "対戦候補者の参加を待っています。": "正在等待候选对手加入。",
+    "対戦候補者の準備が整うまでしばらくお待ちください。": "请稍候，等待候选对手准备就绪。",
+    "対戦が終了するまでしばらくお待ちください。": "请稍候，等待本场对战结束。",
+    "対戦結果を表示しています。": "正在显示对战结果。",
+    "メインメニューに戻ります。": "返回主菜单。",
+    "ネットワークメニューに戻ります。": "返回网络菜单。",
+    "トレーニングの詳細": "训练详情",
+    "敵キャラクターの動作状態": "对手的动作状态",
+    "立ち状態になります。": "保持站立状态。",
+    "ジャンプ状態になります。": "保持跳跃状态。",
+    "しゃがみ状態になります。": "保持下蹲状态。",
+    "ＣＰＵが操作します。": "由 ＣＰＵ 操控。",
+    "コントローラーで操作します。": "由控制器操控。",
+    "ダミーに記録した行動を取ります。": "执行假人录制的动作。",
+    "敵キャラクターの詳細": "对手详情",
+    "ダミーの詳細": "假人详情",
+    "ダミーを記録するスロット": "假人录制槽位",
+    "ダミースロット１": "假人槽位１",
+    "ダミースロット２": "假人槽位２",
+    "ダミースロット３": "假人槽位３",
+    "ダミースロット４": "假人槽位４",
+    "ダミースロット５": "假人槽位５",
+    "ダミースロット６": "假人槽位６",
+    "ダミースロット７": "假人槽位７",
+    "ダミースロット８": "假人槽位８",
+    "ダミースロット９": "假人槽位９",
+    "ダミースロット１０": "假人槽位１０",
+    "スロットに記録": "向槽位录制动作",
+    "トレーニングの表示情報": "训练显示信息",
+    "キャラクターのコマンドリスト": "角色出招表",
+    "ゲーム画面": "游戏画面",
+    "キャラクターセレクト": "角色选择",
+    "メインメニュー": "主菜单",
+    "ネットワークメニュー": "网络菜单",
+    "ルーム": "房间",
+    "トレーニング": "训练",
+    "体力の状態": "体力状态",
+    "体力は自動で最大まで回復します。": "体力将自动恢复至上限。",
+    "体力は自動で７５％まで回復します。": "体力将自动恢复至 ７５％。",
+    "体力は自動で５０％まで回復します。": "体力将自动恢复至 ５０％。",
+    "体力は自動で２５％まで回復します。": "体力将自动恢复至 ２５％。",
+    "体力は回復しません。ＫＯが発生します。": "体力不会恢复，且会被 ＫＯ。",
+    "マジックサーキットの状態": "魔术回路状态",
+    "通常状態です。": "通常状态。",
+    "ＭＡＸ状態まで溜まります。": "会自动积攒至 ＭＡＸ 状态。",
+    "ＭＡＸ直前まで溜まります。": "会自动积攒至接近 ＭＡＸ 的状态。",
+    "ＭＡＸ状態から減りません。": "保持 ＭＡＸ 状态且不会减少。",
+    "１００％にします。": "设为 １００％。",
+    "７５％にします。": "设为 ７５％。",
+    "５０％にします。": "设为 ５０％。",
+    "２５％にします。": "设为 ２５％。",
+    "０％にします。": "设为 ０％。",
+    "カウンターヒットの状態": "破招命中状态",
+    "攻撃がカウンターになります。": "攻击将判定为破招。",
+    "攻撃がローカウンターになります。": "攻击将判定为弱破招。",
+    "攻撃がハイカウンターになります。": "攻击将判定为强破招。",
+    "攻撃がランダムでカウンターになります。": "攻击将随机判定为破招。",
+    "攻撃がランダムでローカウンターになります。": "攻击将随机判定为弱破招。",
+    "攻撃がランダムでハイカウンターになります。": "攻击将随机判定为强破招。",
+    "クリティカルヒットの状態": "致命一击状态",
+    "クリティカルヒットが発生します。": "将会触发致命一击。",
+    "クリティカルヒットが発生しません。": "不会触发致命一击。",
+    "標準設定": "默认设置",
+    "トレーニングメニュー": "训练菜单",
+    "敵キャラクターの行動": "对手的行动",
+    "行動しません。": "不采取行动。",
+    "Ａボタンでの行動を一定間隔で行います。": "每隔一定时间执行一次 Ａ 键动作。",
+    "Ｂボタンでの行動を一定間隔で行います。": "每隔一定时间执行一次 Ｂ 键动作。",
+    "Ｃボタンでの行動を一定間隔で行います。": "每隔一定时间执行一次 Ｃ 键动作。",
+    "Ｄボタンでの行動を一定間隔で行います。": "每隔一定时间执行一次 Ｄ 键动作。",
+    "Ａボタンでの行動で反撃を行います。": "使用 Ａ 键动作进行反击。",
+    "Ｂボタンでの行動で反撃を行います。": "使用 Ｂ 键动作进行反击。",
+    "Ｃボタンでの行動で反撃を行います。": "使用 Ｃ 键动作进行反击。",
+    "Ｄボタンでの行動で反撃を行います。": "使用 Ｄ 键动作进行反击。",
+    "敵キャラクターの防御行動": "对手的防御行动",
+    "防御を行いません。": "不进行防御。",
+    "全ての攻撃をガードします。": "防御所有攻击。",
+    "設定した動作状態でガードします。": "在已设定的动作状态下进行防御。",
+    "全ての攻撃にシールドを行います。": "对所有攻击使用盾防。",
+    "全ての攻撃に設定した動作状態でシールドを行います。": "在已设定的动作状态下对所有攻击使用盾防。",
+    "全ての攻撃に避け行動を行います。": "对所有攻击进行回避。",
+    "敵キャラクターの防御タイミング": "对手的防御时机",
+    "コンボ後のタイミングに設定した防御行動を行います。": "仅在连招受击后执行所设定的防御行动。",
+    "ランダムで設定した防御行動を行います。": "随机执行所设定的防御行动。",
+    "敵キャラクターの空中での受身の取り方": "对手的空中受身方式",
+    "垂直に受身を取ります。": "垂直受身。",
+    "後方に受身を取ります。": "后方受身。",
+    "前方に受身を取ります。": "前方受身。",
+    "受身方向がランダムになります。": "受身方向随机。",
+    "受身方向やタイミングがランダムになります。": "受身方向与时机均随机。",
+    "空中受身を取りません。": "不进行空中受身。",
+    "敵キャラクターの地上での受身の取り方": "对手的地面受身方式",
+    "地上受身を取りません。": "不进行地面受身。",
+    "投げ抜けを行います。": "进行拆投。",
+    "投げ抜けをランダムなタイミングで行います。": "以随机时机进行拆投。",
+    "ランダムで投げ抜けを行います。": "随机决定是否拆投。",
+    "ランダムで投げ抜けを遅いタイミングで行います。": "随机决定是否进行延迟拆投。",
+    "ランダムで投げ抜けをランダムなタイミングで行います。": "随机决定是否拆投，且时机随机。",
+    "敵キャラクターのレデュースダメージのタイミング": "对手的减伤输入时机",
+    "全ての攻撃に行います。": "对所有攻击都会执行。",
+    "ランダムに行います。": "随机执行。",
+    "攻撃情報の表示": "攻击信息显示",
+    "表示しません。": "不显示。",
+    "コンボ数やダメージの情報を表示します。": "显示连击数与伤害等信息。",
+    "ヒットした攻撃の情報を表示します。": "显示命中攻击的详细信息。",
+    "入力情報の表示": "输入信息显示",
+    "表示します。": "显示。",
+    "ダミーの再生時間表示": "假人回放时间显示",
+    "ダミーの再生タイミング": "假人回放时机",
+    "自動で繰り返します。ファンクションボタン２を押した瞬間にも行います。": "自动循环回放，按下功能键 ２ 时也会立即播放。",
+    "行動可能になった瞬間に行います。ファンクションボタン２を押した瞬間にも行います。": "在恢复可行动状态时立即播放，按下功能键 ２ 时也会立即播放。",
+    "ファンクションボタン２を押した瞬間に行います。": "在按下功能键 ２ 时立即播放。",
+    "ダミーで使用するスロット": "假人回放槽位",
+    "記録に設定したスロットを使用します。": "使用录制时设定的槽位。",
+    "ランダムで選択します。": "随机选择。",
+    "ボタン割り当て設定": "按键分配设置"
+  },
+  "training_panel_zh": {
+    "continue": "返回训练。",
+    "restart": "重新开始训练。",
+    "life": "设置体力状态。",
+    "life00": "＞体力恢复至最大值。",
+    "life01": "＞体力恢复至 75%。",
+    "life02": "＞体力恢复至 50%。",
+    "life03": "＞体力恢复至 25%。",
+    "life04": "＞体力不会恢复。",
+    "magiccircuit": "设置魔术回路的状态。",
+    "magiccircuit00": "＞普通状态。",
+    "magiccircuit01": "＞魔术回路蓄满。",
+    "magiccircuit02": "＞魔术回路蓄至接近满值。",
+    "magiccircuit03": "＞魔术回路保持满值。",
+    "guardgauge": "设置防御槽的最大值。",
+    "guardquality": "设置防御强度。",
+    "default": "恢复全部默认设置。",
+    "attackdisplay": "设置攻击数据的显示方式。",
+    "attackdisplay00": "＞不显示。",
+    "attackdisplay01": "＞显示连击数与伤害。",
+    "attackdisplay02": "＞显示命中的攻击数据。",
+    "inputdisplay": "设置是否显示输入。",
+    "inputdisplay00": "＞不显示。",
+    "inputdisplay01": "＞显示。",
+    "inputdisplay02": "＞显示。",
+    "statusdisplay": "设置是否显示状态信息。",
+    "statusdisplay00": "＞不显示。",
+    "statusdisplay01": "＞显示。",
+    "commandlist": "查看角色出招表。",
+    "keyconfig": "设置手柄按键。",
+    "viewscreen": "查看游戏画面。",
+    "charaselect": "返回角色选择画面。",
+    "exit": "返回标题画面。",
+    "e_status": "设置对手的动作状态。",
+    "e_status00": "＞站立。",
+    "e_status01": "＞跳跃。",
+    "e_status02": "＞蹲下。",
+    "e_status03": "＞由电脑操控。",
+    "e_status04": "＞使用手柄操控。",
+    "e_status05": "＞播放已录制的假人动作。",
+    "e_action": "设置对手的动作。",
+    "e_action00": "＞不行动。",
+    "e_defence": "设置对手的防御方式。",
+    "e_defence00": "＞不防御。",
+    "e_defence01": "＞防御所有攻击。",
+    "e_defence02": "＞以设定的动作状态防御。",
+    "e_defence03": "＞对所有攻击使用盾防。",
+    "e_defence04": "＞以设定的动作状态对所有攻击使用盾防。",
+    "e_defence05": "＞对所有攻击执行回避。",
+    "e_defencetype": "设置对手的防御时机。",
+    "e_defencetype00": "＞普通状态。",
+    "e_defencetype01": "＞在连招结束后执行设定的防御动作。",
+    "e_defencetype02": "＞随机执行设定的防御动作。",
+    "airrecover": "设置对手的空中受身方式。",
+    "downrecover": "设置对手的倒地受身方式。",
+    "throwrecover": "设置对手的拆投方式。",
+    "throwrecover00": "＞普通状态。",
+    "throwrecover01": "＞立即拆投。",
+    "throwrecover02": "＞延迟拆投。",
+    "throwrecover03": "＞在随机时机拆投。",
+    "throwrecover04": "＞随机选择是否拆投。",
+    "throwrecover05": "＞随机选择是否延迟拆投。",
+    "throwrecover06": "＞随机选择是否拆投，拆投时机也随机。",
+    "reducedamage": "设置对手的减伤输入时机。",
+    "reducedamage00": "＞普通状态。",
+    "reducedamage01": "＞每次受击时都输入减伤指令。",
+    "reducedamage02": "＞随机输入减伤指令。",
+    "counterhit": "设置破招命中的状态。",
+    "counterhit00": "＞普通状态。",
+    "counterhit01": "＞攻击总是造成弱破招。",
+    "counterhit02": "＞攻击总是造成强破招。",
+    "counterhit03": "＞攻击随机造成破招。",
+    "counterhit04": "＞攻击随机造成弱破招。",
+    "counterhit05": "＞攻击随机造成强破招。",
+    "criticalhit": "设置是否触发致命一击。",
+    "criticalhit00": "＞触发致命一击。",
+    "criticalhit01": "＞不触发致命一击。",
+    "e_default": "恢复对手的全部默认设置。",
+    "dummyrecord": "录制训练假人的动作。",
+    "guardgauge00": "＞设为 100%。",
+    "guardgauge01": "＞设为 75%。",
+    "guardgauge02": "＞设为 50%。",
+    "guardgauge03": "＞设为 25%。",
+    "guardgauge04": "＞设为 0%。",
+    "guardquality00": "＞设为 100%。",
+    "guardquality01": "＞设为 75%。",
+    "guardquality02": "＞设为 50%。",
+    "guardquality03": "＞设为 25%。",
+    "guardquality04": "＞设为 0%。",
+    "e_action01": "＞执行 A 键动作。",
+    "e_action05": "＞用 A 键动作反击。",
+    "e_action02": "＞执行 B 键动作。",
+    "e_action06": "＞用 B 键动作反击。",
+    "e_action03": "＞执行 C 键动作。",
+    "e_action07": "＞用 C 键动作反击。",
+    "e_action04": "＞执行 D 键动作。",
+    "e_action08": "＞用 D 键动作反击。",
+    "airrecover00": "＞原地受身。",
+    "airrecover01": "＞向后受身。",
+    "airrecover02": "＞向前受身。",
+    "airrecover03": "＞受身方向随机。",
+    "airrecover04": "＞受身方向和时机均随机。",
+    "airrecover05": "＞不在空中受身。",
+    "downrecover00": "＞原地受身。",
+    "downrecover01": "＞向后受身。",
+    "downrecover02": "＞向前受身。",
+    "downrecover03": "＞受身方向随机。",
+    "downrecover04": "＞受身方向和时机均随机。",
+    "downrecover05": "＞倒地时不受身。"
+  },
+  "select_style_zh": [
+    [
+      [
+        276,
+        66,
+        382,
+        87
+      ],
+      "满月模式"
+    ],
+    [
+      [
+        385,
+        66,
+        512,
+        87
+      ],
+      "新月模式"
+    ],
+    [
+      [
+        276,
+        98,
+        382,
+        119
+      ],
+      "半月模式"
+    ],
+    [
+      [
+        385,
+        98,
+        512,
+        119
+      ],
+      "蚀月模式"
+    ]
+  ],
+  "style_descriptions_zh": [
+    [
+      "重视连段的",
+      "速度型",
+      "盾防持续时间较长",
+      "可回避，可用反转节拍"
+    ],
+    [
+      "重视单次攻击的",
+      "力量型",
+      "长按A+B+C蓄积魔力",
+      "可用盾防反击"
+    ],
+    [
+      "操作更简单的",
+      "均衡型",
+      "自动解放，可用反转节拍",
+      "可用自动回路爆发"
+    ]
+  ],
+  "boss_description_zh": [
+    "头目风格",
+    "可回避，盾防可持续",
+    "可用反转节拍",
+    "魔术回路自动恢复"
+  ]
+}

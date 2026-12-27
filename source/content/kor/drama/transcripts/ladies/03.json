@@ -1,0 +1,166 @@
+{
+  "cues": [
+    {
+      "start_ms": 9090,
+      "end_ms": 16150,
+      "speaker": "ries",
+      "kor": "맨홀로 내려오긴 했는데, 여긴 하수구인가? 그것치고는 깨끗하지만."
+    },
+    {
+      "start_ms": 16230,
+      "end_ms": 22140,
+      "speaker": "sion",
+      "kor": "여기서부터 잠시 어둠 속을 걷게 됩니다만, 다들 불빛 없어도 괜찮으시죠?"
+    },
+    {
+      "start_ms": 22220,
+      "end_ms": 27030,
+      "speaker": "arc",
+      "kor": "아, 여기구나. 그렇군."
+    },
+    {
+      "start_ms": 27140,
+      "end_ms": 32115,
+      "speaker": "satsuki",
+      "kor": "우와, 마을 지하에 이런 터널이 있었구나!"
+    },
+    {
+      "start_ms": 32195,
+      "end_ms": 41050,
+      "speaker": "sion",
+      "kor": "시가지 조사 중에 발견했습니다. 겉보기엔 평범한 하수도 터널이지만, 사용된 기록은 없고"
+    },
+    {
+      "start_ms": 41130,
+      "end_ms": 42630,
+      "speaker": "sion",
+      "kor": "공식 지도에도 실려 있지 않습니다."
+    },
+    {
+      "start_ms": 43030,
+      "end_ms": 44625,
+      "speaker": "arc",
+      "kor": "그렇겠지."
+    },
+    {
+      "start_ms": 44705,
+      "end_ms": 49305,
+      "speaker": "sion",
+      "kor": "애초에 하수 터널로서는 극도로 부자연스러운 설계예요."
+    },
+    {
+      "start_ms": 49395,
+      "end_ms": 50980,
+      "speaker": "ries",
+      "kor": "무슨 뜻이지?"
+    },
+    {
+      "start_ms": 51060,
+      "end_ms": 57095,
+      "speaker": "sion",
+      "kor": "여러 이유가 있지만, 보통 하수도는 입구가 많고 출구는 한 곳입니다."
+    },
+    {
+      "start_ms": 57175,
+      "end_ms": 61675,
+      "speaker": "sion",
+      "kor": "하지만 이 터널은 입구가\n한 곳이고 출구가 여럿이죠."
+    },
+    {
+      "start_ms": 61755,
+      "end_ms": 65745,
+      "speaker": "arc",
+      "kor": "게다가 봐, 하수도치곤 묘하게 뽀송뽀송하잖아."
+    },
+    {
+      "start_ms": 65825,
+      "end_ms": 67710,
+      "speaker": "arc",
+      "kor": "물도 안 흐르고."
+    },
+    {
+      "start_ms": 67790,
+      "end_ms": 70775,
+      "speaker": "ries",
+      "kor": "게다가 방음 처리까지 되어 있어."
+    },
+    {
+      "start_ms": 71225,
+      "end_ms": 73615,
+      "speaker": "ries",
+      "kor": "알기 쉬운 비밀 통로인가."
+    },
+    {
+      "start_ms": 74945,
+      "end_ms": 77390,
+      "speaker": "ries",
+      "kor": "전쟁 중에 만든 골동품인가?"
+    },
+    {
+      "start_ms": 77470,
+      "end_ms": 79630,
+      "speaker": "arc",
+      "kor": "골동품이라..."
+    },
+    {
+      "start_ms": 79710,
+      "end_ms": 84615,
+      "speaker": "arc",
+      "kor": "아니, 옛날 거로 끝나면 그보다 좋을 순 없지. 응."
+    },
+    {
+      "start_ms": 87460,
+      "end_ms": 91575,
+      "speaker": "sion",
+      "kor": "부디 제가 가는 길에서 떨어지지 않도록 해 주세요."
+    },
+    {
+      "start_ms": 92015,
+      "end_ms": 94670,
+      "speaker": "sion",
+      "kor": "샛길로 빠지면 무수한 함정이 있습니다."
+    },
+    {
+      "start_ms": 94750,
+      "end_ms": 96600,
+      "speaker": "satsuki",
+      "kor": "왠지 으스스하네..."
+    },
+    {
+      "start_ms": 97290,
+      "end_ms": 98420,
+      "speaker": "arc",
+      "kor": "그래?"
+    },
+    {
+      "start_ms": 98500,
+      "end_ms": 102645,
+      "speaker": "arc",
+      "kor": "좋든 싫든, 기습하기엔 최적의 장소야."
+    },
+    {
+      "start_ms": 102725,
+      "end_ms": 105390,
+      "speaker": "arc",
+      "kor": "이제 슬슬 삿칭도 익숙해져야지~."
+    },
+    {
+      "start_ms": 105525,
+      "end_ms": 107480,
+      "speaker": "arc",
+      "kor": "이런 곳에!"
+    },
+    {
+      "start_ms": 107560,
+      "end_ms": 110090,
+      "speaker": "satsuki",
+      "kor": "아, 아하하하..."
+    },
+    {
+      "start_ms": 110550,
+      "end_ms": 115760,
+      "speaker": "satsuki",
+      "kor": "으으... 그렇게 의욕 넘치는\n흡혈귀 라이프는 싫어~!"
+    }
+  ]
+}

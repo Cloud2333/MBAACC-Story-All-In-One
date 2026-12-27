@@ -1,4 +1,4 @@
-"""Build or validate the Drama CD package from the original tracks and bilingual cue files."""
+"""Build or validate Drama CD and Radio with shared clocks and localized subtitles."""
 
 from argparse import ArgumentParser
 from bisect import bisect_right
@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 from shutil import copyfile
@@ -13,13 +14,25 @@ import struct
 import sys
 import textwrap
 
+sys.dont_write_bytecode = True
+
 from fontTools.ttLib import TTFont
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import soundfile as sf
 
-from transcribe_drama import ALBUMS, sources
 from audio_loudness import MBAACC_BGM_STEREO_LUFS, calibrate_to_vorbis
+
+ALBUMS = {
+    "pyramid": ("ドラマCD 路地裏ピラミッドナイト", 10),
+    "ladies": ("Drama CD -Ladies in the water-", 9),
+}
+
+
+def sources(root):
+    for album, (folder, count) in ALBUMS.items():
+        for number in range(1, count + 1):
+            yield f"{album}/{number:02d}", root / folder / f"{number:02d}.mp3"
 
 MOD = Path(__file__).resolve().parents[2]
 AUTHOR = MOD / "source/drama"
@@ -30,7 +43,7 @@ KEY = re.compile(r"[a-zA-Z0-9_-]+")
 MAX_CAPTION = 100
 
 sys.path.insert(0, str(MOD / "source/patch"))
-from asset_io import digest, read_json as read
+from asset_io import digest, read_json as read, read_unique_json
 from filepac import FilePac
 from build_v2_release import GAME as STOCK
 from drama_menu import drama_catalog, drama_menu_items as base_drama_menu_items, RADIO_EPISODES, RADIO_DESCRIPTION
@@ -213,8 +226,13 @@ def ed_lines(text, columns, char_width=None):
     return "\n".join(lines)
 
 
-def ed_layout(cues, scenes=(), *, compact=False, char_width=None):
-    """Assign stable slots to a group before any of its lines starts to reveal."""
+def ed_layout(cues, scenes=(), *, compact=False, char_width=None, english_limits=None):
+    """Assign stable slots before revealing text, testing each lane with its actual font."""
+    def fit(text, columns):
+        if english_limits:
+            return wrap_english(text, english_limits[columns - 1], char_width)
+        return ed_lines(text, columns, char_width)
+
     scene_starts = sorted(scene["start_ms"] for scene in scenes)
 
     def same_scene(a, b):
@@ -256,12 +274,12 @@ def ed_layout(cues, scenes=(), *, compact=False, char_width=None):
             last = previous.get(row["name"])
             if (columns == 1 and last and last["slot"] and row["zh"] and last["portrait"]
                     and same_scene(last, row)):
-                narrow = ed_lines(row["zh"], last["columns"], char_width)
+                narrow = fit(row["zh"], last["columns"])
                 if narrow is not None:
                     row.update(slot=last["slot"], columns=last["columns"], zh=narrow)
                     continue
             row["columns"] = columns
-            lines = ed_lines(row["zh"], columns, char_width)
+            lines = fit(row["zh"], columns)
             if lines is None and compact and columns == 3:
                 wfn = char_width or width
                 parts = [part for line in row["zh"].split("\n")
@@ -321,7 +339,8 @@ def ed_font(output, pack, letters):
     write(output / "ui/ed_font.json", letters)
 
 
-def build(author, game, output, audio, source=Path("G:/Downloads")):
+def build(author, game, output, audio, source=None):
+    source = source or Path(os.environ.get("MBAACC_SOURCE_DIR", "."))
     output.mkdir(parents=True, exist_ok=True)
     spec = read(author / "library.json")
     stock = FilePac(game / "0007.p")
@@ -553,11 +572,15 @@ def verify(package):
 V2_ROOT = MOD / ".build/work/drama_v2"
 RADIO_CACHE = V2_ROOT.parent / "drama_radio"
 LEGACY = MOD / "extra/drama"
+ART = V2_ROOT.parent / "i18n_5lang_art/drama"
+ART_PACE = {"kor": "normal", "rus": "fast"}
 # Cue key, catalog suffix, ED face.
 LOCALES = {
     "jpn": ("ja", "_jp", "YuGothB.ttc"),
     "eng": ("en", "_en", "segoeuib.ttf"),
     "zh": ("zh", "", "msyh.ttc"),
+    "kor": ("kor", "", None),
+    "rus": ("rus", "", None),
 }
 UI = {
     "jpn": dict(pause="一時停止", resume="続ける", return_title="メインメニューへ戻る",
@@ -676,14 +699,19 @@ def stock_ed_fonts(game):
 
 
 EN_NAMES = re.compile(
-    r"\b(?:Dead Apostles?|True Ancestors?|Back Alley|Burial Agency|Atlas Institute|"
+    r"\b(?:Dead Apostles?|True Ancestors?|Back Alley|Burial Agency|Atlas (?:Academy|Institute)|"
     r"Dust of Osiris|Seventh Holy Scripture|Mystic Eyes|Reality Marbles?|Great Cats (?:Village|Room)|"
     r"Amber Ground|Doctor Amber|Melty Blood)\b", re.IGNORECASE)
 
 
 def wrap_english(original, limit, char_width):
     # Preserve names as single tokens. Prefer fewer lines, then minimize squared slack.
-    words = EN_NAMES.sub(lambda m: m[0].replace(" ", "\xa0"), original).split(" ")
+    # Break only at whitespace. A narrow lane can split a multiword
+    # proper name when necessary, but never a contraction or compound.
+    original = " ".join(original.split())
+    def protect(m):
+        return m[0].replace(" ", "\xa0") if sum(map(char_width, m[0])) <= limit else m[0]
+    words = EN_NAMES.sub(protect, original).split(" ")
     words = [word.replace("\xa0", " ") for word in words]
     widths = [sum(map(char_width, word)) for word in words]
     space = char_width(" ")
@@ -698,6 +726,13 @@ def wrap_english(original, limit, char_width):
                 if slack < 0:
                     break
                 score = cost + slack ** 2
+                if end < len(words):
+                    if words[end - 1].lower() in {"a", "an", "the", "in", "to", "of", "for", "my", "your"}:
+                        score += limit ** 2 // 12
+                    if words[end - 1].endswith((".", "!", "?", ",")):
+                        score -= limit ** 2 // 40
+                elif start and end == start + 1:
+                    score += limit ** 2
                 if end not in following or score < following[end][0]:
                     following[end] = score, lines + [" ".join(words[start:end])]
         if len(words) in following:
@@ -706,24 +741,29 @@ def wrap_english(original, limit, char_width):
     return None
 
 
-def layout_v2(rows, scenes=(), *, locale="zh", char_width=None):
+def layout_v2(rows, scenes=(), *, locale="zh", char_width=None, video=False):
     wfn = char_width or width
     for row in rows:
         row["original"] = row["zh"]
-    ed_layout(rows, scenes, compact=True, char_width=(wfn if locale == "jpn" else None))
+    # Match captionX in drama_player.h. Leave room for a 24 px cursor
+    # and at least 6 px between it and the next lane (or canvas edge).
+    require(locale in LOCALES, locale)
+    latin_pace = locale in ("eng", "rus")
+    limits = ((764, 364) if video else (568, 280, 180)) if latin_pace else ((480, 240, 180) if locale == "kor" else None)
+    ed_layout(rows, scenes, compact=not limits, char_width=wfn if locale != "zh" else None,
+              english_limits=limits)
     for row in rows:
         text = row.pop("zh")  # legacy layout's internal display slot
         # Prefer complete words over the legacy punctuation-first breaks.
         original = row.pop("original")
-        limit_px = (480, 240, 180)[row["columns"] - 1]
-        if original.isascii() and "\n" not in original:
-            if locale == "eng" and char_width is not None:
-                text = wrap_english(original, limit_px, wfn) or text
-            else:
-                wrapped = textwrap.wrap(original, (48, 24, 18)[row["columns"] - 1],
-                                        break_long_words=False, break_on_hyphens=False)
-                if len(wrapped) <= 3 and all(len(s) * 10 <= limit_px for s in wrapped):
-                    text = "\n".join(wrapped)
+        limit_px = (limits or (480, 240, 180))[row["columns"] - 1]
+        if not limits and original.isascii() and "\n" not in original:
+            wrapped = textwrap.wrap(original, (48, 24, 18)[row["columns"] - 1],
+                                    break_long_words=False, break_on_hyphens=False)
+            if len(wrapped) <= 3 and all(len(s) * 10 <= limit_px for s in wrapped):
+                text = "\n".join(wrapped)
+        if limits:
+            require(text.split() == original.split() and text.count("\n") < 3, row)
         require(re.sub(r"\s", "", text) == re.sub(r"\s", "", original), row)
         compact = row.get("compact", False)
         for line in text.split("\n"):
@@ -733,14 +773,14 @@ def layout_v2(rows, scenes=(), *, locale="zh", char_width=None):
         require(len(text) <= MAX_CAPTION and row["columns"] <= 3, row)
         start_tick = row["start_ms"] * 60 // 1000
         end_tick = (row["end_ms"] - 1) * 60 // 1000 + 1
-        if locale == "eng":
+        if latin_pace:
             # Smooth 1-character-at-a-time proportional reveal (2 chars / 3 frames, max 1 char/frame).
             steps = (end_tick * 2) // 3 - (start_tick * 2) // 3
-            require(len(text) <= steps, f"Insufficient EN reveal time ({len(text)} > {steps}): {row}")
-        elif locale == "jpn":
+            require(len(text) <= steps, f"Insufficient {locale} reveal time ({len(text)} > {steps}): {row}")
+        elif locale in ("jpn", "kor"):
             # Native MBAA.exe 1-character per 3-frame reveal (no 2-char ASCII batch jumps).
             steps = end_tick // 3 - start_tick // 3
-            require(len(text) <= steps, f"Insufficient JP reveal time ({len(text)} > {steps}): {row}")
+            require(len(text) <= steps, f"Insufficient {locale} reveal time ({len(text)} > {steps}): {row}")
         else:
             # Preserve the native 3-tick XM phase for Chinese (and legacy mixed ASCII).
             ticks = end_tick // 3 - start_tick // 3
@@ -755,7 +795,96 @@ def layout_v2(rows, scenes=(), *, locale="zh", char_width=None):
                 raise ValueError(f"Insufficient reveal time: {row}")
 
 
-def compile_v2(author, game, stock_fonts=None):
+def localized_art(locales):
+    require(locales and set(locales) <= LOCALES.keys() and len(set(locales)) == len(locales), locales)
+    requested = ART_PACE.keys() & set(locales)
+    if not requested:
+        return {}
+    manifest = read(ART / "manifest.json")
+    require(manifest["version"] == 1, "Drama art manifest version")
+    result = {}
+    for locale in requested:
+        info = manifest["languages"][locale]
+        status = info["translations"]
+        require(status["complete"] and not status["issues"] and not status["missing"],
+                f"Incomplete {locale} art. Run python -B tools/builders/i18n_art/art_drama_5lang.py")
+        prefix = f"{locale}/drama/"
+        files = {k.removeprefix(prefix): v for k, v in manifest["files"].items() if k.startswith(prefix)}
+        plates = info["nameplates"]
+        require(len(plates) == 12 and files.keys() == {
+            "ui/ed_font.png", "ui/ed_font.json", *(f"nameplates/{role}.png" for role in plates)
+        }, (locale, "art inventory"))
+        path = ART / prefix / "ui/ed_font.json"
+        require(digest(path) == files["ui/ed_font.json"], path)
+        font = read(path)
+        letters = font["glyphs"]
+        require(font["pace"] == ART_PACE[locale] and len(set(letters)) == len(letters) == len(font["widths"])
+                and len(letters) == info["atlas"]["glyphs"] and all(
+                    type(w) is int and 1 <= w <= 20 for w in [*font["widths"], font["space"]]),
+                (locale, "ED advances"))
+        result[locale] = dict(files=files, font=font, plates=plates, sources=status["files"])
+    return result
+
+
+def ordered_comments(notes):
+    comments = list(notes["comments"])
+    if "sign" in notes:
+        # Keep the fixed caption just below the board, clear of Sion.
+        comments.append(dict(notes["sign"], fixed=True, y=260))
+    return sorted(comments, key=lambda note: note["start_ms"])
+
+
+def attach_translation(locale, spec, tracks, art):
+    """Bind only translated text to the validated master clocks, including the fixed radio sign."""
+    root = MOD / "source/content" / locale / "drama"
+    hashes = {}
+
+    def source(relative):
+        path = root / relative
+        data = read_unique_json(path, encoding="utf-8-sig", hashes=hashes)
+        require(hashes[path] == art["sources"].get(relative),
+                f"Stale {locale} art for {relative}. Run python -B tools/builders/i18n_art/art_drama_5lang.py")
+        if isinstance(data, dict):
+            require(data.get("locale", locale) == locale, path)
+        return data
+
+    catalog = source("library.json")
+    require(catalog["locale"] == locale and catalog["speakers"].keys() == spec["speakers"].keys()
+            == art["plates"].keys(), (locale, "speakers"))
+    for role, row in catalog["speakers"].items():
+        require(row["name"] and row["name"] == art["plates"][role]["name"], (locale, role))
+    require(all(catalog["ui"][key] for key in (*UI["eng"], "disc_hint", "radio_hint")), (locale, "player UI"))
+    for section in ("albums", "videos"):
+        require([x["id"] for x in catalog[section]] == [x["id"] for x in spec[section]], (locale, section))
+    for album in catalog["albums"]:
+        expected = [f"{i+1:02}" for i in range(ALBUMS[album["id"]][1])]
+        require([c["id"] for c in album["chapters"]] == expected, (locale, album["id"]))
+
+    def bind(master, translated, keys, name):
+        require(len(master) == len(translated), (locale, name, "row count"))
+        for i, (row, local) in enumerate(zip(master, translated, strict=True)):
+            require(all(row[k] == local[k] for k in keys), (locale, name, i, "clock or speaker"))
+            row[locale] = local[locale]
+
+    for key, track in tracks.items():
+        radio = key in drama_radio.RECORDINGS
+        path = ("" if radio else "transcripts/") + key + ".json"
+        document = source(path)
+        if isinstance(document, dict):
+            require(document.get("id", key) == key, (locale, path))
+            document = document["cues"]
+        bind(track["cues"], document, ("start_ms", "end_ms", "speaker"), path)
+        if radio:
+            path = key + ".comments.json"
+            comments = ordered_comments(source(path))
+            bind(track["comments"], comments, ("start_ms", "end_ms", "y"), path)
+    require(len(hashes) == len(art["sources"]) == 24, (locale, "translation inventory"))
+    return catalog
+
+
+def compile_v2(author, game, stock_fonts=None, locales=LOCALES, art=None):
+    if art is None:
+        art = localized_art(locales)
     spec = read(author / "library.json")
     speakers = spec["speakers"]
     native = stage_assets(game)
@@ -786,15 +915,10 @@ def compile_v2(author, game, stock_fonts=None):
         require(stop == (meta["duration_ms"], 774410)[i], key)
         if "play_until_ms" in notes:
             meta["play_until_ms"] = stop
-        comments = list(notes["comments"])
-        if "sign" in notes:
-            # The longer translations extend past the left gutter on the HD
-            # frame. Put the fixed caption just below the board, clear of Sion.
-            comments.append(dict(notes["sign"], fixed=True, y=260))
+        comments = ordered_comments(notes)
         require(len(comments) == (10, 26)[i] and ("sign" in notes) == (i == 0), key)
         tracks[key] = dict(duration_ms=stop, scenes=[dict(start_ms=0, background="video")],
-                           cues=read(author / (key + ".json")),
-                           comments=sorted(comments, key=lambda n: n["start_ms"]))
+                           cues=read(author / (key + ".json")), comments=comments)
     common, localized = {}, {}
     for key, data in tracks.items():
         video = key in radio
@@ -813,16 +937,24 @@ def compile_v2(author, game, stock_fonts=None):
                 require(0 <= note["start_ms"] < note["end_ms"] <= clock["duration_ms"] and
                         0 <= note["y"] <= 270, note)
                 clock["comments"].append({k: note[k] for k in ("start_ms", "end_ms", "y", "fixed") if k in note})
-    en_widths, _, jp_glyph = stock_fonts or stock_ed_fonts(game)
+    if {"jpn", "eng"}.intersection(locales):
+        en_widths, _, jp_glyph = stock_fonts or stock_ed_fonts(game)
 
     def locale_width(locale):
+        if locale in art:
+            font = art[locale]["font"]
+            advances = dict(zip(font["glyphs"], font["widths"], strict=True))
+            advances[" "] = font["space"]
+            return advances.__getitem__
         if locale == "eng":
             return lambda ch: en_widths[ch]
         if locale == "jpn":
             return lambda ch: jp_glyph(ch)[0]
         return width
 
-    for locale, (field, suffix, _) in LOCALES.items():
+    for locale in locales:
+        field, suffix, _ = LOCALES[locale]
+        catalog = attach_translation(locale, spec, tracks, art[locale]) if locale in art else spec
         wfn = locale_width(locale)
         def select(row):
             value = row["text"] if field == "zh" and field not in row else row[field]
@@ -830,32 +962,36 @@ def compile_v2(author, game, stock_fonts=None):
                     not re.search(r"[\x00-\x09\x0b-\x1f\ufffd]", value), row)
             return value
 
-        ui = UI[locale]
-        names = {k: {"name": v["name" + suffix]} for k, v in speakers.items()}
+        ui = catalog["ui"] if locale in art else UI[locale]
+        descriptions = locale == "zh" or locale in art
+        names = {k: {"name": v["name" + suffix]} for k, v in catalog["speakers"].items()}
         library = dict(version=3, locale=locale, speakers=names, ui=ui, albums=[], videos=[])
         labels, hints = {"STORY_DRAMA": ui["menu"]}, {"MENU_DRAMA": ui["select"]}
-        for album in spec["albums"]:
+        for album, base in zip(catalog["albums"], spec["albums"], strict=True):
             aid = album["id"]
             page = "DRAMA_" + aid.upper()
             title = labels[page] = album["title" + suffix]
-            disc_hint = EN_DISC_HINT if locale == "eng" else JP_DISC_HINT
-            hints[page] = album["description"] if locale == "zh" else title + r"\n" + disc_hint
-            entry = dict(id=aid, title=title, cover=album["cover"], chapters=[])
+            if descriptions:
+                hints[page] = album["description"]
+            else:
+                hints[page] = title + r"\n" + (EN_DISC_HINT if locale == "eng" else JP_DISC_HINT)
+            entry = dict(id=aid, title=title, cover=base["cover"], chapters=[])
             for i, chapter in enumerate(album["chapters"], 1):
                 key, action = f"{aid}/{i:02}", f"{page}_{i:02}"
                 title = chapter["title" + suffix]
                 entry["chapters"].append(dict(id=f"{i:02}", title=title, duration_ms=common[key]["duration_ms"]))
                 labels[action] = ui["chapter"].format(i) + " " + title
-                hints[action] = (chapter["description"] if locale == "zh" else title) + r"\n" + ui["playback"]
+                caption = chapter["description"] if descriptions else title
+                hints[action] = caption + r"\n" + ui["playback"]
             library["albums"].append(entry)
         labels["DRAMA_RADIO"] = ui["radio"]
-        radio_hint = EN_RADIO_HINT if locale == "eng" else JP_RADIO_HINT
+        radio_hint = ui.get("radio_hint", EN_RADIO_HINT if locale == "eng" else JP_RADIO_HINT)
         hints["DRAMA_RADIO"] = RADIO_DESCRIPTION if locale == "zh" else ui["radio"] + r"\n" + radio_hint
-        for video in spec["videos"]:
+        for video in catalog["videos"]:
             key = video["id"]
             action = "DRAMA_" + key.upper().replace("/", "_")
             title = labels[action] = video["title" + suffix]
-            hints[action] = title + r"\n" + ui["playback"]
+            hints[action] = (video.get("description", title) if locale in art else title) + r"\n" + ui["playback"]
             library["videos"].append(dict(id=key, title=title, duration_ms=common[key]["duration_ms"]))
         require(set(labels) - {"STORY_DRAMA"} == set(base_drama_menu_items(spec["albums"])[0]), locale)
         files = localized[locale] = {"library.json": library, "drama_menu.json": dict(labels=labels, hints=hints)}
@@ -863,7 +999,7 @@ def compile_v2(author, game, stock_fonts=None):
             clock = common[key]
             rows = [dict(cue, name=cue["nameplate"], zh=select(row))
                     for cue, row in zip(clock["cues"], data["cues"])]
-            layout_v2(rows, clock["scenes"], locale=locale, char_width=wfn)
+            layout_v2(rows, clock["scenes"], locale=locale, char_width=wfn, video=key in radio)
             chapter = dict(locale=locale, id=key, cues=[
                 {k: row[k] for k in ("text", "slot", "columns", "ascii_batch", "compact") if k in row}
                 for row in rows])
@@ -1001,9 +1137,10 @@ def verify_audio(item):
     return peak
 
 
-def package_v2(root, author, game, radio_dir, verify_only):
-    stock_fonts = stock_ed_fonts(game)
-    spec, audio, clocks, languages = compile_v2(author, game, stock_fonts)
+def package_v2(root, author, game, radio_dir, verify_only, locales=LOCALES):
+    art = localized_art(locales)
+    stock_fonts = stock_ed_fonts(game) if {"jpn", "eng"}.intersection(locales) else None
+    spec, audio, clocks, languages = compile_v2(author, game, stock_fonts, locales, art)
     expected = set()
     common = root / "common/drama"
     legacy = read(LEGACY / "manifest.json")
@@ -1018,8 +1155,8 @@ def package_v2(root, author, game, radio_dir, verify_only):
             write(path, data)
         require(read(path) == data, path)
 
-    def media(src, relative, sha):
-        path = common / relative
+    def media(src, relative, sha, dest=common):
+        path = dest / relative
         include(path)
         if not verify_only:
             require(digest(src) == sha, src)
@@ -1046,41 +1183,54 @@ def package_v2(root, author, game, radio_dir, verify_only):
         relative = f"chapters/{key}.ogg"
         media(src / (key + ".ogg"), relative, meta["sha256"])
         decodes.append((common / relative, meta))
-    stock = FilePac(game / "0007.p")
-    localized = FilePac(MOD / read(MOD / "coverage.json")["pack_directory"] / "0007.p")
+    stock = FilePac(game / "0007.p") if {"jpn", "eng"} & languages.keys() else None
+    localized = None
+    if "zh" in languages:
+        localized = FilePac(MOD / read(MOD / "coverage.json")["pack_directory"] / "0007.p")
     for locale, files in languages.items():
         dest = root / locale / "drama"
         for name, data in files.items():
             document(dest / name, data)
         letters = alphabet(files)
-        expected_font = font_meta_v2(locale, letters, stock_fonts)
-        if not verify_only:
-            render_v2(dest, locale, files, stock_fonts, letters=letters, metadata=expected_font)
+        if locale in art:
+            expected_font = art[locale]["font"]
+            require(set(letters) <= set(expected_font["glyphs"]), (locale, "unmapped caption glyph"))
+            # The reviewed atlas also includes the full test alphabet. Keep its indices intact.
+            letters = expected_font["glyphs"]
+            for name, sha in art[locale]["files"].items():
+                media(ART / locale / "drama" / name, name, sha, dest)
+        else:
+            expected_font = font_meta_v2(locale, letters, stock_fonts)
+            if not verify_only:
+                render_v2(dest, locale, files, stock_fonts, letters=letters, metadata=expected_font)
         include(dest / "ui/ed_font.json")
         require(read(dest / "ui/ed_font.json") == expected_font, locale)
         widths_list = expected_font["widths"] if isinstance(expected_font, dict) else [width(ch) for ch in letters]
         include(dest / "ui/ed_font.png")
         with Image.open(dest / "ui/ed_font.png") as sheet:
-            require(sheet.size == (640, (len(letters) + 31) // 32 * 24), locale)
+            require(sheet.mode == "RGBA" and sheet.size == (640, (len(letters) + 31) // 32 * 24), locale)
             alpha = np.asarray(sheet.getchannel("A"))
             for i, (ch, w) in enumerate(zip(letters, widths_list)):
                 x, y = i % 32 * 20, i // 32 * 24
                 cell = alpha[y:y+24, x:x+20]
                 require(cell.any() and not cell[:, w:].any(), (locale, ch, w))
-        pack = localized if locale == "zh" else stock
-        for role, reference in nameplates_v2(spec, locale, pack, legacy):
+        if locale in art:
+            plates = ((role, None) for role in spec["speakers"])
+        else:
+            plates = nameplates_v2(spec, locale, localized if locale == "zh" else stock, legacy)
+        for role, reference in plates:
             path = dest / "nameplates" / (role + ".png")
             include(path)
-            if not verify_only:
+            if not verify_only and reference is not None:
                 reference.save(path)
             with Image.open(path) as image:
                 require(image.size == (128, 32) and image.mode == "RGBA" and
-                        image.tobytes() == reference.tobytes(), path)
+                        (reference is None or image.tobytes() == reference.tobytes()), path)
                 # Stock DXT5 can have alpha 1-2 in the first row.
                 bounds = image.getchannel("A").point(lambda a: a if a > 2 else 0).getbbox()
                 require(bounds and bounds[1] > 0 and bounds[3] < 32, path)
         print(f"{locale}: {len(clocks)} tracks, {len(letters)} glyphs, 0 missing", flush=True)
-    actual = {p.relative_to(root).as_posix() for layer in ("common", *LOCALES)
+    actual = {p.relative_to(root).as_posix() for layer in ("common", *languages)
               for p in (root / layer).rglob("*") if p.is_file()}
     require(expected == actual, expected ^ actual)
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -1096,14 +1246,15 @@ def package_v2(root, author, game, radio_dir, verify_only):
           f"{sum(len(c['cues']) for c in clocks.values())} cues per language")
 
 
-def review_v2(root):
-    """Assemble fresh D3D9 captures after running check_drama_native.exe."""
-    sheet = Image.new("RGB", (1944, 1096), "#101727")
-    radio = Image.new("RGB", (1920, 1080))
-    plates = Image.new("RGB", (1664, 508), "#465572")
+def review_v2(root, locales=LOCALES):
+    """Assemble review sheets from fresh native D3D9 preview captures."""
+    sheet = Image.new("RGB", (648 * len(locales), 1096), "#101727")
+    radio = Image.new("RGB", (640 * len(locales), 1080))
+    plates = Image.new("RGB", (552 * len(locales) + 8, 508), "#465572")
     title = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 20)
     built = (root / "drama_v2_manifest.json").stat().st_mtime_ns
-    for column, (locale, label) in enumerate(zip(LOCALES, ("Japanese", "English", "Simplified Chinese"))):
+    labels = dict(jpn="Japanese", eng="English", zh="Simplified Chinese", kor="Korean", rus="Russian")
+    for column, locale in enumerate(locales):
         def frame(name):
             path = root / "native_preview" / locale / (name + ".png")
             require(path.stat().st_mtime_ns >= built, f"Rerun native preview: {path}")
@@ -1111,7 +1262,7 @@ def review_v2(root):
                 return src.convert("RGB")
 
         x = column * 648 + 4
-        heading = locale.upper() + "   /   " + label
+        heading = locale.upper() + "   /   " + labels[locale]
         ImageDraw.Draw(sheet).text((x+8, 20), heading, font=title, anchor="lm")
         ImageDraw.Draw(plates).text((column*552+16, 22), heading, font=title, anchor="lm")
         sheet.paste(frame("single"), (x, 44))
@@ -1135,25 +1286,26 @@ def review_v2(root):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path, default=STOCK)
-    parser.add_argument("--source", type=Path, default=Path("G:/Downloads"))
+    parser.add_argument("--source", type=Path, default=Path(os.environ.get("MBAACC_SOURCE_DIR", ".")))
     parser.add_argument("--authoring", type=Path, default=AUTHOR)
     parser.add_argument("--output", type=Path, help="Defaults to extra/drama for verification, .build/drama/package for builds")
     parser.add_argument("--audio-only", action="store_true")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--v2-output", type=Path)
+    parser.add_argument("--locales", nargs="+", choices=LOCALES, help="Build the selected v2 languages")
     parser.add_argument("--v2-verify-only", action="store_true")
     parser.add_argument("--v2-review-only", action="store_true",
                         help="Create contact sheets from the current native_preview captures")
     parser.add_argument("--radio-dir", type=Path)
     args = parser.parse_args()
     if args.v2_review_only:
-        review_v2(args.v2_output or V2_ROOT)
+        review_v2(args.v2_output or V2_ROOT, args.locales or LOCALES)
         return
-    if args.v2_output or args.v2_verify_only:
+    if args.v2_output or args.v2_verify_only or args.locales:
         if args.audio_only or args.verify_only or args.output:
             parser.error("Use v2 flags separately from legacy output/verification flags")
         package_v2(args.v2_output or V2_ROOT, args.authoring, args.game,
-                   args.radio_dir or args.source, args.v2_verify_only)
+                   args.radio_dir or args.source, args.v2_verify_only, args.locales or LOCALES)
         return
     if args.output is None:
         args.output = MOD / "extra/drama" if args.verify_only else CACHE / "package"

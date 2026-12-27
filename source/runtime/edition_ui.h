@@ -9,9 +9,8 @@ namespace edition_ui {
 inline void uiQuad(void* tex, int x, int y, int w, int h,
                    int sx, int sy, int sw, int sh,
                    DWORD color, int layer, BYTE blend = 2) {
-    if (!gameImage) return;
     const int box[] = {x, y, w, h, sx, sy, sw, sh, static_cast<int>(color), 0, layer};
-    i18n::ScopedSpriteState spriteState(gameImage, blend, 1);
+    gameImage[0x1CB62E] = blend;
     drawQuad(tex, box);
 }
 
@@ -27,8 +26,8 @@ inline DWORD argb(float a, BYTE r = 255, BYTE g = 255, BYTE b = 255) {
 }
 
 struct CssBgTextures {
-    bool mbacInit = false;
-    bool reactInit = false;
+    bool mbacAttempted = false;
+    bool reactAttempted = false;
     void* mbacBg00 = nullptr;
     void* mbacBg01 = nullptr;
     void* mbacBg02 = nullptr;
@@ -36,24 +35,33 @@ struct CssBgTextures {
     void* mbacBg04 = nullptr;
     void* mbacSel00 = nullptr;
     void* reactTitleBg = nullptr;
-} g_cssTex;
+};
+inline CssBgTextures g_cssTex;
 
 inline DWORD g_cssTick = 0;
 
+// Retry missing handles once per visit, without reloading successful textures.
+inline void beginCssVisit() noexcept {
+    g_cssTex.mbacAttempted = g_cssTex.reactAttempted = false;
+}
+
 inline void ensureMbacBg() {
-    if (g_cssTex.mbacInit || !gameImage) return;
-    g_cssTex.mbacInit  = true;
-    g_cssTex.mbacBg00  = i18n::nativeTexture(".\\ui_mbac\\c_sel_bg00", 0, 0);
-    g_cssTex.mbacBg01  = i18n::nativeTexture(".\\ui_mbac\\c_sel_bg01", 0, 0);
-    g_cssTex.mbacBg02  = i18n::nativeTexture(".\\ui_mbac\\c_sel_bg02", 0, 0);
-    g_cssTex.mbacBg03  = i18n::nativeTexture(".\\ui_mbac\\c_sel_bg03", 0, 0);
-    g_cssTex.mbacBg04  = i18n::nativeTexture(".\\ui_mbac\\c_sel_bg04", 0, 0);
-    g_cssTex.mbacSel00 = i18n::nativeTexture(".\\ui_mbac\\c_sel00", 0, 0);
+    if (g_cssTex.mbacAttempted || !gameImage) return;
+    g_cssTex.mbacAttempted = true;
+    const auto load = [](void*& texture, const char* path) {
+        if (!texture) texture = i18n::nativeTexture(path, 0, 0);
+    };
+    load(g_cssTex.mbacBg00, ".\\ui_mbac\\c_sel_bg00");
+    load(g_cssTex.mbacBg01, ".\\ui_mbac\\c_sel_bg01");
+    load(g_cssTex.mbacBg02, ".\\ui_mbac\\c_sel_bg02");
+    load(g_cssTex.mbacBg03, ".\\ui_mbac\\c_sel_bg03");
+    load(g_cssTex.mbacBg04, ".\\ui_mbac\\c_sel_bg04");
+    load(g_cssTex.mbacSel00, ".\\ui_mbac\\c_sel00");
 }
 
 inline void ensureReactBg() {
-    if (g_cssTex.reactInit || !gameImage) return;
-    g_cssTex.reactInit    = true;
+    if (g_cssTex.reactTitleBg || g_cssTex.reactAttempted || !gameImage) return;
+    g_cssTex.reactAttempted = true;
     g_cssTex.reactTitleBg = i18n::nativeTexture(".\\ui_react\\title_bg", 0, 0);
 }
 
@@ -110,9 +118,10 @@ inline void __stdcall drawEditionCss() {
     if (!gameImage) return;
     ++g_cssTick;
     float fade = *reinterpret_cast<const float*>(gameImage + 0x3D8CFC);
-    if (!(fade > 0.0f)) fade = 1.0f;
+    if (!(fade >= 0.0f)) fade = 1.0f;
     if (fade > 1.0f) fade = 1.0f;
 
+    i18n::ScopedSpriteState spriteState(gameImage, 2, 1);
     if (g_storyEdition == 1) {
         drawMbacCssBg(fade);
     } else if (g_storyEdition == 2) {

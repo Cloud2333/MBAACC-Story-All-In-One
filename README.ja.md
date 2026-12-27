@@ -2,9 +2,11 @@
 
 # MBAACC Story All-in-One
 
-**Steam版『MELTY BLOOD Actress Again Current Code』向け 全ストーリー統合＆リアルタイム3言語（日本語 / English / 簡体字中国語）対応外付けパッチ**
+### `VER. Your Lie in a Chinese Patch`
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+**Steam版『MELTY BLOOD Actress Again Current Code』向け 全ストーリー統合・リアルタイム5言語（日 / 英 / 簡体字中国語 / 韓国語 / ロシア語）＆追加対戦モード外付けパッチ**
+
+[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Русский](README.ru.md)
 
 </div>
 
@@ -13,45 +15,60 @@
 
 <div align="center">
 
-![MBAACC Story All-in-One — STORY 総合メニュー](docs/images/menu_story_hub.jpg)
+![MBAACC Story All-in-One — メインメニュー＆STORY 総合メニュー](docs/images/menu_story_hub.jpg)
 
 </div>
 
 ---
 
+## 概要
+
+**MBAACC Story All-in-One（`VER. Your Lie in a Chinese Patch`）** は、Steam版『*MELTY BLOOD Actress Again Current Code*（MBAACC）』向けの非破壊型 `dinput8.dll` 拡張パッチです。
+
+元々は中国語化パッチとして始まりましたが、今やフォルダ名（`MBAACC_CN/`）の枠を大きく超えています。Steam 原版の実行ファイルや `.p` アーカイブには一切手を触れず、『MELTY BLOOD』歴代の主要ストーリー——無印ビジュアルノベル、*Re-ACT*、*Act Cadenza Ver.B*、PS2『*Actress Again*』ボスラッシュ、MBAACC 原作アーケード、公式ドラマCD＆『路地裏ラジオ』、そして『路地裏さつき ヒロイン十二宮編』——をすべてゲーム内の「STORY」メニューに集約し、**再起動なしのリアルタイム5言語切替（日本語 / 英語 / 簡体字中国語 / 韓国語 / ロシア語、初回起動デフォルトは日本語）**、ボーダーレスフルスクリーン、および各種追加対戦モードを収録しています。
+
+> **ランタイムフォルダ名について**：既存の導入環境とセーブデータ（`MBAACC_CN/Saves/`）の互換性を維持するため、実行フォルダ名は引き続き `MBAACC_CN/` を使用します。
+
+---
+
 ## スクリーンショット
 
-### オプション画面 — リアルタイム言語切替＆ボーダーレスフルスクリーン（日 / 英）
-![](docs/images/options_trilang.jpg)
+### オプション画面 — リアルタイム5言語切替＆ボーダーレスフルスクリーン（日 / 英 / 中 / 韓 / 露）
+![](docs/images/options_5lang.jpg)
 
-### 各アーケードモード別プレビュー
+### 各アーケードモード
 
-#### MELTY BLOOD Re-ACT アーケード
-![](docs/images/arcade_react.jpg)
+#### Re-ACT / Act Cadenza Ver.B / MBAACC（簡体字中国語 / 韓国語 / ロシア語）
+![](docs/images/arcade_editions.jpg)
 
-#### MELTY BLOOD Act Cadenza Ver.B アーケード
-![](docs/images/arcade_mbac.jpg)
-
-#### Actress Again ボスラッシュ（日 / 英）
+#### Actress Again ボスラッシュ（日 / 英 / 中 / 韓 / 露）
 ![](docs/images/arcade_boss_rush.jpg)
 
 ### ストーリー＆エクストラモード
 
-#### MELTY BLOOD 無印ビジュアルノベル（日 / 英）
+#### MELTY BLOOD 無印ビジュアルノベル（日 / 英 / 中 / 韓 / 露）
 ![](docs/images/story_vn.jpg)
 
-#### ドラマCD（日 / 英）
+#### ドラマCD（日 / 英 / 中 / 韓 / 露）
 ![](docs/images/story_drama.jpg)
 
-#### 路地裏ラジオ（日 / 英）
+#### 路地裏ラジオ（日 / 英 / 中 / 韓 / 露）
 ![](docs/images/story_radio.jpg)
 
-#### Heroine12『路地裏さつき ヒロイン十二宮編』（日 / 英）
+#### Heroine12『路地裏さつき ヒロイン十二宮編』（日 / 英 / 中 / 韓 / 露）
 ![](docs/images/story_heroine12.jpg)
 
-### 3言語ローカライズ CG・タイトルカード比較（日 / 英 / 簡体字中国語）
+### 追加対戦・サバイバルモード
 
-#### 無印 VN — ローカライズ背景テキスト＆チャプターカード
+#### 2v2 タッグバトル・2v2 チームバトル＆隠しボス対決
+![](docs/images/modes_battle.jpg)
+
+#### サバイバルモード
+![](docs/images/modes_survival.jpg)
+
+### 5言語ローカライズ CG・タイトルカード比較（日 / 英 / 中 / 韓 / 露）
+
+#### 無印 VN — ローカライズ背景＆チャプターカード
 ![](docs/images/cg_vn_localized.jpg)
 
 #### Heroine12 — ローカライズキャラクターCG＆エンドカード
@@ -59,53 +76,39 @@
 
 ---
 
-## プロジェクト概要
+## 収録内容
 
-**MBAACC Story All-in-One** は、Steam版『*MELTY BLOOD Actress Again Current Code*（MBAACC）』向けの 32bit x86 `dinput8.dll` プロキシおよび3言語対応ストーリー統合拡張パッチです。
+### 1. リアルタイム5言語切替＆表示機能
+- **再起動不要の5言語切替（JP / EN / ZH / KO / RU）**：「OPTIONS → SELECT LANGUAGE」から即座に切替可能。設定は `System\_App.ini`（`[System] Language=0` 日本語、`1` 英語、`2` 簡体字中国語、`3` 韓国語、`4` ロシア語、**初回起動デフォルトは日本語**）に保存されます。原作日本語ボイスはそのまま維持されます。
+- **ボーダーレスフルスクリーン**：「OPTIONS → SCREEN MODE」の `BORDERLESS`＋`CHANGE SCREEN`、または `Alt+Enter` で切替可能（`Borderless=1/0`）。
 
-Steam オリジナルの実行ファイル（`MBAA.exe`）や `.p` アーカイブには一切手を加えず、外部ディレクトリからの動的ルーティングによって **『MELTY BLOOD』シリーズの歴代ストーリー体験をすべて MBAACC の「STORY」メニュー内に集約** します。無印『MELTY BLOOD』ビジュアルノベル、*Re-ACT*、*Act Cadenza Ver.B*、*Actress Again* ボスラッシュ、MBAACC 原作アーケード、公式ドラマCD＆『路地裏ラジオ』映像放送、そして『路地裏さつき ヒロイン十二宮編』まで、**再起動なしのリアルタイム日本語 / 英語 / 簡体字中国語切り替え** および **ボーダーレスフルスクリーン** 付きでプレイ可能です。
+### 2. 「STORY」メニュー全 7 モード
+1. **MELTY BLOOD（無印本編＆Re-ACT ビジュアルノベル）**：全 59 章・6,728 ノード・バッドエンド 20 種・エンディング 8 種・ネイティブ対戦 29 戦を収録。手動 20＋オート 2 セーブ、既読スキップ、バックログ、オート進行、ローカライズ済み CG/カードに対応。
+2. **MELTY BLOOD Re-ACT アーケード**：全 19 ルートおよび 5 言語字幕付きボイス入りエンディング全 18 種。
+3. **MELTY BLOOD Act Cadenza Ver.B アーケード**：全 26 ルート、EX ボス（`damien`、`g_chaos`）、追加ステージ 17 種、原作 BGM・OP ムービーを収録。
+4. **Actress Again ボスラッシュ**：PS2 版 2 ルート / 8 連戦＋隠し乱入戦（アーキタイプ：アース）、5言語会話＆進行度セーブ対応。
+5. **MBAACC オリジナルアーケード**：Steam 原版の日本語・英語を維持しつつ、簡体字中国語・韓国語・ロシア語のシナリオ・コマンド表・ビットマップフォントを実装。
+6. **ドラマCD＆『路地裏ラジオ』**：公式ドラマCD 2 作品（『路地裏ピラミッドナイト』10 話、『Ladies in the Water』9 話）＋HD ソース『路地裏ラジオ』2 回分を 5 言語字幕・コメント付きで収録（※MP4 再生には Windows メディア機能パックが必要）。
+7. **Heroine12『路地裏さつき ヒロイン十二宮編』**：全 13 話、5言語テキスト＆ローカライズイラスト、RPG 風バトル、予告字幕、バックログ、セーブ対応。
 
-> **ランタイムフォルダ名について**：既存の導入環境やセーブデータ（`MBAACC_CN/Saves/`）との互換性を保つため、ゲーム内の実行ディレクトリ名は引き続き `MBAACC_CN/` を使用します。
-
----
-
-## 収録コンテンツと主な機能
-
-### 1. リアルタイム3言語切り替え & 表示機能強化
-- **再起動不要の言語切り替え（JP / EN / ZH）**：メインメニューの「OPTIONS → SELECT LANGUAGE」から `JAPANESE` / `ENGLISH` / `简体中文` を即座に切り替え可能。設定は `System\_App.ini` の `[System]` セクション（`Language=0` 日本語、`1` 英語、`2` 簡体字中国語、初回起動時デフォルトは簡体字中国語）に保存されます。
-- **ボーダーレスフルスクリーン**：「OPTIONS → DISPLAY MODE」で `BORDERLESS` を選んで `CHANGE SCREEN` を実行、または `Alt+Enter` でウィンドウ表示と前回のフルスクリーン表示を切り替えられます（`Borderless=1/0`）。
-- **原作リソースの忠実な保持**：原作日本語ボイスはすべてそのまま維持。日本語および英語の MBAACC 原作ストーリー・メニューロゴ・OP 映像・コマンド表は Steam 原版を原則そのまま透過します（英語版は原版の構文・溢れ不具合がある `f_ciel_win.txt` と `riesex_win.txt:WIN:36` の 2 箇所のみ技術修正）。
-
-### 2. 「STORY」メニュー全 7 モード + 統合「VS」勝利台詞
-1. **MELTY BLOOD（無印本編＆Re-ACT ビジュアルノベル）**
-   - 全 59 章・6,728 到達可能ノードを完全収録。選択肢分岐、バッドエンド 20 種、エンディング 8 種、さらに MBAACC ネイティブ対戦へシームレスに移行する全 29 戦（勝敗・中断 87 分岐）を統合。
-   - 手動セーブ 20 スロット＋オートセーブ 2 スロット（戦闘前 / 選択肢前）、セーブ横断既読スキップ、バックログ、オート進行、3言語チャプター／ロケーションカード、キーボード＆ゲームパッド完全対応。
-2. **MELTY BLOOD Re-ACT アーケード**
-   - 全 19 ルート（3言語バトルスクリプト 131 本）および同期 3言語字幕付きのボイス入りエンディング全 18 種を収録。
-3. **MELTY BLOOD Act Cadenza Ver.B アーケード**
-   - 全 26 ルート（3言語バトルスクリプト 128 本）、EX ボスキャラクター（`damien`、`g_chaos`）、追加バリエーションステージ 17 種、原作 BGM・OP ムービーを収録。
-4. **Actress Again ボスラッシュ（Boss Rush）**
-   - 全 2 ルート / 8 連戦のボスラッシュモード。3言語会話スクリプト、復元されたボイス付き会話ページ、ローカライズ名札、音量正規化済み BGM/SE を収録。
-5. **MBAACC オリジナルアーケード**
-   - 日本語・英語は Steam 原作テキストを尊重しつつ、簡体字中国語には複数回のクロスチェックを経た校訂訳と拡張 Noto Sans SC ビットマップフォント（`font.fnt` / `fontl.fnt` / `fonts.fnt` / `grp/fontex00.dds`）を適用。
-6. **ドラマCD ＆『路地裏ラジオ』（Back-Alley Radio）**
-   - 公式ドラマCD 2 作品（『Ladies in the Dark』全 9 話、『ピラミッドの夜』全 10 話）＋ HD ソース由来の 640×360 30fps『路地裏ラジオ』映像放送 2 回分を 3言語字幕＆コメント付きで収録。
-   - 操作：`↑`/`↓` でチャプター切替、`←` で再生中トラックを頭出し、`Enter` / `Esc` / `START` / 決定・キャンセルでポーズメニューを開閉（※MP4 再生には Windows メディア機能パックが必要です）。
-7. **Heroine12『路地裏さつき ヒロイン十二宮編』**
-   - 全 13 話を C++17 / D3D9 ネイティブ実装で移植。3言語テキスト、ローカライズ済みイラスト＆話数タイトルカード、RPG 風バトル（198 ルート検証済み）、予告字幕、バックログ、ポーズメニュー、十二宮クリアセーブを搭載。
-- **統合 VS 勝利台詞**：MBAACC・MBAC Ver.B・Re-ACT の勝利台詞を統合した全 42 テーブル（各言語 1,474 行）を現在の言語設定に応じて自動切替。
+### 3. 追加対戦・アーケード機能
+- **サバイバルモード（Survival Mode）**：PS2 準拠の 1 ラウンド連戦モード。HP・回路引き継ぎ、リザルト画面、ローカルランキング TOP 10 を収録。
+- **2v2 タッグバトル（Tag Battle）**：交代キー設定・相方ゲージ・ローカルリプレイ対応の 2v2 交代戦。
+- **2v2 チームバトル（Team Battle）**：4 人同時 2v2 バトル。5言語対応の 496 通りチーム名とローカルリプレイに対応。
+- **エクリプススタイル＆プレイアブル巨大ボス 3 体**：ローカル VS・タッグ・チームで Eclipse（E）スタイルおよび **G秋葉**・**黒G666**・**オシリスの砂** が使用可能。
+- **統合 3 作品 VS 勝利台詞・歴代バトル前特殊演出・拡張キャラセレ BGM**：MBAACC / MBAC Ver.B / Re-ACT 統合勝利台詞、19 種の特殊イントロ、6 曲ランダム選曲 BGM を収録。
 
 ---
 
-## プレイヤー向け導入手順（完成済みリリース版）
+## プレイヤー向け導入手順
 
 プレイに Python や Visual Studio は**不要**です。
 
 1. [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) から最新の **`MBAACC_CN_Steam.zip`** をダウンロードします。
-2. ゲームを完全に終了し、Steam ライブラリで『MELTY BLOOD Actress Again Current Code』を右クリック → **管理 → ローカルファイルを閲覧** を開きます（`MBAA.exe` があるフォルダ）。
-3. **初回導入時**：既に別の `dinput8.dll` がある場合は、ゲームフォルダ外へバックアップしてください（同名 DLL の併用はできません）。
-4. **旧版からのアップデート時**：古い `dinput8.dll` と古い `MBAACC_CN` フォルダ一式をゲームフォルダ外へバックアップしてください（**中の `Saves` フォルダを必ず保持してください**）。
-5. `MBAACC_CN_Steam.zip` を `MBAA.exe` と同じ階層に直接展開します。
+2. ゲームを完全に終了し、Steam で右クリック → **管理 → ローカルファイルを閲覧** を開きます（`MBAA.exe` があるフォルダ）。
+3. **初回導入時**：既存の別 `dinput8.dll` がある場合はフォルダ外へバックアップしてください。
+4. **旧版から更新時**：古い `dinput8.dll` と `MBAACC_CN` フォルダ一式を外へ退避し、**中の `Saves` フォルダを保持してください**。
+5. `MBAACC_CN_Steam.zip` を `MBAA.exe` と同じ階層に展開します：
    ```text
    <Steam ゲームフォルダ>\
    ├── MBAA.exe
@@ -116,109 +119,39 @@ Steam オリジナルの実行ファイル（`MBAA.exe`）や `.p` アーカイ�
        ├── licenses\
        └── 玩家说明.txt
    ```
-6. アップデートの場合は起動前に、バックアップした `Saves` フォルダを `MBAACC_CN\Saves` に戻してください（旧版の `packs` / `extra` / `vn_ingame` / 古い `active.json` のコピーは不要です）。
-7. Steam から通常通りゲームを起動してください。
+6. 更新時は起動前に `Saves` を `MBAACC_CN\Saves` に戻してください。
+7. Steam から通常起動します（初回起動時は日本語、`OPTION → SELECT LANGUAGE` でいつでも切替可能）。
 
-- **セーブデータとログ**：ビジュアルノベルや Heroine12 等の進行度・既読記録・ED 解放状況は `MBAACC_CN\Saves\` に保存されます。動作ログは `MBAACC_CN\hook.log` に出力されます。
-- **無効化・アンインストール**：ゲーム終了後、`dinput8.dll` を取り除くだけで完全に Steam 原版へ戻せます（必要に応じて `Saves` をバックアップした上で `MBAACC_CN\` を削除してください）。Steam のオリジナル 11 ファイルは一切変更されません。
-
----
-
-## アーキテクチャとリポジトリ構成（開発者向け）
-
-本リポジトリには、C++17 ランタイムソースコード、3言語テキスト／翻訳ソース、Python v2 ビルドパイプラインおよびオフライン検証スイート一式が含まれています。
-
-> **著作権・素材に関する注意**：著作権保護のため、本 Git リポジトリには市販ゲームの元データ（Steam MBAACC の `.p` アーカイブ、無印／Re-ACT のディスクイメージ、TMFools2013 の元サイト素材等）および大容量リリース ZIP は含まれていません。ローカルでフルリビルドを行う場合は、各自で正規購入したゲーム素材をご準備ください。
-
-```text
-├── build.cmd                    # v2 リリース統合アセンブラ＋x86 MSVC dinput8.dll ビルド
-├── coverage.json                # 凍結済み中国語ビットマップフォント対応表メタデータ
-├── docs/                        # マルチランゲージ設計ドキュメント
-├── source/
-│   ├── runtime/                 # x86 C++17 DirectInput8 プロキシ＆ネイティブプレイヤー群
-│   │   ├── hook.cpp             # コアフックテーブル・PE 署名検証・エントリポイント
-│   │   ├── runtime_*.h          # モジュール分割ヘッダ（crash / display / drama / heroine12 / locale / vn）
-│   │   ├── i18n/                # カタログ・CNG SHA-256 検証・VFS オーバーレイ・GDI/D3DX9/設定ブリッジ
-│   │   ├── drama_*.h            # ドラマCD＆Media Foundation MP4 ラジオプレイヤー
-│   │   ├── heroine12_*.h        # Heroine12 スクリプト VM・OGG ミキサー・D3D9 レンダラ
-│   │   └── boss_rush.h / edition_ui.h / dinput8.def
-│   ├── patch/                   # v2 アセンブラ・カタログ定義・FilePac・フォント／スクリプト処理ライブラリ
-│   ├── content/{jpn,eng,zh}/    # 3言語翻訳・UI・VN・旧作アーケード・Heroine12 コンテンツソース
-│   ├── data/                    # 共通訳語表・テンプレート・設定考証・技術修正テーブル
-│   ├── drama/                   # 3言語ドラマCD／ラジオ字幕メタデータ
-│   └── fonts/                   # ビルド用オープンソース／商用利用可能フリーフォント
-├── vn_ingame/
-│   ├── runtime/                 # 共通 D3D9/GDI+/Vorbis 層（player_common.h）＆無印 VN エンジン
-│   ├── third_party/             # nlohmann/json（MIT）・stb_vorbis（Public Domain / MIT）
-│   ├── data/ & research/        # Re-ACT 訳文表・解析スクリプト・オフライン再生テスト
-│   └── README.md                # ビジュアルノベル詳細仕様・スクリプト形式ドキュメント
-└── tools/
-    ├── package_release.py       # 配布用 ZIP パッケージャ（PE32 検証・全展開 CRC/SHA-256 照合付き）
-    ├── builders/                # 署名ピン留め 6 ステージビルダー（base_ui / vn_v2 / legacy / boss / drama / h12）
-    ├── checks/                  # オフライン Python チェッカー＋Win32 x86 C++17 D3D9 ネイティブ検証 5 種
-    └── authoring/               # ローカル校正・オーサリング補助ツール
-```
-
-### ランタイムマニフェスト（Schema 2 / ABI 1）
-- `MBAACC_CN/active.json` が不変リビジョン `MBAACC_CN/releases/<rev>/manifest.json` をアトミックに参照します。
-- 起動時に `dinput8.dll` が Windows CNG の SHA-256 で Steam 原版 11 ファイルとリリース整合性を検証し、`(mode, lang)` に応じて `{common, jpn, eng, zh}` へ動的ルーティングします。
+- **セーブ＆ログ**：`MBAACC_CN\Saves\` に保存、ログは `MBAACC_CN\hook.log` に出力されます。
+- **無効化・削除**：ゲーム終了後、`dinput8.dll`（必要に応じて `MBAACC_CN\` も）を取り除くだけで原版へ戻ります。
 
 ---
 
-## ビルドとオフライン検証手順
+## ソースからのビルド（開発者向け）
 
-### 動作要件
-- Windows（x86 ビルド対象）、Visual Studio 2022/2026 x86 MSVC ツールチェーン（`build.cmd` が `vswhere.exe` で自動検出）
-- Python 3.10 以上（`Pillow`、`numpy`、`opencv-python`、`soundfile`、`scipy`、`pyloudnorm`、`pefile`、`imageio-ffmpeg`）
-- ローカルの Steam 版 MBAACC ディレクトリおよび `.build/work/` 配下の 6 ステージ成果物
+> 市販ゲームの元データ（Steam `.p` 群、旧作ディスク、TMFools2013 素材）および配布用 ZIP は Git に含まれません。
 
-### 6 ステージビルダー（`STAGE_PINS`）
-1. `base_ui`：`python -B source/patch/trilang_base_ui.py`
-2. `vn_v2`：`python -B tools/builders/build_vn_trilang.py`
-3. `legacy_arcades_v2`：`python -B source/patch/trilang_legacy_arcades.py`
-4. `boss_rush`：`python -B tools/builders/prepare_boss_rush.py --v2-output`
-5. `drama_v2`：`python -B tools/builders/build_drama.py --v2-output`
-6. `heroine12_v2`：`python -B tools/builders/build_heroine12.py --v2-output`
-
-### `dinput8.dll` 単体ビルド（`git clone` のみで即ビルド可能）
-本リポジトリにはビルドに必要な生成ヘッダ `.build/work/base_ui/trilang_tables.inc` が同梱されているため、Python や原版素材なしで Visual Studio x86 MSVC のみから直接 `bin\dinput8.dll` をビルドできます：
+### `dinput8.dll` 単体ビルド
+`.build/work/base_ui/trilang_tables.inc` を同梱しているため、Visual Studio 2022/2026 x86 MSVC のみで即座にビルド可能です：
 
 ```bat
 build.cmd --dll-only
 ```
 
-### メインビルド・パッケージング・読み取り専用検証
+### フルビルド・検証・パッケージング
+Python 3.10+（`Pillow`, `fontTools`, `numpy`, `opencv-python`, `soundfile`, `scipy`, `pyloudnorm`, `pefile`, `imageio-ffmpeg`）、Visual Studio x86 MSVC、ローカル Steam 版 MBAACC、および `.build/work/` 配下のステージ成果物が必要です。
+
 ```bat
-:: ステージ成果物を統合し bin\dinput8.dll をビルド（Steam ディレクトリには一切書き込みません）
 build.cmd --game "<Steam ゲームフォルダ>"
-build.cmd --prune-old-revs --game "<Steam ゲームフォルダ>"
-
-:: 読み取り専用チェック（マニフェスト・6 ステージピン・Steam 原版 11 ファイル）
-build.cmd --verify-only --game "<Steam ゲームフォルダ>"
-
-:: 配布用 ZIP の生成（既定出力: release\MBAACC_CN_Steam.zip）
-python -B tools/package_release.py --staged --game "<Steam ゲームフォルダ>"
-python -B tools/package_release.py --staged --dry-run --game "<Steam ゲームフォルダ>"
-
-:: オフライン回帰テストおよび各種チェッカー
-python -B tools/checks/offline_regression.py --staged --game "<Steam ゲームフォルダ>"
-python -B tools/checks/check_base_ui_trilang.py --strict-runtime --steam "<Steam ゲームフォルダ>"
-python -B tools/checks/check_boss_trilang.py --game "<Steam ゲームフォルダ>"
-python -B tools/checks/check_legacy_arcades_trilang.py --game "<Steam ゲームフォルダ>"
-python -B tools/checks/check_v2_catalog.py
-python -B tools/checks/check_heroine12_release_text.py
-python -B tools/checks/audit_heroine12_glossary.py
+python -B source/patch/build_v2_release.py --verify-only --game "<Steam ゲームフォルダ>"
+python -B tools/package_release.py --staged --output release/MBAACC_CN_Steam.zip
 ```
-
-また、5 種類の Win32 x86 C++17 D3D9 ネイティブ検証プログラム（`check_text_native.cpp`、`check_options_native.cpp`、`check_drama_native.cpp`、`check_heroine12_native.cpp`、`vn_ingame/offline_check.cpp`）により、言語ホットスワップ、D3D9 Reset 復帰、Heroine12 全 13 話・無印 VN 全 59 章・ドラマ 63 トラックのオフスクリーン描画および入力デバウンスを検証できます。
 
 ---
 
 ## クレジット・免責事項
 
-- 『*MELTY BLOOD*』および『月姫』に関するキャラクター・シナリオ・グラフィック・音声・楽曲の著作権はすべて **TYPE-MOON / フランスパン / エコールソフトウェア / 渡辺製作所** に帰属します。本プロジェクトは非公式のファンメイド多言語化・ストーリー統合パッチです。必ず正規の Steam 版をご購入のうえご利用ください。
-- **サードパーティ製オープンソース・フォント**：
-  - [nlohmann/json](https://github.com/nlohmann/json)（MIT License）
-  - [stb_vorbis](https://github.com/nothings/stb)（Public Domain / MIT License）
-  - [LXGW WenKai GB Lite](source/fonts/LXGWWenKaiGBLite-OFL.txt)（SIL Open Font License 1.1）
-  - Noto Sans SC / Noto Serif SC（SIL Open Font License 1.1）、YouSheBiaoTiHei（個人・商用利用無料）
+- 『*MELTY BLOOD*』および『月姫』関連の著作権はすべて **TYPE-MOON / フランスパン / エコールソフトウェア / 渡辺製作所** に帰属します。非公式のファンメイドパッチですので、正規の Steam 版をご利用ください。
+- **オープンソース・同梱フォント**：
+  - [nlohmann/json](https://github.com/nlohmann/json)（MIT）、[stb_vorbis](https://github.com/nothings/stb)（Public Domain / MIT）
+  - `source/fonts/` 同梱フォント：[Comforter Brush](source/fonts/ComforterBrush-OFL.txt)・[East Sea Dokdo](source/fonts/EastSeaDokdo-OFL.txt)・[LXGW WenKai GB Lite](source/fonts/LXGWWenKaiGBLite-OFL.txt)・[Black Han Sans](source/fonts/BlackHanSans-OFL.txt)・[Do Hyeon](source/fonts/DoHyeon-OFL.txt)・[Gowun Batang](source/fonts/GowunBatang-OFL.txt)・[Jua](source/fonts/Jua-OFL.txt)・[Nanum Brush Script](source/fonts/NanumBrushScript-OFL.txt)・[Song Myung](source/fonts/SongMyung-OFL.txt)・[ZCOOL KuaiLe](source/fonts/ZCOOLKuaiLe-OFL.txt)（SIL OFL 1.1）、YouSheBiaoTiHei（個人・商用利用無料）、Noto Sans SC / Noto Serif SC（SIL OFL 1.1）。

@@ -2,66 +2,66 @@
   "11": {
     "id": "ch12_0011",
     "append_r": false,
-    "text": "At long last, the final palace...\nLooking back, we've really been through\na whole lot to get here...",
+    "text": "At long last, the final palace... Looking back, we've really been through a whole lot to get here...",
     "cuts": []
   },
   "13": {
     "id": "ch12_0015",
     "append_r": false,
-    "text": "Ayaka, Red Lancer, Homura, Hibiki, Chikagi,\neven Miss Astolfa peeking out\nfrom behind Jeanne...",
+    "text": "Ayaka, Red Lancer, Homura, Hibiki, Chikagi, even Miss Astolfa peeking out from behind Jeanne...",
     "cuts": []
   },
   "15": {
     "id": "ch12_0021",
     "append_r": false,
-    "text": "Every last one of them was a girl far too\nprecious to strike down. We're all heroines\nholding up TYPE-MOON together—\nwhy did we have to fight each other...?",
+    "text": "Every last one of them was a girl far too precious to strike down. We're all heroines holding up TYPE-MOON together—why did we have to fight each other...?",
     "cuts": [
       [
         17,
-        119
+        118
       ]
     ]
   },
   "19": {
     "id": "ch12_0029",
     "append_r": false,
-    "text": "U-Um... Ries?\nWhy are you muttering such dramatic, serious\nstuff all of a sudden?",
+    "text": "U-Um... Ries? Why are you muttering such dramatic, serious stuff all of a sudden?",
     "cuts": []
   },
   "21": {
     "id": "ch12_0033",
     "append_r": false,
-    "text": "Well, we're almost at the final round, right?\nI figured it was time to start wrapping\nthings up.",
+    "text": "Well, we're about due for the grand finale, right? I thought I'd better wrap up the drama while I still could.",
     "cuts": []
   },
   "23": {
     "id": "ch12_0039",
     "append_r": false,
-    "text": "Besides, I could've sworn I heard Sion\n(when did she vanish, anyway?) asking\nme to look after you in her place.",
+    "text": "Besides, I could've sworn I heard Sion (when did she vanish, anyway?) asking me to look after you in her place.",
     "cuts": []
   },
   "26": {
     "id": "ch12_0046",
     "append_r": false,
-    "text": "(Death flag... Ries, you're\nraising a death flag...!)",
+    "text": "(Death flag... Ries, you're raising a death flag...!)",
     "cuts": []
   },
   "28": {
     "id": "ch12_0050",
     "append_r": false,
-    "text": "Regardless, it's a fact that this is the last one.\nThe Twelfth Palace's zodiac sign is the Boar...\nWait—how does a wild boar idol even work?",
+    "text": "Regardless, it's a fact that this is the last one. The Twelfth Palace's zodiac sign is the Boar... Wait—how does a wild boar idol even work?",
     "cuts": []
   },
   "31": {
     "id": "ch12_0057",
     "append_r": false,
-    "text": "Oh well. She may not quite be a worthy match,\nbut leave the final Gold Heroine to me—\nI, Riesbyfe, shall handle her!",
+    "text": "Oh well. She may not quite be a worthy match, but leave the final Gold Heroine to me—I, Riesbyfe, shall handle her!",
     "cuts": []
   },
   "41": {
     "id": "ch12_0071",
     "append_r": false,
-    "text": "Come on, face me, PIG!\n...Wait, huh?",
+    "text": "Come on, face me, PIG! ...Wait, huh?",
     "cuts": [
       [
         43,
@@ -78,13 +78,13 @@
   "46": {
     "id": "ch12_0080",
     "append_r": false,
-    "text": "Let's see... Tohno family interview hall?\nTohno... THE Tohno family?",
+    "text": "Let's see... Tohno family interview hall? Tohno... THE Tohno family?",
     "cuts": []
   },
   "49": {
     "id": "ch12_0085",
     "append_r": false,
-    "text": "Welcome to the {Demon Sister Hall|Oni-Imo-Do}.\nPlease fill out this resume right away.",
+    "text": "Welcome to the {Demon Sister Hall|Oni-Imo-Do}. Please fill out this resume right away.",
     "cuts": [
       [
         51,
@@ -95,19 +95,19 @@
   "52": {
     "id": "ch12_0096",
     "append_r": false,
-    "text": "Huh? A resume?\nWh-What on earth is this all about?",
+    "text": "Huh? A resume? Wh-What on earth is this all about?",
     "cuts": []
   },
   "54": {
     "id": "ch12_0100",
     "append_r": false,
-    "text": "I ask for your understanding—it is the rule.\nUnless you fill this out, we cannot allow you\nto proceed any further.",
+    "text": "I ask for your understanding—it is the rule. Unless you fill this out, we cannot allow you to proceed any further.",
     "cuts": []
   },
   "56": {
     "id": "ch12_0106",
     "append_r": true,
-    "text": "Huh? Oh, okay... Um, am I a high school\ndropout?",
+    "text": "Huh? Oh, okay... Um, am I a high school dropout?",
     "cuts": []
   },
   "59": {
@@ -119,19 +119,19 @@
   "61": {
     "id": "ch12_0112",
     "append_r": false,
-    "text": "Once you are finished, please submit your\nresume at reception and head inside.\nHas your companion not finished hers yet?",
+    "text": "Once you are finished, please submit your resume at reception and head inside. Has your companion not finished hers yet?",
     "cuts": []
   },
   "63": {
     "id": "ch12_0118",
     "append_r": false,
-    "text": "H-Hey, wait a second—we have to fill this out\nin Japanese? I'm still a little shaky with\nreading and writing Japanese... Sion always\nhandles this stuff for me...",
+    "text": "H-Hey, wait a second—we have to fill this out in Japanese? I'm still a little shaky with reading and writing Japanese... Sion always handles this stuff for me...",
     "cuts": []
   },
   "65": {
     "id": "ch12_0124",
     "append_r": false,
-    "text": "...\nI am terribly sorry, but please wait here.\nForeign nationals are handled in a separate\napplication track.",
+    "text": "... I am terribly sorry, but please wait here. Foreign nationals are handled in a separate application track.",
     "cuts": [
       [
         67,
@@ -142,13 +142,13 @@
   "68": {
     "id": "ch12_0131",
     "append_r": false,
-    "text": "No, wait, I really can't just sit out here...\nCouldn't I at least accompany Satsuki inside\nas her bodyguard?",
+    "text": "No, wait, I really can't just sit out here... Couldn't I at least accompany Satsuki inside as her bodyguard?",
     "cuts": []
   },
   "70": {
     "id": "ch12_0137",
     "append_r": false,
-    "text": "Pardon my asking, but are you a relative?\nI'm afraid we cannot permit unrelated parties\nto enter.",
+    "text": "Pardon my asking, but are you a relative? I'm afraid we cannot permit unrelated parties to enter.",
     "cuts": []
   },
   "72": {
@@ -160,7 +160,7 @@
   "75": {
     "id": "ch12_0147",
     "append_r": false,
-    "text": "Uh, yeah... that's right! I-I am...\nS-Satsuki's... father!!",
+    "text": "Uh, yeah... that's right! I-I am... S-Satsuki's... father!!",
     "cuts": [
       [
         78,
@@ -177,31 +177,31 @@
   "82": {
     "id": "ch12_0157",
     "append_r": false,
-    "text": "In any event, bringing a parent to an interview\nis quite improper. I'm terribly sorry, but it's\nconfiscation... down the chute!",
+    "text": "In any event, bringing a parent to an interview is quite improper. I'm terribly sorry, but it's confiscation... down the chute!",
     "cuts": []
   },
   "85": {
     "id": "ch12_0160",
     "append_r": false,
-    "text": "Huh? My screen time ends right here?!\nAfter coming all this way?! Doesn't this feel\nway too scripted?! Wait—WAAAAAH?!",
+    "text": "Huh? My screen time ends right here?! After coming all this way?! Doesn't this feel way too scripted?! Wait—WAAAAAH?!",
     "cuts": []
   },
   "88": {
     "id": "ch12_0167",
     "append_r": false,
-    "text": "Satsukiii!! Daddy believes you're a girl who\njust *might* pull it off if she really tries!!\nTriees... triees...",
+    "text": "Satsukiii!! Daddy believes you're a girl who just *might* pull it off if she really tries!! Triees... triees...",
     "cuts": []
   },
   "92": {
     "id": "ch12_0175",
     "append_r": false,
-    "text": "Daddy Rieees?!\nWait—by the way, does that mean Sion really\nwas my mommy all along?!",
+    "text": "Daddy Rieees?! Wait—by the way, does that mean Sion really was my mommy all along?!",
     "cuts": []
   },
   "94": {
     "id": "ch12_0181",
     "append_r": false,
-    "text": "...If you're done with the skit,\nthis way, please.",
+    "text": "...If you're done with the skit, this way, please.",
     "cuts": []
   },
   "97": {
@@ -213,13 +213,13 @@
   "100": {
     "id": "ch12_0189",
     "append_r": false,
-    "text": "(Ries's screen time really did just end like\nthat... Lesson learned: never, ever raise\na death flag...)",
+    "text": "(Ries's screen time really did just end like that... Lesson learned: never, ever raise a death flag...)",
     "cuts": []
   },
   "104": {
     "id": "ch12_0197",
     "append_r": false,
-    "text": "Whoa... The pressure in here is insane...\nWhat is this place, hell? Is this actually hell?",
+    "text": "Whoa... The pressure in here is insane... What is this place, hell? Is this actually hell?",
     "cuts": []
   },
   "106": {
@@ -237,7 +237,7 @@
   "113": {
     "id": "ch12_0210",
     "append_r": false,
-    "text": "(A real boar...!) Um... I guess I don't need to\nask, but you're Tohno's little sister... right?",
+    "text": "(A real boar...!) Um... I guess I don't need to ask, but you're Tohno's little sister... right?",
     "cuts": []
   },
   "117": {
@@ -249,7 +249,7 @@
   "120": {
     "id": "ch12_0222",
     "append_r": false,
-    "text": "First and foremost, however!\nI demand an explanation for this casting!!",
+    "text": "First and foremost, however! I demand an explanation for this casting!!",
     "cuts": []
   },
   "122": {
@@ -261,19 +261,19 @@
   "126": {
     "id": "ch12_0230",
     "append_r": false,
-    "text": "Oh, so she really IS the mastermind behind\nall this.",
+    "text": "Oh, so she really IS the mastermind behind all this.",
     "cuts": []
   },
   "128": {
     "id": "ch12_0232",
     "append_r": false,
-    "text": "...Never mind that for now.\nMiss Yumizuka, I presume?",
+    "text": "...Never mind that for now. Miss Yumizuka, I presume?",
     "cuts": []
   },
   "130": {
     "id": "ch12_0236",
     "append_r": false,
-    "text": "We are running behind schedule, and I have\nno intention of getting chummy with you.\nI shall begin the interview at once.",
+    "text": "We are running behind schedule, and I have no intention of getting chummy with you. I shall begin the interview at once.",
     "cuts": [
       [
         132,
@@ -284,7 +284,7 @@
   "133": {
     "id": "ch12_0243",
     "append_r": false,
-    "text": "O-Oh, yes!\n...Um, by the way, what exactly is this\ninterview for?",
+    "text": "O-Oh, yes! ...Um, by the way, what exactly is this interview for?",
     "cuts": [
       [
         135,
@@ -295,25 +295,25 @@
   "137": {
     "id": "ch12_0249",
     "append_r": false,
-    "text": "...How shamelessly coy. No doubt you're just\nlike a certain blonde vampire—trying to put\nthe moves on my brother, aren't you?",
+    "text": "...How shamelessly coy. No doubt you're just like a certain blonde vampire—trying to put the moves on my brother, aren't you?",
     "cuts": []
   },
   "140": {
     "id": "ch12_0256",
     "append_r": false,
-    "text": "A man-stealing alley cat? Make that a\nbloodsucking one. You creatures who feed on\nhuman blood have no restraint. No shame.",
+    "text": "A man-stealing alley cat? Make that a bloodsucking one. You creatures who feed on human blood have no restraint. No shame.",
     "cuts": []
   },
   "142": {
     "id": "ch12_0262",
     "append_r": false,
-    "text": "(Isn't Akiha a Japanese-style\nvampire herself?!)",
+    "text": "(Isn't Akiha a Japanese-style vampire herself?!)",
     "cuts": []
   },
   "144": {
     "id": "ch12_0264",
     "append_r": false,
-    "text": "But as long as these eyes of mine are black,\nyou won't get away with it!",
+    "text": "But as long as these eyes of mine are black, you won't get away with it!",
     "cuts": [
       [
         146,
@@ -324,7 +324,7 @@
   "148": {
     "id": "ch12_0271",
     "append_r": false,
-    "text": "Wait, your eyes are super red right now!\n...Er, I mean, as for whether I want to do that\nor not, I guess I'd say I kind of do... and\nkind of don't...",
+    "text": "Wait, your eyes are super red right now! ...Er, I mean, as for whether I want to do that or not, I guess I'd say I kind of do... and kind of don't...",
     "cuts": []
   },
   "151": {
@@ -336,13 +336,13 @@
   "153": {
     "id": "ch12_0282",
     "append_r": false,
-    "text": "Even if he suffers from chronic anemia,\nrefuses to give up his antisocial habit of\ncarrying a knife, and is a cold-blooded\n{clueless fool|utter boor} at heart,",
+    "text": "Even if he suffers from chronic anemia, refuses to give up his antisocial habit of carrying a knife, and is a cold-blooded {clueless fool|utter boor} at heart,",
     "cuts": []
   },
   "155": {
     "id": "ch12_0294",
     "append_r": false,
-    "text": "even if he ignores my firm pleas to study\neconomics and is deemed unfit as heir,\nmy brother is {s|.}{t|.}{i|.}{ll|.} the Tohno family's precious heir.",
+    "text": "even if he ignores my firm pleas to study economics and is deemed unfit as heir, my brother is {s|.}{t|.}{i|.}{ll|.} the Tohno family's precious heir.",
     "cuts": [
       [
         158,
@@ -365,13 +365,13 @@
   "165": {
     "id": "ch12_0317",
     "append_r": false,
-    "text": "(Whoa, his little sister is even more ruthless\nthan Sion warned me...!\nStay alive, Tohno!!)",
+    "text": "(Whoa, his little sister is even more ruthless than Sion warned me...! Stay alive, Tohno!!)",
     "cuts": []
   },
   "167": {
     "id": "ch12_0323",
     "append_r": false,
-    "text": "Supervising the heir is the head of\nhousehold's duty. In short, Shiki Tohno's\nfuture is mine to control!",
+    "text": "Supervising the heir is the head of household's duty. In short, Tohno Shiki's future is mine to control!",
     "cuts": [
       [
         169,
@@ -382,7 +382,7 @@
   "170": {
     "id": "ch12_0331",
     "append_r": false,
-    "text": "I, Akiha Tohno, head of this family,\nwill let anyone I haven't approved see\nmy brother? Absolutely not!!",
+    "text": "I, Tohno Akiha, head of this family, will let anyone I haven't approved see my brother? Absolutely not!!",
     "cuts": [
       [
         172,
@@ -399,7 +399,7 @@
   "177": {
     "id": "ch12_0344",
     "append_r": false,
-    "text": "U-Um, just for reference, if I may ask...\nHas anyone actually passed this interview?",
+    "text": "U-Um, just for reference, if I may ask... Has anyone actually passed this interview?",
     "cuts": []
   },
   "179": {
@@ -429,19 +429,19 @@
   "190": {
     "id": "ch12_0359",
     "append_r": false,
-    "text": "Why do I get the feeling\nI don't stand a chance?!",
+    "text": "Why do I get the feeling I don't stand a chance?!",
     "cuts": []
   },
   "197": {
     "id": "ch12_0366",
     "append_r": false,
-    "text": "Th-That was close...\nA mysterious {broom|sweeper} flew in out of nowhere\nand scored a direct hit on his sister, so\nI made it out in one piece...",
+    "text": "Th-That was close... A mysterious {broom|sweeper} flew in out of nowhere and scored a direct hit on his sister, so I made it out in one piece...",
     "cuts": []
   },
   "199": {
     "id": "ch12_0374",
     "append_r": false,
-    "text": "No matter how you look at it, that was\nKohaku... Thank you... so very mu... (Thud.)",
+    "text": "No matter how you look at it, that was Kohaku... Thank you... so very mu... (Thud.)",
     "cuts": [
       [
         201,
@@ -452,13 +452,13 @@
   "204": {
     "id": "ch12_0382",
     "append_r": false,
-    "text": "Tohno's sister!! If... if it hurts this much,\nmaybe I do want love after all...\nor maybe I don't.",
+    "text": "Tohno's sister!! If... if it hurts this much, maybe I do want love after all... or maybe I don't.",
     "cuts": []
   },
   "206": {
     "id": "ch12_0388",
     "append_r": false,
-    "text": "...A-Anyway, I've got to put an end to this\nfighting... Fast!!",
+    "text": "...A-Anyway, I've got to put an end to this fighting... Fast!!",
     "cuts": []
   },
   "234": {
@@ -566,7 +566,7 @@
   "312": {
     "id": "ch12_0518",
     "append_r": false,
-    "text": "There it is! Satsuki's point-blank confession!\nShe'd never say that to his face!!",
+    "text": "There it is! Satsuki comes straight out with a confession!!\nSomething she'd NEVER say straight to his face!!",
     "cuts": []
   },
   "316": {
@@ -816,7 +816,7 @@
   "2283": {
     "id": "ch12_2495",
     "append_r": false,
-    "text": "Satsukigami talks trash!",
+    "text": "Satsukigami uses Diss!",
     "cuts": []
   },
   "2314": {

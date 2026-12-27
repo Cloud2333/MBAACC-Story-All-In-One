@@ -1,0 +1,172 @@
+{
+  "cues": [
+    {
+      "start_ms": 5890,
+      "end_ms": 6920,
+      "speaker": "kohaku",
+      "kor": "으으음..."
+    },
+    {
+      "start_ms": 7000,
+      "end_ms": 12255,
+      "speaker": "kohaku",
+      "kor": "단 한 걸음에 거대 로봇 저지용 지뢰를 밟아 버리다니, 이 무슨 업보..."
+    },
+    {
+      "start_ms": 12335,
+      "end_ms": 18000,
+      "speaker": "kohaku",
+      "kor": "다리의 구조 강도와 내열 한계도 조금 부족했네요."
+    },
+    {
+      "start_ms": 18080,
+      "end_ms": 22270,
+      "speaker": "kohaku",
+      "kor": "하지만 원래 계획대로 자폭 장치가 직격하여,"
+    },
+    {
+      "start_ms": 22350,
+      "end_ms": 27130,
+      "speaker": "kohaku",
+      "kor": "나의 숙적, 요괴 고양이 군단에 큰 타격을 입힐 수 있었습니다!"
+    },
+    {
+      "start_ms": 27360,
+      "end_ms": 32630,
+      "speaker": "kohaku",
+      "kor": "이번 '트로이의 히스이' 작전은 성공한 걸로 치죠!"
+    },
+    {
+      "start_ms": 32790,
+      "end_ms": 38200,
+      "speaker": "kohaku",
+      "kor": "게다가 거대 로봇 이족 보행을 실현해 낸 건 큰 전진이었습니다!"
+    },
+    {
+      "start_ms": 38830,
+      "end_ms": 44730,
+      "speaker": "kohaku",
+      "kor": "이걸로 또 위대한 야망의\n실현에 가까워져 버렸네요~!"
+    },
+    {
+      "start_ms": 44870,
+      "end_ms": 48835,
+      "speaker": "kohaku",
+      "kor": "우후, 우후후, 하하하하하!"
+    },
+    {
+      "start_ms": 50170,
+      "end_ms": 51500,
+      "speaker": "akiha",
+      "kor": "어머?"
+    },
+    {
+      "start_ms": 51580,
+      "end_ms": 54720,
+      "speaker": "akiha",
+      "kor": "산책 중에 이상한 문이 있길래"
+    },
+    {
+      "start_ms": 54800,
+      "end_ms": 57785,
+      "speaker": "akiha",
+      "kor": "살짝 레버 앞+C를 해 봤더니"
+    },
+    {
+      "start_ms": 58415,
+      "end_ms": 60680,
+      "speaker": "akiha",
+      "kor": "재미있는 곳으로 나왔네."
+    },
+    {
+      "start_ms": 60915,
+      "end_ms": 61770,
+      "speaker": "kohaku",
+      "kor": "이, 이런!"
+    },
+    {
+      "start_ms": 61850,
+      "end_ms": 63990,
+      "speaker": "kohaku",
+      "kor": "코끼리가 라인댄스를 춰도 부서지지 않는"
+    },
+    {
+      "start_ms": 64300,
+      "end_ms": 66775,
+      "speaker": "kohaku",
+      "kor": "방폭문을 걷어차 부수시다니!"
+    },
+    {
+      "start_ms": 67415,
+      "end_ms": 71395,
+      "speaker": "kohaku",
+      "kor": "불행히도 어느 분이신지 알아 버렸습니다만,"
+    },
+    {
+      "start_ms": 71475,
+      "end_ms": 73785,
+      "speaker": "kohaku",
+      "kor": "어느 댁 누구시죠~?"
+    },
+    {
+      "start_ms": 73865,
+      "end_ms": 75615,
+      "speaker": "akiha",
+      "kor": "글쎄?"
+    },
+    {
+      "start_ms": 76580,
+      "end_ms": 79065,
+      "speaker": "akiha",
+      "kor": "저택 일은 땡땡이치고,"
+    },
+    {
+      "start_ms": 79200,
+      "end_ms": 81945,
+      "speaker": "akiha",
+      "kor": "이런 곳에서 농땡이 피우는 사람에게"
+    },
+    {
+      "start_ms": 82240,
+      "end_ms": 85590,
+      "speaker": "akiha",
+      "kor": "밝힐 이름도, 차릴 예의도 갖추고 있지 않아서요."
+    },
+    {
+      "start_ms": 85890,
+      "end_ms": 88540,
+      "speaker": "kohaku",
+      "kor": "이익! 어째서 여기를!"
+    },
+    {
+      "start_ms": 88620,
+      "end_ms": 91680,
+      "speaker": "kohaku",
+      "kor": "설마 함정에 빠뜨린 건가요, 시온 씨!"
+    },
+    {
+      "start_ms": 91760,
+      "end_ms": 94390,
+      "speaker": "akiha",
+      "kor": "자, 각오는 되었니?"
+    },
+    {
+      "start_ms": 95010,
+      "end_ms": 96535,
+      "speaker": "akiha",
+      "kor": "유언 대신으로,"
+    },
+    {
+      "start_ms": 96615,
+      "end_ms": 99190,
+      "speaker": "akiha",
+      "kor": "근사한 변명을 기대할게."
+    },
+    {
+      "start_ms": 103005,
+      "end_ms": 105625,
+      "speaker": "kohaku",
+      "kor": "으아아악~!!"
+    }
+  ]
+}

@@ -20,7 +20,6 @@ struct VnState {
     bool arcadeDraw = false;
     unsigned roundTarget = 0, permanentMaxPorts = 0;
     bool gakihaBattle = false, stageOverride = false, musicOverride = false;
-    wchar_t battleStageName[24]{}, battleMusicName[24]{};
     std::string battleStageNorm, battleMusicNorm;
     int battleMusicSlot = -1;
     bool battleLoopOverridden = false;
@@ -28,8 +27,7 @@ struct VnState {
     double battlePreviousLoopPos = 0;
 
     void resetInput() noexcept {
-        padHeld = padFreshEdges = 0;
-        padPrevPortDirs[0] = padPrevPortDirs[1] = 0;
+        clearPadEdges();
         bindingPrevKeys = 0;
         wasFocused = false;
         menuInput.reset();
@@ -45,17 +43,10 @@ struct VnState {
         battleLoopOverridden = false;
         battleMusicSlot = -1;
         stageOverride = musicOverride = false;
-        battleStageName[0] = L'\0';
-        battleMusicName[0] = L'\0';
         battleStageNorm.clear();
         battleMusicNorm.clear();
     }
 } g_vn;
-
-// Compatibility alias for check_drama_native.cpp.
-bool& vnOpenRequested = g_vn.openRequested;
-
-void resetVnInput() { g_vn.resetInput(); }
 
 void muteVnMenuMusic() {
     if (g_vn.mutedMenuMusic) return;
@@ -118,10 +109,11 @@ void startVnArcadeBattle(unsigned side, const vn_ingame::BattlePreset& preset) {
     reinterpret_cast<void (__cdecl*)()>(gameImage + kVnArcadeReset)();
 
     const auto s = i18n::current();
-    swprintf_s(g_vn.battleStageName, L"bg\\bg%02u.dat", preset.stage);
-    swprintf_s(g_vn.battleMusicName, L"bgm\\bgmme%02u.ogg", preset.music);
-    g_vn.battleStageNorm = i18n::normalize(g_vn.battleStageName);
-    g_vn.battleMusicNorm = i18n::normalize(g_vn.battleMusicName);
+    wchar_t stageBuf[24]{}, musicBuf[24]{};
+    swprintf_s(stageBuf, L"bg\\bg%02u.dat", preset.stage);
+    swprintf_s(musicBuf, L"bgm\\bgmme%02u.ogg", preset.music);
+    g_vn.battleStageNorm = i18n::normalize(stageBuf);
+    g_vn.battleMusicNorm = i18n::normalize(musicBuf);
     g_vn.stageOverride = hasAsset(s, "common/vn/battle/" + g_vn.battleStageNorm);
     g_vn.musicOverride = hasAsset(s, "common/vn/battle/" + g_vn.battleMusicNorm);
     if (g_vn.stageOverride) gameImage[0x3B63D0] = 0;
@@ -152,7 +144,7 @@ void startVnArcadeBattle(unsigned side, const vn_ingame::BattlePreset& preset) {
 void __cdecl dispatchQueuedVnBattle() {
     // Commit during the game update, before the dispatcher reads the screen.
     // The loader and VS demo render normally on this tick and subsequent ticks.
-    if (g_vn.battleQueued) {
+    if (g_vn.battleQueued && !isTeamActive()) {
         g_vn.battleQueued = false;
         const unsigned side = arcadePlayerSide();
         std::optional<vn_ingame::BattlePreset> preset;
@@ -180,13 +172,16 @@ void __cdecl dispatchQueuedVnBattle() {
         }
     }
     reinterpret_cast<void (__cdecl*)()>(gameImage + kVnBeforeDispatchTarget)();
+    // Loader completion can redirect to Title without ever ticking the main menu.
+    cleanupMenuOwnership(*reinterpret_cast<const DWORD*>(gameImage + kVnCurrentScreen));
 }
 
 bool usingVnBattleRules() {
-    return g_vn.battle.active() && *reinterpret_cast<const DWORD*>(gameImage + 0x1CA794) == 0x10;
+    return !isTeamActive() && g_vn.battle.active() && *reinterpret_cast<const DWORD*>(gameImage + 0x1CA794) == 0x10;
 }
 
 void __fastcall selectVnCpuStyle(unsigned port) {
+    if (handleSurvivalCpuStyle(port)) return;
     // The regular arcade picker only tries styles 0 through 2. G-Akiha ships with boss style 9.
     auto* fighter = arcadeFighter(port);
     const int rushStyle = inBossRush() ? boss_rush::cpuStyle(fighter[2]) : -1;
@@ -202,7 +197,7 @@ void __fastcall selectVnCpuStyle(unsigned port) {
 // The novel also borrows a one-stage AACC route for every individual fight.
 bool __cdecl useAaccStageHandicap() {
     return *reinterpret_cast<const DWORD*>(gameImage + kCpuModeField) == 0x10
-        && !g_vn.battle.active() && g_storyEdition == 0;
+        && !g_vn.battle.active() && !isSurvivalActive() && !isTagActive() && !isTeamActive() && g_storyEdition == 0;
 }
 
 __declspec(naked) void compareCpuArcadeMode() {
@@ -224,10 +219,15 @@ void __cdecl loadVnArcadeRules() {
     reinterpret_cast<void (__cdecl*)()>(gameImage + kVnArcadeRules)();
     if (g_vn.roundTarget && usingVnBattleRules())
         *reinterpret_cast<DWORD*>(gameImage + 0x1BEF6C) = g_vn.roundTarget;
+    applyBossRoundRules();
+    applySurvivalBattleRules();
+    applyTagBattleRules();
 }
 
 void __fastcall updateVnCircuit(BYTE* fighter) {
     const auto update = reinterpret_cast<void (__thiscall*)(void*)>(gameImage + kVnCircuitUpdate);
+    if (isTeamBattleActive()) return update(fighter);
+    if (handleTagCircuitUpdate(fighter)) return;
     const unsigned port = fighter[0x2F0];
     if (g_vn.permanentMaxPorts && usingVnBattleRules() && port < 2 &&
         (g_vn.permanentMaxPorts & (1u << port)) &&
@@ -252,15 +252,21 @@ void __fastcall updateVnCircuit(BYTE* fighter) {
 
 int __fastcall captureVnArcadeResult(unsigned winner) {
     const int result = reinterpret_cast<int (__fastcall*)(unsigned)>(gameImage + kVnArcadeResult)(winner);
+    if (inBossRush()) captureBossResult(winner, result);
     // The arcade engine substitutes a CPU win when a final draw has no winner.
     const auto mode = *reinterpret_cast<const DWORD*>(gameImage + 0x1CA794);
     if (g_vn.battle.active() && mode == 0x10 && winner == 0xFF && result == -1)
         g_vn.arcadeDraw = true;
+    if (isSurvivalBattleActive() && mode == 0x10 && winner == 0xFF && result == -1)
+        recordSurvivalDraw();
     return result;
 }
 
 void __fastcall commitVnFight(void* fight) {
     reinterpret_cast<void (__thiscall*)(void*)>(gameImage + kVnCommitFight)(fight);
+    if (isTeamActive()) return;
+    if (handleSurvivalCommitFight()) return;
+    if (inBossRush()) commitBossResult(*reinterpret_cast<const DWORD*>(gameImage + kVnCurrentScreen));
     if (!g_vn.battle.active() || *reinterpret_cast<const DWORD*>(gameImage + kVnCurrentScreen) != 5)
         return;
     // Commit the winner before redirecting to the stock return-to-menu path.
@@ -271,6 +277,7 @@ void __fastcall commitVnFight(void* fight) {
 
 void updateVnPreview(IDirect3DDevice9* device) {
     using vn_ingame::Action;
+    if (!g_vn.menuPaused && !g_vn.battle.active()) return;
     std::lock_guard<std::mutex> overlayLock(overlayDeviceMutex);
     if (deviceLost) return;
     const ULONGLONG now = GetTickCount64();
@@ -292,7 +299,6 @@ void updateVnPreview(IDirect3DDevice9* device) {
         g_vn.overlay->draw(device);
         return;
     }
-    if (!g_vn.menuPaused) return;
     if (g_vn.battleQueued) {
         g_vn.overlay->draw(device, false);
         return;
@@ -331,17 +337,6 @@ void updateVnPreview(IDirect3DDevice9* device) {
     // Sample the first focused frame as a baseline so alt-tabbing back with a held key never fires edges.
     const bool acceptInput = focused && g_vn.wasFocused && !openingStory && !g_vn.waitForPadRelease;
     g_vn.wasFocused = focused;
-
-    unsigned keys = 0;
-    unsigned navHeld = 0;
-    if (focused) {
-        for (unsigned i = 0; i < _countof(bindings); ++i)
-            if (GetAsyncKeyState(bindings[i]) < 0) keys |= 1u << i;
-        for (unsigned i = 0; i < _countof(navigation); ++i)
-            if (GetAsyncKeyState(navigation[i]) < 0) navHeld |= 1u << i;
-    }
-    const unsigned pressed = acceptInput ? (keys & ~g_vn.bindingPrevKeys) : 0;
-    g_vn.bindingPrevKeys = keys;
 
     constexpr unsigned kConfirmBit = vn_ingame::menuInputBit(vn_ingame::PadInput::Confirm);
     constexpr unsigned kBackBit = vn_ingame::menuInputBit(vn_ingame::PadInput::Back);
@@ -394,12 +389,24 @@ void updateVnPreview(IDirect3DDevice9* device) {
         break;
     }
 
+    unsigned keys = 0;
+    unsigned navHeld = 0;
+    if (focused) {
+        for (unsigned i = 0; i < _countof(bindings); ++i)
+            if (GetAsyncKeyState(bindings[i]) < 0) keys |= 1u << i;
+        for (unsigned i = 0; i < _countof(navigation); ++i)
+            if ((allowedKeys & (1u << i)) && GetAsyncKeyState(navigation[i]) < 0) navHeld |= 1u << i;
+    }
+    const unsigned pressed = acceptInput ? (keys & ~g_vn.bindingPrevKeys) : 0;
+    g_vn.bindingPrevKeys = keys;
+
     const unsigned freshEdges = g_vn.padFreshEdges & allowedMask;
     g_vn.padFreshEdges = 0;
-    const unsigned combinedHeld = (g_vn.padHeld | (navHeld & allowedKeys)) & allowedMask;
+    const unsigned combinedHeld = (g_vn.padHeld | navHeld) & allowedMask;
     const auto pad = g_vn.menuInput.update(now, combinedHeld, freshEdges, acceptInput,
                                            static_cast<unsigned>(vnScreen), repeat);
-    const bool padExit = focused && !pressed && g_vn.overlay->updatePad(now, pad);
+    const bool padExit = focused && !pressed && pad != vn_ingame::PadInput::None &&
+                         g_vn.overlay->updatePad(now, pad);
     if ((pressed & (1u << exitBinding)) || padExit) {
         g_vn.overlay->close();
         restoreVnMenuMusic();
@@ -409,8 +416,10 @@ void updateVnPreview(IDirect3DDevice9* device) {
         return;
     }
     auto action = Action::None;
-    for (unsigned i = 0; i < exitBinding; ++i)
-        if (pressed & (1u << i)) { action = static_cast<Action>(i + 1); break; }
+    if (pressed) {
+        for (unsigned i = 0; i < exitBinding; ++i)
+            if (pressed & (1u << i)) { action = static_cast<Action>(i + 1); break; }
+    }
     if (focused && (pressed || pad == vn_ingame::PadInput::None)) g_vn.overlay->update(now, action);
     if (g_vn.overlay->takeBattleRequest()) {
         const auto& session = g_vn.overlay->session();

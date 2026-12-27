@@ -1,0 +1,346 @@
+{
+  "cues": [
+    {
+      "start_ms": 6720,
+      "end_ms": 13290,
+      "speaker": "akiha",
+      "kor": "아직도 이어지네요. 이제 와서 묻지만, 대체 어떤 로봇을 만든 건가요?"
+    },
+    {
+      "start_ms": 13370,
+      "end_ms": 15810,
+      "speaker": "satsuki",
+      "kor": "아, 나도 그거 듣고 싶어!"
+    },
+    {
+      "start_ms": 15890,
+      "end_ms": 20890,
+      "speaker": "satsuki",
+      "kor": "시온, 여길 짓고 있는 로봇은 대체 어떤 로봇이야?"
+    },
+    {
+      "start_ms": 21550,
+      "end_ms": 26885,
+      "speaker": "sion",
+      "kor": "참 말씀드리기 송구합니다만, 오시리스의 모래를 모델로 제작했습니다."
+    },
+    {
+      "start_ms": 26965,
+      "end_ms": 27375,
+      "speaker": "satsuki",
+      "kor": "어?"
+    },
+    {
+      "start_ms": 27455,
+      "end_ms": 28025,
+      "speaker": "kohaku",
+      "kor": "네?"
+    },
+    {
+      "start_ms": 28105,
+      "end_ms": 29905,
+      "speaker": "ries",
+      "kor": "오시리스라고..."
+    },
+    {
+      "start_ms": 30525,
+      "end_ms": 35500,
+      "speaker": "satsuki",
+      "kor": "그, 그거 타타리를 일으킨 그 오시리스 씨 말이에요?!"
+    },
+    {
+      "start_ms": 35765,
+      "end_ms": 42550,
+      "speaker": "sion",
+      "kor": "네. 공사용 AI를 만들 때 기존 모델을 참고하는 편이 효율적이라서..."
+    },
+    {
+      "start_ms": 42930,
+      "end_ms": 47095,
+      "speaker": "akiha",
+      "kor": "그, 그저 편하자고 그런 괴물을 재활용한 건가요, 당신은?!"
+    },
+    {
+      "start_ms": 47305,
+      "end_ms": 52310,
+      "speaker": "akiha",
+      "kor": "오시리스의 모래가 얼마나 민폐였는지 잊으신 건 아니겠죠!"
+    },
+    {
+      "start_ms": 52390,
+      "end_ms": 55275,
+      "speaker": "kohaku",
+      "kor": "무슨 소리인지 전혀 모르겠는 거기 당신!"
+    },
+    {
+      "start_ms": 55355,
+      "end_ms": 61410,
+      "speaker": "kohaku",
+      "kor": "자세한 건 PS2판 '멜티 블러드 액트리스 어게인'을 플레이해 주세요~!"
+    },
+    {
+      "start_ms": 61490,
+      "end_ms": 65420,
+      "speaker": "sion",
+      "kor": "어, 어디까지나 모델 케이스로\n참고만 했을 뿐입니다!"
+    },
+    {
+      "start_ms": 65500,
+      "end_ms": 70280,
+      "speaker": "sion",
+      "kor": "기능은 건설로 제한했고, 닮은 건 형태뿐일 터였는데요..."
+    },
+    {
+      "start_ms": 70360,
+      "end_ms": 74255,
+      "speaker": "satsuki",
+      "kor": "근데 그 로봇이 어째서 이런 건물을..."
+    },
+    {
+      "start_ms": 74335,
+      "end_ms": 75985,
+      "speaker": "sion",
+      "kor": "글쎄요..."
+    },
+    {
+      "start_ms": 76145,
+      "end_ms": 84185,
+      "speaker": "sion",
+      "kor": "인류를 구한다는 과제에, 멸망은 피할 수 없으니 사후에 의의 있는 것을 남긴다..."
+    },
+    {
+      "start_ms": 84265,
+      "end_ms": 86840,
+      "speaker": "sion",
+      "kor": "그렇게 접근한 존재가 오시리스입니다."
+    },
+    {
+      "start_ms": 87820,
+      "end_ms": 94680,
+      "speaker": "sion",
+      "kor": "거칠게 말하자면 그녀는 피라미드의 오마주, 인류의 위령비 같은 존재였죠."
+    },
+    {
+      "start_ms": 95720,
+      "end_ms": 100200,
+      "speaker": "sion",
+      "kor": "그런 그녀의 기본 사상을 핵으로 만든 AI가 오시리스 카이입니다."
+    },
+    {
+      "start_ms": 100280,
+      "end_ms": 103890,
+      "speaker": "ries",
+      "kor": "분명히 말했다. 방금 오시리스 카이라고 분명히 말했어."
+    },
+    {
+      "start_ms": 103970,
+      "end_ms": 107870,
+      "speaker": "satsuki",
+      "kor": "이름부터 이미 반역할 운명 확정이잖아~!"
+    },
+    {
+      "start_ms": 109785,
+      "end_ms": 113495,
+      "speaker": "sion",
+      "kor": "따라서 이 피라미드는 거대한 보관고입니다."
+    },
+    {
+      "start_ms": 113795,
+      "end_ms": 118860,
+      "speaker": "sion",
+      "kor": "과거와 현재의 인류 역사를 무분별하게 재현하고 보존하는 거죠."
+    },
+    {
+      "start_ms": 118940,
+      "end_ms": 123895,
+      "speaker": "sion",
+      "kor": "사츠키의 방이 부자연스러울 만큼 정밀했던 것도 그 때문일 겁니다."
+    },
+    {
+      "start_ms": 125130,
+      "end_ms": 131130,
+      "speaker": "akiha",
+      "kor": "기막히네요... 그래서 이토록 구식이고 죽음을 헐값에 다루는 거군요."
+    },
+    {
+      "start_ms": 131285,
+      "end_ms": 137080,
+      "speaker": "satsuki",
+      "kor": "저기... 설마 지구 전체를 이런 식으로 만들려는 건 아니지?!"
+    },
+    {
+      "start_ms": 137410,
+      "end_ms": 140695,
+      "speaker": "sion",
+      "kor": "유감스럽게도 부정할 수 없습니다."
+    },
+    {
+      "start_ms": 141465,
+      "end_ms": 147130,
+      "speaker": "sion",
+      "kor": "오시리스 카이의 최종 목적은 원본과 똑같은 문명의 디오라마입니다."
+    },
+    {
+      "start_ms": 147540,
+      "end_ms": 151895,
+      "speaker": "sion",
+      "kor": "그 크기는 지금의 문명사회와 같아야만 하겠죠."
+    },
+    {
+      "start_ms": 153815,
+      "end_ms": 159610,
+      "speaker": "akiha",
+      "kor": "저번에도 이번에도, 당신이 얽히면 스케일이 대뜸 커지네요, 시온."
+    },
+    {
+      "start_ms": 160615,
+      "end_ms": 165460,
+      "speaker": "akiha",
+      "kor": "그래서 코하쿠? 넌 대체\n어디서 저런 걸 알게 된 거야?"
+    },
+    {
+      "start_ms": 165540,
+      "end_ms": 167310,
+      "speaker": "kohaku",
+      "kor": "무슨 말씀이신지요?"
+    },
+    {
+      "start_ms": 167390,
+      "end_ms": 169605,
+      "speaker": "akiha",
+      "kor": "공사 로봇이랑 협력한 게 아니면,"
+    },
+    {
+      "start_ms": 169685,
+      "end_ms": 173805,
+      "speaker": "akiha",
+      "kor": "입구에서 여기까지 지름길로 올 수 있을 리 없잖아."
+    },
+    {
+      "start_ms": 173885,
+      "end_ms": 178080,
+      "speaker": "kohaku",
+      "kor": "아, 네! 10년 지기 펜팔 친구랍니다!"
+    },
+    {
+      "start_ms": 178160,
+      "end_ms": 183225,
+      "speaker": "akiha",
+      "kor": "시온이 막 만든 로봇이 어떻게\n10년 지기 펜팔 친구야!"
+    },
+    {
+      "start_ms": 183305,
+      "end_ms": 185000,
+      "speaker": "kohaku",
+      "kor": "신기하지요~."
+    },
+    {
+      "start_ms": 185080,
+      "end_ms": 188840,
+      "speaker": "kohaku",
+      "kor": "분명 인간과 기계의 경계를 초월한 우정이"
+    },
+    {
+      "start_ms": 188920,
+      "end_ms": 193940,
+      "speaker": "kohaku",
+      "kor": "덤으로 시공간과 이야기의 정합성까지 뛰어넘은 거랍니다~!"
+    },
+    {
+      "start_ms": 194020,
+      "end_ms": 196440,
+      "speaker": "akiha",
+      "kor": "자꾸 장난치면 진짜 화낼 거야!"
+    },
+    {
+      "start_ms": 196505,
+      "end_ms": 197335,
+      "speaker": "kohaku",
+      "kor": "매실장아찌!"
+    },
+    {
+      "start_ms": 197415,
+      "end_ms": 199600,
+      "speaker": "kohaku",
+      "kor": "아야, 아야야야야!"
+    },
+    {
+      "start_ms": 199680,
+      "end_ms": 202520,
+      "speaker": "kohaku",
+      "kor": "아키하 님의 두 손이 바이스처럼"
+    },
+    {
+      "start_ms": 202940,
+      "end_ms": 206255,
+      "speaker": "kohaku",
+      "kor": "제 머리를 조여 옵니다~!"
+    },
+    {
+      "start_ms": 206335,
+      "end_ms": 208130,
+      "speaker": "satsuki",
+      "kor": "역시 코하쿠 씨,"
+    },
+    {
+      "start_ms": 208210,
+      "end_ms": 211650,
+      "speaker": "satsuki",
+      "kor": "아무리 터무니없는 주장이라도 절대 안 굽히네..."
+    },
+    {
+      "start_ms": 211730,
+      "end_ms": 213365,
+      "speaker": "ries",
+      "kor": "본받고 싶진 않지만,"
+    },
+    {
+      "start_ms": 213770,
+      "end_ms": 215350,
+      "speaker": "ries",
+      "kor": "신념의 여성이군."
+    },
+    {
+      "start_ms": 215430,
+      "end_ms": 218240,
+      "speaker": "kohaku",
+      "kor": "에이, 칭찬하지 마세요~!"
+    },
+    {
+      "start_ms": 218510,
+      "end_ms": 219950,
+      "speaker": "kohaku",
+      "kor": "아야야야야야!"
+    },
+    {
+      "start_ms": 220030,
+      "end_ms": 226635,
+      "speaker": "kohaku",
+      "kor": "아키하 님, 기브, 기브! 그렇게 난폭하시면 시키 씨가 점점 더 멀어져요~!"
+    },
+    {
+      "start_ms": 226715,
+      "end_ms": 227650,
+      "speaker": "akiha",
+      "kor": "후후후..."
+    },
+    {
+      "start_ms": 227730,
+      "end_ms": 229685,
+      "speaker": "akiha",
+      "kor": "안심하렴."
+    },
+    {
+      "start_ms": 229765,
+      "end_ms": 234760,
+      "speaker": "akiha",
+      "kor": "여기서 네가 죽으면 오라버니께 고자질할 사람이 없을 테니까."
+    },
+    {
+      "start_ms": 234840,
+      "end_ms": 242785,
+      "speaker": "kohaku",
+      "kor": "지옥! 죽은 자는 말이 없다는 게 가훈인 토오노가는 지옥이에요~!"
+    }
+  ]
+}

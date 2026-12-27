@@ -70,11 +70,15 @@ public:
     }
     HRESULT STDMETHODCALLTYPE PreloadCharacters(UINT a, UINT b) override { return real->PreloadCharacters(a, b); }
     HRESULT STDMETHODCALLTYPE PreloadGlyphs(UINT a, UINT b) override { return real->PreloadGlyphs(a, b); }
+    static bool convertA(LPCSTR s, INT count, std::wstring& out) {
+        out = wideText(s, count, codePage(currentLang()));
+        return !(out.empty() && count && (count > 0 || *s));
+    }
     HRESULT STDMETHODCALLTYPE PreloadTextA(LPCSTR s, INT count) override {
         if (!s || count < -1) return E_INVALIDARG;
         try {
-            auto w = wideText(s, count, codePage(current()->lang));
-            if (w.empty() && count && (count > 0 || *s)) return E_INVALIDARG;
+            std::wstring w;
+            if (!convertA(s, count, w)) return E_INVALIDARG;
             return real->PreloadTextW(w.c_str(), count < 0 ? -1 : int(w.size()));
         } catch (...) { return E_OUTOFMEMORY; }
     }
@@ -84,8 +88,8 @@ public:
         trace(14, _ReturnAddress(), s, count, box, flags, color);
         if (!s || count < -1) return 0;
         try {
-            auto w = wideText(s, count, codePage(current()->lang));
-            if (w.empty() && count && (count > 0 || *s)) return 0;
+            std::wstring w;
+            if (!convertA(s, count, w)) return 0;
             return real->DrawTextW(sprite, w.c_str(), count < 0 ? -1 : int(w.size()), box, flags, color);
         } catch (...) { return 0; }
     }
@@ -117,10 +121,11 @@ inline HRESULT createFont(CreateW factory, void* device, INT height, UINT width,
     *out = nullptr;
     if (!factory) return E_NOINTERFACE;
     try {
-        const auto chain = faces(current()->lang);
+        const auto lang = currentLang();
+        const auto chain = faces(lang);
         Font* f = nullptr;
         const HRESULT hr = factory(device, height, width, weight, levels, italic, chain.charset,
-                                   precision, quality, pitch, preferredFace(chain), &f);
+                                   precision, quality, pitch, preferredFace(lang), &f);
         if (FAILED(hr)) return hr;
         if (!f) return E_UNEXPECTED;
         *out = new (std::nothrow) FontProxy(f);

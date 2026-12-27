@@ -2,13 +2,13 @@
   "10": {
     "id": "ch01_0010",
     "append_r": false,
-    "text": "To break through the Twelve Palaces,\nchange the industry's system, and save\nTohno, we took off running!",
+    "text": "To break through the Twelve Palaces, change the industry's system, and save Tohno, we took off running!",
     "cuts": []
   },
   "12": {
     "id": "ch01_0016",
     "append_r": true,
-    "text": "Between us and him stood twelve Gold\nHeroines in dazzling Shiny Dresses...",
+    "text": "Between us and him stood twelve Gold Heroines in dazzling Shiny Dresses...",
     "cuts": []
   },
   "15": {
@@ -29,25 +29,25 @@
   "20": {
     "id": "ch01_0029",
     "append_r": false,
-    "text": "First up, the fateful First Palace! No matter\nhow grand a palace stands in our way,\nI'm definitely not going to lose!",
+    "text": "First up, the fateful First Palace! No matter how grand a palace stands in our way, I'm definitely not going to lose!",
     "cuts": []
   },
   "29": {
     "id": "ch01_0042",
     "append_r": false,
-    "text": "There was a time when I thought that, too.\n...No, well, calling this a palace—or\nwhatever you'd even call it...",
+    "text": "...There was a time when I thought that, too. I mean, sure, a palace... if you can call it that...",
     "cuts": []
   },
   "37": {
     "id": "ch01_0054",
     "append_r": false,
-    "text": "It's clearly an abandoned botanical garden!!",
+    "text": "No matter how you look at it, that's an abandoned botanical garden!!",
     "cuts": []
   },
   "40": {
     "id": "ch01_0057",
     "append_r": false,
-    "text": "Thank you very much!",
+    "text": "Thank you very much for your time!",
     "cuts": []
   },
   "43": {
@@ -59,7 +59,7 @@
   "46": {
     "id": "ch01_0063",
     "append_r": false,
-    "text": "So THIS is where that woman lives!!",
+    "text": "So THIS is THAT woman's HOUSE!!",
     "cuts": []
   },
   "51": {
@@ -71,72 +71,72 @@
   "53": {
     "id": "ch01_0070",
     "append_r": false,
-    "text": "There's a nameplate. \"Expert's Gate\"...\nHow do you read that?",
+    "text": "There's a nameplate. \"Expert's Gate\"... How do you read that?",
     "cuts": []
   },
   "55": {
     "id": "ch01_0074",
     "append_r": false,
-    "text": "An expert is a {pro...to|pro no hito}. So, \"Proto Gate.\"\nBut what is this lifeless ruin...?\nCalling it a \"palace\" is laughable.",
+    "text": "\"Expert\" is {pro no hito|PRO ... TO}. Take the ends and you get \"Proto Gate.\" But look at this lifeless ruin. Some \"palace.\"",
     "cuts": []
   },
   "57": {
     "id": "ch01_0083",
     "append_r": false,
-    "text": "Um... Since it's the first of the zodiac,\nthe Gold Heroine here is the {Rat|Mouse}\nidol, right?",
+    "text": "Um... Since it's the first of the zodiac, the Gold Heroine here is the {Rat|Mouse} idol, right?",
     "cuts": []
   },
   "59": {
     "id": "ch01_0090",
     "append_r": false,
-    "text": "Going by the sound of it alone,\nshe sounds even weaker than us...",
+    "text": "Going by the sound of it alone, she sounds even weaker than us...",
     "cuts": []
   },
   "62": {
     "id": "ch01_0095",
     "append_r": false,
-    "text": "What are you babbling about, Yumizuka?!\nA mouse idol?! Just drawing her likeness\ncosts a fortune in copyright fees!!",
+    "text": "What are you babbling about, Yumizuka?! A mouse idol?! Just drawing her likeness costs a fortune in copyright fees!!",
     "cuts": []
   },
   "64": {
     "id": "ch01_0101",
     "append_r": false,
-    "text": "Carelessly draw one and it's instant M.I.B.!\nJust one squeaky laugh and Legal's on you!\nOh, how terrible!!",
+    "text": "Sketch that mouse and the MIB swoop in! One squeaky laugh and Legal calls you OUT! Oh, how terrible!!",
     "cuts": [
       [
         66,
-        88
+        83
       ]
     ]
   },
   "68": {
     "id": "ch01_0109",
     "append_r": false,
-    "text": "Woo-hoo! Yah-ha! Here we go!\nOh, mamma mia!",
+    "text": "Woo-hoo! Yah-ha! Here we go! Oh, mamma mia!",
     "cuts": []
   },
   "73": {
     "id": "ch01_0116",
     "append_r": false,
-    "text": "...No. That's the guy who, despite being a\nplumber, saves a kingdom, a tropical island,\nand eventually even a whole galaxy.",
+    "text": "...Wrong guy. That's the plumber who saved a kingdom, a tropical island and, eventually, an entire galaxy.",
     "cuts": []
   },
   "80": {
     "id": "ch01_0127",
     "append_r": false,
-    "text": "Hey! Who's been having conversations that'll\nget us chewed out by America and Kyoto?!",
+    "text": "Hey! Who's trying to get us in trouble with the lawyers in America AND Kyoto?!",
     "cuts": []
   },
   "83": {
     "id": "ch01_0134",
     "append_r": false,
-    "text": "So you're the Twelve Palaces intruders we\nwere warned about?! Halt! Entry without an\nappointment is forbidden, no matter who!",
+    "text": "So you're the Twelve Palaces intruders we were warned about?! Halt! Entry without an appointment is forbidden, no matter who!",
     "cuts": []
   },
   "85": {
     "id": "ch01_0140",
     "append_r": false,
-    "text": "No appointment, no ticket? You're neither\nguests nor fans, just a pack of man-stealing\nalley cats! I'll curse you to death!",
+    "text": "No appointment, no ticket? You're neither guests nor fans, just a pack of man-stealing alley cats! I'll curse you to death!",
     "cuts": []
   },
   "87": {
@@ -148,13 +148,13 @@
   "89": {
     "id": "ch01_0148",
     "append_r": false,
-    "text": "...Huh? That figure standing over there...\nThat's the Gold Heroine of the First Palace,\nright...?",
+    "text": "...Huh? That figure standing over there... That's the Gold Heroine of the First Palace, right...?",
     "cuts": []
   },
   "92": {
     "id": "ch01_0155",
     "append_r": false,
-    "text": "...? What is this spiritless {royal air|aura}?\nI sense room to grow, sure, yet it's far\ntoo faint...?",
+    "text": "...? What is this spiritless {royal air|aura}? I sense room to grow, sure, yet it's far too faint...?",
     "cuts": []
   },
   "94": {
@@ -177,37 +177,37 @@
   "101": {
     "id": "ch01_0173",
     "append_r": false,
-    "text": "Since she's one of the Gold Heroines, she\nought to be wearing a Shiny Dress bright\nenough to blind us... right... or...?",
+    "text": "Since she's one of the Gold Heroines, she ought to be wearing a Shiny Dress bright enough to blind us... right... or...?",
     "cuts": []
   },
   "104": {
     "id": "ch01_0180",
     "append_r": false,
-    "text": "...I don't know, she's just so plain...\nPersonally I'm all Love and Live for her,\nbut for a Gold, she's not very Gold at all!!",
+    "text": "...She's kinda plain. I mean, I'd Love to see her Live, but for a Gold Heroine, she's awfully short on gold!!",
     "cuts": []
   },
   "106": {
     "id": "ch01_0186",
     "append_r": false,
-    "text": "Her outfit may be fairy-tale witch, yet her\nvibe reeks of spiteful malice. That purple\nalso recalls a certain elf villainess.",
+    "text": "She dresses like a fairy-tale witch, but there's something nasty about her. That purple reminds me of a certain villainess from elf, too.",
     "cuts": []
   },
   "108": {
     "id": "ch01_0192",
     "append_r": false,
-    "text": "Rather than a {Cinderella|leading lady},\nshe feels more like a\n{pumpkin witch|supporting role}...",
+    "text": "Less of a {Cinderella|main role}, more of a {pumpkin witch|supporting role}...",
     "cuts": []
   },
   "110": {
     "id": "ch01_0206",
     "append_r": false,
-    "text": "Hmm... What a waste. If she were completely\nnaked under that cape, Tokimeki Tonight\nstyle, I'd have been an instant KO.",
+    "text": "Hmm... What a waste. If she were completely naked under that cape, Tokimeki Tonight style, I'd have been an instant KO.",
     "cuts": []
   },
   "112": {
     "id": "ch01_0212",
     "append_r": false,
-    "text": "We Executors are just as good at wearing\nnothing but a cape!",
+    "text": "We Executors are just as good at wearing nothing but a cape!",
     "cuts": []
   },
   "114": {
@@ -225,43 +225,43 @@
   "121": {
     "id": "ch01_0222",
     "append_r": false,
-    "text": "Oh! Wait—is that Sajyou the Himuro's World\nversion? She must be a resident of a gag\nworld, I just know it!",
+    "text": "Oh! Is this the Sajyou from Himuro's World? That'd explain it! She lives in a gag manga!",
     "cuts": []
   },
   "124": {
     "id": "ch01_0229",
     "append_r": false,
-    "text": "Oh, I see. That's kind of soothing.\nMaybe she'll just join our party like this?",
+    "text": "Oh, I see. That's kind of soothing. Maybe she'll just join our party like this?",
     "cuts": []
   },
   "129": {
     "id": "ch01_0238",
     "append_r": false,
-    "text": "K K U M M! (Kya Kya Ufufu Mucho Mucho.\nThat's giggling and getting VERY cozy.)",
+    "text": "K K U M M! (Kya Kya Ufufu Mucho Mucho. That's giggling and getting VERY cozy.)",
     "cuts": []
   },
   "145": {
     "id": "ch01_0256",
     "append_r": false,
-    "text": "Keep talking while I stand here quietly and\nI'll sue you, Mousney-style! No, actually,\ncursing you to death might be faster!!",
+    "text": "Give you an inch and you take a mile! I'll sue you, Mousney-style! Actually, it'd be quicker to curse you to death!!",
     "cuts": []
   },
   "148": {
     "id": "ch01_0261",
     "append_r": false,
-    "text": "Ghh... Less screen time than Satsuki, yet\nthis destructive power... Even at her worst,\nshe's still a Gold Heroine, I see.",
+    "text": "Ghh... Less screen time than Satsuki and she still hits that hard?! Even a washed-up Gold Heroine is still Gold...",
     "cuts": []
   },
   "151": {
     "id": "ch01_0268",
     "append_r": false,
-    "text": "I'm not washed up, and I DO get screen time!\nNow choose! Run home or let me curse you\nto death!!",
+    "text": "I'm not washed up, and I DO get screen time! Now choose! Run home or let me curse you to death!!",
     "cuts": []
   },
   "153": {
     "id": "ch01_0274",
     "append_r": false,
-    "text": "Choose one...? We can't go back!\nWe absolutely can't go back!!",
+    "text": "Choose one...? We can't go back! We absolutely can't go back!!",
     "cuts": [
       [
         155,
@@ -278,19 +278,19 @@
   "159": {
     "id": "ch01_0283",
     "append_r": false,
-    "text": "Ayaka Sajyou. The system currently ruling\nthis industry is far too merciless.",
+    "text": "Sajyou Ayaka. The system currently ruling this industry is far too merciless.",
     "cuts": []
   },
   "161": {
     "id": "ch01_0289",
     "append_r": false,
-    "text": "If you too are one of TM's heroines, surely\nyou recognize that the current state of\naffairs is wrong, don't you?",
+    "text": "If you too are one of TM's heroines, surely you recognize that the current state of affairs is wrong, don't you?",
     "cuts": []
   },
   "163": {
     "id": "ch01_0295",
     "append_r": false,
-    "text": "...Yes. It's true—the current heroine\nsystem really is wrong.",
+    "text": "...Yes. It's true—the current heroine system really is wrong.",
     "cuts": []
   },
   "165": {
@@ -302,25 +302,25 @@
   "167": {
     "id": "ch01_0301",
     "append_r": false,
-    "text": "As one of the Twelve, even watching from\nthe inside, I feel it painfully clearly.",
+    "text": "As one of the Twelve, even watching from the inside, I feel it painfully clearly.",
     "cuts": []
   },
   "169": {
     "id": "ch01_0305",
     "append_r": false,
-    "text": "This system makes no sense. For starters,\nwhat criteria they even use to classify\nheroines is a complete mystery.",
+    "text": "This system makes no sense. For starters, what criteria they even use to classify heroines is a complete mystery.",
     "cuts": []
   },
   "171": {
     "id": "ch01_0311",
     "append_r": false,
-    "text": "First of all, Ciel and Sa—Miss X over there\nare top-tier talents who belong in Gold!\nI fail to understand why they're Bronze...",
+    "text": "First of all, Ciel and Sa—Miss X over there are top-tier talents who belong in Gold! I fail to understand why they're Bronze...",
     "cuts": []
   },
   "174": {
     "id": "ch01_0318",
     "append_r": false,
-    "text": "Oh, that's not quite right.\nI'm in this spot by my own free will, you see.",
+    "text": "Oh, that's not quite right. I'm in this spot by my own free will, you see.",
     "cuts": []
   },
   "178": {
@@ -332,13 +332,13 @@
   "180": {
     "id": "ch01_0326",
     "append_r": false,
-    "text": "Sitting high and mighty as a Gold Heroine\njust isn't to my taste.",
+    "text": "Sitting high and mighty as a Gold Heroine just isn't to my taste.",
     "cuts": []
   },
   "182": {
     "id": "ch01_0330",
     "append_r": false,
-    "text": "I'd sooner fight beside Yumizuka than\nhelp oppress people! To put it sweetly,\nas a heroine would... kill 'em all!",
+    "text": "I'd sooner fight beside Yumizuka than help oppress people! To put it in soft, ladylike heroine terms... kill 'em all!",
     "cuts": []
   },
   "184": {
@@ -350,49 +350,49 @@
   "187": {
     "id": "ch01_0339",
     "append_r": false,
-    "text": "Well, my true goal is knocking that smug,\nairheaded blonde who acts like the \"Main of\nMains\" all the way down to Steel Level.",
+    "text": "Well, my true goal is knocking that smug, airheaded blonde who acts like the \"Main of Mains\" all the way down to Steel Level.",
     "cuts": []
   },
   "189": {
     "id": "ch01_0345",
     "append_r": false,
-    "text": "I too heard I could legally erase the ever-\nmultiplying Saber-type heroines, so I simply\ncouldn't hold back and rushed right over.",
+    "text": "I too heard I could legally erase the ever-multiplying Saber-type heroines, so I simply couldn't hold back and rushed right over.",
     "cuts": []
   },
   "193": {
     "id": "ch01_0353",
     "append_r": false,
-    "text": "Yes. Kill 'em all. Kill 'em all.\nThe renowned mathematician Pythagoras\nwrote thus in his own book:\n{18782|A jerk} + {18782|A jerk} = {37564|Kill 'em all!}!!",
+    "text": "Yes. Kill 'em all. Kill 'em all. The renowned mathematician Pythagoras wrote thus in his own book: {18782|A jerk} + {18782|A jerk} = {37564|Kill 'em all!}!!",
     "cuts": []
   },
   "196": {
     "id": "ch01_0389",
     "append_r": false,
-    "text": "Wait, am I about to get erased?! Erased?!\nShould I have cursed them to death with\nstraw dolls before we even met?!",
+    "text": "Wait, am I about to get erased?! Erased?! Should I have cursed them to death with straw dolls before we even met?!",
     "cuts": []
   },
   "199": {
     "id": "ch01_0396",
     "append_r": false,
-    "text": "...Witchcraft's her specialty, all right.\nWhat a nasty little streak.",
+    "text": "...Witchcraft's her specialty, all right. What a nasty little streak.",
     "cuts": []
   },
   "201": {
     "id": "ch01_0400",
     "append_r": false,
-    "text": "B-But I get the feeling she'll understand\nif we just talk it out!\nIsn't that right, Sajyou?!",
+    "text": "B-But I get the feeling she'll understand if we just talk it out! Isn't that right, Sajyou?!",
     "cuts": []
   },
   "203": {
     "id": "ch01_0406",
     "append_r": false,
-    "text": "...Indeed. Just as I said a moment ago,\nI also agree that the current system\nis completely wrong.",
+    "text": "...Indeed. Just as I said a moment ago, I also agree that the current system is completely wrong.",
     "cuts": []
   },
   "205": {
     "id": "ch01_0412",
     "append_r": false,
-    "text": "And you are not rebels at all.\nRather, I can fully understand that you're\nheroines of justice.",
+    "text": "And you are not rebels at all. Rather, I can fully understand that you're heroines of justice.",
     "cuts": []
   },
   "207": {
@@ -410,13 +410,13 @@
   "212": {
     "id": "ch01_0422",
     "append_r": false,
-    "text": "I get your point. That doesn't mean I'm\ngiving up my spot in the rankings!!",
+    "text": "I get it! But where I rank as a heroine is another matter entirely!!",
     "cuts": []
   },
   "214": {
     "id": "ch01_0426",
     "append_r": false,
-    "text": "Sure, I'm plain. Being the origin yet still\na newcomer, I can't beat the heroines\nabove me yet.",
+    "text": "Sure, I'm plain. Being the origin yet still a newcomer, I can't beat the heroines above me yet.",
     "cuts": [
       [
         216,
@@ -427,13 +427,13 @@
   "217": {
     "id": "ch01_0433",
     "append_r": false,
-    "text": "But having girls BELOW me look right\nthrough me, let alone beat me?\nI won't stand for it!",
+    "text": "But having girls BELOW me look right through me, let alone beat me? I won't stand for it!",
     "cuts": []
   },
   "219": {
     "id": "ch01_0437",
     "append_r": false,
-    "text": "It's right here in my bio! \"Kindhearted,\nprone to sulking and a terrible loser!\"",
+    "text": "It's right here in my bio! \"Kindhearted, prone to sulking and a terrible loser!\"",
     "cuts": []
   },
   "223": {
@@ -445,31 +445,31 @@
   "225": {
     "id": "ch01_0446",
     "append_r": false,
-    "text": "Since she has far less published lore than\nus, she keeps ping-ponging back and forth\nbetween righteous and downright sinister.",
+    "text": "Since she has far less published lore than us, she keeps ping-ponging back and forth between righteous and downright sinister.",
     "cuts": []
   },
   "228": {
     "id": "ch01_0453",
     "append_r": false,
-    "text": "For now, let's just beat her here\nand get that off our chests.",
+    "text": "For now, let's just beat her here and get that off our chests.",
     "cuts": []
   },
   "230": {
     "id": "ch01_0457",
     "append_r": false,
-    "text": "...!! No way! I can't fight\nsuch a nice person!",
+    "text": "...!! No way! I can't fight such a nice person!",
     "cuts": []
   },
   "232": {
     "id": "ch01_0461",
     "append_r": false,
-    "text": "Let's talk it out! We're all heroines! We can\nunderstand each other! Setsuna said so!",
+    "text": "Let's talk it out! We're all heroines! We can understand each other! Setsuna said so!",
     "cuts": []
   },
   "234": {
     "id": "ch01_0467",
     "append_r": false,
-    "text": "...Even so, Ayaka Sajyou ends up with three\nhandsome men as her pawns in a reverse\nharem—an ultra-winner in life, you know?",
+    "text": "...Even so, Sajyou Ayaka ends up with three handsome men as her pawns in a reverse harem—an ultra-winner in life, you know?",
     "cuts": []
   },
   "238": {
@@ -487,7 +487,7 @@
   "251": {
     "id": "ch01_0488",
     "append_r": false,
-    "text": "Not even a contest.\nThat tutorial fight was a piece of cake.",
+    "text": "Not even a contest. That tutorial fight was a piece of cake.",
     "cuts": []
   },
   "253": {
@@ -499,31 +499,31 @@
   "259": {
     "id": "ch01_0500",
     "append_r": false,
-    "text": "...Yes... Well, I already knew as much.\nEven if I'm both heroine and protagonist,\nI only have fifteen minutes of footage.",
+    "text": "...Yes... Well, I already knew as much. Even if I'm both heroine and protagonist, I only have fifteen minutes of footage.",
     "cuts": []
   },
   "261": {
     "id": "ch01_0506",
     "append_r": false,
-    "text": "No fame bonus, either. Sure, I'm in a\nspin-off manga, but that's a different me.",
+    "text": "No fame bonus, either. Sure, I'm in a spin-off manga, but that's a different me.",
     "cuts": []
   },
   "264": {
     "id": "ch01_0513",
     "append_r": false,
-    "text": "But I've learned one more thing.\nYou can do it.\nYou can bring down this system.",
+    "text": "But I've learned one more thing. You can do it. You can bring down this system.",
     "cuts": []
   },
   "266": {
     "id": "ch01_0519",
     "append_r": false,
-    "text": "...Getting punched genuinely hurt, and I\nstill have plenty to say to Yumizuka, but\nat heart I'm a heroine of justice too.",
+    "text": "...Getting punched genuinely hurt, and I still have plenty to say to Yumizuka, but at heart I'm a heroine of justice too.",
     "cuts": []
   },
   "268": {
     "id": "ch01_0525",
     "append_r": false,
-    "text": "I'll give this to you. Mainly as an RPG\npost-battle \"Item Obtained\" flag sort of\nthing.",
+    "text": "I'll give this to you. Mainly to trigger that post-battle \"Item Obtained\" flag every RPG needs.",
     "cuts": [
       [
         270,
@@ -540,13 +540,13 @@
   "273": {
     "id": "ch01_0534",
     "append_r": false,
-    "text": "Nothing but formidable foes await from here\non up. Even so, if you hit a truly, truly\ndesperate pinch, please open this.",
+    "text": "Nothing but formidable foes await from here on up. Even so, if you hit a truly, truly desperate pinch, please open this.",
     "cuts": []
   },
   "276": {
     "id": "ch01_0541",
     "append_r": false,
-    "text": "Th-Thank you, Sajyou!! We'll put it to good\nuse and clear all twelve palaces!",
+    "text": "Th-Thank you, Sajyou!! We'll put it to good use and clear all twelve palaces!",
     "cuts": [
       [
         278,
@@ -557,19 +557,19 @@
   "298": {
     "id": "ch01_0565",
     "append_r": false,
-    "text": "...Well, nobody ever said a single word\nabout it actually being \"useful,\" though...",
+    "text": "...Well, nobody ever said a single word about it actually being \"useful,\" though...",
     "cuts": []
   },
   "302": {
     "id": "ch01_0571",
     "append_r": false,
-    "text": "Ayaka Sajyou. A rookie heroine with a\nstrong sense of justice and a mean streak.",
+    "text": "Sajyou Ayaka. A rookie heroine with a strong sense of justice and a mean streak.",
     "cuts": []
   },
   "304": {
     "id": "ch01_0577",
     "append_r": false,
-    "text": "Will the day ever come when she shows\nwhat her character can do? —That remains an\nunknown tale even the gods cannot foretell.",
+    "text": "Will the day ever come when she shows what her character can do? —That remains an unknown tale even the gods cannot foretell.",
     "cuts": []
   },
   "329": {
@@ -743,7 +743,7 @@
   "449": {
     "id": "ch01_0730",
     "append_r": false,
-    "text": "Absolute Territory Kick! You can't block it low!",
+    "text": "Absolute Territory Kick! Can't guard low!",
     "cuts": []
   },
   "452": {
@@ -827,7 +827,7 @@
   "498": {
     "id": "ch01_0778",
     "append_r": false,
-    "text": "Ayaka puts her hands up!",
+    "text": "Ayaka holds up her hands!",
     "cuts": []
   },
   "500": {
@@ -983,7 +983,7 @@
   "598": {
     "id": "ch01_0878",
     "append_r": false,
-    "text": "Riesbyfe: \"Right. First I'll straddle her.\"",
+    "text": "Riesbyfe: \"Right. First I'll take the mount.\"",
     "cuts": []
   },
   "601": {
@@ -995,7 +995,7 @@
   "609": {
     "id": "ch01_0889",
     "append_r": false,
-    "text": "Enough damage to kill Ayaka several times over.",
+    "text": "Overkill! Poor Ayaka's dead several times over.",
     "cuts": []
   },
   "611": {
@@ -1319,7 +1319,7 @@
   "819": {
     "id": "ch01_1101",
     "append_r": false,
-    "text": "Connection to Ayaka's brain established.",
+    "text": "Brain link established with Ayaka's noggin.",
     "cuts": []
   },
   "821": {
@@ -1343,7 +1343,7 @@
   "828": {
     "id": "ch01_1110",
     "append_r": false,
-    "text": "Ayaka is defeated in cyber sci-fi fashion.",
+    "text": "Ayaka goes down in true cyber-SF style.",
     "cuts": []
   },
   "836": {
@@ -1547,13 +1547,13 @@
   "953": {
     "id": "ch01_1234",
     "append_r": false,
-    "text": "Ciel relives a painful memory!",
+    "text": "Ciel's trauma comes flooding back!",
     "cuts": []
   },
   "955": {
     "id": "ch01_1236",
     "append_r": false,
-    "text": "Ayaka: \"Serves you right! Hahaha!\"",
+    "text": "Ayaka: \"Serves you right! lololol\"",
     "cuts": []
   },
   "961": {
@@ -1883,7 +1883,7 @@
   "1169": {
     "id": "ch01_1474",
     "append_r": false,
-    "text": "Mysterious Heroine X exits in style!",
+    "text": "Mysterious Heroine X makes a cool exit!",
     "cuts": []
   },
   "1828": {
@@ -2115,7 +2115,7 @@
   "3118": {
     "id": "ch01_3425",
     "append_r": false,
-    "text": "Satsukigami talks trash!",
+    "text": "Satsukigami uses Diss!",
     "cuts": []
   },
   "3149": {

@@ -91,8 +91,9 @@ def scan(entry, data):
 
 
 def read_scripts(pack):
-    return {name: pack.read(name) for name in pack.entries
-            if name.startswith("story/battle/jpn/") and name.endswith(".txt")}
+    with pack.batch_reader() as read:
+        return {name: read(name) for name in pack.entries
+                if name.startswith("story/battle/jpn/") and name.endswith(".txt")}
 
 
 def extract(pack):
@@ -172,7 +173,8 @@ def wrap_glyphs(glyphs, width, measure=widths):
         before, after = value[position - 1:position + 1]
         reopening = before in "。！？”" and value.startswith("……", position)
         return (position not in protected and (after not in KINSOKU_START or reopening) and before not in KINSOKU_END
-                and not (before == after and before in "—―…"))
+                and not (before == after and before in "—―…")
+                and not (after in "—―" and before not in "。！？”"))
 
     def layout(prefer_clauses):
         lines, start = [], 0
@@ -234,6 +236,16 @@ def encode_lines(lines, encoding):
 
 
 def wrap_win_quote(value):
+    stripped = value.strip()
+    if re.fullmatch(r"…+。?", stripped):
+        if win_widths(stripped) <= 36:
+            return [stripped]
+        trail = "。" if stripped.endswith("。") else ""
+        dots = len(stripped) - len(trail)
+        first = (dots // 2) & ~1
+        if first <= 0:
+            first = dots
+        return ["…" * first, "…" * (dots - first) + trail]
     if re.match(r"^\s*[①-⑤]", value):
         # The game reads a team speaker marker at the start of a physical row.
         turns = re.split(r"\s*[/／]?\s*(?=[①-⑤])", value.strip())

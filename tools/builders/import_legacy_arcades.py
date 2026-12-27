@@ -226,18 +226,33 @@ def validate(report, original):
         method='FNT MAKE EX advances, 24px fallback, no runtime rendering',
         units='px', maximum_by_group={})
     maxima = report['estimated_widths']['maximum_by_group']
-    def check(label, value):
+    from trilang_legacy_arcades import GAME as _GAME, MD_LAST, XM_WIDTH, WinFont, english as _en_fullwidth
+    _win_font = WinFont(_GAME) if (_GAME / '0004.p').is_file() else None
+    def check(label, value, *, win=False, ending=False):
         lines = value.split('\n')
+        plain = re.sub(r'[①-⑤]', '', value) if win else value
         if not all(line.strip() for line in lines):
             errors.append([label,'empty'])
-        if re.search(r'[^ -~\n]',value):
+        if re.search(r'[^ -~\n]',plain):
             errors.append([label,'non_ascii'])
-        if re.search(r'[\\<>#]',value):
+        if re.search(r'[\\<>#]',plain):
             errors.append([label,'engine_token'])
-        if len(lines)>3 or max(map(len,lines))>46:
-            errors.append([label,'layout',list(map(len,lines))])
-        advances = (sum(EN_ADVANCES[ord(c)-32] if ' ' <= c <= '~' else 24
-                        for c in line) for line in lines)
+        if _win_font is not None:
+            advances = [_win_font.width(_en_fullwidth(re.sub(r'[①-⑤]', '', line) if win else line))
+                        for line in lines]
+        else:
+            advances = [sum(EN_ADVANCES[ord(c)-32] if ' ' <= c <= '~' else 24
+                            for c in (re.sub(r'[①-⑤]', '', line) if win else line)) for line in lines]
+        max_rows = 4 if win else 3
+        if ending:
+            # Pre-wrapped ending captions must fit within the XM_WIDTH/MD_LAST (0.85x) box.
+            if len(lines) > 3 or any(
+                adv * 0.85 > (MD_LAST if idx == len(advances) - 1 else XM_WIDTH) + 1e-6
+                for idx, adv in enumerate(advances)
+            ):
+                errors.append([label, 'layout', [round(a * 0.85, 2) for a in advances]])
+        elif len(lines) > max_rows:
+            errors.append([label, 'layout', list(map(len, lines))])
         return len(lines), max(map(len, lines)), max(advances)
     for group, size in SIZES.items():
         paths = [location(group, lang) for lang in ('zh', 'jp', 'en')]
@@ -255,7 +270,7 @@ def validate(report, original):
             require(key.isascii(), key)
             if group in ('mbac','react'):
                 require(jp[key].strip() and zh[key].strip(), key)
-                measures.append(check(key,en[key]))
+                measures.append(check(key,en[key], win=':WIN:' in key))
             else:
                 for i,(z,j,e) in enumerate(zip(zh[key],jp[key],en[key],strict=True),1):
                     # JSON booleans and integral floats compare equal to
@@ -264,7 +279,9 @@ def validate(report, original):
                             and all(type(a) is type(b) is type(c) and a == b == c
                                     for a, b, c in zip(z[:4], j[:4], e[:4])) and
                             z[4].strip() and j[4].strip(), (group,key,i))
-                    measures.append(check(f'{group}/{key}/{i}',e[4]))
+                    measures.append(check(f'{group}/{key}/{i}',e[4],
+                                          win=(group == 'react_wins'),
+                                          ending=(group == 'react_ending')))
         require(len(measures)==size, group)
         maxima[group] = max(m[2] for m in measures)
         stats[group]=dict(keys=len(zh), units=size, max_lines=max(m[0] for m in measures),

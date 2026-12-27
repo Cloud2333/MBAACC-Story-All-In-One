@@ -1,0 +1,700 @@
+{
+  "cues": [
+    {
+      "start_ms": 3915,
+      "end_ms": 5355,
+      "speaker": "sion",
+      "kor": "오래 기다리셨습니다."
+    },
+    {
+      "start_ms": 5435,
+      "end_ms": 7185,
+      "speaker": "sion",
+      "kor": "그럼 갈까요."
+    },
+    {
+      "start_ms": 7505,
+      "end_ms": 9800,
+      "speaker": "satsuki",
+      "kor": "우후후, 기대된다~!"
+    },
+    {
+      "start_ms": 9970,
+      "end_ms": 13050,
+      "speaker": "ries",
+      "kor": "그래, 스튜디오까지는 아니더라도"
+    },
+    {
+      "start_ms": 13130,
+      "end_ms": 15945,
+      "speaker": "ries",
+      "kor": "노래방 정도의 방음은 되어 있으면 좋겠군."
+    },
+    {
+      "start_ms": 16025,
+      "end_ms": 17610,
+      "speaker": "sion",
+      "kor": "문제없습니다."
+    },
+    {
+      "start_ms": 17690,
+      "end_ms": 20410,
+      "speaker": "sion",
+      "kor": "그 로봇의 콘셉트는 단순하니까요."
+    },
+    {
+      "start_ms": 20650,
+      "end_ms": 23705,
+      "speaker": "sion",
+      "kor": "심시티도 아니고 심하우스 정도의 모델이니,"
+    },
+    {
+      "start_ms": 23990,
+      "end_ms": 25870,
+      "speaker": "sion",
+      "kor": "손쉽게 최적값을 산출해 낼 겁니다."
+    },
+    {
+      "start_ms": 26135,
+      "end_ms": 27090,
+      "speaker": "satsuki",
+      "kor": "그렇구나!"
+    },
+    {
+      "start_ms": 27170,
+      "end_ms": 30325,
+      "speaker": "satsuki",
+      "kor": "시온이 그렇게까지 말하니 안심이네."
+    },
+    {
+      "start_ms": 30405,
+      "end_ms": 35495,
+      "speaker": "satsuki",
+      "kor": "좋아! 하루만 지나면 꿈에 그리던 지붕 달린 단층집을 얻는 거야!"
+    },
+    {
+      "start_ms": 35580,
+      "end_ms": 37125,
+      "speaker": "ries",
+      "kor": "후후후..."
+    },
+    {
+      "start_ms": 37205,
+      "end_ms": 39340,
+      "speaker": "ries",
+      "kor": "사츠키는 욕심이 없군."
+    },
+    {
+      "start_ms": 39420,
+      "end_ms": 43960,
+      "speaker": "ries",
+      "kor": "이왕이면 마당 딸린 단독주택 정도는 꿈꿔 봐도 되지 않나?"
+    },
+    {
+      "start_ms": 48850,
+      "end_ms": 52090,
+      "speaker": "sion",
+      "kor": "(내가 보기엔 리즈도 욕심이 없다.)"
+    },
+    {
+      "start_ms": 52475,
+      "end_ms": 55450,
+      "speaker": "sion",
+      "kor": "(뒷골목은 복잡하게 얽힌 거미줄 같은 미로입니다.)"
+    },
+    {
+      "start_ms": 55740,
+      "end_ms": 58135,
+      "speaker": "sion",
+      "kor": "(광활한 공간은 기대할 수 없겠지만,)"
+    },
+    {
+      "start_ms": 58215,
+      "end_ms": 61945,
+      "speaker": "sion",
+      "kor": "(작은 연구소 수준의 다양성은 확보할 수 있을 터.)"
+    },
+    {
+      "start_ms": 63760,
+      "end_ms": 68015,
+      "speaker": "sion",
+      "kor": "(그렇게 우리 셋은 저마다의 기대를 품고,)"
+    },
+    {
+      "start_ms": 68095,
+      "end_ms": 71610,
+      "speaker": "sion",
+      "kor": "(화기애애하게 정든 뒷골목을 뒤로했다.)"
+    },
+    {
+      "start_ms": 73565,
+      "end_ms": 78840,
+      "speaker": "sion",
+      "kor": "(하지만 다음 날 밤, 다시 뒷골목에 모인 우리는)"
+    },
+    {
+      "start_ms": 79025,
+      "end_ms": 82550,
+      "speaker": "sion",
+      "kor": "(예상 밖의 광경을 마주하게 된다.)"
+    },
+    {
+      "start_ms": 85365,
+      "end_ms": 87895,
+      "speaker": "sion",
+      "kor": "MELTY BLOOD 드라마 CD"
+    },
+    {
+      "start_ms": 88365,
+      "end_ms": 90320,
+      "speaker": "sion",
+      "kor": "뒷골목 피라미드 나이트"
+    },
+    {
+      "start_ms": 106005,
+      "end_ms": 108170,
+      "speaker": "satsuki",
+      "kor": "저기... 시온?"
+    },
+    {
+      "start_ms": 108230,
+      "end_ms": 110905,
+      "speaker": "sion",
+      "kor": "아닙니다, 뭔가 착오가 있는 겁니다."
+    },
+    {
+      "start_ms": 111130,
+      "end_ms": 113160,
+      "speaker": "sion",
+      "kor": "국가적 음모의 냄새가 납니다."
+    },
+    {
+      "start_ms": 113240,
+      "end_ms": 115465,
+      "speaker": "sion",
+      "kor": "네, 네, 그렇고말고요."
+    },
+    {
+      "start_ms": 115545,
+      "end_ms": 118550,
+      "speaker": "sion",
+      "kor": "실패니 책임이니, 그런 건\n저랑 무관한 일이라기보다,"
+    },
+    {
+      "start_ms": 118600,
+      "end_ms": 120235,
+      "speaker": "sion",
+      "kor": "솔직히 완전 예상 밖이라고요!"
+    },
+    {
+      "start_ms": 120315,
+      "end_ms": 122800,
+      "speaker": "satsuki",
+      "kor": "저기, 정신 좀 차려 봐~."
+    },
+    {
+      "start_ms": 123080,
+      "end_ms": 126460,
+      "speaker": "satsuki",
+      "kor": "이거 어떻게 봐도 피라미드잖아."
+    },
+    {
+      "start_ms": 126540,
+      "end_ms": 127970,
+      "speaker": "ries",
+      "kor": "하하하하."
+    },
+    {
+      "start_ms": 128050,
+      "end_ms": 131015,
+      "speaker": "ries",
+      "kor": "상당히 과감한 디자인이군."
+    },
+    {
+      "start_ms": 131095,
+      "end_ms": 135040,
+      "speaker": "ries",
+      "kor": "전부터 생각했지만, 시온에겐 예술 감각이 없군."
+    },
+    {
+      "start_ms": 135040,
+      "end_ms": 137845,
+      "speaker": "sion",
+      "kor": "그러니까 제 탓이 아니라고 했잖아요!"
+    },
+    {
+      "start_ms": 137925,
+      "end_ms": 143855,
+      "speaker": "sion",
+      "kor": "외관은 최대한 유지하고 내부만 개조하라고 분명히 지시했습니다."
+    },
+    {
+      "start_ms": 143935,
+      "end_ms": 148695,
+      "speaker": "sion",
+      "kor": "개축하더라도 지하로 파고들어야지, 지상에 증축하는 건 허락한 적..."
+    },
+    {
+      "start_ms": 149710,
+      "end_ms": 151460,
+      "speaker": "sion",
+      "kor": "아, 누가 옵니다."
+    },
+    {
+      "start_ms": 152095,
+      "end_ms": 155735,
+      "speaker": "kohaku",
+      "kor": "자자, 아키하 님, 이쪽이랍니다!"
+    },
+    {
+      "start_ms": 159065,
+      "end_ms": 164675,
+      "speaker": "akiha",
+      "kor": "어머, 놀랐네. 또 네 질 나쁜 농담인 줄 알았는데."
+    },
+    {
+      "start_ms": 164755,
+      "end_ms": 167545,
+      "speaker": "kohaku",
+      "kor": "어떠신가요, 아키하 님?"
+    },
+    {
+      "start_ms": 167655,
+      "end_ms": 172750,
+      "speaker": "kohaku",
+      "kor": "딱 봐도 재밌는 일이 벌어질 것 같아서 두근거리지 않나요!"
+    },
+    {
+      "start_ms": 172910,
+      "end_ms": 177305,
+      "speaker": "akiha",
+      "kor": "네가 저렇게 좋아한다는 건 꽤 심각한 사태라는 뜻이겠네."
+    },
+    {
+      "start_ms": 177385,
+      "end_ms": 182230,
+      "speaker": "kohaku",
+      "kor": "에엑! 제가 기뻐하면 바로 비상사태 확정인가요?!"
+    },
+    {
+      "start_ms": 182400,
+      "end_ms": 185555,
+      "speaker": "kohaku",
+      "kor": "그런 얄미운 기준으로 삼으시다니 슬퍼요~."
+    },
+    {
+      "start_ms": 185635,
+      "end_ms": 188740,
+      "speaker": "sion",
+      "kor": "그 목소리, 닥터와 아키하?"
+    },
+    {
+      "start_ms": 188820,
+      "end_ms": 191480,
+      "speaker": "kohaku",
+      "kor": "아잉, 싫어요 시온 씨!"
+    },
+    {
+      "start_ms": 191560,
+      "end_ms": 195775,
+      "speaker": "kohaku",
+      "kor": "후드를 안 썼을 땐 제대로 코하쿠라고 불러 주세요."
+    },
+    {
+      "start_ms": 195855,
+      "end_ms": 198545,
+      "speaker": "sion",
+      "kor": "실례. 코하쿠와 아키하군요."
+    },
+    {
+      "start_ms": 198625,
+      "end_ms": 200180,
+      "speaker": "akiha",
+      "kor": "시온?"
+    },
+    {
+      "start_ms": 200260,
+      "end_ms": 202260,
+      "speaker": "akiha",
+      "kor": "혹시 이거, 당신이?"
+    },
+    {
+      "start_ms": 202340,
+      "end_ms": 204250,
+      "speaker": "sion",
+      "kor": "어, 아, 아니, 그게..."
+    },
+    {
+      "start_ms": 204330,
+      "end_ms": 205480,
+      "speaker": "satsuki",
+      "kor": "응, 시온이야."
+    },
+    {
+      "start_ms": 205560,
+      "end_ms": 207980,
+      "speaker": "ries",
+      "kor": "그래, 시온 책임이지."
+    },
+    {
+      "start_ms": 209325,
+      "end_ms": 213495,
+      "speaker": "sion",
+      "kor": "인정하기 싫지만, 목격자 증언상 그렇게 되는군요."
+    },
+    {
+      "start_ms": 213925,
+      "end_ms": 217270,
+      "speaker": "sion",
+      "kor": "제 설계와는 전혀 딴판이 되어 버렸지만요."
+    },
+    {
+      "start_ms": 217455,
+      "end_ms": 219055,
+      "speaker": "akiha",
+      "kor": "그런가요."
+    },
+    {
+      "start_ms": 219385,
+      "end_ms": 225265,
+      "speaker": "akiha",
+      "kor": "그럼 이 피라미드 뿌리가 거리를 잠식하고 있다는 건 이미 알고 계시겠죠?"
+    },
+    {
+      "start_ms": 225345,
+      "end_ms": 228070,
+      "speaker": "sion",
+      "kor": "뭐... 그런 사태까지 벌어졌습니까?!"
+    },
+    {
+      "start_ms": 228150,
+      "end_ms": 236600,
+      "speaker": "kohaku",
+      "kor": "네, 시온 씨랑 유미즈카 씨가 돌아가실 무렵부터 저택 지하가 아주 난리가 났답니다."
+    },
+    {
+      "start_ms": 236700,
+      "end_ms": 239790,
+      "speaker": "kohaku",
+      "kor": "지하철 공사라도 시작된 줄 알았다니까요."
+    },
+    {
+      "start_ms": 239870,
+      "end_ms": 242460,
+      "speaker": "akiha",
+      "kor": "그래, 모른 척하고 싶었지만"
+    },
+    {
+      "start_ms": 242540,
+      "end_ms": 244880,
+      "speaker": "akiha",
+      "kor": "그럴 수도 없는 노릇이라서."
+    },
+    {
+      "start_ms": 245315,
+      "end_ms": 248250,
+      "speaker": "akiha",
+      "kor": "서둘러 해결하려고 조사하러 왔는데,"
+    },
+    {
+      "start_ms": 248955,
+      "end_ms": 251180,
+      "speaker": "akiha",
+      "kor": "이미 완전히 늦은 모양이네."
+    },
+    {
+      "start_ms": 251375,
+      "end_ms": 252760,
+      "speaker": "akiha",
+      "kor": "참 나."
+    },
+    {
+      "start_ms": 252840,
+      "end_ms": 257495,
+      "speaker": "akiha",
+      "kor": "이 피라미드, 불과 10분 전만 해도 40미터도 안 됐는데,"
+    },
+    {
+      "start_ms": 257575,
+      "end_ms": 260280,
+      "speaker": "akiha",
+      "kor": "지금은 60미터쯤으로 증축됐잖아."
+    },
+    {
+      "start_ms": 260360,
+      "end_ms": 263895,
+      "speaker": "ries",
+      "kor": "그래, 증식하는 점균 같군."
+    },
+    {
+      "start_ms": 264130,
+      "end_ms": 266900,
+      "speaker": "ries",
+      "kor": "봐라, 시온. 옆의 오피스 거리가,"
+    },
+    {
+      "start_ms": 266980,
+      "end_ms": 270455,
+      "speaker": "ries",
+      "kor": "아무렇지도 않게 이 피라미드에\n먹혀 들어가고 있어."
+    },
+    {
+      "start_ms": 271170,
+      "end_ms": 274810,
+      "speaker": "satsuki",
+      "kor": "아, 안에 있는 사람들은 괜찮을까...?"
+    },
+    {
+      "start_ms": 275365,
+      "end_ms": 277880,
+      "speaker": "sion",
+      "kor": "크, 큰일은 없을 겁니다."
+    },
+    {
+      "start_ms": 278120,
+      "end_ms": 281360,
+      "speaker": "sion",
+      "kor": "로봇에게 인명 최우선으로\n건축하라고 명령했으니까요."
+    },
+    {
+      "start_ms": 281440,
+      "end_ms": 285390,
+      "speaker": "kohaku",
+      "kor": "어머나, 인명 최우선은 참 훌륭하지만,"
+    },
+    {
+      "start_ms": 285470,
+      "end_ms": 288280,
+      "speaker": "kohaku",
+      "kor": "인권은 지켜지고 있을까요?"
+    },
+    {
+      "start_ms": 288360,
+      "end_ms": 289935,
+      "speaker": "kohaku",
+      "kor": "히히히히."
+    },
+    {
+      "start_ms": 290015,
+      "end_ms": 294945,
+      "speaker": "sion",
+      "kor": "그, 그건... 인권 기준은 꽤 주관적인 면이 많아서,"
+    },
+    {
+      "start_ms": 295025,
+      "end_ms": 297960,
+      "speaker": "sion",
+      "kor": "그러니까, 생명 활동이 유지되고 있고,"
+    },
+    {
+      "start_ms": 298040,
+      "end_ms": 301625,
+      "speaker": "sion",
+      "kor": "고통을 느끼지 않으면 충분히 지켜지는 셈이랄까..."
+    },
+    {
+      "start_ms": 301705,
+      "end_ms": 304345,
+      "speaker": "akiha",
+      "kor": "이래서 과학자라는 족속들은..."
+    },
+    {
+      "start_ms": 304975,
+      "end_ms": 306025,
+      "speaker": "akiha",
+      "kor": "코하쿠?"
+    },
+    {
+      "start_ms": 306110,
+      "end_ms": 309070,
+      "speaker": "akiha",
+      "kor": "미처 못 빠져나온 분들은 추후 구출하기로 하고,"
+    },
+    {
+      "start_ms": 309150,
+      "end_ms": 311900,
+      "speaker": "akiha",
+      "kor": "지금은 인근 주민들부터 서둘러 대피시키렴."
+    },
+    {
+      "start_ms": 311980,
+      "end_ms": 313920,
+      "speaker": "kohaku",
+      "kor": "알겠습니다아~!"
+    },
+    {
+      "start_ms": 314300,
+      "end_ms": 316855,
+      "speaker": "akiha",
+      "kor": "안심하긴 일러요, 시온."
+    },
+    {
+      "start_ms": 317240,
+      "end_ms": 319695,
+      "speaker": "akiha",
+      "kor": "전부터 말했잖아요."
+    },
+    {
+      "start_ms": 320025,
+      "end_ms": 321930,
+      "speaker": "akiha",
+      "kor": "연구하는 건 자유지만,"
+    },
+    {
+      "start_ms": 322010,
+      "end_ms": 325910,
+      "speaker": "akiha",
+      "kor": "문제가 생기면 책임지고 수습하라고요."
+    },
+    {
+      "start_ms": 325995,
+      "end_ms": 327395,
+      "speaker": "akiha",
+      "kor": "그것도 못 한다면..."
+    },
+    {
+      "start_ms": 327485,
+      "end_ms": 329050,
+      "speaker": "sion",
+      "kor": "알고 있습니다!"
+    },
+    {
+      "start_ms": 329130,
+      "end_ms": 331895,
+      "speaker": "sion",
+      "kor": "저에게도 크리에이터로서의 긍지가 있습니다!"
+    },
+    {
+      "start_ms": 332180,
+      "end_ms": 335930,
+      "speaker": "sion",
+      "kor": "본의는 아니지만, 안에 들어가 공사 로봇을 멈추겠습니다."
+    },
+    {
+      "start_ms": 336020,
+      "end_ms": 337880,
+      "speaker": "sion",
+      "kor": "당연히 도와주실 거죠?"
+    },
+    {
+      "start_ms": 337960,
+      "end_ms": 339150,
+      "speaker": "sion",
+      "kor": "사츠키, 리즈."
+    },
+    {
+      "start_ms": 339230,
+      "end_ms": 341390,
+      "speaker": "satsuki",
+      "kor": "어, 우리도?!"
+    },
+    {
+      "start_ms": 341930,
+      "end_ms": 346920,
+      "speaker": "satsuki",
+      "kor": "하지만 이거 이제 한두 사람이 어찌할 수준이 아닌데..."
+    },
+    {
+      "start_ms": 346920,
+      "end_ms": 349360,
+      "speaker": "sion",
+      "kor": "도와주실 거죠?"
+    },
+    {
+      "start_ms": 349680,
+      "end_ms": 352035,
+      "speaker": "satsuki",
+      "kor": "응... 어울려 줄게."
+    },
+    {
+      "start_ms": 352115,
+      "end_ms": 354515,
+      "speaker": "ries",
+      "kor": "둘이 간다면 나도 가지."
+    },
+    {
+      "start_ms": 354595,
+      "end_ms": 357880,
+      "speaker": "ries",
+      "kor": "원래 이럴 때를 위해 있는 셈이기도 하고."
+    },
+    {
+      "start_ms": 358160,
+      "end_ms": 362520,
+      "speaker": "ries",
+      "kor": "거기 두 사람도 시온에게 따지러만 온 건 아니겠지?"
+    },
+    {
+      "start_ms": 362950,
+      "end_ms": 366830,
+      "speaker": "akiha",
+      "kor": "그렇죠, 현장을 조사하러 왔을 뿐이지만"
+    },
+    {
+      "start_ms": 366910,
+      "end_ms": 369625,
+      "speaker": "akiha",
+      "kor": "원흉이 누군지 알았으니 이야기가 빠르네요."
+    },
+    {
+      "start_ms": 370075,
+      "end_ms": 372790,
+      "speaker": "akiha",
+      "kor": "저희도 동행하겠습니다."
+    },
+    {
+      "start_ms": 373555,
+      "end_ms": 376605,
+      "speaker": "akiha",
+      "kor": "가는 길에 자초지종을 설명해 주셔야 하니,"
+    },
+    {
+      "start_ms": 376685,
+      "end_ms": 378800,
+      "speaker": "akiha",
+      "kor": "각오해 두세요."
+    },
+    {
+      "start_ms": 379300,
+      "end_ms": 384220,
+      "speaker": "sion",
+      "kor": "그, 그거 든든하네요. 잘 부탁합니다, 아키하, 코하쿠."
+    },
+    {
+      "start_ms": 384300,
+      "end_ms": 388375,
+      "speaker": "satsuki",
+      "kor": "아하하하, 아키하 씨가 함께라니 든든하네요!"
+    },
+    {
+      "start_ms": 388455,
+      "end_ms": 391545,
+      "speaker": "akiha",
+      "kor": "신경 쓰지 않으셔도 됩니다, 유미즈카 씨."
+    },
+    {
+      "start_ms": 391970,
+      "end_ms": 393850,
+      "speaker": "akiha",
+      "kor": "그보다 시간이 아까워요."
+    },
+    {
+      "start_ms": 393930,
+      "end_ms": 395860,
+      "speaker": "akiha",
+      "kor": "시온, 입구는 어디죠?"
+    },
+    {
+      "start_ms": 395940,
+      "end_ms": 397900,
+      "speaker": "sion",
+      "kor": "네, 안내하겠습니다."
+    },
+    {
+      "start_ms": 398060,
+      "end_ms": 400665,
+      "speaker": "sion",
+      "kor": "현관 설정 위치는 저쪽일 겁니다."
+    }
+  ]
+}

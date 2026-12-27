@@ -23,9 +23,9 @@
     {
       "start_ms": 4810,
       "end_ms": 10605,
-      "en": "Hm. The boss chamber? How shall I\nput this... It looks unfinished.",
+      "en": "Hm. The boss chamber? How shall I put this... It looks unfinished.",
       "ja": "んー、ボス部屋にしては何と言うか、未完成な雰囲気だな。",
-      "zh": "嗯，这就是头目所在的房间？怎么说呢……好像还没完工啊。",
+      "zh": "唔，这Boss房怎么说呢……像是还没完工啊。",
       "review": "text_review",
       "speaker": "ries",
       "attribution": "audio_review",
@@ -58,7 +58,7 @@
     {
       "start_ms": 15005,
       "end_ms": 16695,
-      "en": "Yo, Ozzie!",
+      "en": "Hey, Ozzie!",
       "ja": "ヘイ！オッシー！",
       "zh": "嘿！奥西！",
       "review": "text_review",
@@ -81,9 +81,9 @@
     {
       "start_ms": 20080,
       "end_ms": 22320,
-      "en": "Check it out, Koha-baby.",
+      "en": "Check it out, yo, Kohakky.",
       "ja": "チェキラッチョ、コハッキー。",
-      "zh": "Check it out，小琥珀。",
+      "zh": "瞧好了哟，小琥珀。",
       "review": "text_review",
       "speaker": "osiris",
       "attribution": "audio_review",
@@ -92,7 +92,7 @@
     {
       "start_ms": 22490,
       "end_ms": 25530,
-      "en": "Yet this is a burial chamber,\nthe throne of death.",
+      "en": "Yet this is a burial chamber, the throne of death.",
       "ja": "ですが、ここは玄室、死の玉座。",
       "zh": "不过，这里是墓室，死亡的王座。",
       "review": "text_review",
@@ -147,7 +147,7 @@
     {
       "start_ms": 38370,
       "end_ms": 42125,
-      "en": "With those colors, she looks\njust like a poisonous mushroom.",
+      "en": "With those colors, she looks just like a poisonous mushroom.",
       "ja": "色合いといい、なんか毒キノコみたいだ。",
       "zh": "瞧这配色，活像一朵毒蘑菇。",
       "review": "text_review",
@@ -169,7 +169,7 @@
     {
       "start_ms": 43910,
       "end_ms": 51265,
-      "en": "Enough, Osiris Mk. II.\nInvoking creator privileges. Cancel\nthe unauthorized command in progress.",
+      "en": "Enough, Osiris Mk. II. Invoking creator privileges. Cancel the unauthorized command in progress.",
       "ja": "そこまでです、オシリス改。クリエイター権限を行使します。現在実行中の不正命令を破棄、",
       "zh": "到此为止了，奥西里斯改。现在行使创造者权限。撤销正在执行的违规指令，",
       "review": "text_review",
@@ -226,7 +226,7 @@
     {
       "start_ms": 59675,
       "end_ms": 63450,
-      "en": "So be it. Osiris Mk. II,\nemergency shutdown! All systems!",
+      "en": "So be it. Osiris Mk. II, emergency shutdown! All systems!",
       "ja": "やむを得ません。オシリス改、全機能強制停止！",
       "zh": "没办法了。奥西里斯改，强制停止全部机能！",
       "review": "text_review",
@@ -303,7 +303,7 @@
     {
       "start_ms": 80570,
       "end_ms": 85370,
-      "en": "Remote access password mismatch.\nConnection refused.",
+      "en": "Remote control code mismatch. Connection refused.",
       "ja": "リモート操作用の暗号コード不一致で、通信が拒絶されてしまっています。",
       "zh": "远程控制密码不匹配，通信请求被拒绝了。",
       "review": "text_review",
@@ -326,7 +326,7 @@
     {
       "start_ms": 88245,
       "end_ms": 91970,
-      "en": "but have you tried giving it a good\nwhack at a forty-five-degree angle?",
+      "en": "but have you tried giving it a good whack at a forty-five-degree angle?",
       "ja": "斜め45度の角度からいい感じで\n叩けば直るんじゃないかな。",
       "zh": "从斜上方45度角照准了敲一下，没准就好了呢？",
       "review": "text_review",
@@ -381,7 +381,7 @@
     {
       "start_ms": 107685,
       "end_ms": 111705,
-      "en": "Etherlite and firearms are\nforbidden in this burial chamber.",
+      "en": "Etherlite and firearms are forbidden in this burial chamber.",
       "ja": "この玄室でのエーテライトと\n銃の使用は禁止されている。",
       "zh": "这间墓室内禁止使用以太光纤和枪械。",
       "review": "text_review",
@@ -425,7 +425,7 @@
     {
       "start_ms": 122010,
       "end_ms": 126950,
-      "en": "Shall I unleash my ultimate move,\n\"The Unsent Love Letter\"?",
+      "en": "Shall I unleash my ultimate move, \"The Unsent Love Letter\"?",
       "ja": "最終奥義、出せなかった\n恋文をここで炸裂させても……",
       "zh": "要我在此发动最终奥义「没能送出的情书」吗……",
       "review": "text_review",
@@ -557,7 +557,7 @@
     {
       "start_ms": 145540,
       "end_ms": 148625,
-      "en": "After seeing that concert hall,\nhow can I possibly refuse?!",
+      "en": "After seeing that concert hall, how can I possibly refuse?!",
       "ja": "あのコンサートホールを見た後では、とても断りきれない！",
       "zh": "见识过那座演奏厅之后，这条件我实在拒绝不了！",
       "review": "text_review",
@@ -579,7 +579,7 @@
     {
       "start_ms": 150070,
       "end_ms": 153815,
-      "en": "Oh, honestly! Have you no\nresistance to temptation?!",
+      "en": "Oh, honestly! Have you no resistance to temptation?!",
       "ja": "あーもう、本当に自分の欲望に弱いですね、あなたは！",
       "zh": "啊，真是的！你怎么就这么经不起诱惑！",
       "review": "text_review",
@@ -681,7 +681,7 @@
     {
       "start_ms": 169050,
       "end_ms": 171145,
-      "en": "Has she taken\ncontrol of you...?!",
+      "en": "Has she taken control of you...?!",
       "ja": "さてはあなた、操られて……！",
       "zh": "莫非你被它操纵了……！",
       "review": "text_review",
@@ -715,7 +715,7 @@
     {
       "start_ms": 174055,
       "end_ms": 176745,
-      "en": "Society to Make Earth Sparkle\nwith Sloth and Ambition",
+      "en": "Society to Make Earth Sparkle with Sloth and Ambition",
       "ja": "「ダメと野望でキラキラ地球会」の趣旨に、",
       "zh": "「废柴与野心闪耀地球会」的宗旨，",
       "review": "text_review",
@@ -829,7 +829,7 @@
     {
       "start_ms": 191965,
       "end_ms": 193855,
-      "en": "like a disco ball!",
+      "en": "like a mirror ball!",
       "ja": "キラキラさせてしまおうという、",
       "zh": "闪闪发光——",
       "review": "text_review",
@@ -873,7 +873,7 @@
     {
       "start_ms": 201810,
       "end_ms": 205105,
-      "en": "Thanks, Ozzie! And since it's a disco ball,",
+      "en": "Thank you, Ozzie! And since it's a mirror ball,",
       "ja": "サンキュー、オッシー！\nちなみにミラーボールなので、",
       "zh": "谢啦，奥西！顺带一提，既然是镜球，",
       "review": "text_review",
@@ -887,7 +887,7 @@
       "end_ms": 208485,
       "en": "we even rely on other people to make us shine!",
       "ja": "光るのも自力ではなく他人任せでーす！",
-      "zh": "就连闪闪发光也全靠别人照亮啦！",
+      "zh": "连发光这种事，都得指望别人来照我们！",
       "review": "text_review",
       "speaker": "kohaku",
       "attribution": "audio_review",
@@ -1081,7 +1081,7 @@
     {
       "start_ms": 247625,
       "end_ms": 249230,
-      "en": "is entirely Koha-baby's fault.",
+      "en": "is all Kohakky's fault.",
       "ja": "コハッキーのせい。",
       "zh": "都是小琥珀害的。",
       "review": "text_review",

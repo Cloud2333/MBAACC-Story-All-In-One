@@ -1,0 +1,354 @@
+{
+  "id": "pyramid/09",
+  "locale": "rus",
+  "cues": [
+    {
+      "start_ms": 470,
+      "end_ms": 2165,
+      "speaker": "akiha",
+      "rus": "Тогда решено."
+    },
+    {
+      "start_ms": 2245,
+      "end_ms": 4365,
+      "speaker": "akiha",
+      "rus": "Сион, раз твоё оружие заблокировано,"
+    },
+    {
+      "start_ms": 4445,
+      "end_ms": 6325,
+      "speaker": "akiha",
+      "rus": "вычисли расположение кабелей и передай нам."
+    },
+    {
+      "start_ms": 6405,
+      "end_ms": 7265,
+      "speaker": "sion",
+      "rus": "Поняла."
+    },
+    {
+      "start_ms": 7345,
+      "end_ms": 10200,
+      "speaker": "akiha",
+      "rus": "Юмидзука-сан и Риз-сан перерубят кабели,"
+    },
+    {
+      "start_ms": 10280,
+      "end_ms": 11870,
+      "speaker": "akiha",
+      "rus": "а я вытащу батарею."
+    },
+    {
+      "start_ms": 11950,
+      "end_ms": 12710,
+      "speaker": "ries",
+      "rus": "Принято."
+    },
+    {
+      "start_ms": 12790,
+      "end_ms": 13840,
+      "speaker": "satsuki",
+      "rus": "А, да!"
+    },
+    {
+      "start_ms": 14065,
+      "end_ms": 15980,
+      "speaker": "akiha",
+      "rus": "Готовы?"
+    },
+    {
+      "start_ms": 16355,
+      "end_ms": 17650,
+      "speaker": "akiha",
+      "rus": "Твоим бесчинствам конец!"
+    },
+    {
+      "start_ms": 17890,
+      "end_ms": 19420,
+      "speaker": "akiha",
+      "rus": "Осирис Мк. II!"
+    },
+    {
+      "start_ms": 19500,
+      "end_ms": 20400,
+      "speaker": "osiris",
+      "rus": "Ох."
+    },
+    {
+      "start_ms": 20480,
+      "end_ms": 22425,
+      "speaker": "akiha",
+      "rus": "Ты повергла этот мир в хаос."
+    },
+    {
+      "start_ms": 22505,
+      "end_ms": 24580,
+      "speaker": "akiha",
+      "rus": "Вернёшь всё как было — и я прощу!"
+    },
+    {
+      "start_ms": 24660,
+      "end_ms": 25700,
+      "speaker": "akiha",
+      "rus": "Иначе..."
+    },
+    {
+      "start_ms": 25780,
+      "end_ms": 27380,
+      "speaker": "akiha",
+      "rus": "как законная правительница города"
+    },
+    {
+      "start_ms": 27675,
+      "end_ms": 28855,
+      "speaker": "akiha",
+      "rus": "и глава рода Тоно,"
+    },
+    {
+      "start_ms": 28935,
+      "end_ms": 30810,
+      "speaker": "akiha",
+      "rus": "я обрушу на тебя молот правосудия!"
+    },
+    {
+      "start_ms": 30975,
+      "end_ms": 31990,
+      "speaker": "sion",
+      "rus": "Что случилось?"
+    },
+    {
+      "start_ms": 32070,
+      "end_ms": 32725,
+      "speaker": "sion",
+      "rus": "Акиха,"
+    },
+    {
+      "start_ms": 32805,
+      "end_ms": 33620,
+      "speaker": "sion",
+      "rus": "с чего вдруг..."
+    },
+    {
+      "start_ms": 33700,
+      "end_ms": 35600,
+      "speaker": "akiha",
+      "rus": "Кхм, кхм..."
+    },
+    {
+      "start_ms": 36045,
+      "end_ms": 39930,
+      "speaker": "akiha",
+      "rus": "Ну, Осирис Мк. II? Что скажешь в своё оправдание?"
+    },
+    {
+      "start_ms": 40390,
+      "end_ms": 41335,
+      "speaker": "osiris",
+      "rus": "Э-э..."
+    },
+    {
+      "start_ms": 41415,
+      "end_ms": 47245,
+      "speaker": "akiha",
+      "rus": "Хмф... Раз упорствуешь, ничего не поделаешь. Все по местам!"
+    },
+    {
+      "start_ms": 47325,
+      "end_ms": 53830,
+      "speaker": "ries",
+      "rus": "Сацуки, что нашло на Акиху? Чего она так разошлась — минуту назад еле шла..."
+    },
+    {
+      "start_ms": 53915,
+      "end_ms": 57815,
+      "speaker": "satsuki",
+      "rus": "Хм, не знаю. Что с ней стряслось?"
+    },
+    {
+      "start_ms": 58000,
+      "end_ms": 63095,
+      "speaker": "kohaku",
+      "rus": "М-м... Госпожа Акиха, пощадите... М-м..."
+    },
+    {
+      "start_ms": 63860,
+      "end_ms": 65805,
+      "speaker": "akiha",
+      "rus": "Сион, как продвигается поиск?"
+    },
+    {
+      "start_ms": 65885,
+      "end_ms": 71350,
+      "speaker": "sion",
+      "rus": "Странно. Один кабель за спиной, один в воздухе у виска... И всего два?"
+    },
+    {
+      "start_ms": 71430,
+      "end_ms": 72290,
+      "speaker": "sion",
+      "rus": "Не может быть..."
+    },
+    {
+      "start_ms": 72340,
+      "end_ms": 73460,
+      "speaker": "ries",
+      "rus": "Где они, Сион?"
+    },
+    {
+      "start_ms": 73540,
+      "end_ms": 76045,
+      "speaker": "sion",
+      "rus": "Секунду, сканирую..."
+    },
+    {
+      "start_ms": 76395,
+      "end_ms": 78245,
+      "speaker": "satsuki",
+      "rus": "Ой, Сион, что случилось?"
+    },
+    {
+      "start_ms": 78670,
+      "end_ms": 82620,
+      "speaker": "sion",
+      "rus": "Весь пол в этой комнате — беспроводная зарядка!"
+    },
+    {
+      "start_ms": 82700,
+      "end_ms": 87180,
+      "speaker": "ries",
+      "rus": "Вот как. Значит, можно немного разгуляться."
+    },
+    {
+      "start_ms": 87260,
+      "end_ms": 89705,
+      "speaker": "satsuki",
+      "rus": "О! Значит, можно не сдерживаться!"
+    },
+    {
+      "start_ms": 90010,
+      "end_ms": 91515,
+      "speaker": "osiris",
+      "rus": "А, что?"
+    },
+    {
+      "start_ms": 91250,
+      "end_ms": 95590,
+      "speaker": "sion",
+      "rus": "К-кабели! Один на полу за спиной, второй в воздухе у левого виска!"
+    },
+    {
+      "start_ms": 95670,
+      "end_ms": 96905,
+      "speaker": "satsuki",
+      "rus": "Вперёд!"
+    },
+    {
+      "start_ms": 98740,
+      "end_ms": 100735,
+      "speaker": "ries",
+      "rus": "И-и раз!"
+    },
+    {
+      "start_ms": 100815,
+      "end_ms": 101865,
+      "speaker": "satsuki",
+      "rus": "Хья-а!"
+    },
+    {
+      "start_ms": 102545,
+      "end_ms": 104370,
+      "speaker": "satsuki",
+      "rus": "Ой! Перебор! Больно!"
+    },
+    {
+      "start_ms": 103125,
+      "end_ms": 104460,
+      "speaker": "ries",
+      "rus": "Я только начала!"
+    },
+    {
+      "start_ms": 105195,
+      "end_ms": 108775,
+      "speaker": "osiris",
+      "rus": "Проводное питание отключено. Переход в режим энергосбережения."
+    },
+    {
+      "start_ms": 106105,
+      "end_ms": 109400,
+      "speaker": "satsuki",
+      "rus": "Эх, раз!.. А-а-а!"
+    },
+    {
+      "start_ms": 109945,
+      "end_ms": 111630,
+      "speaker": "satsuki",
+      "rus": "Хоп!"
+    },
+    {
+      "start_ms": 111710,
+      "end_ms": 114325,
+      "speaker": "ries",
+      "rus": "Такого в твоих расчётах не было?!"
+    },
+    {
+      "start_ms": 114405,
+      "end_ms": 118870,
+      "speaker": "osiris",
+      "rus": "Разрушите усыпальницу — рухнет вся пирамида."
+    },
+    {
+      "start_ms": 119420,
+      "end_ms": 121720,
+      "speaker": "osiris",
+      "rus": "Вероятность такого выбора с вашей стороны..."
+    },
+    {
+      "start_ms": 121930,
+      "end_ms": 127070,
+      "speaker": "ries",
+      "rus": "А кто сказал, что я действую рационально?!"
+    },
+    {
+      "start_ms": 127310,
+      "end_ms": 129580,
+      "speaker": "osiris",
+      "rus": "Зона зарядки уничтожена."
+    },
+    {
+      "start_ms": 129055,
+      "end_ms": 129815,
+      "speaker": "ries",
+      "rus": "Ещё не всё!"
+    },
+    {
+      "start_ms": 129545,
+      "end_ms": 131880,
+      "speaker": "sion",
+      "rus": "Акиха, сейчас!"
+    },
+    {
+      "start_ms": 132310,
+      "end_ms": 136845,
+      "speaker": "osiris",
+      "rus": "Поиск себя... ускорен в... 300 раз..."
+    },
+    {
+      "start_ms": 136875,
+      "end_ms": 138085,
+      "speaker": "akiha",
+      "rus": "Замолчи!"
+    },
+    {
+      "start_ms": 138165,
+      "end_ms": 139970,
+      "speaker": "osiris",
+      "rus": "Угх..."
+    },
+    {
+      "start_ms": 143960,
+      "end_ms": 148000,
+      "speaker": "akiha",
+      "rus": "Отлично... Семейный позор успешно убран."
+    }
+  ]
+}

@@ -57,7 +57,7 @@ public:
         // The game thread owns device creation and teardown. Only the worker refills it.
         if (output_->device && running_.load()) return true;
         if (output_->device) {
-            shutdown();
+            closeOutput();
             if (output_->device) return false;
         }
         WAVEFORMATEX fmt{};
@@ -72,18 +72,19 @@ public:
         if (waveOutOpen(&output_->device, WAVE_MAPPER, &fmt, reinterpret_cast<DWORD_PTR>(output_->ready),
                         0, CALLBACK_EVENT) != MMSYSERR_NOERROR) {
             output_->device = nullptr;
-            shutdown();
+            closeOutput();
             return false;
         }
         for (int i = 0; i < BufferCount; ++i) {
             auto& buffer = output_->buffers[i];
             auto& header = output_->headers[i];
             buffer.fill(0);
+            header = {};
             header.lpData = reinterpret_cast<LPSTR>(buffer.data());
             header.dwBufferLength = static_cast<DWORD>(buffer.size() * sizeof(int16_t));
             if (waveOutPrepareHeader(output_->device, &header, sizeof(header)) != MMSYSERR_NOERROR ||
                 waveOutWrite(output_->device, &header, sizeof(header)) != MMSYSERR_NOERROR) {
-                shutdown();
+                closeOutput();
                 return false;
             }
         }
@@ -91,27 +92,32 @@ public:
         try {
             worker_ = std::thread(&AudioMixer::refill, this);
         } catch (const std::system_error&) {
-            shutdown();
+            closeOutput();
             return false;
         }
         return true;
     }
 
-    void shutdown() {
-        running_.store(false);
+    void closeOutput() {
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            running_.store(false);
+            clearChannelsLocked();
+        }
         if (output_->ready) SetEvent(output_->ready);
         if (worker_.joinable()) worker_.join();
         if (!output_->close()) OutputDebugStringA("Heroine12: waveOut teardown pending\n");
-        stopAll();
+    }
+
+    void shutdown() {
+        closeOutput();
         std::lock_guard<std::mutex> lock(mutex_);
         cache_.clear();
     }
 
     void stopAll() {
         std::lock_guard<std::mutex> lock(mutex_);
-        suspended_ = false;
-        for (auto& b : bgm_) b.reset();
-        for (auto& s : se_) s.reset();
+        clearChannelsLocked();
     }
 
     // Freeze the playback clocks with the script on pause, backlog and focus
@@ -132,10 +138,11 @@ public:
 
     bool playBgm(const std::filesystem::path& path, const std::string& key, bool loop,
                  float volume = 1.0f, unsigned fadeInMs = 0, unsigned startMs = 0) {
-        auto pcm = loadCached(path, key);
+        auto pcm = loadCached(path);
         if (!pcm) return false;
         if (!init()) return false;
         std::lock_guard<std::mutex> lock(mutex_);
+        if (!headless_ && !running_.load()) return false;
         if (!bgm_[0].start(pcm, key, loop, volume, fadeInMs, startMs)) return false;
         bgm_[1].reset();
         return true;
@@ -143,10 +150,11 @@ public:
 
     bool xchgBgm(const std::filesystem::path& path, const std::string& key, bool loop,
                  float volume, unsigned timeMs, unsigned overlapMs = 0, unsigned startMs = 0) {
-        auto pcm = loadCached(path, key);
+        auto pcm = loadCached(path);
         if (!pcm) return false;
         if (!init()) return false;
         std::lock_guard<std::mutex> lock(mutex_);
+        if (!headless_ && !running_.load()) return false;
         const bool crossfade = timeMs && bgm_[0].active && !bgm_[0].paused;
         const unsigned delayMs = crossfade && overlapMs < timeMs ? timeMs - overlapMs : 0;
         Channel next;
@@ -198,43 +206,48 @@ public:
         bgm_[0].fading = false;
     }
 
+    static constexpr int clampSeBuf(int buf) noexcept {
+        return (buf < 0 || buf >= SeSlots) ? 0 : buf;
+    }
+
     bool playSe(int buf, const std::filesystem::path& path, const std::string& key,
                 bool loop = false, float volume = 1.0f, unsigned fadeInMs = 0) {
-        if (buf < 0 || buf >= SeSlots) buf = 0;
-        auto pcm = loadCached(path, key);
+        buf = clampSeBuf(buf);
+        auto pcm = loadCached(path);
         if (!pcm) return false;
         if (!init()) return false;
         std::lock_guard<std::mutex> lock(mutex_);
+        if (!headless_ && !running_.load()) return false;
         return se_[buf].start(pcm, key, loop, volume, fadeInMs, 0);
     }
 
     void stopSe(int buf) {
-        if (buf < 0 || buf >= SeSlots) buf = 0;
+        buf = clampSeBuf(buf);
         std::lock_guard<std::mutex> lock(mutex_);
         se_[buf].reset();
     }
 
     void fadeOutSe(int buf, unsigned timeMs) {
-        if (buf < 0 || buf >= SeSlots) buf = 0;
+        buf = clampSeBuf(buf);
         std::lock_guard<std::mutex> lock(mutex_);
         if (se_[buf].active) se_[buf].beginFade(0.0f, timeMs, true);
     }
 
     void setSeVolume(int buf, float vol) {
-        if (buf < 0 || buf >= SeSlots) buf = 0;
+        buf = clampSeBuf(buf);
         std::lock_guard<std::mutex> lock(mutex_);
         se_[buf].gain = (std::clamp)(vol, 0.0f, 1.0f);
         se_[buf].fading = false;
     }
 
     bool sePlaying(int buf) const {
-        if (buf < 0 || buf >= SeSlots) buf = 0;
+        buf = clampSeBuf(buf);
         std::lock_guard<std::mutex> lock(mutex_);
         return se_[buf].active && !se_[buf].paused;
     }
 
     bool waitingForSound(bool music, bool fade, int buf) const {
-        if (buf < 0 || buf >= SeSlots) buf = 0;
+        buf = clampSeBuf(buf);
         std::lock_guard<std::mutex> lock(mutex_);
         const auto pending = [fade](const auto& ch) {
             return ch.active && !ch.paused && (fade ? ch.fading : !ch.loop);
@@ -243,7 +256,7 @@ public:
     }
 
     void finishFade(bool music, int buf) {
-        if (buf < 0 || buf >= SeSlots) buf = 0;
+        buf = clampSeBuf(buf);
         std::lock_guard<std::mutex> lock(mutex_);
         auto finish = [](auto& ch) {
             if (!ch.fading) return;
@@ -263,6 +276,14 @@ public:
         std::lock_guard<std::mutex> lock(mutex_);
         if (!bgm_[0].active || !bgm_[0].pcm || bgm_[0].pcm->sampleRate <= 0) return 0;
         return static_cast<unsigned>(bgm_[0].framePos * 1000.0 / bgm_[0].pcm->sampleRate);
+    }
+
+    bool bgmPositionMsIfKey(std::string_view expectedKey, unsigned& outMs) const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!bgm_[0].active || bgm_[0].key != expectedKey || !bgm_[0].pcm || bgm_[0].pcm->sampleRate <= 0)
+            return false;
+        outMs = static_cast<unsigned>(bgm_[0].framePos * 1000.0 / bgm_[0].pcm->sampleRate);
+        return true;
     }
 
     // Advance virtual playback clocks in headless mode
@@ -396,8 +417,9 @@ private:
                     dstStereo[i * 2] += v;
                     dstStereo[i * 2 + 1] += v;
                 } else {
-                    dstStereo[i * 2] += static_cast<float>(src[sIdx * 2]) * g;
-                    dstStereo[i * 2 + 1] += static_cast<float>(src[sIdx * 2 + 1]) * g;
+                    const size_t base = sIdx * static_cast<size_t>(chs);
+                    dstStereo[i * 2] += static_cast<float>(src[base]) * g;
+                    dstStereo[i * 2 + 1] += static_cast<float>(src[base + 1]) * g;
                 }
                 framePos += step;
                 if (framePos >= static_cast<double>(total)) {
@@ -408,10 +430,11 @@ private:
         }
     };
 
-    std::shared_ptr<DecodedPcm> loadCached(const std::filesystem::path& path, const std::string& key) {
+    std::shared_ptr<DecodedPcm> loadCached(const std::filesystem::path& path) {
+        const auto cacheKey = path.native();
         {
             std::lock_guard<std::mutex> lock(mutex_);
-            auto it = cache_.find(key);
+            auto it = cache_.find(cacheKey);
             if (it != cache_.end()) return it->second;
         }
         auto pcm = decodeOgg(path);
@@ -419,21 +442,33 @@ private:
         std::lock_guard<std::mutex> lock(mutex_);
         // The 69 shipped cues total about 80 MiB of decoded mono PCM.
         if (cache_.size() >= 80) cache_.clear();
-        cache_[key] = pcm;
+        cache_[cacheKey] = pcm;
         return pcm;
+    }
+
+    void clearChannelsLocked() {
+        suspended_ = false;
+        for (auto& b : bgm_) b.reset();
+        for (auto& s : se_) s.reset();
+    }
+
+    void refill() {
+        refillLoop();
+        // Serialize both failure publication and channel retirement with play*.
+        std::lock_guard<std::mutex> lock(mutex_);
+        running_.store(false);
+        clearChannelsLocked();
     }
 
     // WinMM callbacks cannot safely call waveOutWrite. An auto-reset event can
     // coalesce completions, so drain all returned buffers in submission order.
-    void refill() {
+    void refillLoop() {
         size_t next = 0;
         while (running_.load() && WaitForSingleObject(output_->ready, INFINITE) == WAIT_OBJECT_0) {
             while (running_.load() && (output_->headers[next].dwFlags & WHDR_DONE)) {
                 mixBuffer(output_->buffers[next].data());
                 if (!running_.load()) return;
                 if (waveOutWrite(output_->device, &output_->headers[next], sizeof(WAVEHDR)) != MMSYSERR_NOERROR) {
-                    running_.store(false);
-                    stopAll();
                     return;
                 }
                 next = (next + 1) % BufferCount;
@@ -472,7 +507,7 @@ private:
     std::unique_ptr<Output, Output::Dispose> output_{new Output};
     std::array<Channel, BgmSlots> bgm_{};
     std::array<Channel, SeSlots> se_{};
-    std::unordered_map<std::string, std::shared_ptr<DecodedPcm>> cache_;
+    std::unordered_map<std::wstring, std::shared_ptr<DecodedPcm>> cache_;
 };
 
 } // namespace heroine12

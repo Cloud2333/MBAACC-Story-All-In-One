@@ -65,23 +65,35 @@ inline std::string sha256(const std::string& data) {
     return digest.finish();
 }
 inline std::wstring wideAscii(std::string_view s) { return {s.begin(), s.end()}; }
+inline bool pathStartsWithDir(std::wstring_view path, std::wstring_view normDir) noexcept {
+    if (path.size() < normDir.size()) return false;
+    for (size_t i = 0; i < normDir.size(); ++i) {
+        wchar_t a = path[i] == L'\\' ? L'/' : path[i];
+        wchar_t b = normDir[i];
+        if (a == b) continue;
+        if (a < 128 && b < 128) {
+            if (a >= L'A' && a <= L'Z') a = static_cast<wchar_t>(a + 32);
+            if (b >= L'A' && b <= L'Z') b = static_cast<wchar_t>(b + 32);
+            if (a != b) return false;
+        } else if (CompareStringOrdinal(&a, 1, &b, 1, TRUE) != CSTR_EQUAL) {
+            return false;
+        }
+    }
+    return true;
+}
+inline bool validPathSegment(std::string_view part) noexcept {
+    if (part.empty() || part.back() == '.' || part.back() == ' ') return false;
+    const auto dot = part.find('.');
+    const auto name = dot == std::string_view::npos ? part : part.substr(0, dot);
+    if (name == "con" || name == "nul" || name == "aux" || name == "prn" ||
+        (name.size() == 4 && (name.substr(0, 3) == "com" || name.substr(0, 3) == "lpt") &&
+         name[3] >= '1' && name[3] <= '9')) return false;
+    return true;
+}
 inline std::string normalize(std::wstring_view rawPath, std::wstring_view gameDirectory = {},
                              bool gameDirNormalized = false) {
-    if (rawPath.empty()) return {};
-    wchar_t stackBuf[MAX_PATH * 2];
-    std::wstring heapPath;
-    wchar_t* data = stackBuf;
-    const size_t rawLen = rawPath.size();
-    if (rawLen > _countof(stackBuf)) {
-        heapPath.assign(rawPath);
-        data = heapPath.data();
-    } else {
-        wmemcpy(stackBuf, rawPath.data(), rawLen);
-    }
-    for (size_t i = 0; i < rawLen; ++i)
-        if (data[i] == L'\\') data[i] = L'/';
-    std::wstring_view path(data, rawLen);
-    if (path.front() == L'/') return {};
+    if (rawPath.empty() || rawPath.front() == L'/' || rawPath.front() == L'\\') return {};
+    std::wstring_view path = rawPath;
     if (!gameDirectory.empty()) {
         std::wstring_view root = gameDirectory;
         std::wstring normRoot;
@@ -91,41 +103,37 @@ inline std::string normalize(std::wstring_view rawPath, std::wstring_view gameDi
             if (normRoot.back() != L'/') normRoot += L'/';
             root = normRoot;
         }
-        const auto n = static_cast<int>(root.size());
-        if (path.size() >= root.size() &&
-            CompareStringOrdinal(path.data(), n, root.data(), n, TRUE) == CSTR_EQUAL)
-            path.remove_prefix(root.size());
+        if (pathStartsWithDir(path, root)) path.remove_prefix(root.size());
     }
-    while (path.size() >= 2 && path[0] == L'.' && path[1] == L'/') path.remove_prefix(2);
-    if (path.empty() || path.front() == L'/' || path.back() == L'/' || path.size() >= MAX_PATH) return {};
+    while (path.size() >= 2 && path[0] == L'.' && (path[1] == L'/' || path[1] == L'\\'))
+        path.remove_prefix(2);
+    if (path.empty() || path.front() == L'/' || path.front() == L'\\' ||
+        path.back() == L'/' || path.back() == L'\\' || path.size() >= MAX_PATH) return {};
     std::string result;
     result.reserve(path.size());
-    for (const auto c : path) {
+    size_t segStart = 0;
+    for (const auto raw : path) {
+        const wchar_t c = raw == L'\\' ? L'/' : raw;
         if (c < 32 || c > 126 || c == L':' || c == L'*' || c == L'?' || c == L'"' ||
             c == L'<' || c == L'>' || c == L'|') return {};
-        if (c == L'/' && !result.empty() && result.back() == '/') continue;
-        result += static_cast<char>(c >= L'A' && c <= L'Z' ? c + 32 : c);
+        if (c == L'/') {
+            if (!result.empty() && result.back() == '/') continue;
+            if (!validPathSegment(std::string_view(result).substr(segStart))) return {};
+            result += '/';
+            segStart = result.size();
+        } else {
+            result += static_cast<char>(c >= L'A' && c <= L'Z' ? c + 32 : c);
+        }
     }
-    const std::string_view view(result);
-    for (size_t pos = 0; pos < view.size();) {
-        const auto end = view.find('/', pos);
-        const auto part = end == std::string_view::npos ? view.substr(pos) : view.substr(pos, end - pos);
-        if (part.empty() || part.back() == '.' || part.back() == ' ') return {};
-        const auto dot = part.find('.');
-        const auto name = dot == std::string_view::npos ? part : part.substr(0, dot);
-        if (name == "con" || name == "nul" || name == "aux" || name == "prn" ||
-            (name.size() == 4 && (name.substr(0, 3) == "com" || name.substr(0, 3) == "lpt")
-             && name[3] >= '1' && name[3] <= '9')) return {};
-        if (end == std::string_view::npos) break;
-        pos = end + 1;
-    }
+    if (!validPathSegment(std::string_view(result).substr(segStart))) return {};
     return result;
 }
 inline bool stockArchive(std::string_view s) {
     return s.size() == 6 && s.substr(0,3) == "000" && s[3] >= '0' && s[3] <= '8' && s.substr(4) == ".p";
 }
 
-inline bool regularFile(const std::wstring& root, const std::wstring& rel) {
+inline bool regularFile(const std::wstring& root, const std::wstring& rel,
+                        DWORD* outAttributes = nullptr) {
     // Check every component below the trusted game root, including MBAACC_CN.
     const size_t rootLen = root.size(), relLen = rel.size();
     wchar_t stackBuf[MAX_PATH * 2];
@@ -146,7 +154,11 @@ inline bool regularFile(const std::wstring& root, const std::wstring& rel) {
         const DWORD attributes = GetFileAttributesW(buf);
         buf[cut] = saved;
         if (attributes == INVALID_FILE_ATTRIBUTES || (attributes & FILE_ATTRIBUTE_REPARSE_POINT)) return false;
-        if (i == std::wstring::npos) return !(attributes & FILE_ATTRIBUTE_DIRECTORY);
+        if (i == std::wstring::npos) {
+            if (attributes & FILE_ATTRIBUTE_DIRECTORY) return false;
+            if (outAttributes) *outAttributes = attributes;
+            return true;
+        }
         if (!(attributes & FILE_ATTRIBUTE_DIRECTORY)) return false;
     }
 }
@@ -198,16 +210,27 @@ struct Route {
     Action action = Action::Stock;
     const FileRecord* file = nullptr;
 };
-template<size_t N> inline bool known(const char* const (&names)[N], std::string_view key) {
-    return std::find(std::begin(names), std::end(names), key) != std::end(names);
+template<size_t N> inline int indexOf(const char* const (&names)[N], std::string_view key) noexcept {
+    for (size_t i = 0; i < N; ++i)
+        if (key == names[i]) return static_cast<int>(i);
+    return -1;
+}
+template<size_t N> inline bool known(const char* const (&names)[N], std::string_view key) noexcept {
+    return indexOf(names, key) >= 0;
 }
 
 class Catalog {
+    static constexpr size_t kModeCount = std::size(modes);
+    static constexpr size_t kLayerCount = std::size(locales) + 1; // locales + "common"
     using Table = std::map<std::string, Route, std::less<>>;
     std::map<std::string, FileRecord> files;
-    std::map<std::string, std::map<std::string, Table, std::less<>>, std::less<>> routes;
+    Table routes[kModeCount][kLayerCount];
     std::map<std::string, const FileRecord*, std::less<>> byPath;
     std::vector<const FileRecord*> movies;
+    static int layerIndex(std::string_view lang) noexcept {
+        if (lang == "common") return static_cast<int>(std::size(locales));
+        return indexOf(locales, lang);
+    }
     Catalog() = default;
     void ingest(Json manifest) {
         exactFields(manifest, {"abi","schema","rev","stock_hashes","files","routes","locales","modes"});
@@ -218,9 +241,8 @@ class Catalog {
         exactFields(hashes, {"MBAA.exe","steam_api.dll","0000.p","0001.p","0002.p","0003.p",
                             "0004.p","0005.p","0006.p","0007.p","0008.p"});
         for (auto& value : hashes) require(hexString(value.get<std::string>(), 64), "Invalid stock SHA-256");
-        std::set<std::string> paths;
-        constexpr const char* encodings[] = {"ascii-control","cp932","cp936-ui","bitmap-stock",
-                                             "bitmap-zh","utf8","binary"};
+        constexpr const char* encodings[] = {"ascii-control","cp932","cp936-ui","cp949-ui","cp1251-ui",
+                                             "bitmap-stock","bitmap-zh","bitmap-kor","bitmap-rus","utf8","binary"};
         for (const auto& f : manifest.at("files")) {
             exactFields(f, {"id","mode","lang","rel_path","bytes","sha256","encoding","font_set_id",
                             "container","original_entry","allowed_modes"});
@@ -236,11 +258,14 @@ class Catalog {
             f.at("original_entry").get_to(record.original_entry);
             require((container.empty() || (stockArchive(container) && !record.original_entry.empty())) &&
                     (record.original_entry.empty() || !normalize(wideAscii(record.original_entry)).empty()) &&
-                    known(encodings, record.encoding) && (record.lang == "zh" ||
-                    (record.encoding != "bitmap-zh" && record.encoding != "cp936-ui")), "Invalid origin or encoding");
+                    known(encodings, record.encoding) &&
+                    (record.lang == "zh" || (record.encoding != "bitmap-zh" && record.encoding != "cp936-ui")) &&
+                    (record.lang == "kor" || (record.encoding != "bitmap-kor" && record.encoding != "cp949-ui")) &&
+                    (record.lang == "rus" || (record.encoding != "bitmap-rus" && record.encoding != "cp1251-ui")),
+                    "Invalid origin or encoding");
             require(f.at("bytes").is_number_unsigned() && hexString(record.sha256, 64) &&
                 !record.id.empty() && known(modes, record.mode) &&
-                (record.lang == "common" || known(locales, record.lang)) &&
+                layerIndex(record.lang) >= 0 &&
                 f.at("allowed_modes").is_array(), "Invalid file metadata");
             record.bytes = f.at("bytes").get<uint64_t>();
             for (const auto& consumer : f.at("allowed_modes")) {
@@ -251,36 +276,38 @@ class Catalog {
             const auto prefix = record.lang + "/" + record.mode + "/";
             require(record.allowed_modes.count(record.mode) && record.id == normalize(wideAscii(record.id)) &&
                     record.id.find(prefix) == 0 && (files.empty() || files.rbegin()->first < record.id) &&
-                    path == record.rel_path && path.find(prefix) == 0 && path.substr(path.size()-2) != ".p" &&
-                    paths.insert(path).second, "Invalid or duplicate output path");
-            for (const auto* layer : {"jpn","eng","zh","common"})
+                    path == record.rel_path && path.find(prefix) == 0 && path.substr(path.size()-2) != ".p",
+                    "Invalid or duplicate output path");
+            for (const auto* layer : {"jpn","eng","zh","kor","rus","common"})
                 require(path.find(std::string("/") + layer + "/", prefix.size()-1) == std::string::npos,
                         "Nested language directory");
             record.relative = release + wideAscii(record.rel_path);
             record.physical = gameDirectory + record.relative;
             const auto id = record.id;
-            require(files.emplace(id, std::move(record)).second, "Duplicate file id");
+            const auto [it, inserted] = files.emplace(id, std::move(record));
+            require(inserted, "Duplicate file id");
+            const auto& stored = it->second;
+            require(byPath.emplace(stored.rel_path, &stored).second, "Invalid or duplicate output path");
+            if (stored.rel_path.compare(0, 18, "common/base/movie/") == 0 && stored.physical.size() < MAX_PATH) {
+                const auto dot = stored.rel_path.rfind('.');
+                if (dot != std::string::npos) {
+                    const auto ext = std::string_view(stored.rel_path).substr(dot + 1);
+                    if (ext == "mpeg" || ext == "mpg" || ext == "wmv" || ext == "avi")
+                        movies.push_back(&stored);
+                }
+            }
         }
-        // Map nodes are stable for the life of the catalog. Preserve the original ID order.
-        for (const auto& entry : files) {
-            const auto& record = entry.second;
-            const auto& path = record.rel_path;
-            byPath.emplace(path, &record);
-            if (path.compare(0, 18, "common/base/movie/") || record.physical.size() >= MAX_PATH) continue;
-            const auto dot = path.rfind('.');
-            if (dot == std::string::npos) continue;
-            const auto ext = std::string_view(path).substr(dot + 1);
-            if (ext == "mpeg" || ext == "mpg" || ext == "wmv" || ext == "avi") movies.push_back(&record);
-        }
-        for (const auto& path : paths)
+        for (const auto& [path, _] : byPath)
             for (size_t pos = path.find('/'); pos != std::string::npos; pos = path.find('/', pos+1))
-                require(!paths.count(path.substr(0, pos)), "File/directory collision");
+                require(byPath.find(std::string_view(path).substr(0, pos)) == byPath.end(),
+                        "File/directory collision");
         for (auto& m : manifest.at("routes").items()) {
-            require(known(modes, m.key()) && m.value().is_object(), "Invalid route mode");
+            const int mi = indexOf(modes, m.key());
+            require(mi >= 0 && m.value().is_object(), "Invalid route mode");
             for (auto& l : m.value().items()) {
-                require((known(locales,l.key()) || l.key() == "common") && l.value().is_object(),
-                        "Invalid route locale");
-                auto& table = routes[m.key()][l.key()];
+                const int li = layerIndex(l.key());
+                require(li >= 0 && l.value().is_object(), "Invalid route locale");
+                auto& table = routes[mi][li];
                 for (auto& entry : l.value().items()) {
                     auto& r = entry.value();
                     const auto& path = entry.key();
@@ -344,12 +371,17 @@ class Catalog {
         std::vector<char> block(256*1024);
         for (const auto& entry : files) {
             const auto& record = entry.second;
-            require(regularFile(gameDirectory, record.relative), "Unsafe or missing release file");
+            // All parent directories in release were already verified reparse-free by
+            // verifyDirectory (and release itself by readDocument on manifest.json).
             FileHandle handle{CreateFileW(record.physical.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr,
-                                         OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr)};
-            LARGE_INTEGER bytes{};
-            require(GetFileSizeEx(handle.value, &bytes) && uint64_t(bytes.QuadPart) == record.bytes,
-                    "Incorrect file length");
+                                         OPEN_EXISTING,
+                                         FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_SEQUENTIAL_SCAN, nullptr)};
+            BY_HANDLE_FILE_INFORMATION info{};
+            require(handle.value != INVALID_HANDLE_VALUE && GetFileInformationByHandle(handle.value, &info) &&
+                    !(info.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)),
+                    "Unsafe or missing release file");
+            const uint64_t fileBytes = (uint64_t(info.nFileSizeHigh) << 32) | info.nFileSizeLow;
+            require(fileBytes == record.bytes, "Incorrect file length");
             Digest digest(shaProvider.handle);
             DWORD n = 0;
             do {
@@ -385,7 +417,6 @@ public:
             result->gameDirectory = gameRoot;
             result->normalizedGameDir = gameRoot;
             std::replace(result->normalizedGameDir.begin(), result->normalizedGameDir.end(), L'\\', L'/');
-            if (result->normalizedGameDir.back() != L'/') result->normalizedGameDir += L'/';
             result->rev = id;
             result->release = prefix + L"releases/" + wideAscii(id) + L"/";
             const auto data = readDocument(gameRoot, result->release + L"manifest.json");
@@ -396,12 +427,12 @@ public:
         } catch (const std::exception& ex) { error = ex.what(); return {}; }
     }
     const Route* find(std::string_view mode, std::string_view lang, std::string_view path) const {
-        const auto m = routes.find(mode);
-        if (m == routes.end()) return nullptr;
-        const auto l = m->second.find(lang);
-        if (l == m->second.end()) return nullptr;
-        const auto it = l->second.find(path);
-        return it == l->second.end() ? nullptr : &it->second;
+        const int mi = indexOf(modes, mode);
+        const int li = layerIndex(lang);
+        if (mi < 0 || li < 0) return nullptr;
+        const auto& table = routes[mi][li];
+        const auto it = table.find(path);
+        return it == table.end() ? nullptr : &it->second;
     }
 };
 } // namespace i18n

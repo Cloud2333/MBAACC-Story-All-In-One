@@ -47,7 +47,7 @@
     {
       "start_ms": 21550,
       "end_ms": 26885,
-      "en": "I hesitate to say this...\nMy model was Dust of Osiris.",
+      "en": "I hesitate to say this... My model was Dust of Osiris.",
       "ja": "誠に言いづらいのですが、オシリスの\n砂をモデルに製作したものです。",
       "zh": "虽然实在难以启齿……\n我是以奥西里斯之砂为原型制造的。",
       "review": "text_review",
@@ -117,7 +117,7 @@
     {
       "start_ms": 42930,
       "end_ms": 47095,
-      "en": "Y-you brought back that monster\njust to save yourself some trouble?!",
+      "en": "Y-you brought back that monster just to save yourself some trouble?!",
       "ja": "つ、ついでであんな化け物を再利用したの、あなたは！？",
       "zh": "你、你就为了图个方便，又把那种怪物给用上了！？",
       "review": "text_review",
@@ -129,7 +129,7 @@
     {
       "start_ms": 47305,
       "end_ms": 52310,
-      "en": "Surely you haven't forgotten what\nDust of Osiris put us through!",
+      "en": "Surely you haven't forgotten what Dust of Osiris put us through!",
       "ja": "オシリスの砂がどれだけ、はた迷惑なものだったか、忘れたわけではないでしょ！",
       "zh": "奥西里斯之砂当初给大家添了多大的麻烦，你总没忘吧！",
       "review": "text_review",
@@ -152,7 +152,7 @@
     {
       "start_ms": 55355,
       "end_ms": 61410,
-      "en": "For the full story,\nplay MELTY BLOOD Actress Again on PS2!",
+      "en": "For the full story, play MELTY BLOOD Actress Again on PS2!",
       "ja": "詳しくはPS2版『メルティブラッド アクトレスアゲイン』をプレイしてくださいねー！",
       "zh": "想知道详情，就去玩PS2版\n《月姬格斗 Actress Again》吧——！",
       "review": "text_review",
@@ -164,7 +164,7 @@
     {
       "start_ms": 61490,
       "end_ms": 65420,
-      "en": "I-I merely used her as a reference!",
+      "en": "I-I only used her as a model!",
       "ja": "あ、あくまでモデルケースとして\n参考にしただけです！",
       "zh": "我、我只是拿她当个参考而已！",
       "review": "text_review",
@@ -188,7 +188,7 @@
     {
       "start_ms": 70360,
       "end_ms": 74255,
-      "en": "But why would that robot\nbuild something like this...?",
+      "en": "But why would that robot build something like this...?",
       "ja": "でも、そのロボットがどうしてこんな建物を……",
       "zh": "可是，那个机器人为什么会造出这种建筑呢……",
       "review": "text_review",
@@ -210,7 +210,7 @@
     {
       "start_ms": 76145,
       "end_ms": 84185,
-      "en": "How to save humanity from extinction? If the end is inevitable, leave something of value behind.",
+      "en": "The theme was saving humanity. If extinction is inevitable, leave a lasting legacy.",
       "ja": "人類を滅びから救う、というテーマに対し、滅びは回避できないので、死後、意義のあるものを残す、",
       "zh": "要拯救人类，使其免于灭亡，该怎么做？\n既然灭亡在所难免，\n那就在人类消亡后，留下一些有意义的东西。",
       "review": "text_review",
@@ -221,9 +221,9 @@
     {
       "start_ms": 84265,
       "end_ms": 86840,
-      "en": "That was the answer Osiris arrived at.",
+      "en": "That was the approach Osiris took.",
       "ja": "というアプローチを取ったのがオシリスです。",
-      "zh": "这就是奥西里斯给出的答案。",
+      "zh": "这就是奥西里斯采取的做法。",
       "review": "text_review",
       "speaker": "sion",
       "attribution": "audio_review",
@@ -232,7 +232,7 @@
     {
       "start_ms": 87820,
       "end_ms": 94680,
-      "en": "Put simply, she was a tribute to the pyramids. A monument to humanity's passing.",
+      "en": "In short, she was an homage to the pyramids. A memorial to humanity.",
       "ja": "乱暴に言ってしまえば、彼女はピラミッドの\nオマージュ、人類の慰霊碑たる存在でした。",
       "zh": "粗略地说，她是对金字塔的致敬，是一座悼念人类的纪念碑。",
       "review": "text_review",
@@ -244,7 +244,7 @@
     {
       "start_ms": 95720,
       "end_ms": 100200,
-      "en": "The AI built around her guiding\nprinciple is Osiris Mk. II.",
+      "en": "The AI built around her guiding principle is Osiris Mk. II.",
       "ja": "そんな彼女の基本思想を核にしたAIが、オシリス改です。",
       "zh": "以她的基本思想为核心打造的AI，就是奥西里斯改。",
       "review": "text_review",
@@ -256,7 +256,7 @@
     {
       "start_ms": 100280,
       "end_ms": 103890,
-      "en": "She said it. She distinctly\nsaid \"Osiris Mk. II.\"",
+      "en": "She said it. She distinctly said \"Osiris Mk. II.\"",
       "ja": "はっきり言った。今、\nオシリス改ってはっきり言った。",
       "zh": "她说了。她刚才清清楚楚地说了「奥西里斯改」。",
       "review": "text_review",
@@ -268,7 +268,7 @@
     {
       "start_ms": 103970,
       "end_ms": 107870,
-      "en": "With a name like that,\nof course it'd turn on us!",
+      "en": "With a name like that, of course it'd turn on us!",
       "ja": "もう名前の時点で反逆すること決定だよー！",
       "zh": "光听这名字就注定要造反了呀！",
       "review": "text_review",
@@ -316,7 +316,7 @@
     {
       "start_ms": 125130,
       "end_ms": 131130,
-      "en": "I give up. No wonder this place is\nso dated and death comes so cheap.",
+      "en": "I give up. No wonder this place is so dated and death comes so cheap.",
       "ja": "呆れた……だからこんなに時代遅れで、\n死を大安売りしてるのね。",
       "zh": "真叫人无语……难怪这里这么过时，还把死亡拿来大甩卖呢。",
       "review": "text_review",
@@ -328,7 +328,7 @@
     {
       "start_ms": 131285,
       "end_ms": 137080,
-      "en": "Um... Is it planning to do\nthis to the whole planet?!",
+      "en": "Um... Is it planning to do this to the whole planet?!",
       "ja": "あのー……まさか、地球全体を\nこんな風にしちゃおうとしてるの！？",
       "zh": "那个……难道它打算把整个地球都变成这样吗！？",
       "review": "text_review",
@@ -351,7 +351,7 @@
     {
       "start_ms": 141465,
       "end_ms": 147130,
-      "en": "Osiris Mk. II aims to build\na diorama of civilization identical\nto the original in every detail.",
+      "en": "Osiris Mk. II aims to build a diorama of civilization identical to the original in every detail.",
       "ja": "オシリス改の最終目的は、オリジナルと寸分変わらない文明のジオラマです。",
       "zh": "奥西里斯改最终要造出一个文明的立体模型，与原型分毫不差。",
       "review": "text_review",
@@ -363,7 +363,7 @@
     {
       "start_ms": 147540,
       "end_ms": 151895,
-      "en": "It follows that the model must be\nas large as civilization itself.",
+      "en": "It follows that the model must be as large as civilization itself.",
       "ja": "その大きさは、今の文明社会と\n同じでなくてはいけないでしょう。",
       "zh": "那么，这个模型也就得和当今的文明社会一样大。",
       "review": "text_review",
@@ -374,7 +374,7 @@
     {
       "start_ms": 153815,
       "end_ms": 159610,
-      "en": "Again, Sion? Why does everything you\ntouch end up on a planetary scale?",
+      "en": "Again, Sion? Why does everything you touch end up on a planetary scale?",
       "ja": "前回といい今回といい、あなたが絡むと途端にスケールが大きくなるわね、シオン。",
       "zh": "上次也是，这次也是。紫苑，怎么什么事一沾上你，规模就大得吓人呢？",
       "review": "text_review",
@@ -385,7 +385,7 @@
     {
       "start_ms": 160615,
       "end_ms": 165460,
-      "en": "Incidentally, Kohaku,\nwhere did you meet that thing?",
+      "en": "Incidentally, Kohaku, where did you meet that thing?",
       "ja": "で、琥珀？あなたはどこで\nそんなのと知り合ったのよ。",
       "zh": "话说回来，琥珀，你又是在哪儿认识那东西的？",
       "review": "text_review",
@@ -420,7 +420,7 @@
     {
       "start_ms": 169685,
       "end_ms": 173805,
-      "en": "how could you have taken a shortcut\nall the way here from the entrance?",
+      "en": "how could you have taken a shortcut all the way here from the entrance?",
       "ja": "入り口からこんなところまで近道できるわけがないでしょうと言ってるの。",
       "zh": "你哪能从入口一路抄近道来到这儿？",
       "review": "text_review",
@@ -443,7 +443,7 @@
     {
       "start_ms": 178160,
       "end_ms": 183225,
-      "en": "How could you be pen pals for ten\nyears with a robot Sion just built?!",
+      "en": "How could you be pen pals for ten years with a robot Sion just built?!",
       "ja": "シオンが作って間もないロボットが、どうして10年来のペンフレンドなのよ！",
       "zh": "紫苑刚造出来的机器人，怎么就跟你当了10年笔友了！",
       "review": "text_review",
@@ -478,7 +478,7 @@
     {
       "start_ms": 188920,
       "end_ms": 193940,
-      "en": "also transcends time,\nspace and narrative consistency!",
+      "en": "also transcends time, space and narrative consistency!",
       "ja": "ついでに時空とか話の整合性も\n超えたんでございますよー！",
       "zh": "顺便连时空和剧情的合理性也一并超越了吧！",
       "review": "text_review",
@@ -489,7 +489,7 @@
     {
       "start_ms": 194020,
       "end_ms": 196440,
-      "en": "One more word of nonsense and\nI really shall lose my temper!",
+      "en": "One more word of nonsense and I really shall lose my temper!",
       "ja": "いつまでもふざけていると怒るわよ！",
       "zh": "你要是再胡说八道，我可真生气了！",
       "review": "text_review",
@@ -558,7 +558,7 @@
     {
       "start_ms": 208210,
       "end_ms": 211650,
-      "en": "No matter how silly her story\ngets, she sticks to it...",
+      "en": "No matter how silly her story gets, she sticks to it...",
       "ja": "どんなくだらない主張でも絶対譲らないんだね……",
       "zh": "再怎么没道理的话，她都能坚持到底……",
       "review": "text_review",
@@ -615,7 +615,7 @@
     {
       "start_ms": 220030,
       "end_ms": 226635,
-      "en": "Lady Akiha, I give! I give! Keep this up and\nMr. Shiki will give you an even wider berth!",
+      "en": "Lady Akiha, I give! I give! Keep this up and Mr. Shiki will give you an even wider berth!",
       "ja": "秋葉様、ギブ、ギブ！そんな乱暴では、ますます志貴さんに敬遠されますよー！",
       "zh": "秋叶大人，我认输，我认输！您再这么粗暴，志贵先生可要躲得更远了哦——！",
       "review": "text_review",
@@ -649,7 +649,7 @@
     {
       "start_ms": 229765,
       "end_ms": 234760,
-      "en": "If you die here, there'll be no\none to tell on me to my brother.",
+      "en": "If you die here, there'll be no one to tell on me to my brother.",
       "ja": "ここであなたが死ねば、\n兄さんに告げ口する人はいなくてよ。",
       "zh": "只要你死在这里，就不会有人去向哥哥告状了哦。",
       "review": "text_review",
@@ -660,7 +660,7 @@
     {
       "start_ms": 234840,
       "end_ms": 242785,
-      "en": "Hell! The Tohno household is sheer hell!\nTheir motto is \"Dead maids tell no tales\"!",
+      "en": "Hell! The Tohno household is sheer hell! Their motto is \"Dead maids tell no tales\"!",
       "ja": "地獄！死人に口なしが家訓に\nなってる遠野家は地獄でーす！",
       "zh": "地狱啊！拿「死人不会开口」当家训的远野家，简直是地狱啊——！",
       "review": "text_review",

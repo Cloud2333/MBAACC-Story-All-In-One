@@ -1,0 +1,1480 @@
+{
+  "cues": [
+    {
+      "start_ms": 1330,
+      "end_ms": 2930,
+      "speaker": "sion",
+      "kor": "도착했습니다."
+    },
+    {
+      "start_ms": 3120,
+      "end_ms": 8170,
+      "speaker": "satsuki",
+      "kor": "저, 저기, 시온? 정말 여기 맞아?"
+    },
+    {
+      "start_ms": 8330,
+      "end_ms": 12310,
+      "speaker": "sion",
+      "kor": "사츠키가 불안해하는 건 당연하지만, 여기입니다."
+    },
+    {
+      "start_ms": 12460,
+      "end_ms": 15580,
+      "speaker": "sion",
+      "kor": "착각도 유분수인 팬시한 네온사인,"
+    },
+    {
+      "start_ms": 15660,
+      "end_ms": 18650,
+      "speaker": "sion",
+      "kor": "빗자루 탄 마녀 마스코트 간판."
+    },
+    {
+      "start_ms": 19035,
+      "end_ms": 20525,
+      "speaker": "sion",
+      "kor": "틀림없습니다."
+    },
+    {
+      "start_ms": 20605,
+      "end_ms": 23925,
+      "speaker": "ries",
+      "kor": "나 알아, 여기 게 요리 먹는 데잖아."
+    },
+    {
+      "start_ms": 24005,
+      "end_ms": 26970,
+      "speaker": "satsuki",
+      "kor": "카니도라쿠 간판이랑 착각하셨어요, 리즈 씨!"
+    },
+    {
+      "start_ms": 27180,
+      "end_ms": 31160,
+      "speaker": "satsuki",
+      "kor": "아, 뭐 이것도 도락인 건 틀림없지만..."
+    },
+    {
+      "start_ms": 31270,
+      "end_ms": 33230,
+      "speaker": "satsuki",
+      "kor": "어, 뭐라고 쓰여 있지?"
+    },
+    {
+      "start_ms": 33400,
+      "end_ms": 45430,
+      "speaker": "satsuki",
+      "kor": "매지컬 케미컬 만물 취급, 앰버그라운드. 영업시간, 아키하 님 외출부터 귀가까지."
+    },
+    {
+      "start_ms": 45560,
+      "end_ms": 50935,
+      "speaker": "satsuki",
+      "kor": "휴업일, 아키하 님이 하루 종일 저택에 계시는 날."
+    },
+    {
+      "start_ms": 51435,
+      "end_ms": 55010,
+      "speaker": "satsuki",
+      "kor": "왠지 엄청 안 좋은 예감이 드는데, 나."
+    },
+    {
+      "start_ms": 55090,
+      "end_ms": 61480,
+      "speaker": "ries",
+      "kor": "괜찮으려나, 그 아키하 님이란 분이 언제 나가고 언제 돌아오는지 모르잖아."
+    },
+    {
+      "start_ms": 61560,
+      "end_ms": 66615,
+      "speaker": "arc",
+      "kor": "으음, 동생은 행동 패턴이 엄청 단순하니까"
+    },
+    {
+      "start_ms": 66695,
+      "end_ms": 69560,
+      "speaker": "arc",
+      "kor": "지금 시간이면 틀림없이 열려 있지 않을까?"
+    },
+    {
+      "start_ms": 72945,
+      "end_ms": 74105,
+      "speaker": "arc",
+      "kor": "그치!"
+    },
+    {
+      "start_ms": 74185,
+      "end_ms": 78135,
+      "speaker": "arc",
+      "kor": "그럼 난 여기서 기다릴 테니까 천천히 보고 와~"
+    },
+    {
+      "start_ms": 84095,
+      "end_ms": 85530,
+      "speaker": "kohaku",
+      "kor": "어서 오세요~!"
+    },
+    {
+      "start_ms": 85835,
+      "end_ms": 91060,
+      "speaker": "kohaku",
+      "kor": "어머나, 다들 함께 오셨네요! 매장에서 드시고 가시나요?"
+    },
+    {
+      "start_ms": 91140,
+      "end_ms": 92230,
+      "speaker": "satsuki",
+      "kor": "어, 어라?"
+    },
+    {
+      "start_ms": 92430,
+      "end_ms": 96735,
+      "speaker": "satsuki",
+      "kor": "코하쿠 씨... 아, 아니, 저기, 오늘은 그쪽이 아니에요."
+    },
+    {
+      "start_ms": 96815,
+      "end_ms": 100685,
+      "speaker": "kohaku",
+      "kor": "그렇다면 말씀하신 건 이쪽인가요?"
+    },
+    {
+      "start_ms": 100765,
+      "end_ms": 102925,
+      "speaker": "amber",
+      "kor": "빵야~!"
+    },
+    {
+      "start_ms": 103225,
+      "end_ms": 105615,
+      "speaker": "ries",
+      "kor": "도대체 무슨 가게야, 여긴."
+    },
+    {
+      "start_ms": 105930,
+      "end_ms": 107605,
+      "speaker": "sion",
+      "kor": "간판 그대로입니다."
+    },
+    {
+      "start_ms": 107685,
+      "end_ms": 110120,
+      "speaker": "sion",
+      "kor": "전모는 저도 파악하지 못했습니다."
+    },
+    {
+      "start_ms": 110200,
+      "end_ms": 113195,
+      "speaker": "sion",
+      "kor": "확실한 건, 발각되는 즉시"
+    },
+    {
+      "start_ms": 113275,
+      "end_ms": 116835,
+      "speaker": "sion",
+      "kor": "완전무장한 특수부대가 급습할 부류의 가게"
+    },
+    {
+      "start_ms": 116915,
+      "end_ms": 118640,
+      "speaker": "sion",
+      "kor": "라는 점 정도랄까요."
+    },
+    {
+      "start_ms": 118720,
+      "end_ms": 119640,
+      "speaker": "ries",
+      "kor": "응."
+    },
+    {
+      "start_ms": 119720,
+      "end_ms": 122425,
+      "speaker": "ries",
+      "kor": "나도 현역 때라면 그랬을 거야."
+    },
+    {
+      "start_ms": 122630,
+      "end_ms": 126040,
+      "speaker": "ries",
+      "kor": "근데 이런 입지에선 발견하기 어렵겠군."
+    },
+    {
+      "start_ms": 127190,
+      "end_ms": 129310,
+      "speaker": "amber",
+      "kor": "다들 그렇게 말씀하시죠."
+    },
+    {
+      "start_ms": 129390,
+      "end_ms": 132245,
+      "speaker": "amber",
+      "kor": "그런데 오늘은 무엇을 찾으시나요?"
+    },
+    {
+      "start_ms": 132325,
+      "end_ms": 135350,
+      "speaker": "sion",
+      "kor": "네. 사실 사츠키가 수영장에 가고 싶다기에."
+    },
+    {
+      "start_ms": 135430,
+      "end_ms": 136950,
+      "speaker": "satsuki",
+      "kor": "맞아요!"
+    },
+    {
+      "start_ms": 137030,
+      "end_ms": 139295,
+      "speaker": "satsuki",
+      "kor": "될 수 있으면 낮에 가고 싶은데요,"
+    },
+    {
+      "start_ms": 139375,
+      "end_ms": 141840,
+      "speaker": "satsuki",
+      "kor": "제가 햇빛에 약하잖아요?"
+    },
+    {
+      "start_ms": 141920,
+      "end_ms": 143965,
+      "speaker": "satsuki",
+      "kor": "그래도 어떻게 안 될까요?"
+    },
+    {
+      "start_ms": 144285,
+      "end_ms": 147525,
+      "speaker": "amber",
+      "kor": "어머나, 마침 딱 잘 찾아오셨어요!"
+    },
+    {
+      "start_ms": 147605,
+      "end_ms": 152470,
+      "speaker": "amber",
+      "kor": "막 개발한 자외선 차단제가 나왔거든요."
+    },
+    {
+      "start_ms": 153250,
+      "end_ms": 156685,
+      "speaker": "satsuki",
+      "kor": "저기, 바탕은 초록색인데"
+    },
+    {
+      "start_ms": 156765,
+      "end_ms": 160300,
+      "speaker": "satsuki",
+      "kor": "무지갯빛으로 빛나는 이 액체는 대체..."
+    },
+    {
+      "start_ms": 160380,
+      "end_ms": 162140,
+      "speaker": "ries",
+      "kor": "나 저 색깔 알아."
+    },
+    {
+      "start_ms": 162220,
+      "end_ms": 167000,
+      "speaker": "ries",
+      "kor": "저거 3년쯤 깜빡 잊고 둔 전기밥솥 속 색깔이야."
+    },
+    {
+      "start_ms": 167515,
+      "end_ms": 170595,
+      "speaker": "ries",
+      "kor": "그나저나 시온, 슬슬 쟤 때려도 되지?"
+    },
+    {
+      "start_ms": 170675,
+      "end_ms": 174430,
+      "speaker": "amber",
+      "kor": "앗, 당신은 언젠가 공항에서 만났던 그분!"
+    },
+    {
+      "start_ms": 174510,
+      "end_ms": 177265,
+      "speaker": "amber",
+      "kor": "꺄악! 어서 돌아가 주세요!"
+    },
+    {
+      "start_ms": 177345,
+      "end_ms": 179300,
+      "speaker": "amber",
+      "kor": "또, 또 무력에 호소하시면"
+    },
+    {
+      "start_ms": 179660,
+      "end_ms": 181530,
+      "speaker": "amber",
+      "kor": "저도 미사키초 자폭 버튼으로"
+    },
+    {
+      "start_ms": 181710,
+      "end_ms": 183690,
+      "speaker": "amber",
+      "kor": "방어할 수밖에 없어요! 코하쿠답게!"
+    },
+    {
+      "start_ms": 183690,
+      "end_ms": 185440,
+      "speaker": "sion",
+      "kor": "리즈는 뒤로 물러나세요."
+    },
+    {
+      "start_ms": 185780,
+      "end_ms": 187415,
+      "speaker": "sion",
+      "kor": "안심하세요, 닥터."
+    },
+    {
+      "start_ms": 187495,
+      "end_ms": 189645,
+      "speaker": "sion",
+      "kor": "오늘은 거래하러 온 겁니다."
+    },
+    {
+      "start_ms": 189820,
+      "end_ms": 193110,
+      "speaker": "sion",
+      "kor": "함께 인류 공헌에 영혼을 판 처지끼리"
+    },
+    {
+      "start_ms": 193435,
+      "end_ms": 194945,
+      "speaker": "sion",
+      "kor": "해치진 않을 테니까요."
+    },
+    {
+      "start_ms": 195025,
+      "end_ms": 198890,
+      "speaker": "amber",
+      "kor": "저, 정말인가요? 진짜죠?"
+    },
+    {
+      "start_ms": 198985,
+      "end_ms": 201685,
+      "speaker": "amber",
+      "kor": "거짓말이면 싫어요?"
+    },
+    {
+      "start_ms": 201765,
+      "end_ms": 203255,
+      "speaker": "sion",
+      "kor": "물론입니다."
+    },
+    {
+      "start_ms": 203335,
+      "end_ms": 205945,
+      "speaker": "sion",
+      "kor": "제가 거짓말을 싫어하는 건 아시잖아요."
+    },
+    {
+      "start_ms": 206275,
+      "end_ms": 209100,
+      "speaker": "sion",
+      "kor": "그래서, 그 겔 상태의 물질이 정말 효과가 있나요?"
+    },
+    {
+      "start_ms": 209180,
+      "end_ms": 210380,
+      "speaker": "amber",
+      "kor": "아, 네!"
+    },
+    {
+      "start_ms": 210495,
+      "end_ms": 212380,
+      "speaker": "amber",
+      "kor": "생김새도 촉감도 좀 그렇지만"
+    },
+    {
+      "start_ms": 212730,
+      "end_ms": 215800,
+      "speaker": "amber",
+      "kor": "효능만큼은 보증하는 일품이랍니다."
+    },
+    {
+      "start_ms": 215880,
+      "end_ms": 217720,
+      "speaker": "amber",
+      "kor": "이걸 한 번만 발라도"
+    },
+    {
+      "start_ms": 217800,
+      "end_ms": 220270,
+      "speaker": "amber",
+      "kor": "그 구릿빛 '사랑의 메모리' 가수조차도"
+    },
+    {
+      "start_ms": 220675,
+      "end_ms": 223530,
+      "speaker": "amber",
+      "kor": "순식간에 창백한 도련님으로 변색된답니다~!"
+    },
+    {
+      "start_ms": 223610,
+      "end_ms": 228005,
+      "speaker": "ries",
+      "kor": "응? 자외선 차단제인데 적극적으로 변색까지 시켜?"
+    },
+    {
+      "start_ms": 228085,
+      "end_ms": 230975,
+      "speaker": "amber",
+      "kor": "겨, 결과만 좋으면 다 좋은 거죠!"
+    },
+    {
+      "start_ms": 231055,
+      "end_ms": 232920,
+      "speaker": "amber",
+      "kor": "자자, 어서 발라 보세요~"
+    },
+    {
+      "start_ms": 233000,
+      "end_ms": 239160,
+      "speaker": "satsuki",
+      "kor": "아, 네. 저기, 손등에 톡톡 찍어서..."
+    },
+    {
+      "start_ms": 240275,
+      "end_ms": 243085,
+      "speaker": "satsuki",
+      "kor": "앗, 왠지 시원하네요, 이거."
+    },
+    {
+      "start_ms": 243165,
+      "end_ms": 243845,
+      "speaker": "amber",
+      "kor": "네."
+    },
+    {
+      "start_ms": 243925,
+      "end_ms": 246915,
+      "speaker": "amber",
+      "kor": "이유 없이 생고기 민트 맛이랍니다."
+    },
+    {
+      "start_ms": 246995,
+      "end_ms": 250970,
+      "speaker": "ries",
+      "kor": "생고기... 아니, 바르는 약에 맛이라니?"
+    },
+    {
+      "start_ms": 251255,
+      "end_ms": 253950,
+      "speaker": "sion",
+      "kor": "변함없이 독창적인 조합이군요."
+    },
+    {
+      "start_ms": 254030,
+      "end_ms": 256760,
+      "speaker": "satsuki",
+      "kor": "정말 바르기만 하면 괜찮은 건가요?"
+    },
+    {
+      "start_ms": 256840,
+      "end_ms": 259105,
+      "speaker": "amber",
+      "kor": "효과를 시험해 보실래요?"
+    },
+    {
+      "start_ms": 259185,
+      "end_ms": 263045,
+      "speaker": "amber",
+      "kor": "마침 저쪽 채광창으로 햇빛이 들고 있으니"
+    },
+    {
+      "start_ms": 263125,
+      "end_ms": 265990,
+      "speaker": "amber",
+      "kor": "손끝을 살짝 내밀어 보세요."
+    },
+    {
+      "start_ms": 266070,
+      "end_ms": 268800,
+      "speaker": "satsuki",
+      "kor": "그, 그럼 무섭지만 조금만..."
+    },
+    {
+      "start_ms": 269965,
+      "end_ms": 272600,
+      "speaker": "satsuki",
+      "kor": "앗, 대단해! 아무렇지도 않아, 시온!"
+    },
+    {
+      "start_ms": 272700,
+      "end_ms": 276100,
+      "speaker": "amber",
+      "kor": "예스! 해냈어요! 실험 성공이에요~!"
+    },
+    {
+      "start_ms": 276495,
+      "end_ms": 277285,
+      "speaker": "satsuki",
+      "kor": "어? 실험?!"
+    },
+    {
+      "start_ms": 277350,
+      "end_ms": 280710,
+      "speaker": "ries",
+      "kor": "자, 우선 1톤짜리 펀치부터 가 볼까."
+    },
+    {
+      "start_ms": 280790,
+      "end_ms": 282565,
+      "speaker": "amber",
+      "kor": "거, 거짓말이에요!"
+    },
+    {
+      "start_ms": 282645,
+      "end_ms": 285900,
+      "speaker": "amber",
+      "kor": "어머, 그냥 해 본 말이라니까요~!"
+    },
+    {
+      "start_ms": 286155,
+      "end_ms": 290270,
+      "speaker": "amber",
+      "kor": "방패 든 오빠는 좀 눈치가 없으시네요~"
+    },
+    {
+      "start_ms": 290350,
+      "end_ms": 293025,
+      "speaker": "ries",
+      "kor": "나, 여자인데..."
+    },
+    {
+      "start_ms": 293105,
+      "end_ms": 295860,
+      "speaker": "amber",
+      "kor": "아, 그런데 밖에서 쓰실 거라고 하셨죠?"
+    },
+    {
+      "start_ms": 296080,
+      "end_ms": 297590,
+      "speaker": "satsuki",
+      "kor": "네! 수영장에요!"
+    },
+    {
+      "start_ms": 297670,
+      "end_ms": 299325,
+      "speaker": "amber",
+      "kor": "어머나~, 그러시군요."
+    },
+    {
+      "start_ms": 299825,
+      "end_ms": 301205,
+      "speaker": "amber",
+      "kor": "죄송합니다만"
+    },
+    {
+      "start_ms": 301285,
+      "end_ms": 304855,
+      "speaker": "amber",
+      "kor": "그렇게 되면 옵션이 필요해진답니다."
+    },
+    {
+      "start_ms": 305305,
+      "end_ms": 307700,
+      "speaker": "amber",
+      "kor": "피부에만 바르고 밖에 나가시면"
+    },
+    {
+      "start_ms": 308145,
+      "end_ms": 310760,
+      "speaker": "amber",
+      "kor": "예를 들어 수면에 반사된 햇빛이"
+    },
+    {
+      "start_ms": 311080,
+      "end_ms": 313180,
+      "speaker": "amber",
+      "kor": "입안이나 콧속에 들어갈 경우"
+    },
+    {
+      "start_ms": 313260,
+      "end_ms": 315770,
+      "speaker": "amber",
+      "kor": "거기서부터 타서 짓무르고 말거든요."
+    },
+    {
+      "start_ms": 316085,
+      "end_ms": 317280,
+      "speaker": "sion",
+      "kor": "과연."
+    },
+    {
+      "start_ms": 317360,
+      "end_ms": 319755,
+      "speaker": "sion",
+      "kor": "그럼 안구도 타서 짓무르겠군요."
+    },
+    {
+      "start_ms": 319835,
+      "end_ms": 324625,
+      "speaker": "sion",
+      "kor": "이렇게, 질척하게. 반년쯤 지난 익사체처럼요."
+    },
+    {
+      "start_ms": 324705,
+      "end_ms": 326000,
+      "speaker": "satsuki",
+      "kor": "으아아아아...!"
+    },
+    {
+      "start_ms": 326065,
+      "end_ms": 330180,
+      "speaker": "ries",
+      "kor": "그, 그런 호러 같은 소리는 안 했으면 좋겠어."
+    },
+    {
+      "start_ms": 330260,
+      "end_ms": 335035,
+      "speaker": "satsuki",
+      "kor": "하, 하지만 옵션이 있다는 건\n해결책이 있다는 뜻이죠?"
+    },
+    {
+      "start_ms": 335115,
+      "end_ms": 336760,
+      "speaker": "amber",
+      "kor": "물론이죠."
+    },
+    {
+      "start_ms": 336840,
+      "end_ms": 337780,
+      "speaker": "amber",
+      "kor": "플랜 A!"
+    },
+    {
+      "start_ms": 337860,
+      "end_ms": 340540,
+      "speaker": "amber",
+      "kor": "이 고무공 마스크를 써 주시기만 하면"
+    },
+    {
+      "start_ms": 340620,
+      "end_ms": 343735,
+      "speaker": "amber",
+      "kor": "몸에만 바르면 되니까 간단하답니다."
+    },
+    {
+      "start_ms": 345650,
+      "end_ms": 372595,
+      "speaker": "mask_voice",
+      "kor": "나야, 엄마!\n나야, 엄마!\n... (반복)"
+    },
+    {
+      "start_ms": 348535,
+      "end_ms": 350470,
+      "speaker": "satsuki",
+      "kor": "으아아아아~!"
+    },
+    {
+      "start_ms": 350550,
+      "end_ms": 353870,
+      "speaker": "satsuki",
+      "kor": "뭐, 뭐예요 이 스크림 같은 가면은~!"
+    },
+    {
+      "start_ms": 353935,
+      "end_ms": 356935,
+      "speaker": "amber",
+      "kor": "에~? 이쪽이 먼저인걸요."
+    },
+    {
+      "start_ms": 357015,
+      "end_ms": 359030,
+      "speaker": "amber",
+      "kor": "모델은 이탈리아 귀환병"
+    },
+    {
+      "start_ms": 359225,
+      "end_ms": 361165,
+      "speaker": "amber",
+      "kor": "스케키요 씨랍니다."
+    },
+    {
+      "start_ms": 361465,
+      "end_ms": 365510,
+      "speaker": "ries",
+      "kor": "아니... 이거 쓰고 수영하는 건 사양할래."
+    },
+    {
+      "start_ms": 365695,
+      "end_ms": 367225,
+      "speaker": "sion",
+      "kor": "지당합니다."
+    },
+    {
+      "start_ms": 367305,
+      "end_ms": 368035,
+      "speaker": "sion",
+      "kor": "닥터,"
+    },
+    {
+      "start_ms": 368115,
+      "end_ms": 369650,
+      "speaker": "sion",
+      "kor": "플랜 A라는 건"
+    },
+    {
+      "start_ms": 369730,
+      "end_ms": 371365,
+      "speaker": "sion",
+      "kor": "플랜 B도 있다는 뜻이죠."
+    },
+    {
+      "start_ms": 371820,
+      "end_ms": 376795,
+      "speaker": "amber",
+      "kor": "에헤헤, 역시 시온 씨. 이해가 빠르셔서 편해요."
+    },
+    {
+      "start_ms": 376875,
+      "end_ms": 381680,
+      "speaker": "amber",
+      "kor": "그럼그럼, 다음엔 이 전용 양동이는 어떠신가요?"
+    },
+    {
+      "start_ms": 382375,
+      "end_ms": 388575,
+      "speaker": "ries",
+      "kor": "양동이... 뒤집어쓰라고? 뭐, 비슷하게 하고 다니는 녀석들을 알긴 하지만."
+    },
+    {
+      "start_ms": 388655,
+      "end_ms": 391920,
+      "speaker": "amber",
+      "kor": "그 용도로도 사용하실 수 있답니다."
+    },
+    {
+      "start_ms": 392000,
+      "end_ms": 398170,
+      "speaker": "amber",
+      "kor": "목만 안 떨어져 나가면 아키하 님의\n뒤꿈치 찍기까지 막아 내는 명품이죠."
+    },
+    {
+      "start_ms": 398380,
+      "end_ms": 403445,
+      "speaker": "amber",
+      "kor": "그건 그렇고, 직접 해 보시는 게 이해가 빠를 테니까요."
+    },
+    {
+      "start_ms": 403525,
+      "end_ms": 412820,
+      "speaker": "amber",
+      "kor": "유미즈카 씨, 양동이 눈금까지 물을 붓고\n초강력 자외선 차단제 한 뚜껑을 천천히 녹이세요."
+    },
+    {
+      "start_ms": 412900,
+      "end_ms": 414100,
+      "speaker": "satsuki",
+      "kor": "아, 네."
+    },
+    {
+      "start_ms": 414200,
+      "end_ms": 417300,
+      "speaker": "amber",
+      "kor": "부디, 천천히, 알겠죠?"
+    },
+    {
+      "start_ms": 417380,
+      "end_ms": 419130,
+      "speaker": "satsuki",
+      "kor": "으음, 네..."
+    },
+    {
+      "start_ms": 422640,
+      "end_ms": 423900,
+      "speaker": "satsuki",
+      "kor": "이러면 되나요?"
+    },
+    {
+      "start_ms": 424035,
+      "end_ms": 430560,
+      "speaker": "amber",
+      "kor": "좋아요. 그럼 양동이 물에 얼굴을 담그고 제가 시키는 대로 해 주세요."
+    },
+    {
+      "start_ms": 430640,
+      "end_ms": 433240,
+      "speaker": "satsuki",
+      "kor": "네! 으음..."
+    },
+    {
+      "start_ms": 433895,
+      "end_ms": 439735,
+      "speaker": "amber",
+      "kor": "먼저 최대한 눈을 크게 뜨고,\n빙글빙글~ 굴려 주세요."
+    },
+    {
+      "start_ms": 439840,
+      "end_ms": 442110,
+      "speaker": "amber",
+      "kor": "다 하시면 손을 들어 주세요."
+    },
+    {
+      "start_ms": 442190,
+      "end_ms": 443295,
+      "speaker": "satsuki",
+      "kor": "네~"
+    },
+    {
+      "start_ms": 443375,
+      "end_ms": 444865,
+      "speaker": "amber",
+      "kor": "네, 됐습니다."
+    },
+    {
+      "start_ms": 444945,
+      "end_ms": 448730,
+      "speaker": "amber",
+      "kor": "그럼 그대로 저를 따라 말해 보세요."
+    },
+    {
+      "start_ms": 449045,
+      "end_ms": 452285,
+      "speaker": "amber",
+      "kor": "아, 에, 이, 우, 에, 오, 아, 오!"
+    },
+    {
+      "start_ms": 452580,
+      "end_ms": 456335,
+      "speaker": "satsuki",
+      "kor": "부글부글부글..."
+    },
+    {
+      "start_ms": 456430,
+      "end_ms": 457450,
+      "speaker": "amber",
+      "kor": "원스 모어!"
+    },
+    {
+      "start_ms": 457500,
+      "end_ms": 459160,
+      "speaker": "ries",
+      "kor": "잠깐, 물속이잖아!"
+    },
+    {
+      "start_ms": 459475,
+      "end_ms": 460585,
+      "speaker": "amber",
+      "kor": "그럼요!"
+    },
+    {
+      "start_ms": 460665,
+      "end_ms": 465280,
+      "speaker": "satsuki",
+      "kor": "부글부글부글..."
+    },
+    {
+      "start_ms": 465360,
+      "end_ms": 471180,
+      "speaker": "amber",
+      "kor": "잘하셨어요! 그럼 마무리로, 그대로 심호흡 한번 해 주실래요?"
+    },
+    {
+      "start_ms": 471260,
+      "end_ms": 477210,
+      "speaker": "amber",
+      "kor": "물을 좀 삼키게 되겠지만, 그래야 체내 구석구석까지 코팅되거든요."
+    },
+    {
+      "start_ms": 478695,
+      "end_ms": 481320,
+      "speaker": "ries",
+      "kor": "정말 이렇게 쓰는 게 맞아?"
+    },
+    {
+      "start_ms": 481400,
+      "end_ms": 488560,
+      "speaker": "amber",
+      "kor": "네, 원래 인간이 아닌 분들을 위한 거라 사용법도 좀 특별하답니다."
+    },
+    {
+      "start_ms": 488640,
+      "end_ms": 491825,
+      "speaker": "satsuki",
+      "kor": "꼬르륵꼬르륵..."
+    },
+    {
+      "start_ms": 491905,
+      "end_ms": 494615,
+      "speaker": "ries",
+      "kor": "사츠키 몸에 해로운 건 아니겠지."
+    },
+    {
+      "start_ms": 495795,
+      "end_ms": 504235,
+      "speaker": "amber",
+      "kor": "글쎄요, 저라면 맨손으론 좀. 물에 녹일 때도 이 전용 양동이가 아니면 위험하거든요."
+    },
+    {
+      "start_ms": 504315,
+      "end_ms": 504975,
+      "speaker": "satsuki",
+      "kor": "에엣?!"
+    },
+    {
+      "start_ms": 505055,
+      "end_ms": 509020,
+      "speaker": "amber",
+      "kor": "꺄악! 한 방울이라도 맞으면 큰일이에요! 코하쿠 장치!"
+    },
+    {
+      "start_ms": 509100,
+      "end_ms": 513570,
+      "speaker": "ries",
+      "kor": "빠르군! ...아니, 전력으로 피할 물건을 손님한테 권하지 마, 점주!"
+    },
+    {
+      "start_ms": 513710,
+      "end_ms": 519000,
+      "speaker": "sion",
+      "kor": "잠시만요, 리즈! 철권 제재는 진위를 확인한 다음에 하죠."
+    },
+    {
+      "start_ms": 519880,
+      "end_ms": 524860,
+      "speaker": "sion",
+      "kor": "닥터, 수용성이라면 수영장에 들어갔을 때 씻겨 내려가지 않나요?"
+    },
+    {
+      "start_ms": 524940,
+      "end_ms": 529850,
+      "speaker": "amber",
+      "kor": "어머, 역시 시온 씨! 아주 좋은 점을 짚으셨어요."
+    },
+    {
+      "start_ms": 530035,
+      "end_ms": 534120,
+      "speaker": "amber",
+      "kor": "그래서 이 워터프루프 팩이 있답니다!"
+    },
+    {
+      "start_ms": 534200,
+      "end_ms": 539530,
+      "speaker": "amber",
+      "kor": "이걸 위에 덧바르기만 하면, 설령 나이아가라 폭포를 맞아도"
+    },
+    {
+      "start_ms": 539610,
+      "end_ms": 541595,
+      "speaker": "amber",
+      "kor": "절대 안 지워진다네!"
+    },
+    {
+      "start_ms": 541675,
+      "end_ms": 542550,
+      "speaker": "amber",
+      "kor": "수잔!"
+    },
+    {
+      "start_ms": 542630,
+      "end_ms": 543830,
+      "speaker": "amber",
+      "kor": "와우~!"
+    },
+    {
+      "start_ms": 544530,
+      "end_ms": 548825,
+      "speaker": "ries",
+      "kor": "처음엔 한 번만 바르면 된다더니 줄줄이 딸려 나오네..."
+    },
+    {
+      "start_ms": 548955,
+      "end_ms": 551150,
+      "speaker": "ries",
+      "kor": "이 점주... 제법인데..."
+    },
+    {
+      "start_ms": 552090,
+      "end_ms": 553560,
+      "speaker": "amber",
+      "kor": "과찬이십니다."
+    },
+    {
+      "start_ms": 553640,
+      "end_ms": 555495,
+      "speaker": "amber",
+      "kor": "자자, 시온 씨도요!"
+    },
+    {
+      "start_ms": 555575,
+      "end_ms": 557880,
+      "speaker": "amber",
+      "kor": "아에이우에오아오!"
+    },
+    {
+      "start_ms": 557960,
+      "end_ms": 559780,
+      "speaker": "amber",
+      "kor": "힘차게 해 보세요!"
+    },
+    {
+      "start_ms": 559860,
+      "end_ms": 563630,
+      "speaker": "satsuki",
+      "kor": "저기, 혹시 이것도 독...인가요?"
+    },
+    {
+      "start_ms": 563710,
+      "end_ms": 568130,
+      "speaker": "amber",
+      "kor": "아, 가게 안에서는 절대 뚜껑 열지 마세요."
+    },
+    {
+      "start_ms": 568210,
+      "end_ms": 570890,
+      "speaker": "amber",
+      "kor": "쓰실 때는 반드시 야외에서,"
+    },
+    {
+      "start_ms": 570970,
+      "end_ms": 574355,
+      "speaker": "amber",
+      "kor": "주위에 일반인이 없는 걸 확인하고 써 주세요."
+    },
+    {
+      "start_ms": 574505,
+      "end_ms": 576950,
+      "speaker": "ries",
+      "kor": "그런 걸 바이러스 테러라고 하는 거야."
+    },
+    {
+      "start_ms": 577030,
+      "end_ms": 578480,
+      "speaker": "ries",
+      "kor": "아니, 시온, 너까지?!"
+    },
+    {
+      "start_ms": 578575,
+      "end_ms": 583865,
+      "speaker": "sion",
+      "kor": "부글부글부글..."
+    },
+    {
+      "start_ms": 585690,
+      "end_ms": 589335,
+      "speaker": "sion",
+      "kor": "후우... 독도 쓰기 나름입니다, 리즈."
+    },
+    {
+      "start_ms": 589665,
+      "end_ms": 590595,
+      "speaker": "sion",
+      "kor": "게다가 보세요."
+    },
+    {
+      "start_ms": 590675,
+      "end_ms": 594200,
+      "speaker": "sion",
+      "kor": "옛날부터 천재와 '그것'은\n종이 한 장 차이라잖아요?"
+    },
+    {
+      "start_ms": 594410,
+      "end_ms": 596095,
+      "speaker": "sion",
+      "kor": "곤란한 사람이긴 하지만"
+    },
+    {
+      "start_ms": 596175,
+      "end_ms": 598020,
+      "speaker": "sion",
+      "kor": "약만큼은 믿을 수 있습니다."
+    },
+    {
+      "start_ms": 598165,
+      "end_ms": 600830,
+      "speaker": "amber",
+      "kor": "어머, 그렇게 말씀하시면 부끄러워요~"
+    },
+    {
+      "start_ms": 601330,
+      "end_ms": 602830,
+      "speaker": "amber",
+      "kor": "그러는 시온 씨야말로"
+    },
+    {
+      "start_ms": 603085,
+      "end_ms": 604810,
+      "speaker": "amber",
+      "kor": "뒷골목을 피라미드화한다니"
+    },
+    {
+      "start_ms": 605150,
+      "end_ms": 607955,
+      "speaker": "amber",
+      "kor": "분위기 파악 못 하시긴, 아이참!"
+    },
+    {
+      "start_ms": 608035,
+      "end_ms": 612065,
+      "speaker": "satsuki",
+      "kor": "응, 아, 그럼 세트로 주실 수 있나요?"
+    },
+    {
+      "start_ms": 612145,
+      "end_ms": 615780,
+      "speaker": "satsuki",
+      "kor": "저기, 리즈 씨, 부탁이..."
+    },
+    {
+      "start_ms": 618040,
+      "end_ms": 620430,
+      "speaker": "ries",
+      "kor": "참, 어쩔 수 없군."
+    },
+    {
+      "start_ms": 620520,
+      "end_ms": 621645,
+      "speaker": "ries",
+      "kor": "이봐, 점주."
+    },
+    {
+      "start_ms": 621725,
+      "end_ms": 623055,
+      "speaker": "ries",
+      "kor": "두 사람 분량 얼마지?"
+    },
+    {
+      "start_ms": 623135,
+      "end_ms": 625415,
+      "speaker": "amber",
+      "kor": "매번 감사합니다!"
+    },
+    {
+      "start_ms": 625495,
+      "end_ms": 626630,
+      "speaker": "amber",
+      "kor": "여름 햇살은"
+    },
+    {
+      "start_ms": 626710,
+      "end_ms": 629900,
+      "speaker": "amber",
+      "kor": "소녀 피부의 대적이니까요~"
+    },
+    {
+      "start_ms": 630095,
+      "end_ms": 640760,
+      "speaker": "amber",
+      "kor": "글쎄요, 초강력 자외선 차단제 출시 기념이니, 에잇, 크게 깎아 드릴게요! 다 해서 이만큼입니다!"
+    },
+    {
+      "start_ms": 640855,
+      "end_ms": 646510,
+      "speaker": "ries",
+      "kor": "뭐?! 내, 내 일주일 치 급료가..."
+    },
+    {
+      "start_ms": 646590,
+      "end_ms": 652800,
+      "speaker": "sion",
+      "kor": "하지만 이 가게의 재료 품질과 조달 비용을 생각하면 거의 타당한 가격입니다."
+    },
+    {
+      "start_ms": 652880,
+      "end_ms": 655430,
+      "speaker": "satsuki",
+      "kor": "저기, 리즈 씨..."
+    },
+    {
+      "start_ms": 657830,
+      "end_ms": 663590,
+      "speaker": "ries",
+      "kor": "괜찮아, 나한테 맡겨, 사츠키. 너희 둘을 위해서라면 이 정도쯤은 싼 거야."
+    },
+    {
+      "start_ms": 663670,
+      "end_ms": 667290,
+      "speaker": "ries",
+      "kor": "젠장, 받아라, 거기 수상한 하녀!"
+    },
+    {
+      "start_ms": 668300,
+      "end_ms": 669840,
+      "speaker": "amber",
+      "kor": "네, 정확히 받았습니다!"
+    },
+    {
+      "start_ms": 669920,
+      "end_ms": 675095,
+      "speaker": "amber",
+      "kor": "피부에서 워터프루프를 지우는 약은 서비스로 드릴게요."
+    },
+    {
+      "start_ms": 675365,
+      "end_ms": 681335,
+      "speaker": "amber",
+      "kor": "사용법은 겉봉투에 적혀 있으니 꼭 잘 읽어 보시고 쓰세요."
+    },
+    {
+      "start_ms": 681450,
+      "end_ms": 683355,
+      "speaker": "ries",
+      "kor": "이쪽도 독은 아니겠지."
+    },
+    {
+      "start_ms": 683435,
+      "end_ms": 686585,
+      "speaker": "amber",
+      "kor": "아니요, 이건 핥아도 괜찮답니다."
+    },
+    {
+      "start_ms": 686710,
+      "end_ms": 693920,
+      "speaker": "amber",
+      "kor": "단, 충격을 주면 폭발할 수도 있으니 취급에 각별히 주의하세요."
+    },
+    {
+      "start_ms": 694000,
+      "end_ms": 699545,
+      "speaker": "ries",
+      "kor": "으으... 폭발하는 클렌저라니 들어본 적도 없어..."
+    },
+    {
+      "start_ms": 703190,
+      "end_ms": 707485,
+      "speaker": "amber",
+      "kor": "이용해 주셔서 감사합니다! 또 들러 주세요~!"
+    },
+    {
+      "start_ms": 712990,
+      "end_ms": 716840,
+      "speaker": "ries",
+      "kor": "윽... 입안에서 생고기 민트 냄새가 나..."
+    },
+    {
+      "start_ms": 716920,
+      "end_ms": 718160,
+      "speaker": "sion",
+      "kor": "참나."
+    },
+    {
+      "start_ms": 718240,
+      "end_ms": 720920,
+      "speaker": "sion",
+      "kor": "당신은 자외선 차단제가 필요 없었잖아요."
+    },
+    {
+      "start_ms": 721125,
+      "end_ms": 725785,
+      "speaker": "ries",
+      "kor": "그야 나만 따돌림당하면 외롭잖아."
+    },
+    {
+      "start_ms": 726855,
+      "end_ms": 728100,
+      "speaker": "arc",
+      "kor": "잘 다녀왔어~!"
+    },
+    {
+      "start_ms": 728680,
+      "end_ms": 732215,
+      "speaker": "arc",
+      "kor": "셋 다 무사히 있네. 자, 그럼 가 볼까!"
+    },
+    {
+      "start_ms": 732510,
+      "end_ms": 736190,
+      "speaker": "ries",
+      "kor": "인원수를 확인하는 것부터 불안한데."
+    },
+    {
+      "start_ms": 736705,
+      "end_ms": 741110,
+      "speaker": "ries",
+      "kor": "역시 저 가게, 희생자가 나오기 전에 어떻게든 해 둬야 하지 않아?"
+    },
+    {
+      "start_ms": 741265,
+      "end_ms": 745110,
+      "speaker": "arc",
+      "kor": "아, 돌아가는 길은 저쪽 아니야. 이쪽, 이쪽."
+    },
+    {
+      "start_ms": 755600,
+      "end_ms": 758975,
+      "speaker": "satsuki",
+      "kor": "어라? 여긴 토오노 군네 뒷마당?"
+    },
+    {
+      "start_ms": 759240,
+      "end_ms": 761100,
+      "speaker": "arc",
+      "kor": "응, 맞아."
+    },
+    {
+      "start_ms": 761200,
+      "end_ms": 764790,
+      "speaker": "ries",
+      "kor": "뭐야, 그냥 지상으로 갔으면 금방이었잖아."
+    },
+    {
+      "start_ms": 764870,
+      "end_ms": 770095,
+      "speaker": "arc",
+      "kor": "무슨 소리야. 시온이랑 삿칭이 낮엔 안 되니까 여기로 온 거잖아?"
+    },
+    {
+      "start_ms": 770175,
+      "end_ms": 773690,
+      "speaker": "ries",
+      "kor": "아, 맞다... 깜빡했어."
+    },
+    {
+      "start_ms": 773855,
+      "end_ms": 778845,
+      "speaker": "arc",
+      "kor": "정말, 야무진 건지 덜렁대는 건지 도통 모르겠는 사람이네."
+    },
+    {
+      "start_ms": 779610,
+      "end_ms": 783695,
+      "speaker": "satsuki",
+      "kor": "리즈 씨는 야무지지만 덜렁댈 때도 있으시거든요~"
+    },
+    {
+      "start_ms": 783775,
+      "end_ms": 788140,
+      "speaker": "ries",
+      "kor": "으, 그런가? 난 둘 다 자각이 없는데."
+    },
+    {
+      "start_ms": 788220,
+      "end_ms": 791075,
+      "speaker": "ries",
+      "kor": "그래도 시온이 야무지니까"
+    },
+    {
+      "start_ms": 791155,
+      "end_ms": 794260,
+      "speaker": "ries",
+      "kor": "뭐, 나쯤은 좀 허술해도 괜찮지 않을까."
+    },
+    {
+      "start_ms": 794590,
+      "end_ms": 798680,
+      "speaker": "sion",
+      "kor": "하아... 당신은 위기감을 조금은 가지세요..."
+    },
+    {
+      "start_ms": 799555,
+      "end_ms": 801805,
+      "speaker": "sion",
+      "kor": "앗, 과연."
+    },
+    {
+      "start_ms": 801940,
+      "end_ms": 805050,
+      "speaker": "sion",
+      "kor": "무슨 성분인지는 전혀 짐작도 안 갑니다만"
+    },
+    {
+      "start_ms": 805440,
+      "end_ms": 808120,
+      "speaker": "sion",
+      "kor": "확실히 햇볕 아래서도 멀쩡하군요."
+    },
+    {
+      "start_ms": 808215,
+      "end_ms": 812880,
+      "speaker": "ries",
+      "kor": "호오, 연금술 전문가인 너도 모르겠단 말이야?"
+    },
+    {
+      "start_ms": 813745,
+      "end_ms": 815840,
+      "speaker": "ries",
+      "kor": "저 하녀, 정체가 뭐야."
+    },
+    {
+      "start_ms": 815920,
+      "end_ms": 818390,
+      "speaker": "ries",
+      "kor": "일본 특유의 요괴 같은 건가?"
+    },
+    {
+      "start_ms": 818470,
+      "end_ms": 822495,
+      "speaker": "arc",
+      "kor": "으음, 성성이 같은 종류는 아니지 않을까?"
+    },
+    {
+      "start_ms": 822575,
+      "end_ms": 825975,
+      "speaker": "arc",
+      "kor": "일단은 이 집 가정부일 뿐이야."
+    },
+    {
+      "start_ms": 826055,
+      "end_ms": 829575,
+      "speaker": "ries",
+      "kor": "음... 그 지하 터널도 그렇고"
+    },
+    {
+      "start_ms": 829655,
+      "end_ms": 833505,
+      "speaker": "ries",
+      "kor": "저런 위험인물을 사용인으로 두고 있는 것도 그렇고"
+    },
+    {
+      "start_ms": 833585,
+      "end_ms": 835830,
+      "speaker": "ries",
+      "kor": "이 저택은 마굴이군."
+    },
+    {
+      "start_ms": 835910,
+      "end_ms": 839020,
+      "speaker": "arc",
+      "kor": "그래? 여기 꽤 쾌적한데."
+    },
+    {
+      "start_ms": 839100,
+      "end_ms": 840710,
+      "speaker": "arc",
+      "kor": "동생도 재밌고"
+    },
+    {
+      "start_ms": 840790,
+      "end_ms": 842960,
+      "speaker": "arc",
+      "kor": "뒤쪽 숲도 질리지 않거든."
+    },
+    {
+      "start_ms": 843405,
+      "end_ms": 845835,
+      "speaker": "arc",
+      "kor": "그보다 이제부터 말인데,"
+    },
+    {
+      "start_ms": 845915,
+      "end_ms": 847600,
+      "speaker": "arc",
+      "kor": "이왕 이렇게 된 거, 바다에 가자!"
+    },
+    {
+      "start_ms": 847800,
+      "end_ms": 849870,
+      "speaker": "satsuki",
+      "kor": "알퀘이드 씨, 나이스~!"
+    },
+    {
+      "start_ms": 849950,
+      "end_ms": 852770,
+      "speaker": "satsuki",
+      "kor": "네~! 저는 찬성이에요~!"
+    },
+    {
+      "start_ms": 852850,
+      "end_ms": 856775,
+      "speaker": "sion",
+      "kor": "저기... 사츠키... 참 말씀드리기 어렵습니다만..."
+    },
+    {
+      "start_ms": 856855,
+      "end_ms": 857905,
+      "speaker": "satsuki",
+      "kor": "응?"
+    }
+  ]
+}

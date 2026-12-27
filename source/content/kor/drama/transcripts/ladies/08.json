@@ -1,0 +1,406 @@
+{
+  "cues": [
+    {
+      "start_ms": 2045,
+      "end_ms": 6600,
+      "speaker": "satsuki",
+      "kor": "와아아~! 아하하하핫!"
+    },
+    {
+      "start_ms": 7560,
+      "end_ms": 11510,
+      "speaker": "sion",
+      "kor": "이 수영장에\n야간 대관 제도가 있는 줄은 몰랐습니다."
+    },
+    {
+      "start_ms": 11720,
+      "end_ms": 13065,
+      "speaker": "sion",
+      "kor": "오늘은 여러모로..."
+    },
+    {
+      "start_ms": 13145,
+      "end_ms": 16915,
+      "speaker": "arc",
+      "kor": "응, 진짜 여러모로 단단히 당했네."
+    },
+    {
+      "start_ms": 16995,
+      "end_ms": 22365,
+      "speaker": "arc",
+      "kor": "설마 내가 햇볕에 타는 날이\n올 줄은 생각도 못 했어."
+    },
+    {
+      "start_ms": 22445,
+      "end_ms": 27990,
+      "speaker": "sion",
+      "kor": "죄송합니다, 순간적인 판단이었다고는 하나 뭐라 사죄드려야 할지..."
+    },
+    {
+      "start_ms": 28070,
+      "end_ms": 31225,
+      "speaker": "arc",
+      "kor": "응, 뭐 딱히 상관없어."
+    },
+    {
+      "start_ms": 31485,
+      "end_ms": 36065,
+      "speaker": "arc",
+      "kor": "사실 말이지, 나도 선탠이라는 거 좀 궁금했거든."
+    },
+    {
+      "start_ms": 36145,
+      "end_ms": 40275,
+      "speaker": "arc",
+      "kor": "이거 당분간 안 고치고 있으면\n시키도 놀라지 않을까?"
+    },
+    {
+      "start_ms": 40355,
+      "end_ms": 44610,
+      "speaker": "sion",
+      "kor": "그건... 확실히 시키의 반응이 눈에 선합니다만..."
+    },
+    {
+      "start_ms": 44690,
+      "end_ms": 49090,
+      "speaker": "arc",
+      "kor": "무엇보다 감사 인사는 실제로 움직여 준 저 애한테 해야지?"
+    },
+    {
+      "start_ms": 49170,
+      "end_ms": 53000,
+      "speaker": "arc",
+      "kor": "난 아~무것도 안 했거든. 그치, 동생?"
+    },
+    {
+      "start_ms": 53080,
+      "end_ms": 58425,
+      "speaker": "akiha",
+      "kor": "흥, 저는 딱히 나서고 싶어서 나선 게 아닙니다."
+    },
+    {
+      "start_ms": 58750,
+      "end_ms": 60835,
+      "speaker": "akiha",
+      "kor": "이건 어디까지나 거래예요."
+    },
+    {
+      "start_ms": 60915,
+      "end_ms": 64250,
+      "speaker": "sion",
+      "kor": "그랬죠. 고마워요, 아키하."
+    },
+    {
+      "start_ms": 64405,
+      "end_ms": 66525,
+      "speaker": "sion",
+      "kor": "저희를 위해 애써 주셔서."
+    },
+    {
+      "start_ms": 66605,
+      "end_ms": 68810,
+      "speaker": "akiha",
+      "kor": "신경 쓰지 않으셔도 됩니다."
+    },
+    {
+      "start_ms": 68890,
+      "end_ms": 70995,
+      "speaker": "akiha",
+      "kor": "자세히 이야기를 들어 보니,"
+    },
+    {
+      "start_ms": 71075,
+      "end_ms": 74360,
+      "speaker": "akiha",
+      "kor": "바다에 간 것도 알퀘이드 씨 때문이잖아요?"
+    },
+    {
+      "start_ms": 74620,
+      "end_ms": 77055,
+      "speaker": "akiha",
+      "kor": "거기서 소동에 휘말리신 거니까,"
+    },
+    {
+      "start_ms": 77135,
+      "end_ms": 79470,
+      "speaker": "akiha",
+      "kor": "당신들은 오히려 피해자입니다."
+    },
+    {
+      "start_ms": 79815,
+      "end_ms": 81645,
+      "speaker": "akiha",
+      "kor": "그런 이야기를 들었으니,"
+    },
+    {
+      "start_ms": 81725,
+      "end_ms": 84615,
+      "speaker": "akiha",
+      "kor": "적어도 보상 정도는 해 드리려 하는 게"
+    },
+    {
+      "start_ms": 84695,
+      "end_ms": 86295,
+      "speaker": "akiha",
+      "kor": "친구로서 당연하잖아요?"
+    },
+    {
+      "start_ms": 86535,
+      "end_ms": 87995,
+      "speaker": "arc",
+      "kor": "역시 동생!"
+    },
+    {
+      "start_ms": 88075,
+      "end_ms": 89985,
+      "speaker": "arc",
+      "kor": "통치자는 이래야지!"
+    },
+    {
+      "start_ms": 90065,
+      "end_ms": 92065,
+      "speaker": "arc",
+      "kor": "얼씨구, 대통령~!"
+    },
+    {
+      "start_ms": 92145,
+      "end_ms": 93980,
+      "speaker": "arc",
+      "kor": "평소엔 냉혈한에 구두쇠지만,"
+    },
+    {
+      "start_ms": 94350,
+      "end_ms": 96685,
+      "speaker": "arc",
+      "kor": "챙겨 줄 땐 통이 크다니까!"
+    },
+    {
+      "start_ms": 96800,
+      "end_ms": 98110,
+      "speaker": "arc",
+      "kor": "뭐, 가슴은 납작하지만."
+    },
+    {
+      "start_ms": 98710,
+      "end_ms": 101465,
+      "speaker": "akiha",
+      "kor": "당신한테 치켜세워질 이유 따윈 없습니다!"
+    },
+    {
+      "start_ms": 101545,
+      "end_ms": 103210,
+      "speaker": "akiha",
+      "kor": "그리고 마지막 한마디는 쓸데없어요!"
+    },
+    {
+      "start_ms": 103600,
+      "end_ms": 105420,
+      "speaker": "arc",
+      "kor": "어라, 가려고?"
+    },
+    {
+      "start_ms": 105500,
+      "end_ms": 106700,
+      "speaker": "arc",
+      "kor": "모처럼 왔는데"
+    },
+    {
+      "start_ms": 106960,
+      "end_ms": 108210,
+      "speaker": "arc",
+      "kor": "잠깐 수영하다 가지 그래?"
+    },
+    {
+      "start_ms": 108300,
+      "end_ms": 109570,
+      "speaker": "akiha",
+      "kor": "사양하겠습니다."
+    },
+    {
+      "start_ms": 109650,
+      "end_ms": 112045,
+      "speaker": "akiha",
+      "kor": "일이 하나 생겼거든요."
+    },
+    {
+      "start_ms": 112595,
+      "end_ms": 115085,
+      "speaker": "akiha",
+      "kor": "그럼 이만 실례하겠습니다."
+    },
+    {
+      "start_ms": 115405,
+      "end_ms": 117540,
+      "speaker": "satsuki",
+      "kor": "시온~! 리즈~!"
+    },
+    {
+      "start_ms": 118540,
+      "end_ms": 121590,
+      "speaker": "akiha",
+      "kor": "자, 친구분이 부르고 있어요."
+    },
+    {
+      "start_ms": 122020,
+      "end_ms": 125590,
+      "speaker": "akiha",
+      "kor": "시온, 당신도 가끔은 기분 전환 좀 하세요."
+    },
+    {
+      "start_ms": 126430,
+      "end_ms": 130885,
+      "speaker": "akiha",
+      "kor": "리즈 씨라고 하셨죠. 당신도 사양 말고 즐기세요."
+    },
+    {
+      "start_ms": 130965,
+      "end_ms": 134265,
+      "speaker": "ries",
+      "kor": "어, 아니, 난 괜찮아..."
+    },
+    {
+      "start_ms": 134490,
+      "end_ms": 138710,
+      "speaker": "sion",
+      "kor": "리즈, 여기 온 뒤로 계속\n안절부절못하시는 것 같은데,"
+    },
+    {
+      "start_ms": 139130,
+      "end_ms": 142530,
+      "speaker": "sion",
+      "kor": "혹시 저녁 사고로 어디 다치기라도 하셨나요?"
+    },
+    {
+      "start_ms": 142610,
+      "end_ms": 149560,
+      "speaker": "ries",
+      "kor": "아니, 그게 아니야. 생각해 보니 남들 앞에서 이렇게 얇게 입은 적이 별로 없어서,"
+    },
+    {
+      "start_ms": 149720,
+      "end_ms": 151430,
+      "speaker": "ries",
+      "kor": "조금 민망해."
+    },
+    {
+      "start_ms": 151510,
+      "end_ms": 152970,
+      "speaker": "sion",
+      "kor": "흐음..."
+    },
+    {
+      "start_ms": 153050,
+      "end_ms": 157495,
+      "speaker": "sion",
+      "kor": "리즈가 한눈에 여자로 보이는 차림새를 한 건 본 적이 없었네요."
+    },
+    {
+      "start_ms": 157640,
+      "end_ms": 158910,
+      "speaker": "sion",
+      "kor": "과연."
+    },
+    {
+      "start_ms": 158990,
+      "end_ms": 162490,
+      "speaker": "ries",
+      "kor": "아, 그러니까 그렇게 쳐다보지 마."
+    },
+    {
+      "start_ms": 162600,
+      "end_ms": 164340,
+      "speaker": "ries",
+      "kor": "역시 평소 옷으로 갈아입고 올게."
+    },
+    {
+      "start_ms": 164405,
+      "end_ms": 166270,
+      "speaker": "arc",
+      "kor": "에~, 왜 그래?"
+    },
+    {
+      "start_ms": 166590,
+      "end_ms": 167940,
+      "speaker": "arc",
+      "kor": "몸매도 좋은데"
+    },
+    {
+      "start_ms": 168305,
+      "end_ms": 169580,
+      "speaker": "arc",
+      "kor": "아깝잖아~!"
+    },
+    {
+      "start_ms": 169600,
+      "end_ms": 172300,
+      "speaker": "ries",
+      "kor": "앗, 잡지 마! 흘러내려! 뭔가 흘러내린다고!"
+    },
+    {
+      "start_ms": 172300,
+      "end_ms": 175205,
+      "speaker": "satsuki",
+      "kor": "응~? 두 사람 다 뭐 하고 있어~?"
+    },
+    {
+      "start_ms": 175220,
+      "end_ms": 176580,
+      "speaker": "satsuki",
+      "kor": "후훗, 에잇!"
+    },
+    {
+      "start_ms": 176660,
+      "end_ms": 177600,
+      "speaker": "sion",
+      "kor": "사, 사츠키~!"
+    },
+    {
+      "start_ms": 177600,
+      "end_ms": 180610,
+      "speaker": "ries",
+      "kor": "사, 사츠키! 사람을 베개처럼 안아 들지..."
+    },
+    {
+      "start_ms": 180765,
+      "end_ms": 181395,
+      "speaker": "satsuki",
+      "kor": "에잇~!"
+    },
+    {
+      "start_ms": 181435,
+      "end_ms": 183020,
+      "speaker": "sion",
+      "kor": "으아아아아악!"
+    },
+    {
+      "start_ms": 181695,
+      "end_ms": 182970,
+      "speaker": "ries",
+      "kor": "으아아아아악!"
+    },
+    {
+      "start_ms": 184480,
+      "end_ms": 187290,
+      "speaker": "arc",
+      "kor": "응, 청춘이네~!"
+    },
+    {
+      "start_ms": 187500,
+      "end_ms": 190320,
+      "speaker": "arc",
+      "kor": "우리가 수영장이라니 웃긴 이야기지만,"
+    },
+    {
+      "start_ms": 190800,
+      "end_ms": 193015,
+      "speaker": "arc",
+      "kor": "뭐, 좋구나 좋아!"
+    },
+    {
+      "start_ms": 193095,
+      "end_ms": 198295,
+      "speaker": "arc",
+      "kor": "가끔은 이런 흡혈귀 이야기가 있어도 괜찮겠죠!"
+    }
+  ]
+}

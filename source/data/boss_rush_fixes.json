@@ -280,36 +280,53 @@
     "map_cn16.dds": {
       "jpn": [
         "G秋葉",
-        "G AKIHA"
+        "G-AKIHA"
       ],
       "eng": [
-        "G AKIHA"
+        "G-AKIHA"
       ],
       "zh": [
         "G秋叶",
-        "G AKIHA"
+        "G-AKIHA"
+      ],
+      "kor": [
+        "G 아키하",
+        "G-AKIHA"
+      ],
+      "rus": [
+        "G-Акиха"
       ]
     },
     "st_name00_16.dds": "st_name00_03.dds",
     "sources": {
       "jpn": "steam/jpn",
       "eng": "steam/eng",
-      "zh": "localized/jpn"
+      "zh": "localized/jpn",
+      "kor": "i18n_5lang_art/apm_vs_eboss_legacy/kor",
+      "rus": "i18n_5lang_art/apm_vs_eboss_legacy/rus"
     }
   },
   "menu": {
     "action": "ARCADE_BOSS_RUSH",
     "jpn": {
       "label": "AA ボスラッシュ",
-      "hint": "『Actress Again』PS2版のボスラッシュモード（全8戦）をプレイします。"
+      "hint": "『Actress Again』PS2版のボスラッシュモード（全8戦＋隠し乱入戦）をプレイします。"
     },
     "eng": {
       "label": "AA BOSS RUSH",
-      "hint": "Take on all 8 battles in Boss Rush from the PS2 version of Actress Again."
+      "hint": "Take on Boss Rush from the PS2 version of Actress Again (8 battles + secret challenger)."
     },
     "zh": {
       "label": "AA头目连战模式",
-      "hint": "游玩《Actress Again》PS2 版头目连战模式（共 8 场对战）。"
+      "hint": "游玩《Actress Again》PS2 版头目连战模式（8 场对战＋隐藏乱入战）。"
+    },
+    "kor": {
+      "label": "AA 보스 러시",
+      "hint": "『Actress Again』 PS2판 보스 러시 모드(8전 + 숨겨진 난입전)를 플레이합니다."
+    },
+    "rus": {
+      "label": "AA БОСС-РАШ",
+      "hint": "Пройдите «Босс-раш» из PS2-версии Actress Again (8 боёв и тайный соперник)."
     }
   },
   "audio": {

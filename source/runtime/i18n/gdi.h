@@ -9,6 +9,13 @@
 namespace i18n {
 inline unsigned charBytes(AppLang lang, const BYTE* p) noexcept {
     if (!p || !*p) return 0;
+    if (lang == AppLang::Rus) return 1;
+    if (lang == AppLang::Kor) {
+        if (*p < 0x81 || *p > 0xFE) return 1;
+        const BYTE t = p[1];
+        return ((t >= 0x41 && t <= 0x5A) || (t >= 0x61 && t <= 0x7A) ||
+                (t >= 0x81 && t <= 0xFE)) ? 2 : 1;
+    }
     const bool gbk = lang == AppLang::Zh;
     const BYTE end = gbk ? 0xFE : 0xFC;
     if (*p < 0x81 || *p > end || (!gbk && *p >= 0xA0 && *p < 0xE0)) return 1;
@@ -16,7 +23,7 @@ inline unsigned charBytes(AppLang lang, const BYTE* p) noexcept {
 }
 inline unsigned __stdcall boundary(const BYTE* p) noexcept {
     if (p && p[0] == '\\' && !p[1]) return 3; // unmatched escape, render a replacement
-    return charBytes(current()->lang, p);
+    return charBytes(currentLang(), p);
 }
 inline bool decodeGlyph(AppLang lang, UINT u, wchar_t& glyph) {
     const bool single = u <= 0xFF || (u & 0xFFFFFF00u) == 0xFFFFFF00u;
@@ -41,10 +48,19 @@ struct Faces {
 };
 inline Faces faces(AppLang lang) {
     if (lang == AppLang::Zh)
-        return {GB2312_CHARSET, {L"Microsoft YaHei UI", L"Microsoft YaHei", nullptr, nullptr}};
+        return {GB2312_CHARSET, {L"Microsoft YaHei UI", L"Microsoft YaHei", L"SimHei", L"SimSun"}};
     if (lang == AppLang::Eng)
         return {DEFAULT_CHARSET, {L"Segoe UI", L"Yu Gothic UI", L"Yu Gothic", L"MS Gothic"}};
+    if (lang == AppLang::Kor)
+        return {HANGEUL_CHARSET, {L"Malgun Gothic", L"Gulim", L"Dotum", nullptr}};
+    if (lang == AppLang::Rus)
+        return {RUSSIAN_CHARSET, {L"Segoe UI", L"Arial", L"Tahoma", nullptr}};
     return {SHIFTJIS_CHARSET, {L"Yu Gothic UI", L"Yu Gothic", L"MS Gothic", nullptr}};
+}
+inline constexpr AppLang effectiveFaceLang(AppLang lang, bool unnamed) noexcept {
+    // An unnamed outline DC is also used as a raw CP932 glyph-index source.
+    // Its fallback face must cover Japanese even for English fullwidth text.
+    return unnamed && lang == AppLang::Eng ? AppLang::Jpn : lang;
 }
 inline int CALLBACK foundFace(const LOGFONTW*, const TEXTMETRICW*, DWORD, LPARAM found) {
     *reinterpret_cast<bool*>(found) = true;
@@ -54,41 +70,39 @@ inline void setFaceName(LOGFONTW& font, const wchar_t* face) noexcept {
     ZeroMemory(font.lfFaceName, sizeof(font.lfFaceName));
     if (face) wcsncpy_s(font.lfFaceName, face, _TRUNCATE);
 }
-inline const wchar_t* resolvePreferredFace(const Faces& choices) noexcept {
-    HDC dc = GetDC(nullptr);
-    if (!dc) return choices.family.front();
-    LOGFONTW probe{};
-    probe.lfCharSet = choices.charset;
-    const auto* result = choices.family.front();
-    for (auto* name : choices.family) {
-        if (!name) break;
-        setFaceName(probe, name);
-        bool found = false;
-        EnumFontFamiliesExW(dc, &probe, foundFace, reinterpret_cast<LPARAM>(&found), 0);
-        if (found) { result = name; break; }
+inline unsigned installedFacesMask(AppLang lang) noexcept {
+    static std::atomic<unsigned> cached[std::size(locales)]{};
+    const size_t idx = static_cast<unsigned>(lang) < std::size(locales) ? static_cast<size_t>(lang) : 0u;
+    if (const unsigned hit = cached[idx].load(std::memory_order_acquire)) return hit;
+    const auto choices = faces(lang);
+    unsigned mask = 0x80u;
+    if (HDC dc = GetDC(nullptr)) {
+        LOGFONTW probe{};
+        probe.lfCharSet = choices.charset;
+        for (size_t i = 0; i < choices.family.size() && choices.family[i]; ++i) {
+            setFaceName(probe, choices.family[i]);
+            bool found = false;
+            EnumFontFamiliesExW(dc, &probe, foundFace, reinterpret_cast<LPARAM>(&found), 0);
+            if (found) mask |= (1u << i);
+        }
+        ReleaseDC(nullptr, dc);
     }
-    ReleaseDC(nullptr, dc);
-    return result;
+    cached[idx].store(mask, std::memory_order_release);
+    return mask;
 }
 inline const wchar_t* preferredFace(AppLang lang) noexcept {
-    static std::atomic<const wchar_t*> cached[3]{};
-    const size_t idx = static_cast<unsigned>(lang) < 3u ? static_cast<size_t>(lang) : 0u;
-    if (const auto* hit = cached[idx].load(std::memory_order_acquire)) return hit;
-    const auto* resolved = resolvePreferredFace(faces(lang));
-    cached[idx].store(resolved, std::memory_order_release);
-    return resolved;
-}
-inline const wchar_t* preferredFace(const Faces& choices) noexcept {
-    if (choices.charset == GB2312_CHARSET) return preferredFace(AppLang::Zh);
-    if (choices.charset == DEFAULT_CHARSET) return preferredFace(AppLang::Eng);
-    if (choices.charset == SHIFTJIS_CHARSET) return preferredFace(AppLang::Jpn);
-    return resolvePreferredFace(choices);
+    const auto choices = faces(lang);
+    const unsigned mask = installedFacesMask(lang);
+    for (size_t i = 0; i < choices.family.size() && choices.family[i]; ++i)
+        if (mask & (1u << i)) return choices.family[i];
+    return choices.family.front();
 }
 
 struct FontRecord {
     AppLang lang;
     uint64_t generation;
     LOGFONTW font;
+    bool unnamed = false;
 };
 struct PendingFont {
     HFONT handle = nullptr;
@@ -104,15 +118,6 @@ inline bool lookupFont(HFONT handle, FontRecord& record) {
     if (it == fontRecords.end()) return false;
     record = it->second;
     return true;
-}
-inline bool validPendingFont(const PendingFont& pending) {
-    if (!pending.handle) return false;
-    {
-        std::lock_guard<std::mutex> lock(fontLock);
-        const auto it = fontRecords.find(pending.handle);
-        if (it == fontRecords.end() || it->second.generation != pending.generation) return false;
-    }
-    return GetObjectType(pending.handle) == OBJ_FONT;
 }
 // A per-thread cache retains the same replacement/fallback font across calls.
 // Never delete a font while it is selected into a host DC.
@@ -131,14 +136,12 @@ struct FallbackFont {
 };
 inline HFONT WINAPI hookedCreateFontIndirectA(const LOGFONTA* source) noexcept {
     if (!source) return nullptr;
-    FontRecord record{current()->lang, 0, {}};
+    const int n = static_cast<int>(strnlen_s(source->lfFaceName, LF_FACESIZE));
+    FontRecord record{currentLang(), 0, {}, n == 0};
     auto& font = record.font;
     static_assert(offsetof(LOGFONTW, lfFaceName) == offsetof(LOGFONTA, lfFaceName));
     memcpy(&font, source, offsetof(LOGFONTA, lfFaceName));
-    const int n = static_cast<int>(strnlen_s(source->lfFaceName, LF_FACESIZE));
-    // An unnamed outline DC is also used as a raw CP932 glyph-index source.
-    // Its fallback face must cover Japanese even for English fullwidth text.
-    const auto faceLang = !n && record.lang == AppLang::Eng ? AppLang::Jpn : record.lang;
+    const auto faceLang = effectiveFaceLang(record.lang, record.unnamed);
     const auto chain = faces(faceLang);
     font.lfCharSet = chain.charset;
     setFaceName(font, preferredFace(faceLang));
@@ -166,6 +169,14 @@ class SelectFont {
     HGDIOBJ saved;
 public:
     SelectFont(HDC target, HFONT font) : dc(target), saved(font ? SelectObject(dc, font) : nullptr) {}
+    SelectFont(HDC target, const PendingFont& pending) : dc(target), saved(nullptr) {
+        if (!pending.handle) return;
+        std::lock_guard<std::mutex> lock(fontLock);
+        const auto it = fontRecords.find(pending.handle);
+        if (it != fontRecords.end() && it->second.generation == pending.generation &&
+            GetObjectType(pending.handle) == OBJ_FONT)
+            saved = SelectObject(dc, pending.handle);
+    }
     bool ok() const { return saved && saved != HGDI_ERROR; }
     ~SelectFont() { if (ok()) SelectObject(dc, saved); }
 };
@@ -177,11 +188,10 @@ inline BYTE metricByte(UINT cp, WCHAR c, BYTE fallback) {
 }
 inline BOOL WINAPI hookedGetTextMetricsA(HDC dc, TEXTMETRICA* out) {
     if (!out) return FALSE;
-    HFONT pending = nullptr;
+    PendingFont pending{};
     if (_ReturnAddress() == image + 0x0EF485) {
-        const PendingFont candidate = pendingMetrics;
+        pending = pendingMetrics;
         pendingMetrics = {};
-        if (validPendingFont(candidate)) pending = candidate.handle;
     }
     SelectFont temporary(dc, pending);
     FontRecord record{};
@@ -189,12 +199,13 @@ inline BOOL WINAPI hookedGetTextMetricsA(HDC dc, TEXTMETRICA* out) {
         return GetTextMetricsA(dc, out);
     // A host DC may outlive a language switch. Match the family used by
     // glyph rendering for this snapshot without replacing the host's HFONT.
-    const auto lang = current()->lang;
+    const auto lang = currentLang();
+    const auto faceLang = effectiveFaceLang(lang, record.unnamed);
     HFONT replacement = nullptr;
-    if (record.lang != lang) {
-        const auto chain = faces(lang);
+    if (effectiveFaceLang(record.lang, record.unnamed) != faceLang) {
+        const auto chain = faces(faceLang);
         record.font.lfCharSet = chain.charset;
-        setFaceName(record.font, preferredFace(lang));
+        setFaceName(record.font, preferredFace(faceLang));
         static thread_local FallbackFont metricsCache;
         replacement = metricsCache.get(record.font);
         if (!replacement) return FALSE;
@@ -244,16 +255,29 @@ public:
         if (!selected) return;
         FontRecord record{};
         const bool knownFont = lookupFont(selected, record);
-        if ((!knownFont || record.lang == lang) && containsGlyph(dc, glyph_)) {
+        bool checkedOriginal = !knownFont || record.lang == lang;
+        if (checkedOriginal && containsGlyph(dc, glyph_)) {
             ok_ = true;
             return;
         }
         if (!knownFont && !GetObjectW(selected, sizeof(record.font), &record.font)) return;
         const auto chain = faces(lang);
+        const unsigned mask = installedFacesMask(lang);
+        const auto original = record.font;
         record.font.lfCharSet = chain.charset;
         static thread_local FallbackFont cache[4];
         for (size_t i = 0; i < chain.family.size() && chain.family[i]; ++i) {
+            if ((mask & 0x0Fu) && !(mask & (1u << i))) continue;
             setFaceName(record.font, chain.family[i]);
+            if (original.lfCharSet == record.font.lfCharSet &&
+                !_wcsnicmp(original.lfFaceName, record.font.lfFaceName, LF_FACESIZE)) {
+                if (!checkedOriginal && containsGlyph(dc, glyph_)) {
+                    ok_ = true;
+                    return;
+                }
+                checkedOriginal = true;
+                continue;
+            }
             HFONT candidate = cache[i].get(record.font);
             if (!candidate) continue;
             HGDIOBJ prev = SelectObject(dc, candidate);
@@ -265,7 +289,7 @@ public:
             }
             SelectObject(dc, prev);
         }
-        if (containsGlyph(dc, glyph_)) {
+        if (!checkedOriginal && containsGlyph(dc, glyph_)) {
             ok_ = true;
             return;
         }
@@ -286,7 +310,7 @@ inline DWORD WINAPI hookedGetGlyphOutlineA(HDC dc, UINT u, UINT format, GLYPHMET
     if (!gm) return GDI_ERROR;
     *gm = {};
     if (format & GGO_GLYPH_INDEX) return GetGlyphOutlineW(dc, u, format, gm, size, buffer, matrix);
-    ScopedGlyphDc resolved(dc, current()->lang, u);
+    ScopedGlyphDc resolved(dc, currentLang(), u);
     if (!resolved.ok()) return GDI_ERROR;
     return GetGlyphOutlineW(dc, resolved.glyph(), format, gm, size, buffer, matrix);
 }
@@ -302,7 +326,7 @@ inline DWORD readGlyphBitmap(void* font, UINT u, GLYPHMETRICS* gm, void** out,
     const UINT format = field<int>(font, 0x14) ? GGO_GRAY8_BITMAP : GGO_BITMAP;
     const auto dc = field<HDC>(font, 0x0C);
     const auto matrix = &field<MAT2>(font, 0x24);
-    ScopedGlyphDc resolved(dc, current()->lang, u);
+    ScopedGlyphDc resolved(dc, currentLang(), u);
     if (!resolved.ok()) return 0;
     const DWORD bytes = GetGlyphOutlineW(dc, resolved.glyph(), format, gm, 0, nullptr, matrix);
     if (bytes == GDI_ERROR || !bytes || !gm->gmBlackBoxY || !gm->gmBlackBoxX ||

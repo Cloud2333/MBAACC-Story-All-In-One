@@ -1,0 +1,574 @@
+{
+  "policy": {
+    "baseline": "Japanese (jpn) is the primary authoritative source. English (eng) and Chinese (zh) are reference only.",
+    "kor_encoding": "CP949 for GDI/INI/GameText/TextSites (nativeSlot=0); UTF-8 for VN/Drama/Heroine12/TEAM; bitmap-kor (Malgun Gothic) for battle/story/WIN/com_txt.",
+    "rus_encoding": "CP1251 for GDI/INI/GameText/TextSites (nativeSlot=1); UTF-8 for VN/Drama/Heroine12/TEAM; bitmap-rus (fontl_eng.fnt FNT MAKE EX proportional Cyrillic, Ы remapped off 0x845C) for battle/story/WIN/com_txt.",
+    "rus_punctuation_cp1251_safe": "Use ASCII hyphen '-', em-dash '—', ellipsis '...', guillemets '«»', straight quotes '\"' or typographic quotes, '№'. NEVER use U+00B7, U+30FB or U+00D7 in CP1251 strings (use '-' or ':' or space).",
+    "kor_style": "Natural Korean localization matching official Type-Moon Korea / Tsukihime / Melty Blood conventions; preserve character speech levels (존댓말/반말: 히스이·코하쿠·시엘·아키하·시온 등은 원문 어조 엄수).",
+    "rus_style": "Natural literary Russian localization matching Type-Moon Russia (Tsukihime / Melty Blood) conventions (Поливанов transcription: Сики, Акиха, Сион, Сиэль, Арквейд, Хисуи, Кохаку, Мияко, Сацуки, Аоко, Кисима, Ризбайфе, Роа, Рёги Сики). Preserve ты/вы register strictly from Japanese."
+  },
+  "characters": {
+    "0": {
+      "jpn": "シオン",
+      "eng": "Sion",
+      "zh": "紫苑",
+      "kor": "시온",
+      "rus": "Сион"
+    },
+    "1": {
+      "jpn": "アルクェイド",
+      "eng": "Arcueid",
+      "zh": "爱尔奎特",
+      "kor": "알퀘이드",
+      "rus": "Арквейд"
+    },
+    "2": {
+      "jpn": "シエル",
+      "eng": "Ciel",
+      "zh": "希耶尔",
+      "kor": "시엘",
+      "rus": "Сиэль"
+    },
+    "3": {
+      "jpn": "遠野秋葉",
+      "eng": "Tohno Akiha",
+      "zh": "远野秋叶",
+      "kor": "토오노 아키하",
+      "rus": "Тоно Акиха"
+    },
+    "4": {
+      "jpn": "翡翠＆琥珀",
+      "eng": "Hisui & Kohaku",
+      "zh": "翡翠与琥珀",
+      "kor": "히스이 & 코하쿠",
+      "rus": "Хисуи и Кохаку"
+    },
+    "5": {
+      "jpn": "翡翠",
+      "eng": "Hisui",
+      "zh": "翡翠",
+      "kor": "히스이",
+      "rus": "Хисуи"
+    },
+    "6": {
+      "jpn": "琥珀",
+      "eng": "Kohaku",
+      "zh": "琥珀",
+      "kor": "코하쿠",
+      "rus": "Кохаку"
+    },
+    "7": {
+      "jpn": "遠野志貴",
+      "eng": "Tohno Shiki",
+      "zh": "远野志贵",
+      "kor": "토오노 시키",
+      "rus": "Тоно Сики"
+    },
+    "8": {
+      "jpn": "有間都古",
+      "eng": "Arima Miyako",
+      "zh": "有间都古",
+      "kor": "아리마 미야코",
+      "rus": "Арима Мияко"
+    },
+    "9": {
+      "jpn": "ワラキアの夜",
+      "eng": "Wallachia",
+      "zh": "瓦拉齐亚之夜",
+      "kor": "왈라키아의 밤",
+      "rus": "Ночь Валахии"
+    },
+    "10": {
+      "jpn": "ネロ・カオス",
+      "eng": "Nrvnqsr Chaos",
+      "zh": "尼禄·卡奥斯",
+      "kor": "네로 카오스",
+      "rus": "Неро Хаос"
+    },
+    "11": {
+      "jpn": "吸血鬼シオン",
+      "eng": "Vampire Sion",
+      "zh": "吸血鬼紫苑",
+      "kor": "흡혈귀 시온",
+      "rus": "Вампир Сион"
+    },
+    "12": {
+      "jpn": "暴走アルクェイド",
+      "eng": "Red Arcueid",
+      "zh": "暴走爱尔奎特",
+      "kor": "폭주 알퀘이드",
+      "rus": "Красная Арквейд"
+    },
+    "13": {
+      "jpn": "赤主秋葉",
+      "eng": "Vermilion Akiha",
+      "zh": "赤主秋叶",
+      "kor": "적주 아키하",
+      "rus": "Алая Акиха"
+    },
+    "14": {
+      "jpn": "メカヒスイ",
+      "eng": "Mech-Hisui",
+      "zh": "机械翡翠",
+      "kor": "메카히스이",
+      "rus": "Меха-Хисуи"
+    },
+    "15": {
+      "jpn": "七夜志貴",
+      "eng": "Nanaya Shiki",
+      "zh": "七夜志贵",
+      "kor": "나나야 시키",
+      "rus": "Наная Сики"
+    },
+    "16": {
+      "jpn": "G秋葉",
+      "eng": "G-Akiha",
+      "zh": "巨型秋叶",
+      "kor": "G 아키하",
+      "rus": "G-Акиха"
+    },
+    "17": {
+      "jpn": "弓塚さつき",
+      "eng": "Yumizuka Satsuki",
+      "zh": "弓冢五月",
+      "kor": "유미즈카 사츠키",
+      "rus": "Юмидзука Сацуки"
+    },
+    "18": {
+      "jpn": "レン",
+      "eng": "Len",
+      "zh": "莲",
+      "kor": "렌",
+      "rus": "Лен"
+    },
+    "19": {
+      "jpn": "完全武装シエル",
+      "eng": "Powered Ciel",
+      "zh": "完全武装希耶尔",
+      "kor": "완전무장 시엘",
+      "rus": "Вооружённая Сиэль"
+    },
+    "20": {
+      "jpn": "ネコアルク",
+      "eng": "Neco-Arc",
+      "zh": "猫姬",
+      "kor": "네코알크",
+      "rus": "Неко-Арк"
+    },
+    "22": {
+      "jpn": "蒼崎青子",
+      "eng": "Aozaki Aoko",
+      "zh": "苍崎青子",
+      "kor": "아오자키 아오코",
+      "rus": "Аодзаки Аоко"
+    },
+    "23": {
+      "jpn": "白レン",
+      "eng": "White Len",
+      "zh": "白莲",
+      "kor": "화이트 렌",
+      "rus": "Белая Лен"
+    },
+    "25": {
+      "jpn": "ネコアルク・カオス",
+      "eng": "Neco-Arc Chaos",
+      "zh": "混沌猫姬",
+      "kor": "네코알크 카오스",
+      "rus": "Неко-Арк Хаос"
+    },
+    "26": {
+      "jpn": "ダミアン軍団",
+      "eng": "Damien Armies",
+      "zh": "达米安军团",
+      "kor": "다미안 군단",
+      "rus": "Армия Дамиана"
+    },
+    "27": {
+      "jpn": "ネコカオス・黒G666",
+      "eng": "Neco Chaos Black G666",
+      "zh": "混沌猫姬·黑G666",
+      "kor": "네코 카오스·블랙 G666",
+      "rus": "Неко-Хаос Чёрный G666"
+    },
+    "28": {
+      "jpn": "軋間紅摩",
+      "eng": "Kishima Kouma",
+      "zh": "轧间红摩",
+      "kor": "키시마 코우마",
+      "rus": "Кисима Коума"
+    },
+    "29": {
+      "jpn": "遠野秋葉（制服）",
+      "eng": "Tohno Akiha (Uniform)",
+      "zh": "远野秋叶（制服）",
+      "kor": "토오노 아키하(교복)",
+      "rus": "Тоно Акиха (форма)"
+    },
+    "30": {
+      "jpn": "リーズバイフェ",
+      "eng": "Riesbyfe",
+      "zh": "莉兹拜斐",
+      "kor": "리즈바이페",
+      "rus": "Ризбайфе"
+    },
+    "31": {
+      "jpn": "ロア",
+      "eng": "Roa",
+      "zh": "罗亚",
+      "kor": "로아",
+      "rus": "Роа"
+    },
+    "32": {
+      "jpn": "オシリスの砂",
+      "eng": "Dust of Osiris",
+      "zh": "奥西里斯之砂",
+      "kor": "오시리스의 모래",
+      "rus": "Прах Осириса"
+    },
+    "33": {
+      "jpn": "両儀式",
+      "eng": "Ryougi Shiki",
+      "zh": "两仪式",
+      "kor": "료우기 시키",
+      "rus": "Рёги Сики"
+    },
+    "34": {
+      "jpn": "ネコ＆メカヒスイ",
+      "eng": "Neco & Mech-Hisui",
+      "zh": "猫姬与机械翡翠",
+      "kor": "네코 & 메카히스이",
+      "rus": "Неко и Меха-Хисуи"
+    },
+    "35": {
+      "jpn": "琥珀＆メカヒスイ",
+      "eng": "Kohaku & Mech-Hisui",
+      "zh": "琥珀与机械翡翠",
+      "kor": "코하쿠 & 메카히스이",
+      "rus": "Кохаку и Меха-Хисуи"
+    },
+    "51": {
+      "jpn": "真祖アルクェイド",
+      "eng": "Archetype: Earth",
+      "zh": "真祖爱尔奎特",
+      "kor": "아키타입: 어스",
+      "rus": "Архетип: Земля"
+    },
+    "70": {
+      "jpn": "ネコアルク・ブラック",
+      "eng": "Neco-Arc Black",
+      "zh": "猫姬·布莱克",
+      "kor": "네코알크 블랙",
+      "rus": "Неко-Арк Блэк"
+    },
+    "71": {
+      "jpn": "ネコアルク・ノワール",
+      "eng": "Neco-Arc Noir",
+      "zh": "猫姬·诺瓦尔",
+      "kor": "네코알크 누아르",
+      "rus": "Неко-Арк Нуар"
+    },
+    "72": {
+      "jpn": "ネコアルク・シュヴァルツ",
+      "eng": "Neco-Arc Schwarz",
+      "zh": "猫姬·施瓦茨",
+      "kor": "네코알크 슈바르츠",
+      "rus": "Неко-Арк Шварц"
+    },
+    "73": {
+      "jpn": "ネコアルク・ネロ",
+      "eng": "Neco-Arc Nero",
+      "zh": "猫姬·尼禄",
+      "kor": "네코알크 네로",
+      "rus": "Неко-Арк Неро"
+    },
+    "90": {
+      "jpn": "子供A",
+      "eng": "Child A",
+      "zh": "孩子A",
+      "kor": "아이 A",
+      "rus": "Ребёнок A"
+    },
+    "91": {
+      "jpn": "子供B",
+      "eng": "Child B",
+      "zh": "孩子B",
+      "kor": "아이 B",
+      "rus": "Ребёнок B"
+    },
+    "92": {
+      "jpn": "子供C",
+      "eng": "Child C",
+      "zh": "孩子C",
+      "kor": "아이 C",
+      "rus": "Ребёнок C"
+    },
+    "93": {
+      "jpn": "発掘されしモノ",
+      "eng": "Discovered Entity",
+      "zh": "被挖掘之物",
+      "kor": "발굴된 존재",
+      "rus": "Раскопанное нечто"
+    },
+    "96": {
+      "jpn": "逃げまどうネコたち",
+      "eng": "Escaping Cats",
+      "zh": "惊逃的猫群",
+      "kor": "도망치는 고양이들",
+      "rus": "Убегающие коты"
+    },
+    "97": {
+      "jpn": "メガヒスイ",
+      "eng": "Mega-Hisui",
+      "zh": "巨型翡翠",
+      "kor": "메가히스이",
+      "rus": "Мега-Хисуи"
+    },
+    "98": {
+      "jpn": "瀬尾あきら",
+      "eng": "Seo Akira",
+      "zh": "濑尾晶",
+      "kor": "세오 아키라",
+      "rus": "Сэо Акира"
+    },
+    "99": {
+      "jpn": "？？？",
+      "eng": "???",
+      "zh": "？？？",
+      "kor": "???",
+      "rus": "???"
+    }
+  },
+  "lore_terms": {
+    "TATARI": {
+      "jpn": "タタリ",
+      "eng": "TATARI",
+      "zh": "TATARI",
+      "kor": "타타리(TATARI)",
+      "rus": "ТАТАРИ"
+    },
+    "dead_apostle": {
+      "jpn": "死徒",
+      "eng": "Dead Apostle",
+      "zh": "死徒",
+      "kor": "사도",
+      "rus": "Мёртвый Апостол"
+    },
+    "dead_apostle_ancestors": {
+      "jpn": "死徒二十七祖",
+      "eng": "Twenty-Seven Dead Apostle Ancestors",
+      "zh": "死徒二十七祖",
+      "kor": "사도 27조",
+      "rus": "Двадцать семь Прародителей Мёртвых Апостолов"
+    },
+    "true_ancestor": {
+      "jpn": "真祖",
+      "eng": "True Ancestor",
+      "zh": "真祖",
+      "kor": "진조",
+      "rus": "Истинный Предок"
+    },
+    "mystic_eyes": {
+      "jpn": "直死の魔眼",
+      "eng": "Mystic Eyes of Death Perception",
+      "zh": "直死之魔眼",
+      "kor": "직사의 마안",
+      "rus": "Мистические Глаза Восприятия Смерти"
+    },
+    "reality_marble": {
+      "jpn": "固有結界",
+      "eng": "Reality Marble",
+      "zh": "固有结界",
+      "kor": "고유결계",
+      "rus": "Зеркало Души"
+    },
+    "marble_phantasm": {
+      "jpn": "空想具現化",
+      "eng": "Marble Phantasm",
+      "zh": "空想具现化",
+      "kor": "공상구현화",
+      "rus": "Мраморный Фантазм"
+    },
+    "atlas_institute": {
+      "jpn": "アトラス院",
+      "eng": "Atlas Academy",
+      "zh": "阿特拉斯院",
+      "kor": "아틀라스원",
+      "rus": "Институт Атласа"
+    },
+    "burial_agency": {
+      "jpn": "埋葬機関",
+      "eng": "Burial Agency",
+      "zh": "埋葬机关",
+      "kor": "매장기관",
+      "rus": "Агентство Захоронения"
+    },
+    "holy_church": {
+      "jpn": "聖堂教会",
+      "eng": "Holy Church",
+      "zh": "圣堂教会",
+      "kor": "성당교회",
+      "rus": "Святая Церковь"
+    },
+    "seventh_scripture": {
+      "jpn": "第七聖典",
+      "eng": "Seventh Holy Scripture",
+      "zh": "第七圣典",
+      "kor": "제7성전",
+      "rus": "Седьмое Священное Писание"
+    },
+    "black_keys": {
+      "jpn": "黒鍵",
+      "eng": "Black Keys",
+      "zh": "黑键",
+      "kor": "흑건",
+      "rus": "Чёрные Ключи"
+    },
+    "etherlite": {
+      "jpn": "エーテライト",
+      "eng": "Etherlite",
+      "zh": "以太光纤",
+      "kor": "에테라이트",
+      "rus": "Эфирлайт"
+    },
+    "magic_circuit": {
+      "jpn": "マジックサーキット",
+      "eng": "Magic Circuit",
+      "zh": "魔术回路",
+      "kor": "매직 서킷",
+      "rus": "Магическая цепь"
+    },
+    "back_alley_alliance": {
+      "jpn": "路地裏同盟",
+      "eng": "Back Alley Alliance",
+      "zh": "小巷子同盟",
+      "kor": "뒷골목 동맹",
+      "rus": "Альянс Подворотни"
+    },
+    "millennium_castle": {
+      "jpn": "千年城ブリュンスタッド",
+      "eng": "Millennium Castle Brunestud",
+      "zh": "千年城布伦史塔德",
+      "kor": "천년성 브륜스터드",
+      "rus": "Тысячелетний замок Брюнстад"
+    },
+    "misaki_town": {
+      "jpn": "三咲町",
+      "eng": "Misaki Town",
+      "zh": "三咲町",
+      "kor": "미사키초",
+      "rus": "Город Мисаки"
+    },
+    "tohno_mansion": {
+      "jpn": "遠野邸",
+      "eng": "Tohno Mansion",
+      "zh": "远野邸",
+      "kor": "토오노 저택",
+      "rus": "Особняк Тоно"
+    },
+    "asagami_academy": {
+      "jpn": "浅上女学院",
+      "eng": "Asagami Girls' Academy",
+      "zh": "浅上女学院",
+      "kor": "아사가미 여학원",
+      "rus": "Женская академия Асагами"
+    },
+    "crescent_moon": {
+      "jpn": "クレセントムーン",
+      "eng": "Crescent Moon",
+      "zh": "新月模式",
+      "kor": "크레센트 문",
+      "rus": "Полумесяц"
+    },
+    "full_moon": {
+      "jpn": "フルムーン",
+      "eng": "Full Moon",
+      "zh": "满月模式",
+      "kor": "풀 문",
+      "rus": "Полнолуние"
+    },
+    "half_moon": {
+      "jpn": "ハーフムーン",
+      "eng": "Half Moon",
+      "zh": "半月模式",
+      "kor": "하프 문",
+      "rus": "Полулуние"
+    },
+    "eclipse_moon": {
+      "jpn": "イクリプス",
+      "eng": "Eclipse",
+      "zh": "蚀月模式",
+      "kor": "이클립스",
+      "rus": "Затмение"
+    },
+    "arc_drive": {
+      "jpn": "アークドライブ",
+      "eng": "Arc Drive",
+      "zh": "超必杀技",
+      "kor": "아크 드라이브",
+      "rus": "Арк-драйв"
+    },
+    "another_arc_drive": {
+      "jpn": "アナザーアークドライブ",
+      "eng": "Another Arc Drive",
+      "zh": "里超必杀技",
+      "kor": "어나더 아크 드라이브",
+      "rus": "Иной Арк-драйв"
+    },
+    "last_arc": {
+      "jpn": "ラストアーク",
+      "eng": "Last Arc",
+      "zh": "最终奥义",
+      "kor": "라스트 아크",
+      "rus": "Последняя Арка"
+    },
+    "shield": {
+      "jpn": "シールド",
+      "eng": "Shield",
+      "zh": "盾防",
+      "kor": "실드",
+      "rus": "Щит"
+    },
+    "shield_bunker": {
+      "jpn": "シールドバンカー",
+      "eng": "Shield Bunker",
+      "zh": "盾防冲击",
+      "kor": "실드 벙커",
+      "rus": "Бункер щита"
+    },
+    "reverse_beat": {
+      "jpn": "リバースビート",
+      "eng": "Reverse Beat",
+      "zh": "反转节拍",
+      "kor": "리버스 비트",
+      "rus": "Реверс-бит"
+    },
+    "heat": {
+      "jpn": "ヒート",
+      "eng": "HEAT",
+      "zh": "HEAT",
+      "kor": "히트",
+      "rus": "HEAT"
+    },
+    "blood_heat": {
+      "jpn": "ブラッドヒート",
+      "eng": "BLOOD HEAT",
+      "zh": "BLOOD HEAT",
+      "kor": "블러드 히트",
+      "rus": "BLOOD HEAT"
+    },
+    "guard_gauge": {
+      "jpn": "ガードゲージ",
+      "eng": "Guard Gauge",
+      "zh": "防御槽",
+      "kor": "가드 게이지",
+      "rus": "Шкала блока"
+    }
+  },
+  "language_names": {
+    "jpn": "JAPANESE",
+    "eng": "ENGLISH",
+    "zh": "简体中文",
+    "kor": "한국어",
+    "rus": "Русский"
+  }
+}

@@ -1,4 +1,5 @@
 """Compile the original Re-ACT ending commands and their timed caption overlay."""
+from asset_io import require
 from story import wrapped_lines, encode_lines
 
 ENDING_TIME_MARKER = 10000  # absolute 60 Hz ticks on the recording, encoded for SW and XM
@@ -25,14 +26,16 @@ def base_ending(actor=None):
             .encode("ascii"))
 
 
-def timed_ending(actor, cues, encoding, original):
+def timed_ending(actor, cues, encoding, original, *, layout=None):
+    """Compile cues with a locale-specific layout(text) or the stock Chinese wrapper."""
     previous_end = 0
     for start, end, _, _, text in cues:
         if start < previous_end or end <= start or end > 7141 or not text.strip():
             raise ValueError(f"Invalid ending cue for actor {actor} at {start}..{end}: {text}")
         previous_end = end
     original = original.splitlines()
-    assert original[2] == b"XH 9800 60"
+    require(len(original) >= 7 and original[2] == b"XH 9800 60",
+            f"Invalid ending command sequence for actor {actor}")
     reveal = int(original[3].split()[1]) + 61
     changes = [(reveal + 1, original[4]), (6501, original[6])]
     commands = [*original[:3]]
@@ -49,34 +52,35 @@ def timed_ending(actor, cues, encoding, original):
             commands.append(f"SW {-ENDING_TIME_MARKER - until}".encode("ascii"))
             clock = until
 
-    cue_index = 0
-    emitted = 0
+    emitted = set()
 
     def window(until):
-        nonlocal clock, portrait, window_open, cue_index, emitted
-        while cue_index < len(cues) and cues[cue_index][1] <= clock:
-            cue_index += 1
-        for i in range(cue_index, len(cues)):
-            start, end, speaker, expression, text = cues[i]
+        nonlocal clock, portrait, window_open
+        for i, (start, end, speaker, expression, text) in enumerate(cues):
             if start >= until:
                 break
+            if end <= clock or i in emitted:
+                continue
             selected = (speaker, expression) if speaker is not None else None
             changed = portrait != selected
-            idle(start - int(changed))
-            next_start = cues[i + 1][0] if i + 1 < len(cues) else end
-            limit = min(end, until, next_start)
-            if limit - clock - int(changed) < 12:
+            limit = min(end, until)
+            available = limit - max(clock + int(changed), start)
+            # A caption spanning XH must appear exactly once. Prefer the
+            # longer usable side, reserving a frame for FC/FS if necessary.
+            after = end - until - 60 - int(changed)
+            if available < 12 or after > available:
                 continue
+            idle(start - int(changed))
             if changed:
                 commands.append(b"FS 4" if selected is None
                                 else f"FC 4 {speaker:02} {expression}".encode("ascii"))
                 portrait = selected
                 clock += 1
-            lines = wrapped_lines(text, True)
-            assert len(lines) <= 3, text
+            lines = layout(text) if layout is not None else wrapped_lines(text, True)
+            require(len(lines) <= 3, f"Ending caption exceeds three lines for actor {actor}: {text}")
             commands.extend([f"XM 4 {-ENDING_TIME_MARKER - limit}".encode("ascii"),
                              encode_lines(lines, encoding).removesuffix(b"\r\n")])
-            emitted += 1
+            emitted.add(i)
             clock = limit
         if clock >= last_spoken and window_open and clock + 2 <= until:
             commands.extend([b"FS 4", b"XW 0 1"])
@@ -89,7 +93,8 @@ def timed_ending(actor, cues, encoding, original):
         commands.append(command)
         clock = when + 60
     window(7141)
-    if emitted != len(cues):
-        raise ValueError(f"An ending caption for actor {actor} was lost or repeated at a CG transition")
+    if len(emitted) != len(cues):
+        missing = [i + 1 for i in range(len(cues)) if i not in emitted]
+        raise ValueError(f"Actor {actor}: no 12-tick window for ending captions {missing}")
     commands.extend([*original[-3:], b""])
     return b"\r\n".join(commands)

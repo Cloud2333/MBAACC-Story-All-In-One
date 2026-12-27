@@ -22,6 +22,7 @@ COPY = ROOT / "source/content/eng/heroine12"
 JP, ZH = (WORK / lang / "heroine12" for lang in ("jpn", "zh"))
 ROWS = json.loads((COPY / "image_text_plan.json").read_text("utf-8"))["images"]
 CATALOG = json.loads((COPY / "ui_and_hub.json").read_text("utf-8"))
+REPO_FONTS = ROOT / "source/fonts"
 FONTS = Path("C:/Windows/Fonts")
 AA = 4
 CLOCKS = (109, 115, 45, 65, 81, 9, 107, 67, 42, 106, 58, 62)
@@ -86,7 +87,9 @@ def warp(a, mat, w=800, h=600):
 
 @lru_cache(160)
 def font(face, size):
-    file = FONTS / (face + ".ttf")
+    file = REPO_FONTS / (face + ".ttf")
+    if not file.is_file():
+        file = FONTS / (face + ".ttf")
     if not file.is_file():
         raise FileNotFoundError(file)
     return ImageFont.truetype(str(file), size)
@@ -514,6 +517,68 @@ PALACES = (
 )
 
 
+def restore_palace(raw, number, x, y):
+    """Remove only the two outlined JP text runs, in the original map coordinates."""
+    patch = raw[y-28:y+42, x-60:x+60]
+    yy, xx = np.mgrid[-28:42, -60:60]
+    gray = cv2.cvtColor(patch, cv2.COLOR_RGB2GRAY)
+    neutral = np.ptp(patch, axis=2) < 32
+    # The first line has four cells except for 第十一の宮 and 第十二の宮.
+    # Trace dark contours bordering white ink, separately for each baseline.
+    baseline = (0, 1, 1, 0, 0, -1, -2, 0, -1, -1, -1, -1)[number-1]
+    mask = np.zeros_like(gray)
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    for center, half in ((baseline, 45 if number >= 11 else 36), (baseline+18, 27)):
+        strip = (abs(yy-center) <= 8) & (abs(xx) <= half) & neutral
+        # Keep the lighter outline of 第 against the gold foot connected.
+        edge = strip & (gray < 103)
+        white = strip & (gray > 216) & (dilate(np.uint8(edge), 2) > 0)
+        glyph = edge & (dilate(np.uint8(white), 3) > 0)
+        closed = cv2.morphologyEx(np.uint8(glyph), cv2.MORPH_CLOSE, kernel)
+        contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        cv2.drawContours(mask, contours, -1, 255, cv2.FILLED)
+    mask = dilate(mask, 1)  # Include the antialiased edge of the printed outline.
+
+    # Offsets of the repeated stonework relative to palace 1. The lettering
+    # moves independently of the pillars and the 95px elliptical plinth.
+    ox, oy = ((0, 0), (-1, -2), (0, -6), (.5, -10), (0, 1), (-3, -5),
+              (-2, -7), (0, -4), (5, -7), (2, -7), (.5, -13), (9, -12))[number-1]
+    dx, dy = xx-ox-.5, yy-oy
+    dist = dy + 1 - 31.6*np.sqrt(np.maximum(0, 1-(dx/47.5)**2))
+    if number == 1:
+        mask[(dist > -1.8) | (yy > 26)] = 0  # Visible underside of the plinth.
+    if number == 12:
+        # Protect the gold and its dark rim. GOAL starts below the last kanji.
+        mask[(~neutral & (patch[:, :, 0] > 95)) | (yy > 25) |
+             ((yy > 6) & (xx < -27)) | ((yy < -9) & (xx < -32))] = 0
+
+    def local(samples):
+        # Exclude other materials from the donors so the rim cannot bleed
+        # into the parchment. Only the glyph mask is ever written back.
+        missing = (mask != 0) | ~samples
+        return cv2.inpaint(patch, np.uint8(missing), 3, cv2.INPAINT_NS)
+
+    paper = local(neutral & (gray > 237) & (dist > 1))
+    stone = local(neutral & (gray > 207) & (gray < 246) & (dist < -7))
+    rim = local(neutral & (gray > 51) & (gray < 130) & (dist > -7) & (dist < 0))
+    # Continue the fluted columns from the last visible row down to each face.
+    inset = np.minimum(9.2 + dx*.33, 26-dx) - dy
+    above = raw[y+min(-11, baseline-10), x+xx]
+    body = blend(stone, above, inset-1)
+    body = blend(body, stone*.5, np.clip(1.35-abs(inset), 0, 1)*.89)
+    body = blend(body, rim, dist+6.3)
+    body = blend(body, rim*.21, dist+2)
+    healed = blend(body, paper, dist+.36)
+    if number == 12:
+        # 第 hides part of the cup's foot. Sample its exposed left half.
+        mirror = raw[y+yy, x+np.minimum(-47, -90-xx)]
+        cup = (xx < -25) & (yy < 8) & ((np.ptp(mirror, axis=2) > 38) | (mirror.max(axis=2) < 95))
+        healed = blend(healed, mirror, cup)
+    alpha = blur(mask, .58) / 255
+    alpha[mask == 0] = 0
+    patch[:] = blend(patch, healed, alpha)
+
+
 def story():
     raw = array(120)
     # Header paper tapers in brightness towards the top edge.
@@ -528,31 +593,19 @@ def story():
     bg = raw.copy()
     bg[16:143, 335:585] = patch[16:143]
     raw = blend(raw, bg, blur(m, 1.2)/255)
+    for number, (x, y, _) in enumerate(PALACES, 1):
+        restore_palace(raw, number, x, y)
     im = Image.fromarray(raw)
     place_logo(im, (337, 30, 242, 110), .4)
     for number, (x, y, nick) in enumerate(PALACES, 1):
-        # Clone the stone columns above the name and continue the curved
-        # plinth below. Keep the pictograms engraved in the original roofs.
-        w = 47 if number in (11, 12) else 38
-        xx0, yy0 = x-w, y-10
-        a = np.array(im)
-        sub = a[yy0:yy0+39, xx0:x+w].copy()
-        yy, xx = np.mgrid[:39, -w:w]
-        surface = a[y-11 - yy % 4, xx0 + w + xx]
-        # The narrow bas-relief visibly follows the elliptical base.
-        dist = yy - (29 - 14*(xx / 46)**2)
-        stone = a[y - 50 + yy % 6, x + 14 + xx % 7].astype(float)
-        stone = u8(np.clip(stone, 175, 247) - 12)
-        foot = blend(surface, stone, (dist + 11)/3)
-        foot = blend(foot, np.full_like(foot, (42, 33, 35)), (dist + 3)/1.4)
-        paper = a[y+yy-35, 754+xx%38]
-        foot = blend(foot, paper, (dist-.25)/1.45)
-        mask = np.clip(np.minimum(w-abs(xx), np.minimum(yy+1, 39-yy))/2, 0, 1)
-        sub = blend(sub, foot, mask)
-        im.paste(Image.fromarray(sub), (xx0, yy0))
+        if number == 12:
+            x, y = x+18, y-5  # Clear both the cup on the left and GOAL below.
+        elif number == 1:
+            y -= 3
+        limits = (78, 80) if number == 12 else (87, {7: 128, 11: 123}.get(number, 119))
         for j, text in enumerate((f"Palace {number}", nick)):
             lettering(im, text, "seguibl" if not j else "segoeuib", (x, y+17*j), 14,
-                      87 if not j else ({7: 128, 11: 123, 12: 105}.get(number, 119)),
+                      limits[j],
                       edge=[(1.7, "#160d18")], shade=(0, 1, .75, "#221518", .8))
     return im
 
@@ -700,7 +753,8 @@ def logo(width, height):
     im.alpha_composite(rule, (0, upper-rule.height))
     im.alpha_composite(subtitle(width, lower-upper), (0, upper))
     im.alpha_composite(rule.transpose(Image.Transpose.FLIP_TOP_BOTTOM), (0, lower))
-    tagline(im, (width/2, height*.928), width*.824, height*.088)
+    # The 242x110 hub mark needs ten pixels below the centre for the shadow.
+    tagline(im, (width/2, min(height*.916, height-10)), width*.824, height*.088)
     return im
 
 
@@ -782,22 +836,23 @@ def prologue():
     for j, line in enumerate(ROWS[137]["eng"].splitlines()[1:]):
         if not line:
             continue
-        y = 626 + j * 27.35
+        y = 626 + j * 26.8
         style = dict(glow=[(2.6, "#6a2d1b", 1.48)], edge=[(1, "#301821")],
                      shade=(0, 1.2, 1, "#130819", .98))
         if 8 <= j <= 10:
             color, word = hues[j - 8]
             body = line[len(word):].strip()
-            f = font("segoeuib", 72)
-            width = min(642, f.getlength(body) / 4)
-            l = (900 - width - 169)/2
-            lettering(im, word, "constanb", (l+81, y), 19, 161, fill=color, stretch=True, **style)
-            lettering(im, body, "segoeuib", (l+169, y), 16, width, left=True, stretch=True,
-                      fill="#fff8ed", **style)
+            word_width = font("segoeuib", 19*AA).getlength(word + " ") / AA
+            body_width = font("segoeuib", 17*AA).getlength(body) / AA
+            x = (im.width - word_width - body_width) / 2
+            typeset(im, word, "segoeuib", (x, y+6), 19, word_width, left=True, fill=color, **style)
+            typeset(im, body, "segoeuib", (x+word_width, y+6), 17, body_width,
+                    left=True, fill="#fff8ed", **style)
         else:
             size = 22 if j == 0 else (19 if j in (6, 14) else 17)
-            typeset(im, line, "constanb" if j in (0, 6) else "segoeuib", (450, y+6),
-                    size, 861, fill="#fff9eb", **style)
+            width = font("segoeuib", size*AA).getlength(line) / AA
+            size = min(size, math.floor(840*AA*size/width)/AA)
+            typeset(im, line, "segoeuib", (450, y+6), size, 840, fill="#fff9eb", **style)
     return im
 
 

@@ -20,7 +20,7 @@ sys.path.insert(0, str(MOD / "source/patch"))
 from asset_io import require
 from build_v2_release import GAME, require_files
 from filepac import FilePac
-from story_audio import loudness, read, native_track_loudness
+from story_audio import loudness, read
 
 
 def level(job):
@@ -101,23 +101,33 @@ def main(output, include, game=GAME):
     music = FilePac(game / "0001.p")
     voice = FilePac(game / "0005.p")
 
-    def audio_reference(folder):
-        names = sorted(name for name in voice.entries
-                       if name.startswith(folder) and name.endswith((".ogg", ".wav")))
-        values = [loudness(*read(voice.read(name))) for name in names]
-        return statistics.median(value for value in values if value >= -45), len(names)
+    with music.batch_reader() as read_music:
+        def music_loudness(track):
+            return loudness(*read(read_music(f"bgm/bgmme{track}.ogg")))
 
-    targets = {str(n): native_track_loudness(music, n) for n in (71, 72, 73, 74, 98, 99)}
-    targets["ending"] = statistics.median(native_track_loudness(music, n) for n in (90, 91, 92, 93, 94))
-    targets["stage"] = statistics.median(native_track_loudness(music, f"{n:02}") for n in range(60)
-                                         if f"bgm/bgmme{n:02}.ogg" in music.entries)
-    targets["dialogue"], dialogue_count = audio_reference("se/story_se/")
-    targets["victory"], victory_count = audio_reference("se/windemo_se/")
-    targets["battle"], battle_count = audio_reference("se/battle_se/")
+        targets = {str(n): music_loudness(n) for n in (71, 72, 73, 74, 98, 99)}
+        targets["ending"] = statistics.median(music_loudness(n) for n in (90, 91, 92, 93, 94))
+        targets["stage"] = statistics.median(music_loudness(f"{n:02}") for n in range(60)
+                                             if f"bgm/bgmme{n:02}.ogg" in music.entries)
+
+    audio = {}
+    with voice.batch_reader() as read_voice:
+        def audio_reference(folder, *, collect_ogg_info=False):
+            names = sorted(name for name in voice.entries
+                           if name.startswith(folder) and name.endswith((".ogg", ".wav")))
+            values = []
+            for name in names:
+                raw = read_voice(name)
+                if collect_ogg_info and name.endswith(".ogg"):
+                    audio[name.split("/")[-1][:-4]] = sf.info(io.BytesIO(raw))
+                values.append(loudness(*read(raw)))
+            return statistics.median(value for value in values if value >= -45), len(names)
+
+        targets["dialogue"], dialogue_count = audio_reference("se/story_se/", collect_ogg_info=True)
+        targets["victory"], victory_count = audio_reference("se/windemo_se/")
+        targets["battle"], battle_count = audio_reference("se/battle_se/")
 
     require(all(math.isfinite(t) for t in targets.values()), "Invalid stock audio reference")
-    audio = {name.split("/")[-1][:-4]: sf.info(io.BytesIO(voice.read(name)))
-             for name in voice.entries if name.startswith("se/story_se/") and name.endswith(".ogg")}
     for path in (extra / "se/story_se").glob("mbac_*.ogg"):
         audio[path.stem] = sf.info(path)
     lines = ["// Generated from the installed dialogue audio by calibrate_arcade_audio.py."]

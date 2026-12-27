@@ -1,6 +1,6 @@
 # MBAACC 游戏内视觉小说
 
-MBAACC v2.0 主菜单的「故事」包含七项模式：「MELTY BLOOD」、Re-ACT 街机模式、MBAC Ver.B 街机模式、AA 头目连战、MBAACC 原版街机模式、广播剧与《小巷子广播》以及 Heroine12《小巷子五月 十二宫篇》。其中「MELTY BLOOD」即本篇与 Re-ACT 视觉小说，支持日语、英语、简体中文三语实时切换。剧情在 MBAACC 的 D3D9 窗口内原生绘制，退出后由原游戏重新初始化菜单。
+MBAACC v2 主菜单的「故事」包含七项模式：「MELTY BLOOD」、Re-ACT 街机模式、MBAC Ver.B 街机模式、AA 头目连战、MBAACC 原版街机模式、广播剧与《小巷子广播》以及 Heroine12《小巷子五月 十二宫篇》。其中「MELTY BLOOD」即本篇与 Re-ACT 视觉小说，支持日语（`jpn`）、英语（`eng`）、简体中文（`zh`）、韩语（`kor`）、俄语（`rus`）五语实时切换。剧情在 MBAACC 的 D3D9 窗口内原生绘制，退出后由原游戏重新初始化菜单。
 
 播放器支持三窗对白、独立立绘、追加文字和场景状态继承。原版剧本与资源的核对见 [剧情界面与资源调用](research/UI_TEXT.md)。
 
@@ -16,27 +16,27 @@ MBAACC v2.0 主菜单的「故事」包含七项模式：「MELTY BLOOD」、Re-
 
 07A 和 07B 由志贵迎战化为尼禄的 TATARI。两章的普通胜负均接入 12_1，可选志贵或紫苑在千年城迎战化为爱尔奎特的 TATARI。胜利播放 12_2 和制作名单，败局播放 12_1_G 后进入 GAME OVER。通关记录同时包含 12_2、13A_3、13B_2、14A_2、14B_2、15_2 时，07A 胜利进入 11_1。
 
-11 线三战依次迎战吸血鬼紫苑、化为爱尔奎特的 TATARI、瓦拉齐亚之夜。首战是志贵出战，原版两胜制且 CPU 保持 MAX。后两战可选志贵或紫苑。瓦拉齐亚战读取 Re-ACT 的朱月场地，使用 MBAACC 的《for Crimson Air》。三场败局均播放原版死亡剧情。最终战胜利进入 11_4，其 ED 按最后出战的角色播放 100 或 107 号曲和对应插图。
+11 线三战依次迎战吸血鬼紫苑、化为爱尔奎特的 TATARI、瓦拉齐亚之夜。首战是志贵出战，原版两胜制且 CPU 保持 MAX。后两战可选志贵或紫苑。瓦拉齐亚战读取 Re-ACT 的朱月场地，使用 MBAACC 的《for Crimson Air》。三场败局均播放原版死亡剧情。最终战胜利进入 11_4，其 ED 与本篇其余结局一致，使用共享的 `story-credits` 滚动制作名单（`credits/staff.png` 与 `glow.png`）及无印 96 号曲 `mb96` 播放。
 
-## v2.0 双根资源布局与三语构建
+## v2 双根资源布局与五语构建
 
-在 v2.0 架构中，代理从 `MBAACC_CN/active.json` 指向的版本目录双根加载视觉小说资源，与本体、街机剧情和玩家存档完全分离：
+在 v2 架构中，代理从 `MBAACC_CN/active.json` 指向的版本目录双根加载视觉小说资源，与本体、街机剧情和玩家存档完全分离：
 
-- **共享层** `MBAACC_CN/releases/<rev>/common/vn/`：包含语言无关的脚本控制图 `nodes.json`、背景图、立绘、叠图、BGM、音效以及战斗场地与配乐（`battle/`）。
-- **语言层** `MBAACC_CN/releases/<rev>/{jpn,eng,zh}/vn/`：包含对应语言的 `story.json`、本地化标题/章节/地点/状态卡、制作名单 `credits/staff.png` 与 UI 纹理。
+- **共享层** `MBAACC_CN/releases/<rev>/common/vn/`：包含语言无关的脚本控制图 `nodes.json`、背景图、立绘、叠图、BGM、音效（统一为 Ogg Vorbis `.ogg`）以及战斗场地与配乐（`battle/`）。
+- **语言层** `MBAACC_CN/releases/<rev>/{jpn,eng,zh,kor,rus}/vn/`：包含对应语言的 `story.json`、`prologue/story.json`、`text.json`、`ui.json`、本地化标题/章节/地点/状态卡与制作名单 `credits/staff.png`。
 
-三语视觉小说阶段由 `tools/builders/build_vn_trilang.py`（读取 `source/content/{jpn,eng,zh}/vn/` 与共享资源）生成至 `.build/work/vn_v2/`，再由 `source/patch/build_v2_release.py`（`build.cmd`）统一装配进签核版本。
+五语视觉小说阶段由 `tools/builders/build_vn_trilang.py`（读取 `source/content/{jpn,eng,zh,kor,rus}/vn/` 与共享资源，并结合 `tools/builders/i18n_art/art_vn_5lang.py` 的韩/俄本地化美术）生成至 `.build/work/vn_v2/`（或发布管线配置的工作目录），再由 `source/patch/build_v2_release.py`（`build.cmd`）统一装配进签核版本。
 
 Re-ACT 布局沿用原脚本的上下对白窗、立绘位置与 `WS`／`FS` 显隐。各语言正文均按窗口可用宽度自动排版换行；旁白以半透明黑色覆盖画布，背景及叠图仍可见。当前对白用白字，前一句用带阴影的灰白字。原脚本的立绘绑定和引语明确指向说话人时，显示对应姓名。当页文字显示完整后，末尾播放 MBAACC 的翻页提示动画。
 
 | 资源路径（双根层内） | 内容 |
 | --- | --- |
 | `common/vn/nodes.json` | 完整剧情状态机、分支、演出指令与战斗交接图 |
-| `{jpn,eng,zh}/vn/story.json` | 对应语言的正文、说话人、选项、章节标题与结局名 |
+| `{jpn,eng,zh,kor,rus}/vn/story.json`、`ui.json` | 对应语言的正文、说话人、选项、章节标题、界面文案与结局名 |
 | `common/vn/backgrounds`、`portraits`、`layers` | 共享背景、头像表情与叠图 |
-| `{jpn,eng,zh}/vn/backgrounds`、`credits/staff.png` | 按语言本地化的标题卡、章节卡、地点卡与制作名单 |
-| `common/vn/bgm`、`sounds` | 剧情音乐（Ogg Vorbis）与音效（PCM WAV） |
-| `common/vn/ui` | 上、下对白框纹理、MBAACC 三帧翻页图标及对应字体资源 |
+| `{jpn,eng,zh,kor,rus}/vn/backgrounds`、`credits/staff.png` | 按语言本地化的标题卡、章节卡、地点卡与制作名单 |
+| `common/vn/bgm`、`sounds`、`battle/se` | 剧情音乐、剧情音效与战斗音效（v2 阶段统一编码为 Ogg Vorbis `.ogg`） |
+| `common/vn/ui` | 上、下对白框纹理、MBAACC 三帧翻页图标及标题字标 |
 | `common/vn/battle/bg/bg01.dat` | 来自 Re-ACT `02.p` 的首战场地 |
 | 03 章秋叶战 | MBAACC 的 04 号原场地和场地曲《Fearless》（19.124 秒起循环），胜局数和魔术回路设定来自原剧本 |
 | 06 章女仆组战 | Re-ACT 远野邸大厅场地，MBAACC 的《Elegant Summer》（04.675 秒起循环） |
@@ -45,13 +45,13 @@ Re-ACT 布局沿用原脚本的上下对白窗、立绘位置与 `WS`／`FS` 显
 | 首战 BGM | MBAACC 神殿场地的《Encount》（01 号，5.305 秒起循环）；缺失时导出 Re-ACT 的原 03 号录音 |
 | 02 章希耶尔战 | MBAACC 无影公园和场地曲《Midnight Raider》（08 号，1.309 秒起循环）；缺失时查 Re-ACT 原 10 号录音 |
 
-如需单独从本机原版光盘封包导出独立测试包，可在 Steam 游戏目录作为当前工作目录运行 `python -B "<仓库路径>/vn_ingame/local_opening.py" --react --export "<新输出目录>"`（`local_opening.py` 受 `vn_trilang_audit.json` v1 溯源哈希固定，不改源码；默认通过 `.build/original-path.txt` 查找源封包，也可用 `--source "<封包目录>"` 指定）。传入 `--package "<包目录>" --check ".build/vn_ingame/offline_check.exe"` 可核对独立包清单并离线回放。v2.0 三语阶段构建请直接使用 `python -B tools/builders/build_vn_trilang.py`。00 号曲在当前来源缺少可播放条目，该处留白。注音用行内括号显示。
+如需单独从本机原版光盘封包导出独立参考包，可在 Steam 游戏目录作为当前工作目录运行 `python -B "<仓库路径>/vn_ingame/local_opening.py" --react --export "<新输出目录>"`（`local_opening.py` 受 `vn_trilang_audit.json` v1 溯源哈希固定，不改源码；默认通过 `.build/original-path.txt` 查找源封包，也可用 `--source "<封包目录>"` 指定）。v2 五语阶段构建请直接使用 `python -B tools/builders/build_vn_trilang.py`。00 号曲在当前来源缺少可播放条目，该处留白。注音用行内括号显示。
 
-序章英文标题卡的中文写入同一张背景纹理，原英文保留。章节卡、分割思考段落与状态提示在原文字区域替换为对应语言文本。地点卡在原位嵌入右倾题字，保留暗色底边与右下阴影。死徒二十七祖插图 BG44、Logo 和路线图按原像素显示。
+序章英文标题卡的本地化文本写入同一张背景纹理，原英文保留。章节卡、分割思考段落与状态提示在原文字区域替换为对应语言文本。地点卡在原位嵌入右倾题字，保留暗色底边与右下阴影。死徒二十七祖插图 BG44、Logo 和路线图按原像素显示。
 
 第四章卡 BG90 的中文标题使用免费商用的优设标题黑 1.00 生成（`source/fonts/YouSheBiaoTiHei-Regular.ttf`），编号、斜杠及下方原图形均保留源纹理。[优设官方字体页](https://www.uisdc.com/uisdc-first-free-font)
 
-原生 `BP 0` 查找 `00.MP3` 或松散的 `bgm/00.wav`。Re-ACT `10.p` 的 `00` 与无印同名图形容器逐字节一致。导出器接受 Re-ACT 安装目录中的原生 `bgm/00.wav`。运行 `python -B vn_ingame/research/audit_react_story.py` 可复核全部 59 个源脚本的资源调用；报告输出到 `.build/react-story-sources.json`。
+原生 `BP 0` 查找 `00.MP3` 或松散的 `bgm/00.wav`。Re-ACT `10.p` 的 `00` 与无印同名图形容器逐字节一致。导出器接受 Re-ACT 安装目录中的原生 `bgm/00.wav`。
 
 ## 操作
 
@@ -106,6 +106,7 @@ Re-ACT 布局沿用原脚本的上下对白窗、立绘位置与 `WS`／`FS` 显
 | `actor` | 所属节点、选择后保留的 MBAACC 玩家角色编号 |
 | `battle` | 节点、胜利目标、失败目标、中断目标，以及可选的一组 MBAACC 玩家角色编号、CPU 角色编号、场地编号、曲号。玩家编号 255 沿用前一场已指定的角色或最近一次选择。可再附三项 Re-ACT 对局规则，依次为胜局数、玩家持续 MAX、CPU 持续 MAX，两侧开关值为 0 或 1 |
 | `gameover` | Re-ACT 死亡剧情播放完毕后的终点。打开独立的 GAME OVER 画面，提供标题和读档入口 |
+| `story-credits` | 结局滚动制作名单指令：节点、总帧数、滚屏速度（百分之一像素/帧）与片尾曲键（如 `mb96`） |
 | `window` | 所属节点、窗口、写入方式、文字速度 |
 | `clear` | 所属节点、需要清除的窗口，可为同一节点指定多个不同窗口 |
 | `layout` | 可选 `stacked`，将上、下对白窗放到 4:3 画布对应的位置 |
@@ -116,7 +117,7 @@ Re-ACT 布局沿用原脚本的上下对白窗、立绘位置与 `WS`／`FS` 显
 | `layer` | 所属节点、位于对白窗下方的叠图键或清除值 `-` |
 | `screen` | 所属节点、用 8 位十六进制 ARGB 指定的全屏颜色 |
 | `shake` | 所属定时场景、振动方向。0 为纵向、1 为横向、2 为双轴。振幅和持续时间沿用源脚本 |
-| `sound` | 所属节点、单次播放的 WAV 音效键 |
+| `sound` | 所属节点、单次播放的音效键（v2 发布层统一使用 Ogg Vorbis `.ogg`） |
 | `musicfade` | 终止音乐的过场节点、`stop` |
 
 每个普通节点可指定下一节点，或留空并提供一到四个选项。结局的下一节点填 `-`。说话人和资源字段可留空。资源键和节点名使用 ASCII 字母、数字、下划线或连字符。
@@ -129,31 +130,21 @@ Re-ACT 布局沿用原脚本的上下对白窗、立绘位置与 `WS`／`FS` 显
 
 - `portraits/<键>.png` 用于确认过的 MBAACC 重上色透明立绘，以角色、配色、表情区分。找不到立绘时保留背景和对白。
 - `backgrounds/<键>.png` 用于场景背景。预设画布为 4:3。
-- `bgm/<键>.ogg` 用于循环 BGM，相邻场景采用同一曲时连续播放。音乐使用 Ogg Vorbis。
+- `bgm/<键>.ogg` 用于循环 BGM，相邻场景采用同一曲时连续播放。音频统一使用 Ogg Vorbis。
+- `sounds/<键>.ogg` 用于单次播放的剧情音效，v2 构建阶段统一由源素材转码为 Ogg Vorbis（独立包亦兼容 `.wav`）。
 - 可选的 `bgm.tsv` 按「节点、BGM 键」从外部配置配乐，调整它可继续使用同一批存档。样章配置了一段原创测试循环曲。
-- `voices/<键>.wav` 用于当页语音。换页时切换语音，格式为 PCM WAV。
+- `voices/<键>.ogg`（独立包亦兼容 `.wav`）用于当页语音，换页时切换语音。
 - `ui/dialogue.png` 是 `stacked` 布局可选的带透明度对白窗纹理。每章的窗口与资源表可以独立编辑。
 - 有指定对阵的战斗节点在前一页确认后立即处理。预先写入街机单场对阵记录，由原生对局加载器读取双方角色、主操侧、场地和曲号。小说内的对局使用原生无对白开场，人物入场动作照常播放。未设对阵的节点按 A 或 F8 进入原生选人。曲号 0 使用宿主场地默认配乐。宿主完成整场对局结算后，按主操侧与胜者侧直接进入剧情结果节点。取消或平局走中断分支。剧情音乐在交接对局时停止，返回后根据剧情节点恢复。
 - `MBAACC_VN_TEST=1` 用于诊断，可在战斗节点按 1、2、3 分别模拟胜利、失败和中断。
 
-## 离线验证
+## 目录结构与构建校验
 
-`runtime/` 存放原生播放、绘制、音频和输入头文件。`data/` 存放 Re-ACT 译文表、文字覆盖表及样章用的 `story.tsv` 和 `bgm.tsv`。`pilot/story.tsv` 是 `run_offline.py` 所用的多章跳转测试数据。v2.0 正式运行通过 `MBAACC_CN/active.json` 加载 `MBAACC_CN/releases/<rev>/{common,jpn,eng,zh}/vn/`。
+`runtime/` 存放原生播放、绘制、音频和输入头文件（含共享 `player_common.h`）。`data/` 存放 Re-ACT 译文表、文字覆盖表及样章用的 `story.tsv` 和 `bgm.tsv`。`research/` 存放原版封包清点、解包脚本与界面规格记录。v2 正式运行通过 `MBAACC_CN/active.json` 加载 `MBAACC_CN/releases/<rev>/{common,jpn,eng,zh,kor,rus}/vn/`。
 
-在项目根目录的 x86 MSVC 命令行中，可校验 v2 主装配、单独编译 VN 离线回放器或运行多轮状态与渲染测试：
-
-```bat
-build.cmd --verify-only --game "<Steam 游戏目录>"
-python -B vn_ingame/run_offline.py --game "<Steam 游戏目录>" --rounds 3
-```
-
-`run_offline.py` 使用 Pillow、pefile 和 Unicorn，编译候选 DLL 与 `.build/vn_ingame/offline_check.exe`，检查离屏渲染、三窗与文字节奏、场景继承、存档读回、配乐切换，以及原生 CPU 对战启动分支和结算状态的指令模拟，报告输出到 `.build/vn_ingame/`。
-
-如需单独校验导出的独立故事包或复核源脚本调用（`local_opening.py` 请在 Steam 游戏目录下运行）：
+在仓库根目录中，可只读复核 VN 阶段产物或完整的 v2 主装配清单：
 
 ```bat
-python -B "<仓库路径>/vn_ingame/local_opening.py" --package "<独立故事包目录>" --check "<仓库路径>/.build/vn_ingame/offline_check.exe"
-python -B vn_ingame/research/check_first_fight.py --game "<Steam 游戏目录>" --output .build/vn_ingame/mb2002-first-fight.json
+python -B tools/builders/build_vn_trilang.py --verify-only
+python -B source/patch/build_v2_release.py --verify-only --game "<Steam 游戏目录>"
 ```
-
-离线验证覆盖输入后的剧情、存档和战斗状态；实际对局的全流程仍需游戏内实机验收。

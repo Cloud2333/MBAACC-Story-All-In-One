@@ -14,10 +14,15 @@ from tempfile import NamedTemporaryFile, mkdtemp
 from types import MappingProxyType
 from typing import Iterable, Mapping
 
-from asset_io import require, sha256_file as file_hash
+from asset_io import require, sha256_file as file_hash, unique_pairs
 
 SCHEMA, ABI = 2, 1
-LOCALES = ("jpn", "eng", "zh")
+LOCALES = ("jpn", "eng", "zh", "kor", "rus")
+LOCAL_ENCODINGS = {
+    "zh": ("bitmap-zh", "cp936-ui"),
+    "kor": ("bitmap-kor", "cp949-ui"),
+    "rus": ("bitmap-rus", "cp1251-ui"),
+}
 MODES = ("base", "vn", "react", "mbac", "boss_rush", "drama", "heroine12", "vs")
 LAYERS = (*LOCALES, "common")
 PACKS = tuple(f"{n:04}.p" for n in range(9))
@@ -109,11 +114,10 @@ class FileRecord:
                 and (not self.container or self.original_entry), f"bad origin: {self.id}")
         if self.original_entry:
             normalize_path(self.original_entry)
-        require(self.encoding in ("ascii-control", "cp932", "cp936-ui", "bitmap-stock",
-                                  "bitmap-zh", "utf8", "binary") and isinstance(self.font_set_id, str),
-                f"bad encoding: {self.id}")
-        require(self.lang == "zh" or self.encoding not in ("bitmap-zh", "cp936-ui"),
-                f"ZH encoding in {self.lang}: {self.id}")
+        require(isinstance(self.font_set_id, str) and
+                (self.encoding in ("ascii-control", "cp932", "bitmap-stock", "utf8", "binary")
+                 or self.encoding in LOCAL_ENCODINGS.get(self.lang, ())),
+                f"bad encoding in {self.lang}: {self.id}")
 
 
 @dataclass(frozen=True)
@@ -208,9 +212,12 @@ class Catalog:
         require(self.by_id.keys() == expected.by_id.keys(), "Unexpected master inventory")
         for record in self.files:
             require(record == expected.by_id[record.id], f"Master record differs: {record.id}")
-        for mode in MODES:
-            for lang in LAYERS:
-                require(self.routes[mode][lang] == expected.routes[mode][lang],
+        require(self.routes.keys() == expected.routes.keys(), "Master route modes differ")
+        for mode in sorted(self.routes):
+            self_layers, expected_layers = self.routes[mode], expected.routes[mode]
+            require(self_layers.keys() == expected_layers.keys(), f"Master route layers differ: {mode}")
+            for lang in sorted(self_layers):
+                require(self_layers[lang] == expected_layers[lang],
                         f"Master routes differ: {mode}/{lang}")
         require(self == expected, "Unexpected master catalog")
 
@@ -221,12 +228,13 @@ class Catalog:
         return sha256(canonical(body)).hexdigest()[:20]
 
     @classmethod
-    def build(cls, files, routes, stock_hashes, *, building=True) -> Catalog:
+    def _build_with_body(cls, files, routes, stock_hashes, *, building=True) -> tuple[Catalog, dict]:
         _keys(stock_hashes, STOCK_FILES, "stock_hashes")
         require(all(_hex(h) for h in stock_hashes.values()), "invalid stock digest")
         records = {}
         paths = set()
         for item in files:
+            require(isinstance(item, FileRecord), f"invalid file record: {item!r}")
             item.validate()
             require(item.id not in records and item.rel_path not in paths,
                     f"duplicate ID or release path: {item.id}")
@@ -237,7 +245,15 @@ class Catalog:
                     f"file/directory collision: {path}")
         obj = cls("", dict(stock_hashes), tuple(records[k] for k in sorted(records)),
                   _routes(routes, records, building=building))
-        return replace(obj, rev=obj.revision())
+        body = obj.to_dict()
+        del body["rev"]
+        rev = sha256(canonical(body)).hexdigest()[:20]
+        body["rev"] = rev
+        return replace(obj, rev=rev), body
+
+    @classmethod
+    def build(cls, files, routes, stock_hashes, *, building=True) -> Catalog:
+        return cls._build_with_body(files, routes, stock_hashes, building=building)[0]
 
     @classmethod
     def from_dict(cls, obj) -> Catalog:
@@ -271,6 +287,26 @@ class ActivePointer:
         return cls(**obj)
 
 
+_DICT_ALLOWED_CACHE: tuple[tuple[object, int, dict[str, frozenset[str]]], ...] = ()
+
+
+def _allowed_modes(manifest: Catalog | Mapping, file_id: str):
+    if isinstance(manifest, Catalog):
+        return manifest.by_id[file_id].allowed_modes
+    global _DICT_ALLOWED_CACHE
+    files = manifest["files"]
+    n = len(files)
+    for cached_files, cached_len, index in _DICT_ALLOWED_CACHE:
+        if cached_files is files and cached_len == n:
+            if file_id in index:
+                return index[file_id]
+            break
+    index = {f["id"]: frozenset(f["allowed_modes"]) for f in files}
+    _DICT_ALLOWED_CACHE = ((files, n, index), *[entry for entry in _DICT_ALLOWED_CACHE
+                                                if entry[0] is not files][:3])
+    return index[file_id]
+
+
 def resolve(manifest: Catalog | dict, mode: str, lang: str, virtual_path: str) -> RouteEntry:
     """Lookup in an already validated manifest. Stock and absent are terminal."""
     key = normalize_path(virtual_path)
@@ -285,27 +321,14 @@ def resolve(manifest: Catalog | dict, mode: str, lang: str, virtual_path: str) -
                 continue
             route = RouteEntry.parse(entry)
             if scope != mode and route.action == "override":
-                if isinstance(manifest, Catalog):
-                    allowed = manifest.by_id[route.file_id].allowed_modes
-                else:
-                    allowed = next(f["allowed_modes"] for f in manifest["files"]
-                                   if f["id"] == route.file_id)
-                if mode not in allowed:
+                if mode not in _allowed_modes(manifest, route.file_id):
                     continue
             return route
     return RouteEntry("stock")
 
 
-def _pairs(items):
-    obj = {}
-    for key, value in items:
-        require(key not in obj, f"duplicate JSON key: {key}")
-        obj[key] = value
-    return obj
-
-
 def _parse(raw):
-    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs)
+    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs)
     require(raw == canonical(obj), "noncanonical JSON")
     return obj
 
@@ -349,20 +372,8 @@ def atomic_write(path: Path, data: bytes):
         Path(tmp.name).unlink(missing_ok=True)
 
 
-def write_release(stage_root: Path, files: Iterable[tuple[FileRecord, bytes]], routes,
-                  stock_hashes) -> Catalog:
-    """Publish immutable content first and replace active.json last. Reuse only intact releases."""
-    items = list(files)
-    catalog = Catalog.build((record for record, _ in items), routes, stock_hashes)
-    return publish_validated_catalog(stage_root, catalog, items)
-
-
-def publish_validated_catalog(stage_root: Path, catalog: Catalog, payloads) -> Catalog:
-    """Publish a freshly validated Catalog.build result and its exact (record, bytes) pairs."""
-    # Revalidate the body and revision even for a directly constructed Catalog.
-    manifest = canonical(catalog.to_dict())
-    catalog = Catalog.from_dict(json.loads(manifest, object_pairs_hook=_pairs))
-    require(canonical(catalog.to_dict()) == manifest, "catalog snapshot changed during validation")
+def _publish_catalog(stage_root: Path, catalog: Catalog, body: dict, payloads) -> Catalog:
+    manifest = canonical(body)
     remaining = dict(catalog.by_id)
     items = []
     if isinstance(payloads, Mapping):
@@ -402,19 +413,60 @@ def publish_validated_catalog(stage_root: Path, catalog: Catalog, payloads) -> C
     return catalog
 
 
-def verify_release(stage_root: Path, game_dir: Path) -> Catalog:
+def write_release(stage_root: Path, files: Iterable[tuple[FileRecord, bytes]], routes,
+                  stock_hashes) -> Catalog:
+    """Publish immutable content first and replace active.json last. Reuse only intact releases."""
+    items = list(files)
+    catalog, body = Catalog._build_with_body((record for record, _ in items), routes, stock_hashes)
+    return _publish_catalog(stage_root, catalog, body, items)
+
+
+def publish_validated_catalog(stage_root: Path, catalog: Catalog, payloads) -> Catalog:
+    """Publish a freshly validated Catalog.build result and its exact (record, bytes) pairs."""
+    # Revalidate the body and revision even for a directly constructed Catalog.
+    require(isinstance(catalog, Catalog)
+            and type(catalog.schema) is int and catalog.schema == SCHEMA
+            and type(catalog.abi) is int and catalog.abi == ABI
+            and catalog.locales == LOCALES and catalog.modes == MODES,
+            "invalid catalog header")
+    rebuilt, body = Catalog._build_with_body(catalog.files, catalog.routes, catalog.stock_hashes,
+                                             building=False)
+    require(rebuilt == catalog, "catalog snapshot changed during validation")
+    return _publish_catalog(stage_root, rebuilt, body, payloads)
+
+
+def verify_revision(folder: Path, manifest_sha256: str | None = None) -> Catalog:
+    """Verify a named release directory, including its canonical manifest and all payloads."""
+    _plain(folder)
+    path = folder / "manifest.json"
+    _plain(path)
+    raw = path.read_bytes()
+    if manifest_sha256 is not None:
+        require(sha256(raw).hexdigest() == manifest_sha256, "manifest SHA-256 mismatch")
+    catalog = Catalog.from_dict(_parse(raw))
+    require(catalog.rev == folder.name, "release directory revision mismatch")
+    _verify_tree(folder, raw, catalog)
+    return catalog
+
+
+def _verify_active(stage_root: Path) -> Catalog:
     root = Path(stage_root)
     _plain(root)
     _plain(root / "active.json")
     active = ActivePointer.from_dict(_parse((root / "active.json").read_bytes()))
-    path = root / active.manifest
-    for component in (root / "releases", path.parent, path):
-        _plain(component)
-    raw = path.read_bytes()
-    require(sha256(raw).hexdigest() == active.manifest_sha256, "manifest SHA-256 mismatch")
-    catalog = Catalog.from_dict(_parse(raw))
-    require(catalog.rev == active.rev, "active revision mismatch")
-    _verify_tree(path.parent, raw, catalog)
+    _plain(root / "releases")
+    return verify_revision((root / active.manifest).parent, active.manifest_sha256)
+
+
+def verify_release_tree(stage_root: Path, verified_stock: Mapping[str, str]) -> Catalog:
+    """Verify staged files against pre-verified stock hashes."""
+    catalog = _verify_active(stage_root)
+    require(catalog.stock_hashes == verified_stock, "stock SHA-256 mismatch")
+    return catalog
+
+
+def verify_release(stage_root: Path, game_dir: Path) -> Catalog:
+    catalog = _verify_active(stage_root)
     for name, expected in catalog.stock_hashes.items():
         require(file_hash(Path(game_dir) / name) == expected, f"stock SHA-256 mismatch: {name}")
     return catalog

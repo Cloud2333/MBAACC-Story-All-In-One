@@ -10,10 +10,14 @@ struct OverlayGuard {
     ~OverlayGuard() { inOverlay = previous; }
 };
 
+inline thread_local DWORD lastProbeAttributes = INVALID_FILE_ATTRIBUTES;
+
 // A dynamic alias is still an immutable manifest record, never a filesystem search.
 inline Route checkedFile(const Catalog& catalog, const FileRecord* file, Operation operation) {
     if (!file) return {Action::Absent};
-    if (!regularFile(catalog.gameDirectory, file->relative)) return {Action::Error, file};
+    DWORD attr = INVALID_FILE_ATTRIBUTES;
+    if (!regularFile(catalog.gameDirectory, file->relative, &attr)) return {Action::Error, file};
+    lastProbeAttributes = attr;
     if (operation == Operation::PackCheck) {
         FileHandle check{CreateFileW(file->physical.c_str(), GENERIC_READ,
             FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
@@ -74,15 +78,19 @@ using SceneRoute = Route(*)(const Snapshot&, const std::wstring&, Operation);
 using MediaOpened = void(*)(const Snapshot&, const std::wstring&, const FileRecord*);
 inline SceneRoute sceneRoute = nullptr;
 inline MediaOpened mediaOpened = nullptr;
-inline std::wstring hostPath(LPCWSTR path) { return path; }
-inline std::wstring hostPath(LPCSTR path) {
-    wchar_t wide[MAX_PATH];
-    return MultiByteToWideChar(932,MB_ERR_INVALID_CHARS,path,-1,wide,MAX_PATH) ? wide : L"";
+inline std::wstring_view hostPathView(LPCWSTR path, wchar_t (&)[MAX_PATH]) noexcept {
+    return path ? std::wstring_view(path) : std::wstring_view{};
 }
-template<class Path> inline void opened(const Snapshot& snapshot, Path path, const FileRecord* file) noexcept {
-    if (mediaOpened && path && !resolveContext.forceStock && !inOverlay) {
+inline std::wstring_view hostPathView(LPCSTR path, wchar_t (&wide)[MAX_PATH]) noexcept {
+    int n = MultiByteToWideChar(932, MB_ERR_INVALID_CHARS, path, -1, wide, MAX_PATH);
+    if (!n && GetACP() != 932)
+        n = MultiByteToWideChar(CP_ACP, MB_ERR_INVALID_CHARS, path, -1, wide, MAX_PATH);
+    return n > 1 ? std::wstring_view(wide, static_cast<size_t>(n - 1)) : std::wstring_view{};
+}
+inline void opened(const Snapshot& snapshot, const std::wstring& path, const FileRecord* file) noexcept {
+    if (mediaOpened && !path.empty() && !resolveContext.forceStock && !inOverlay) {
         const DWORD error = GetLastError();
-        try { mediaOpened(snapshot, hostPath(path), file); }
+        try { mediaOpened(snapshot, path, file); }
         catch (...) { report("Could not bind media loop"); }
         SetLastError(error);
     }
@@ -92,33 +100,34 @@ template<class Char> inline bool clearlyOutsideNamespace(const Char* path) noexc
     // never normalize to a game-relative resource key.
     return !path || !path[0] || path[0] == Char('\\') || path[0] == Char('/');
 }
-inline bool pathStartsWithDir(std::wstring_view path, std::wstring_view normDir) noexcept {
-    if (path.size() < normDir.size()) return false;
-    for (size_t i = 0; i < normDir.size(); ++i) {
-        wchar_t a = path[i] == L'\\' ? L'/' : path[i];
-        wchar_t b = normDir[i];
-        if (a == b) continue;
-        if (a < 128 && b < 128) {
-            if (a >= L'A' && a <= L'Z') a = static_cast<wchar_t>(a + 32);
-            if (b >= L'A' && b <= L'Z') b = static_cast<wchar_t>(b + 32);
-            if (a != b) return false;
-        } else if (CompareStringOrdinal(&a, 1, &b, 1, TRUE) != CSTR_EQUAL) {
-            return false;
-        }
-    }
-    return true;
+// mediaWasOpened only consumes bgm/bgmme*. Keep the already converted path for
+// those opens. The callback remains responsible for full resource-key validation.
+inline bool isBgmRequest(std::wstring_view path) noexcept {
+    while (path.size() >= 2 && path[0] == L'.' && (path[1] == L'/' || path[1] == L'\\'))
+        path.remove_prefix(2);
+    if (!pathStartsWithDir(path, L"bgm/")) return false;
+    path.remove_prefix(4);
+    while (!path.empty() && (path.front() == L'/' || path.front() == L'\\')) path.remove_prefix(1);
+    return pathStartsWithDir(path, L"bgmme");
 }
-template<class Path> inline Route hostRoute(const Snapshot& snapshot, Path path, Operation operation) noexcept {
+template<class Path> inline Route hostRoute(const Snapshot& snapshot, Path path, Operation operation,
+                                            std::wstring* mediaPathOut = nullptr) noexcept {
+    if (mediaPathOut) mediaPathOut->clear();
     if (clearlyOutsideNamespace(path) || inOverlay || resolveContext.forceStock || !snapshot->catalog) return {};
     OverlayGuard guard;
     try {
-        const auto wide = hostPath(path);
-        if (wide.empty()) return {};
+        wchar_t wideBuf[MAX_PATH];
+        const auto view = hostPathView(path, wideBuf);
+        if (view.empty()) return {};
         // Short-circuit absolute paths outside the game directory (e.g. C:\Windows\..., Steam\...)
-        // before incurring normalization or scene routing.
-        if (wide.size() >= 2 && wide[1] == L':' &&
-            !pathStartsWithDir(wide, snapshot->catalog->normalizedGameDir))
-            return {};
+        // before any heap allocation, normalization or scene routing.
+        std::wstring_view relative = view;
+        if (view.size() >= 2 && view[1] == L':') {
+            const auto& root = snapshot->catalog->normalizedGameDir;
+            if (!pathStartsWithDir(view, root)) return {};
+            relative.remove_prefix(root.size());
+        }
+        std::wstring wide(view);
         auto route = sceneRoute ? sceneRoute(snapshot, wide, operation)
                                 : resolve(*snapshot, resolveContext.mode, wide, operation);
         // A rejected non-resource path belongs to the host. A broken declared
@@ -128,6 +137,8 @@ template<class Path> inline Route hostRoute(const Snapshot& snapshot, Path path,
             report(route.file->id.c_str());
             report(("epoch=" + std::to_string(snapshot->epoch)).c_str());
         }
+        if (mediaPathOut && mediaOpened && isBgmRequest(relative))
+            *mediaPathOut = std::move(wide);
         return route;
     } catch (...) { report("Overlay lookup failed"); return {Action::Error}; }
 }
@@ -135,10 +146,13 @@ inline DWORD WINAPI hookedGetFileAttributesA(LPCSTR path) {
     if (clearlyOutsideNamespace(path) || inOverlay || resolveContext.forceStock)
         return GetFileAttributesA(path);
     LocalizedRead read;
+    lastProbeAttributes = INVALID_FILE_ATTRIBUTES;
     auto snapshot = current();
     const auto route = hostRoute(snapshot, path, Operation::Probe);
     if (route.action == Action::Stock) return GetFileAttributesA(path);
-    if (route.action == Action::Override) return GetFileAttributesW(route.file->physical.c_str());
+    if (route.action == Action::Override)
+        return lastProbeAttributes != INVALID_FILE_ATTRIBUTES
+            ? lastProbeAttributes : GetFileAttributesW(route.file->physical.c_str());
     SetLastError(ERROR_FILE_NOT_FOUND);
     return INVALID_FILE_ATTRIBUTES;
 }
@@ -152,14 +166,15 @@ template<class Path, class Original> inline HANDLE openResource(Path path, DWORD
         LocalizedRead read;
         const DWORD saved = GetLastError();
         auto snapshot = current();
-        const auto route = hostRoute(snapshot, path, Operation::Open);
+        std::wstring media;
+        const auto route = hostRoute(snapshot, path, Operation::Open, &media);
         SetLastError(saved);
         if (route.action == Action::Override || route.action == Action::Stock) {
             HANDLE result = route.file ?
                 CreateFileW(route.file->physical.c_str(), access, share, security, disposition, flags, pattern)
                 : original(path, access, share, security, disposition, flags, pattern);
             const DWORD error = GetLastError();
-            if (result != INVALID_HANDLE_VALUE) opened(snapshot, path, route.file);
+            if (result != INVALID_HANDLE_VALUE) opened(snapshot, media, route.file);
             else if (route.file) report(route.file->id.c_str());
             SetLastError(error);
             return result;
@@ -200,17 +215,17 @@ inline void* __fastcall packOpenHook(void* manager, void*, const char* path) {
     if (manager != image + 0x3D5EA4) return stockOpen(manager, nullptr, path);
     LocalizedRead read;
     const auto snapshot = current();
-    if (hostRoute(snapshot, path, Operation::Open).action != Action::Stock) return nullptr;
+    std::wstring media;
+    if (hostRoute(snapshot, path, Operation::Open, &media).action != Action::Stock) return nullptr;
     auto* result = stockOpen(manager, nullptr, path);
-    if (result) opened(snapshot, path, nullptr);
+    if (result) opened(snapshot, media, nullptr);
     return result;
 }
 inline int __fastcall packFindTexHook(void* manager, void*, const char* path) {
+    if (manager != image + 0x3D5EA4) return stockFind(manager, nullptr, path);
     LocalizedRead read;
-    if (manager == image + 0x3D5EA4) {
-        const auto action = hostRoute(current(), path, Operation::PackCheck).action;
-        if (action != Action::Stock) return action == Action::Override ? 1 : 0;
-    }
+    const auto action = hostRoute(current(), path, Operation::PackCheck).action;
+    if (action != Action::Stock) return action == Action::Override ? 1 : 0;
     return stockFind(manager, nullptr, path);
 }
 inline const Hook overlayHooks[] = {

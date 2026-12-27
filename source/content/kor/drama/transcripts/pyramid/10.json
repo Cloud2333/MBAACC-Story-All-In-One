@@ -1,0 +1,274 @@
+{
+  "cues": [
+    {
+      "start_ms": 2110,
+      "end_ms": 5750,
+      "speaker": "sion",
+      "kor": "(이렇게 원인 불명이던 오시리스 카이의 폭주는 멈췄다.)"
+    },
+    {
+      "start_ms": 6650,
+      "end_ms": 9295,
+      "speaker": "sion",
+      "kor": "(프로그램이 수정된 오시리스 카이는)"
+    },
+    {
+      "start_ms": 9375,
+      "end_ms": 11080,
+      "speaker": "sion",
+      "kor": "(세웠을 때와 마찬가지로)"
+    },
+    {
+      "start_ms": 11160,
+      "end_ms": 14735,
+      "speaker": "sion",
+      "kor": "(하룻밤 만에 거대한\n피라미드를 흔적도 없이 지우고)"
+    },
+    {
+      "start_ms": 14815,
+      "end_ms": 16815,
+      "speaker": "sion",
+      "kor": "(거리를 원상 복구했다.)"
+    },
+    {
+      "start_ms": 17720,
+      "end_ms": 22295,
+      "speaker": "ries",
+      "kor": "아, 그 콘서트홀 참 좋았는데."
+    },
+    {
+      "start_ms": 22710,
+      "end_ms": 23980,
+      "speaker": "ries",
+      "kor": "아니, 잠깐."
+    },
+    {
+      "start_ms": 24060,
+      "end_ms": 26230,
+      "speaker": "ries",
+      "kor": "토오노 저택엔 땅이 저렇게나 넓으니,"
+    },
+    {
+      "start_ms": 26230,
+      "end_ms": 29430,
+      "speaker": "ries",
+      "kor": "안 쓰는 땅을 좀 빌려 달라고 하면 되겠군."
+    },
+    {
+      "start_ms": 29540,
+      "end_ms": 32535,
+      "speaker": "ries",
+      "kor": "오시리스, 그러면 또 만들 수 있나?"
+    },
+    {
+      "start_ms": 32795,
+      "end_ms": 35945,
+      "speaker": "osiris",
+      "kor": "가능. 하지만 공짜로는 안 한다."
+    },
+    {
+      "start_ms": 36025,
+      "end_ms": 38095,
+      "speaker": "ries",
+      "kor": "어, 돈을 받나?"
+    },
+    {
+      "start_ms": 38175,
+      "end_ms": 43935,
+      "speaker": "osiris",
+      "kor": "나는 연금술 로봇. 무에서 유를 창조하는 마법사 로봇이 아니다."
+    },
+    {
+      "start_ms": 44015,
+      "end_ms": 44570,
+      "speaker": "sion",
+      "kor": "리즈."
+    },
+    {
+      "start_ms": 44650,
+      "end_ms": 45100,
+      "speaker": "ries",
+      "kor": "네."
+    },
+    {
+      "start_ms": 45180,
+      "end_ms": 48515,
+      "speaker": "sion",
+      "kor": "그런 걸 아키하에게 부탁했다간 정말 화낼 겁니다."
+    },
+    {
+      "start_ms": 48595,
+      "end_ms": 54105,
+      "speaker": "ries",
+      "kor": "아, 아, 왜 이래, 농담이야 농담."
+    },
+    {
+      "start_ms": 55835,
+      "end_ms": 60300,
+      "speaker": "osiris",
+      "kor": "사츠키, 당신은 그 방을 복원하지 않아도 괜찮았나."
+    },
+    {
+      "start_ms": 60475,
+      "end_ms": 67390,
+      "speaker": "satsuki",
+      "kor": "으음, 그 방엔 추억이 많아서 한 번 더 살아 보고 싶기도 했지만."
+    },
+    {
+      "start_ms": 67470,
+      "end_ms": 68485,
+      "speaker": "satsuki",
+      "kor": "하지만..."
+    },
+    {
+      "start_ms": 68565,
+      "end_ms": 69800,
+      "speaker": "osiris",
+      "kor": "하지만?"
+    },
+    {
+      "start_ms": 69880,
+      "end_ms": 76445,
+      "speaker": "satsuki",
+      "kor": "앞으론 여기서 다 같이 더 좋은 추억을 더 많이 만들면 되겠다 싶어서!"
+    },
+    {
+      "start_ms": 76945,
+      "end_ms": 79960,
+      "speaker": "osiris",
+      "kor": "사츠키, 그건 계산할 수 없다."
+    },
+    {
+      "start_ms": 80250,
+      "end_ms": 82215,
+      "speaker": "ries",
+      "kor": "괜찮아, 안 해도 돼."
+    },
+    {
+      "start_ms": 82295,
+      "end_ms": 85080,
+      "speaker": "satsuki",
+      "kor": "있지, 시험 삼아 계산해 봐!"
+    },
+    {
+      "start_ms": 85460,
+      "end_ms": 87485,
+      "speaker": "osiris",
+      "kor": "완료. 42다."
+    },
+    {
+      "start_ms": 87565,
+      "end_ms": 90190,
+      "speaker": "satsuki",
+      "kor": "또 42라고 하네~!"
+    },
+    {
+      "start_ms": 90270,
+      "end_ms": 93370,
+      "speaker": "osiris",
+      "kor": "딴뜻은 없다. 일종의 클리셰다."
+    },
+    {
+      "start_ms": 94455,
+      "end_ms": 97655,
+      "speaker": "ries",
+      "kor": "역시 아직 좀 고장 나 있는 거 아닌가?"
+    },
+    {
+      "start_ms": 104360,
+      "end_ms": 107270,
+      "speaker": "sion",
+      "kor": "(나에게는 모두에게 숨기고 있는 일이 있다.)"
+    },
+    {
+      "start_ms": 107650,
+      "end_ms": 110175,
+      "speaker": "sion",
+      "kor": "(그 후, 만약 여기가 좁다면)"
+    },
+    {
+      "start_ms": 110255,
+      "end_ms": 113475,
+      "speaker": "sion",
+      "kor": "(좀 더 넓고 조용한 곳을 내어 줄 의향이 있다고)"
+    },
+    {
+      "start_ms": 113555,
+      "end_ms": 116120,
+      "speaker": "sion",
+      "kor": "(아키하가 제안해 주었던 것이다.)"
+    },
+    {
+      "start_ms": 116895,
+      "end_ms": 120345,
+      "speaker": "sion",
+      "kor": "(매력적인 제안이지만 대답은 말할 것도 없다.)"
+    },
+    {
+      "start_ms": 120835,
+      "end_ms": 125430,
+      "speaker": "sion",
+      "kor": "(방금 사츠키의 말이 더 나은 미래를 보여 주고 있으니.)"
+    },
+    {
+      "start_ms": 125970,
+      "end_ms": 127400,
+      "speaker": "sion",
+      "kor": "(게다가,)"
+    },
+    {
+      "start_ms": 127480,
+      "end_ms": 130105,
+      "speaker": "sion",
+      "kor": "(지금 이 제안을 리즈에게 말하면)"
+    },
+    {
+      "start_ms": 130515,
+      "end_ms": 133785,
+      "speaker": "sion",
+      "kor": "(이번엔 전용 오페라 하우스를 지어 달라고 할지 모른다.)"
+    },
+    {
+      "start_ms": 134405,
+      "end_ms": 137050,
+      "speaker": "sion",
+      "kor": "(게으른 기사는 오냐오냐해선 안 된다.)"
+    },
+    {
+      "start_ms": 137490,
+      "end_ms": 139920,
+      "speaker": "sion",
+      "kor": "(이것도 사랑의 매라는 것이다.)"
+    },
+    {
+      "start_ms": 140865,
+      "end_ms": 144150,
+      "speaker": "sion",
+      "kor": "(어쨌든 소동은 일단락되었다.)"
+    },
+    {
+      "start_ms": 144625,
+      "end_ms": 145905,
+      "speaker": "sion",
+      "kor": "(과거의 유물.)"
+    },
+    {
+      "start_ms": 145985,
+      "end_ms": 149930,
+      "speaker": "sion",
+      "kor": "(호화로운 무덤에 연연해선 안 된다고 사츠키는 말했다.)"
+    },
+    {
+      "start_ms": 150490,
+      "end_ms": 152975,
+      "speaker": "sion",
+      "kor": "(친구의 그 말을 잊지 않고,)"
+    },
+    {
+      "start_ms": 153235,
+      "end_ms": 157750,
+      "speaker": "sion",
+      "kor": "(나 역시 앞으로 기다릴 여러 희망을 즐기기로 하자.)"
+    }
+  ]
+}

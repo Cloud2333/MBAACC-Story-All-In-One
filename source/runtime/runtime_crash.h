@@ -5,9 +5,8 @@
 inline void ensureThreadStackGuarantee() noexcept {
     static thread_local bool guaranteed = false;
     if (!guaranteed) {
-        guaranteed = true;
         ULONG stackGuarantee = 32768;
-        SetThreadStackGuarantee(&stackGuarantee);
+        if (SetThreadStackGuarantee(&stackGuarantee)) guaranteed = true;
     }
 }
 

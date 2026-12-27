@@ -946,8 +946,9 @@ def keyed(prefix, source):
 def source_files(pack, path_filter=None):
     selection = [name for name in pack.entries if name.startswith("grp/command/com_txt/jpn/")]
     is_moves = bool(selection)
-    return {name: pack.read(name) for name in selection or EXTRA_MENU
-            if path_filter is None or path_filter(name)}, is_moves
+    with pack.batch_reader() as read:
+        return {name: read(name) for name in selection or EXTRA_MENU
+                if path_filter is None or path_filter(name)}, is_moves
 
 
 def pieces(files, is_moves):

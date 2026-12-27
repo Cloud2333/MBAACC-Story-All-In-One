@@ -6,10 +6,11 @@ import json
 from pathlib import Path
 import struct
 
+import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
-from asset_io import MOD
+from asset_io import MOD, require
 from arcade_stages import VARIANT_STAGES
 from command_textures import open_bmp, save_bmp
 from filepac import FilePac
@@ -337,14 +338,22 @@ def title_sprite(text, size, font_name, points, top, inset, *, edge=0):
     ImageDraw.Draw(mask).text((-left, -y0), text, fill=255, font=font)
     mask = mask.crop(mask.getbbox())
     width, height = size
+    radius = round(edge * SCALE)
+    margin = SCALE + radius
     available = (width - inset - 4) * SCALE
-    if mask.width > available:
-        mask = mask.resize((available, mask.height), Image.Resampling.LANCZOS)
+    size_limit = min(available, mask.width), min(height * SCALE - 2 * margin, mask.height)
+    if mask.size != size_limit:
+        mask = mask.resize(size_limit, Image.Resampling.BICUBIC)
+    y = max(margin, min(top * SCALE, height * SCALE - margin - mask.height))
     fill = Image.new("L", (width * SCALE, height * SCALE))
-    fill.paste(mask, (inset * SCALE, top * SCALE))
-    stroke = fill.filter(ImageFilter.MaxFilter(2 * round(edge * SCALE) + 1)) if edge else fill
-    ink = fill.resize(size, Image.Resampling.LANCZOS) if edge else Image.new("L", size, 255)
-    return Image.merge("RGBA", (ink, ink, ink, stroke.resize(size, Image.Resampling.LANCZOS)))
+    fill.paste(mask, (inset * SCALE, y))
+    # A rectangular dilation is the same square maximum as MaxFilter.
+    stroke = fill
+    if radius:
+        kernel = np.ones((2 * radius + 1,) * 2, np.uint8)
+        stroke = Image.fromarray(cv2.dilate(np.asarray(fill), kernel))
+    ink = fill.resize(size, Image.Resampling.BOX) if edge else Image.new("L", size, 255)
+    return Image.merge("RGBA", (ink, ink, ink, stroke.resize(size, Image.Resampling.BOX)))
 
 
 def roundcall_stage_bmp(template_raw, text):
@@ -363,33 +372,59 @@ def roundcall_stage_bmp(template_raw, text):
     if h > max_h:
         w = max(1, round(w * max_h / h))
         h = max_h
-        mask = mask.resize((w, h), Image.Resampling.LANCZOS)
+        mask = mask.resize((w, h), Image.Resampling.BICUBIC)
     if w > max_w:
-        mask = mask.resize((max_w, h), Image.Resampling.LANCZOS)
+        mask = mask.resize((max_w, h), Image.Resampling.BICUBIC)
     canvas = Image.new("L", (256 * SCALE, 16 * SCALE))
     top = max(1 * SCALE, (16 * SCALE - mask.height) // 2)
     canvas.paste(mask, (4 * SCALE, top))
-    alpha = canvas.resize((256, 16), Image.Resampling.LANCZOS)
+    alpha = canvas.resize((256, 16), Image.Resampling.BOX)
     white = Image.new("L", (256, 16), 255)
     image = Image.merge("RGBA", (white, white, white, alpha))
     data = save_bmp(template_raw, offset, image)
     check, _ = open_bmp(data, 256, 16, "RGBA")
-    assert check.size == (256, 16) and check.getchannel("A").getbbox()
+    require(check.size == (256, 16) and check.getchannel("A").getbbox(),
+            "Invalid dimensions or empty alpha in round-call BMP")
     return data
 
 
-def save_title(output, key, image):
-    target = output / key
-    target.parent.mkdir(parents=True, exist_ok=True)
+def title_bytes(key, image):
     buffer = BytesIO()
-    if target.suffix == ".dds":
+    if key.endswith(".dds"):
         image.save(buffer, "DDS", pixel_format="DXT5")
     else:
         image.save(buffer, "PNG")
     data = buffer.getvalue()
     restored = opening(data)
-    assert restored.size == image.size and restored.getbbox()
-    target.write_bytes(data)
+    require(restored.size == image.size and restored.getbbox(),
+            f"Invalid dimensions or empty stage title: {key}")
+    return data
+
+
+def english_titles(pack, stage):
+    """Render the three English plates without touching previews or donor files."""
+    title, short_title = TITLES[stage]
+    select = title_sprite(title, (256, 32), "arialbi.ttf", 17, 9, 5, edge=1.5)
+    subtitle = title_sprite(short_title, (128, 16), "timesi.ttf", 15, 2, 5)
+    select_key = f"grp/bgselect/stsel_en/chr_stsel_en{stage:02}.dds"
+    subtitle_key = f"grp/nextstage_aa/bg_name/map_bg02{stage:02}.png"
+    card_key = f"grp/nextstage_aa/bg_name/map_bg01{stage:02}.dds"
+    if card_key in pack.entries:
+        card_data = pack.read(card_key)
+    else:
+        model = "0148" if "(" in title else "0157"
+        card = opening(pack.read(f"grp/nextstage_aa/bg_name/map_bg{model}.dds"))
+        reletter(card, (0, 0, *card.size), title, align="right", fit_height=True,
+                 font=fixed_font(FONT_DIR / "timesbi.ttf", 72), slant=0, edge=2.0)
+        card_data = title_bytes(card_key, card)
+    return {select_key: title_bytes(select_key, select), subtitle_key: title_bytes(subtitle_key, subtitle),
+            card_key: card_data}
+
+
+def roundcall_titles(stock):
+    template = stock.read("grp/roundcall_aa/round/rd_stage/rd_st01.bmp")
+    for stage, text in sorted(ROUNDCALL_TITLES.items()):
+        yield f"grp/roundcall_aa/round/rd_stage/rd_st{stage:02}.bmp", roundcall_stage_bmp(template, text)
 
 
 def build(game, output, *, only_variants=False, preview_sheet=None, stock=None, pack_dir=None):
@@ -401,16 +436,11 @@ def build(game, output, *, only_variants=False, preview_sheet=None, stock=None, 
     select_model = opening(stock.read("grp/bgselect/stsel_jp/chr_stsel_jp48.dds"))
     preview_alpha = opening(stock.read("grp/bgselect/stsel_view/chr_stsel_view54.dds")).getchannel("A")
     card_model = opening(pack.read("grp/nextstage_aa/bg_name/map_bg0048.dds"))
-    english_card_model = opening(pack.read("grp/nextstage_aa/bg_name/map_bg0157.dds"))
-    deep_english_card_model = opening(pack.read("grp/nextstage_aa/bg_name/map_bg0148.dds"))
-    english_card_font = fixed_font(FONT_DIR / "timesbi.ttf", 72)
-    rd_template = stock.read("grp/roundcall_aa/round/rd_stage/rd_st01.bmp")
 
     target_stages = sorted(VARIANT_STAGES) if only_variants else sorted(TITLES)
     sheet_rows = []
     for stage in target_stages:
-        title, short_title = TITLES[stage]
-        en = title_sprite(title, (256, 32), "arialbi.ttf", 17, 9, 5, edge=1.5)
+        titles = english_titles(pack, stage)
         zh = select_model.copy()
         reletter(zh, (0, 0, *zh.size), STAGES[stage], align="right", slant=0.18, edge=1)
         preview_key = f"grp/bgselect/stsel_view/chr_stsel_view{stage:02}.dds"
@@ -422,37 +452,31 @@ def build(game, output, *, only_variants=False, preview_sheet=None, stock=None, 
             info_path.write_bytes(encoded(info, "DDS"))
         else:
             preview = opening((MOD / "extra" / preview_key).read_bytes())
-            info = opening((MOD / "extra" / info_key).read_bytes())
+            # Slots 55 and 58 use Steam's info plate and have no extra copy.
+            info = opening(stock.read(info_key) if info_key in stock.entries
+                           else (MOD / "extra" / info_key).read_bytes())
         preview.putalpha(preview_alpha)
         (output / preview_key).parent.mkdir(parents=True, exist_ok=True)
         (output / preview_key).write_bytes(encoded(preview, "DDS"))
         card_zh = card_model.copy()
         reletter(card_zh, (0, 0, *card_zh.size), STAGES[stage], align="right", serif=True,
                  weight=650, slant=0.12, edge=1.25)
-        card_short = title_sprite(short_title, (128, 16), "timesi.ttf", 15, 2, 5)
-        for key, image in (
-            (f"bgselect/stsel_en/chr_stsel_en{stage:02}.dds", en),
-            (f"bgselect/stsel_jp/chr_stsel_jp{stage:02}.dds", zh),
-            (f"nextstage_aa/bg_name/map_bg00{stage:02}.dds", card_zh),
-            (f"nextstage_aa/bg_name/map_bg02{stage:02}.png", card_short),
-        ):
-            save_title(output, "grp/" + key, image)
-        english_card = f"grp/nextstage_aa/bg_name/map_bg01{stage:02}.dds"
-        if english_card in pack.entries:
-            (output / english_card).parent.mkdir(parents=True, exist_ok=True)
-            (output / english_card).write_bytes(pack.read(english_card))
-        else:
-            card_en = (deep_english_card_model if "(" in title else english_card_model).copy()
-            reletter(card_en, (0, 0, *card_en.size), title, align="right",
-                     font=english_card_font, slant=0, edge=2.0)
-            save_title(output, english_card, card_en)
+        jp_key = f"grp/bgselect/stsel_jp/chr_stsel_jp{stage:02}.dds"
+        card_key = f"grp/nextstage_aa/bg_name/map_bg00{stage:02}.dds"
+        titles[jp_key] = title_bytes(jp_key, zh)
+        titles[card_key] = title_bytes(card_key, card_zh)
+        for key, data in titles.items():
+            target = output / key
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
         if preview_sheet is not None:
+            en = opening(titles[f"grp/bgselect/stsel_en/chr_stsel_en{stage:02}.dds"])
             sheet_rows.append((stage, preview.copy(), info.copy(), zh.copy(), en.copy()))
 
-    for stage, rd_text in sorted(ROUNDCALL_TITLES.items()):
-        rd_key = output / f"grp/roundcall_aa/round/rd_stage/rd_st{stage:02}.bmp"
+    for key, data in roundcall_titles(stock):
+        rd_key = output / key
         rd_key.parent.mkdir(parents=True, exist_ok=True)
-        rd_key.write_bytes(roundcall_stage_bmp(rd_template, rd_text))
+        rd_key.write_bytes(data)
 
     if preview_sheet is not None and sheet_rows:
         row_h = 132

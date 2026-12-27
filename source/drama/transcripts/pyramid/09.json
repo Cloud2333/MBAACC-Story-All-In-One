@@ -34,7 +34,7 @@
     {
       "start_ms": 4445,
       "end_ms": 6325,
-      "en": "locate the power cables and\nrelay their positions to us.",
+      "en": "locate the power cables and relay their positions to us.",
       "ja": "ケーブルの位置を探査して知らせて。",
       "zh": "就由你探明电源线的位置，告诉我们。",
       "review": "text_review",
@@ -56,7 +56,7 @@
     {
       "start_ms": 7345,
       "end_ms": 10200,
-      "en": "Miss Yumizuka and Miss Riesbyfe\nwill sever the cables.",
+      "en": "Miss Yumizuka and Miss Riesbyfe will sever the cables.",
       "ja": "弓塚さんとリーズさんでケーブルを切断、",
       "zh": "弓冢小姐和莉兹小姐负责切断电源线，",
       "review": "text_review",
@@ -257,7 +257,7 @@
     {
       "start_ms": 36045,
       "end_ms": 39930,
-      "en": "Well, Osiris Mk. II? What have\nyou to say in your defense?",
+      "en": "Well, Osiris Mk. II? What have you to say in your defense?",
       "ja": "どうなの、オシリス改？何か弁解することはあって？",
       "zh": "怎么样，奥西里斯改？你还有什么话好辩解？",
       "review": "text_review",
@@ -291,7 +291,7 @@
     {
       "start_ms": 47325,
       "end_ms": 53830,
-      "en": "Satsuki, what's gotten into Akiha?\nShe's weirdly fired up--she wasn't\nhalf this keen a moment ago...",
+      "en": "Satsuki, what's gotten into Akiha? She's weirdly fired up--she wasn't half this keen a moment ago...",
       "ja": "秋葉はどうしたんだ、サツキ。妙にノリノリというか、さっきまであれほどやる気があったようには……",
       "zh": "五月，秋叶这是怎么了？怎么突然这么起劲？刚才可没见她这么积极啊……",
       "review": "text_review",
@@ -338,7 +338,7 @@
     {
       "start_ms": 65885,
       "end_ms": 71350,
-      "en": "Odd. One cable behind her,\none suspended by her head... Only two?",
+      "en": "Odd. One cable behind her, one suspended by her head... Only two?",
       "ja": "おかしい。ケーブルが背後に1本と、\n側頭部に空中架線が1本だけ？",
       "zh": "奇怪。背后有一根电源线，\n头部侧面还有一根架空线……就这两根？",
       "review": "text_review",
@@ -407,7 +407,7 @@
     {
       "start_ms": 82700,
       "end_ms": 87180,
-      "en": "I see. Then a little\ncollateral damage won't hurt.",
+      "en": "I see. Then a little collateral damage won't hurt.",
       "ja": "そうか。だったら多少派手に\n暴れても平気ということだな。",
       "zh": "这样啊。那闹出点大动静也没关系了。",
       "review": "text_review",
@@ -440,7 +440,7 @@
     {
       "start_ms": 91250,
       "end_ms": 95590,
-      "en": "C-cables! One on the\nfloor behind her, one\nup by her left temple!",
+      "en": "C-cables! One on the floor behind her, one up by her left temple!",
       "ja": "ケ、ケーブルは背後の床に1本、左側頭部に1本、空中です！",
       "zh": "电、电源线一根在\n它背后的地板上，\n另一根悬在它头部左侧！",
       "review": "text_review",
@@ -509,7 +509,7 @@
     {
       "start_ms": 105195,
       "end_ms": 108775,
-      "en": "Direct power\nlost. Entering\npower-saving mode.",
+      "en": "Direct power lost. Entering power-saving mode.",
       "ja": "直接電源供給途絶。省電力モードに切り替え。",
       "zh": "直接供电中断。切换至省电模式。",
       "review": "text_review",
@@ -543,7 +543,7 @@
     {
       "start_ms": 111710,
       "end_ms": 114325,
-      "en": "Didn't factor that into\nyour calculations, did you?!",
+      "en": "Didn't factor that into your calculations, did you?!",
       "ja": "こういう展開は計算外だったか！",
       "zh": "这下可在你的计算之外了吧！",
       "review": "text_review",
@@ -554,7 +554,7 @@
     {
       "start_ms": 114405,
       "end_ms": 118870,
-      "en": "Destroy this burial chamber\nand the pyramid falls with it.",
+      "en": "Destroy this burial chamber and the pyramid falls with it.",
       "ja": "この玄室を破壊すれば、\nこのピラミッドも破壊される。",
       "zh": "摧毁这间墓室，金字塔也会随之毁灭。",
       "review": "text_review",
@@ -565,7 +565,7 @@
     {
       "start_ms": 119420,
       "end_ms": 121720,
-      "en": "The probability of your choosing\nthat course is...",
+      "en": "The probability of your choosing that course is...",
       "ja": "あなたたちがそれを選ぶ確率は……",
       "zh": "你们会做出这种选择的概率是……",
       "review": "text_review",
@@ -586,7 +586,7 @@
     {
       "start_ms": 127310,
       "end_ms": 129580,
-      "en": "Charging\nzone lost.",
+      "en": "Charging area lost.",
       "ja": "充電可能エリア、消滅。",
       "zh": "充电区域已消失。",
       "review": "text_review",
@@ -619,7 +619,7 @@
     {
       "start_ms": 132310,
       "end_ms": 136845,
-      "en": "Self-discovery... now running at...\n300 times normal speed...",
+      "en": "Self-discovery... now running at... 300 times normal speed...",
       "ja": "自分探し速度が……300倍……",
       "zh": "寻找自我的速度……提升到……300倍……",
       "review": "text_review",
@@ -652,7 +652,7 @@
     {
       "start_ms": 143960,
       "end_ms": 148000,
-      "en": "Good... The family skeleton's\nback in the closet.",
+      "en": "Good... The family skeleton's back in the closet.",
       "ja": "よし……身内の恥、回収完了、と。",
       "zh": "好……这下家丑就回收完毕了。",
       "review": "text_review",

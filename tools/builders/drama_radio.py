@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -22,7 +23,8 @@ VERSION = 3
 
 
 def _source(filename, root, radio_dir):
-    folders = [radio_dir, root, Path("F:/MBAACC"), Path("G:/Downloads")]
+    env_dir = os.environ.get("MBAACC_SOURCE_DIR")
+    folders = [radio_dir, root, Path(env_dir) if env_dir else None]
     candidates = [Path(folder) / filename for folder in folders if folder is not None]
     for path in candidates:
         if path.is_file():

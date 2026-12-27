@@ -17,10 +17,22 @@
 
 namespace i18n {
 static_assert(sizeof(void*) == 4, "MBAACC requires x86");
-enum class AppLang : int { Jpn = 0, Eng = 1, Zh = 2 };
-constexpr int nativeSlot(AppLang lang) { return lang == AppLang::Eng ? 1 : 0; }
-constexpr UINT codePage(AppLang lang) { return lang == AppLang::Zh ? 936u : 932u; }
-constexpr const char* locales[] = {"jpn", "eng", "zh"};
+enum class AppLang : int { Jpn = 0, Eng = 1, Zh = 2, Kor = 3, Rus = 4 };
+constexpr int nativeSlot(AppLang lang) noexcept {
+    return lang == AppLang::Eng || lang == AppLang::Rus ? 1 : 0;
+}
+constexpr UINT codePage(AppLang lang) noexcept {
+    switch (lang) {
+    case AppLang::Zh: return 936u;
+    case AppLang::Kor: return 949u;
+    case AppLang::Rus: return 1251u;
+    default: return 932u;
+    }
+}
+constexpr const char* locales[] = {"jpn", "eng", "zh", "kor", "rus"};
+constexpr bool isLocalizedSpriteLang(AppLang lang) noexcept {
+    return lang == AppLang::Zh || lang == AppLang::Kor || lang == AppLang::Rus;
+}
 constexpr const char* modes[] = {"base", "vn", "react", "mbac", "boss_rush", "drama", "heroine12", "vs"};
 
 class Catalog;
@@ -38,8 +50,13 @@ struct LocaleSnapshot {
 };
 using Snapshot = std::shared_ptr<const LocaleSnapshot>;
 inline Snapshot published = std::make_shared<LocaleSnapshot>(AppLang::Jpn);
+inline std::atomic<AppLang> publishedLang{AppLang::Jpn};
+inline AppLang activeLang() noexcept { return publishedLang.load(std::memory_order_acquire); }
 inline Snapshot active() { return std::atomic_load(&published); }
-inline void publish(Snapshot next) { std::atomic_store(&published, std::move(next)); }
+inline void publish(Snapshot next) {
+    publishedLang.store(next ? next->lang : AppLang::Jpn, std::memory_order_release);
+    std::atomic_store(&published, std::move(next));
+}
 
 // A scene pins the same snapshot across probes and opens. Preparation may nest
 // another scope without publishing it to the current frame or to worker threads.
@@ -50,6 +67,9 @@ struct ResolveContext {
 };
 inline thread_local ResolveContext resolveContext;
 inline Snapshot current() { return resolveContext.snapshot ? resolveContext.snapshot : active(); }
+inline AppLang currentLang() noexcept {
+    return resolveContext.snapshot ? resolveContext.snapshot->lang : activeLang();
+}
 class ScopedResolveMode {
     const ResolveContext saved = resolveContext;
 public:
@@ -71,6 +91,9 @@ BYTE* hostAddress(DWORD rva);
 inline BYTE* hostAddress(DWORD rva) { return image + rva; }
 #endif
 template<class T> inline T host(DWORD rva) { return reinterpret_cast<T>(hostAddress(rva)); }
+inline DWORD callerRva(const void* ret) noexcept {
+    return DWORD(reinterpret_cast<uintptr_t>(ret) - reinterpret_cast<uintptr_t>(image));
+}
 // Instruction operands can start at any byte, unlike aligned host fields.
 template<class T> inline T readUnaligned(const void* p) noexcept {
     static_assert(std::is_trivially_copyable_v<T>);
@@ -102,10 +125,14 @@ inline thread_local const char* lastLocaleGuard = nullptr;
 inline void traceLocale(const char* event, int target = -1) noexcept {
     char line[200];
     const auto s = active();
-    sprintf_s(line, "[locale] tid=%lu lang=%d target=%d epoch=%llu device=%llu %s\r\n",
-              GetCurrentThreadId(), int(s->lang), target, s->epoch, s->deviceEpoch, event);
+    _snprintf_s(line, sizeof(line) - 2, _TRUNCATE,
+                "[locale] tid=%lu lang=%d target=%d epoch=%llu device=%llu %s",
+                GetCurrentThreadId(), int(s->lang), target, s->epoch, s->deviceEpoch, event);
     report(line);
-    if (localeLog) localeLog(line);
+    if (localeLog) {
+        strcat_s(line, "\r\n");
+        localeLog(line);
+    }
 }
 inline bool localeFailure(const char* guard) noexcept {
     if (lastLocaleGuard != guard) traceLocale(guard);

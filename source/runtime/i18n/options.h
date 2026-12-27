@@ -3,6 +3,8 @@
 
 namespace i18n {
 inline constexpr char chineseOptionToken[] = "\x1f" "138";
+inline constexpr char koreanOptionToken[] = "\x1f" "352";
+inline constexpr char russianOptionToken[] = "\x1f" "353";
 inline void* optionsControl = nullptr;
 inline void* languageRow = nullptr;
 inline void setLanguageControl(AppLang lang) noexcept {
@@ -21,13 +23,28 @@ inline bool rowCount(void* row, unsigned count) {
 inline void __fastcall appendLanguageOption(void* vec, void*, void** item) {
     void* row = item ? *item : nullptr;
     if (current()->menu && rowCount(row, 2)) {
-        if (auto storage = allocate(0x34)) {
+        constexpr struct { const char* token; const char* key; int value; } choices[] = {
+            {chineseOptionToken, "SIMPLIFIED_CHINESE", 2},
+            {koreanOptionToken, "KOREAN", 3},
+            {russianOptionToken, "RUSSIAN", 4}
+        };
+        static_assert(std::size(choices) + 2 == std::size(locales));
+        // The row takes ownership on append. Reserve every node before touching it.
+        void* storage[std::size(choices)]{};
+        size_t count = 0;
+        while (count < std::size(storage) && (storage[count] = allocate(0x34)) != nullptr) ++count;
+        if (count != std::size(storage)) {
+            while (count) host<void(__cdecl*)(void*)>(0x12C38E)(storage[--count]);
+        } else {
             using Construct = void*(__thiscall*)(void*, const char*, const char*, int);
-            void* value = host<Construct>(0x034DB0)(storage, chineseOptionToken, "SIMPLIFIED_CHINESE", 2);
-            global<void(__thiscall*)(void*, void*)>(0x1835B4 + 0x44)(row, value);
+            for (size_t i = 0; i < count; ++i) {
+                const auto& choice = choices[i];
+                void* value = host<Construct>(0x034DB0)(storage[i], choice.token, choice.key, choice.value);
+                global<void(__thiscall*)(void*, void*)>(0x1835B4 + 0x44)(row, value);
+            }
         }
     }
-    languageRow = rowCount(row, 3) ? row : nullptr;
+    languageRow = rowCount(row, 5) ? row : nullptr;
     if (!languageRow) localeFailure("append.rowCount");
     host<void(__thiscall*)(void*, void**)>(0x01F960)(vec, item);
 }
@@ -42,14 +59,14 @@ inline void __stdcall projectSlot(void* settings) noexcept {
 }
 inline void __stdcall requestLanguage(void* settings, void* row, int value) noexcept {
     if (!row || row != languageRow) localeFailure("request.rowIdentity");
-    else if (!rowCount(row, 3)) localeFailure("request.rowCount");
-    else if (field<unsigned>(row, 0x50) >= 3) localeFailure("request.rowIndex");
+    else if (!rowCount(row, 5)) localeFailure("request.rowCount");
+    else if (field<unsigned>(row, 0x50) >= 5) localeFailure("request.rowIndex");
     else options.onSelectionChanged(value);
     projectSlot(settings);
 }
 inline void __fastcall defaultLanguage(void* settings, void*) {
     host<void(__thiscall*)(void*)>(0x028730)(settings);
-    if (languageRow) options.onSelectionChanged(int(AppLang::Eng));
+    if (languageRow) options.onSelectionChanged(int(AppLang::Jpn));
     projectSlot(settings);
 }
 inline void afterOptionsUpdate() noexcept {
@@ -63,7 +80,7 @@ inline void __cdecl updateOptions() {
 // consecutive F5/FA pair is a single real exit and must publish only once.
 template<bool leaving> inline void __cdecl saveOptions() {
     if (options.open()) {
-        if (!options.commitPendingIfSafe()) options.rollback();
+        if (!options.commitPendingIfSafe() && options.requested != activeLang()) options.rollback();
         if (leaving) {
             options.onExitOptions(true);
             optionsControl = languageRow = nullptr;

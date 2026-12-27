@@ -16,10 +16,6 @@ MISSING = 0xFFFF
 UNIFIED_PUNCT = set("、。，．：；？！（）「」『』【】《》〈〉—―…～·“”‘’－＋＝／％＆＃＠・〃々〇ー‐∥‥〔〕±×÷≠≦≧∞°′″℃￥")
 
 
-def _should_unify_stock_char(ch):
-    return ("\u4e00" <= ch <= "\u9fff") or ("\uff01" <= ch <= "\uff5e") or (ch in UNIFIED_PUNCT)
-
-
 def index(code):
     return (int.from_bytes(code, "big") + 0x7F00) & 0xFFFF
 
@@ -105,73 +101,3 @@ class BitmapFont:
         probe = ImageDraw.Draw(Image.new("L", (self.width * 4, self.height * 4)))
         ref = probe.textbbox((0, 0), "国", font=font)
         return font, (self.height * 4 - ref[1] - ref[3]) // 2
-
-    def build(self, added, face_path, cache=None):
-        font, ref_y = self.render_face(face_path)
-        spec = (self.width, self.height, self.group, self.shades)
-        glyph_cache = cache.setdefault(spec, {}) if cache is not None else {}
-
-        def render_cached(ch):
-            bmp = glyph_cache.get(ch)
-            if bmp is None:
-                bmp = self.render(ch, font, ref_y=ref_y)
-                glyph_cache[ch] = bmp
-            return bmp
-
-        table = self.table.copy()
-        bitmaps = bytearray(self.raw[BITMAPS:])
-        # Replace ALL stock Japanese CP932 CJK ideographs, fullwidth alphanumerics, and CJK punctuation
-        # with the unified Chinese font so there are zero Japanese-style glyphs or stroke-weight mismatches.
-        for slot, gidx in enumerate(table):
-            if gidx == MISSING:
-                continue
-            code_val = (slot - 0x7F00) & 0xFFFF
-            try:
-                ch = code_val.to_bytes(2, "big").decode("cp932")
-            except UnicodeDecodeError:
-                continue
-            if _should_unify_stock_char(ch):
-                start = gidx * self.stride
-                bitmaps[start:start + self.stride] = render_cached(ch)
-
-        extra = bytearray()
-        for glyph_index, (char, code) in enumerate(added.items(), self.count):
-            slot = index(code)
-            if table[slot] != MISSING:
-                raise ValueError(f"character table collision for {char}")
-            table[slot] = glyph_index
-            extra.extend(render_cached(char))
-        header = struct.pack("<3H2B", self.count + len(added), self.width, self.height,
-                             self.group, self.shades)
-        return header + struct.pack(f"<{TABLE_WORDS}H", *table) + bytes(bitmaps) + extra
-
-
-class ChineseEncoding:
-    def __init__(self, fonts):
-        self.custom = {}
-        self.fonts = fonts
-        self.free = available_carriers(fonts)
-
-    def encode(self, text):
-        out = bytearray()
-        for char in text:
-            if char.isascii():
-                out.extend(char.encode("ascii"))
-                continue
-            try:
-                stock = char.encode("cp932")
-            except UnicodeEncodeError:
-                stock = b""
-            if len(stock) == 2 and stock[1] not in (0x3C, 0x3E, 0x5C):
-                slot = index(stock)
-                if stock == b"\x81\x40" or all(font.table[slot] != MISSING for font in self.fonts):
-                    out.extend(stock)
-                    continue
-            if char not in self.custom:
-                self.custom[char] = next(self.free)
-            out.extend(self.custom[char])
-        return bytes(out)
-
-    def build(self, names, face_path):
-        cache = {}
-        return {name: font.build(self.custom, face_path, cache=cache) for name, font in zip(names, self.fonts)}

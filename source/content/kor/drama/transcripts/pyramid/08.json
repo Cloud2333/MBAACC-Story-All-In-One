@@ -1,0 +1,292 @@
+{
+  "cues": [
+    {
+      "start_ms": 1730,
+      "end_ms": 8295,
+      "speaker": "ries",
+      "kor": "저 녀석, 실은 나쁜 애가 아냐! 오히려 마음의 벗이지! 저 콘서트홀 완성도만 봐도 알아!"
+    },
+    {
+      "start_ms": 8490,
+      "end_ms": 11675,
+      "speaker": "ries",
+      "kor": "저건 음악가의 장인 정신... 다 같이 행복하게..."
+    },
+    {
+      "start_ms": 8675,
+      "end_ms": 10655,
+      "speaker": "sion",
+      "kor": "리즈, 잠시 세이프 모드."
+    },
+    {
+      "start_ms": 11750,
+      "end_ms": 12800,
+      "speaker": "ries",
+      "kor": "어, 어라?"
+    },
+    {
+      "start_ms": 12880,
+      "end_ms": 15165,
+      "speaker": "satsuki",
+      "kor": "으으으... 그런 걸 읽히면,"
+    },
+    {
+      "start_ms": 15245,
+      "end_ms": 17800,
+      "speaker": "satsuki",
+      "kor": "나 창피해서 죽어 버릴 거야~!"
+    },
+    {
+      "start_ms": 18650,
+      "end_ms": 26905,
+      "speaker": "sion",
+      "kor": "오시리스 카이의 전투력은 거의 없지만, 이 묘실에선 전투 룰을 마음대로 정하는 듯해서..."
+    },
+    {
+      "start_ms": 27295,
+      "end_ms": 28760,
+      "speaker": "akiha",
+      "kor": "저기, 시온?"
+    },
+    {
+      "start_ms": 28840,
+      "end_ms": 30925,
+      "speaker": "sion",
+      "kor": "네, 무슨 일이죠, 아키하?"
+    },
+    {
+      "start_ms": 31005,
+      "end_ms": 38390,
+      "speaker": "akiha",
+      "kor": "만약 오시리스 카이에 성능 향상 파츠를 단다면 어디에 달게 되나요?"
+    },
+    {
+      "start_ms": 38475,
+      "end_ms": 41350,
+      "speaker": "sion",
+      "kor": "성능을 높이는 파츠... 말씀이신가요?"
+    },
+    {
+      "start_ms": 41430,
+      "end_ms": 42655,
+      "speaker": "akiha",
+      "kor": "네..."
+    },
+    {
+      "start_ms": 42735,
+      "end_ms": 44430,
+      "speaker": "akiha",
+      "kor": "300배쯤..."
+    },
+    {
+      "start_ms": 44510,
+      "end_ms": 48025,
+      "speaker": "sion",
+      "kor": "어떤 기능을 300배로 높이는지도 불분명하고,"
+    },
+    {
+      "start_ms": 48105,
+      "end_ms": 51165,
+      "speaker": "sion",
+      "kor": "애초에 부착할 단자가 없어서 불가능합니다."
+    },
+    {
+      "start_ms": 51245,
+      "end_ms": 52610,
+      "speaker": "akiha",
+      "kor": "어? 하지만..."
+    },
+    {
+      "start_ms": 52690,
+      "end_ms": 56100,
+      "speaker": "sion",
+      "kor": "아마 무리한 공기를 어떻게든 맞추려고"
+    },
+    {
+      "start_ms": 56180,
+      "end_ms": 58350,
+      "speaker": "sion",
+      "kor": "스스로를 개조한 거겠죠."
+    },
+    {
+      "start_ms": 58515,
+      "end_ms": 59945,
+      "speaker": "sion",
+      "kor": "죄송합니다."
+    },
+    {
+      "start_ms": 60025,
+      "end_ms": 61905,
+      "speaker": "sion",
+      "kor": "제 위기 관리가 부족해서"
+    },
+    {
+      "start_ms": 61980,
+      "end_ms": 63925,
+      "speaker": "sion",
+      "kor": "여러분께 폐를 끼쳐서..."
+    },
+    {
+      "start_ms": 63300,
+      "end_ms": 65450,
+      "speaker": "akiha",
+      "kor": "어, 그게 아니라..."
+    },
+    {
+      "start_ms": 65480,
+      "end_ms": 67125,
+      "speaker": "ries",
+      "kor": "잘은 모르겠지만,"
+    },
+    {
+      "start_ms": 67205,
+      "end_ms": 69430,
+      "speaker": "ries",
+      "kor": "전원 케이블을 끊으면 되는 건가?"
+    },
+    {
+      "start_ms": 69510,
+      "end_ms": 72760,
+      "speaker": "sion",
+      "kor": "아니요, 그렇게 단순한 문제가 아닙니다."
+    },
+    {
+      "start_ms": 72855,
+      "end_ms": 75240,
+      "speaker": "sion",
+      "kor": "저라면 예비 전원을 마련해 두고,"
+    },
+    {
+      "start_ms": 75320,
+      "end_ms": 77485,
+      "speaker": "sion",
+      "kor": "둘 다 이중화해 놓을 겁니다."
+    },
+    {
+      "start_ms": 77640,
+      "end_ms": 78695,
+      "speaker": "sion",
+      "kor": "오시리스 카이도"
+    },
+    {
+      "start_ms": 78775,
+      "end_ms": 80500,
+      "speaker": "sion",
+      "kor": "무슨 대책을 세워 두었을 게"
+    },
+    {
+      "start_ms": 80685,
+      "end_ms": 82105,
+      "speaker": "sion",
+      "kor": "틀림없습니다."
+    },
+    {
+      "start_ms": 82185,
+      "end_ms": 83915,
+      "speaker": "ries",
+      "kor": "너무 깊이 생각한 거 아닌가?"
+    },
+    {
+      "start_ms": 83995,
+      "end_ms": 86055,
+      "speaker": "satsuki",
+      "kor": "시온이 만든 로봇이니까,"
+    },
+    {
+      "start_ms": 86350,
+      "end_ms": 88785,
+      "speaker": "satsuki",
+      "kor": "시온 말대로일지도 모르잖아?"
+    },
+    {
+      "start_ms": 88865,
+      "end_ms": 90925,
+      "speaker": "sion",
+      "kor": "전원 케이블을 전부 끊은 다음"
+    },
+    {
+      "start_ms": 91005,
+      "end_ms": 92610,
+      "speaker": "sion",
+      "kor": "배터리를 분리하면"
+    },
+    {
+      "start_ms": 92690,
+      "end_ms": 95385,
+      "speaker": "sion",
+      "kor": "일시적으로 기능을 정지시킬 수 있습니다."
+    },
+    {
+      "start_ms": 95465,
+      "end_ms": 96595,
+      "speaker": "ries",
+      "kor": "배터리 위치는?"
+    },
+    {
+      "start_ms": 96675,
+      "end_ms": 97600,
+      "speaker": "sion",
+      "kor": "머리입니다."
+    },
+    {
+      "start_ms": 97680,
+      "end_ms": 100685,
+      "speaker": "satsuki",
+      "kor": "아, 저 커다란 모자가 전지였구나!"
+    },
+    {
+      "start_ms": 100765,
+      "end_ms": 101595,
+      "speaker": "sion",
+      "kor": "네."
+    },
+    {
+      "start_ms": 101675,
+      "end_ms": 102345,
+      "speaker": "sion",
+      "kor": "아키하."
+    },
+    {
+      "start_ms": 102425,
+      "end_ms": 104400,
+      "speaker": "akiha",
+      "kor": "왜, 왜 그래, 시온?"
+    },
+    {
+      "start_ms": 104480,
+      "end_ms": 106800,
+      "speaker": "sion",
+      "kor": "아까 얘기로 떠올랐습니다."
+    },
+    {
+      "start_ms": 107085,
+      "end_ms": 109995,
+      "speaker": "sion",
+      "kor": "배터리 충전 상태 통신선을 탈취하면"
+    },
+    {
+      "start_ms": 110075,
+      "end_ms": 112270,
+      "speaker": "sion",
+      "kor": "이론상 기능 확장이 가능합니다."
+    },
+    {
+      "start_ms": 112450,
+      "end_ms": 116615,
+      "speaker": "sion",
+      "kor": "하지만 오시리스 카이를\n탈취할 실력을 갖춘 기술자는"
+    },
+    {
+      "start_ms": 116695,
+      "end_ms": 119190,
+      "speaker": "sion",
+      "kor": "저 말고는 존재하지 않을 겁니다."
+    },
+    {
+      "start_ms": 119885,
+      "end_ms": 122050,
+      "speaker": "akiha",
+      "kor": "배터리...라고..."
+    }
+  ]
+}

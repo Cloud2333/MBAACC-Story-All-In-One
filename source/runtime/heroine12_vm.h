@@ -251,7 +251,6 @@ struct JsEnv {
         auto o = JsVal::makeObj();
         (*o.obj)["isIOs"] = JsVal::makeBool(false);
         (*o.obj)["isAndroid"] = JsVal::makeBool(false);
-        (*o.obj)["isIE"] = JsVal::makeBool(false);
         return o;
     }();
 };
@@ -260,7 +259,7 @@ class JsParser {
 public:
     JsParser(const std::string& src, JsEnv& env) : src_(src), env_(env) {}
 
-    JsVal evalProgram(bool* ok = nullptr) {
+    JsVal evalProgram(bool* ok = nullptr) try {
         JsVal last = JsVal::undef();
         skipWs();
         while (pos_ < src_.size() && !error_) {
@@ -271,11 +270,30 @@ public:
         }
         if (ok) *ok = !error_;
         return last;
+    } catch (DepthExceeded) {
+        tooDeep_ = true;
+        fail("script nesting limit");
+        if (ok) *ok = false;
+        return JsVal::undef();
     }
 
+    bool tooDeep() const { return tooDeep_; }
     const std::string& errorMessage() const { return errorMsg_; }
 
 private:
+    // Cover all recursion cycles, including skipped if statements and unary chains.
+    struct DepthExceeded {};
+    struct DepthGuard {
+        unsigned& depth;
+        explicit DepthGuard(unsigned& value) : depth(value) {
+            if (depth >= 64) throw DepthExceeded{};
+            ++depth;
+        }
+        ~DepthGuard() { --depth; }
+    };
+    unsigned depth_ = 0;
+    bool tooDeep_ = false;
+
     struct LValue {
         std::function<JsVal()> get;
         std::function<void(const JsVal&)> set;
@@ -339,6 +357,7 @@ private:
     }
 
     JsVal parseStatement() {
+        DepthGuard guard(depth_);
         skipWs();
         if (matchKeyword("if")) {
             if (!match("(")) { fail("expected '(' after if"); return JsVal::undef(); }
@@ -386,6 +405,7 @@ private:
     }
 
     void skipStmtSyntax() {
+        DepthGuard guard(depth_);
         skipWs();
         if (matchKeyword("if")) {
             skipWs();
@@ -501,10 +521,15 @@ private:
     }
 
     JsVal parseAssign() {
+        DepthGuard guard(depth_);
         if (hasAssignAfterLhs()) {
             LValue lhs = parsePostfixLVal();
             skipWs();
-            if (lhs.assignable && pos_ < src_.size()) {
+            if (!lhs.assignable) {
+                fail("invalid assignment target");
+                return JsVal::undef();
+            }
+            if (pos_ < src_.size()) {
                 if (peek() == '=' && peek(1) != '=') {
                     ++pos_;
                     JsVal rhs = parseAssign();
@@ -746,6 +771,7 @@ private:
     }
 
     JsVal parseUnary() {
+        DepthGuard guard(depth_);
         skipWs();
         if (peek() == '!' && peek(1) != '=') {
             ++pos_;
@@ -1041,6 +1067,11 @@ struct ImageLayerState {
     MoveAnim move;
 };
 
+inline constexpr int MaxFontPixels = 256;
+inline int fontPixels(double size) {
+    return static_cast<int>((std::clamp)(size, 1.0, double(MaxFontPixels)));
+}
+
 struct FontState {
     int size = 24;
     uint32_t color = 0xFFFFFFFFu;
@@ -1105,19 +1136,25 @@ inline size_t nextCharacter(const std::wstring& s, size_t i) {
     return i + 1;
 }
 
+inline bool hangulSyllable(wchar_t ch) {
+    return ch >= 0xAC00 && ch <= 0xD7A3;
+}
+
 inline bool legalBreak(wchar_t left, wchar_t right) {
-    constexpr wchar_t opening[] = L"「『（〈【《［〔“｛‘([{";
-    constexpr wchar_t closing[] = L"。，、！？…」』）〉】》］〕”｝’：；—,.!?:;)]}";
+    if (!left || !right) return true;
+    constexpr wchar_t opening[] = L"「『（〈【《［〔“«｛‘([{";
+    constexpr wchar_t closing[] = L"。，、！？…」』）〉】》］〕”»｝’：；—,.!?:;)]}";
     if (std::wcschr(opening, left) || std::wcschr(closing, right)) return false;
-    // Latin runs include apostrophes, numbers and punctuation. Allow a
-    // break after a separator or hyphen, never inside e.g. "don't" or "3D".
-    const auto latin = [](wchar_t ch) {
+    // Prefer separators between words and Korean eojeol. Keep punctuation,
+    // numbers and combining accents with the surrounding word.
+    const auto wordChar = [](wchar_t ch) {
         return (ch >= L'!' && ch <= L'~') || (ch >= 0x00C0 && ch <= 0x024F) ||
+               (ch >= 0x0400 && ch <= 0x052F) || hangulSyllable(ch) || ch == L'«' || ch == L'»' ||
                (ch >= 0x0300 && ch <= 0x036F) || ch == L'’' || ch == L'‘' ||
                ch == L'“' || ch == L'”' || ch == L'…' || ch == L'‐';
     };
     if (right == L' ' || right == L'\t') return false;
-    return left == L'-' || left == L'‐' || !latin(left) || !latin(right);
+    return left == L'-' || left == L'‐' || !wordChar(left) || !wordChar(right);
 }
 
 // adSphere.js:34-38 looks one character ahead. Keep entire runs such as
@@ -1127,8 +1164,8 @@ inline std::vector<TextRow> wrapRows(const Cells& cells, double width, double us
     std::vector<TextRow> rows;
     size_t start = 0;
     for (;;) {
-        size_t end = start, lastBreak = start;
-        double w = 0, atBreak = 0;
+        size_t end = start, lastBreak = start, lastSyllableBreak = start;
+        double w = 0, atBreak = 0, atSyllable = 0;
         while (end < cells.size() && cells[end].ch != L"\n") {
             const double next = w + (end == start ? 0 : pitch) + cells[end].width;
             // A trailing space may cross the measure. Keep it with the
@@ -1136,6 +1173,13 @@ inline std::vector<TextRow> wrapRows(const Cells& cells, double width, double us
             if (wrap && next + used >= width && cells[end].ch != L" " && cells[end].ch != L"\t") {
                 if (lastBreak > start) { end = lastBreak; w = atBreak; break; }
                 if (used > 0) { end = start; w = 0; break; }
+                // Only split a Korean run after retrying it on an empty line.
+                // Saving the measured width also keeps closing quotes on that line.
+                if (lastSyllableBreak > start && next > width) {
+                    end = lastSyllableBreak;
+                    w = atSyllable;
+                    break;
+                }
                 // An indivisible group wider than an empty row must still
                 // make progress. Do not strand its closing punctuation.
             }
@@ -1144,6 +1188,10 @@ inline std::vector<TextRow> wrapRows(const Cells& cells, double width, double us
             if (end < cells.size() && legalBreak(cells[end - 1].ch.back(), cells[end].ch.front())) {
                 lastBreak = end;
                 atBreak = w;
+            } else if (end < cells.size() && hangulSyllable(cells[end - 1].ch.back()) &&
+                       hangulSyllable(cells[end].ch.front())) {
+                lastSyllableBreak = end;
+                atSyllable = w;
             }
         }
         rows.push_back({start, end, w});
@@ -1178,7 +1226,6 @@ struct MsgLayerState {
     StyleState defaultStyle;
     StyleState nowStyle;
     double curX = 8.0, curY = 8.0;
-    double textOffsetY = 0.0;
     bool dialogueFrame = false;
     bool anchored = false;
     std::wstring pendingHistory; // Revealed glyphs only. Back pages are private until presented.
@@ -1193,7 +1240,6 @@ struct MsgLayerState {
         pendingHistory += L"（" + numericRuby + L"）";
         numericRuby.clear();
     }
-    std::wstring pendingRuby;
     double zoom = 1.0, rotate = 0.0, afx = 0.0, afy = 0.0;
     int fittedLineHeight = 0;
     int fittedLineSpacing = -1;
@@ -1206,13 +1252,11 @@ struct MsgLayerState {
         buttons.clear();
         curX = marginL;
         curY = marginT;
-        textOffsetY = 0.0;
         anchored = false;
         fittedLineHeight = 0;
         fittedLineSpacing = -1;
         pendingHistory.clear();
         numericRuby.clear();
-        pendingRuby.clear();
     }
 
     int lineHeight() const { return (std::max)(nowFont.size, nowStyle.lineSize); }
@@ -1307,6 +1351,10 @@ public:
     static constexpr int VirtualH = 600;
     static constexpr int NumImages = 8;
     static constexpr int NumMsgs = 3;
+    static constexpr size_t MaxStackDepth = 128;
+    static constexpr int MaxQuakeMs = 60000;
+    enum class Fault { None, ParserDepth, StackDepth, ExecutionBudget };
+    Fault fault() const { return fault_; }
 
     struct YokokuCue {
         unsigned tMs = 0;
@@ -1315,7 +1363,8 @@ public:
 
     void setLocale(const std::string& code) {
         japanese_ = code == "jpn";
-        english_ = code == "eng";
+        western_ = code == "eng" || code == "rus";
+        korean_ = code == "kor";
         ++visualRev_;
     }
     void setProviders(ImageDimsProvider prov) { prov_ = std::move(prov); }
@@ -1350,6 +1399,10 @@ public:
         if (!in) return false;
         nlohmann::json root = nlohmann::json::parse(in, nullptr, false);
         if (root.is_discarded() || !root.is_object()) return false;
+        struct ResetOnFail {
+            ScriptVM* vm;
+            ~ResetOnFail() { if (vm && !vm->loaded_) vm->reset(); }
+        } resetGuard{this};
 
         // Preserve diagnostics when the player returns to the clock after a chapter.
         // Start new counters only when loading the next script.
@@ -1428,6 +1481,7 @@ public:
             }
             // Index nested branches once. Expressions still run in the current JS environment.
             if (node.name == "if") {
+                if (openIfs.size() >= MaxStackDepth) return false;
                 openIfs.push_back(i);
                 branches_[i].push_back({i, i});
             } else if (!openIfs.empty() && (node.name == "elsif" || node.name == "else" || node.name == "endif")) {
@@ -1444,10 +1498,7 @@ public:
             }
             script_.push_back(std::move(node));
         }
-        if (!openIfs.empty()) {
-            reset();
-            return false;
-        }
+        if (!openIfs.empty()) return false;
         if (auto it = root.find("speech_breaks"); it != root.end())
             for (const auto& name : *it) speechBreaks_.insert(name.get<std::string>());
         // Old packages have one whole string per unit. New ones also identify
@@ -1498,7 +1549,6 @@ public:
         ++visualRev_;
         return true;
     } catch (const nlohmann::json::exception&) {
-        reset();
         return false;
     }
 
@@ -1506,6 +1556,8 @@ public:
         loaded_ = false;
         chapterId_ = 0;
         finished_ = false;
+        fault_ = Fault::None;
+        exhausted_ = 0;
         pc_ = 0;
         sStop_ = false;
         clickWait_ = ClickWait::None;
@@ -1530,6 +1582,16 @@ public:
         autoPlayUnits_ = 0.0;
         unpausedDialogue_ = false;
         typingAccumMs_ = 0.0;
+        posXLeft_ = 160;
+        posXLeftCenter_ = 240;
+        posXCenter_ = 320;
+        posXRightCenter_ = 400;
+        posXRight_ = 480;
+        glyphLine_ = "linebreak";
+        glyphPage_ = "pagebreak";
+        glyphFix_ = false;
+        glyphX_ = 0;
+        glyphY_ = 0;
         macroReading_.clear();
         macros_.clear();
         macroStack_.clear();
@@ -1550,6 +1612,8 @@ public:
         baseSyncedFromFore_ = false;
         imgSyncedFromFore_.fill(false);
         msgSyncedFromFore_.fill(false);
+        curMsgIdx_ = 0;
+        curMsgBack_ = false;
         trans_ = TransState{};
         quake_ = QuakeState{};
         selectedButton_ = 0;
@@ -1564,7 +1628,7 @@ public:
 
     // Main simulation step (called every frame at dtMs, e.g. 16.67ms)
     void update(double dtMs, bool autoPlay = false, bool fastForward = false) {
-        if (!loaded_ || finished_ || !std::isfinite(dtMs) || dtMs < 0.0) return;
+        if (!loaded_ || fault_ != Fault::None || finished_ || !std::isfinite(dtMs) || dtMs < 0.0) return;
         // A manual input can run commands immediately up to the next blocker.
         // That blocker did not exist for the preceding frame's elapsed time.
         if (consumedInput_) {
@@ -1580,7 +1644,8 @@ public:
         // 1. Update animations
         forEachLayer([&](auto& layer) {
             // In particular the credit fades run alongside unskippable waits.
-            const bool realtime = (waitActive_ && !waitCanSkip_) || (layer.move.stopGame && !layer.move.canSkip);
+            const bool realtime = (waitActive_ && !(waitCanSkip_ && clickSkip_)) ||
+                                  (layer.move.stopGame && !layer.move.canSkip);
             updateMove(layer, realtime ? dtMs : effDt);
         });
         if (trans_.active) {
@@ -1629,7 +1694,7 @@ public:
 
         // 3. Timed waits (respect canskip=0 in real time even when Ctrl fast-forward is held!)
         if (waitActive_) {
-            waitElapsedMs_ += (waitCanSkip_ ? effDt : dtMs);
+            waitElapsedMs_ += ((waitCanSkip_ && clickSkip_) ? effDt : dtMs);
             if (waitElapsedMs_ >= waitDurationMs_) {
                 waitActive_ = false;
             }
@@ -1641,7 +1706,7 @@ public:
             autoWaitMs_ = 0.0;
             if (isWaitingClick() && !hasButtons()) {
                 releaseClick();
-            } else if (waitActive_ && waitCanSkip_) {
+            } else if (waitActive_ && waitCanSkip_ && clickSkip_) {
                 waitActive_ = false;
             } else if (trans_.active && trans_.stopGame && trans_.canSkip) {
                 finishTrans();
@@ -1662,7 +1727,7 @@ public:
 
     // Confirm / Left-click action
     bool onConfirm() {
-        if (!loaded_ || finished_) return false;
+        if (!loaded_ || fault_ != Fault::None || finished_) return false;
         autoWaitMs_ = 0.0;
         consumedInput_ = true;
 
@@ -1670,7 +1735,11 @@ public:
         auto* btns = activeButtons();
         if (btns && !btns->empty()) {
             const size_t idx = (std::min)(selectedButton_, btns->size() - 1);
-            return activateButton(*btns, idx);
+            if (!activateButton(*btns, idx)) {
+                consumedInput_ = false;
+                return false;
+            }
+            return true;
         }
 
         // If typewriter is still revealing text, finish current line immediately
@@ -1702,14 +1771,14 @@ public:
             return true;
         }
         if (waitActive_) {
-            if (waitCanSkip_) {
+            if (waitCanSkip_ && clickSkip_) {
                 waitActive_ = false;
                 runUntilBlocked();
             } else consumedInput_ = false;
             return true;
         }
         if (audioWait_ != AudioWait::None) {
-            if (audioWaitCanSkip_) {
+            if (audioWaitCanSkip_ && clickSkip_) {
                 skipAudioWait();
                 runUntilBlocked();
             } else consumedInput_ = false;
@@ -1725,11 +1794,11 @@ public:
     }
 
     bool canSkipWait() const {
+        if (!clickSkip_) return false;
         if (waitActive_) return waitCanSkip_;
         if (trans_.active && trans_.stopGame) return trans_.canSkip;
         if (quake_.active && quake_.stopGame) return quake_.canSkip;
         if (audioWait_ != AudioWait::None) return audioWaitCanSkip_;
-        if (!clickSkip_) return false;
         // A single unskippable layer vetoes the whole group.
         bool hasSkippable = false;
         const bool hasUnskippable = anyLayer([&](const auto& layer) {
@@ -1762,21 +1831,19 @@ public:
     }
 
     bool onMouseMove(double vx, double vy) {
-        if (!sStop_) return false;
-        for (int i = NumMsgs - 1; i >= 0; --i) {
-            const auto& m = msgFore_[i];
-            if (!m.visible || m.buttons.empty()) continue;
-            const double lx = vx - m.x;
-            const double ly = vy - m.y;
-            for (size_t k = 0; k < m.buttons.size(); ++k) {
-                const auto& b = m.buttons[k];
-                if (lx >= b.x && lx <= b.x + b.w && ly >= b.y && ly <= b.y + b.h) {
-                    if (selectedButton_ != k) {
-                        selectedButton_ = k;
-                        ++visualRev_;
-                    }
-                    return true;
+        const int layer = activeButtonLayer();
+        if (layer < 0) return false;
+        const auto& m = msgFore_[layer];
+        const double lx = vx - m.x;
+        const double ly = vy - m.y;
+        for (size_t k = 0; k < m.buttons.size(); ++k) {
+            const auto& b = m.buttons[k];
+            if (lx >= b.x && lx <= b.x + b.w && ly >= b.y && ly <= b.y + b.h) {
+                if (selectedButton_ != k) {
+                    selectedButton_ = k;
+                    ++visualRev_;
                 }
+                return true;
             }
         }
         return false;
@@ -1811,12 +1878,12 @@ public:
         if (glyphFix_) return {glyphX_, glyphY_};
         const auto& m = msgFore_[curMsgIdx_];
         double gx = m.x + m.curX;
-        double gy = m.y + m.curY + m.textOffsetY + m.activeLineHeight() + m.activeLineSpacing() - height;
+        double gy = m.y + m.curY + m.activeLineHeight() + m.activeLineSpacing() - height;
         if (!m.anchored && !m.segments.empty() && m.curX == m.marginL &&
             m.segments.back().y < m.curY + m.activeLineSpacing()) {
             const auto& last = m.segments.back();
             gx = m.x + last.x + last.width + m.nowStyle.pitch;
-            gy = m.y + last.y + m.textOffsetY + m.activeLineHeight() - height;
+            gy = m.y + last.y + m.activeLineHeight() - height;
         }
         if (width > 0 && m.dialogueFrame && !m.anchored) {
             const double maxX = m.x + m.width - m.marginR - width;
@@ -1859,10 +1926,9 @@ public:
         if (finished_ || activeYokokuKey_.empty()) return {};
         auto it = yokokuSubs_.find(activeYokokuKey_);
         if (it == yokokuSubs_.end()) return {};
-        unsigned ms;
+        unsigned ms = 0;
         if (audio_ && activeYokokuAudioStarted_) {
-            if (audio_->activeBgmKey() != activeYokokuKey_) return {};
-            ms = audio_->bgmPositionMs();
+            if (!audio_->bgmPositionMsIfKey(activeYokokuKey_, ms)) return {};
         } else {
             if (activeYokokuElapsedMs_ >= 20000.0) return {};
             ms = static_cast<unsigned>(activeYokokuElapsedMs_);
@@ -1894,7 +1960,10 @@ private:
     bool activateButton(std::vector<ButtonItem>& buttons, size_t idx) {
         if (idx >= buttons.size()) return false;
         const ButtonItem chosen = buttons[idx];
-        if (chosen.exUrl.empty() && !labels_.count(toLowerAscii(chosen.target))) return false;
+        if (chosen.exUrl.empty() &&
+            (chosen.target.empty() || !labels_.count(toLowerAscii(chosen.target)))) {
+            return false;
+        }
         consumedInput_ = true;
         autoWaitMs_ = 0.0;
         autoPlayUnits_ = 0.0;
@@ -1905,20 +1974,24 @@ private:
             finished_ = true;
             return true;
         }
-        if (!chosen.target.empty()) {
-            if (chosen.call) callStack_.push_back(pc_);
-            if (jumpLabel(chosen.target)) {
-                sStop_ = false;
-                clickWait_ = ClickWait::None;
-                runUntilBlocked();
-                return true;
-            }
+        const size_t retPc = pc_;
+        if (chosen.call && callStack_.size() >= MaxStackDepth) {
+            fault_ = Fault::StackDepth;
+            return false;
+        }
+        if (jumpLabel(chosen.target)) {
+            if (chosen.call) callStack_.push_back({retPc, ifStack_.size()});
+            else unwindIfToCurrentCall();
+            sStop_ = false;
+            clickWait_ = ClickWait::None;
+            runUntilBlocked();
+            return true;
         }
         return false;
     }
 
     int activeButtonLayer() const {
-        if (sStop_ && !finished_) {
+        if (sStop_ && !finished_ && fault_ == Fault::None) {
             for (int i = NumMsgs - 1; i >= 0; --i)
                 if (msgFore_[i].visible && !msgFore_[i].buttons.empty()) return i;
         }
@@ -1936,28 +2009,38 @@ private:
         size_t returnPc = 0;
         JsVal prevMp;
     };
+    struct CallFrame {
+        size_t returnPc = 0;
+        size_t ifDepth = 0;
+    };
     struct IfFrame {
         size_t endLine = 0;
         size_t jumpTo = 0;
     };
 
     bool isBlocked() const {
-        return finished_ || typingActive_ || waitActive_ ||
+        return fault_ != Fault::None || finished_ || typingActive_ || waitActive_ ||
                audioWait_ != AudioWait::None || (trans_.active && trans_.stopGame) ||
                (quake_.active && quake_.stopGame) || sStop_ || isWaitingClick() || anyBlockingMove();
     }
 
-    void runUntilBlocked() {
+    void runUntilBlocked() try {
         constexpr int MaxOpsPerFrame = 8000;
         int ops = 0;
         while (!isBlocked()) {
             if (pc_ >= script_.size()) { finished_ = true; ++visualRev_; break; }
-            if (ops >= MaxOpsPerFrame) break;
+            if (ops >= MaxOpsPerFrame) {
+                if (++exhausted_ >= 4) fault_ = Fault::ExecutionBudget;
+                return;
+            }
             ++ops;
             ++executedSteps_;
             ++visualRev_;
             stepOne();
         }
+        exhausted_ = 0; // A real wait or the end of the chapter breaks the streak.
+    } catch (Fault reason) {
+        fault_ = reason;
     }
 
     JsVal evalJs(const std::string& expr) {
@@ -1968,6 +2051,7 @@ private:
         if (!ok) {
             ++evalErrors_;
             lastEvalError_ = p.errorMessage();
+            if (p.tooDeep()) throw Fault::ParserDepth;
         }
         return v;
     }
@@ -2002,6 +2086,51 @@ private:
             }
         }
         return out;
+    }
+
+    std::optional<std::string> resolveSingleArg(const ScriptNode& node, const char* key) {
+        const std::string k = toLowerAscii(key);
+        if (auto it = node.vars.find(k); it != node.vars.end()) {
+            const ScriptArg& a = it->second;
+            if (a.type == "entity") return evalJs(a.val).toString();
+            if (a.type == "var") {
+                if (env_.mp.type == JsVal::Type::Object && env_.mp.obj) {
+                    auto mpIt = env_.mp.obj->find(a.val);
+                    if (mpIt == env_.mp.obj->end()) mpIt = env_.mp.obj->find(toLowerAscii(a.val));
+                    if (mpIt != env_.mp.obj->end() && !mpIt->second.isUndef()) {
+                        return mpIt->second.toString();
+                    }
+                }
+                if (a.hasDefault) return a.defaultVal;
+            } else {
+                return a.val;
+            }
+        }
+        if (node.vars.count("*") && env_.mp.type == JsVal::Type::Object && env_.mp.obj) {
+            if (auto mpIt = env_.mp.obj->find(k); mpIt != env_.mp.obj->end()) {
+                return mpIt->second.toString();
+            }
+            for (const auto& kv : *env_.mp.obj) {
+                if (toLowerAscii(kv.first) == k) return kv.second.toString();
+            }
+        }
+        return std::nullopt;
+    }
+
+    void unwindIfStack(size_t depth) {
+        if (ifStack_.size() > depth) ifStack_.resize(depth);
+    }
+
+    void unwindIfToCurrentCall() {
+        unwindIfStack(callStack_.empty() ? 0 : callStack_.back().ifDepth);
+    }
+
+    void enterClickWait(ClickWait kind) {
+        clickWait_ = kind;
+        waitGlyphMs_ = 0;
+        autoWaitMs_ = 0.0;
+        unpausedDialogue_ = false;
+        if (!curMsgBack_) flushHistoryLine(curMsg());
     }
 
     static bool parseBool(const std::string& s, bool def = false) {
@@ -2084,61 +2213,53 @@ private:
         // Convert auto-advancing dialogue transitions ([face nopg=1], [uface nopg=1],
         // [hidemsg], [er], etc.) into normal manual click waits so the player reads
         // every speaker's line at their own pace (AUTO mode still uses autoPlayDelayMs()).
-        const bool inMacroBody = !macroStack_.empty() && [&]() {
-            const auto it = macros_.find(macroStack_.back().name);
-            return it != macros_.end() && pc_ >= it->second.start && pc_ <= it->second.end;
-        }();
-        if (macroReading_.empty() && !inMacroBody && unpausedDialogue_) {
-            const auto& m = curMsg();
-            const bool onScreen = !curMsgBack_ && m.visible && m.dialogueFrame &&
-                                  m.opacity > 0.0 && m.textOpacity > 0.0 &&
-                                  m.x < VirtualW && m.x + m.width > 0.0 &&
-                                  m.y < VirtualH && m.y + m.height > 0.0;
-            auto isAutoSwitchAt = [&](size_t idx) -> bool {
-                if (idx >= script_.size()) return false;
-                const auto& nd = script_[idx];
-                const std::string& n = nd.name;
-                if (n == "hidemsg" || n == "er" || n == "cm" || n == "ct" ||
-                    n == "resetfg" || n == "white" || n == "black" ||
-                    n == "bg" || n == "callbattle") return true;
-                if (n == "face" || n == "uface" || n == "ending") {
-                    auto resolved = resolveArgs(nd);
-                    auto it = resolved.find("nopg");
-                    return it != resolved.end() && parseBool(it->second);
-                }
-                return false;
-            };
-            auto condPasses = [&](const ScriptNode& nd) -> bool {
-                auto condIt = nd.vars.find("o2_cond");
-                return condIt == nd.vars.end() || evalJs(condIt->second.val).toBool();
-            };
-            if (!onScreen) {
-                if (isAutoSwitchAt(pc_)) unpausedDialogue_ = false;
-            } else if (isAutoSwitchAt(pc_) && condPasses(node)) {
-                unpausedDialogue_ = false;
-                clickWait_ = ClickWait::Page;
-                waitGlyphMs_ = 0;
-                autoWaitMs_ = 0.0;
-                flushHistoryLine(curMsg());
-                return;
-            } else if (nm == "wait" && condPasses(node) && !quake_.active && !trans_.active) {
-                auto resolved = resolveArgs(node);
-                auto csIt = resolved.find("canskip");
-                const bool canSkip = (csIt == resolved.end()) || parseBool(csIt->second, true);
-                if (canSkip) {
-                    size_t probe = pc_ + 1;
-                    while (probe < script_.size() &&
-                           (script_[probe].name == "label" || script_[probe].name == "backlay"))
-                        ++probe;
-                    if (isAutoSwitchAt(probe) && condPasses(script_[probe])) {
-                        unpausedDialogue_ = false;
-                        prefixDone_ = false;
-                        ++pc_;
-                        clickWait_ = ClickWait::Page;
-                        waitGlyphMs_ = 0;
-                        autoWaitMs_ = 0.0;
-                        flushHistoryLine(curMsg());
-                        return;
+        if (macroReading_.empty() && unpausedDialogue_) {
+            const bool inMacroBody = !macroStack_.empty() && [&]() {
+                const auto it = macros_.find(macroStack_.back().name);
+                return it != macros_.end() && pc_ >= it->second.start && pc_ <= it->second.end;
+            }();
+            if (!inMacroBody) {
+                const auto& m = curMsg();
+                const bool onScreen = !curMsgBack_ && m.visible && m.dialogueFrame &&
+                                      m.opacity > 0.0 && m.textOpacity > 0.0 &&
+                                      m.x < VirtualW && m.x + m.width > 0.0 &&
+                                      m.y < VirtualH && m.y + m.height > 0.0;
+                auto isAutoSwitchAt = [&](size_t idx) -> bool {
+                    if (idx >= script_.size()) return false;
+                    const auto& nd = script_[idx];
+                    const std::string& n = nd.name;
+                    if (n == "hidemsg" || n == "er" || n == "cm" || n == "ct" ||
+                        n == "resetfg" || n == "white" || n == "black" ||
+                        n == "bg" || n == "callbattle") return true;
+                    if (n == "face" || n == "uface" || n == "ending") {
+                        const auto nopg = resolveSingleArg(nd, "nopg");
+                        return nopg && parseBool(*nopg);
+                    }
+                    return false;
+                };
+                auto condPasses = [&](const ScriptNode& nd) -> bool {
+                    auto condIt = nd.vars.find("o2_cond");
+                    return condIt == nd.vars.end() || evalJs(condIt->second.val).toBool();
+                };
+                if (!onScreen) {
+                    if (isAutoSwitchAt(pc_)) unpausedDialogue_ = false;
+                } else if (isAutoSwitchAt(pc_) && condPasses(node)) {
+                    enterClickWait(ClickWait::Page);
+                    return;
+                } else if (nm == "wait" && condPasses(node) && !quake_.active && !trans_.active) {
+                    const auto cs = resolveSingleArg(node, "canskip");
+                    const bool canSkip = clickSkip_ && (!cs || parseBool(*cs, true));
+                    if (canSkip) {
+                        size_t probe = pc_ + 1;
+                        while (probe < script_.size() &&
+                               (script_[probe].name == "label" || script_[probe].name == "backlay"))
+                            ++probe;
+                        if (isAutoSwitchAt(probe) && condPasses(script_[probe])) {
+                            prefixDone_ = false;
+                            ++pc_;
+                            enterClickWait(ClickWait::Page);
+                            return;
+                        }
                     }
                 }
             }
@@ -2166,6 +2287,7 @@ private:
                     if (kv.first == "o2_cond") continue;
                     (*newMp.obj)[kv.first] = JsVal::makeStr(kv.second);
                 }
+                if (macroStack_.size() >= MaxStackDepth) throw Fault::StackDepth;
                 macroStack_.push_back({nm, pc_, std::move(env_.mp)});
                 env_.mp = std::move(newMp);
                 pc_ = mit->second.start + 1;
@@ -2227,6 +2349,7 @@ private:
                 const auto exp = condition.vars.find("o2_exp");
                 if (condition.name == "else" ||
                     (exp != condition.vars.end() && evalJs(exp->second.val).toBool())) {
+                    if (ifStack_.size() >= MaxStackDepth) throw Fault::StackDepth;
                     ifStack_.push_back({br.end, endifLine});
                     pc_ = br.start + 1;
                     return;
@@ -2280,11 +2403,6 @@ private:
             }
             return;
         }
-        if (nm == "ruby") {
-            msgSyncedFromFore_[curMsgIdx_] = false;
-            curMsg().pendingRuby = utf8ToWide(getStr("text"));
-            return;
-        }
         if (nm == "r") {
             explicitBreak();
             return;
@@ -2292,12 +2410,8 @@ private:
         if (nm == "l" || nm == "p" || nm == "lr" || nm == "waitclick") {
             // Macro dispatch takes precedence. Ch06 and Ch08 call [lr] twice
             // each without including the battle library's [l][r] definition.
-            clickWait_ = nm == "p" ? ClickWait::Page : nm == "lr" ? ClickWait::LineBreak :
-                         nm == "waitclick" ? ClickWait::Silent : ClickWait::Line;
-            waitGlyphMs_ = 0;
-            autoWaitMs_ = 0.0;
-            unpausedDialogue_ = false;
-            flushHistoryLine(curMsg());
+            enterClickWait(nm == "p" ? ClickWait::Page : nm == "lr" ? ClickWait::LineBreak :
+                           nm == "waitclick" ? ClickWait::Silent : ClickWait::Line);
             return;
         }
         if (nm == "s") {
@@ -2308,8 +2422,10 @@ private:
         if (nm == "er") {
             msgSyncedFromFore_[curMsgIdx_] = false;
             auto& m = curMsg();
-            flushHistoryLine(m);
-            if (!curMsgBack_) autoPlayUnits_ = 0.0;
+            if (!curMsgBack_) {
+                flushHistoryLine(m);
+                autoPlayUnits_ = 0.0;
+            }
             m.clearTextAndButtons();
             m.nowFont = m.defaultFont;
             m.nowStyle = m.defaultStyle;
@@ -2348,7 +2464,6 @@ private:
             msgSyncedFromFore_[curMsgIdx_] = false;
             auto& m = curMsg();
             m.anchored = true;
-            m.textOffsetY = 0;
             m.curX = m.marginL + getNum("x", 0.0);
             m.curY = m.marginT + getNum("y", 0.0);
             return;
@@ -2367,8 +2482,8 @@ private:
             m.marginT = static_cast<int>(getNum("margint", m.marginT));
             m.marginR = static_cast<int>(getNum("marginr", m.marginR));
             m.marginB = static_cast<int>(getNum("marginb", m.marginB));
-            if (has("left")) { m.x = getNum("left", m.x); m.curX = m.marginL; }
-            if (has("top")) { m.y = getNum("top", m.y); m.curY = m.marginT; }
+            if (has("left")) m.x = getNum("left", m.x);
+            if (has("top")) m.y = getNum("top", m.y);
             m.width = static_cast<int>(getNum("width", m.width));
             m.height = static_cast<int>(getNum("height", m.height));
             m.bgColor = parseHexColor(getStr("color"), m.bgColor);
@@ -2407,12 +2522,12 @@ private:
         if (nm == "deffont" || nm == "font") {
             msgSyncedFromFore_[curMsgIdx_] = false;
             auto& f = (nm == "deffont") ? curMsg().defaultFont : curMsg().nowFont;
-            f.size = (std::max)(1, static_cast<int>(getNum("size", f.size)));
+            f.size = fontPixels(getNum("size", f.size));
             if (const auto* v = findArg("face")) f.face = utf8ToWide(*v);
             f.color = parseHexColor(getStr("color"), f.color);
             f.bold = parseBool(getStr("bold"), f.bold);
             f.italic = parseBool(getStr("italic"), f.italic);
-            f.rubySize = (std::max)(1, static_cast<int>(getNum("rubysize", f.rubySize)));
+            f.rubySize = fontPixels(getNum("rubysize", f.rubySize));
             f.rubyOffset = static_cast<int>(getNum("rubyoffset", f.rubyOffset));
             if (const auto* v = findArg("o2_shadow"); v || findArg("shadow"))
                 f.shadow = parseBool(v ? *v : getStr("shadow"));
@@ -2563,12 +2678,9 @@ private:
         }
         if (nm == "backlay") {
             const std::string layer = toLowerAscii(getStr("layer"));
-            const bool all = layer.empty();
-            if (all || layer == "base") {
+            if (layer.empty()) {
                 copyStaticLayer(baseBack_, baseFore_);
                 baseSyncedFromFore_ = true;
-            }
-            if (all) {
                 for (int i = 0; i < NumImages; ++i) {
                     copyStaticLayer(imgBack_[i], imgFore_[i]);
                     imgSyncedFromFore_[i] = true;
@@ -2579,19 +2691,17 @@ private:
                     msgBack_[i].numericRuby.clear();
                     msgSyncedFromFore_[i] = true;
                 }
-            } else {
-                const int imgIdx = parseExactImageIndex(layer);
-                if (imgIdx >= 0) {
-                    copyStaticLayer(imgBack_[imgIdx], imgFore_[imgIdx]);
-                    imgSyncedFromFore_[imgIdx] = true;
-                }
-                const int midx = parseMsgLayerIndex(layer, curMsgIdx_);
-                if (midx >= 0) {
-                    copyStaticLayer(msgBack_[midx], msgFore_[midx]);
-                    msgBack_[midx].pendingHistory.clear(); // Visual copy, not another utterance.
-                    msgBack_[midx].numericRuby.clear();
-                    msgSyncedFromFore_[midx] = true;
-                }
+            } else if (layer == "base") {
+                copyStaticLayer(baseBack_, baseFore_);
+                baseSyncedFromFore_ = true;
+            } else if (const int imgIdx = parseExactImageIndex(layer); imgIdx >= 0) {
+                copyStaticLayer(imgBack_[imgIdx], imgFore_[imgIdx]);
+                imgSyncedFromFore_[imgIdx] = true;
+            } else if (const int midx = parseMsgLayerIndex(layer, curMsgIdx_); midx >= 0) {
+                copyStaticLayer(msgBack_[midx], msgFore_[midx]);
+                msgBack_[midx].pendingHistory.clear(); // Visual copy, not another utterance.
+                msgBack_[midx].numericRuby.clear();
+                msgSyncedFromFore_[midx] = true;
             }
             return;
         }
@@ -2659,21 +2769,20 @@ private:
                 back.pendingHistory.clear();
                 back.numericRuby.clear();
             };
-            if (!trans_.singleLayer || trans_.layerName == "base") {
-                applyImageTrans(baseFore_, baseBack_, baseSyncedFromFore_);
-            }
             if (!trans_.singleLayer) {
+                applyImageTrans(baseFore_, baseBack_, baseSyncedFromFore_);
                 for (int i = 0; i < NumImages; ++i) {
                     applyImageTrans(imgFore_[i], imgBack_[i], imgSyncedFromFore_[i]);
                 }
                 for (int i = 0; i < NumMsgs; ++i) {
                     applyMsgTrans(msgFore_[i], msgBack_[i], msgSyncedFromFore_[i]);
                 }
-            } else {
-                const int imgIdx = parseExactImageIndex(trans_.layerName);
-                if (imgIdx >= 0) applyImageTrans(imgFore_[imgIdx], imgBack_[imgIdx], imgSyncedFromFore_[imgIdx]);
-                const int midx = parseMsgLayerIndex(trans_.layerName, curMsgIdx_);
-                if (midx >= 0) applyMsgTrans(msgFore_[midx], msgBack_[midx], msgSyncedFromFore_[midx]);
+            } else if (trans_.layerName == "base") {
+                applyImageTrans(baseFore_, baseBack_, baseSyncedFromFore_);
+            } else if (const int imgIdx = parseExactImageIndex(trans_.layerName); imgIdx >= 0) {
+                applyImageTrans(imgFore_[imgIdx], imgBack_[imgIdx], imgSyncedFromFore_[imgIdx]);
+            } else if (const int midx = parseMsgLayerIndex(trans_.layerName, curMsgIdx_); midx >= 0) {
+                applyMsgTrans(msgFore_[midx], msgBack_[midx], msgSyncedFromFore_[midx]);
             }
             return;
         }
@@ -2751,7 +2860,7 @@ private:
             quake_ = QuakeState{};
             quake_.active = true;
             quake_.elapsedMs = 0.0;
-            quake_.durationMs = (std::max)(1.0, getNum("time", 300.0));
+            quake_.durationMs = (std::clamp)(getNum("time", 300.0), 1.0, double(MaxQuakeMs));
             quake_.hmax = static_cast<int>(getNum("hmax", 10.0));
             quake_.vmax = static_cast<int>(getNum("vmax", 10.0));
             quake_.stopGame = false;
@@ -2785,7 +2894,7 @@ private:
                 waitActive_ = true;
                 waitElapsedMs_ = 0.0;
                 waitDurationMs_ = t;
-                waitCanSkip_ = nm == "wait" && parseBool(getStr("canskip", "true"), true);
+                waitCanSkip_ = nm == "wait" && clickSkip_ && parseBool(getStr("canskip", "true"), true);
             }
             return;
         }
@@ -2796,24 +2905,32 @@ private:
                 return;
             }
             const std::string tgt = makeTarget(args);
-            if (!tgt.empty()) jumpLabel(tgt);
+            if (!tgt.empty() && jumpLabel(tgt)) {
+                unwindIfToCurrentCall();
+            }
             return;
         }
         if (nm == "call") {
             const std::string tgt = makeTarget(args);
             const size_t retPc = pc_;
             if (jumpLabel(tgt)) {
-                callStack_.push_back(retPc);
+                if (callStack_.size() >= MaxStackDepth) throw Fault::StackDepth;
+                callStack_.push_back({retPc, ifStack_.size()});
             }
             return;
         }
         if (nm == "return") {
             const std::string tgt = makeTarget(args);
             if (!callStack_.empty()) {
-                const size_t retPc = callStack_.back();
+                const CallFrame frame = callStack_.back();
                 callStack_.pop_back();
-                if (!tgt.empty()) jumpLabel(tgt);
-                else pc_ = retPc + 1;
+                if (!tgt.empty()) {
+                    if (jumpLabel(tgt)) unwindIfToCurrentCall();
+                    else unwindIfStack(frame.ifDepth);
+                } else {
+                    unwindIfStack(frame.ifDepth);
+                    pc_ = frame.returnPc + 1;
+                }
             }
             return;
         }
@@ -2872,7 +2989,7 @@ private:
         }
         if (nm == "ws" || nm == "wf" || nm == "wb" || nm == "wl") {
             waitSeBuf_ = static_cast<int>(getNum("buf", 0.0));
-            audioWaitCanSkip_ = parseBool(getStr("canskip"));
+            audioWaitCanSkip_ = clickSkip_ && parseBool(getStr("canskip"));
             audioWait_ = nm == "ws" ? AudioWait::Se : nm == "wl" ? AudioWait::Bgm :
                          nm == "wf" ? AudioWait::SeFade : AudioWait::BgmFade;
             if (!audioPending()) audioWait_ = AudioWait::None;
@@ -2900,9 +3017,17 @@ private:
     }
 
     void setImageSync(const ImageLayerState* st, bool val) {
-        if (st == &baseFore_ || st == &baseBack_) { baseSyncedFromFore_ = val; return; }
-        for (int i = 0; i < NumImages; ++i) {
-            if (st == &imgFore_[i] || st == &imgBack_[i]) { imgSyncedFromFore_[i] = val; return; }
+        if (st == &baseFore_ || st == &baseBack_) {
+            baseSyncedFromFore_ = val;
+            return;
+        }
+        constexpr std::less<const ImageLayerState*> lt{};
+        if (!lt(st, imgFore_.data()) && lt(st, imgFore_.data() + NumImages)) {
+            imgSyncedFromFore_[static_cast<size_t>(st - imgFore_.data())] = val;
+            return;
+        }
+        if (!lt(st, imgBack_.data()) && lt(st, imgBack_.data() + NumImages)) {
+            imgSyncedFromFore_[static_cast<size_t>(st - imgBack_.data())] = val;
         }
     }
 
@@ -2963,7 +3088,7 @@ private:
         return w;
     }
 
-    void appendTextCells(const std::wstring& w, const FontState& font, std::wstring& pendingRuby,
+    void appendTextCells(const std::wstring& w, const FontState& font,
                          std::deque<TextCell>& cells) const {
         auto addCell = [&](std::wstring ch, std::wstring ruby) {
             if (ch.empty()) return;
@@ -2993,10 +3118,7 @@ private:
             }
             const size_t end = nextCharacter(w, i);
             if (w[i] == L'\n') addCell(L"\n", L"");
-            else if (w[i] != L'\r') {
-                addCell(w.substr(i, end - i), std::move(pendingRuby));
-                pendingRuby.clear();
-            }
+            else if (w[i] != L'\r') addCell(w.substr(i, end - i), L"");
             i = end;
         }
     }
@@ -3033,7 +3155,7 @@ private:
     void queueDisplayText(const std::string& utf8Text, bool single = false) {
         msgSyncedFromFore_[curMsgIdx_] = false;
         auto& m = curMsg();
-        appendTextCells(utf8ToWide(utf8Text), m.nowFont, m.pendingRuby, typingQueue_);
+        appendTextCells(utf8ToWide(utf8Text), m.nowFont, typingQueue_);
         if (typingQueue_.empty()) return;
 #ifdef HEROINE12_VM_AUDIT
         if (onTextLayout) onTextLayout(m, false);
@@ -3042,26 +3164,32 @@ private:
         // Wrap the entire utterance before revealing its first cell. This also
         // resolves kinsoku across fragments without moving already painted text.
         const size_t revealCount = typingQueue_.size();
-        if (!single && !m.anchored && m.nowStyle.autoReturn) {
-            std::wstring pending;
-            appendTextCells(utf8ToWide(speechContinuation()), m.nowFont, pending, typingQueue_);
-        }
+        if (!single && !m.anchored && m.nowStyle.autoReturn)
+            appendTextCells(utf8ToWide(speechContinuation()), m.nowFont, typingQueue_);
         const double width = (std::min)(double(m.width), VirtualW - m.x) - m.marginL - m.marginR;
         const double used = m.curX - m.marginL;
-        // Fit the whole Japanese or English utterance, including later gesture cuts,
+        // Fit the whole utterance, including later gesture cuts,
         // before revealing it. Preserve script line advances and existing ink.
-        const bool fit = ((japanese_ && m.dialogueFrame) || (english_ && m.frameImage)) &&
+        // The same 596 px art is also used for narration without dialogueFrame.
+        // Battle messages use a transparent layer over a separate 800x184
+        // window. The layer can inherit either a 154 or a 600 px height.
+        const bool battle = (western_ || korean_) && !m.frameImage && m.y == 416 && m.width == 800;
+        const bool fit = (battle || ((japanese_ || korean_) && m.dialogueFrame) ||
+                          ((western_ || korean_) && m.frameImage)) &&
                          !single && !m.anchored && m.nowStyle.autoReturn;
-        const double available = width - (fit ? (english_ ? 20.0 : 16.0) : 0.0);
+        // The HF wait GIF is 26 px wide. Malgun Gothic's proportional runs can
+        // fill the last few pixels that a fullwidth Japanese row leaves unused.
+        const double inset = battle ? 16.0 : korean_ ? 26.0 : western_ ? 20.0 : 16.0;
+        const double available = width - (fit ? inset : 0.0);
         auto rows = wrapRows(typingQueue_, available, used, m.nowStyle.pitch, !single && m.nowStyle.autoReturn);
         if (fit) {
             auto f = m.nowFont;
             auto visibleRows = [&] {
                 return !rows.empty() && rows.back().begin == rows.back().end ? rows.size() - 1 : rows.size();
             };
-            if (english_) {
+            if (western_ || korean_) {
                 auto applySize = [&](int sz) {
-                    f.size = sz;
+                    f.size = fontPixels(sz);
                     for (auto& cell : typingQueue_) {
                         if (cell.ch == L"\n") continue;
                         cell.fittedSize = f.size;
@@ -3073,23 +3201,40 @@ private:
                 if (!m.segments.empty() && f.size > m.segments.back().font.size) {
                     applySize(m.segments.back().font.size);
                 }
-                auto fitsHeight = [&](int sz, int lh, int ls) {
+                auto fitsFrame = [&](int sz, int lh, int ls) {
+                    // A long indivisible word can exceed a row without adding a line.
+                    for (const auto& row : rows)
+                        if (row.width > available && row.end > row.begin && typingQueue_[row.end - 1].ch != L" ")
+                            return false;
                     const size_t visRows = visibleRows();
                     const int step = (std::max)(lh, m.nowStyle.lineSize) + ls;
+                    if (battle)
+                        return m.curY + static_cast<double>(visRows) * step <= VirtualH - m.y - m.marginB;
                     const double lastBaseline = m.curY +
                         (visRows == 0 ? 0.0 : static_cast<double>(visRows - 1) * step) + ls + sz;
                     return m.curY + static_cast<double>(visRows) * step <= m.height + 0.01 &&
                            lastBaseline <= m.height - 5.0;
                 };
+                // A battle macro can append two more rows beyond the lookahead
+                // boundary. Preserve each authored line on the full-width panel
+                // whenever it fits at 15 px or larger. Longer paragraphs use
+                // the normal three-row budget at the largest fitting size.
+                if (battle && m.x == 0) {
+                    size_t authored = 1;
+                    for (const auto& cell : typingQueue_) if (cell.ch == L"\n") ++authored;
+                    const int initial = f.size;
+                    while (f.size > 15 && rows.size() > authored) applySize(f.size - 1);
+                    if (rows.size() > authored && f.size < initial) applySize(initial);
+                }
                 int lh = m.activeLineHeight();
                 int ls = m.activeLineSpacing();
                 // First shrink font size so 1..3-line boxes avoid wrapping onto a 4th line.
-                while (f.size > 20 && !fitsHeight(f.size, lh, ls)) {
+                while (f.size > 20 && !fitsFrame(f.size, lh, ls)) {
                     applySize(f.size - 1);
                 }
                 // If 4+ rows are still needed on a fresh frame, smoothly compact font size
                 // and line spacing so every translated word fits inside the 596x154 frame.
-                if (m.segments.empty() && !fitsHeight(f.size, lh, ls)) {
+                if (!battle && m.segments.empty() && !fitsFrame(f.size, lh, ls)) {
                     size_t explicitRows = 1;
                     for (const auto& cell : typingQueue_) {
                         if (cell.ch == L"\n") ++explicitRows;
@@ -3097,7 +3242,7 @@ private:
                     applySize((std::min)(m.nowFont.size, 22));
                     lh = (std::max)(f.size, m.nowStyle.lineSize);
                     ls = (std::min)(m.nowStyle.lineSpacing, 12);
-                    while ((f.size > 15 || ls > 8) && !fitsHeight(f.size, lh, ls)) {
+                    while ((f.size > 15 || ls > 8) && !fitsFrame(f.size, lh, ls)) {
                         if (f.size > 15 && (rows.size() > explicitRows || ls <= 8)) {
                             applySize(f.size - 1);
                             lh = (std::max)(f.size, m.nowStyle.lineSize);
@@ -3108,12 +3253,14 @@ private:
                     m.fittedLineHeight = lh;
                     m.fittedLineSpacing = ls;
                 } else {
-                    while (f.size > 15 && !fitsHeight(f.size, lh, ls)) {
+                    while (f.size > 15 && !fitsFrame(f.size, lh, ls)) {
                         applySize(f.size - 1);
                     }
                 }
             } else {
-                if (!m.segments.empty()) f.size = (std::min)(f.size, m.segments.back().font.size + 1);
+                if (!m.segments.empty()) {
+                    f.size = fontPixels((std::min)(f.size, fontPixels(m.segments.back().font.size) + 1));
+                }
                 const auto step = m.lineHeight() + m.nowStyle.lineSpacing;
                 while (f.size > 15 && ((!m.segments.empty() && f.size > m.segments.back().font.size) ||
                         m.curY + static_cast<double>(visibleRows()) * step > m.height + 0.01)) {
@@ -3429,6 +3576,8 @@ private:
     bool loaded_ = false;
     int chapterId_ = 0;
     bool finished_ = false;
+    Fault fault_ = Fault::None;
+    unsigned exhausted_ = 0;
     size_t pc_ = 0;
     bool sStop_ = false;
     ClickWait clickWait_ = ClickWait::None;
@@ -3465,7 +3614,7 @@ private:
     std::string macroReading_;
     std::unordered_map<std::string, MacroDef> macros_;
     std::vector<MacroFrame> macroStack_;
-    std::vector<size_t> callStack_;
+    std::vector<CallFrame> callStack_;
     std::vector<IfFrame> ifStack_;
     JsEnv env_;
 
@@ -3499,7 +3648,8 @@ private:
     double activeYokokuElapsedMs_ = 0.0;
 
     bool japanese_ = false;
-    bool english_ = false;
+    bool western_ = false;
+    bool korean_ = false;
     ImageDimsProvider prov_{};
     AudioMixer* audio_ = nullptr;
     std::filesystem::path soundDir_;

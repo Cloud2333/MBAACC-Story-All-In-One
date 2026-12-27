@@ -1,4 +1,4 @@
-"""Assemble the signed trilingual stages. Never install into the Steam directory."""
+"""Assemble the signed five-language stages. Never install into the Steam directory."""
 from __future__ import annotations
 
 import argparse
@@ -14,43 +14,73 @@ import sys
 
 sys.dont_write_bytecode = True
 from arcade_stages import VARIANT_BGM_ALIASES, VARIANT_STAGES
-from catalog import (ActivePointer, Catalog, FileRecord, LAYERS, LOCALES, MODES, RouteEntry, STOCK_FILES,
-                     _parse, _plain, _verify_tree, atomic_write, canonical, file_hash, normalize_path,
-                     publish_validated_catalog, require, resolve, verify_release)
+from asset_io import default_game_dir
+from catalog import (ActivePointer, Catalog, FileRecord, LAYERS, LOCAL_ENCODINGS, LOCALES, MODES, RouteEntry, STOCK_FILES,
+                     _parse, _plain, atomic_write, canonical, file_hash, normalize_path,
+                     publish_validated_catalog, require, resolve, verify_release, verify_release_tree,
+                     verify_revision)
 
 ROOT = Path(__file__).resolve().parents[2]
-GAME = Path(r"G:\SteamLibrary\steamapps\common\MELTY BLOOD Actress Again Current Code")
+sys.path.insert(0, str(ROOT / "tools/builders"))
+from prepare_css_bgm import BGM_ENTRIES, BGM_SECTIONS, make_css_bgms
+
+GAME = default_game_dir()
 WORK = ROOT / ".build/work"
 STAGE = ROOT / ".build/stage/v2_release"
 BASELINE = STAGE.parent / "v2_zh_baseline"
 GENERATED = ROOT / ".build/generated"
 # SHA-256 of canonical Appendix C stock_hashes, independent of the selected manifest.
 STOCK_PIN = "c0dda5ceabbf165b697b5d50be3c2e6601672c7e3f92008da4e72a7aa22cb542"
-BASELINE_REV = "d399c5c43919e02187a9"
-FONT_SET = "28a1dd8be4d32e99a0be"
+BASELINE_REV = "cc4e98fb7bc9ce4c502b"
+FONT_SET_ZH = "28a1dd8be4d32e99a0be"
+FONT_SET_KOR = "44309677e7854adbc718"
+FONT_SET_RUS = "1fd1095f6b27fd982c59"
+FONT_SET = FONT_SET_ZH  # Imported by the frozen Chinese script compiler.
+FONT_SETS = {"bitmap-zh": FONT_SET_ZH, "bitmap-kor": FONT_SET_KOR, "bitmap-rus": FONT_SET_RUS}
+UI_CODECS = {"jpn": "cp932", "eng": "cp932", "zh": "cp936", "kor": "cp949", "rus": "cp1251"}
+MENU_COUNT = 354
+NEW_LANGS = ("kor", "rus")
 FONTEX00_SHA256 = "0e05410e2d945db4fd93506289fe0acc25cd638b0bcc37892fa7efe2f5b1c819"
+FONT_DDS = {
+    "zh": ("grp/fontex00.dds", FONTEX00_SHA256),
+    "kor": ("grp/fontex00.dds", "031b4f28c91892b93ad6b9298600ea0492a9ab080e213f39ceeae4b2a5cee0a3"),
+    "rus": ("grp/fontex00_eng.dds", "652e8d33d8083f88c84a35924f58c7ef8d156f19edd651e8e4dec577e3c58b46"),
+}
+SURVIVAL00_SHA256 = "d82cfa4fbac4e37c4de453b0ee77154763074e138079a8ae69384b73cb34ea58"
 EN_BASE_WIN_SET_SHA256 = "1b00aff8fb966d109700b268dae1be194e59c2a39cf7867a3e98df7d22dc579c"
-ARCHIVED_WIN_SET_SHA256 = "1b00aff8fb966d109700b268dae1be194e59c2a39cf7867a3e98df7d22dc579c"
 # Standalone proof for the approved master when the matching build inputs
-# are absent. Bind every record and route to the exact set of six stage pins.
-STANDALONE_SHA256 = "320799823530302aacddbbb0c19c9993977971065ec64d911403be40e158f8c9"
+# are absent. Bind every record and route to the exact set of stage pins.
+STANDALONE_SHA256 = "b4690f10438597ade2c4aee815cb8d27228660f64397293118942988fa40d901"
 FONTS = ("font.fnt", "fontl.fnt", "fonts.fnt")
+FONT_BANKS = {"zh": FONTS, "kor": FONTS, "rus": ("fontl_eng.fnt",)}
 FIGHTS = ("base", "mbac", "react", "boss_rush", "vs", "vn")
 STAGES = ("base", "mbac", "react", "boss_rush", "vs")
 ARCADES = ("base", "mbac", "react", "boss_rush")
-# Approved Sakurako Megabayashi + 石杖火铊 ZH art + refactored code/loops + Wiki audit receipts.
-HEROINE12_MANIFEST = "82fc76fd3a02427eb3a939404f1bab721f522181ee4b4f9e88127c32859d3006"
+# Approved Megabayashi Sakurako + 石杖火铊 ZH art + Round 3 cross-audit & visual fixes.
+HEROINE12_MANIFEST = "663fadc2b13b0e7fcc5b8ea1cfde88d9e6345dd388c64a255adaa590912906cf"
 SAKURA = {
-    "064136ce7044f39324904da11dda1176": "4d5d55e9e34f870572596336a3db40e8f2c760d54775fff62f00a99e1ee24048",
-    "fc23a9fc71dc85bdf9ccfad0bf755f48": "db8b3d80758336639ddfa2c1ac3628fd8fcb64f32200ad9ba392fde5a72e9c84",
+    "064136ce7044f39324904da11dda1176": "6096d9b0263390b8f8e7953fe8fe5f37edaedfb87761370d4656d7e46cd1395d",
+    "fc23a9fc71dc85bdf9ccfad0bf755f48": "df40c14c41203259945f817cebc9a8f410ca9cbac7ed0114d4e6c00bba04894a",
 }
-BASE_UI_MANIFEST = "e2b018dc09a267012b1abef1627f536fa77e05b083316764dce63c0a9bf986d1"
-VN_MANIFEST = "d76348f735f2d09a679d1bede08f15f3b1857ac70cfd35b6ab6f19442e823a3f"
-LEGACY_ARCADES_MANIFEST = "12a98f1b2e4c53c05a7da2f530cd2b209a1248aae7d3216541c5cde091f3e5eb"
-DRAMA_MANIFEST = "44448a1492a386bf4f635b439076c646b55c072d3eb90d70604b93bbcddfbf48"
-BOSS_RUSH_MANIFEST = "25a370c5154a141d0e55898a13f3ff2f519e9b7cf4039d9fb98d61a4d6dff7e7"
+BASE_UI_MANIFEST = "ee6bb705e7089420a6b4c30cceb730723512f5277891575da2b9a39c0af2b936"
+EBOSS_MANIFEST = "04b4fe79a9f9df013d98db836b5d7bca9b4d3368294d4ab04abc0f87dfc64186"
+PREBATTLE_MANIFEST = "9d14e03c08d1f93e7c1f60ebde7df189f5d34a2d4f36ce09b8b9ab7c56c3a250"
+PREBATTLE_VN_OGG = "common/vn/battle/se/battle_se/vn_gakiha95.ogg"
+TAG_LEAVES = ("hisui_0.ha6", "hisui_1.ha6", "p_arc.ha6", "p_ciel.ha6", "ries.ha6", "roa.ha6",
+              "ryougi.ha6", "s_akiha.ha6", "g_akiha.ha6", "g_chaos.ha6", "hermes.ha6")
+CSS_MODES = ("base", "vs")
+# The approved v1 table already includes the dialogue, ending and variant-stage cues.
+BGM_PREFIX_SHA256 = "49d38f774ca7d8387cd76dccb64117dbda4438f99defc8e38b83f9ab0b4e60df"
+VN_MANIFEST = "88ea66ccb3ecfa40d69fa3d4c4a32f368a91de1e0c58a835d2ceaabbcb053597"
+LEGACY_ARCADES_MANIFEST = "47976b259d77f366aec24a12f3849521c40a7c763df04d5474d78b8441675c06"
+DRAMA_MANIFEST = "41dd5536918498dab9c7875eabc353af0dec24cf83013648f3d6486e07c6cebf"
+BOSS_RUSH_MANIFEST = "2837db5d867205132786a3ff54e40188792724e6f3125688635a97d077c0524b"
 STAGE_PINS = {
     "base_ui": BASE_UI_MANIFEST,
+    "base_fonts_ui": "d57a612ab826478852417ac24e682aafcd1a65ac4041f9c51f63c6b60751993c",
+    "apm_vs_eboss_legacy": "12fdf12861881a595ffe5b114890ca7ac60e6f47862256324a3cbcb2b70dfcda",
+    "eboss_v2": EBOSS_MANIFEST,
+    "prebattle_v2": PREBATTLE_MANIFEST,
     "vn_v2": VN_MANIFEST,
     "legacy_arcades_v2": LEGACY_ARCADES_MANIFEST,
     "boss_rush": BOSS_RUSH_MANIFEST,
@@ -58,16 +88,26 @@ STAGE_PINS = {
     "heroine12_v2": HEROINE12_MANIFEST,
 }
 INPUTS = {
-    "base_ui": (9, {"base"}),
-    "vn_v2": (457, {"vn"}),
-    "legacy_arcades_v2": (1098, {"mbac", "react", "vs"}),
-    "boss_rush": (498, {"boss_rush"}),
-    "drama_v2": (241, {"drama"}),
-    "heroine12_v2": (936, {"heroine12"}),
+    "base_ui": (25, {"base"}),
+    "eboss_v2": (203, {"base"}),
+    "prebattle_v2": (30, {"base"}),
+    "vn_v2": (565, {"vn"}),
+    "legacy_arcades_v2": (2326, {"base", "mbac", "react", "vs"}),
+    "boss_rush": (626, {"boss_rush"}),
+    "drama_v2": (315, {"drama"}),
+    "heroine12_v2": (1244, {"heroine12"}),
 }
 NON_RUNTIME = {"review_credits_ui.png", "review_eng_extra_art.png", "review_jpn_extra_art.png",
                "art_audit.json", "boss_rush_menu.json", "review_nameplates.png",
                "common/boss_rush/audio-audit.json"}
+
+
+def signed_stage_titles():
+    """Shared companions that supersede v1 files under the same native key."""
+    from prepare_stage_titles import ROUNDCALL_TITLES, TITLES
+    return ({f"grp/nextstage_aa/bg_name/map_bg01{i:02}.dds" for i in VARIANT_STAGES}
+            | {f"grp/nextstage_aa/bg_name/map_bg02{i:02}.png" for i in TITLES}
+            | {f"grp/roundcall_aa/round/rd_stage/rd_st{i:02}.bmp" for i in ROUNDCALL_TITLES})
 
 
 def read(path):
@@ -86,7 +126,22 @@ def checked(path, expected):
 
 
 def slot(lang):
-    return "eng" if lang == "eng" else "jpn"
+    return "eng" if lang in ("eng", "rus") else "jpn"
+
+
+def stage_manifest(name):
+    if name in ("base_fonts_ui", "apm_vs_eboss_legacy"):
+        return WORK / "i18n_5lang_art" / name / "manifest.json"
+    root = WORK / "wave_1c2" if name in ("vn_v2", "drama_v2", "heroine12_v2") else WORK
+    return root / name / (name + "_manifest.json")
+
+
+def ui_encoding(lang):
+    return LOCAL_ENCODINGS[lang][1] if lang in LOCAL_ENCODINGS else "cp932"
+
+
+def script_encoding(lang):
+    return LOCAL_ENCODINGS[lang][0] if lang in LOCAL_ENCODINGS else "bitmap-stock"
 
 
 def active_win_names(pack):
@@ -101,17 +156,6 @@ def system_keys(lang):
     return [f"information/{slot(lang)}/{name}.ini" for name in ("optioninfo", "system_info")]
 
 
-def atlas(png, size):
-    """One uncompressed BGRA8 DDS page. Verify every RGBA byte on readback."""
-    from PIL import Image
-    image = Image.open(BytesIO(png)).convert("RGBA")
-    require(list(image.size) == size, "Wrong atlas dimensions")
-    out = BytesIO()
-    image.save(out, format="DDS")
-    require(Image.open(out).convert("RGBA").tobytes() == image.tobytes(), "DDS pixel mismatch")
-    return out.getvalue()
-
-
 def art_key(lang, key):
     folder, name = key.rsplit("/", 1)
     if folder == "grp/bgselect":
@@ -123,10 +167,92 @@ def art_key(lang, key):
 
 
 def info_keys(data, lang):
-    raw = data.decode("cp936" if lang == "zh" else "cp932")
+    raw = data.decode(UI_CODECS[lang])
     keys = re.findall(r"(?m)^[ \t]*([A-Za-z0-9_]+)[ \t]*=", raw.split("[Information]", 1)[1])
-    require(len(keys) == len(set(keys)) == 47, f"Menu keys: {lang}")
+    require(len(keys) == len(set(keys)) == 83 and "TEAM_MARKERS_ALWAYS" in keys, f"Menu keys: {lang}")
     return set(keys)
+
+
+def check_menu_rows(rows, lang):
+    require([row["id"] for row in rows] == list(range(MENU_COUNT))
+            and rows[138]["key"] == "SIMPLIFIED_CHINESE" and rows[351]["key"] == "TEAM_MARKERS_ALWAYS"
+            and rows[352]["key"] == "KOREAN" and rows[353]["key"] == "RUSSIAN",
+            f"Menu ID assignment: {lang}")
+    for i, label in ((138, "简体中文"), (352, "한국어"), (353, "Русский")):
+        require(rows[i]["label"] == label and rows[i]["sprite"] and len(rows[i]["placement"]) == 7,
+                f"Language option {i}: {lang}")
+
+
+def validate_menu_tables():
+    folder = WORK / "base_ui"
+    manifest = json.loads(checked(folder / "base_ui_manifest.json", BASE_UI_MANIFEST))
+    header = checked(folder / "trilang_tables.inc", manifest["header_sha256"])
+    require(set(manifest["locales"]) == set(LOCALES) and b"unsigned count = 354;" in header
+            and b"SIMPLIFIED_CHINESEId = 138;" in header and b"TEAM_MARKERS_ALWAYSId = 351;" in header
+            and b"KOREANId = 352;" in header and b"RUSSIANId = 353;" in header,
+            "Stale five-language menu IDs")
+    for lang in LOCALES:
+        spec = manifest["locales"][lang]
+        require(spec["keys"] == 83, f"Wrong menu key count: {lang}")
+        name = f"menu_atlas_{lang}.json"
+        data = checked(folder / lang / "base" / name, spec["files"][name])
+        page = json.loads(data)
+        require(page["locale"] == lang and page["size"] == spec["size"], f"Wrong menu page: {lang}")
+        check_menu_rows(page["rows"], lang)
+    return manifest["locales"]
+
+
+def localized_ini_files(info, graphics, lang, menu):
+    """Keep the stock controls, including four CP932 SA markers embedded in localized UI."""
+    from trilang_base_ui import SPEC, STOCK_HINTS, checked_bytes, information_bytes, localized_information
+
+    native = slot(lang)
+    localized_information(info, lang, native, read(SPEC))
+    for name, text in menu["information_inis"].items():
+        if name in STOCK_HINTS:  # base_ui publishes the two signed tables for every language.
+            continue
+        host = f"information/{native}/{name}"
+        stock = info.read(host).decode("cp932")
+        yield [host], information_bytes(text, stock, lang, name), "0004.p"
+
+    host = "grp/training/training.ini"
+    keys = re.findall(rb"(?m)^[ \t]*(\w+)[ \t]*=", graphics.read(host))
+    panel = menu["training_panel"]
+    require(len(keys) == len(panel) == 108 and {k.decode() for k in keys} == panel.keys(),
+            f"Training keys: {lang}")
+    lines = [k + b" = " + checked_bytes(panel[k.decode()], lang, k) for k in keys]
+    yield [host], b"\r\n".join([b"[string]", b"", *lines, b""]), "0003.p"
+
+
+def localized_move_lists(graphics, codec, names):
+    """Use JP as the translation key and preserve each native list's commands and flags."""
+    import extra_text
+    import story
+
+    files, moves = extra_text.source_files(graphics)
+    require(moves and len(files) == 94 and len(names) == 547, "Command list inventory")
+    seen = set()
+    for jp, source in files.items():
+        host = jp.replace("/jpn/", f"/{slot(codec.lang)}/")
+        raw = source if host == jp else graphics.read(host)
+        original = [v for *_, v, _ in extra_text.pieces({jp: source}, True)]
+        fields = extra_text.pieces({host: raw}, True)
+        spans = []
+        for name, (_, start, end, _, _) in zip(original, fields, strict=True):
+            text = codec.normalize(names[name])
+            value = codec.encode(text)
+            require(0 < len(value) <= 254 and codec.decode(value) == text, (host, name))
+            spans.append((start, end, value))
+            seen.add(name)
+        yield host, story.replace_spans(raw, spans)
+    require(seen == names.keys(), f"Incomplete move translations: {codec.lang}")
+
+
+def css_bgm_table(raw):
+    """Append once, preserving every byte of the merged Steam and extra cue table."""
+    prefix = raw.removesuffix(BGM_SECTIONS)
+    require(sha256(prefix).hexdigest() == BGM_PREFIX_SHA256, "Changed pre-CSS bgm.txt")
+    return prefix + BGM_SECTIONS
 
 
 def open_pac(path: Path, packs=None):
@@ -139,30 +265,15 @@ def open_pac(path: Path, packs=None):
     return FilePac(key)
 
 
-def verify_release_tree(stage_root: Path, verified_stock) -> Catalog:
-    """Verify active.json, manifest.json, and every staged file against pre-verified stock hashes."""
-    root = Path(stage_root)
-    _plain(root)
-    _plain(root / "active.json")
-    active = ActivePointer.from_dict(_parse((root / "active.json").read_bytes()))
-    path = root / active.manifest
-    for component in (root / "releases", path.parent, path):
-        _plain(component)
-    raw = path.read_bytes()
-    require(sha256(raw).hexdigest() == active.manifest_sha256, "manifest SHA-256 mismatch")
-    catalog = Catalog.from_dict(_parse(raw))
-    require(catalog.rev == active.rev, "active revision mismatch")
-    _verify_tree(path.parent, raw, catalog)
-    require(dict(catalog.stock_hashes) == dict(verified_stock), "stock SHA-256 mismatch")
-    return catalog
-
-
 def prune_old_revs(stage_root: Path, active_rev: str, game: Path = GAME) -> list[str]:
     """Remove superseded 20-hex revision directories in stage_root/releases, preserving active_rev."""
     root = Path(stage_root).resolve()
     require(not root.is_relative_to(Path(game).resolve()), "Refusing to prune inside Steam")
     _plain(root)
-    active = ActivePointer.from_dict(read(root / "active.json"))
+    pointer = root / "active.json"
+    _plain(pointer)
+    active_bytes = pointer.read_bytes()
+    active = ActivePointer.from_dict(_parse(active_bytes))
     require(active.rev == active_rev, "Active revision mismatch before pruning")
     releases = root / "releases"
     _plain(releases)
@@ -170,10 +281,14 @@ def prune_old_revs(stage_root: Path, active_rev: str, game: Path = GAME) -> list
     for child in sorted(releases.iterdir()):
         if child.name == active_rev or not re.fullmatch(r"[0-9a-f]{20}", child.name):
             continue
-        _plain(child)
-        if child.is_dir():
-            shutil.rmtree(child)
-            removed.append(child.name)
+        try:
+            verify_revision(child)
+        except (OSError, ValueError, RecursionError) as exc:
+            print(f"Skipping unverified release {child}: {exc}", file=sys.stderr)
+            continue
+        require(pointer.read_bytes() == active_bytes, "Active revision changed during pruning")
+        shutil.rmtree(child)
+        removed.append(child.name)
     return removed
 
 
@@ -208,7 +323,7 @@ class Assembler:
         scopes = set(consumers or (mode,)) | {m for m, _ in pairs}
         record = FileRecord.from_bytes(
             data, id=rel, rel_path=rel, mode=mode, lang=lang, encoding=encoding,
-            font_set_id=FONT_SET if encoding == "bitmap-zh" else "",
+            font_set_id=FONT_SETS.get(encoding, ""),
             container=container, original_entry=entry, allowed_modes=tuple(m for m in MODES if m in scopes))
         record.validate()
         self.payloads[rel] = record, data if self.retain_payloads else None
@@ -238,8 +353,8 @@ class Assembler:
             self.p0[key] = dict(sha256=f.sha256, rel_path=rel, decision="preserved")
             self.origins[key] = dict(container=f.container, entry=f.original_entry)
             # Recompiled, consolidated help and updated extra stage titles take precedence.
-            if key == "information/jpn/gamemenuinfo.ini" or key in {
-                    "grp/nextstage_aa/bg_name/map_bg0055.dds", "grp/nextstage_aa/bg_name/map_bg0058.dds"}:
+            if key in {"information/jpn/gamemenuinfo.ini", system_keys("zh")[0],
+                       "grp/nextstage_aa/bg_name/map_bg0055.dds", "grp/nextstage_aa/bg_name/map_bg0058.dds"}:
                 self.p0[key]["decision"] = "superseded"
                 continue
             scopes = ("base",) if key.startswith("story/battle/") else (
@@ -250,30 +365,114 @@ class Assembler:
             if key in zh_updates and zh_updates[key] != data:
                 data = zh_updates[key]
                 self.p0[key]["decision"] = "updated"
-            aliases = system_keys("zh") if key == system_keys("zh")[0] else [key]
-            self.add(rel, data, aliases, consumers=scopes, encoding=f.encoding, **self.origins[key])
-        # The Steam host asks for OptionInfo. system_info is a v2 alias for that
-        # exact table, not a fourth menu layer or a second translated copy.
-        info = self._pac(self.game / "0004.p")
-        for lang in ("jpn", "eng"):
-            native, alias = system_keys(lang)
-            raw = info.read(native)
-            self.add(f"{lang}/base/information/system_info.ini", raw, [native, alias],
-                     consumers=MODES, encoding="cp932", container="0004.p", entry=native)
+            self.add(rel, data, [key], consumers=scopes, encoding=f.encoding, **self.origins[key])
+        survival00 = checked(ROOT / "source/content/common/base/survival00.dds", SURVIVAL00_SHA256)
+        self.add("common/base/grp/win_aa/survival00.dds", survival00,
+                 ["grp/win_aa/survival00.dds"], consumers=("base",))
+        # Authentic PS2 Actress Again blue CSS background assets, strictly isolated to AA Boss Rush.
+        boss_css_dir = ROOT / "source/content/common/boss_rush/grp/c_sel_aa"
+        boss_css_pins = {
+            "csel_bg00.png": "0c58907c6948a1fd77dca406eae14a1013226abe7fdaf7537c7d89c3d82d3cc2",
+            "csel_bg01.png": "2ffee164e9bffc3d6d32026f39383e1a1acecd4c8375d7008d1c655779027104",
+            "csel_chain00.png": "e6bfb1b9e159a470fab9b508fb251965fec555da153ccc1fdc1f5aae161af69f",
+            "csel_chain01.png": "739674acca1e40332258ed6b31fad8101df5d62642abe962b0fd6b2d1cec418c",
+            "csel_disk00.png": "786d6c5cebc25d7844e670b7aac4f33985cd6bccdaf91478e82ac0e5a600a42d",
+            "csel_disk01.png": "7f58a3f37235430045692057b6635b49939b50fb35109cec141839b24329cbd1",
+            "csel_ef00.png": "28d1a9ee006339e12a985513221bf2023a633f9f706caf80415f8beb6c2cb57c",
+            "csel_eg00.png": "7eed87b20d137563e8fa715d5e8e8559097db8c3d02fe280c54ed81e4ce246b7",
+        }
+        for leaf, expected in sorted(boss_css_pins.items()):
+            raw = checked(boss_css_dir / leaf, expected)
+            self.add(f"common/boss_rush/grp/c_sel_aa/{leaf}", raw,
+                     [f"grp/c_sel_aa/{leaf}"], consumers=("boss_rush",), encoding="binary")
+
+    def localized_base(self):
+        from trilang_legacy_arcades import BitmapText, localized_art
+
+        path = stage_manifest("base_fonts_ui")
+        manifest = json.loads(checked(path, STAGE_PINS["base_fonts_ui"]))
+        files = manifest["files"]
+        require(len(files) == 524, "Core font and UI inventory")
+        excluded = []
+        for key, meta in files.items():
+            data = checked(path.parent / key, meta["sha256"])
+            require(len(data) == meta["bytes"], key)
+            # base_ui owns the final atlas. Keep the stock Roman companion
+            # under the primary CSS name, as specified by the art manifest.
+            if meta["category"] in ("atlas", "placements", "encoding", "review", "select_names_alt"):
+                excluded.append(key)
+                continue
+            lang, mode, host = key.split("/", 2)
+            require(lang in NEW_LANGS and mode == "base", key)
+            if lang == "kor" and host in ("grp/nextstage_aa/bg_name/map_bg0055.dds",
+                                            "grp/nextstage_aa/bg_name/map_bg0058.dds"):
+                # The signed MBAC stage plates already own these two routes.
+                require(host in self.routes["base"][lang], key)
+                excluded.append(key)
+                continue
+            scopes = (ARCADES if host.startswith("story/st_name/") else
+                      STAGES if host.startswith(("grp/bgselect/", "grp/nextstage_aa/")) else
+                      FIGHTS if host.startswith("grp/command/") else MODES)
+            rel = key.replace(f"/{slot(lang)}/", "/")
+            encoding = script_encoding(lang) if host.endswith(".fnt") else "binary"
+            self.add(rel, data, [host], consumers=scopes, encoding=encoding)
+        self.receipts["base_fonts_ui"] = dict(manifest_sha256=STAGE_PINS["base_fonts_ui"],
+                                              verified=len(files), excluded=sorted(excluded),
+                                              runtime=len(files)-len(excluded))
+
+        info, graphics = self._pac(self.game / "0004.p"), self._pac(self.game / "0003.p")
+        for lang in NEW_LANGS:
+            def source(name):
+                key = f"source/content/{lang}/base/{name}.json"
+                return json.loads(checked(ROOT / key, manifest["inputs"][key]))
+
+            for keys, raw, pack in localized_ini_files(info, graphics, lang, source("menu")):
+                local = keys[-1].replace(f"/{slot(lang)}/", "/")
+                self.add(f"{lang}/base/{local}", raw, keys, consumers=MODES, encoding=ui_encoding(lang),
+                         container=pack, entry=keys[0])
+            codec = BitmapText(lang, {})
+            for host, raw in localized_move_lists(graphics, codec, source("moves")["com_moves"]):
+                local = host.replace(f"/{slot(lang)}/", "/")
+                self.add(f"{lang}/base/{local}", raw, [host], consumers=FIGHTS,
+                         encoding=script_encoding(lang), container="0003.p", entry=host)
+
+        # The remaining 164 art records belong to the private or arcade manifests.
+        name = "apm_vs_eboss_legacy"
+        cards = json.loads(checked(stage_manifest(name), STAGE_PINS[name]))
+        groups = {"apm_com": 186, "vs_command": 95}
+        for row, data in localized_art({}, groups):
+            lang, _, host = row["rel_path"].split("/", 2)
+            require(row["route_keys"] == [host] and f"/{slot(lang)}/" in host, host)
+            self.add(row["rel_path"].replace(f"/{slot(lang)}/", "/"), data, [host], consumers=FIGHTS)
+        shared = [row for row in cards["files"] if row["group"] not in groups]
+        for row in shared:
+            key = row["rel_path"]
+            require(self.payloads[key][0].sha256 == row["sha256"], f"Unmatched private/arcade art: {key}")
+        self.receipts[name] = dict(manifest_sha256=STAGE_PINS[name], verified=len(cards["files"]),
+                                   excluded=sorted(r["rel_path"] for r in shared),
+                                   runtime=len(cards["files"])-len(shared))
 
     def stages(self):
+        titles = signed_stage_titles()
         for name, (count, modes) in INPUTS.items():
-            path = WORK / name / (name + "_manifest.json")
+            path = stage_manifest(name)
             pin = STAGE_PINS[name]
             manifest = json.loads(checked(path, pin))
             if name == "base_ui":
                 self.ui = manifest
-                checked(path.parent / "trilang_tables.inc", manifest["header_sha256"])
                 files = {f"{lang}/base/{k}": v for lang, spec in manifest["locales"].items()
                          for k, v in spec["files"].items()}
+            elif name in ("eboss_v2", "prebattle_v2"):
+                require(manifest["schema"] == 2 and manifest["asset_count"] == len(manifest["files"]) == count,
+                        f"Invalid {name} inventory")
+                files = {row["rel_path"]: row for row in manifest["files"]}
+                require(len(files) == count, f"Duplicate rel_path in {name}")
             else:
                 files = manifest["files"]
             require(len(files) == count, f"{name} input count")
+            if name == "legacy_arcades_v2":
+                shared = {key.removeprefix("common/base/") for key in files if key.startswith("common/base/")}
+                require(shared == titles, f"Signed stage title inventory: {sorted(shared ^ titles)}")
             layer_files = {p.relative_to(path.parent).as_posix() for lang in LAYERS
                            for p in (path.parent / lang).rglob("*") if p.is_file()}
             require(layer_files == {k for k in files if k.split("/")[0] in LAYERS},
@@ -282,23 +481,51 @@ class Assembler:
             for key, meta in files.items():
                 expected = meta if isinstance(meta, str) else meta["sha256"]
                 data = checked(path.parent / key, expected)
-                if key in NON_RUNTIME or (name == "base_ui" and key.endswith(".json")):
+                if key in NON_RUNTIME or (name == "base_ui" and key.endswith((".json", ".png"))):
                     excluded.append(key)
                     continue
                 rel = normalize_path(key)
                 lang, mode, local = rel.split("/", 2)
                 require(mode in modes, rel)
-                if mode == "base":
-                    if local.endswith(".png"):
-                        require(local == f"menu_atlas_{lang}.png", rel)
-                        self.add(f"{lang}/base/menu_atlas_0.dds",
-                                 atlas(data, manifest["locales"][lang]["size"]), [f"grp/menu_atlas_{lang}.dds"])
+                if name in ("eboss_v2", "prebattle_v2"):
+                    require(len(data) == meta["bytes"], f"Wrong asset size: {rel}")
+                    if name == "prebattle_v2":
+                        require(key == rel and rel.startswith("common/base/prebattle/")
+                                and meta["route_keys"] == [local] and meta["allowed_modes"] == list(CSS_MODES),
+                                f"Invalid private prebattle route or scope: {rel}")
+                        # Disallowed inheritance alone would fall through to stock. Make these misses terminal.
+                        for scope in MODES:
+                            if scope not in meta["allowed_modes"]:
+                                table = self.routes[scope][lang]
+                                require(local not in table, f"Route collision: {scope}/{lang}/{local}")
+                                table[local] = RouteEntry("absent")
+                    # G666 is a repaired MBAC conversion, absent from Steam's battle pack.
+                    origin = {}
+                    if local.startswith("tag/data/") and local != "tag/data/g_chaos.ha6":
+                        origin = dict(container="0002.p", entry=local.removeprefix("tag/"))
+                    self.add(rel, data, meta["route_keys"], consumers=meta["allowed_modes"],
+                             encoding=meta["encoding"], **origin)
+                elif name == "base_ui":
+                    if local.endswith(".dds"):
+                        require(local == f"menu_atlas_{lang}.dds", rel)
+                        self.add(f"{lang}/base/menu_atlas_0.dds", data, [f"grp/{local}"])
                     else:
-                        require(local == "information/gamemenuinfo.ini", rel)
-                        host = f"information/{slot(lang)}/gamemenuinfo.ini"
-                        self.add(rel, data, [host], consumers=MODES,
-                                 encoding="cp936-ui" if lang == "zh" else "cp932",
-                                 container="0004.p", entry=host)
+                        if local == "information/optioninfo.ini":
+                            # OptionInfo is the native key. Both names resolve to one signed payload.
+                            keys = system_keys(lang)
+                            rel = f"{lang}/base/information/system_info.ini"
+                        else:
+                            require(local == "information/gamemenuinfo.ini", rel)
+                            keys = [f"information/{slot(lang)}/gamemenuinfo.ini"]
+                        self.add(rel, data, keys, consumers=MODES, encoding=ui_encoding(lang),
+                                 container="0004.p", entry=keys[0])
+                elif mode == "base" and lang == "common":
+                    require(name == "legacy_arcades_v2" and local in titles, rel)
+                    self.add(rel, data, [local], consumers=STAGES)
+                elif mode == "base":
+                    require(lang in NEW_LANGS and re.fullmatch(r"story/battle/[^/]+\.txt", local), rel)
+                    host = f"story/battle/{slot(lang)}/{Path(local).name}"
+                    self.add(rel, data, [host], encoding=script_encoding(lang), container="0007.p", entry=host)
                 elif mode in ("vn", "drama", "heroine12"):
                     # Players open two physical roots. Drama timings and captions have
                     # identical filenames, so keep the common timing key unambiguous.
@@ -318,6 +545,15 @@ class Assembler:
                     require(local.startswith("art/"), rel)
                     logical = local[4:]
                     host = art_key(lang, logical)
+                    if lang in ("jpn", "eng") and logical.startswith("grp/nextstage_aa/bg_name/map_bg00"):
+                        # Identical upper plates in both native slots. Russian supplies the
+                        # lower 01 bank and needs the same 512x32 companion on extended stages.
+                        if lang == "eng":
+                            require(meta == files["jpn/" + rel[4:]], f"Different shared plate: {key}")
+                            excluded.append(key)
+                        else:
+                            self.add("common/base/" + host, data, [host], consumers=STAGES)
+                        continue
                     if lang == "eng" and logical.startswith("grp/bgselect/"):
                         # MBAA.exe 0x0E2DD5 & 0x0E3054 require stsel_en != NULL in ALL languages
                         # (both Training and VS), so publish the 24 extended stsel_en plates in common/base/.
@@ -330,11 +566,30 @@ class Assembler:
                 else:
                     require(mode == "boss_rush", rel)
                     host = art_key(lang, local)
-                    self.add(rel, data, [host], encoding="cp932" if local.endswith(".txt") else "binary")
+                    shared_boss_ko = lang == "common" and local.startswith("grp/roundcall_aa/ko/ko_name/ko_name")
+                    shared_gakiha = lang == "common" and local in (
+                        "grp/win_aa/win_name/win_name16.dds",
+                        "grp/vsdemo_aa/vs_flash/vs_fl16.png",
+                        "grp/vsdemo_aa/vs_color/vs_chcolor16.png",
+                        "grp/vsdemo_aa/vs_cut/vs_cut16.png",
+                    )
+                    if shared_boss_ko:
+                        # MBAA.exe 0x00500010 preloads ko_name00..99 ONCE at startup (mode == "base").
+                        # Publish all 7 Boss Rush/G-Akiha ko_name BMPs across all fight modes so startup
+                        # preload populates 0x007B4EA0[id] cleanly (avoiding solid white Winner bars).
+                        self.add(rel, data, [(m, host) for m in FIGHTS], consumers=FIGHTS, encoding="binary")
+                    elif shared_gakiha:
+                        # G-Akiha (cid=16) appears in both VN Story and Boss Rush; match win_chara_1600 scoping.
+                        gakiha_modes = ("base", "vn", "boss_rush", "vs")
+                        self.add(rel, data, [(m, host) for m in gakiha_modes], consumers=gakiha_modes,
+                                 encoding="binary")
+                    else:
+                        self.add(rel, data, [host], encoding="cp932" if local.endswith(".txt") else "binary")
             self.receipts[name] = dict(manifest_sha256=pin, verified=count, excluded=sorted(excluded),
                                        runtime=count-len(excluded))
             if name == "legacy_arcades_v2":
                 self.stock_repairs(manifest)
+        self.localized_base()
 
     def script(self, lang, mode, rel, data):
         leaf = rel.rsplit("/", 1)[1]
@@ -343,7 +598,7 @@ class Assembler:
         if lang == "common":
             encoding = "ascii-control" if data.isascii() else "cp932"
         else:
-            encoding = "bitmap-zh" if lang == "zh" else "bitmap-stock"
+            encoding = script_encoding(lang)
             for cue in re.findall(rb"(?im)^SE[ \t]+(mbac_\S+)", data):
                 self.voice_users["se/story_se/" + cue.decode().lower() + ".ogg"].add(mode)
             if leaf.endswith("_win.txt"):
@@ -387,6 +642,7 @@ class Assembler:
             mapped[mode, local].append(path)
         title_donors = {r["source"]: r["output"] for r in
                         read(WORK / "legacy_arcades_v2/art_audit.json")["donors"]}
+        titles = signed_stage_titles()
         from PIL import Image
         for old, row in sorted(rows.items()):
             data = checked(ROOT / old, row["sha256"])
@@ -396,6 +652,11 @@ class Assembler:
                 with Image.open(BytesIO(data)) as image:
                     require(sha256(image.convert("RGBA").tobytes()).hexdigest() == blank["decoded_rgba_sha256"], old)
                 targets, decision = [self.blank], "transparent-mask"
+            elif key in titles:
+                # The v1 source above still has to match the frozen ledger.
+                # The signed legacy stage already owns the single runtime route.
+                titles.remove(key)
+                targets, decision = ["common/base/" + key], "signed-stage"
             elif key in title_donors:
                 donor = title_donors[key]
                 if key.startswith("grp/bgselect/stsel_en/"):
@@ -445,6 +706,7 @@ class Assembler:
             self.sources[old] = targets
             self.ledger.append(dict(oldPath=old, sha256=row["sha256"], consumer=row["consumer"],
                                     decision=decision, newPaths=sorted(targets)))
+        require(not titles, f"Unaccounted stage title donors: {sorted(titles)}")
         for path, users in self.voice_users.items():
             for mode in users:
                 require(path in self.routes[mode]["common"], f"Unresolved cue: {mode}/{path}")
@@ -473,8 +735,20 @@ class Assembler:
             mode = row["mode"]
             if "_special/" in key:
                 local = "bgm/" + key.rsplit("/", 1)[1]
+        elif key == "bgm/bgm.txt":
+            # Keep the existing shared table visible to all of its stage consumers.
+            data = css_bgm_table(data)
+            consumers = STAGES
         elif key.startswith(("data/", "story/st_face/")):
             mode = "mbac"
+            if key == "data/g_chaos.ha6":
+                # Repair the Hantei4->Hantei6 converter bug on PAT 109 F1 (EFTP=11 EFNO=110) where
+                # (128, 224) was erroneously subtracted from the random spread (90, 120) -> (-38, -104),
+                # collapsing all 10 Black G666 KO fire bursts onto one pixel.
+                bad = b"EFTP\x0b\x00\x00\x00EFNOn\x00\x00\x00EFPR\x04\x00\x00\x00" + struct.pack("<4i", -78, -144, -38, -104)
+                good = b"EFTP\x0b\x00\x00\x00EFNOn\x00\x00\x00EFPR\x04\x00\x00\x00" + struct.pack("<4i", -78, -144, 90, 120)
+                require(data.count(bad) == 1, "Expected exact PAT 109 EFTP=11 spread signature in g_chaos.ha6")
+                data = data.replace(bad, good, 1)
         elif key.startswith("grp/ending/ed_bg/"):
             page = int(key.split("ed_chabg")[1][:2])
             mode = "react" if page < 60 or page == 98 else "mbac"
@@ -504,11 +778,14 @@ class Assembler:
         return self.add(f"{lang}/{mode}/{local}", data, [local, *aliases], consumers=consumers,
                         encoding=row["encoding"], **origin)
 
-    def assemble(self):
+    def assemble(self, *, fallback_release_dir=None):
         """Replay all pinned inputs without publishing or writing a receipt."""
         self.baseline()
         self.stages()
         self.extras()
+        stock_bgm = self._pac(self.game / "0001.p")
+        for rel, key, data in make_css_bgms(stock_bgm, fallback_release_dir=fallback_release_dir):
+            self.add(rel, data, [key], consumers=CSS_MODES)
         for key, evidence in self.p0.items():
             r = self.routes["base"]["zh"][key]
             require(r.rel_path == evidence["rel_path"], key)
@@ -517,7 +794,9 @@ class Assembler:
 
     def build(self, output):
         require(not output.is_relative_to(self.game), "Refusing to build in Steam")
-        candidate = self.assemble()
+        active = output / "active.json"
+        previous = output / "releases" / ActivePointer.from_dict(read(active)).rev if active.is_file() else None
+        candidate = self.assemble(fallback_release_dir=previous)
         validate(candidate, lambda path: self.payloads[path][1], self.game, packs=self._packs)
         print(f"Publishing {len(candidate.files)} files, rev={candidate.rev}", flush=True)
         result = publish_validated_catalog(output, candidate, self.payloads.values())
@@ -539,34 +818,76 @@ def valid_bitmap_fnt(raw: bytes) -> bool:
     count, width, height, group, shades = struct.unpack_from("<3H2B", raw)
     if not (count and width and height) or (group, shades) not in {(2, 4), (8, 0)}:
         return False
-    pixels = width * height
-    if pixels % group or bitmap_offset + (pixels // group) * count != len(raw):
+    if width % group:
+        return False
+    bitmap_bytes = (width // group) * height * count
+    if bitmap_bytes > 0x7FFFFFFF - bitmap_offset or bitmap_offset + bitmap_bytes != len(raw):
         return False
     table = struct.unpack_from(f"<{table_words}H", raw, 8)
     return all(gid == 0xFFFF or gid < count for gid in table)
 
 
-def valid_font_dds(raw):
-    """FontEx00 must be the approved 1024x4096 uncompressed 32-bit ARGB8888 DDS."""
-    if len(raw) != 128 + 1024 * 4096 * 4 or raw[:4] != b"DDS ":
+def valid_extended_bitmap_fnt(raw: bytes) -> bool:
+    """The EX header follows the last glyph, then one advance per table entry."""
+    offset = len(raw) - 24 - 0x7EFF
+    return (offset > 0 and valid_bitmap_fnt(raw[:offset])
+            and raw[offset:offset+16] == b"FNT MAKE EX\0" + bytes(4)
+            and struct.unpack_from("<II", raw, offset+16) == (1, 24)
+            and any(raw[offset+24:]))
+
+
+def valid_font_dds(raw, lang="zh"):
+    """Validate the approved format, dimensions and digest of each FontEx page."""
+    if lang not in FONT_DDS or len(raw) < 128 or raw[:4] != b"DDS ":
         return False
     size, _flags, height, width, pitch, depth, mips = struct.unpack_from("<7I", raw, 4)
     pf_size, pf_flags, fourcc, bits, rm, gm, bm, am = struct.unpack_from("<II4s5I", raw, 76)
-    return (size == 124 and pf_size == 32 and width == 1024 and height == 4096
-            and pitch == 4096 and depth <= 1 and mips == 0
-            and pf_flags == 0x41 and fourcc == bytes(4) and bits == 32
-            and (rm, gm, bm, am) == (0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000)
-            and sha256(raw).hexdigest() == FONTEX00_SHA256)
+    expected = {"zh": (1024, 4096, 4096), "kor": (128, 128, 0), "rus": (128, 128, 16384)}
+    if (size != 124 or pf_size != 32 or depth > 1 or mips or (width, height, pitch) != expected[lang]):
+        return False
+    if lang == "rus":
+        valid = pf_flags == 4 and fourcc == b"DXT5" and bits == 0 and len(raw) == 128 + pitch
+    else:
+        valid = (len(raw) == 128 + width * height * 4 and pf_flags == 0x41 and fourcc == bytes(4)
+                 and bits == 32 and (rm, gm, bm, am) == (0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000))
+    return valid and sha256(raw).hexdigest() == FONT_DDS[lang][1]
 
 
-def validate_eng_scripts(catalog, payload, game, *, archived=False, packs=None):
+def validate_fonts(catalog, payload):
+    expected = {f"{lang}/base/{name}" for lang, names in FONT_BANKS.items()
+                for name in (*names, FONT_DDS[lang][0])}
+    actual = {p for p in catalog.by_id if p.endswith((".fnt", "/fontex00.dds", "/fontex00_eng.dds"))}
+    require(actual == expected, f"Unexpected font inventory: {sorted(actual ^ expected)}")
+    for lang in LOCALES:
+        hashes = {}
+        for name in (*FONTS, "fontl_eng.fnt", "grp/fontex00.dds", "grp/fontex00_eng.dds"):
+            rel = f"{lang}/base/{name}"
+            target = RouteEntry.override(catalog.by_id[rel]) if rel in expected else RouteEntry("stock")
+            for mode in MODES:
+                require(resolve(catalog, mode, lang, name) == target, f"Font route: {lang}/{mode}/{name}")
+            if rel not in expected:
+                continue
+            raw = payload(rel)
+            if name.endswith(".dds"):
+                require(valid_font_dds(raw, lang), f"Invalid FontEx DDS: {rel}")
+            else:
+                validator = valid_extended_bitmap_fnt if lang == "rus" else valid_bitmap_fnt
+                require(catalog.by_id[rel].encoding == script_encoding(lang) and validator(raw),
+                        f"Invalid bitmap font: {rel}")
+                hashes[name] = sha256(raw).hexdigest()
+        if lang in FONT_BANKS:
+            require(sha256(canonical(hashes)).hexdigest()[:20] == FONT_SETS[script_encoding(lang)],
+                    f"Font set mismatch: {lang}")
+
+
+def validate_eng_scripts(catalog, payload, game, *, packs=None):
     """Official Steam AACC English stays stock except the two technical WIN repairs."""
     from trilang_legacy_arcades import WinFont, repair
     import story
 
     pack = open_pac(game / "0007.p", packs)
     fixes = json.loads(checked(ROOT / "source/data/boss_rush_fixes.json",
-                               "de67ff4853e9e04e14a2a65f66e43fe225a317dbc54f71c06da7a5f4bd315851"))["wins"]
+                               "d4af5cb81554cc060323ebed8add5e1a64958ac2f5cae60eaca0b780e8c9b5ca"))["wins"]
     repaired = ("f_ciel_win.txt", "riesex_win.txt")
     needed = (*repaired, "ries_win.txt")
     jp, en = [{n: pack.read(f"story/battle/{lang}/{n}") for n in needed} for lang in ("jpn", "eng")]
@@ -610,8 +931,7 @@ def validate_eng_scripts(catalog, payload, game, *, archived=False, packs=None):
         for row in rows:
             win_font.check_stock_bytes(row.key, raw[row.begin:row.end])
         win_digests[rel] = sha256(raw).hexdigest()
-    win_pin = ARCHIVED_WIN_SET_SHA256 if archived else EN_BASE_WIN_SET_SHA256
-    require(sha256(canonical(win_digests)).hexdigest() == win_pin,
+    require(sha256(canonical(win_digests)).hexdigest() == EN_BASE_WIN_SET_SHA256,
             "EN base WIN 2-table canonical digest mismatch")
 
 
@@ -678,23 +998,314 @@ def validate_chapter(raw, lang, number):
             and all(isinstance(chapter.get(k), t) and chapter[k] for k, t in fields.items()), label)
     require(all(isinstance(op, dict) and isinstance(op.get("name"), str) and op["name"].strip()
                 and isinstance(op.get("vars"), dict) for op in chapter["script"]), label)
+    return [op["name"] for op in chapter["script"]]
+
+
+def validate_players(catalog, payload):
+    """Validate localized programs against their shared images, clocks and program order."""
+    logo = "common/vn/ui/title_logo.png"
+    records = catalog.by_id
+    require(logo in records and sum(r.sha256 == records[logo].sha256 for r in catalog.files) == 1,
+            "Expected one VN title logo")
+    for prefix, count in (("vn/", 289), ("drama/", 130), ("heroine12/", 479),
+                          ("base/prebattle/", 30), ("base/tag/", 11), ("base/eboss/", 70)):
+        shared = [r for r in catalog.files if r.rel_path.startswith("common/" + prefix)]
+        require(len(shared) == count, f"Common inventory: {prefix}")
+        digests = {r.sha256 for r in shared}
+        require(not any(r.lang != "common" and r.sha256 in digests for r in catalog.files),
+                f"Locale copy of common content: {prefix}")
+    for r in catalog.files:
+        if r.lang == "common" or r.mode not in ("vn", "drama", "heroine12"):
+            continue
+        key = r.rel_path.split("/", 1)[1]
+        # Captions and the common timeline have the same local name but distinct routes.
+        require(("common/" + key not in records or key.startswith("drama/chapters/"))
+                and resolve(catalog, r.mode, r.lang, key) == RouteEntry.override(r), r.rel_path)
+        if key.endswith(".json"):
+            require(r.encoding == "utf8", r.rel_path)
+    programs = {}
+    for lang in LOCALES:
+        require(resolve(catalog, "vn", lang, "vn/ui/title_logo.png").rel_path == logo, lang)
+        story = json.loads(payload(f"{lang}/vn/story.json"))
+        ops = [row[0] for row in story["instructions"]]
+        require(story["language"] == lang and len(ops) == 19466 and ops.count("page") == 4663
+                and f"{lang}/vn/credits/staff.png" in records, f"VN program: {lang}")
+        for key in ("heroine12/manifest.json", "drama/library.json"):
+            require(json.loads(payload(f"{lang}/{key}"))["locale"] == lang, f"{lang}/{key}")
+        chapters = [validate_chapter(payload(f"{lang}/heroine12/chapters/{i:02}.json"), lang, i)
+                    for i in range(1, 14)]
+        require(sum(map(len, chapters)) == 28479, f"Heroine12 program: {lang}")
+        programs[lang] = (ops, chapters)
+        require(programs[lang] == programs["jpn"], f"Player instruction order: {lang}")
+        cues = 0
+        for album, count in (("pyramid", 10), ("ladies", 9), ("radio", 2)):
+            for i in range(1, count + 1):
+                track = f"{album}/{i:02}"
+                stem = f"drama/chapters/{track}"
+                common = f"common/{stem}.json"
+                timeline = json.loads(payload(common))
+                text = json.loads(payload(f"{lang}/{stem}.json"))
+                require(text["locale"] == lang and timeline["id"] == text["id"] == track
+                        and len(timeline["cues"]) == len(text["cues"]) > 0
+                        and all(c["text"].strip() for c in text["cues"])
+                        and resolve(catalog, "drama", lang, common).rel_path == common
+                        and f"common/{stem}.ogg" in records
+                        and (album != "radio" or f"common/{stem}.mp4" in records), f"{lang}/{stem}")
+                cues += len(text["cues"])
+        require(cues == 1973, f"Drama captions: {lang}")
+
+
+def validate_script_text(lang, mode, files, payload, codec):
+    """Scan the actual bitmap words, including Russian 8492, without a CP932 conversion."""
+    totals = Counter()
+    for rel in files:
+        raw = payload(rel)
+        for page in codec.scan(Path(rel).name, raw):
+            totals[page.kind] += 1
+            lines = page.source.split("\n")
+            require(0 < page.end - page.begin < 512 and len(lines) <= 4, (rel, page.key))
+            for i, line in enumerate(lines):
+                require(0 < codec.width(line, page.kind) <= codec.limit(page.kind, i == len(lines)-1),
+                        (rel, page.key, "bitmap width"))
+    expected = {
+        "base": dict(MD=1863, XM=368, WIN=864), "vs": dict(WIN=1474),
+        "mbac": dict(MD=587, XM=154, WIN=394), "react": dict(MD=624, XM=164, WIN=322),
+        "boss_rush": dict(MD=137, WIN=1019), "eboss": dict(WIN=6),
+    }
+    require(totals == expected[mode], f"{lang}/{mode} page inventory: {totals}")
+
+
+def shared_stage_override(mode, lang, key, selected):
+    """Only localized stage art may mask these native companion banks."""
+    if mode not in STAGES or selected.action != "override":
+        return False
+    if re.fullmatch(r"grp/nextstage_aa/bg_name/map_bg00\d\d\.dds", key):
+        if lang == "zh" or (lang == "rus" and key.endswith(("55.dds", "58.dds"))):
+            return selected.rel_path == f"{lang}/base/{key}"
+        return lang == "kor" and selected.rel_path == "kor/mbac/art/" + key
+    return (lang == "rus" and re.fullmatch(r"grp/nextstage_aa/bg_name/map_bg01\d\d\.dds", key)
+            and selected.rel_path == "rus/mbac/art/" + key)
+
+
+def validate_stage_select(catalog, mode, lang, stage, stock_gfx):
+    """Check the scrolling list, localized title and preview independently of the font slot."""
+    def title(key, rel):
+        expected = RouteEntry("override", rel, rel) if rel else RouteEntry("stock")
+        actual = resolve(catalog, mode, lang, key)
+        require(actual == expected, f"Wrong {mode}/{lang}/{key}: {actual.rel_path or actual.action}, "
+                                    f"expected {rel or 'stock'}")
+
+    en_key = f"grp/bgselect/stsel_en/chr_stsel_en{stage:02}.dds"
+    title(en_key, "" if en_key in stock_gfx.entries else "common/base/" + en_key)
+    if slot(lang) == "jpn" or lang == "rus":
+        jp_key = f"grp/bgselect/stsel_jp/chr_stsel_jp{stage:02}.dds"
+        if jp_key in stock_gfx.entries:
+            title(jp_key, "" if lang == "jpn" else f"{lang}/base/{jp_key}")
+        else:
+            title(jp_key, f"{lang}/mbac/art/grp/bgselect/chr_stsel{stage:02}.dds")
+
+    view = f"grp/bgselect/stsel_view/chr_stsel_view{stage:02}.dds"
+    route = resolve(catalog, mode, lang, view)
+    require(route.action == "override" or (route.action == "stock" and view in stock_gfx.entries),
+            f"Missing {view} in {mode}/{lang}")
+
+
+def check_base_route(catalog, record, key):
+    """Check both the base route and the effective fallback in every consumer."""
+    for lang in LOCALES if record.lang == "common" else (record.lang,):
+        for mode in MODES:
+            expected = RouteEntry.override(record) if mode in record.allowed_modes else RouteEntry("stock")
+            require(resolve(catalog, mode, lang, key) == expected, f"Wrong route: {mode}/{lang}/{key}")
+
+
+def validate_eboss(catalog, payload, *, archived=False):
+    from tag_ha6 import fixed_g_chaos
+
+    tag_paths = {f"common/base/tag/data/{leaf}" for leaf in TAG_LEAVES}
+    private = {r.rel_path: r for r in catalog.files if r.rel_path.split("/", 2)[2].startswith(("eboss/", "tag/"))}
+    require(len(private) == 203 and tag_paths <= private.keys(), "Expected 11 TAG HA6 and 192 eboss files")
+    aliases = defaultdict(list)
+    for mode in MODES:
+        for layer in LAYERS:
+            for key, route in catalog.routes[mode][layer].items():
+                if route.rel_path in private or key.startswith(("eboss/", "tag/")):
+                    require(mode == "base" and route.rel_path in private and private[route.rel_path].lang == layer,
+                            f"Unexpected private route: {mode}/{layer}/{key}")
+                    aliases[route.rel_path].append(key)
+    actual = []
+    for rel, record in sorted(private.items()):
+        keys = sorted(aliases[rel])
+        require(record.mode == "base" and keys, f"Missing private base route: {rel}")
+        if rel in tag_paths:
+            require(keys == [rel.removeprefix("common/base/")] and record.allowed_modes == ("base",), rel)
+            # The ordinary MBAC G666 is a separate, pre-existing record.
+            host = keys[0].removeprefix("tag/")
+            for mode in MODES:
+                for lang in LOCALES:
+                    route = resolve(catalog, mode, lang, host)
+                    if mode == "mbac" and host == "data/g_chaos.ha6":
+                        require(route.rel_path == "common/mbac/data/g_chaos.ha6", "MBAC G666 was replaced")
+                    else:
+                        require(route.action == "stock", f"TAG HA6 leaked into {mode}/{lang}/{host}")
+        else:
+            require(rel.startswith(f"{record.lang}/base/eboss/") and record.allowed_modes == CSS_MODES
+                    and all(k.startswith("eboss/") for k in keys), f"Non-private eboss alias: {rel}")
+        for key in keys:
+            check_base_route(catalog, record, key)
+        raw = payload(rel)
+        require(len(raw) == record.bytes and sha256(raw).hexdigest() == record.sha256, f"Bad payload: {rel}")
+        if rel == "common/base/tag/data/g_chaos.ha6":
+            require(fixed_g_chaos(raw) == raw, "TAG G666 missing repaired PAT 109 spread")
+        actual.append(dict(rel_path=rel, route_keys=keys, allowed_modes=list(record.allowed_modes),
+                           bytes=record.bytes, sha256=record.sha256, encoding=record.encoding))
+    # Standalone verification binds these same records and aliases via the full catalog proof.
+    if not archived:
+        manifest = json.loads(checked(WORK / "eboss_v2/eboss_v2_manifest.json", EBOSS_MANIFEST))
+        require(actual == manifest["files"], "Private asset records or aliases differ from eboss_v2")
+        eboss_style_rel = "zh/base/eboss/grp/c_sel_aa/csel_style00.png"
+        base_style_rel = "zh/base/grp/c_sel_aa/csel_style00.png"
+        require(base_style_rel in catalog.by_id and eboss_style_rel in catalog.by_id
+                and catalog.by_id[base_style_rel].sha256 == catalog.by_id[eboss_style_rel].sha256,
+                "Stale ZH base csel_style00.png differs from eboss style atlas")
+        for rel, digest in manifest["staged_inputs"].items():
+            require(rel in catalog.by_id, f"Missing eboss input: {rel}")
+            actual_digest = catalog.by_id[rel].sha256
+            if rel == base_style_rel:
+                require(actual_digest in (digest, catalog.by_id[eboss_style_rel].sha256),
+                        f"Changed eboss input: {rel}")
+            else:
+                require(actual_digest == digest, f"Changed eboss input: {rel}")
+
+
+def validate_vorbis(raw, key, channels, hz):
+    """Require the Vorbis identification, comment and setup packets in the Ogg stream."""
+    require(len(raw) > 58 and raw.startswith(b"OggS\x00\x02") and raw[26:35] == b"\x01\x1e\x01vorbis"
+            and struct.unpack_from("<IBI", raw, 35) == (0, channels, hz)
+            and raw[57] == 1 and b"\x03vorbis" in raw and b"\x05vorbis" in raw,
+            f"Invalid Vorbis headers: {key}")
+
+
+def validate_prebattle(catalog, payload, *, archived=False):
+    """Only the private base keys and their VS inheritance may select intro assets."""
+    private = {r.rel_path: r for r in catalog.files if r.rel_path.split("/", 2)[2].startswith("prebattle/")}
+    require(len(private) == 30, "Expected 30 prebattle assets")
+    for mode in MODES:
+        for layer in LAYERS:
+            for key, route in catalog.routes[mode][layer].items():
+                if key.startswith("prebattle/") or route.rel_path in private:
+                    record = private.get("common/base/" + key)
+                    require(layer == "common" and record is not None and
+                            ((mode == "base" and route == RouteEntry.override(record)) or
+                             (mode not in CSS_MODES and route == RouteEntry("absent"))),
+                            f"Unexpected prebattle route: {mode}/{layer}/{key}")
+
+    actual = []
+    alias_key = "se/battle_se/pb_gakiha95.ogg"
+    hosts = {"se/battle_se/pb_gakiha95.wav", alias_key}
+    for rel, record in sorted(private.items()):
+        require(rel.startswith("common/base/prebattle/") and record.allowed_modes == CSS_MODES, rel)
+        key = rel.removeprefix("common/base/")
+        hosts.add(key.removeprefix("prebattle/"))
+        for mode in MODES:
+            expected = RouteEntry.override(record) if mode in CSS_MODES else RouteEntry("absent")
+            for lang in LOCALES:
+                require(resolve(catalog, mode, lang, key) == expected, f"Wrong prebattle route: {mode}/{lang}/{key}")
+        raw = payload(rel)
+        require(len(raw) == record.bytes and sha256(raw).hexdigest() == record.sha256, f"Bad payload: {rel}")
+        actual.append(dict(rel_path=rel, route_keys=[key], allowed_modes=list(record.allowed_modes),
+                           bytes=record.bytes, sha256=record.sha256, encoding=record.encoding))
+
+    # The VN battle already owns one unprefixed list. Arcade uses the ordinary base keys.
+    for host in hosts:
+        for mode in MODES:
+            expected = RouteEntry("stock")
+            if mode == "vn" and host == "data/g_akiha_selist.txt":
+                expected = RouteEntry.override(catalog.by_id["common/vn/battle/" + host])
+            for lang in LOCALES:
+                require(resolve(catalog, mode, lang, host) == expected, f"Changed host route: {mode}/{lang}/{host}")
+
+    # Only the authorized prebattle hook opens this VN record outside VN mode.
+    voice = catalog.by_id[PREBATTLE_VN_OGG]
+    raw = payload(PREBATTLE_VN_OGG)
+    validate_vorbis(raw, PREBATTLE_VN_OGG, 1, 22050)
+    require(voice.allowed_modes == ("vn",) and sum(r.sha256 == voice.sha256 for r in catalog.files) == 1
+            and len(raw) == voice.bytes and sha256(raw).hexdigest() == voice.sha256,
+            "Missing or duplicated VN G-Akiha OGG")
+    if not archived:
+        manifest = json.loads(checked(WORK / "prebattle_v2/prebattle_v2_manifest.json", PREBATTLE_MANIFEST))
+        require(actual == manifest["files"], "Private asset records or aliases differ from prebattle_v2")
+        alias = manifest["runtime_aliases"]["prebattle/" + alias_key]
+        require(len(manifest["runtime_aliases"]) == 1 and alias["host_key"] == alias_key
+                and alias["target"] == PREBATTLE_VN_OGG and alias["allowed_modes"] == list(CSS_MODES)
+                and alias["sha256"] == manifest["staged_inputs"][PREBATTLE_VN_OGG] == voice.sha256,
+                "Invalid private G-Akiha OGG alias")
+        for rel, digest in manifest["staged_inputs"].items():
+            require(rel in catalog.by_id and catalog.by_id[rel].sha256 == digest, f"Changed prebattle input: {rel}")
+        return manifest
+
+
+def validate_css_bgm(catalog, payload):
+    table = catalog.by_id["common/base/bgm/bgm.txt"]
+    raw = payload(table.rel_path)
+    require(raw == css_bgm_table(raw) and table.bytes == len(raw) and table.sha256 == sha256(raw).hexdigest(),
+            "Missing CSS sections or changed BGM table")
+    require(set(table.allowed_modes) == set(STAGES), "Changed bgm.txt consumers")
+    check_base_route(catalog, table, "bgm/bgm.txt")
+    paths = {t.rel_path for t in BGM_ENTRIES} | {table.rel_path}
+    aliases = {(mode, layer, key, route.rel_path)
+               for mode, layers in catalog.routes.items() for layer, entries in layers.items()
+               for key, route in entries.items() if route.rel_path in paths}
+    require(aliases == {("base", "common", p.removeprefix("common/base/"), p) for p in paths},
+            "Unexpected CSS audio aliases")
+    expected = ((122, "mb02_css", "25.644949"), (123, "mbaa_css", "19.221457"), (124, "uni_css", "36.717965"))
+    require(tuple((t.slot, t.stem, t.loop_pos) for t in BGM_ENTRIES) == expected, "CSS track or loop mismatch")
+    for t in BGM_ENTRIES:
+        header = f"[BGM_{t.slot:03d}]".encode("ascii")
+        section = header + f"\r\nFile = {t.stem}\r\nIsLoop = 1\r\nLoopPos = {t.loop_pos}\r\n".encode("ascii")
+        require(raw.count(header) == 1 and section in raw, f"Invalid CSS BGM section {t.slot}")
+        copies = [r for r in catalog.files if r.rel_path.endswith(f"/{t.stem}.ogg") or r.sha256 == t.expected_sha256]
+        require(len(copies) == 1 and copies[0].rel_path == t.rel_path, f"Expected one copy of {t.route_key}")
+        record = copies[0]
+        ogg = payload(t.rel_path)
+        require(record.allowed_modes == CSS_MODES and len(ogg) == record.bytes == t.expected_size
+                and sha256(ogg).hexdigest() == record.sha256 == t.expected_sha256, f"Bad CSS track: {t.rel_path}")
+        check_base_route(catalog, record, t.route_key)
+    # Slot 99 still selects the original three tracks via edition-specific resolution.
+    for lang in LOCALES:
+        for mode in ("base", "vs", "mbac", "react"):
+            route = resolve(catalog, mode, lang, "bgm/bgmme99.ogg")
+            require(route.action == "stock" if mode in CSS_MODES else
+                    route.rel_path == f"common/{mode}/bgm/bgmme99.ogg", f"Changed {mode}/{lang} CSS BGM 99")
 
 
 def validate(catalog, payload, game=GAME, *, archived=False, packs=None):
     """Master invariants shared by the staged, installed and ZIP readback paths."""
     packs = {} if packs is None else packs
     check_stock(catalog)
+    require(catalog.locales == ("jpn", "eng", "zh", "kor", "rus") and set(catalog.routes) == set(MODES)
+            and all(set(layers) == set(LAYERS) for layers in catalog.routes.values()), "Incomplete locale matrix")
+    menus = None if archived else validate_menu_tables()
     records = catalog.by_id
     reached = set()
     for mode in MODES:
         for layer in LAYERS:
             for key, route in catalog.routes[mode][layer].items():
+                if route.action == "absent":
+                    # validate_prebattle checks the complete set of terminal misses and their effective lookups.
+                    require(key.startswith("prebattle/") and layer == "common" and mode not in CSS_MODES,
+                            f"Unexpected absent route: {mode}/{layer}/{key}")
+                    continue
                 require(route.action == "override" and not key.startswith(("extra/", "packs/", "loose/")), key)
                 for lang in LOCALES if layer == "common" else (layer,):
-                    require(resolve(catalog, mode, lang, key) == route, f"Shadowed: {mode}/{lang}/{key}")
-                reached.add(route.file_id)
+                    selected = resolve(catalog, mode, lang, key)
+                    if selected == route:
+                        reached.add(route.file_id)
+                    else:
+                        require(layer == "common" and shared_stage_override(mode, lang, key, selected),
+                                f"Shadowed: {mode}/{lang}/{key}")
     require(reached == records.keys(), "Unreachable manifest record")
-    forbidden_parts = {"extra", "packs", "loose", "saves", "logs", "review", "backup", "tmp", "source"}
+    forbidden_parts = {"extra", "packs", "loose", "saves", "logs", "review", "backup", "tmp", "source",
+                       "shards", "__pycache__"}
     retired_ui = ("common/mbac/ui_mbac/win_chara_", "common/react/ui_react/win_chara_",
                   "common/mbac/ui_mbac/ed_staff", "common/react/ui_react/ed_staff",
                   "common/mbac/ui_mbac/staffroll", "common/react/ui_react/staffroll")
@@ -703,80 +1314,91 @@ def validate(catalog, payload, game=GAME, *, archived=False, packs=None):
     mbac_plates = defaultdict(list)
     for r in catalog.files:
         rel = r.rel_path
+        require(not rel.lower().endswith(".wav"), f"WAV in v2 release: {rel}")
         require(r.id == rel and not set(rel.split("/")) & forbidden_parts, r.id)
         require(not rel.endswith((".p", ".obj", ".exe", ".dll", ".log", ".bak", ".tmp", ".py")), r.id)
         require(not rel.startswith(retired_ui), f"Retired legacy UI file leaked: {rel}")
-        if r.encoding == "bitmap-zh":
-            require(r.lang == "zh" and r.font_set_id == FONT_SET, r.id)
+        require(r.font_set_id == FONT_SETS.get(r.encoding, ""), f"Wrong font set: {r.id}")
+        if r.encoding in FONT_SETS or r.encoding.endswith("-ui"):
+            require(r.encoding in LOCAL_ENCODINGS.get(r.lang, ()), f"Encoding leak: {r.id}")
         bucket_counts[(r.lang, r.mode)] += 1
         if r.lang in LOCALES:
-            if r.mode == "vs":
+            if rel.startswith(f"{r.lang}/base/story/battle/"):
+                script_files[(r.lang, "base")].append(rel)
+            elif rel.startswith(f"{r.lang}/base/eboss/story/battle/"):
+                script_files[(r.lang, "eboss")].append(rel)
+            elif r.mode == "vs":
                 script_files[(r.lang, "vs")].append(rel)
             elif r.mode in ("mbac", "react", "boss_rush") and rel.startswith(f"{r.lang}/{r.mode}/scripts/"):
                 script_files[(r.lang, r.mode)].append(rel)
             elif r.mode == "mbac" and rel.startswith(f"{r.lang}/mbac/art/"):
                 mbac_plates[r.lang].append(rel)
+    validate_fonts(catalog, payload)
+    validate_players(catalog, payload)
+    if menus:
+        from trilang_base_ui import SPEC, menu_ini, option_ini
+        require(SPEC.read_bytes() == SPEC.with_name("trilang_menu_spec_5lang.json").read_bytes(),
+                "Five-language menu specification drift")
+        menu_spec = read(SPEC)
+        stock_info = open_pac(game / "0004.p", packs)
     keys = []
     for lang in LOCALES:
         info = resolve(catalog, "base", lang, f"information/{slot(lang)}/gamemenuinfo.ini")
-        require(info.action == "override" and records[info.file_id].lang == lang,
+        require(info.rel_path == f"{lang}/base/information/gamemenuinfo.ini"
+                and records[info.file_id].encoding == ui_encoding(lang),
                 f"Wrong gamemenuinfo.ini locale: {lang}")
         keys.append(info_keys(payload(info.rel_path), lang))
-        for alias in system_keys(lang):
-            opts = resolve(catalog, "base", lang, alias)
-            require(opts.rel_path == f"{lang}/base/information/system_info.ini" and
-                    b"SELECT_LANGUAGE" in payload(opts.rel_path), alias)
-        for name in FONTS:
-            f = resolve(catalog, "base", lang, name)
-            if lang == "zh":
-                require(f.rel_path == "zh/base/" + name and records[f.file_id].encoding == "bitmap-zh", name)
-            else:
-                require(f.action == "stock", f"Font leak: {lang}")
-        if lang == "zh":
-            font_hashes = {}
-            for name in FONTS:
-                fnt_raw = payload("zh/base/" + name)
-                require(valid_bitmap_fnt(fnt_raw), f"Invalid ZH bitmap font: {name}")
-                font_hashes[name] = sha256(fnt_raw).hexdigest()
-            require(sha256(canonical(font_hashes)).hexdigest()[:20] == FONT_SET, "ZH FONT_SET mismatch")
-            fx = resolve(catalog, "base", "zh", "grp/fontex00.dds")
-            require(fx.action == "override" and fx.rel_path == "zh/base/grp/fontex00.dds"
-                    and records[fx.file_id].lang == "zh" and valid_font_dds(payload(fx.rel_path)),
-                    "Missing or invalid ZH FontEx00 DDS")
+        native, alias = system_keys(lang)
+        opts = resolve(catalog, "base", lang, native)
+        require(opts.rel_path == f"{lang}/base/information/system_info.ini"
+                and records[opts.file_id].encoding == ui_encoding(lang)
+                and all(resolve(catalog, mode, lang, key) == opts for mode in MODES for key in (native, alias))
+                and payload(opts.rel_path).decode(UI_CODECS[lang]).count("SELECT_LANGUAGE = ") == 1,
+                f"Wrong language option or alias: {lang}")
+        if menus:
+            files = menus[lang]["files"]
+            require(records[info.file_id].sha256 == files["information/gamemenuinfo.ini"]
+                    and records[opts.file_id].sha256 == files["information/optioninfo.ini"]
+                    and records[f"{lang}/base/menu_atlas_0.dds"].sha256 == files[f"menu_atlas_{lang}.dds"]
+                    and payload(info.rel_path) == menu_ini(stock_info, menu_spec, lang)
+                    and payload(opts.rel_path) == option_ini(stock_info, menu_spec, lang),
+                    f"Stale menu or options: {lang}")
         for name in LOCALES:
             route = resolve(catalog, "base", lang, f"grp/menu_atlas_{name}.dds")
             require(route.rel_path == (f"{lang}/base/menu_atlas_0.dds" if name == lang else ""), "Atlas leak")
-        for mode, expected in (("vs", 42), ("mbac", 128), ("react", 131), ("boss_rush", 56)):
+        counts = {"vs": 42, "mbac": 128, "react": 131, "boss_rush": 56, "eboss": 2}
+        codec = None
+        if lang in NEW_LANGS:
+            counts["base"] = 224
+            if not archived:
+                from trilang_legacy_arcades import BitmapText
+                codec = BitmapText(lang, {})
+        for mode, expected in counts.items():
             files = script_files[(lang, mode)]
             require(len(files) == expected, f"Incomplete {lang}/{mode}")
             for p in files:
-                require(resolve(catalog, mode, lang, f"story/battle/{slot(lang)}/{Path(p).name}").rel_path == p, p)
+                key = f"story/battle/{slot(lang)}/{Path(p).name}"
+                scope = "base" if mode == "eboss" else mode
+                if mode == "eboss":
+                    key = "eboss/" + key
+                require(records[p].encoding == script_encoding(lang)
+                        and resolve(catalog, scope, lang, key).rel_path == p, p)
+            if codec:
+                validate_script_text(lang, mode, files, payload, codec)
             if mode == "vs":
                 rows = sum(len(re.findall(rb"(?m)^[ \t]*\d+[ \t]+\d+[ \t]+\d+[ \t]+", payload(p))) for p in files)
                 require(rows == 1474, f"VS rows: {rows} ({lang})")
-        for mode, count in (("vn", 56), ("drama", 37), ("heroine12", 152)):
+        for mode, count in (("vn", 55), ("drama", 37), ("heroine12", 153)):
             require(bucket_counts[(lang, mode)] == count, f"{lang}/{mode}")
         plates = mbac_plates[lang]
-        require(len(plates) == (56 if lang == "jpn" else 32), f"Plate set: {lang}")
+        require(len(plates) == {"jpn": 32, "eng": 8, "zh": 32, "kor": 56, "rus": 56}[lang],
+                f"Plate set: {lang}")
         for p in plates:
             key = art_key(lang, p.split("/art/")[1])
-            require(resolve(catalog, "mbac", lang, key).rel_path == p, key)
-        for key in ("vn/story.json", "vn/credits/staff.png", "heroine12/manifest.json", "drama/library.json",
-                    *(f"heroine12/chapters/{i:02}.json" for i in range(1, 14))):
-            require(f"{lang}/{key}" in records, key)
-        for i in range(1, 14):
-            validate_chapter(payload(f"{lang}/heroine12/chapters/{i:02}.json"), lang, i)
-        for album, count in (("pyramid", 10), ("ladies", 9), ("radio", 2)):
-            for i in range(1, count + 1):
-                stem = f"drama/chapters/{album}/{i:02}"
-                require(all(k in records for k in (f"{lang}/{stem}.json", f"common/{stem}.json",
-                        f"common/{stem}.ogg")) and (album != "radio" or f"common/{stem}.mp4" in records), stem)
-    require(keys[0] == keys[1] == keys[2], "Inconsistent menu keys")
-    for mode, count in (("vn", 288), ("drama", 130), ("heroine12", 480)):
-        require(bucket_counts[("common", mode)] == count, mode)
-    stock_info = open_pac(game / "0004.p", packs)
-    require(payload("eng/base/information/system_info.ini") == stock_info.read("information/eng/optioninfo.ini"),
-            "eng/base/information/system_info.ini must match stock Steam optioninfo.ini")
+            modes = STAGES if key.startswith(("grp/bgselect/", "grp/nextstage_aa/bg_name/")) else ("mbac",)
+            for mode in modes:
+                require(resolve(catalog, mode, lang, key).rel_path == p, key)
+    require(all(k == keys[0] for k in keys), "Inconsistent menu keys")
     for ini_name in ("pauseinfo.ini", "training.ini", "steamnetworkinfo.ini",
                      "netvsselectword.ini", "netvskillinfoword.ini"):
         require(f"eng/base/information/{ini_name}" not in records
@@ -785,7 +1407,7 @@ def validate(catalog, payload, game=GAME, *, archived=False, packs=None):
     eng_moves = [rel for rel in records if rel.startswith("eng/base/grp/command/com_txt/")]
     require(not eng_moves, f"Unexpected EN base move overrides: {len(eng_moves)} files")
     validate_arcades(catalog, payload)
-    validate_eng_scripts(catalog, payload, game, archived=archived, packs=packs)
+    validate_eng_scripts(catalog, payload, game, packs=packs)
     for name, digest in SAKURA.items():
         require(records[f"eng/heroine12/image/{name}.jpg"].sha256 == digest, name)
     for mode in ("mbac", "react"):
@@ -794,14 +1416,34 @@ def validate(catalog, payload, game=GAME, *, archived=False, packs=None):
                 continue  # MBAC-exclusive non-stock bosses (no stock MBAACC win portrait exists)
             require(not key.startswith(("grp/win_aa/win_chara/", "grp/ending/ed_staff", "grp/ending/staffroll")),
                     f"Legacy win portrait or ED leaked into {mode}: {key}")
-    require(records["eng/boss_rush/grp/nextstage_aa/c_name/map_cn16.dds"].sha256 ==
-            "d1ac8105f19a3f3c4664cf3e3fb12ab676c186bae6930ba042acee6b83b31b2a", "G AKIHA")
-    # Verify trilingual Black G666 PAni separation (no shared Chinese leak in common/mbac/).
+    g_akiha = {
+        "jpn": "c886abad0f43739bd7071e4efadf984678f52620e53a60eaef45971dd5764d62",
+        "eng": "5b8919b8d38c793fcd8f0155bd63445515a5a86ccce73be8e455406f8cba7ecc",
+        "zh": "019466d7f3eaee69f4095378a60be64800fcaf7670b05b53943aeff66d814d84",
+        "kor": "d4456ca4cdbefd16ece7e150ba810a855e8829cbea1952f94798dec99b090f50",
+        "rus": "fcbcf2bb7cc9785ddd8d0a456eb3d97ca6baecefe32fcb04560a6b2884c94310",
+    }
+    for lang in LOCALES:
+        plates = [p for p in records if p.startswith(f"{lang}/boss_rush/") and p.endswith(".dds")]
+        require(len(plates) == 8 and records[f"{lang}/boss_rush/grp/nextstage_aa/c_name/map_cn16.dds"].sha256
+                == g_akiha[lang], f"Boss Rush nameplates: {lang}")
+        for p in plates:
+            key = art_key(lang, p.split("/", 2)[2])
+            require(resolve(catalog, "boss_rush", lang, key).rel_path == p, p)
+        sr = resolve(catalog, "base", lang, "grp/win_aa/survival00.dds")
+        require(sr.action == "override" and sr.rel_path == "common/base/grp/win_aa/survival00.dds"
+                and records[sr.rel_path].sha256 == SURVIVAL00_SHA256, ("survival00.dds", lang))
+    validate_eboss(catalog, payload, archived=archived)
+    validate_prebattle(catalog, payload, archived=archived)
+    validate_css_bgm(catalog, payload)
+    # Verify Black G666 PAni separation across all five layers.
     require("common/mbac/data/g_chaos.pat" not in records, "Shared g_chaos.pat leak")
     expected_g_chaos = {
         "jpn": "60e04d05da1ad65083975b7632563f33cc22881327e538701ac5e71e4517f795",
         "eng": "5f6b288f25876d02a0a5ce85653983c60869a8986d117d48f44484b11aaa5023",
         "zh": "073d52a392281af19ac1fcc49613a76bd7c373712d7a95f8633fed53cb2fe77b",
+        "kor": "f07a0960d16f042ba3d2a63ea03bdd2aab74a52afe30cdc1dfe2527886d8c299",
+        "rus": "869b70386193845cb8442ad114dac229c272b36583a76ac7c5b58c8eac11f7be",
     }
     for lang, digest_expected in expected_g_chaos.items():
         route = resolve(catalog, "mbac", lang, "data/g_chaos.pat")
@@ -814,22 +1456,38 @@ def validate(catalog, payload, game=GAME, *, archived=False, packs=None):
             for leaf in ("ed_chabg98_00.dds", "ed_chabg98a_00.dds"):
                 require(resolve(catalog, mode, lang, f"grp/ending/ed_bg/{leaf}").action == "override",
                         f"Missing {leaf} in {mode}/{lang}")
-    # Verify all 77 stage slots resolve stage-select and NextStage plates across all 5 modes & 3 locales.
+    # Verify all 7 Boss Rush / G-Akiha ko_name BMPs resolve in base (startup preload 0x00500010)
+    # and all fight modes, and G-Akiha shared VS/Win textures resolve in base/vn/boss_rush/vs.
+    for lang in LOCALES:
+        for cid in (16, 53, 58, 59, 72, 73, 85):
+            ko_key = f"grp/roundcall_aa/ko/ko_name/ko_name{cid:02}.bmp"
+            for mode in FIGHTS:
+                require(resolve(catalog, mode, lang, ko_key).action == "override",
+                        f"Missing {ko_key} in {mode}/{lang}")
+        for gakiha_key in (
+            "grp/win_aa/win_name/win_name16.dds",
+            "grp/vsdemo_aa/vs_flash/vs_fl16.png",
+            "grp/vsdemo_aa/vs_color/vs_chcolor16.png",
+            "grp/vsdemo_aa/vs_cut/vs_cut16.png",
+        ):
+            for mode in ("base", "vn", "boss_rush", "vs"):
+                require(resolve(catalog, mode, lang, gakiha_key).action == "override",
+                        f"Missing {gakiha_key} in {mode}/{lang}")
+    # Verify published common/mbac/data/g_chaos.ha6 has the repaired PAT 109 explosion spread.
+    g_chaos_ha6 = payload("common/mbac/data/g_chaos.ha6")
+    good_pat109 = b"EFTP\x0b\x00\x00\x00EFNOn\x00\x00\x00EFPR\x04\x00\x00\x00" + struct.pack("<4i", -78, -144, 90, 120)
+    require(g_chaos_ha6.count(good_pat109) == 1, "g_chaos.ha6 missing repaired PAT 109 explosion spread")
+    # Verify all 77 stage slots across all five stage modes and locales.
     stock_gfx = open_pac(game / "0003.p", packs)
+    for key in signed_stage_titles():
+        rel = "common/base/" + key
+        require(rel in records and all(resolve(catalog, mode, "eng", key).rel_path == rel for mode in STAGES),
+                f"Missing shared stage title: {key}")
     stage_slots = (*range(60), *range(68, 85))
     for mode in STAGES:
         for lang in LOCALES:
             for s in stage_slots:
-                for key in (f"grp/bgselect/stsel_en/chr_stsel_en{s:02}.dds",
-                            f"grp/bgselect/stsel_view/chr_stsel_view{s:02}.dds"):
-                    r = resolve(catalog, mode, lang, key)
-                    require(r.action == "override" or key in stock_gfx.entries,
-                            f"Missing {key} in {mode}/{lang}")
-                if lang != "eng":
-                    jp_key = f"grp/bgselect/stsel_jp/chr_stsel_jp{s:02}.dds"
-                    r = resolve(catalog, mode, lang, jp_key)
-                    require(r.action == "override" or jp_key in stock_gfx.entries,
-                            f"Missing {jp_key} in {mode}/{lang}")
+                validate_stage_select(catalog, mode, lang, s, stock_gfx)
                 if s != 0:
                     for key in (f"grp/nextstage_aa/bg_name/map_bg00{s:02}.dds",
                                 f"grp/nextstage_aa/bg_name/map_bg01{s:02}.dds",
@@ -844,14 +1502,14 @@ def verify_master(root, game):
     from build_react_ending_subtitles import encoding_session
     result = verify_release(root, game)
     folder = root / "releases" / result.rev
-    manifests = {WORK / name / (name + "_manifest.json"): pin for name, pin in STAGE_PINS.items()}
+    manifests = {stage_manifest(name): pin for name, pin in STAGE_PINS.items()}
     available = all(p.is_file() and file_hash(p) == pin for p, pin in manifests.items())
     packs = {}
     with encoding_session():
         validate(result, lambda rel: (folder / rel).read_bytes(), game, archived=not available, packs=packs)
         if available:
             expected = Assembler(game, retain_payloads=False, packs=packs,
-                                 verified_stock=result.stock_hashes).assemble()
+                                 verified_stock=result.stock_hashes).assemble(fallback_release_dir=folder)
             result.require_same_content(expected)
         else:
             # A developer may have started editing the next release in .build/work.
@@ -894,7 +1552,6 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--game", "--game-dir", type=Path, default=GAME)
     parser.add_argument("--output", type=Path, default=STAGE)
-    parser.add_argument("--v2", action="store_true", help="Compatibility flag. v2 is the default.")
     parser.add_argument("--verify-only", action="store_true", help="Read-only catalog and stock verification")
     parser.add_argument("--prune-old-revs", action="store_true",
                         help="Remove superseded revision directories in <output>/releases after publishing")

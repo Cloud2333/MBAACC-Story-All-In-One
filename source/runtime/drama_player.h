@@ -47,7 +47,7 @@ struct Chapter {
 struct Cue {
     unsigned begin, end, slot, columns;
     std::wstring speaker, portrait, nameplate, text;
-    bool video = false, compact = false;
+    bool video = false, compact = false, english = false;
     unsigned asciiBatch = 2;
 };
 
@@ -164,6 +164,7 @@ struct Timeline {
             for (const auto& row : data.at("cues")) {
                 Cue cue{};
                 cue.video = video;
+                cue.english = !clock.empty() && (library.at("locale") == "eng" || library.at("locale") == "rus");
                 if (!number(row.at("start_ms"), next.duration, cue.begin) ||
                     !number(row.at("end_ms"), next.duration, cue.end) || cue.begin >= cue.end ||
                     (!next.cues.empty() && cue.begin < next.cues.back().begin)) return false;
@@ -300,6 +301,12 @@ inline int plateX(const Cue& cue) {
     return cue.columns == 1 ? 184 : 184 + 320 * int(cue.slot) / int(cue.columns - 1);
 }
 inline int captionX(const Cue& cue) {
+    // The English and Russian layouts reserve 24 px after the last glyph for the
+    // cursor. Keep the same left edge for solo and paired speech.
+    if (cue.english) {
+        if (cue.video) return 40 + 400 * int(cue.slot);
+        if (cue.columns != 3) return 24 + 312 * int(cue.slot);
+    }
     if (cue.video) return 144 + int(VideoWidth / 2) * int(cue.slot);
     return cue.columns == 3 ? 10 + 210 * int(cue.slot) : EdTextLeft + 280 * int(cue.slot);
 }
@@ -349,7 +356,8 @@ public:
     // Both roots point at their respective drama directories.
     bool open(const std::filesystem::path& commonRoot, const std::filesystem::path& localeRoot,
               std::string_view localeCode, const Chapter& chapter) {
-        if (localeCode != "jpn" && localeCode != "eng" && localeCode != "zh") {
+        if (localeCode != "jpn" && localeCode != "eng" && localeCode != "zh" &&
+            localeCode != "kor" && localeCode != "rus") {
             close();
             return false;
         }
@@ -370,46 +378,37 @@ public:
 private:
     bool openImpl(const std::filesystem::path& common, const std::filesystem::path& root,
                   std::string_view code, const Chapter& chapter) {
-        close();
+        if (graphics_ && common == commonRoot_ && root == localeRoot_ && code == locale_)
+            closeChapter();
+        else
+            close();
         if (load(common, root, code, chapter)) return true;
         close();
         return false;
     }
 
-    bool load(const std::filesystem::path& common, const std::filesystem::path& root,
-              std::string_view code, const Chapter& chapter) {
-        Timeline timeline;
-        const auto relative = std::filesystem::path(L"chapters") / chapter.file;
-        auto file = root / relative;
-        file += L".json";
-        audio_ = common / relative;
-        audio_ += L".ogg";
-        commonRoot_ = common;
-        localeRoot_ = root;
-        locale_ = code;
-        if (code.empty()) {
-            if (!timeline.read(file, chapter.video)) return false;
-        } else {
-            std::ifstream catalog(root / L"library.json", std::ios::binary);
-            std::ifstream sound(audio_, std::ios::binary);
-            if (!catalog || !sound) return false;
-            const auto library = nlohmann::json::parse(catalog, nullptr, false);
-            try {
-                if (library.at("version") != 3 || library.at("locale") != locale_) return false;
-                for (auto id : {"pause", "resume", "return_title", "confirm_return", "yes", "no",
-                                "chapter", "radio", "menu", "select", "playback"}) {
-                    auto value = decode(library.at("ui").at(id).get_ref<const std::string&>());
-                    if (value.empty() || value.find(L'\0') != std::wstring::npos) return false;
-                    ui_.emplace(id, std::move(value));
-                }
-            } catch (const nlohmann::json::exception&) {
-                return false;
+    bool loadLibrary(const std::filesystem::path& root) {
+        std::ifstream catalog(root / L"library.json", std::ios::binary);
+        if (!catalog) return false;
+        library_ = nlohmann::json::parse(catalog, nullptr, false);
+        try {
+            if (library_.at("version") != 3 || library_.at("locale") != locale_) return false;
+            for (auto id : {"pause", "resume", "return_title", "confirm_return", "yes", "no",
+                            "chapter", "radio", "menu", "select", "playback"}) {
+                auto value = decode(library_.at("ui").at(id).get_ref<const std::string&>());
+                if (value.empty() || value.find(L'\0') != std::wstring::npos) return false;
+                ui_.emplace(id, std::move(value));
             }
-            auto clock = common / relative;
-            clock += L".json";
-            if (!timeline.read(file, chapter.video, clock, library,
-                               std::filesystem::path(chapter.file).generic_u8string())) return false;
+        } catch (const nlohmann::json::exception&) {
+            return false;
         }
+        return true;
+    }
+
+    bool loadFont(const std::filesystem::path& root) {
+#ifdef DRAMA_VIDEO_AUDIT
+        ++fontLoads_;
+#endif
         Gdiplus::GdiplusStartupInput input;
         if (Gdiplus::GdiplusStartup(&graphics_, &input, nullptr) != Gdiplus::Ok) return false;
         std::ifstream fontMap(root / L"ui/ed_font.json", std::ios::binary);
@@ -442,8 +441,6 @@ private:
             sheet->GetHeight() != (letters.size() + 31) / 32 * 24 ||
             !picture(L"ui", L"ed_cursor") || !picture(L"ui", L"st_win00")) return false;
         if (!cacheInk(sheet)) return false;
-        if (!chapter.video) for (const auto& scene : timeline.scenes)
-            if (!picture(L"backgrounds", scene.picture)) return false;
         for (size_t i = 0; i < letters.size(); ++i) {
             if (!glyphs_.emplace(letters[i], static_cast<int>(i)).second) return false;
             if (widthArray) {
@@ -456,6 +453,33 @@ private:
                 }
             }
         }
+        return true;
+    }
+
+    bool load(const std::filesystem::path& common, const std::filesystem::path& root,
+              std::string_view code, const Chapter& chapter) {
+        Timeline timeline;
+        const auto relative = std::filesystem::path(L"chapters") / chapter.file;
+        auto file = root / relative;
+        file += L".json";
+        audio_ = common / relative;
+        audio_ += L".ogg";
+        commonRoot_ = common;
+        localeRoot_ = root;
+        locale_ = code;
+        if (code.empty()) {
+            if (!timeline.read(file, chapter.video)) return false;
+        } else {
+            std::ifstream sound(audio_, std::ios::binary);
+            if (!sound || (!graphics_ && !loadLibrary(root))) return false;
+            auto clock = common / relative;
+            clock += L".json";
+            if (!timeline.read(file, chapter.video, clock, library_,
+                               std::filesystem::path(chapter.file).generic_u8string())) return false;
+        }
+        if (!graphics_ && !loadFont(root)) return false;
+        if (!chapter.video) for (const auto& scene : timeline.scenes)
+            if (!picture(L"backgrounds", scene.picture)) return false;
         size_t maxGlyphs = 0;
         for (const auto& cue : timeline.cues) {
             maxGlyphs = (std::max)(maxGlyphs, cue.text.size());
@@ -496,18 +520,10 @@ public:
         refresh_ = Refresh::Full;
     }
 
-    void close() {
+private:
+    void closeChapter() {
         releaseTexture();
         video_.close();
-        glyphs_.clear();
-        widths_.clear();
-        spaceWidth_ = 10;
-        fastReveal_ = false;
-        singleStep_ = false;
-        ui_.clear();
-        locale_.clear();
-        commonRoot_.clear();
-        localeRoot_.clear();
         audio_.clear();
         window_.clear();
         cursorCount_ = frame_ = videoMs_ = 0;
@@ -516,15 +532,35 @@ public:
         cursors_ = {};
         pictures_.clear();
         plateLeft_.clear();
-        ink_.clear();
-        if (graphics_) Gdiplus::GdiplusShutdown(graphics_);
-        graphics_ = 0;
         timeline_ = {};
         actors_ = active_ = nullptr;
         scene_ = nullptr;
         nativeBackdrop_ = false;
     }
 
+public:
+    void close() {
+        closeChapter();
+        glyphs_.clear();
+        widths_.clear();
+        spaceWidth_ = 10;
+        fastReveal_ = false;
+        singleStep_ = false;
+        ui_.clear();
+        library_ = nullptr;
+        locale_.clear();
+        commonRoot_.clear();
+        localeRoot_.clear();
+        uiPictures_.clear();
+        ink_.clear();
+        if (graphics_) Gdiplus::GdiplusShutdown(graphics_);
+        graphics_ = 0;
+    }
+
+#ifdef DRAMA_VIDEO_AUDIT
+    size_t auditFontLoads() const { return fontLoads_; }
+    IDirect3DTexture9* auditComments() const { return comments_.Get(); }
+#endif
     ~Presentation() { close(); }
     unsigned duration() const { return timeline_.duration; }
     const Timeline& timeline() const { return timeline_; }
@@ -640,11 +676,19 @@ public:
                 const LONG margin = LONG(left + 1.f), bars = LONG(y + 1.f);
                 const LONG w = LONG(view.Width), h = LONG(view.Height);
                 if (!paused) {
-                    if (margin || bars) device->Clear(0, nullptr, D3DCLEAR_TARGET, 0xff000000, 1, 0);
-                } else if (margin || bars) {
-                    const D3DRECT masks[] = {{0,0,margin,h},{w-margin,0,w,h},
-                                             {0,0,w,bars},{0,h-bars,w,h}};
-                    device->Clear(2, masks + (margin ? 0 : 2), D3DCLEAR_TARGET, 0xff000000, 1, 0);
+                    if (margin > 0 || bars > 0) device->Clear(0, nullptr, D3DCLEAR_TARGET, 0xff000000, 1, 0);
+                } else if (margin > 0 || bars > 0) {
+                    D3DRECT masks[4];
+                    DWORD count = 0;
+                    if (margin > 0) {
+                        masks[count++] = {0, 0, margin, h};
+                        masks[count++] = {w - margin, 0, w, h};
+                    }
+                    if (bars > 0) {
+                        masks[count++] = {0, 0, w, bars};
+                        masks[count++] = {0, h - bars, w, h};
+                    }
+                    device->Clear(count, masks, D3DCLEAR_TARGET, 0xff000000, 1, 0);
                 }
                 device->SetRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
                 device->SetTexture(0, video_.texture());
@@ -699,7 +743,8 @@ private:
         const bool localized = std::wstring_view(dir) == L"nameplates" ||
                                (std::wstring_view(dir) == L"ui" && id == L"ed_font");
         auto path = (localized ? localeRoot_ : commonRoot_) / dir / (id + L".png");
-        auto [entry, fresh] = pictures_.try_emplace(path);
+        auto& cache = std::wstring_view(dir) == L"ui" ? uiPictures_ : pictures_;
+        auto [entry, fresh] = cache.try_emplace(path);
         if (fresh) {
             auto bitmap = std::make_unique<Gdiplus::Bitmap>(path.c_str());
             if (bitmap->GetLastStatus() == Gdiplus::Ok) entry->second = std::move(bitmap);
@@ -987,10 +1032,14 @@ private:
     const Scene* scene_ = nullptr;
     const std::vector<size_t>* active_ = nullptr;
     const std::vector<size_t>* actors_ = nullptr;
-    std::unordered_map<std::filesystem::path, std::unique_ptr<Gdiplus::Bitmap>> pictures_;
+    std::unordered_map<std::filesystem::path, std::unique_ptr<Gdiplus::Bitmap>> pictures_, uiPictures_;
+    nlohmann::json library_;
     std::unordered_map<const Gdiplus::Bitmap*, int> plateLeft_;
     IDirect3DDevice9* device_ = nullptr;
     IDirect3DTexture9* texture_ = nullptr;
+#ifdef DRAMA_VIDEO_AUDIT
+    size_t fontLoads_ = 0;
+#endif
     ULONG_PTR graphics_ = 0;
     Refresh refresh_ = Refresh::Full;
     std::vector<DWORD> window_;

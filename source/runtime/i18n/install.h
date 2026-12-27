@@ -5,7 +5,7 @@ namespace i18n {
 // Map a hash-verified *data copy*. No executable image is loaded by the installer.
 struct StockImage {
     std::vector<BYTE> mapped;
-    std::set<DWORD> relocations;
+    std::vector<DWORD> relocations;
     DWORD codeEnd{}, rdataEnd{};
     static constexpr char digest[] = "11270cf2da851054aa6c1bff309d50b042429abd936dca5df833bcd1de5e6c46";
 
@@ -24,27 +24,33 @@ struct StockImage {
             memcpy(mapped.data() + section[i].VirtualAddress, src + section[i].PointerToRawData,
                    section[i].SizeOfRawData);
         const auto& dir = opt.DataDirectory[IMAGE_DIRECTORY_ENTRY_BASERELOC];
+        relocations.reserve(dir.Size / 2);
         for (DWORD off = 0; off < dir.Size;) {
             auto block = reinterpret_cast<const IMAGE_BASE_RELOCATION*>(mapped.data()+dir.VirtualAddress+off);
             const auto words = reinterpret_cast<const WORD*>(block+1);
             for (unsigned i = 0; i < (block->SizeOfBlock-sizeof(*block))/2; ++i) {
                 if (words[i] >> 12 != IMAGE_REL_BASED_HIGHLOW) continue;
                 const DWORD rva = block->VirtualAddress+(words[i]&4095);
-                relocations.insert(rva);
+                relocations.push_back(rva);
                 DWORD relocated = readUnaligned<DWORD>(mapped.data() + rva) + (DWORD(base) - opt.ImageBase);
                 memcpy(mapped.data() + rva, &relocated, sizeof(relocated));
             }
             off += block->SizeOfBlock;
         }
+        std::sort(relocations.begin(), relocations.end());
     }
     void match(DWORD rva, DWORD size) const {
         require(size && rva >= 0x1000 && rva < rdataEnd && size <= rdataEnd-rva &&
                 (rva >= 0x16B000 || rva+size <= codeEnd) &&
                 memcmp(image+rva,mapped.data()+rva,size)==0, "Host signature mismatch");
     }
+    bool hasRelocation(DWORD rva) const noexcept {
+        return std::binary_search(relocations.begin(), relocations.end(), rva);
+    }
     void operand(DWORD rva, DWORD target) const {
         match(rva,4);
-        require(relocations.count(rva) && readUnaligned<BYTE*>(image + rva) == image + target, "Wrong relocated operand");
+        require(hasRelocation(rva) &&
+                readUnaligned<BYTE*>(image + rva) == image + target, "Wrong relocated operand");
     }
 };
 struct Import { DWORD slot; const wchar_t* dll; const char* symbol; };

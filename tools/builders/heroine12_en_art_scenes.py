@@ -21,6 +21,7 @@ WORK = ROOT / ".build/work/heroine12_v2"
 SITE = ROOT / ".build/tmfools2013/site"
 PLAN = ROOT / "source/content/eng/heroine12/image_text_plan.json"
 ROWS = json.loads(PLAN.read_text(encoding="utf8"))["images"]
+REPO_FONTS = ROOT / "source/fonts"
 FONTS = Path("C:/Windows/Fonts")
 SS = 4
 BOSSES = (44, 119, 95, 31, 10, 26, 100, 70, 39, 2, 74, 11, 77)
@@ -80,7 +81,10 @@ def plate(prefix):
 
 @lru_cache(maxsize=40)
 def font(face, px):
-    return ImageFont.truetype(str(FONTS / (face + ".ttf")), px)
+    file = REPO_FONTS / (face + ".ttf")
+    if not file.is_file():
+        file = FONTS / (face + ".ttf")
+    return ImageFont.truetype(str(file), px)
 
 
 def rgb(c):
@@ -108,7 +112,7 @@ def inflated(a, n):
 
 def letter(im, box, text, face="seguibl", fill="white", edges=(), shadow=None,
            angle=0, shear=0, align="center", fit=False, texture=0, perspective=0,
-           depth=0, depth_color="#351500", debug=False):
+           depth=0, depth_color="#351500", debug=False, *, resample=Image.Resampling.LANCZOS):
     """Optical ink bounds, with independent contour, shadow and extrusion radii."""
     x, y, x1, y1 = box
     tw, th = round((x1-x)*SS), round((y1-y)*SS)
@@ -162,7 +166,7 @@ def letter(im, box, text, face="seguibl", fill="white", edges=(), shadow=None,
         art = Image.frombytes("RGBa", (pixels.shape[1], pixels.shape[0]), pixels.tobytes())
     if angle:
         art = art.rotate(angle, expand=True, resample=Image.Resampling.BICUBIC)
-    art = art.resize(tuple(round(v/SS) for v in art.size), Image.Resampling.LANCZOS).convert("RGBA")
+    art = art.resize(tuple(round(v/SS) for v in art.size), resample).convert("RGBA")
     cx = x + tw/(2*SS) if align == "left" else (x+x1)/2
     ox, oy = round(cx-art.width/2), round((y+y1-art.height)/2)
     if debug:
@@ -264,13 +268,13 @@ def logo(im, i, box, mini=False):
         if mini:
             ink(0, 0, 1, .24, "Sickly Kid Sister Idol", POP, "#ff8f93", [(5, "white")])
             ink(.1, .31, .9, .55, "in Quarantine", POP, "#ff8f93", [(5, "white")])
-            ink(.02, .65, .98, 1, "Kanata Ishizue", POP, "#71b7fa", [(5, "white")])
+            ink(.02, .65, .98, 1, "Ishizue Kanata", POP, "#71b7fa", [(5, "white")])
         else:
             for pos, text, col in [((91, 148, 361, 185), "Sickly Kid", "#ff9094"),
                                    ((69, 204, 392, 241), "Sister Idol", "#ff9094"),
                                    ((47, 260, 417, 297), "in Quarantine", "#ff9094"),
-                                   ((63, 327, 397, 387), "Kanata", "#79b9fb"),
-                                   ((96, 414, 424, 474), "Ishizue", "#79b9fb")]:
+                                   ((63, 327, 397, 387), "Ishizue", "#79b9fb"),
+                                   ((96, 414, 424, 474), "Kanata", "#79b9fb")]:
                 letter(im, pos, text, HAND, col, [(6, "white")], (2.3, 2.3, .8, "#55301d", .87), 4)
     elif i == 31:
         for coords, s in [((.09, 0, .93, .32), "Beheading Bunny"),
@@ -280,7 +284,7 @@ def logo(im, i, box, mini=False):
                 (2, 4, 9, "black" if not mini else "white", 1), angle=2.7)
     elif i == 39:
         for pos, label, color in [((.16, 0, .84, .35), "Schoolgirl Idol", "#b68147"),
-                                  ((0, .51, 1, 1), "Homura Hinooka", "#ffa5bf")]:
+                                  ((0, .51, 1, 1), "Hinooka Homura", "#ffa5bf")]:
             ink(*pos, label, "ariblk", color, [(5, "white")], (1, 1, 5, "#714c66", .7), angle=-1)
     elif i == 44:
         ink(0, 0, 1, 1, "Mousney Idol", "ariblk", "#ff7484", [(4, "white"), (1, "#be424d")] if mini else [(1.4, "#bd4855")],
@@ -292,9 +296,11 @@ def logo(im, i, box, mini=False):
         start = 0
         for j, (ch, advance) in enumerate(zip("FLUFFCUEID", advances)):
             end = start + advance/sum(advances)
-            ink(start, .37-(j%3)*.026, end-.01, .97+(j%2)*.03, ch, "comicbd",
-                "#ffb42c" if j%2 == 0 else "#ffdc04", [(7.8, "#693b07")],
-                (0, 2, 1, DARK, .7), angle=(3, -3, 2, -1)[j%4])
+            # Leave room for both rotated contours. Area sampling confines
+            # the antialiasing to the painted pixels on the miniature too.
+            ink(start, .37-(j%3)*.026, end - (.031 if mini else .023), .97+(j%2)*.03, ch, "comicbd",
+                "#ffb42c" if j%2 == 0 else "#ffdc04", [(4 if mini else 4.5, "#693b07")],
+                (0, 2, 1, DARK, .7), angle=(1.5, -1.5, 1, -.5)[j%4], resample=Image.Resampling.BOX)
             start = end
     elif i == 74:
         for pos, s in [((0, 0, 1, .35), "Kamikaze Magical Girl"), ((0, .51, 1, 1), "JEANNE")]:
@@ -311,7 +317,7 @@ def logo(im, i, box, mini=False):
         # The dark field is the original, very deep extruded letter silhouette.
         ink(.038, 0, .962, .26, "Unidentified Flying Idol", "ariblk", "#98d9ff",
             [(8, "black")], perspective=.038, depth=9, depth_color="black")
-        ink(0, .33, 1, 1, "AOKO AOZAKI", "ariblk", "#607efd",
+        ink(0, .33, 1, 1, "AOZAKI AOKO", "ariblk", "#607efd",
             [(10, "black")], perspective=.067, depth=36, depth_color="black")
     elif i == 119:
         ink(0, 0, 1, 1, "ARMED GORGON", "georgiab", "black", [(2.4, "white")],
@@ -800,25 +806,42 @@ def preview(i, im, logo_img=None):
                (0, 0, 2, "white", .74), fit=True, align="left" if not dx else "center")
 
 
+def podium_hair_mask(orig16):
+    """Extract the exact foreground hair lock hanging in front of podium frame 16."""
+    p14 = np.asarray(source(14).convert("RGB"))
+    p16 = np.asarray(orig16.convert("RGB"))
+    diff = np.abs(p16.astype(np.int16) - p14.astype(np.int16)).max(axis=2)
+    mask = np.zeros(p16.shape[:2], np.uint8)
+    sub = (diff[215:250, 204:252] > 14).astype(np.uint8) * 255
+    sub = cv2.morphologyEx(sub, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    mask[215:250, 204:252] = sub
+    poly = area(orig16, (204, 205, 251, 205, 251, 248, 238, 241, 214, 231))
+    mask &= poly
+    return mask
+
+
 def podium(i, im):
-    # Clone the panel's own lit and shadowed fibres. The lower point of the
-    # boar's hair overlaps the first ideograph in the leap frame only.
+    # Clone the panel's own lit and shadowed fibres. In frame 16 the text stays at the
+    # exact same box position as frames 14/34/46/66, and the hair lock composites in front.
+    orig16 = im.copy() if i == 16 else None
+    hair = podium_hair_mask(orig16) if i == 16 else None
     a = np.array(im)
     ink = area(im, (215, 237, 303, 279))
-    if i == 16:
-        ink[area(im, (204, 206, 251, 206, 251, 246, 238, 238, 221, 231)) != 0] = 0
+    if hair is not None:
+        ink[hair != 0] = 0
     mask = inflated(((a[..., 0]<156) & (ink>0)).astype("uint8")*255, 1)
-    if i == 16:
-        mask[area(im, (204, 205, 251, 205, 251, 246, 239, 238, 215, 230)) != 0] = 0
+    if hair is not None:
+        mask[hair != 0] = 0
     y, x = np.nonzero(mask)
     # Sample from the clean margins on the same face of the wooden box.
     a[y, x, :3] = a[y, np.where(x%6<3, 212+x%3, 305+x%3), :3]
     im.paste(Image.fromarray(a), mask=Image.fromarray(mask))
-    # Leave the airborne boar's lock of hair exposed on the upper left.
-    first = (255, 236, 302, 255) if i == 16 else (228, 235, 292, 255)
-    for rect, word in zip((first, (220, 260, 300, 281)), ROWS[i]["eng"].split(), strict=True):
+    # Keep the exact same alignment across every podium frame; composite hair back on top.
+    for rect, word in zip(((228, 235, 292, 255), (220, 260, 300, 281)), ROWS[i]["eng"].split(), strict=True):
         letter(im, rect, word, BRUSH, "#1a0b0a", [(.55, "#1d0e0b")],
                angle=-1.0, perspective=.018, texture=.11)
+    if hair is not None:
+        im.paste(orig16, mask=Image.fromarray(hair))
 
 
 def complaint(im):
@@ -887,9 +910,33 @@ def comic(i, im):
     elif i == 68:
         m = ink_mask(im, [(126, 87, 173, 135), (179, 131, 244, 159)], lambda r,g,b: r<192, 1)
         heal(im, m, 0)
-        type_line((123, 88, 177, 102), "Serves", "comicbd", -31)
-        type_line((109, 108, 170, 122), "you right!", "comicbd", -31)
-        type_line((186, 128, 245, 151), "LOL", "comicz", -12)
+        if letter.__name__ == "letter":
+            def warp_book(lines, face_name, quad, pad_ratio=0.14):
+                f = font(face_name, 140)
+                glyphs = []
+                for ln in lines:
+                    gm = f.getmask(ln, mode="L")
+                    mi = Image.frombytes("L", gm.size, bytes(gm))
+                    glyphs.append(mi.crop(mi.getbbox()))
+                gap = round(max(g.height for g in glyphs) * 0.24)
+                tw = max(g.width for g in glyphs)
+                th = sum(g.height for g in glyphs) + gap * (len(glyphs) - 1)
+                mx, my = round(tw * pad_ratio), round(th * pad_ratio)
+                src = np.zeros((th + 2 * my, tw + 2 * mx), np.uint8)
+                cy = my
+                for g in glyphs:
+                    cx = mx + (tw - g.width) // 2
+                    src[cy:cy + g.height, cx:cx + g.width] = np.asarray(g)
+                    cy += g.height + gap
+                sh, sw = src.shape
+                ss = 4
+                dst = np.float32(quad) * ss
+                M = cv2.getPerspectiveTransform(np.float32([(0, 0), (sw, 0), (sw, sh), (0, sh)]), dst)
+                warped = cv2.warpPerspective(src, M, (im.width * ss, im.height * ss), flags=cv2.INTER_CUBIC)
+                alpha = Image.fromarray(warped).resize(im.size, Image.Resampling.LANCZOS)
+                im.paste("#100d13", (0, 0), alpha)
+            warp_book(["Serves", "you right!"], "comicbd", [(124, 73), (176, 114), (151, 153), (99, 113)])
+            warp_book(["LOL"], "comicz", [(193, 126), (255, 136), (241, 166), (180, 156)])
     elif i == 79:
         white((91, 161, 153, 328), (102, 328, 154, 449), (156, 105, 226, 218), (224, 131, 229, 149),
               (153, 139, 215, 140, 238, 201, 207, 217, 153, 216),
@@ -921,13 +968,27 @@ def comic(i, im):
             letter(im, (x, (y+Y-h)/2, X, (y+Y+h)/2), word, "comicz", "#0c090e",
                    [(1.6, "white")] if j >= 8 else (), angle=(6, -9, -6)[j%3])
     elif i == 101:
-        heal(im, ink_mask(im, [(344, 396, 460, 430)], lambda r,g,b: r<165, 1), 0)
+        # Reconstruct the smooth whiteboard gradient cleanly, removing both dark kanji and their bright [255,255,255] JP halo.
+        arr = np.asarray(im, dtype=np.float32)
+        x0, x1, y0, y1 = 345, 458, 391, 434
+        top_row = np.median(arr[386:390, x0:x1], axis=0)
+        bot_row = np.median(arr[434:438, x0:x1], axis=0)
+        top_row = cv2.GaussianBlur(top_row[None, :, :], (15, 1), 0)[0]
+        bot_row = cv2.GaussianBlur(bot_row[None, :, :], (15, 1), 0)[0]
+        t = np.linspace(0.0, 1.0, y1 - y0)[:, None, None]
+        grad = np.clip((1.0 - t) * top_row[None, :, :] + t * bot_row[None, :, :], 0, 255).astype(np.uint8)
+        patch = arr.astype(np.uint8).copy()
+        patch[y0:y1, x0:x1] = grad
+        mask = np.zeros(arr.shape[:2], np.uint8)
+        mask[y0:y1, x0:x1] = 255
+        heal(im, mask, 0, donor=Image.fromarray(patch), feather=1.5)
         letter(im, (347, 397, 455, 426), "Interviews", BRUSH, "#191511", angle=1.2)
     elif i == 102:
         white((24, 26, 394, 508))
-        for y, word, w in [(53, "The big", 229), (146, "difference", 335),
-                           (239, "from Saber?", 363), (391, "Sex appeal?", 362)]:
-            letter(im, ((421-w)/2, y, (421+w)/2, y+67), word, "palabi", "black")
+        # Leave x=[22..140], y=[425..492] clean for the delayed (laughs) overlay at (211, 457).
+        for y, word, w in [(36, "The big", 216), (118, "difference", 318),
+                           (200, "from Saber?", 346), (322, "Sex appeal?", 346)]:
+            letter(im, ((421-w)/2, y, (421+w)/2, y+62), word, "palabi", "black")
 
 
 def md5_name(tag):
@@ -977,7 +1038,7 @@ def credits(i):
             y = block(34, y, role, [name])
         heroine = [lines[p+1]]
         if i == 27:
-            heroine = [lines[p+1].removesuffix(" Kanata Ishizue"), "Kanata Ishizue"]
+            heroine = [lines[p+1].removesuffix(" Ishizue Kanata"), "Ishizue Kanata"]
         y = block(34, y, "Gold Heroine", heroine)
         y = block(34, y, lines[p+2], [lines[p+3]])
         x = 411

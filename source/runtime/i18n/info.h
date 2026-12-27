@@ -69,7 +69,7 @@ public:
         if (!old) return localeFailure("info.page+D8");
         if (!showingKeys(old)) return localeFailure("info.directText+50");
         ScopedResolveMode scope(next, "base");
-        const char* path = next->lang == AppLang::Eng ? ".\\Information\\eng\\OptionInfo.ini"
+        const char* path = next->nativeSlot == 1 ? ".\\Information\\eng\\OptionInfo.ini"
                                                        : ".\\Information\\jpn\\OptionInfo.ini";
         if (hostRoute(next, path, Operation::PackCheck).action != Action::Override)
             return localeFailure("info.OptionInfo.route");

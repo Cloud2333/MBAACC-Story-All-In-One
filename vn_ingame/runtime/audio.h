@@ -24,15 +24,6 @@
 
 namespace vn_ingame {
 
-using VorbisDecoder = std::unique_ptr<stb_vorbis, decltype(&stb_vorbis_close)>;
-
-inline VorbisDecoder openVorbis(const std::filesystem::path& path) {
-    FILE* input = nullptr;
-    if (_wfopen_s(&input, path.c_str(), L"rb") != 0) return {nullptr, stb_vorbis_close};
-    // stb owns the file on both successful decode and failed initialization.
-    return {stb_vorbis_open_file(input, 1, nullptr, nullptr), stb_vorbis_close};
-}
-
 inline float audioGain(long hundredthsDb) {
     if (hundredthsDb <= -10000) return 0.0f;
     return std::pow(10.0f, static_cast<float>((std::min)(0L, hundredthsDb)) / 2000.0f);
@@ -41,17 +32,20 @@ inline float audioGain(long hundredthsDb) {
 inline void attenuatePcm(std::vector<char>& samples, unsigned bits, float gain) {
     if (gain == 1.0f || (bits != 8 && bits != 16 && bits != 24 && bits != 32)) return;
     const unsigned bytes = bits / 8;
-    for (size_t offset = 0; offset + bytes <= samples.size(); offset += bytes) {
-        if (bytes == 1) {
-            const int sample = static_cast<unsigned char>(samples[offset]) - 128;
-            samples[offset] = static_cast<char>((std::clamp)(128L + std::lround(sample * gain), 0L, 255L));
-        } else {
-            // Left-align signed little-endian PCM in a 32-bit integer, including 24-bit WAVs.
-            std::int32_t sample = 0;
-            std::memcpy(reinterpret_cast<char*>(&sample) + 4 - bytes, samples.data() + offset, bytes);
-            const auto scaled = static_cast<std::int32_t>((std::clamp)(sample * static_cast<double>(gain), -2147483648.0, 2147483647.0));
-            std::memcpy(samples.data() + offset, reinterpret_cast<const char*>(&scaled) + 4 - bytes, bytes);
+    if (bytes == 1) {
+        for (char& byte : samples) {
+            const int sample = static_cast<unsigned char>(byte) - 128;
+            byte = static_cast<char>((std::clamp)(128L + std::lround(sample * gain), 0L, 255L));
         }
+        return;
+    }
+    const double dGain = static_cast<double>(gain);
+    for (size_t offset = 0; offset + bytes <= samples.size(); offset += bytes) {
+        // Left-align signed little-endian PCM in a 32-bit integer, including 24-bit WAVs.
+        std::int32_t sample = 0;
+        std::memcpy(reinterpret_cast<char*>(&sample) + 4 - bytes, samples.data() + offset, bytes);
+        const auto scaled = static_cast<std::int32_t>((std::clamp)(sample * dGain, -2147483648.0, 2147483647.0));
+        std::memcpy(samples.data() + offset, reinterpret_cast<const char*>(&scaled) + 4 - bytes, bytes);
     }
 }
 
@@ -115,7 +109,7 @@ public:
         if (!close()) return false;
         if (file.empty()) return true;
         WAVEFORMATEX format{};
-        if (file.extension() == L".ogg") {
+        if (_wcsicmp(file.extension().c_str(), L".ogg") == 0) {
             if (!readVorbis(file, format)) return false;
         } else if (!readWave(file, format)) return false;
         attenuatePcm(samples_, format.wBitsPerSample, volume_ * cueGain);
@@ -176,7 +170,10 @@ public:
         return true;
     }
 
-    bool busy() const { return output_->device && !(header_.dwFlags & WHDR_DONE); }
+    bool busy() const {
+        const volatile DWORD& flags = header_.dwFlags;
+        return output_->device && !(flags & WHDR_DONE);
+    }
 
 private:
     static constexpr DWORD maxCueBytes = 100 * 1024 * 1024;

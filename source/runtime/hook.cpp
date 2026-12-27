@@ -12,6 +12,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <optional>
+#include <atomic>
+#include <mutex>
 #include <unordered_map>
 #include "boss_rush.h"
 #include "../../vn_ingame/runtime/overlay.h"
@@ -34,10 +36,15 @@
 #include "i18n/windows_text.h"
 #include "i18n/install.h"
 #include "work/base_ui/trilang_tables.inc"
+#include "prebattle_intros.h"
+#include "tag/tag_config.h"
+#include "tag/tag_replay.h"
 
 namespace {
 
 namespace ui = i18n::base_ui;
+static_assert(ui::count == 354 && std::size(ui::strings[0].value) == std::size(i18n::locales) &&
+              std::size(ui::sprites) == std::size(i18n::locales), "Regenerate the five-language UI tables");
 using i18n::AppLang;
 using i18n::Snapshot;
 using i18n::LocaleSnapshot;
@@ -69,6 +76,9 @@ static_assert(_countof(kDramaChapters) == std::size(ui::chapters));
 // The manual stage cursor uses separate exclusions for training and other modes.
 constexpr DWORD kStageCursorFilter = 0x0E2968;
 constexpr BYTE kStockStageCursorFilter[] = {0x75, 0x1F, 0x83, 0xFF, 0xFF, 0x74, 0x3C};
+constexpr DWORD kStageTitleCheck = 0x0E2E30;
+// Validate the CMP and the following JE together. Only the seven-byte CMP is replaced.
+constexpr BYTE kStockStageTitleCheck[] = {0x83, 0xB8, 0x7C, 0x01, 0x00, 0x00, 0x01, 0x74, 0x4E};
 constexpr DWORD kRandomStageLimit = 0x104C0D;
 constexpr BYTE kStockRandomStageLimit[] = {0x42, 0x83, 0xFA, 0x64, 0x7C, 0xBD};
 
@@ -77,8 +87,6 @@ constexpr DWORD kDrawQuad = 0x06C160;
 constexpr DWORD kDialogueMaskTexture = 0x3CDCA8;
 constexpr DWORD kEndingMaskTexture = 0x1CB5DC;
 constexpr DWORD kQueuedEffect = 0x3CDB14;
-constexpr DWORD kSpriteBlend = 0x1CB62E;
-constexpr DWORD kSpriteFilter = 0x1CB62F;
 constexpr DWORD kDialogueBloomCalls[] = {
     0x114283, 0x1142A5, 0x1142DC, 0x1142FE, 0x11433A,
     0x11435C, 0x114385, 0x1143A8, 0x1144AF, 0x1144D2,
@@ -90,8 +98,10 @@ constexpr DWORD kContinueNoiseDrawSite = 0x0F6558;
 constexpr DWORD kContinueMonoCalls[] = {0x0F6142};
 constexpr DWORD kContinueMonoTarget = 0x118580;
 // These quads are always textured. A missing resource would draw a solid quad.
-constexpr DWORD kVsTextureCalls[] = {0x102F57, 0x10358F, 0x1036D1, 0x1037BF};
+constexpr DWORD kVsTextureCalls[] = {0x100D7A, 0x102D9F, 0x102F57, 0x10358F, 0x1036D1, 0x1037BF};
 constexpr DWORD kNextStageTextureCalls[] = {0x0FA40A, 0x0FA49D, 0x0FA52A, 0x0FA594};
+constexpr DWORD kGiantBossKoHook = 0x0CA80B;
+const BYTE kStockGiantBossKo[] = {0x89, 0x4C, 0x24, 0x3C, 0xE9, 0x1C, 0x01, 0x00, 0x00};
 constexpr DWORD kStoryMenuItemHook = 0x0841EF;
 constexpr DWORD kStoryPageAppendHook = 0x0847DE;
 constexpr DWORD kStoryDispatchHook = 0x0852B5;
@@ -110,10 +120,34 @@ constexpr DWORD kResetHook = 0x10F47E;
 constexpr DWORD kDialogueAutoWaitHook = 0x1174DF;
 constexpr DWORD kDialogueVoiceCall = 0x116674;
 constexpr DWORD kDialogueGlyphHook = 0x117440;
+constexpr DWORD kKorCommandListStep = 0x06FF6F;
+constexpr DWORD kKorWinStep = 0x0DD0A4;
+constexpr DWORD kKorStoryX = 0x114FF4;
+constexpr DWORD kKorStoryBreak = 0x115140;
+constexpr DWORD kKorStoryStep = 0x1151F4;
+constexpr DWORD kKorStoryTriangle = 0x1153B2;
 constexpr DWORD kEndingLineSlotCall = 0x11683D;
 constexpr DWORD kStoryBgmCall = 0x115D5D;
 constexpr DWORD kStoryBgmCalls[] = {kStoryBgmCall};
 constexpr DWORD kStoryBgmTarget = 0x1213A0;
+constexpr DWORD kCssBgmCalls[] = {0x07E955};
+constexpr DWORD kRushCurtainCalls[] = {0x0CB9DD};
+constexpr DWORD kRushParticipationCalls[] = {0x0CB582};
+constexpr DWORD kRushStageVisitCalls[] = {0x0CB58D};
+constexpr DWORD kRushEventCalls[] = {0x0CB59B};
+constexpr DWORD kRushContinueCalls[] = {0x093E07};
+constexpr DWORD kLocalWheelInitCalls[] = {0x0E7E5C};
+constexpr DWORD kLocalWheelCycleCalls[] = {0x0E7E9C};
+constexpr DWORD kLocalWheelConfirmCalls[] = {0x0E7EA6};
+constexpr DWORD kLocalWheelDrawCalls[] = {0x08262B};
+constexpr DWORD kLocalPaletteInputCalls[] = {0x081D52, 0x081F46};
+constexpr DWORD kLocalPaletteDrawCalls[] = {0x0825BC};
+constexpr DWORD kLocalPreviewRefreshCalls[] = {0x0E4559};
+constexpr DWORD kLocalPreviewDrawCalls[] = {0x0E49B1};
+constexpr DWORD kLocalCommandListCalls[] = {0x0A4CAD};
+constexpr DWORD kLocalScrollBarCalls[] = {0x0A620D};
+constexpr DWORD kLocalReplayNameCalls[] = {0x097F21, 0x097F91};
+constexpr DWORD kCssArcadeResetCalls[] = {0x07F03C};
 constexpr DWORD kStoryWaitHook = 0x115A98;
 constexpr DWORD kStoryWaitRva = 0x3CDD60;
 constexpr size_t kStoryWaitSize = 7;
@@ -132,6 +166,15 @@ const BYTE kStockReset[] = {0x8B, 0x11, 0xFF, 0x52, 0x40};
 const BYTE kStockDialogueAutoWait[] = {0xFF, 0x46, 0x08, 0xB9, 0x02, 0x00, 0x00, 0x00, 0x83, 0x7E, 0x08, 0x78, 0x0F, 0x4F, 0xF9};
 const BYTE kStockDialogueVoiceCall[] = {0xE8, 0x57, 0xB3, 0x00, 0x00};
 const BYTE kStockDialogueGlyph[] = {0x8B, 0x44, 0x24, 0x14, 0x83, 0x78, 0x04, 0x00};
+const BYTE kStockKorCommandListStep[] = {0x0F, 0xB7, 0x44, 0x24, 0x2A, 0x01, 0x44, 0x24, 0x10};
+const BYTE kStockKorWinStep[] = {0x8B, 0x44, 0x24, 0x2C, 0x03, 0xF7};
+const BYTE kStockKorStoryX[] = {
+    0x8B, 0x47, 0xE0, 0x8B, 0xFB, 0x8B, 0x4D, 0xE8,
+    0x0F, 0xAF, 0xF9, 0x89, 0x45, 0xC0, 0x03, 0xF8,
+};
+const BYTE kStockKorStoryBreak[] = {0xC7, 0x45, 0xE8, 0x00, 0x00, 0x00, 0x00};
+const BYTE kStockKorStoryStep[] = {0xFF, 0x45, 0xE8, 0x8B, 0x55, 0xEC};
+const BYTE kStockKorStoryTriangle[] = {0x0F, 0xAF, 0xDE, 0x03, 0x5F, 0xE0};
 const BYTE kStockEndingLineSlotCall[] = {0xE8, 0x9E, 0xEC, 0xFF, 0xFF};
 const BYTE kStockCssDraw[] = {0xE8, 0x56, 0x6B, 0x06, 0x00};
 constexpr DWORD kOpMovieOperand = 0x00589148;
@@ -237,13 +280,12 @@ constexpr unsigned kDramaMusicSlot = 121;
 constexpr wchar_t kDramaVirtualMusic[] = L"bgm\\mbaacc_drama.ogg";
 constexpr DWORD kArcadeMenuLaunchCalls[] = {0x085301};
 constexpr DWORD kArcadeMenuLaunch = 0x083CA0;
-constexpr DWORD kStoryBaseDirOperand = 0x00585FA8;
 constexpr DWORD kStoryBaseDirRefs[] = {
     0x06E570, 0x06E5A3, 0x06E5F0, 0x06E623, 0x06E670,
     0x06E6A3, 0x06E6F0, 0x06E723, 0x06E772, 0x06E7A5,
     0x073B02, 0x0DA8B3, 0x0DD28F,
 };
-// Display integration RVAs and call tables (kept here for offline_regression.py).
+// Display integration RVAs and call tables.
 constexpr DWORD kLoadAppIni = 0x0F2B20;
 constexpr DWORD kLoadAppIniCalls[] = {0x0F309D};
 constexpr DWORD kSaveAppIni = 0x0F2DB0;
@@ -308,8 +350,30 @@ DWORD opMovieResume = 0;
 DWORD cssOrigBgDrawFunc = 0;
 DWORD cssDrawResume = 0;
 DWORD cssBgSkipResume = 0;
+DWORD giantBossKoResume = 0;
 int g_storyEdition = 0;
 bool vsSelected = false;
+// The legacy VS routing bit also covers network and auto spectate. Only these
+// specific local menu actions can authorize an expanded native selection.
+enum class LocalBossOwner { None, Player, Cpu, CpuPair, Training, Replay };
+std::atomic<LocalBossOwner> g_localBossOwner{LocalBossOwner::None};
+using IntroMode = prebattle::IntroModeKind;
+using IntroId = prebattle::IntroVariantId;
+prebattle::IntroSession g_prebattle; // Owns the independent selector across matches.
+void resetPrebattle() noexcept;
+boss_rush::BossRushRun g_bossRush;
+boss_rush::GAkihaIntroState g_bossIntro;
+boss_rush::Progress g_bossProgress{};
+uint32_t g_bossRoundStamp = 0;
+bool g_bossOwnsIntrusion = false;
+bool g_bossAbortPending = false;
+void resetBossRush() noexcept;
+void beginBossSelection();
+void captureBossResult(unsigned winner, int result) noexcept;
+void commitBossResult(DWORD screen) noexcept;
+void applyBossRoundRules() noexcept;
+bool earthEncounter() noexcept;
+void checkBossStage() noexcept;
 bool g_resetArcadeRouteOnNextSelect = false;
 wchar_t g_opMoviePath[MAX_PATH]{};
 DWORD g_rngState = 0;
@@ -356,12 +420,12 @@ bool appendPath(wchar_t (&out)[N], const wchar_t* directory, const wchar_t* suff
     return wcscpy_s(out, directory) == 0 && wcscat_s(out, suffix) == 0;
 }
 
-void logLine(const char* line, bool reset = false) {
+void logLine(const char* line) {
     wchar_t path[MAX_PATH];
     if (!appendPath(path, modDirectory, L"hook.log")) return;
-    HANDLE file = CreateFileW(path, reset ? GENERIC_WRITE : FILE_APPEND_DATA,
+    HANDLE file = CreateFileW(path, FILE_APPEND_DATA,
                               FILE_SHARE_READ | FILE_SHARE_WRITE,
-                              nullptr, reset ? CREATE_ALWAYS : OPEN_ALWAYS,
+                              nullptr, OPEN_ALWAYS,
                               FILE_ATTRIBUTE_NORMAL, nullptr);
     if (file == INVALID_HANDLE_VALUE) return;
     DWORD written;
@@ -369,7 +433,7 @@ void logLine(const char* line, bool reset = false) {
     CloseHandle(file);
 }
 
-void drawQuad(void* texture, const int* arguments) {
+__declspec(noinline) void drawQuad(void* texture, const int* arguments) {
     i18n::drawHostQuad(gameImage, texture, arguments);
 }
 
@@ -443,6 +507,9 @@ void setSharedBgmLoop(int track, int edition) {
 }
 
 void setStoryEdition(int edition) {
+    resetPrebattle();
+    g_localBossOwner = LocalBossOwner::None;
+    resetBossRush();
     // The native loader caches the previous DAT path, but two editions can
     // now resolve that same relative path to different archives.
     if (gameImage && g_storyEdition != edition) gameImage[0x3B63D0] = '\0';
@@ -476,7 +543,7 @@ struct BgmCursor {
     DWORD bufferBytes = 0, bytesPerSecond = 0, previous = 0;
     uint64_t playedBytes = 0;
 
-    bool sample() {
+    bool sample(DWORD gapTicks = 0) {
         auto* playing = hostBgmBuffer();
         DWORD status = 0, cursor = 0;
         if (!playing || FAILED(playing->GetStatus(&status)) || !(status & DSBSTATUS_PLAYING) ||
@@ -487,15 +554,26 @@ struct BgmCursor {
             WAVEFORMATEX format{};
             if (FAILED(playing->GetCaps(&caps)) ||
                 FAILED(playing->GetFormat(&format, sizeof(format), nullptr)) ||
-                !caps.dwBufferBytes || !format.nAvgBytesPerSec) return false;
+                cursor >= caps.dwBufferBytes || !format.nAvgBytesPerSec) return false;
             buffer = playing;
             bufferBytes = caps.dwBufferBytes;
             bytesPerSecond = format.nAvgBytesPerSec;
-            previous = 0;
-            playedBytes = 0;
+            // The first poll can follow an entire XH transition. The play
+            // cursor already includes those samples, even on a fresh BP.
+            previous = cursor;
+            playedBytes = cursor;
+            return true;
         }
         if (cursor >= bufferBytes) return false;
-        if (cursor >= previous) playedBytes += cursor - previous;
+        const uint64_t expected = uint64_t(gapTicks) * bytesPerSecond / 60;
+        if (expected >= bufferBytes / 2) {
+            // More than half a ring between successful ED polls. Unwrap
+            // the measured delta to the lap nearest the elapsed frame count.
+            uint64_t delta = (uint64_t(bufferBytes) + cursor - previous) % bufferBytes;
+            if (expected > delta)
+                delta += ((expected - delta + bufferBytes / 2) / bufferBytes) * bufferBytes;
+            playedBytes += delta;
+        } else if (cursor >= previous) playedBytes += cursor - previous;
         else if (previous - cursor > bufferBytes / 2) playedBytes += bufferBytes - previous + cursor;
         else cursor = previous;
         previous = cursor;
@@ -512,6 +590,92 @@ bool isArcadeMode();
 bool inBossRush();
 bool shikiBossRushGAkihaPreFightDialogue();
 bool isHeroine12Active() noexcept;
+bool isSurvivalActive() noexcept;
+bool isSurvivalBattleActive() noexcept;
+bool isSurvivalRankingActive() noexcept;
+void recordSurvivalDraw() noexcept;
+void applySurvivalBattleRules() noexcept;
+bool handleSurvivalCpuStyle(unsigned port) noexcept;
+bool handleSurvivalCommitFight() noexcept;
+void abortSurvivalSession() noexcept;
+void releaseSurvivalTextures() noexcept;
+void beginSurvivalCss(unsigned side) noexcept;
+void beginSurvivalRanking() noexcept;
+void setSurvivalCssSide(unsigned side) noexcept;
+void onSurvivalPauseCharaSelect() noexcept;
+void appendSurvivalSubmenuPage(void* pagesVec, void* menuRoot);
+// Shared hook contracts. Only TEAM publishes these POD mirrors to naked thunks.
+alignas(4) volatile LONG g_teamCircuit = 0, g_teamCss = 0, g_teamPlayback = 0;
+DWORD g_teamFrozenMask = 0, g_teamOriginalInput = 0;
+BYTE* g_teamDirections[4]{};
+int8_t g_teamSlotPort[4]{-1,-1,-1,-1};
+bool isTeamActive() noexcept;
+bool isTeamCssActive() noexcept;
+bool isTeamBattleActive() noexcept;
+bool isTeamReplayOwned() noexcept;
+bool isTeamReplayPlayback() noexcept;
+bool isTeamMenuPageActive() noexcept;
+void abortTeamSession(bool returnToMenu) noexcept;
+void beginTeamFromMenu(unsigned port, bool replay) noexcept;
+void appendTeamSubmenuPage(void* pagesVec, void* menuRoot);
+void teamDeviceLost() noexcept;
+void teamDeviceReset() noexcept;
+void configureTeamCss(bool stageCancel) noexcept;
+int teamGridUpdate(void*, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD) noexcept;
+void teamCssLock(DWORD, DWORD) noexcept;
+void teamCssUnlock(DWORD) noexcept;
+void teamCssDraw(const BYTE*) noexcept;
+void teamCommitCss() noexcept;
+void teamExitCss() noexcept;
+void teamDescriptor(unsigned, DWORD*) noexcept;
+void teamLoadCpf(DWORD) noexcept;
+void teamInitMatch() noexcept;
+void teamRoundInit() noexcept;
+void teamClearLinks() noexcept;
+void teamHumanInput();
+void teamAfterRoundCheck(int) noexcept;
+uint8_t teamTimeOver() noexcept;
+void teamBattleDraw() noexcept;
+void teamDrawFighters() noexcept;
+int teamCommandList(DWORD) noexcept;
+void teamWinDemoSetup(void*) noexcept;
+void teamWinDemoInit(void*) noexcept;
+void teamReplaySync() noexcept;
+void* teamSaveDir(void*) noexcept;
+int teamSaveFile(void*, const char*) noexcept;
+void* teamBrowserRoot(void*) noexcept;
+int teamValidateReplay(const char*, DWORD) noexcept;
+int teamLoadReplay(void*, const char*) noexcept;
+void teamInitPlayback() noexcept;
+void teamReplayPortraits(BYTE*, const BYTE*, int) noexcept;
+void teamReplayMatchup(const BYTE*, const char**) noexcept;
+void teamReturnToBrowser() noexcept;
+void teamReplayExhausted() noexcept;
+bool isTagActive() noexcept;
+bool isTagCssActive() noexcept;
+bool isTagBattleActive() noexcept;
+bool isTagReplayBrowserOwned() noexcept;
+void abortTagSession() noexcept;
+void cleanupMenuOwnership(DWORD screen) noexcept;
+void releaseTagBezels() noexcept;
+void releaseTagBindSprites() noexcept;
+void appendTagSubmenuPage(void* pagesVec, void* menuRoot);
+bool tickTagMenuCapturePre() noexcept;
+void tickTagMenuSyncPost() noexcept;
+void beginTagBattleCss(uint32_t side) noexcept;
+bool isTagMenuPageActive() noexcept;
+void beginTagReplayBrowser(uint32_t side) noexcept;
+void onTagPauseCharaSelect() noexcept;
+void onTagCssEnter() noexcept;
+bool handleTagCssCommit() noexcept;
+bool handleTagCssExit() noexcept;
+void onTagRoundInitBefore() noexcept;
+void onTagRoundInitAfter() noexcept;
+void applyTagBattleRules() noexcept;
+void loadTagSideBezels() noexcept;
+bool handleTagWinDemoSetup(void* winDemo) noexcept;
+void onTagWinDemoInit(BYTE* winDemo) noexcept;
+bool handleTagCircuitUpdate(BYTE* body) noexcept;
 i18n::Route routeScene(const Snapshot& s, const std::wstring& raw, i18n::Operation op);
 
 #include "edition_ui.h"
@@ -519,7 +683,7 @@ i18n::Route routeScene(const Snapshot& s, const std::wstring& raw, i18n::Operati
 #include "runtime_vn.h"
 
 bool isArcadeMode() {
-    if (!gameImage || g_vn.menuPaused || g_vn.battle.active()) return false;
+    if (!gameImage || g_vn.menuPaused || g_vn.battle.active() || isSurvivalActive() || isTagActive() || isTeamActive()) return false;
     const DWORD mode = *reinterpret_cast<const DWORD*>(gameImage + 0x1CA794);
     if (mode == 0x10) return true;
     // Arcade Mode with Story=OFF in Options sets mode=1 (0x5CA794), but keeps 0x5C444E==0xFF
@@ -560,14 +724,41 @@ __declspec(naked) void extendedStageCursor() {
     }
 }
 
+// Russian uses the English font slot but draws the localized stsel_jp title.
+// The original JE skips the draw on ZF. ESI holds the texture with no native null check.
+DWORD __fastcall stageTitleFlags(const void* texture, DWORD flags) {
+    constexpr DWORD zeroFlag = 1u << 6;
+    if (!texture || i18n::active()->lang == AppLang::Eng) return flags | zeroFlag;
+    return flags & ~zeroFlag;
+}
+
+__declspec(naked) void stageTitleCheck() {
+    __asm {
+        push eax
+        push ecx
+        push edx
+        pushfd
+        pop edx
+        mov ecx, esi
+        call stageTitleFlags
+        push eax
+        popfd
+        pop edx
+        pop ecx
+        pop eax
+        ret
+    }
+}
+
 void __cdecl commitExtendedStage() {
     reinterpret_cast<void(__cdecl*)()>(gameImage + kCommitStageTarget)();
     auto& stage = *reinterpret_cast<DWORD*>(gameImage + kLoadedStage);
+    checkBossStage();
     if (stage == 58 && shikiBossRushGAkihaPreFightDialogue()) {
         // Keep stage 44 from Stage 7 through pre-fight loading and shiki_boss_rash08's
         // opening GB 44 so stage 58 never flashes before dialogue switches it back.
         stage = 44;
-        logLine("Boss Rush: keeping stage 44 before Shiki vs G-Akiha dialogue\r\n", false);
+        logLine("Boss Rush: keeping stage 44 before Shiki vs G-Akiha dialogue\r\n");
         return;
     }
     static constexpr BYTE tracks[] = {
@@ -585,7 +776,7 @@ void drawDirectMask(void* texture, const int* box, bool& logged, const char* mes
     }
     if (!logged && modDirectory[0]) {
         logged = true;
-        logLine(message, false);
+        logLine(message);
     }
 }
 
@@ -696,8 +887,15 @@ void* __stdcall createStoryRootButton() {
     if (!i18n::current()->catalog) {
         void* item = mbaaNew(0x50);
         if (!item) return nullptr;
-        return i18n::host<void*(__thiscall*)(void*, const char*, const char*, int)>(0x035100)(
+        i18n::host<void*(__thiscall*)(void*, const char*, const char*, int)>(0x035100)(
             item, "ARCADE", "ARCADE_MODE", 0);
+        auto* bytes = static_cast<BYTE*>(item);
+        const DWORD one = 1;
+        const DWORD vtable = reinterpret_cast<DWORD>(gameImage + 0x183600);
+        memcpy(bytes + 0x0C, &one, sizeof(one));
+        memcpy(bytes + 0x04, &one, sizeof(one));
+        memcpy(bytes, &vtable, sizeof(vtable));
+        return item;
     }
     const char* storyLabel = ui::display(i18n::current()->lang, ui::MENU_STORYId);
     return createMenuPageLink(storyLabel, "MENU_STORY");
@@ -821,6 +1019,9 @@ void __stdcall appendStorySubmenuPage(void* pagesVec, void* menuRoot) {
     appendSubmenuReturn(page);
     pushMenuItem(pagesVec, page);
     if (albumPage) appendDramaMenu(pagesVec, menuRoot, albumPage);
+    appendSurvivalSubmenuPage(pagesVec, menuRoot);
+    appendTagSubmenuPage(pagesVec, menuRoot);
+    appendTeamSubmenuPage(pagesVec, menuRoot);
 }
 
 int __stdcall handleStoryDispatchAction() {
@@ -832,6 +1033,36 @@ int __stdcall handleStoryDispatchAction() {
     const char* text = cap >= 0x10 ? *reinterpret_cast<const char* const*>(s)
                                    : reinterpret_cast<const char*>(s);
     if (!text) return 0;
+    if (isTeamMenuPageActive()) {
+        const bool replay = len == 9 && !memcmp(text, "VS_REPLAY", 9);
+        if (replay || (len == 10 && !memcmp(text, "TEAM_START", 10))) {
+            beginTeamFromMenu(arcadePlayerSide(), replay);
+            return 2;
+        }
+    }
+    if (isTeamActive() || isTeamReplayOwned()) abortTeamSession(false);
+    if (len == sizeof("TAG_START") - 1 && memcmp(text, "TAG_START", len) == 0) {
+        setStoryEdition(0);
+        beginTagBattleCss(arcadePlayerSide());
+        return 2;
+    }
+    if (len == 9 && memcmp(text, "VS_REPLAY", 9) == 0 && isTagMenuPageActive()) {
+        setStoryEdition(0);
+        beginTagReplayBrowser(arcadePlayerSide());
+        return 2;
+    }
+    abortTagSession();
+    if (len == sizeof("SURVIVAL_START") - 1 && memcmp(text, "SURVIVAL_START", len) == 0) {
+        setStoryEdition(0);
+        beginSurvivalCss(arcadePlayerSide());
+        return 1;
+    }
+    if (len == sizeof("SURVIVAL_RANKING") - 1 && memcmp(text, "SURVIVAL_RANKING", len) == 0) {
+        setStoryEdition(0);
+        beginSurvivalRanking();
+        return 2;
+    }
+    abortSurvivalSession();
     for (size_t i = 0; i < _countof(kDramaChapters); ++i) {
         const auto* action = kDramaChapters[i].action;
         if (len != strlen(action) || memcmp(text, action, len) != 0) continue;
@@ -869,6 +1100,7 @@ int __stdcall handleStoryDispatchAction() {
     }
     if (len == sizeof(boss_rush::action) - 1 && memcmp(text, boss_rush::action, len) == 0) {
         setStoryEdition(boss_rush::edition);
+        beginBossSelection();
         return 1;
     }
     if (len == 12 && memcmp(text, "ARCADE_REACT", 12) == 0) {
@@ -878,15 +1110,21 @@ int __stdcall handleStoryDispatchAction() {
     // Reset edition whenever entering a non-Arcade mode (VS, Training, Network, Replay, etc.)
     // so g_storyEdition never leaks into non-Story screens.
     const char* const nonArcadeModes[] = {
-        "VS_PLAYER", "VS_CPU", "VS_CvC", "VS_TEAM", "VS_REPLAY", "TRAINING_MODE", "TRAINING",
+        "VS_PLAYER", "VS_CPU", "VS_CvC", "VS_CvC_Auto", "VS_TEAM", "VS_REPLAY", "TRAINING_MODE", "TRAINING",
         "NETWORK_MODE", "REPLAY", "TIME_ATTACK", "SCORE_ATTACK", "SURVIVAL",
     };
     for (const char* m : nonArcadeModes) {
         const size_t mlen = strlen(m);
         if (len == mlen && memcmp(text, m, mlen) == 0) {
             setStoryEdition(0);
+            const std::string_view action(m);
+            if (action == "VS_PLAYER") g_localBossOwner = LocalBossOwner::Player;
+            else if (action == "VS_CPU") g_localBossOwner = LocalBossOwner::Cpu;
+            else if (action == "VS_CvC") g_localBossOwner = LocalBossOwner::CpuPair;
+            else if (action == "TRAINING_MODE" || action == "TRAINING") g_localBossOwner = LocalBossOwner::Training;
+            else if (action == "VS_REPLAY" || action == "REPLAY") g_localBossOwner = LocalBossOwner::Replay;
             vsSelected = !strcmp(m, "VS_PLAYER") || !strcmp(m, "VS_CPU") || !strcmp(m, "VS_CvC") ||
-                         !strcmp(m, "VS_TEAM") || !strcmp(m, "NETWORK_MODE");
+                         !strcmp(m, "VS_CvC_Auto") || !strcmp(m, "VS_TEAM") || !strcmp(m, "NETWORK_MODE");
             break;
         }
     }
@@ -896,16 +1134,98 @@ int __stdcall handleStoryDispatchAction() {
 void __stdcall launchStoryArcade(DWORD side) {
     const auto launch = reinterpret_cast<void (__stdcall*)(DWORD)>(gameImage + kArcadeMenuLaunch);
     auto* settings = *reinterpret_cast<BYTE**>(gameImage + 0x1BB170);
-    if (g_storyEdition != boss_rush::edition || !settings) {
+    const bool needStoryOn = (g_storyEdition == boss_rush::edition) || isSurvivalActive();
+    if (isSurvivalActive()) setSurvivalCssSide(side);
+    if (!needStoryOn || !settings) {
         launch(side);
         return;
     }
-    // Boss Rush needs the story-capable arcade state even when normal Arcade has Story off.
+    // Boss Rush and Survival CSS need the story-capable 1P arcade state even when Story is off.
     auto& storyOff = *reinterpret_cast<DWORD*>(settings + 0x14C);
     const auto previous = storyOff;
     storyOff = 0;
     launch(side);
     storyOff = previous;
+}
+
+void initPrebattleRound() noexcept;
+void preparePrebattleLoad() noexcept;
+void prebattleDescriptor(void* loader, DWORD side, const DWORD* partner) noexcept;
+void prebattleCpf(DWORD slot) noexcept;
+void commitPrebattlePlayback() noexcept;
+void loadPrebattleReplay(const char* path, const tag::TagReplayFooter* meta) noexcept;
+struct ReplayFileStamp {
+    BY_HANDLE_FILE_INFORMATION info{};
+    bool valid = false, missing = false;
+    explicit ReplayFileStamp(const char* path) noexcept;
+    bool changed(const BY_HANDLE_FILE_INFORMATION& now) const noexcept;
+};
+void savePrebattleReplay(const char* path, const ReplayFileStamp& before, IntroMode mode) noexcept;
+#include "runtime_survival.h"
+#include "runtime_tag.h"
+#include "runtime_team.h"
+
+// Reuse the HUD's GDI and managed D3D9 upload path for the two TAG words.
+// Keep the handle addresses stable for the host's deferred quad queue.
+struct TagBindSprite {
+    TeamHudState::Plate plate{TeamHudState::Scene::Battle, false};
+    TeamSpriteHandle* handle = &plate.sprite;
+    i18n::SpritePlacement placement{};
+
+    bool prepare(IDirect3DDevice9* device, AppLang lang, bool pad) {
+        if (plate.sprite.tex) {
+            if (plate.device == device) return true;
+            plate.releaseTexture();
+        }
+        using namespace team_hud_detail;
+        const auto word = i18n::wideText(tagBindWord(lang, pad), -1, CP_UTF8);
+        plate.width = 128;
+        // Measure the full GDI line (including external leading) on a taller
+        // canvas, then center the actual ink in the 48-texel menu cell.
+        plate.height = 32;
+        constexpr int cellHeight = 48;
+        NameDc dc;
+        if (word.empty() || !dc.init(plate)) return false;
+        Ink ink{};
+        for (int size = 36; size >= 24; --size) {
+            NameDc::Font font(dc, lang, size);
+            if (!font.ok() || !dc.scan(word, ink)) return false;
+            if (ink.w && ink.w + 2 * Plate::inset <= dc.width &&
+                ink.h + 2 * Plate::inset <= cellHeight) break;
+            ink = {};
+        }
+        if (!ink.w) return false;
+        plate.pixels.assign(dc.width * dc.height, 0);
+        dc.paint(ink, plate, (dc.height - ink.h) / 2, plate.pixels.data());
+        for (auto& pixel : plate.pixels) pixel = (pixel << 24) | 0x00FFFFFFu;
+        const bool uploaded = upload(plate, device);
+        std::vector<uint32_t>{}.swap(plate.pixels);
+        if (!uploaded) return false;
+        plate.device = device;
+        const int width = ink.w + 2 * Plate::inset;
+        placement = {0, 0, (dc.height - cellHeight) / 2, width, cellHeight, 0, (width + 2) / 3};
+        return true;
+    }
+};
+TagBindSprite tagBindSprites[std::size(i18n::locales)][2];
+void releaseTagBindSprites() noexcept {
+    for (auto& language : tagBindSprites)
+        for (auto& word : language) word.plate.releaseTexture();
+}
+i18n::LabelResult resolveTagBindSprite(AppLang lang, bool pad) noexcept {
+    using namespace i18n;
+    constexpr LabelResult missing{LabelKind::Missing, nullptr};
+    if (static_cast<unsigned>(lang) >= std::size(tagBindSprites)) return missing;
+    try {
+        // Never wait for Reset or a locale switch while resolving a menu label.
+        std::unique_lock<std::mutex> lock(localeDeviceMutex, std::try_to_lock);
+        if (!lock || !fontsLive || deviceLost) return missing;
+        auto& word = tagBindSprites[int(lang)][int(pad)];
+        auto* device = teamHudDevice();
+        if (device && word.prepare(device, lang, pad))
+            return {LabelKind::SpritePlacement, nullptr, &word.placement, &word.handle};
+    } catch (...) { report("TAG binding sprite unavailable"); }
+    return missing;
 }
 
 __declspec(naked) void storyRootItemHook() {
@@ -917,6 +1237,8 @@ __declspec(naked) void storyRootItemHook() {
         push eax
         mov ecx, ebx
         call dword ptr [storyVecPushAddr]
+        push ebx
+        call pushSurvivalRootButton
         mov byte ptr [ebp - 4], 1
         jmp dword ptr [storyRootResume]
     }
@@ -955,7 +1277,819 @@ __declspec(naked) void storyDispatchHook() {
     }
 }
 
+inline DWORD& battleWord(DWORD rva) noexcept {
+    return *reinterpret_cast<DWORD*>(gameImage + rva);
+}
+
+bool offlineBattleContext() noexcept {
+    return gameImage && !battleWord(0x1CA98C) && !battleWord(0x3E9C50) &&
+        battleWord(0x3E9C4C) != 1 && !g_vn.menuPaused && !g_vn.battleQueued &&
+        !g_vn.battle.active() && !isHeroine12Active() && g_drama.requested < 0 &&
+        g_drama.playing < 0 && !g_drama.stageLoading;
+}
+
+// The game thread owns the decision and the verified playback. A character
+// loader receives only a frozen roster and a revocable generation, never the
+// live session or a pointer into the replay browser.
+struct IntroPlayback {
+    prebattle::IntroReplaySidecar record{};
+    DWORD first = 0, last = 0, footerCrc = 0;
+    bool committed = false;
+} g_introPlayback;
+
+struct IntroLoad {
+    DWORD generation = 0, mode = 0, recording = 0, cid[4]{};
+    uint64_t locale = 0;
+    bool tag = false;
+} g_introLoad;
+SRWLOCK g_introLoadLock = SRWLOCK_INIT;
+std::atomic<DWORD> g_introLoading{}, g_introLoaded{};
+DWORD g_introLoadSerial = 0;
+struct IntroMatch {
+    IntroLoad load{};
+    DWORD stage = 0, generation = 0, initializing = 0;
+    bool consumed = false;
+} g_introMatch;
+BYTE g_introHot = 0;
+
+void finishPrebattleIntro(bool skipped) noexcept;
+
+void resetPrebattleMatch() noexcept {
+    g_introLoading.store(0, std::memory_order_release);
+    if (g_prebattle.active) finishPrebattleIntro(true);
+    g_prebattle.resetAll();
+    g_introMatch = {};
+}
+
+void resetPrebattle() noexcept {
+    resetPrebattleMatch();
+    g_introPlayback = {};
+}
+
+bool prebattleRoster(const IntroLoad& load) noexcept {
+    for (unsigned slot = 0; slot < (load.tag ? 4u : 2u); ++slot) {
+        const auto* cfg = tagSlotCfg(slot);
+        if (cfg[2] != load.cid[slot] || cfg[4] != (slot & 1) || cfg[9] != 0 ||
+            !tag::isAllowedMoonForChar(cfg[2], cfg[5]) || cfg[1] >= tag::kColorCount) return false;
+        if (load.tag) {
+            const auto& p = g_tag.session.picks[slot & 1][slot >> 1];
+            if (!p.valid || p.charId != cfg[2] || p.color != cfg[1] || p.moon != cfg[5]) return false;
+            if (load.recording == 2) {
+                const auto& f = g_tag.replay.activeMeta.slots[slot];
+                if (f.charId != cfg[2] || f.moon != cfg[5] || f.color != cfg[1] || f.isCpu != cfg[0]) return false;
+            }
+        } else if (load.recording == 2) {
+            const auto* h = reinterpret_cast<const DWORD*>(gameImage + 0x3E9BDC) + slot * 4;
+            if (cfg[0] != h[0] || cfg[2] != h[1] || cfg[5] != h[2] || cfg[1] != h[3]) return false;
+        }
+    }
+    return true;
+}
+
+bool authorizedPrebattle(const IntroLoad& load, bool loading) noexcept {
+    using Owner = prebattle::IntroOwner;
+    const DWORD screen = battleWord(kVnCurrentScreen);
+    if (screen != (loading ? 8u : 1u) || load.mode != battleWord(0x1CA794) ||
+        load.recording != battleWord(0x3E9B94) || load.tag != isTagBattleActive() ||
+        isTagActive() != load.tag || !prebattleRoster(load)) return false;
+    prebattle::IntroModeContext ctx{};
+    ctx.mode = load.mode;
+    ctx.recording = load.recording;
+    ctx.storyEdition = static_cast<uint32_t>(g_storyEdition);
+    ctx.storyOffFlag = gameImage[0x1C444E];
+    ctx.autoCvcFlag = battleWord(0x1BF840);
+    // The old round counter is live until 4737F0, after the worker has joined.
+    ctx.roundIndex = loading ? 0u : battleWord(0x1BC324);
+    ctx.tag = load.tag;
+    ctx.survival = isSurvivalActive();
+    ctx.team = isTeamActive() || isTeamReplayOwned() || g_team.vsRoute.load(std::memory_order_acquire);
+    ctx.net = !offlineBattleContext();
+    ctx.arcade = isArcadeMode();
+    ctx.bossRush = inBossRush();
+    ctx.vn = g_vn.menuPaused || g_vn.battleQueued || g_vn.battle.active();
+    ctx.drama = g_drama.requested >= 0 || g_drama.stageLoading || g_drama.playing >= 0;
+    ctx.heroine12 = isHeroine12Active();
+    ctx.replayBrowser = g_tag.replay.browserOwned && !g_tag.replay.playbackOwned;
+    prebattle::IntroReplayBinding replayBinding{};
+    const auto owner = g_localBossOwner.load();
+    if (ctx.recording == 2) {
+        const auto& p = g_introPlayback;
+        if (!p.committed || p.first != battleWord(0x3E9BFC) || p.last != battleWord(0x3E9C00) ||
+            ctx.tag != g_tag.replay.playbackOwned ||
+            (ctx.tag ? !g_tag.replay.hasLoadedMeta || p.footerCrc != g_tag.replay.activeMeta.crc32
+                     : owner != LocalBossOwner::Replay)) return false;
+        ctx.owner = Owner::Replay;
+        replayBinding = {&p.record, p.record.replayFileSize, p.record.nativePayloadCrc32,
+                         load.cid[0], load.cid[1], battleWord(0x3E9BC8)};
+    } else {
+        if (g_tag.replay.playbackOwned || g_introPlayback.record.magic) return false;
+        if (ctx.tag) ctx.owner = Owner::TagBattle;
+        else if (owner == LocalBossOwner::Player) ctx.owner = Owner::Player;
+        else if (owner == LocalBossOwner::Cpu) ctx.owner = Owner::Cpu;
+        else if (owner == LocalBossOwner::CpuPair) ctx.owner = Owner::CpuPair;
+    }
+    return prebattle::isAuthorizedIntroMode(ctx, replayBinding);
+}
+
+IntroLoad currentPrebattleLoad() noexcept {
+    IntroLoad load{};
+    load.mode = battleWord(0x1CA794);
+    load.recording = battleWord(0x3E9B94);
+    load.tag = isTagBattleActive();
+    for (unsigned i = 0; i < (load.tag ? 4u : 2u); ++i) load.cid[i] = tagSlotCfg(i)[2];
+    load.locale = i18n::active()->epoch;
+    return load;
+}
+
+// 49CE10 serializes the 5C-byte header, then 49DFE4 writes the round count.
+// Compare the actual file with the controller, including the ordered fighters.
+bool prebattleReplayHeader(const prebattle::detail::ReplayInput& file, DWORD stage, DWORD left, DWORD right) noexcept {
+    DWORD header[24]{};
+    const DWORD first = battleWord(0x3E9BFC), last = battleWord(0x3E9C00);
+    if (!first || last <= first || file.size() <= sizeof(header) || !file.read(header, sizeof(header)) ||
+        std::memcmp(header, "MBAAReplayFile", sizeof("MBAAReplayFile")) || header[4] != 0xC0000004u ||
+        header[10] != stage || header[16] != left || header[20] != right ||
+        std::memcmp(header + 10, gameImage + 0x3E9BC8, 0x34) ||
+        uint64_t(header[23]) * 0x138 != last - first) return false;
+    for (const auto i : {15, 19})
+        if (header[i] > 1 || !tag::isAllowedMoonForChar(header[i + 1], header[i + 2]) ||
+            header[i + 3] >= tag::kColorCount) return false;
+    return true;
+}
+
+ReplayFileStamp::ReplayFileStamp(const char* path) noexcept {
+    if (!path || !*path) return;
+    const prebattle::detail::ReplayInput file(path);
+    if (file.handle == INVALID_HANDLE_VALUE) missing = GetLastError() == ERROR_FILE_NOT_FOUND;
+    else valid = GetFileInformationByHandle(file.handle, &info) != FALSE;
+}
+
+bool ReplayFileStamp::changed(const BY_HANDLE_FILE_INFORMATION& now) const noexcept {
+    return missing || (valid && (info.dwVolumeSerialNumber != now.dwVolumeSerialNumber ||
+        info.nFileIndexLow != now.nFileIndexLow || info.nFileIndexHigh != now.nFileIndexHigh ||
+        info.nFileSizeLow != now.nFileSizeLow || info.nFileSizeHigh != now.nFileSizeHigh ||
+        CompareFileTime(&info.ftLastWriteTime, &now.ftLastWriteTime) != 0));
+}
+
+void savePrebattleReplay(const char* path, const ReplayFileStamp& before, IntroMode mode) noexcept {
+    const auto& r = g_prebattle.lastMatchRecord;
+    const auto& m = g_introMatch;
+    if (!path || !g_prebattle.hasLastMatchRecord || !m.generation || m.generation != g_prebattle.matchGeneration ||
+        m.load.recording != 1 || m.load.tag != (mode == IntroMode::TagLocal) || m.load.tag != isTagBattleActive() ||
+        r.modeKind != static_cast<BYTE>(mode) || r.stageId != m.stage || r.stageId != battleWord(kLoadedStage) ||
+        r.p1StarterCid != m.load.cid[0] || r.p2StarterCid != m.load.cid[1] ||
+        !offlineBattleContext() || isTeamActive() || isSurvivalActive() || g_storyEdition ||
+        g_tag.replay.playbackOwned || battleWord(0x3E9B94) != 1 || gameImage[0x1C444E]) return;
+    const prebattle::detail::ReplayInput file(path);
+    BY_HANDLE_FILE_INFORMATION now{};
+    if (!GetFileInformationByHandle(file.handle, &now) || !before.changed(now) ||
+        !prebattleReplayHeader(file, r.stageId, r.p1StarterCid, r.p2StarterCid)) return;
+    if (m.load.tag) {
+        tag::TagReplayFooter footer{};
+        if (!readTagReplay(path, footer) || footer.stageId != m.stage) return;
+        for (unsigned i = 0; i < 4; ++i)
+            if (footer.slots[i].charId != m.load.cid[i]) return;
+    }
+    // The read handle pins the completed native bytes (including MBTG) until publication.
+    if (!prebattle::writeSidecarForReplay(path, r)) {
+        DeleteFileA(prebattle::sidecarPathForReplay(path).c_str());
+        logLine("Intro replay sidecar unavailable\r\n");
+    }
+}
+
+void loadPrebattleReplay(const char* path, const tag::TagReplayFooter* meta) noexcept {
+    if (!path || isTeamReplayOwned()) return;
+    const auto expectedMode = meta ? IntroMode::TagLocal : IntroMode::VsLocal;
+    const DWORD p1Cid = meta ? meta->slots[0].charId : battleWord(0x3E9BE0);
+    const DWORD p2Cid = meta ? meta->slots[1].charId : battleWord(0x3E9BF0);
+    const prebattle::detail::ReplayInput file(path);
+    prebattle::IntroReplaySidecar sidecar{};
+    if (!prebattleReplayHeader(file, battleWord(0x3E9BC8), p1Cid, p2Cid) ||
+        !prebattle::readAndVerifySidecarForReplay(path, expectedMode, p1Cid, p2Cid, sidecar) ||
+        !sidecar.introSubSeed || sidecar.stageId != battleWord(0x3E9BC8)) return;
+    if (meta) {
+        tag::TagReplayFooter disk{};
+        if (!readTagReplay(path, disk) || std::memcmp(meta, &disk, sizeof(disk))) return;
+    }
+    g_introPlayback = {sidecar, battleWord(0x3E9BFC), battleWord(0x3E9C00), meta ? meta->crc32 : 0u, false};
+}
+
+// 4943AC retries the existing replay without another file read.
+void commitPrebattlePlayback() noexcept {
+    resetPrebattleMatch();
+    if (!g_introPlayback.record.magic) return;
+    g_introPlayback.committed = true;
+    if (!authorizedPrebattle(currentPrebattleLoad(), true)) g_introPlayback = {};
+}
+
+
+// 4918E6 calls the existing rule wrapper on the game thread before creating
+// the worker. 47A44B calls it again on screen 1 and must not issue a new ticket.
+void preparePrebattleLoad() noexcept {
+    if (battleWord(kVnCurrentScreen) != 8) return;
+    if (battleWord(0x3E9B94) == 2) resetPrebattleMatch();
+    else resetPrebattle();
+    auto load = currentPrebattleLoad();
+    if (!authorizedPrebattle(load, true) ||
+        !prebattle::listMatchIntros(load.tag ? IntroMode::TagLocal : IntroMode::VsLocal,
+                                   load.cid[0], load.cid[1]).count) return;
+    if (!++g_introLoadSerial) ++g_introLoadSerial;
+    load.generation = g_introLoadSerial;
+    AcquireSRWLockExclusive(&g_introLoadLock);
+    g_introLoad = load;
+    ReleaseSRWLockExclusive(&g_introLoadLock);
+    g_introLoading.store(load.generation, std::memory_order_release);
+}
+
+struct IntroWorker {
+    IntroLoad load{};
+    DWORD stage = 0, nextSlot = 0, depth = 0;
+    bool described = false, cpf = false;
+};
+thread_local IntroWorker g_introWorker;
+
+bool prebattleWorkerValid() noexcept {
+    const auto& w = g_introWorker;
+    const auto& l = w.load;
+    return l.generation && l.generation == g_introLoading.load(std::memory_order_acquire) &&
+        battleWord(kVnCurrentScreen) == 8 && battleWord(0x1CA794) == l.mode &&
+        battleWord(0x3E9B94) == l.recording && !battleWord(0x1CA98C) && !battleWord(0x3E9C50) &&
+        battleWord(0x3E9C4C) != 1 && !gameImage[0x1C444E] && !battleWord(0x1BF840) &&
+        !battleWord(0x1B57E4) && battleWord(kLoadedStage) == w.stage &&
+        (l.recording != 2 || w.stage == battleWord(0x3E9BC8)) &&
+        tagSlotCfg(0)[2] == l.cid[0] && tagSlotCfg(1)[2] == l.cid[1];
+}
+
+void prebattleDescriptor(void* loader, DWORD side, const DWORD* partner) noexcept {
+    auto& w = g_introWorker;
+    if (!side) {
+        w = {};
+        if (!g_introLoading.load(std::memory_order_acquire)) return;
+        AcquireSRWLockShared(&g_introLoadLock);
+        w.load = g_introLoad;
+        ReleaseSRWLockShared(&g_introLoadLock);
+        w.stage = battleWord(kLoadedStage);
+    }
+    if (!w.load.generation) return;
+    // File1 is two 2C-byte descriptors before File2 in the array at 4A0176.
+    if (side >= 2 || loader != gameImage + 0x1B57DC || !partner || !prebattleWorkerValid() || w.stage >= 99) {
+        w = {};
+        return;
+    }
+    const auto* main = partner - 22;
+    const auto cid = w.load.cid[side];
+    if (main[2] != cid || main[3] || main[4] != side || main[9] ||
+        (w.load.tag && (partner[2] != w.load.cid[side + 2] || partner[3] || partner[4] != side)) ||
+        (!w.load.tag && (cid == 34 || cid == 35) && (partner[2] != cid || partner[3] != 1))) {
+        w = {};
+        return;
+    }
+    w.described = side == 1;
+}
+
+// Character tables are read in slot order before CPF. Never authorize
+// a reserve with the same CID as a starter or a File2 partner's solo list.
+void prebattleCpf(DWORD slot) noexcept {
+    auto& w = g_introWorker;
+    if (!w.load.generation || slot >= 2) return;
+    if (!w.described || !prebattleWorkerValid() || slot != w.nextSlot ||
+        tagFighterBody(slot)[0] != slot || tagFighterBody(slot)[1] != w.load.cid[slot]) {
+        w = {};
+        return;
+    }
+    w.cpf = true;
+}
+
+int __stdcall enterPrebattleSound(DWORD slot, DWORD cid, DWORD fileIndex) noexcept {
+    auto& w = g_introWorker;
+    if (!w.load.generation) return 0;
+    if (w.depth) { ++w.depth; return 1; } // Nested scopes cannot inherit an outer bank.
+    if (!prebattleWorkerValid() || !w.cpf || slot != w.nextSlot || slot >= 2 || fileIndex ||
+        cid != w.load.cid[slot]) {
+        w = {};
+        return 0;
+    }
+    w.depth = 1;
+    return 1;
+}
+
+void __cdecl leavePrebattleSound() noexcept {
+    auto& w = g_introWorker;
+    if (!w.depth || --w.depth) return;
+    w.cpf = false;
+    if (++w.nextSlot == 2) {
+        if (prebattleWorkerValid()) g_introLoaded.store(w.load.generation, std::memory_order_release);
+        w = {};
+    }
+}
+
+bool isAuthorizedPrebattleAssetRoute() noexcept {
+    const auto& w = g_introWorker;
+    return w.described && w.nextSlot < 2 && w.depth <= 1 && prebattleWorkerValid();
+}
+
+bool prebattleAssetForSlot(std::string_view path) noexcept {
+    const auto& w = g_introWorker;
+    const auto cid = w.load.cid[w.nextSlot];
+    if (!w.depth) return !w.cpf && ((cid == 8 && path == "data/miyako.ha6") ||
+                                   (cid == 14 && path == "data/m_hisui.ha6"));
+    // Only stems with a private SeList. The manifest is the final allowlist.
+    const char* stem = nullptr;
+    switch (cid) {
+    case 1: stem = "arc"; break;
+    case 2: stem = "ciel"; break;
+    case 3: stem = "akiha"; break;
+    case 5: stem = "hisui"; break;
+    case 6: stem = "kohaku"; break;
+    case 7: stem = "shiki"; break;
+    case 8: stem = "miyako"; break;
+    case 13: stem = "akaakiha"; break;
+    case 14: stem = "m_hisui"; break;
+    case 16: stem = "g_akiha"; break;
+    case 34: stem = "m_hisui_m"; break;
+    default: return false;
+    }
+    if (path.substr(0, 5) == "data/") {
+        const auto len = std::strlen(stem);
+        return path.substr(5, len) == stem && path.substr(5 + len) == "_selist.txt";
+    }
+    constexpr std::string_view prefix = "se/battle_se/pb_";
+    if (path.substr(0, prefix.size()) != prefix) return false;
+    const auto key = path.substr(prefix.size());
+    return cid == 16 ? (key == "gakiha95.wav" || key == "gakiha95.ogg") :
+           key.substr(0, std::strlen(stem)) == stem;
+}
+
+void completePrebattleLoad() noexcept {
+    const DWORD generation = g_introLoading.exchange(0, std::memory_order_acq_rel);
+    if (!generation || generation != g_introLoaded.load(std::memory_order_acquire) ||
+        generation != g_introLoad.generation || !authorizedPrebattle(g_introLoad, true) ||
+        battleWord(0x1BC324) || battleWord(kLoadedStage) >= 99 ||
+        battleWord(kLoadedStage) != battleWord(0x3E9BC8) || i18n::active()->epoch != g_introLoad.locale) {
+        resetPrebattle();
+        return;
+    }
+    g_introMatch.load = g_introLoad;
+    g_introMatch.stage = battleWord(kLoadedStage);
+}
+
+
+// Boss Rush owns the normal eight rows. The native challenger reuses row 7.
+// Validate the player, edition and route before and after the native handoff.
+using RushPhase = boss_rush::Phase;
+constexpr DWORD kRushIntrusion = 0x120C / 4;
+constexpr DWORD kRushActor = 0x1230 / 4;
+constexpr DWORD kRushGameOver = 0x092B60;
+constexpr DWORD kIntroSetPattern = 0x0B6700;
+constexpr DWORD kIntroSetFrame = 0x0B6890;
+DWORD g_previousRushRounds = 0;
+bool g_ownsRushRounds = false;
+
+bool localRushSide(unsigned side) noexcept {
+    return side < 2 && inBossRush() && offlineBattleContext() &&
+        gameImage[kVnMenuInitFlag + 1] == side && battleWord(0x1CA794) == 0x10 &&
+        !battleWord(0x3E9B94) && !isTeamReplayOwned() && !g_tag.replay.browserOwned &&
+        !g_tag.replay.playbackOwned && !g_resetArcadeRouteOnNextSelect;
+}
+
+bool retailRushRoute(unsigned side, unsigned actor) noexcept {
+    const auto* r = arcadeRoute(side);
+    if (r[1] != boss_rush::retailRouteCount || r[2] || r[kRushActor] != actor) return false;
+    constexpr DWORD ids[] = {59, 58, 73, 72, 85, 32, 53, 16};
+    constexpr DWORD stages[] = {9, 9, 22, 22, 44, 44, 44, 58};
+    for (unsigned i = 0; i < _countof(ids); ++i) {
+        const DWORD* row = r + 3 + 9*i;
+        const DWORD script = actor == boss_rush::shikiId && (!(i & 1u) || i == 7) ? 0 : ~0u;
+        if (row[0] != ids[i] || row[4] != stages[i] || row[5] || row[6] || row[7] != script) return false;
+    }
+    return true;
+}
+
+bool ownsRushRun() noexcept {
+    const auto side = g_bossRush.side;
+    return g_bossRush.generation && localRushSide(side) && arcadeFighter(side)[2] == g_bossRush.playerActor &&
+        retailRushRoute(side, g_bossRush.playerActor);
+}
+
+DWORD& rushIntrusion(unsigned side) noexcept {
+    return battleWord(kArcadeRouteOffset + kArcadeRouteStride * side + 0x120C);
+}
+
+int& rushHpCeiling() noexcept { return *reinterpret_cast<int*>(gameImage + 0x1C5108); }
+
+void resetBossRush() noexcept {
+    if (g_bossRush.phase == RushPhase::Idle) return;
+    if (gameImage) {
+        g_bossRush.restoreHpCeiling(rushHpCeiling());
+        if (g_ownsRushRounds && battleWord(0x1BEF6C) == 2) battleWord(0x1BEF6C) = g_previousRushRounds;
+        if (g_bossOwnsIntrusion && retailRushRoute(g_bossRush.side, g_bossRush.playerActor) &&
+            rushIntrusion(g_bossRush.side) == 1) rushIntrusion(g_bossRush.side) = 0;
+    }
+    g_ownsRushRounds = g_bossOwnsIntrusion = g_bossAbortPending = false;
+    g_bossIntro.reset();
+    g_bossRush.reset();
+}
+
+void beginBossSelection() {
+    boss_rush::ProgressStatus status;
+    const auto saved = boss_rush::loadProgress(modDirectory, status);
+    if (status == boss_rush::ProgressStatus::Malformed || status == boss_rush::ProgressStatus::IoError)
+        logLine("Boss Rush: cannot read progress; preserving existing save\r\n");
+    g_bossProgress = boss_rush::promoteProgress(g_bossProgress, saved);
+    g_bossRush.beginSelection();
+}
+
+void bindBossSelection() noexcept {
+    const unsigned side = gameImage[kVnMenuInitFlag + 1];
+    if (!localRushSide(side)) return;
+    const unsigned actor = arcadeFighter(side)[2];
+    if (arcadeFighter(side)[0] || !retailRushRoute(side, actor) ||
+        arcadeRoute(side)[0] >= boss_rush::retailRouteCount) {
+        g_bossAbortPending = true;
+        return;
+    }
+    // Native Continue can rebuild the table, including after choosing a different
+    // actor. The accepted Continue is still a miss for this entire run.
+    const bool retry = g_bossRush.regularMatchActive();
+    if (retry && actor == g_bossRush.playerActor && side == g_bossRush.side) return;
+    if (retry) {
+        resetBossRush();
+        g_bossRush.beginSelection();
+    }
+    if (g_bossRush.phase == RushPhase::Selecting && g_bossRush.beginRun(side, actor, g_bossProgress) && retry)
+        g_bossRush.onContinueAccepted();
+}
+
+bool earthEncounter() noexcept {
+    if (!g_bossOwnsIntrusion || !ownsRushRun()) return false;
+    const DWORD* r = arcadeRoute(g_bossRush.side);
+    const auto* cpu = arcadeFighter(g_bossRush.side ^ 1u);
+    // usesBArcCpu is the encounter latch in BossRushRun. The Steam registry
+    // must keep P_ARC + P_ARC_D together, including their own CPFs and SE lists.
+    return r[0] == boss_rush::gAkihaRouteIndex && r[kRushIntrusion] == 1 &&
+        g_bossRush.usesBArcCpu(g_bossRush.side ^ 1u, cpu[2]) && cpu[0] == 1 && !cpu[1] &&
+        cpu[5] == boss_rush::archetypeEarthStyle && battleWord(kLoadedStage) == boss_rush::archetypeEarthStage &&
+        gameImage[kStageMusic] == boss_rush::archetypeEarthBgm;
+}
+
+void checkBossStage() noexcept {
+    if (g_bossRush.phase == RushPhase::RequestedEarth && !earthEncounter()) {
+        logLine("Boss Rush: native challenger selection failed validation\r\n");
+        g_bossAbortPending = true;
+    }
+}
+
+bool earthResourcesReady() noexcept {
+    constexpr DWORD type9 = 0x3D4E00 + boss_rush::archetypeEarthStyle * 0xA4;
+    if (battleWord(type9 + 4) != 30000) return false;
+    for (const DWORD cue : {18u, 81u, 83u}) {
+        const BYTE* row = gameImage + kBgmTable + cue * 0x30;
+        char stem[16]{};
+        sprintf_s(stem, "bgmme%lu", cue);
+        if (!*reinterpret_cast<const DWORD*>(row) || _strnicmp(reinterpret_cast<const char*>(row+16),
+                                                               stem, strlen(stem) + 1)) return false;
+    }
+    // Same pack manager and override precedence as the native project probe.
+    for (const char* path : {
+        ".\\data\\p_arc_9.txt", ".\\data\\p_arc_9_c.txt", ".\\data\\p_arc.ha6",
+        ".\\data\\p_arc_0.ha6", ".\\data\\p_arc_9.ha6", ".\\data\\p_arc.cg",
+        ".\\data\\p_arc.pat", ".\\data\\p_arc.pal", ".\\data\\p_arc_9.cpf",
+        ".\\data\\p_arc_d_9.txt", ".\\data\\p_arc_d_9_c.txt", ".\\data\\p_arc_d.ha6",
+        ".\\data\\p_arc_d.cg", ".\\data\\p_arc_d.pal", ".\\data\\p_arc_d.cpf",
+        ".\\bg\\bg18.dat", ".\\bgm\\bgmme18.ogg", ".\\bgm\\bgmme81.ogg", ".\\bgm\\bgmme83.ogg"}) {
+        if (!i18n::packFindTexHook(gameImage + 0x3D5EA4, nullptr, path)) {
+            logLine("Boss Rush: missing challenger dependency, using ordinary clear\r\n");
+            return false;
+        }
+    }
+    return true;
+}
+
+void captureBossResult(unsigned winner, int result) noexcept {
+    if (!ownsRushRun() || battleWord(kVnCurrentScreen) != 1) return;
+    g_bossRush.onRoundResult(winner, result, g_bossRoundStamp);
+}
+
+int requestBossIntrusion() {
+    if (!g_bossRush.regularMatchActive() || !ownsRushRun()) return 0;
+    const unsigned side = g_bossRush.side;
+    const auto* r = arcadeRoute(side);
+    const auto* score = reinterpret_cast<const DWORD*>(gameImage + 0x1C07A8 + side * 0x30);
+    boss_rush::IntrusionQuery q{};
+    q.inBossRush = true;
+    q.alreadyIntruded = g_bossOwnsIntrusion;
+    q.routeIndex = r[0];
+    q.routeCount = r[1];
+    q.exFlag = r[2] != 0;
+    q.actor = arcadeFighter(side)[2];
+    q.missed = g_bossRush.missed;
+    q.terminalHumanWin = g_bossRush.roundTerminal && g_bossRush.lastOutcome == boss_rush::Outcome::HumanWin &&
+        g_bossRush.resultStamp == g_bossRoundStamp && gameImage[kVnBattleWinner] == side;
+    q.scoreReachedTarget = score[1] != 0 && score[0] >= score[1];
+    q.exitingOrReselecting = battleWord(kVnCurrentScreen) != 1 || g_bossAbortPending;
+    q.nativeIntrusionFlag = r[kRushIntrusion];
+    if (boss_rush::isRegularClear(q) && arcadeFighter(side ^ 1u)[2] == boss_rush::gAkihaId)
+        q.resourcesReady = earthResourcesReady();
+    if (!g_bossRush.tryRequestEarth(q, g_bossRoundStamp)) return 0;
+    g_bossOwnsIntrusion = true;
+    rushIntrusion(side) = 1;
+    return 1; // C9 -> stock challenger controller -> screen 8 with index still 7.
+}
+
+void commitBossResult(DWORD screen) noexcept {
+    if (!ownsRushRun()) return;
+    if (g_bossRush.phase == RushPhase::FightingEarth && screen == 5 &&
+        (!earthEncounter() || !g_bossRush.roundTerminal || g_bossRush.resultStamp != g_bossRoundStamp)) {
+        g_bossAbortPending = true;
+        return;
+    }
+    if (g_bossRush.onMatchCommitted(screen)) {
+        g_bossIntro.reset();
+        g_bossRush.restoreHpCeiling(rushHpCeiling());
+    }
+}
+
+void applyBossRoundRules() noexcept {
+    if (!ownsRushRun()) return;
+    auto& rounds = battleWord(0x1BEF6C);
+    if (!g_ownsRushRounds || rounds != 2) g_previousRushRounds = rounds;
+    g_ownsRushRounds = true;
+    rounds = 2;
+}
+
+void __cdecl initLocalMatch() {
+    applyBossRoundRules();
+    tagInitMatchHook();
+    completePrebattleLoad();
+}
+
+void __cdecl initLocalRound() {
+    if (!ownsRushRun()) return survivalRoundInitHook();
+    g_bossIntro.reset();
+    ++g_bossRoundStamp;
+    const bool earth = earthEncounter();
+    if (earth) {
+        if (g_bossRush.phase == RushPhase::RequestedEarth) g_bossRush.onEarthBattleEntered();
+        g_bossRush.applyEarthHpCeiling(rushHpCeiling());
+    }
+    g_bossRush.onRoundStarted();
+    survivalRoundInitHook();
+    if (!earth) return;
+    const BYTE* body = tagFighterBody(g_bossRush.side ^ 1u);
+    if (!body[-4] || body[1] != boss_rush::archetypeEarthId ||
+        *reinterpret_cast<const WORD*>(body+8) != boss_rush::archetypeEarthStyle) {
+        g_bossAbortPending = true;
+        return;
+    }
+    // The ordinary round initializer seeds 100% on round 1 and carries meter
+    // thereafter. Both HP colors and the HUD use the saved global ceiling.
+    if (!battleWord(0x1BC324)) {
+        for (unsigned slot = 0; slot < 4; ++slot) {
+            BYTE* b = tagFighterBody(slot);
+            if (!b[-4]) continue;
+            *reinterpret_cast<int*>(b + 0xB8) = *reinterpret_cast<int*>(b + 0xBC) = boss_rush::archetypeEarthHp;
+            *reinterpret_cast<int*>(b + 0xDC) = 10000;
+        }
+    }
+}
+
+void __fastcall rushParticipation(DWORD actor, DWORD style) {
+    if (!earthEncounter()) reinterpret_cast<void(__fastcall*)(DWORD,DWORD)>(gameImage + 0x029310)(actor, style);
+}
+
+void __fastcall rushStageVisit(DWORD stage) {
+    if (!earthEncounter()) reinterpret_cast<void(__fastcall*)(DWORD)>(gameImage + 0x0293F0)(stage);
+}
+
+int __cdecl rushEventCheck() {
+    return earthEncounter() ? 0 : reinterpret_cast<int(__cdecl*)()>(gameImage + 0x09F630)();
+}
+
+void __fastcall rushContinue(void* demo, void*, DWORD* finished) {
+    if (battleWord(0x3B47A4) && ownsRushRun()) {
+        g_bossRush.onContinueAccepted();
+        g_bossIntro.reset();
+    }
+    reinterpret_cast<void(__thiscall*)(void*, DWORD*)>(gameImage + 0x093E20)(demo, finished);
+}
+
+// This replaces the existing 0CFCC4 call target, with no additional detour.
+const bool* const rushBypass = &g_bossRush.damageBypassActive;
+__declspec(naked) void localDamageScaleMode() {
+    __asm {
+        cmp dword ptr [g_survivalBattleFlag], 0
+        jne original
+        mov eax, dword ptr [rushBypass]
+        cmp byte ptr [eax], 0
+        je original
+        xor eax, eax
+        ret
+    original:
+        jmp survivalDamageScaleModeHook
+    }
+}
+
+void queueBossGameOver() noexcept {
+    // The dialogue caller will release its own resources. Enter CWinDemo on
+    // the next dispatch so its normal constructor and cleanup both run.
+    battleWord(kVnCurrentScreen) = 5;
+    gameImage[kVnMenuInitFlag] = 1;
+}
+
+void __fastcall setupLocalWinDemo(void* demo) {
+    if (!g_bossRush.forceGameOver || battleWord(kVnCurrentScreen) != 5 ||
+        !ownsRushRun() || !g_bossRush.consumeGameOver()) return survivalWinDemoSetupHook(demo);
+    reinterpret_cast<void(__thiscall*)(void*)>(gameImage + kRushGameOver)(demo);
+    // 4921AB zeroed these pending Arcade accounting fields before dispatch.
+    std::fill_n(reinterpret_cast<DWORD*>(gameImage + 0x3E9F04), 5, 0u);
+    gameImage[kVnBattleWinner] = 0xFF; // skip 4922F6, including win voices and Continue
+    if (g_bossOwnsIntrusion && rushIntrusion(g_bossRush.side) == 1) {
+        rushIntrusion(g_bossRush.side) = 0xFF;
+        g_bossOwnsIntrusion = false;
+    }
+    const BYTE* self = static_cast<const BYTE*>(demo);
+    if (*reinterpret_cast<const DWORD*>(self + 0x40) != 2 ||
+        *reinterpret_cast<const DWORD*>(self + 0x54) != 0x10 || battleWord(0x3B47B8) != 2) {
+        g_bossAbortPending = true;
+        return;
+    }
+    const auto progress = boss_rush::promoteProgress(g_bossProgress, g_bossRush.progressToSave);
+    if (progress != g_bossProgress) {
+        g_bossProgress = progress;
+        if (!boss_rush::saveProgress(modDirectory, progress))
+            logLine("Boss Rush: progress retained for this session only\r\n");
+    }
+}
+
+void dispatchBossExit(DWORD screen) noexcept {
+    if (g_bossRush.phase == RushPhase::Idle) return;
+    // Native 493FD8 -> 494120 finishes the presentation and requests screen
+    // 0x0B. Divert only this owned transition, after CWinDemo cleanup.
+    if (screen == 2 || screen == 25 || !inBossRush() || !offlineBattleContext() ||
+        battleWord(0x1CA794) != 0x10 || battleWord(0x3E9B94) ||
+        (g_bossRush.generation && gameImage[kVnMenuInitFlag + 1] != g_bossRush.side)) {
+        resetBossRush();
+        return;
+    }
+    if ((g_bossRush.phase == RushPhase::FightingEarth && !earthEncounter()) ||
+        g_bossAbortPending || (screen == 0x0B && g_bossRush.onGameOverFinished())) {
+        resetBossRush();
+        reinterpret_cast<void(__cdecl*)()>(gameImage + kVnReturnToMenu)();
+    }
+}
+
+bool expandedVsReplay() noexcept {
+    if (g_localBossOwner != LocalBossOwner::Replay || battleWord(0x3E9B94) != 2 ||
+        battleWord(0x1CA794) != 1 || battleWord(0x3E9BC8) >= 99) return false;
+    bool expanded = false;
+    for (unsigned side = 0; side < 2; ++side) {
+        const DWORD* header = reinterpret_cast<const DWORD*>(gameImage + 0x3E9BDC) + side * 4;
+        const auto* f = arcadeFighter(side);
+        if (header[0] > 1 || !tag::isAllowedMoonForChar(header[1], header[2]) ||
+            header[3] >= tag::kColorCount || (tag::isGiantBossChar(header[1]) && header[3]) ||
+            f[2] != header[1] || f[5] != header[2] || f[1] != header[3]) return false;
+        expanded |= tag::isGiantBossChar(header[1]) || header[2] == tag::kEclipseRawMoon;
+    }
+    return expanded;
+}
+
+bool authorizedLocalBattle(bool css) noexcept {
+    if (!offlineBattleContext() || g_storyEdition != 0 || isSurvivalActive() ||
+        gameImage[0x1C444E] != 0) return false;
+    const DWORD mode = battleWord(0x1CA794);
+    const DWORD recording = battleWord(0x3E9B94);
+    if (recording == 2) {
+        if (css) return false;
+        if (isTeamReplayOwned()) return isTeamReplayPlayback() && (mode == team::kTeamBattleMode || mode == 1);
+        if (g_tag.replay.browserOwned || g_tag.replay.playbackOwned)
+            return g_tag.replay.playbackOwned && (mode == 0x101 || mode == 1);
+        return expandedVsReplay();
+    }
+    if (isTeamReplayOwned() || g_tag.replay.browserOwned || g_tag.replay.playbackOwned) return false;
+    // A WinDemo reselect can rebuild the grid before the session changes phase.
+    if (isTagActive()) return recording == 1 && (mode == 0x101 || (mode == 1 && isTagBattleActive())) &&
+        (css || isTagBattleActive());
+    if (isTeamActive()) return recording == 1 &&
+        (mode == team::kTeamBattleMode || (mode == 1 && g_team.vsRoute.load(std::memory_order_acquire))) &&
+        ((css && isTeamCssActive()) || isTeamBattleActive() || g_team.vsRoute.load(std::memory_order_acquire));
+    switch (g_localBossOwner.load()) {
+    case LocalBossOwner::Player: return mode == 1 && recording == 1;
+    case LocalBossOwner::Cpu: return mode == 0x11 && recording == 1;
+    case LocalBossOwner::CpuPair: return mode == 0x12 && recording == 1 && !battleWord(0x1BF840);
+    case LocalBossOwner::Training: return mode == 0x1010 && !recording;
+    default: return false;
+    }
+}
+
+bool isAuthorizedBossCssMode() noexcept {
+    return gameImage && battleWord(kVnCurrentScreen) == 20 && authorizedLocalBattle(true);
+}
+
+bool isAuthorizedBossPlayMode() noexcept {
+    if (!gameImage) return false;
+    const DWORD screen = battleWord(kVnCurrentScreen);
+    return (screen == 1 || screen == 8 || screen == 5) && authorizedLocalBattle(false);
+}
+
+bool isAuthorizedBossAssetRoute() noexcept {
+    return isAuthorizedBossCssMode() || isAuthorizedBossPlayMode();
+}
+
+bool isG666Asset(std::string_view key) noexcept {
+    // These are the only MBAC dependencies outside the private selection bank.
+    const auto prefix = [key](std::string_view s) { return key.substr(0, s.size()) == s; };
+    if (prefix("data/g_chaos.") || prefix("data/g_chaos_") ||
+        prefix("se/battle_se/mbac_g_chaos") || prefix("se/windemo_se/mbac_g_chaos_v")) return true;
+    static constexpr std::string_view kG666ExactAssets[] = {
+        "grp/c_sel_aa/palette/color_c27.png",
+        "grp/cut/cut_2700.dds",
+        "grp/cut/cut_2700.png",
+        "grp/cut/cut_2701.dds",
+        "grp/cut/cut_2701.png",
+        "grp/cut/cut_2702.dds",
+        "grp/cut/cut_2703.dds",
+        "grp/cut/cut_2704.dds",
+        "grp/gauge_aa/face/face27_00.png",
+        "grp/gauge_aa/face/face27_01.png",
+        "grp/vsdemo_aa/vs_color/vs_chcolor27.png",
+        "grp/vsdemo_aa/vs_cut/vs_cut27.dds",
+        "grp/vsdemo_aa/vs_cut/vs_cut27.png",
+        "grp/vsdemo_aa/vs_flash/vs_fl27.dds",
+        "grp/vsdemo_aa/vs_flash/vs_fl27.png",
+        "grp/vsdemo_aa/vs_name00/vs_name00_27.png",
+        "grp/vsdemo_aa/vs_name01/vs_name01_27.png",
+        "grp/vsdemo_aa/vs_prf/vs_prf1p_27.png",
+        "grp/vsdemo_aa/vs_prf/vs_prf2p_27.png",
+        "grp/win_aa/win_chara/win_chara_2700.png",
+        "grp/win_aa/win_name/win_name27.dds",
+        "se/windemo_se/mbac_nechaos_v08.ogg",
+        "story/st_face/st_face27_00.dds",
+    };
+    return std::binary_search(std::begin(kG666ExactAssets), std::end(kG666ExactAssets), key);
+}
+
+struct CssMusic { unsigned track; const char* mode; const char* stem; };
+
+CssMusic selectCssMusic() noexcept {
+    static constexpr CssMusic choices[] = {
+        {99, "base", "bgmme99"}, {99, "mbac", "bgmme99"}, {99, "react", "bgmme99"},
+        {122, "base", "mb02_css"}, {123, "base", "mbaa_css"}, {124, "base", "uni_css"}
+    };
+    // Separate from gameplay/replay RNG. Xorshift32 covers 1..UINT32_MAX.
+    static thread_local uint32_t state = 0, last = 6;
+    if (!state) {
+        LARGE_INTEGER t{};
+        QueryPerformanceCounter(&t);
+        state = t.LowPart ^ GetCurrentProcessId() ^ GetTickCount();
+        if (!state) state = 0x9E3779B9u;
+    }
+    const uint32_t count = last == 6 ? 6 : 5;
+    do {
+        state ^= state << 13;
+        state ^= state >> 17;
+        state ^= state << 5;
+    } while (state > UINT32_MAX - UINT32_MAX % count);
+    const uint32_t index = (state - 1) % count;
+    last = index + (index >= last ? 1u : 0u);
+    return choices[last];
+}
+
+bool ownsCssMusic() noexcept {
+    if (!offlineBattleContext() || battleWord(kVnCurrentScreen) != 20 || gameImage[kVnMenuInitFlag] != 1 ||
+        g_storyEdition || i18n::resolveContext.forceStock || battleWord(0x3E9B94) == 2 ||
+        isTeamReplayOwned() || g_tag.replay.browserOwned || g_tag.replay.playbackOwned) return false;
+    const DWORD mode = battleWord(0x1CA794);
+    return (mode == 0x10 && isSurvivalCssActive()) ||
+        (mode == 0x101 && isTagCssActive()) || (mode == team::kTeamBattleMode && isTeamCssActive());
+}
+
+int __fastcall cssBgmLoadHook(unsigned track) {
+    const auto load = reinterpret_cast<int(__fastcall*)(unsigned)>(gameImage + kStoryBgmTarget);
+    if (track != 99 || !ownsCssMusic()) return load(track);
+    const auto snap = i18n::current();
+    if (!snap || !snap->catalog) return load(track);
+    const auto pick = selectCssMusic();
+    const auto play = [&](const CssMusic& entry) {
+        const BYTE* row = gameImage + kBgmTable + entry.track * 0x30;
+        if (entry.track != 99 && (!*reinterpret_cast<const DWORD*>(row) ||
+            _strnicmp(reinterpret_cast<const char*>(row + 16), entry.stem, strlen(entry.stem)+1))) return 0;
+        // base #99 has no OGG override. Keep mediaWasOpened enabled so the
+        // decoder sees the AACC loop even immediately after a legacy track.
+        i18n::ScopedResolveMode scope(snap, entry.mode);
+        return load(entry.track);
+    };
+    BYTE* loop = gameImage + kBgmTable + 99 * 0x30 + 4;
+    BYTE saved[12];
+    memcpy(saved, loop, sizeof(saved));
+    int loaded = play(pick);
+    if (!loaded && (pick.track != 99 || strcmp(pick.mode, "base"))) loaded = play({99, "base", "bgmme99"});
+    memcpy(loop, saved, sizeof(saved));
+    return loaded;
+}
+
 const char* sceneMode() {
+    if (i18n::resolveContext.snapshot && ownsCssMusic()) return i18n::resolveContext.mode;
+    if (isTeamReplayOwned() || g_team.vsRoute.load(std::memory_order_acquire)) return "vs";
     if (i18n::resolveContext.snapshot) return i18n::resolveContext.mode;
     if (g_vn.menuPaused || g_vn.battle.active()) return "vn";
     if (g_drama.stageLoading || g_drama.playing >= 0 || g_drama.audioPath[0]) return "drama";
@@ -965,7 +2099,7 @@ const char* sceneMode() {
         if (g_storyEdition == 1) return "mbac";
         if (g_storyEdition == 2) return "react";
     }
-    return vsSelected ? "vs" : "base";
+    return (vsSelected || isTagBattleActive()) ? "vs" : "base";
 }
 
 template <size_t N, class... Parts>
@@ -974,11 +2108,14 @@ std::string_view joinKey(char (&buf)[N], Parts... parts) noexcept {
     bool ok = true;
     const auto append = [&](std::string_view sv) noexcept {
         if (!ok || sv.size() >= N - len) { ok = false; return; }
-        memcpy(buf + len, sv.data(), sv.size());
+        if (!sv.empty()) memcpy(buf + len, sv.data(), sv.size());
         len += sv.size();
     };
     (append(std::string_view(parts)), ...);
-    if (!ok) return {};
+    if (!ok) {
+        buf[0] = '\0';
+        return {};
+    }
     buf[len] = '\0';
     return {buf, len};
 }
@@ -1004,6 +2141,8 @@ i18n::Route routeScene(const Snapshot& s, const std::wstring& raw, i18n::Operati
     const auto declared = [&](std::string_view key) {
         return key.empty() ? nullptr : matchNormalized(catalog, mode, lang, key);
     };
+    // Only the owner may synthesize an eboss key. Never resolve a literal one.
+    if (starts("eboss/") || starts("prebattle/") || starts("common/base/prebattle/")) return {Action::Absent};
     if (g_drama.stageLoading && starts("bg/")) return {};
     static const auto dramaVirtualPath = normalize(kDramaVirtualMusic);
     if (pview == dramaVirtualPath) {
@@ -1023,6 +2162,52 @@ i18n::Route routeScene(const Snapshot& s, const std::wstring& raw, i18n::Operati
         if (starts("bg/") || starts("bgm/") || starts("se/battle_se/vn_gakiha") ||
             pview == "data/g_akiha_selist.txt") return {};
     }
+    if (isTagBattleActive() && starts("data/")) {
+        const bool giant = pview == "data/g_akiha.ha6" || pview == "data/g_chaos.ha6" ||
+                           pview == "data/hermes.ha6";
+        if (giant && !isAuthorizedBossPlayMode()) return {};
+        if (const auto* f = catalog.listed(joinKey(keyBuf, "common/base/tag/", pview))) {
+            return checkedFile(catalog, f, op);
+        }
+    }
+    const bool privateVoice = starts("se/battle_se/pb_");
+    if ((mode == "base" || mode == "vs") && (privateVoice || starts("data/")) &&
+        isAuthorizedPrebattleAssetRoute() && s->epoch == g_introWorker.load.locale && prebattleAssetForSlot(pview)) {
+        if (pview == "se/battle_se/pb_gakiha95.ogg" || pview == "se/battle_se/pb_gakiha95.wav") {
+            // 52100B and 52104B choose different decoders by extension. A
+            // legacy WAV-only package must miss the actual Vorbis open.
+            const auto* ogg = catalog.listed("common/vn/battle/se/battle_se/vn_gakiha95.ogg");
+            if (ogg && (op == Operation::Probe || endsWith(pview, ".ogg"))) return checkedFile(catalog, ogg, op);
+            if (op == Operation::Probe || endsWith(pview, ".wav"))
+                return checkedFile(catalog, catalog.listed("common/vn/battle/se/battle_se/vn_gakiha95.wav"), op);
+            return {Action::Absent};
+        }
+        const auto pbKey = joinKey(keyBuf, "prebattle/", pview);
+        if (!pbKey.empty()) {
+            if (const auto* match = declared(pbKey)) return resolveMatch(catalog, match, op);
+            if (const auto* match = matchNormalized(catalog, mode, lang, pbKey, true))
+                return resolveMatch(catalog, match, op);
+        }
+    }
+    if (privateVoice) return {Action::Absent};
+    if ((mode == "base" || mode == "vs") && isAuthorizedBossAssetRoute()) {
+        // Private keys are declared under base with allowed_modes {base, vs}.
+        // A VS lookup must inherit them before trying any public or blank DDS.
+        const auto privateKey = joinKey(keyBuf, "eboss/", pview);
+        if (!privateKey.empty()) {
+            if (const auto* match = declared(privateKey)) return resolveMatch(catalog, match, op);
+            if (const auto* match = matchNormalized(catalog, mode, lang, privateKey, true))
+                return resolveMatch(catalog, match, op);
+        }
+        if (isG666Asset(pview)) {
+            if (pview == "data/g_chaos.pat") return file(joinKey(keyBuf, lang, "/mbac/", pview));
+            if (const auto* f = catalog.listed(joinKey(keyBuf, "common/mbac/", pview)))
+                return checkedFile(catalog, f, op);
+        }
+        if (pview == "story/battle/eng/g_chaos_win.txt" || pview == "story/battle/jpn/g_chaos_win.txt" ||
+            pview == "story/battle/vs/g_chaos_win.txt")
+            return file(joinKey(keyBuf, lang, "/mbac/scripts/g_chaos_win.txt"));
+    }
     if (starts("story/battle/")) {
         const auto slash = pview.find('/', 13);
         if (slash == std::string_view::npos || pview.find('/', slash + 1) != std::string_view::npos) return {};
@@ -1034,28 +2219,21 @@ i18n::Route routeScene(const Snapshot& s, const std::wstring& raw, i18n::Operati
         const bool victory = endsWith(leaf, "_win.txt");
         if (mode == "vs" && !victory) return {};
         if (mode != "vs" && mode != "mbac" && mode != "react" && mode != "boss_rush") return {};
-        char bossNameBuf[64];
         std::string_view name = leaf;
         if (mode == "boss_rush" && !victory) {
-            wchar_t leafWide[64];
-            if (leaf.size() >= _countof(leafWide)) return {Action::Absent};
-            for (size_t i = 0; i < leaf.size(); ++i) leafWide[i] = static_cast<wchar_t>(leaf[i]);
-            const auto* chosen = boss_rush::script({leafWide, leaf.size()}, arcadeFighter(arcadePlayerSide())[2]);
-            if (!chosen) return {Action::Absent};
-            size_t len = 0;
-            while (chosen[len] && len + 1 < _countof(bossNameBuf)) {
-                bossNameBuf[len] = static_cast<char>(chosen[len]);
-                ++len;
-            }
-            if (chosen[len]) return {Action::Absent};
-            bossNameBuf[len] = '\0';
-            name = {bossNameBuf, len};
+            name = boss_rush::script(leaf, arcadeFighter(arcadePlayerSide())[2]);
+            if (name.empty()) return {Action::Absent};
         }
         const auto scriptFile = [&](std::string_view target) {
             if (endsWith(target, "_table.txt"))
                 return file(joinKey(keyBuf, "common/", mode, "/routes/", target));
             return file(joinKey(keyBuf, lang, "/", mode, mode == "vs" ? "/" : "/scripts/", target));
         };
+        if (mode == "vs" && victory && (isTeamReplayOwned() || g_team.vsRoute.load(std::memory_order_acquire))) {
+            const auto* row = catalog.listed(joinKey(keyBuf, lang, "/vs/", name));
+            if (!row || row->bytes <= 5) name = "common_win.txt";
+            return scriptFile(name);
+        }
         if (mode != "boss_rush" && native) {
             if (const auto* match = declared(pview)) return resolveMatch(catalog, match, op);
         }
@@ -1193,26 +2371,423 @@ BOOL __stdcall shouldDrawEditionCss() {
 __declspec(naked) void cssDrawHook() {
     __asm {
         pushad
+        sub esp, 10h
+        movups [esp], xmm0
         call shouldDrawEditionCss
+        movups xmm0, [esp]
+        add esp, 10h
         test eax, eax
-        jz original
-        call edition_ui::drawEditionCss
         popad
+        jz original
+        // Native fade conversion and RGB packing at 4E0DC5..4E0DF7.
+        call dword ptr [cssOrigBgDrawFunc]
+        mov edi, eax
+        mov ecx, edi
+        or ecx, 0FFFFFF00h
+        shl ecx, 8
+        or ecx, edi
+        shl ecx, 8
+        or edi, ecx
+        // 4E0DFC stores at +1C after three pushes. 4E127C reads +10.
+        mov dword ptr [esp + 10h], edi
+        call edition_ui::drawEditionCss
         jmp dword ptr [cssBgSkipResume]
     original:
-        popad
         call dword ptr [cssOrigBgDrawFunc]
         jmp dword ptr [cssDrawResume]
     }
 }
 
-void __stdcall filterCssGrid() {
-    if (!isArcadeMode() || (g_storyEdition != 1 && g_storyEdition != 2)) return;
-    auto* slots = *reinterpret_cast<BYTE**>(gameImage + 0x3D8CA4);
-    if (!slots) return;
-    const int* layout = (g_storyEdition == 1) ? kMbacGrid : kReactGrid;
+// The stock selector and confirmation renderer already map wheel index 3
+// to raw 9 and draw its own description and badge. Never index them with 9.
+struct LocalMoonWheel {
+    DWORD pending, phase, display, ticks;
+    float angle, delta;
+};
+static_assert(offsetof(LocalMoonWheel, display) == 8 && offsetof(LocalMoonWheel, delta) == 0x14);
+
+bool randomCell(DWORD side) noexcept {
+    const auto* slots = tagCssCells();
+    const auto* cur = tagCssCursor(side);
+    return slots && cur[4] < 63u && slots[cur[4]].charId == 99;
+}
+
+bool validWheelChoice(DWORD side, DWORD display) noexcept {
+    return (!randomCell(side) || display < tag::kMoonCount) &&
+        tag::isAllowedMoonForChar(tagCssCursor(side)[5], tag::displayIndexToRawMoon(display));
+}
+
+void __stdcall initLocalWheel(DWORD side, LocalMoonWheel* wheel) {
+    if (!isAuthorizedBossCssMode() || side > 1)
+        return reinterpret_cast<void(__stdcall*)(DWORD, LocalMoonWheel*)>(gameImage + 0x0E7ED0)(side, wheel);
+    DWORD* cur = tagCssCursor(side);
+    wheel->display = tag::moonDisplayIndex(tag::defaultMoonForChar(cur[5]));
+    wheel->angle = wheel->delta = 0;
+    if (tag::isGiantBossChar(cur[5])) cur[7] = 0;
+    // 4E7E64 writes [0,1,2,9][display] to the live cursor after this call.
+}
+
+void __stdcall cycleLocalWheel(DWORD side, LocalMoonWheel* wheel, int direction) {
+    if (!isAuthorizedBossCssMode() || side > 1)
+        return reinterpret_cast<void(__stdcall*)(DWORD, LocalMoonWheel*, int)>(gameImage + 0x0E8070)(
+            side, wheel, direction);
+    DWORD candidate = wheel->display;
+    for (unsigned i = 0; i < tag::kDisplayMoonCount; ++i) {
+        candidate = (candidate + (direction > 0 ? 1u : 3u)) % tag::kDisplayMoonCount;
+        if (!validWheelChoice(side, candidate)) continue;
+        if (candidate == wheel->display) return; // G-Akiha has only Eclipse.
+        wheel->display = candidate;
+        wheel->delta = direction > 0 ? 1.f : -1.f;
+        wheel->angle += wheel->delta * 60.f;
+        tagCssCursor(side)[6] = tag::displayIndexToRawMoon(candidate);
+        gameImage[0x3D4848] = 1;
+        return;
+    }
+}
+
+int __stdcall confirmLocalWheel(DWORD side, LocalMoonWheel* wheel, DWORD buttons) {
+    if (side < 2 && isAuthorizedBossCssMode()) {
+        if (!validWheelChoice(side, wheel->display)) {
+            wheel->phase = 0;
+            wheel->display = 0;
+            return -1;
+        }
+        auto* cur = tagCssCursor(side);
+        cur[6] = tag::displayIndexToRawMoon(wheel->display);
+        if (tag::isGiantBossChar(cur[5])) cur[7] = 0;
+    }
+    return reinterpret_cast<int(__stdcall*)(DWORD, LocalMoonWheel*, DWORD)>(gameImage + 0x0E8220)(
+        side, wheel, buttons);
+}
+
+int __stdcall drawLocalWheels(void* cursor, void* part) {
+    if (isAuthorizedBossCssMode()) {
+        auto* base = *reinterpret_cast<BYTE**>(gameImage + 0x3D8C80);
+        for (unsigned side = 0; base && side < 2; ++side) {
+            auto* wheel = reinterpret_cast<LocalMoonWheel*>(base + side*0x38);
+            const DWORD* cur = tagCssCursor(side);
+            if (wheel->phase && tag::isAllowedMoonForChar(cur[5], cur[6]))
+                wheel->display = tag::moonDisplayIndex(cur[6]);
+            if (wheel->display >= tag::kDisplayMoonCount) wheel->display = 0;
+        }
+    }
+    return reinterpret_cast<int(__stdcall*)(void*, void*)>(gameImage + 0x0E7090)(cursor, part);
+}
+
+void repairLocalCursors() noexcept {
+    if (!isAuthorizedBossCssMode() || !tagCssCells() || isTeamCssActive() || isTagActive()) return;
+    for (unsigned side = 0; side < 2; ++side) {
+        DWORD* cur = tagCssCursor(side);
+        if (randomCell(side) && cur[1] && tag::isAllowedMoonForChar(cur[5], 0) &&
+            !tag::isGiantBossChar(cur[5])) {
+            if (cur[6] >= tag::kMoonCount) cur[6] = 0;
+            continue;
+        }
+        // VS also admits the three built-in duos that TAG excludes.
+        const auto* grid = tag::kVsBossGrid;
+        const auto* cell = std::find(grid, grid + 63, static_cast<int>(cur[5]));
+        if (cell == grid + 63 || cur[5] == ~0u) {
+            cur[4] = side ? 14 : 12;
+            cur[5] = side ? 11 : 0;
+            cur[6] = cur[7] = 0;
+            resetTagMoonWheel(side, true);
+            continue;
+        }
+        cur[4] = static_cast<DWORD>(cell - grid);
+        if (!tag::isAllowedMoonForChar(cur[5], cur[6])) cur[6] = tag::defaultMoonForChar(cur[5]);
+        if (tag::isGiantBossChar(cur[5]) || cur[7] >= tag::kColorCount) cur[7] = 0;
+    }
+}
+
+void __fastcall localStageCancel(int flag) {
+    tagCssStageCancelHook(flag);
+    repairLocalCursors();
+}
+
+int __stdcall localPaletteInput(DWORD side, DWORD direction, DWORD buttons) {
+    if (side < 2 && isAuthorizedBossCssMode() && tag::isGiantBossChar(tagCssCursor(side)[5])) {
+        tagCssCursor(side)[7] = 0;
+        // A single legal color skips the palette picker, including mirror
+        // collision resolution. Keep the native cancel result available.
+        return (buttons & 2) && !(buttons & 1) ? -1 : 0xFF;
+    }
+    return reinterpret_cast<int(__stdcall*)(DWORD,DWORD,DWORD)>(gameImage + 0x0E49E0)(side, direction, buttons);
+}
+
+void __stdcall localPaletteDraw(DWORD side, DWORD active, void* part) {
+    if (side < 2 && isAuthorizedBossCssMode() && tag::isGiantBossChar(tagCssCursor(side)[5])) return;
+    reinterpret_cast<void(__stdcall*)(DWORD,DWORD,void*)>(gameImage + 0x0E4FE0)(side, active, part);
+}
+
+void __fastcall commitLocalSelection(void* css) {
+    if (isAuthorizedBossCssMode() && !isTeamCssActive() && !isTagActive()) {
+        for (unsigned side = 0; side < 2; ++side) {
+            auto* cur = tagCssCursor(side);
+            if (tag::isGiantBossChar(cur[5])) cur[7] = 0;
+            if (randomCell(side) && cur[6] >= tag::kMoonCount) cur[6] = 0;
+            if (!tag::isAllowedMoonForChar(cur[5], cur[6])) cur[6] = tag::defaultMoonForChar(cur[5]);
+        }
+    }
+    survivalCssCommitHook(css);
+    if (inBossRush()) bindBossSelection();
+}
+
+int __fastcall localTile(DWORD cid) noexcept {
+    if (cid == 27 && isAuthorizedBossCssMode()) return 36;
+    return cid <= 100 ? reinterpret_cast<const int*>(gameImage + 0x1897E8)[cid] : -1;
+}
+
+int __fastcall localName(DWORD cid) noexcept {
+    if ((cid == 16 || cid == 27) && isAuthorizedBossCssMode()) return cid == 16 ? 32 : 33;
+    return cid <= 100 ? reinterpret_cast<const int*>(gameImage + 0x189980)[cid] : -1;
+}
+
+int __fastcall localGridEntry(DWORD index) noexcept {
+    if (isAuthorizedBossCssMode() && tagCssCells()) return tagCssCells()[index].charId;
+    return reinterpret_cast<const int*>(gameImage + 0x1895F0)[index];
+}
+
+// Each original MOV is replaced by a call. The saved register offsets refer
+// to PUSHAD's EDI, EDX and EAX, respectively. Keep the live XMM animation state.
+__declspec(naked) void cssTileLookup() {
+    MBAACC_SAVE_STATE
+    __asm {
+        mov ecx, eax
+        call localTile
+        mov [ebp], eax
+    }
+    MBAACC_RESTORE_STATE
+    __asm ret
+}
+
+__declspec(naked) void cssCursorTileLookup() {
+    MBAACC_SAVE_STATE
+    __asm {
+        call localTile
+        mov [ebp + 28], eax
+    }
+    MBAACC_RESTORE_STATE
+    __asm ret
+}
+
+__declspec(naked) void cssNameLookup() {
+    MBAACC_SAVE_STATE
+    __asm {
+        mov ecx, eax
+        call localName
+        mov [ebp + 20], eax
+    }
+    MBAACC_RESTORE_STATE
+    __asm ret
+}
+
+__declspec(naked) void cssGridLookup() {
+    MBAACC_SAVE_STATE
+    __asm {
+        call localGridEntry
+        mov [ebp + 28], eax
+    }
+    MBAACC_RESTORE_STATE
+    __asm ret
+}
+
+// The three giants ship without data/_csel projects. Keep the real portrait
+// texture, leave the animation inactive, and retain the FF "ready" sentinel
+// required by 4DFA90 to notice the next cursor change.
+bool __fastcall staticGiantPreview(BYTE* record) noexcept {
+    if (!record || !tag::isGiantBossChar(*reinterpret_cast<DWORD*>(record + 4)) ||
+        !isAuthorizedBossCssMode()) return false;
+    *reinterpret_cast<DWORD*>(record + 0x160) = 0;
+    *reinterpret_cast<DWORD*>(record + 0x170) = 0xFF;
+    return true;
+}
+
+DWORD previewProjectStart{}, previewProjectDone{}, nativePreviewDraw{};
+__declspec(naked) void loadLocalPreview() {
+    MBAACC_SAVE_STATE
+    __asm {
+        add ecx, edi
+        call staticGiantPreview
+        test al, al
+        jnz ready
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+        xor esi, esi
+        mov dword ptr [ebp - 208h], 0
+        jmp dword ptr [previewProjectStart]
+    ready:
+    }
+    MBAACC_RESTORE_STATE
+    __asm jmp dword ptr [previewProjectDone]
+}
+
+void __fastcall refreshLocalPreview(DWORD side) {
+    auto* art = *reinterpret_cast<BYTE**>(gameImage + 0x3B433C);
+    if (art && side < 2 && staticGiantPreview(art + side * 0x1DC)) return;
+    reinterpret_cast<void(__fastcall*)(DWORD)>(gameImage + 0x0E36C0)(side);
+}
+
+bool __fastcall drawGiantPreview(BYTE* preview, DWORD side) noexcept {
+    BYTE* record = preview - 0x160;
+    if (!tag::isGiantBossChar(*reinterpret_cast<DWORD*>(record + 4)) || !isAuthorizedBossCssMode()) return false;
+    void* portrait = *reinterpret_cast<void**>(record + 0x1C4);
+    if (!portrait) return true;
+    i18n::ScopedSpriteState spriteState(gameImage, 2, 1);
+    tagUiQuad(portrait, side ? 512 : 0, 320, 128, 128, 0, 0, 512, 512, 0xFFFFFFFFu, 0xBE);
+    return true;
+}
+
+// The host passes ECX/EDX plus three caller-cleaned stack arguments.
+__declspec(naked) void drawLocalPreview() {
+    MBAACC_SAVE_STATE
+    __asm {
+        call drawGiantPreview
+        test al, al
+        jnz done
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+        jmp dword ptr [nativePreviewDraw]
+    done:
+    }
+    MBAACC_RESTORE_STATE
+    __asm ret
+}
+
+int __fastcall loadLocalCommandList(const char* path) {
+    const auto load = reinterpret_cast<int(__fastcall*)(const char*)>(gameImage + 0x0A6390);
+    const DWORD cid = battleWord(0x1CB6B8);
+    if (!path || !isAuthorizedBossPlayMode() || battleWord(0x1CB6BC) != tag::kEclipseRawMoon ||
+        tag::isGiantBossChar(cid) || cid == 30) return load(path);
+    // Generated profiles inherit Crescent inputs. P_ARC's native 9 has the
+    // same 34 input strings as 0. Keep RIES separate (no 624A/B/C on 9).
+    // Substitute before the native pack lookup, also for stock JPN/ENG files.
+    char alias[MAX_PATH]{};
+    const size_t n = strnlen_s(path, sizeof(alias));
+    if (n < 6 || n >= sizeof(alias) || _stricmp(path+n-6, "_9.txt")) return load(path);
+    memcpy(alias, path, n);
+    alias[n-5] = '0';
+    return load(alias);
+}
+
+void __cdecl drawLocalScrollBar() {
+    if (isAuthorizedBossPlayMode() && !battleWord(0x1CB694)) {
+        // There is no native _cl_ries_9. Show the special inputs present in
+        // ries_9_c.txt, without populating a fake row or invoking 4A5F83.
+        if (battleWord(0x1CB6B8) == 30 && battleWord(0x1CB6BC) == tag::kEclipseRawMoon) {
+            const int layer = static_cast<int>(battleWord(0x1CB6B0)) + 0x100;
+            i18n::ScopedSpriteState spriteState(gameImage, 2, 1);
+            int y = 132;
+            for (auto input : {"236 + A / B / C", "623 + A / B / C", "214 + A / B / C", "41236 + C"}) {
+                tagDrawGauge01Text(64, y, input, 16, 22, 13, 0xFFFFFFFFu, layer);
+                y += 48;
+            }
+        }
+        return;
+    }
+    reinterpret_cast<void(__cdecl*)()>(gameImage + 0x0A5F60)();
+}
+
+bool __cdecl drawEclipseHeader() noexcept {
+    if (battleWord(0x1CB6BC) != tag::kEclipseRawMoon || !isAuthorizedBossPlayMode()) return false;
+    // Even display slot 3 lies beyond sys_com00's 512x256 surface.
+    const int layer = static_cast<int>(battleWord(0x1CB6B0)) + 0x100;
+    i18n::ScopedSpriteState spriteState(gameImage, 2, 1);
+    tagDrawGauge01Text(402, 64, "ECLIPSE STYLE", 14, 22, 12, 0xFFFFFFFFu, layer);
+    tagUiQuad(*reinterpret_cast<void**>(gameImage + 0x1BC348), 560, 24, 64, 64,
+              144, 0, 48, 48, 0xFFFFFFFFu, layer);
+    return true;
+}
+
+DWORD commandHeaderOriginal{}, commandHeaderDone{};
+__declspec(naked) void localCommandHeader() {
+    MBAACC_SAVE_STATE
+    __asm {
+        call drawEclipseHeader
+        test al, al
+        jnz drawn
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+        mov eax, dword ptr [gameImage]
+        mov eax, dword ptr [eax + 1CB6BCh]
+        jmp dword ptr [commandHeaderOriginal]
+    drawn:
+    }
+    MBAACC_RESTORE_STATE
+    // Both continuations pop one outstanding 11-argument draw.
+    __asm jmp dword ptr [commandHeaderDone]
+}
+
+// Native replay strings are consumed by the active Windows text bridge.
+const char* giantReplayName(AppLang lang, DWORD cid) noexcept {
+    static constexpr const char* names[][3] = {
+        {"\x47\x8F\x48\x97\x74", "\x8D\x95\x47\x36\x36\x36", "\x83\x49\x83\x56\x83\x8A\x83\x58\x82\xCC\x8D\xBB"}, // jpn
+        {"G-Akiha", "Black G666", "Dust of Osiris"}, // eng
+        {"\x47\xC7\xEF\xD2\xB6", "\xBA\xDA\x47\x36\x36\x36", "\xB0\xC2\xCE\xF7\xC0\xEF\xCB\xB9\xD6\xAE\xC9\xB0"}, // zh
+        {"\x47\x20\xBE\xC6\xC5\xB0\xC7\xCF", "\xBA\xED\xB7\xA2\x20\x47\x36\x36\x36", "\xBF\xC0\xBD\xC3\xB8\xAE\xBD\xBA\xC0\xC7\x20\xB8\xF0\xB7\xA1"}, // kor
+        {"\x47\x2D\xC0\xEA\xE8\xF5\xE0", "\xD7\xB8\xF0\xED\xFB\xE9\x20\x47\x36\x36\x36", "\xCF\xF0\xE0\xF5\x20\xCE\xF1\xE8\xF0\xE8\xF1\xE0"}, // rus
+    };
+    static_assert(std::size(names) == std::size(i18n::locales));
+    return names[int(lang)][cid == 16 ? 0 : cid == 27 ? 1 : 2];
+}
+
+void* __fastcall localReplayName(void* dst, DWORD cid) {
+    void* result = reinterpret_cast<void*(__fastcall*)(void*,DWORD)>(gameImage + 0x096A80)(dst, cid);
+    // Native 497A40 appends [E] for raw 9. Only the three missing names need
+    // replacements. Browsing never authorizes gameplay or private assets.
+    if (tag::isGiantBossChar(cid) && battleWord(kVnCurrentScreen) == 26 &&
+        offlineBattleContext() && (g_localBossOwner == LocalBossOwner::Replay ||
+                                   isTeamReplayOwned() || g_tag.replay.browserOwned)) {
+        mbaaStringAssign(result, giantReplayName(i18n::currentLang(), cid));
+    }
+    return result;
+}
+
+bool g_expandedGrid = false;
+
+void applyLocalGrid(TagCssCell* slots, const int* layout) noexcept {
+    // Icons and both cursors read the same Y. Only VS/Training needs all seven rows.
+    static_assert(offsetof(TagCssCell, y) == 0x10);
+    const bool sevenRows = layout == tag::kVsBossGrid;
     for (int i = 0; i < 63; ++i) {
-        *reinterpret_cast<int*>(slots + i * 24 + 8) = layout[i];
+        slots[i].charId = layout[i];
+        slots[i].y = sevenRows ? 30 + (i / 9) * 42 : 38 + (i / 9) * 45;
+    }
+}
+
+void __fastcall resetLocalSelection(int flag) {
+    // 47F02B has switched to Story-OFF Arcade without rebuilding the grid.
+    if (auto* slots = g_expandedGrid ? tagCssCells() : nullptr) {
+        const auto* stock = reinterpret_cast<const int*>(gameImage + 0x1895F0);
+        applyLocalGrid(slots, stock);
+        // The preserve flag keeps the human cursor, including its previous
+        // index. Rebase it before 4E6800 searches the original 63 cells.
+        for (unsigned side = 0; side < 2; ++side) {
+            auto* cur = tagCssCursor(side);
+            if (tag::isGiantBossChar(cur[5])) {
+                cur[5] = side ? 11 : 0;
+                cur[7] = 0;
+            }
+            if (cur[6] >= tag::kMoonCount) cur[6] = 0;
+            resetTagMoonWheel(side, true);
+        }
+        g_expandedGrid = false;
+        g_localBossOwner = LocalBossOwner::None;
+    }
+    reinterpret_cast<void(__fastcall*)(int)>(gameImage + kCssRouteInitTarget)(flag);
+}
+
+void __stdcall filterCssGrid() {
+    auto* slots = tagCssCells();
+    if (!slots) return;
+    g_expandedGrid = isAuthorizedBossCssMode();
+    if (g_expandedGrid) {
+        applyLocalGrid(slots, isTagActive() || isTeamCssActive() ? tag::kTagTeamBossGrid : tag::kVsBossGrid);
+    } else if (isArcadeMode() && (g_storyEdition == 1 || g_storyEdition == 2)) {
+        const int* layout = g_storyEdition == 1 ? kMbacGrid : kReactGrid;
+        for (int i = 0; i < 63; ++i) slots[i].charId = layout[i];
     }
 }
 
@@ -1239,11 +2814,23 @@ DWORD nextRandom() {
 }
 
 int __stdcall pickEditionRandomCid() {
+    // Use high LCG bits so even-sized rosters do not alternate parity.
+    const auto randomIndex = [](size_t count) noexcept -> size_t {
+        return static_cast<size_t>((uint64_t(nextRandom()) * count) >> 32);
+    };
+    if (isAuthorizedBossCssMode()) {
+        if (isTeamCssActive())
+            return static_cast<int>(team::kTeamRandomRoster[randomIndex(team::kTeamRandomRoster.size())].charId);
+        if (isTagCssActive())
+            return static_cast<int>(tag::kSoloRandomRoster[randomIndex(tag::kSoloRandomRoster.size())]);
+        static_assert(survival::kPlayableRoster.size() == 31);
+        return static_cast<int>(survival::kPlayableRoster[randomIndex(survival::kPlayableRoster.size())]);
+    }
     if (!isArcadeMode() || (g_storyEdition != 1 && g_storyEdition != 2)) return -1;
     if (g_storyEdition == 1) {
-        return kMbacRoster[nextRandom() % _countof(kMbacRoster)];
+        return kMbacRoster[randomIndex(_countof(kMbacRoster))];
     }
-    return kReactRoster[nextRandom() % _countof(kReactRoster)];
+    return kReactRoster[randomIndex(_countof(kReactRoster))];
 }
 
 __declspec(naked) void cssPickRandomHook() {
@@ -1261,7 +2848,7 @@ __declspec(naked) void cssPickRandomHook() {
 }
 
 BOOL __stdcall shouldRollExRoute(int cid) {
-    if (g_vn.battle.active()) return FALSE;
+    if (g_vn.battle.active() || isSurvivalActive() || isTagActive() || isTeamActive()) return FALSE;
     if (isArcadeMode()) {
         if (g_storyEdition == boss_rush::edition) return FALSE;
         if (g_storyEdition == 1) {
@@ -1278,9 +2865,10 @@ BOOL __stdcall shouldRollExRoute(int cid) {
 }
 
 int __cdecl tryArcadeIntrusion() {
+    if (inBossRush()) return requestBossIntrusion();
     // Preserve the AACC-only challenger, including its native qualification.
     // AC's EX table and Re-ACT's Aoko finale are part of their own routes.
-    if (g_vn.battle.active() || g_storyEdition != 0) return 0;
+    if (g_vn.battle.active() || isSurvivalActive() || isTagActive() || isTeamActive() || g_storyEdition != 0) return 0;
     return reinterpret_cast<int (__cdecl*)()>(gameImage + kArcadeIntrusionTarget)();
 }
 
@@ -1300,6 +2888,14 @@ __declspec(naked) void exRouteHook() {
 }
 
 void __stdcall onPauseCharacterSelect() {
+    resetPrebattle();
+    if (isTeamBattleActive() && !isTeamReplayPlayback()) teamBeginCssPhase();
+    onSurvivalPauseCharaSelect();
+    onTagPauseCharaSelect();
+    if (inBossRush()) {
+        resetBossRush();
+        g_bossRush.beginSelection();
+    }
     if (isArcadeMode()) g_resetArcadeRouteOnNextSelect = true;
     gameImage[kVnMenuInitFlag] = 1;
 }
@@ -1316,6 +2912,7 @@ __declspec(naked) void pauseCharaSelectHook() {
 }
 
 void __fastcall initCssArcadeState(int flag) {
+    edition_ui::beginCssVisit();
     // Pause -> Character Select leaves [0x7D7110] set to the previous fighter,
     // causing 0x482EB1 to skip reloading *_table.txt when re-picking that fighter.
     // Reset only when entering CSS from the Pause Menu so Continue preserves stage.
@@ -1326,17 +2923,16 @@ void __fastcall initCssArcadeState(int flag) {
         }
     }
     reinterpret_cast<void (__fastcall*)(int)>(gameImage + kCssRouteInitTarget)(flag);
+    if (isTeamCssActive()) configureTeamCss(false);
+    else onTagCssEnter();
+    repairLocalCursors();
 }
 
 int __stdcall rollArcadeRouteTableIndex(int tableCount, DWORD sideOffset) {
     const int nativeRoll = reinterpret_cast<int (__cdecl*)()>(gameImage + kArcadeRouteRngTarget)();
     if (!isArcadeMode() || tableCount <= 1) return nativeRoll;
     // Preserve native RNG determinism during replay playback and netplay.
-    if (*reinterpret_cast<const DWORD*>(gameImage + 0x1CA98C) != 0) return nativeRoll;
-    if (*reinterpret_cast<const DWORD*>(gameImage + 0x3E9C48) == 1
-        && *reinterpret_cast<const DWORD*>(gameImage + 0x3E9C4C) == 1) {
-        return nativeRoll;
-    }
+    if (!offlineBattleContext()) return nativeRoll;
     const unsigned side = (sideOffset == kArcadeRouteStride) ? 1u : 0u;
     const DWORD cid = arcadeFighter(side)[2];
     const DWORD isEx = arcadeRoute(side)[2] == 1 ? 1u : 0u;
@@ -1356,14 +2952,14 @@ int __stdcall rollArcadeRouteTableIndex(int tableCount, DWORD sideOffset) {
     entropy ^= entropy >> 16;
 
     int pick = 0;
-    const auto it = g_lastArcadeTable.find(key);
-    if (it != g_lastArcadeTable.end() && it->second >= 0 && it->second < tableCount) {
+    auto& previous = g_lastArcadeTable.try_emplace(key, -1).first->second;
+    if (previous >= 0 && previous < tableCount) {
         pick = static_cast<int>(entropy % static_cast<uint32_t>(tableCount - 1));
-        if (pick >= it->second) ++pick;
+        if (pick >= previous) ++pick;
     } else {
         pick = static_cast<int>(entropy % static_cast<uint32_t>(tableCount));
     }
-    g_lastArcadeTable[key] = pick;
+    previous = pick;
     return pick;
 }
 
@@ -1455,6 +3051,7 @@ constexpr int kLastEndingCue = 7200;
 struct EndingAudioClock {
     BgmCursor cursor;
     DWORD sampledTick = 0, audioTick = 0;
+    DWORD lastGoodTick = 0;
     int track = 0;
 };
 
@@ -1469,6 +3066,7 @@ void __stdcall beginStoryBgm(int track) {
     endingClock = {};
     if (g_storyEdition != 2 || track < 103 || track > 120 || !isArcadeMode()) return;
     endingClock.sampledTick = storyTick();
+    endingClock.lastGoodTick = endingClock.sampledTick;
     endingClock.track = track;
 }
 
@@ -1485,12 +3083,27 @@ __declspec(naked) void storyBgmHook() {
 DWORD endingPlaybackTick() {
     auto& clock = endingClock;
     const DWORD tick = storyTick();
-    const DWORD fallback = clock.audioTick + tick - clock.sampledTick;
-    if (*reinterpret_cast<const int*>(gameImage + 0x3CF218) != clock.track) return fallback;
-
-    if (!clock.cursor.sample()) return fallback;
-    clock.audioTick = clock.cursor.time(60);
+    const DWORD elapsed = tick - clock.sampledTick;
     clock.sampledTick = tick;
+    // Story frame counters may reset. Never turn a backwards step into a
+    // multi-billion-frame wait skip. Use frames only while sound is absent.
+    const DWORD fallback = clock.audioTick + (elapsed <= kLastEndingCue ? elapsed : 0);
+    auto& cursor = clock.cursor;
+    auto* previous = cursor.buffer;
+    const DWORD gap = tick - clock.lastGoodTick;
+    if (*reinterpret_cast<const int*>(gameImage + 0x3CF218) != clock.track ||
+        !cursor.sample(gap <= kLastEndingCue ? gap : 0)) {
+        clock.audioTick = fallback;
+        return fallback;
+    }
+    if (previous && previous != cursor.buffer) {
+        // A replacement ring's position has no relation to the old origin.
+        // Keep the current timestamp and count subsequent play-cursor deltas.
+        cursor.playedBytes = (uint64_t(fallback) * cursor.bytesPerSecond + 59) / 60;
+    }
+    clock.lastGoodTick = tick;
+    const DWORD played = cursor.time(60);
+    if (played > clock.audioTick) clock.audioTick = played;
     return clock.audioTick;
 }
 
@@ -1510,19 +3123,26 @@ __declspec(naked) void storyWaitHook() {
         mov eax, dword ptr [storyWaitAddress]
         mov eax, dword ptr [eax]
         test eax, eax
-        jns native_wait
-        pushad
+        jns resume_wait
+    }
+    MBAACC_SAVE_STATE
+    __asm {
         push eax
         call waitForEndingTimestamp
         test eax, eax
-        popad
         jnz audio_wait
-    native_wait:
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
         mov eax, dword ptr [storyWaitAddress]
         mov eax, dword ptr [eax]
         test eax, eax
+    resume_wait:
         jmp dword ptr [storyWaitResume]
     audio_wait:
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
         jmp dword ptr [storyWaitActive]
     }
 }
@@ -1558,6 +3178,168 @@ __declspec(naked) void endingLineHook() {
     native_line:
         push dword ptr [endingLineResume]
         jmp dword ptr [endingLineSlot]
+    }
+}
+
+// Big-endian carrier words in bitmap-kor.json. Keep the native texture grid
+// at 24 px for Win/Story screens; the screen-space pens and Korean command-list
+// texture cursor use these advances.
+constexpr int korProportionalAdvance(uint16_t sjisCode) noexcept {
+    switch (sjisCode) {
+    case 0x8140: case 0x8143: case 0x8144: case 0x8146: case 0x8147:
+    case 0x8165: case 0x8166: case 0xEEFB:
+        return 9;
+    case 0x8149: case 0x8169: case 0x816A: case 0x816D: case 0x816E:
+    case 0x8167: case 0x8168: case 0xEEFC: case 0xF040: case 0x8145:
+        return 12;
+    case 0x8148: case 0x815D: case 0x815E: case 0x8160:
+        return 14;
+    case 0x8250: case 0x8268: case 0x8289: case 0x828C:
+    case 0x828A: case 0x8294: case 0x8286: case 0x8292:
+        return 11;
+    case 0x8276: case 0x826C: case 0x8297: case 0x828D: case 0x8193:
+        return 18;
+    case 0x81DD: case 0x8740: case 0x8741: case 0x8742: case 0x8743: case 0x8744:
+        return 24;
+    default:
+        return (sjisCode >= 0x824F && sjisCode <= 0x8258) ||
+               (sjisCode >= 0x8260 && sjisCode <= 0x8279) ||
+               (sjisCode >= 0x8281 && sjisCode <= 0x829A) ? 15 : 22;
+    }
+}
+
+int __fastcall korCommandListAdvance(int height, int consumed, const BYTE* text, int stockAdvance) noexcept {
+    if (i18n::activeLang() == AppLang::Kor && height == 0x20 && consumed == 2 && text) {
+        const uint16_t code = static_cast<uint16_t>((static_cast<uint16_t>(text[0]) << 8) | text[1]);
+        return korProportionalAdvance(code);
+    }
+    return stockAdvance;
+}
+
+// RVA 0x06FF6F (9 bytes): movzx eax, word ptr [esp+0x2A]; add [esp+0x10], eax.
+// Gated strictly on Korean Command List (height=0x20, 2-byte glyph); all other
+// languages and callers (Win Screen height=0x200) keep stock advance untouched.
+__declspec(naked) void korCommandListStepHook() {
+    __asm {
+        pushfd
+        pushad
+        mov ebx, esp
+        mov ecx, dword ptr [ebp + 0x0C]
+        mov edx, edi
+        movzx eax, word ptr [ebx + 0x52]
+        sub esp, 528
+        and esp, -16
+        fxsave [esp]
+        fninit
+        cld
+        push eax
+        push esi
+        call korCommandListAdvance
+        add dword ptr [ebx + 0x38], eax
+        fxrstor [esp]
+        mov esp, ebx
+        popad
+        popfd
+        ret
+    }
+}
+
+// activeLang() is the published language mirror. Keep these per-glyph
+// callbacks integer-only, without taking a reference to the locale snapshot.
+int __fastcall winScreenStep(uint16_t code, int drawWidth) noexcept {
+    return i18n::activeLang() == AppLang::Kor
+        ? (korProportionalAdvance(code) * drawWidth + 12) / 24 : drawWidth;
+}
+
+__declspec(naked) void korWinStepHook() {
+    __asm {
+        push ecx
+        push edx
+        movzx ecx, word ptr [esp + 48h]  // original +3C, return PC and two pushes
+        mov edx, edi
+        call winScreenStep
+        pop edx
+        pop ecx
+        add esi, eax                     // preserve EDI for the next quad
+        mov eax, dword ptr [esp + 30h]   // original +2C, stock source step
+        ret
+    }
+}
+
+// Slot 0 leaves the English width accumulator at [ebp-1C] unused. The
+// native loop initializes it per page. Column [ebp-18] still selects UVs.
+void __fastcall updateKorStoryX(int* x, uint16_t code) noexcept {
+    if (i18n::activeLang() == AppLang::Kor)
+        *x = code == 0x0D0A ? 0 : *x + korProportionalAdvance(code);
+}
+
+__declspec(naked) void korStoryBreakHook() {
+    __asm {
+        pushfd
+        pushad
+        lea ecx, [ebp - 1Ch]
+        mov edx, 0D0Ah
+        call updateKorStoryX
+        popad
+        popfd
+        mov dword ptr [ebp - 18h], 0
+        ret
+    }
+}
+
+__declspec(naked) void korStoryStepHook() {
+    __asm {
+        pushfd
+        pushad
+        lea ecx, [ebp - 1Ch]
+        movzx edx, word ptr [ebp - 4Ch]
+        call updateKorStoryX
+        popad
+        popfd
+        inc dword ptr [ebp - 18h]        // INC preserves the incoming CF
+        mov edx, dword ptr [ebp - 14h]
+        ret
+    }
+}
+
+int __fastcall storyScreenOffset(int drawWidth, int column, int x) noexcept {
+    return i18n::activeLang() == AppLang::Kor
+        ? (x * drawWidth + 12) / 24 : column * drawWidth;
+}
+
+__declspec(naked) void korStoryXHook() {
+    __asm {
+        push edx
+        push dword ptr [ebp - 1Ch]
+        mov edx, dword ptr [ebp - 18h]
+        mov ecx, ebx
+        call storyScreenOffset
+        mov edx, dword ptr [edi - 20h]
+        mov ecx, dword ptr [ebp - 18h]
+        mov edi, eax
+        mov eax, edx
+        pop edx
+        mov dword ptr [ebp - 40h], eax
+        add edi, eax                     // stock 00515004 adds the screen offset
+        ret
+    }
+}
+
+__declspec(naked) void korStoryTriangleHook() {
+    __asm {
+        push eax
+        push ecx
+        push edx
+        push dword ptr [ebp - 1Ch]
+        mov edx, esi
+        mov ecx, ebx
+        call storyScreenOffset
+        mov ebx, eax
+        pop edx
+        pop ecx
+        pop eax
+        add ebx, dword ptr [edi - 20h]   // stock 005153D2 adds [ebp-20]
+        ret
     }
 }
 
@@ -1681,24 +3463,60 @@ __declspec(naked) void opMoviePlayHook() {
     }
 }
 
+void cleanupMenuOwnership(DWORD screen) noexcept {
+    dispatchBossExit(screen);
+    screen = battleWord(kVnCurrentScreen);
+    const bool mainMenu = screen == 25;
+    if (screen == 20 || screen == 26 || mainMenu || screen == 2) resetPrebattle();
+    teamScreenChanged(screen);
+    if (g_tag.menuPage && (!mainMenu || !storyCtxGlobalAddr || !*reinterpret_cast<void**>(storyCtxGlobalAddr)))
+        g_tag.clearMenuPointers();
+    if (screen == 26 && g_tag.replay.playbackOwned) endTagReplayPlaybackToBrowser();
+    if (!mainMenu && screen != 2) return;
+
+    g_expandedGrid = false;
+    // Only a direct return to Main Menu should restore the originating submenu.
+    setStoryEdition(0);
+    const bool survival = isSurvivalActive();
+    const bool tagBattle = isTagActive();
+    if (survival) abortSurvivalSession();
+    if (survival || !mainMenu) g_survival.returnToSurvival = mainMenu;
+    if (!mainMenu) abortTagReplayAll(false);
+    else if (tagBattle || g_tag.replay.browserOwned) abortTagReplayAll(true);
+}
+
 void __cdecl tickMenuWithVn() {
     ensureThreadStackGuarantee();
-    if (*reinterpret_cast<const DWORD*>(gameImage + kVnCurrentScreen) == 25)
-        setStoryEdition(0);
     const bool h12Active = isHeroine12Active();
     if (!g_vn.menuPaused && !g_vn.waitForPadRelease &&
         g_drama.requested < 0 && g_drama.playing < 0 && !h12Active && !g_heroine12.waitForRelease) {
         g_vn.clearPadEdges();
-        g_heroine12.clearPadEdges();
+        if (tickTagMenuCapturePre()) return;
         reinterpret_cast<void (__cdecl*)()>(gameImage + kVnMenuTickTarget)();
-        if (g_drama.returnToStory || g_heroine12.returnToStory) {
-            if (auto* context = *reinterpret_cast<void**>(storyCtxGlobalAddr)) {
-                reinterpret_cast<void(__thiscall*)(void*, const char*, int)>(
-                    gameImage + kSelectMenuPage)(context, "MENU_STORY", 1);
-                g_drama.returnToStory = false;
-                g_heroine12.returnToStory = false;
-            }
+        auto* context = *reinterpret_cast<void**>(storyCtxGlobalAddr);
+        if (!context || *reinterpret_cast<const DWORD*>(gameImage + kVnCurrentScreen) != 25) {
+            if (g_tag.menuPage) g_tag.clearMenuPointers();
+            g_team.page = nullptr;
+            return;
         }
+        const auto selectPage = reinterpret_cast<void(__thiscall*)(void*, const char*, int)>(
+            gameImage + kSelectMenuPage);
+        if (g_drama.returnToStory || g_heroine12.returnToStory) {
+            selectPage(context, "MENU_STORY", 1);
+            g_drama.returnToStory = false;
+            g_heroine12.returnToStory = false;
+        } else if (g_survival.returnToSurvival) {
+            selectPage(context, kSurvivalMenuPage, 1);
+            g_survival.returnToSurvival = false;
+        } else if (g_team.returnToMenu) {
+            selectPage(context, kTeamMenuPage, 1);
+            g_team.returnToMenu = false;
+        } else if (g_tag.session.returnToTagMenu) {
+            selectPage(context, kTagMenuPage, 1);
+            g_tag.session.returnToTagMenu = false;
+        }
+        tickTagMenuSyncPost();
+        tickTeamMenu();
         return;
     }
     if (g_drama.playing >= 0) drawDramaStage();
@@ -1709,7 +3527,7 @@ void __cdecl tickMenuWithVn() {
         g_vn.clearPadEdges();
         g_heroine12.waitForRelease = false;
         g_heroine12.clearPadEdges();
-        if (g_drama.playing >= 0) {
+        if (g_drama.requested >= 0 || g_drama.playing >= 0) {
             const BYTE* empty[] = {nullptr, nullptr};
             tickDramaControls(empty);
         }
@@ -1805,21 +3623,858 @@ void __stdcall onD3dBeforeReset() {
 }
 
 bool shikiBossRushGAkihaPreFightDialogue() {
-    if (!inBossRush()) return false;
-    // Matches stock pre-fight dialogue gate 0x473C40 (Story=ON, non-replay, non-EX, script != -1).
-    if (*reinterpret_cast<const DWORD*>(gameImage + 0x1CA794) != 0x10) return false;
-    if (*reinterpret_cast<const DWORD*>(gameImage + 0x1CA98C) != 0) return false;
-    const unsigned side = arcadePlayerSide();
-    if (arcadeFighter(side)[2] != boss_rush::shikiId) return false;
-    const auto* route = arcadeRoute(side);
-    if (route[0x120C / 4] == 1 || route[0] >= route[1]) return false;
-    const DWORD* encounter = route + 3 + route[0] * 9;
-    return encounter[0] == boss_rush::gAkihaId && encounter[7] != ~0u;
+    if (!g_bossRush.regularMatchActive() || !ownsRushRun() || g_bossRush.playerActor != boss_rush::shikiId)
+        return false;
+    const auto* r = arcadeRoute(g_bossRush.side);
+    return r[0] == boss_rush::gAkihaRouteIndex && !r[kRushIntrusion] &&
+        arcadeFighter(g_bossRush.side ^ 1u)[2] == boss_rush::gAkihaId;
+}
+
+struct IntroPair {
+    BYTE* shiki = nullptr;
+    BYTE* akiha = nullptr;
+    bool valid() const noexcept { return shiki && akiha; }
+};
+
+IntroPair introPair() noexcept {
+    IntroPair pair;
+    if (!shikiBossRushGAkihaPreFightDialogue() || battleWord(0x1BC324) || battleWord(kVnCurrentScreen) != 1)
+        return pair;
+    for (unsigned slot = 0; slot < 4; ++slot) {
+        BYTE* body = tagFighterBody(slot);
+        if (!body[-4] || body[0x174]) continue;
+        if (body[1] == boss_rush::shikiId && body[0x2F0] == g_bossRush.side) pair.shiki = body;
+        if (body[1] == boss_rush::gAkihaId && body[0x2F0] == (g_bossRush.side ^ 1u)) pair.akiha = body;
+    }
+    return pair;
+}
+
+boss_rush::GAkihaIntroContext introContext(const IntroPair& pair) noexcept {
+    const auto* r = arcadeRoute(g_bossRush.side);
+    const auto* row = r + 3 + 9 * boss_rush::gAkihaRouteIndex;
+    return {g_bossRush, g_bossRush.side, r[0], r[1], row[4], battleWord(0x1BC324),
+            pair.valid() ? pair.akiha[1] : ~0u, static_cast<int>(row[7])};
+}
+
+// Native pattern and frame arrays can be strided records or pointer tables.
+namespace intro {
+using Cmd = const int*;
+template<class T> T at(const BYTE* b, unsigned off) noexcept {
+    return i18n::readUnaligned<T>(b + off);
+}
+const BYTE* element(const DWORD* t, DWORD i) noexcept {
+    if (!t || !t[1] || i >= t[3] || (!t[0] && !t[2])) return nullptr;
+    return t[0] ? reinterpret_cast<const BYTE* const*>(t[1])[i] :
+                  reinterpret_cast<const BYTE*>(t[1]) + i * t[2];
+}
+const DWORD* frames(const BYTE* b, DWORD pat) noexcept {
+    const auto* ref = at<const DWORD* const*>(b, 0x32C);
+    const BYTE* p = ref && *ref ? element(reinterpret_cast<const DWORD*>((*ref)[1]), pat) : nullptr;
+    return p ? at<const DWORD*>(p, 0x34) : nullptr;
+}
+const BYTE* frame(const BYTE* b, DWORD pat, DWORD f) noexcept { return element(frames(b, pat), f); }
+bool on(const BYTE* b, DWORD pat, DWORD f) noexcept {
+    return at<DWORD>(b, 0x0C) == pat && at<DWORD>(b, 0x10) == f;
+}
+Cmd command(const BYTE* f, unsigned index, bool ef = true) noexcept {
+    if (!f || index >= f[ef ? 0x41 : 0x40]) return nullptr;
+    const auto* v = at<Cmd const*>(f, ef ? 0x48 : 0x44);
+    return v ? v[index] : nullptr;
+}
+int commandIndex(const BYTE* b, Cmd cmd, bool ef) noexcept {
+    const auto* f = at<const BYTE*>(b, 0x31C);
+    if (!f || !cmd || f != frame(b, at<DWORD>(b, 0x0C), at<DWORD>(b, 0x10))) return -1;
+    for (unsigned i = 0; i < f[ef ? 0x41 : 0x40]; ++i)
+        if (command(f, i, ef) == cmd) return static_cast<int>(i);
+    return -1;
+}
+bool matches(Cmd c, std::initializer_list<int> signature) noexcept {
+    return c && std::equal(signature.begin(), signature.end(), c);
+}
+bool ends(const BYTE* b, DWORD pat, DWORD f) noexcept {
+    return matches(command(frame(b, pat, f), 0), {6, 254});
+}
+bool fighter(unsigned slot, DWORD cid) noexcept {
+    if (slot >= 4) return false;
+    const auto* b = tagFighterBody(slot);
+    return b[-4] && b[0] == slot && b[1] == cid && b[0x2F0] == (slot & 1) &&
+           b[5] < 0xF0 && at<DWORD>(b, 0x32C) != 0;
+}
+bool starter(unsigned side) noexcept {
+    const unsigned s = g_prebattle.starterSlot[side];
+    return fighter(s, g_prebattle.starterCid[side]) && tagTeamInfo(side)[0] == s &&
+           !tagFighterBody(s)[0x174];
+}
+bool poolObject(const BYTE* b) noexcept {
+    const DWORD delta = reinterpret_cast<DWORD>(b) - reinterpret_cast<DWORD>(gameImage + 0x2E28F4);
+    return delta < 1000 * 0x33Cu && !(delta % 0x33C) && b[-4] && b[5] >= 0xF0 && !b[0x2F1];
+}
+bool ownedChild(const BYTE* b, const BYTE* root) noexcept {
+    if (!poolObject(b) || at<const BYTE*>(b, 0x2C8) != root || b[0] != root[0] ||
+        b[0x2F0] != root[0x2F0] || at<DWORD>(b, 0x32C) != at<DWORD>(root, 0x32C)) return false;
+    const auto* parent = at<const BYTE*>(b, 0x2CC);
+    return parent == root || (poolObject(parent) && at<const BYTE*>(parent, 0x2C8) == root &&
+                              at<DWORD>(parent, 0x32C) == at<DWORD>(root, 0x32C));
+}
+bool inRound() noexcept {
+    const auto& m = g_introMatch;
+    const auto phase = gameImage[0x1CA79A];
+    return g_introHot && g_prebattle.active && m.generation == g_prebattle.matchGeneration &&
+           !battleWord(0x1BC324) && (phase == 2 || (phase < 2 && m.initializing == m.generation)) &&
+           battleWord(kVnCurrentScreen) == 1 && battleWord(0x1CA794) == m.load.mode &&
+           battleWord(0x3E9B94) == m.load.recording && !gameImage[0x1C444E] && !battleWord(0x1BF840) &&
+           m.load.tag == isTagBattleActive() && !isTeamActive() && !isTeamReplayOwned() &&
+           !isSurvivalActive() && !g_storyEdition && offlineBattleContext();
+}
+int owner(const BYTE* b) noexcept {
+    if (!inRound() || !b || b[0x2F0] > 1) return -1;
+    const auto side = b[0x2F0];
+    if (!starter(side)) return -1;
+    const auto* root = tagFighterBody(g_prebattle.starterSlot[side]);
+    return b == root || ownedChild(b, root) ? side : -1;
+}
+bool opponent(unsigned side, DWORD cid) noexcept {
+    const auto slot = g_prebattle.opponentStarterSlot(side);
+    return slot < 4 && cid == g_prebattle.opponentStarterCid(side) &&
+           fighter(slot, cid) && starter(side ^ 1u);
+}
+
+struct Child {
+    BYTE* body = nullptr;
+    DWORD pat = 0;
+    BYTE stamp = 0;
+};
+struct Voice { DWORD index = 0; void* sound = nullptr; };
+struct Events {
+    Child children[3]{};
+    Voice voices[8]{};
+    unsigned count = 0;
+    bool partnerCue = false, mainCue = false, ended = false;
+};
+Events events[2];
+void releaseChildren(unsigned side) noexcept {
+    const auto* root = tagFighterBody(g_prebattle.starterSlot[side]);
+    for (auto& saved : events[side].children) {
+        BYTE* b = saved.body;
+        saved.body = nullptr;
+        if (b && ownedChild(b, root) && b[-3] == saved.stamp && at<DWORD>(b, 0x0C) == saved.pat &&
+            at<const BYTE*>(b, 0x2CC) == root)
+            reinterpret_cast<void(__thiscall*)(BYTE*)>(gameImage + 0x0AA1F0)(b);
+    }
+}
+void* voice(unsigned slot, unsigned v) noexcept {
+    if (slot >= 4 || v >= 250) return nullptr;
+    return at<void*>(gameImage, 0x3D2D90 + 4 * (400 + slot * 250 + v));
+}
+void remember(unsigned slot, unsigned v) noexcept {
+    void* sound = voice(slot, v);
+    if (!sound) return;
+    auto& e = events[slot & 1];
+    const DWORD index = 400 + slot * 250 + v;
+    for (unsigned i = 0; i < e.count; ++i) if (e.voices[i].index == index) return;
+    if (e.count < std::size(e.voices)) e.voices[e.count++] = {index, sound};
+}
+void stopVoices(unsigned side) noexcept {
+    const auto& e = events[side];
+    for (unsigned i = 0; i < e.count; ++i) {
+        const auto& v = e.voices[i];
+        if (at<void*>(gameImage, 0x3D2D90 + 4 * v.index) != v.sound) continue;
+        gameImage[0x3D47B0 + v.index] = 0;
+        // Same stop method as 4B64C8, restricted to this intro's own cues.
+        const auto* methods = *reinterpret_cast<const DWORD* const*>(v.sound);
+        reinterpret_cast<void(__thiscall*)(void*)>(methods[1])(v.sound);
+    }
+}
+
+bool hasPoolSpace(unsigned needed) noexcept {
+    const auto* p = gameImage + 0x2E28F0;
+    for (unsigned i = 0; i < 1000; ++i, p += 0x33C) if (!*p && !--needed) return true;
+    return false;
+}
+bool duo(unsigned side, unsigned cid) noexcept {
+    return g_prebattle.modeKind == IntroMode::VsLocal && (cid == 34 || cid == 35) &&
+           fighter(side + 2, cid) && tagTeamInfo(side)[3] == 1 &&
+           at<DWORD>(tagFighterBody(side), 0x32C) != at<DWORD>(tagFighterBody(side + 2), 0x32C);
+}
+
+// Admit a coupled choice only if both scripts and all required banks exist.
+bool available(unsigned side) noexcept {
+    const unsigned slot = g_prebattle.starterSlot[side], cid = g_prebattle.starterCid[side];
+    const auto id = g_prebattle.sideVariant[side];
+    const auto* b = tagFighterBody(slot);
+    const auto* partner = tagFighterBody(side + 2);
+    switch (id) {
+    case IntroId::AkihaKohaku_ReactMbac:
+    case IntroId::AkihaKohaku_Mb2002: {
+        const bool react = id == IntroId::AkihaKohaku_ReactMbac;
+        if (cid == 3) return voice(slot, react ? 52 : 248) && frame(b, 50, 8) && ends(b, 50, 26) &&
+            matches(command(frame(b, 50, 0), 0, false), {8,0,256,0,0,0,0,0,1});
+        return cid == 6 && voice(slot, react ? 226 : 225) && frame(b, 49, 1) && ends(b, 50, 11);
+    }
+    case IntroId::AkaAkihaShiki_Mb2002: return voice(slot, 248) && frame(b, 50, 1);
+    case IntroId::ShikiArc_Mb2002:
+    case IntroId::ShikiArc_ReactMbac: {
+        const bool mb = id == IntroId::ShikiArc_Mb2002;
+        if (cid == 7) return voice(slot, mb ? 248 : 237) && frame(b, 49, 1);
+        return cid == 1 && voice(slot, mb ? 46 : 248) && frame(b, 50, 44);
+    }
+    case IntroId::ShikiNanaya_Mb2002:
+    case IntroId::ShikiNanaya_ReactMbac:
+        if (cid == 15) return voice(slot, 240) && voice(slot, 241) && ends(b, 51, 13);
+        return cid == 7 && voice(slot, id == IntroId::ShikiNanaya_Mb2002 ? 249 : 236) && frame(b, 49, 10);
+    case IntroId::HisuiShiki_Legacy: return voice(slot, 248) && frame(b, 50, 10);
+    case IntroId::GAkihaShiki_React:
+        return cid == 16 ? voice(slot, 95) && frame(b, 50, 1) : cid == 7 && ends(b, 48, 7);
+    case IntroId::NeroG666_Mbac: return voice(slot, 52) && frame(b, 50, 17) && ends(b, 46, 10);
+    case IntroId::MiyakoRare_Mb2002: {
+        const auto* start = frame(b, 992, 0);
+        return voice(slot, 41) && start && start[0x41] == 3 && ends(b, 992, 16) &&
+            matches(command(start, 0), {1,80,0,0,0,1}) && matches(command(start, 1), {1,81}) &&
+            matches(command(start, 2), {1,82,-128,0,0,1}) && frame(b, 80, 11) && frame(b, 81, 2) &&
+            matches(command(frame(b, 82, 13), 0), {9,1,41}) && frame(b, 82, 22);
+    }
+    case IntroId::MechHisuiRare_Legacy:
+        return voice(slot, 45) && voice(slot, 46) && ends(b, 992, 3) &&
+            matches(command(frame(b, 992, 0), 1), {1,993,29,0,0,1}) &&
+            matches(command(frame(b, 992, 2), 0, false), {33,3,255}) &&
+            matches(command(frame(b, 993, 2), 0), {9,1,45,0,2});
+    case IntroId::DuoMechNeco_Ps2Aa:
+        return duo(side, cid) && voice(slot, 222) && voice(side + 2, 200) &&
+            ends(b, 50, 4) && ends(partner, 50, 4);
+    case IntroId::DuoKohakuMech_Ps2Aa:
+        return duo(side, cid) && voice(slot, 200) && voice(side + 2, 216) &&
+            matches(command(frame(b, 50, 1), 0), {6,150,50}) && ends(b, 50, 19) &&
+            ends(partner, 50, 4) && matches(command(frame(partner, 50, 4), 1), {6,105,1,1});
+    case IntroId::ArchetypeEarthMirror_Unlock:
+        return voice(slot, 152) && voice(slot, 153) && frame(b, 55, 14) && frame(b, 50, 1) &&
+            matches(command(frame(b, 55, 0), 3, false), {21,12,51});
+    case IntroId::ArchetypeEarth_Ps2BArc: return voice(slot, 0) && frame(b, 55, 1);
+    case IntroId::CielSerious_Mb2002:
+    case IntroId::CielSerious_ReactMbac:
+        return voice(slot, id == IntroId::CielSerious_Mb2002 ? 48 : 49) && voice(slot, 56) &&
+            frame(b, 49, 3) && frame(b, 50, 32) && ends(b, 50, 38);
+    default: return true;
+    }
+}
+} // namespace intro
+
+void finishPrebattleIntro(bool skipped) noexcept {
+    g_introHot = 0;
+    if (g_prebattle.active) {
+        for (unsigned s = 0; s < 2; ++s) {
+            intro::releaseChildren(s);
+            if (skipped) intro::stopVoices(s);
+            intro::events[s] = {};
+        }
+    }
+    g_prebattle.clearRoundIntro(); // Keep the live record through later rounds and Save Replay.
+}
+
+void initPrebattleRound() noexcept {
+    auto& m = g_introMatch;
+    if (battleWord(0x1BC324) || m.consumed) {
+        finishPrebattleIntro(false);
+    } else if (m.load.generation && authorizedPrebattle(m.load, false) && m.stage == battleWord(kLoadedStage) &&
+               m.stage == battleWord(0x3E9BC8) && m.load.locale == i18n::active()->epoch &&
+               intro::fighter(0, m.load.cid[0]) && intro::fighter(1, m.load.cid[1])) {
+        m.consumed = true;
+        const auto mode = m.load.tag ? IntroMode::TagLocal : IntroMode::VsLocal;
+        const bool started = m.load.recording == 2 ?
+            g_prebattle.beginReplayMatch(g_introPlayback.record, 0, 1) :
+            g_prebattle.beginLiveMatch(mode, 0, m.load.cid[0], 1, m.load.cid[1], m.stage);
+        if (started && intro::available(0) && intro::available(1)) {
+            m.generation = g_prebattle.matchGeneration;
+            m.initializing = m.generation;
+            g_introHot = 1;
+        } else resetPrebattleMatch();
+    } else resetPrebattle();
+    g_prebattle.duringRoundInit([]() noexcept {
+        reinterpret_cast<void(__cdecl*)()>(gameImage + kSurvivalRoundInitTarget)();
+    });
+    m.initializing = 0;
+    if (g_prebattle.active && (!intro::inRound() || !intro::starter(0) || !intro::starter(1)))
+        resetPrebattleMatch();
+}
+
+
+namespace intro {
+// pushfd / pushad layout at EBP after MBAACC_SAVE_STATE. H is the original
+// host EBP, not the address of this save area. Each nested dispatch gets its own.
+struct Saved {
+    BYTE* edi;
+    Cmd esi;
+    DWORD* host;
+    DWORD esp, ebx, edx, ecx, eax, flags;
+};
+static_assert(sizeof(Saved) == 0x24 && offsetof(Saved, edx) == 0x14 && offsetof(Saved, eax) == 0x1C);
+enum IfPath { Native, Miss, Hit, Force };
+
+bool ps2EarthCondition(int index, Cmd c) noexcept {
+    switch (index) {
+    case 0: return matches(c, {21,2,9,10,11,13,-1,0,1});
+    case 1: return matches(c, {21,2,17,31,-1,0,0,0,1});
+    case 2: return matches(c, {21,4,1});
+    case 3: return matches(c, {21,12,51});
+    case 4: return matches(c, {21,7,12});
+    default: return false;
+    }
+}
+
+int __stdcall condition(Saved* regs) noexcept {
+    auto* b = regs->edi;
+    const auto c = regs->esi;
+    const int s = owner(b);
+    if (s < 0 || regs->host[1] != reinterpret_cast<DWORD>(gameImage + 0x0BFB4C)) return Native;
+    const int index = commandIndex(b, c, false);
+    if (index < 0) return Native;
+    const unsigned slot = g_prebattle.starterSlot[s];
+    const auto id = g_prebattle.sideVariant[s];
+    const auto cid = g_prebattle.starterCid[s];
+    const bool tagIntro = g_prebattle.shouldAllowTagIf21(slot, battleWord(0x1BC324), gameImage[0x1CA79A]);
+    if (g_introMatch.load.tag && (!tagIntro || !starter(s ^ 1))) return Miss;
+    if (index == 0 && b == tagFighterBody(slot) && on(b, 50, 0) && !g_prebattle.sideApplied[s]) {
+        DWORD target = UINT32_MAX;
+        if (cid == 3 && (id == IntroId::AkihaKohaku_ReactMbac || id == IntroId::AkihaKohaku_Mb2002) &&
+            matches(c, {8,0,256,0,0,0,0,0,1})) target = 8;
+        if (id == IntroId::NeroG666_Mbac && matches(c, {21,17,20})) target = 17;
+        if ((id == IntroId::CielSerious_Mb2002 || id == IntroId::CielSerious_ReactMbac) &&
+            matches(c, {21,32,9,10,11,12,15,17,1})) target = 32;
+        const bool rare = (id == IntroId::MiyakoRare_Mb2002 && matches(c, {21,17,20})) ||
+                          (id == IntroId::MechHisuiRare_Legacy && matches(c, {8,5,3,0,0,0,0,0,1}));
+        if (rare && hasPoolSpace(8) && frame(b, 992, 0)) target = 0;
+        if (target != UINT32_MAX && frame(b, rare ? 992 : 50, target) &&
+            g_prebattle.markSideApplied(slot, g_introMatch.generation)) {
+            if (rare) {
+                // 992 is a PAT, never a frame of the stock 50. Initialize the
+                // new table once, then 4C27FA refreshes its frame 0 and runs E1.
+                *reinterpret_cast<DWORD*>(b + 0x0C) = 992;
+                reinterpret_cast<void(__thiscall*)(BYTE*)>(gameImage + kIntroSetPattern)(b);
+            }
+            regs->eax = target;
+            return Force;
+        }
+    }
+    if (c[0] != 21) return Native;
+    if (id == IntroId::ArchetypeEarth_Ps2BArc && cid == 51 && poolObject(b) && on(b, 55, 0) &&
+        ps2EarthCondition(index, c)) return Miss; // Retain the natural fallthrough to 55.1.
+    if (!tagIntro) return Native;
+    if (c[1] < 0 || !frame(b, at<DWORD>(b, 0x0C), static_cast<DWORD>(c[1]))) return Miss;
+    for (int i = 2; i <= (c[8] ? 7 : 2) && c[i] >= 0; ++i)
+        if (opponent(s, static_cast<DWORD>(c[i]))) return Hit;
+    return Miss;
+}
+
+void __stdcall mirror(Saved* regs) noexcept {
+    // 4C203C writes ECX (the root). Never authorize a child IF32 there.
+    // Both 55.0 children already branch directly to 55.12 via IF21.
+    auto* b = reinterpret_cast<BYTE*>(regs->host[-8]);
+    if (regs->host[1] != reinterpret_cast<DWORD>(gameImage + 0x0BFB4C) ||
+        b != reinterpret_cast<BYTE*>(regs->ecx) || !inRound() || !b || b[0] >= 2 ||
+        b != tagFighterBody(b[0]) || !on(b, 50, 0) || !matches(regs->esi, {32,1,0,0}) ||
+        commandIndex(b, regs->esi, false) != 0) return;
+    const unsigned side = b[0];
+    if (g_prebattle.sideVariant[side] == IntroId::ArchetypeEarthMirror_Unlock &&
+        g_prebattle.sideVariant[side ^ 1] == IntroId::ArchetypeEarthMirror_Unlock &&
+        starter(side) && opponent(side, 51) && (g_prebattle.introSubSeed & 1) == side &&
+        g_prebattle.markSideApplied(side, g_introMatch.generation))
+        regs->edi = reinterpret_cast<BYTE*>(1); // Boolean at this site, test edi,edi follows.
+}
+
+bool efCaller(const Saved* regs) noexcept {
+    const auto ret = regs->host[1];
+    return ret == reinterpret_cast<DWORD>(gameImage + 0x0A9BAA) ||
+           ret == reinterpret_cast<DWORD>(gameImage + 0x0C639A);
+}
+
+int __stdcall directedSound(Saved* regs) noexcept {
+    if (!efCaller(regs) || !g_introMatch.load.tag) return 0;
+    const int s = owner(regs->edi);
+    if (s < 0 || !g_prebattle.shouldRestrictE9ToStarter(g_prebattle.starterSlot[s],
+        battleWord(0x1BC324), gameImage[0x1CA79A])) return 0;
+    // Once the starter is known, a bad target must never fall back to a scan.
+    const auto ef = regs->esi;
+    regs->eax = commandIndex(regs->edi, ef, true) >= 0 && ef[0] == 9 && ef[8] != 0 &&
+                static_cast<DWORD>(ef[7]) == regs->edx && opponent(s, regs->edx) ? 1u : 0u;
+    return 1;
+}
+
+int voiceSlot(unsigned side, const BYTE* b, Cmd ef, int index, DWORD v) noexcept {
+    const auto id = g_prebattle.sideVariant[side];
+    const unsigned cid = g_prebattle.starterCid[side];
+    const bool main = b == tagFighterBody(g_prebattle.starterSlot[side]);
+    const auto f = at<DWORD>(b, 0x10);
+    const auto p = at<DWORD>(b, 0x0C);
+    switch (id) {
+    case IntroId::AkihaKohaku_ReactMbac:
+    case IntroId::AkihaKohaku_Mb2002: {
+        const bool react = id == IntroId::AkihaKohaku_ReactMbac;
+        if (cid == 3 && main && p == 50 && f == 17 && !index && v == 52) return react ? 52 : 248;
+        // The wildcard V242 can lock the frame before the fallback V57..60.
+        if (cid == 6 && !main && p == 49 && f == 1 &&
+            ((index == 4 && v == 242 && ef[7] == 255 && ef[8] == 2) ||
+             (index == 5 && v >= 57 && v <= 60) || (index == 1 && v == 239 && ef[7] == 3)))
+            return react ? 226 : 225;
+        break;
+    }
+    case IntroId::AkaAkihaShiki_Mb2002:
+        if (main && p == 50 && f == 1 && !index && v >= 1 && v <= 4) return 248;
+        break;
+    case IntroId::ShikiArc_Mb2002:
+    case IntroId::ShikiArc_ReactMbac: {
+        const bool mb = id == IntroId::ShikiArc_Mb2002;
+        if (cid == 7 && !main && p == 49 && f == 1 && !index && v == 240 && ef[7] == 1) return mb ? 248 : 237;
+        if (cid == 1 && main && p == 50 && (f == 44 || f == 7) && !index && v == 5 && ef[7] == 7)
+            return mb ? 46 : 248;
+        break;
+    }
+    case IntroId::ShikiNanaya_Mb2002:
+    case IntroId::ShikiNanaya_ReactMbac:
+        if (cid == 7 && !main && p == 49 && !index && ((f == 9 && v == 138) || (f == 10 && v == 139)))
+            return id == IntroId::ShikiNanaya_Mb2002 ? 249 : 236;
+        break;
+    case IntroId::HisuiShiki_Legacy:
+        if (main && p == 50 && f == 10 && !index && v == 46) return 248;
+        break;
+    case IntroId::GAkihaShiki_React:
+        if (cid == 16 && main && p == 50 && f == 1 && !index && v == 4 && ef[7] == 7) return 95;
+        break;
+    case IntroId::NeroG666_Mbac:
+        if (main && p == 46 && f == 3 && !index && v == 52) return 52;
+        break;
+    case IntroId::MiyakoRare_Mb2002:
+        if (!main && p == 82 && f == 13 && !index && v == 41 && events[side].children[2].body == b) return 41;
+        break;
+    case IntroId::MechHisuiRare_Legacy:
+        if (!main && p == 993 && f == 2 && !index && (v == 45 || v == 46) &&
+            events[side].children[0].body == b) return 45 + ((g_prebattle.introSubSeed >> side) & 1);
+        break;
+    case IntroId::ArchetypeEarthMirror_Unlock:
+        if (!main && p == 55 && !index && ((f == 13 && v == 152) || (f == 14 && v == 153)))
+            return static_cast<int>(v);
+        break;
+    case IntroId::ArchetypeEarth_Ps2BArc:
+        if (!main && p == 55 && f == 1 && !index && v <= 5) return 0;
+        break;
+    case IntroId::CielSerious_Mb2002:
+    case IntroId::CielSerious_ReactMbac:
+        if (main && p == 50 && f == 36 && !index && v == 56) return 56;
+        if (!main && p == 49 && !index && ((f == 2 && v >= 238 && v <= 240) || (f == 3 && v >= 241 && v <= 243)))
+            return id == IntroId::CielSerious_Mb2002 ? 48 : 49;
+        break;
+    default: break;
+    }
+    return -1;
+}
+
+void __stdcall remapSound(Saved* regs) noexcept {
+    if (!efCaller(regs)) return;
+    const BYTE* b = regs->edi;
+    const auto ef = regs->esi;
+    const int s = owner(b);
+    if (s < 0 || !matches(ef, {9,1}) || regs->ecx != 250u * b[0] ||
+        regs->eax != static_cast<DWORD>(ef[2])) return;
+    const int index = commandIndex(b, ef, true);
+    if (index < 0) return;
+    const int v = voiceSlot(s, b, ef, index, regs->eax + regs->edx);
+    if (v < 0 || v >= 250 || !voice(b[0], v)) return;
+    remember(b[0], v);
+    // Both the queue and 4294A0 add this post-draw offset to the unmodified base.
+    regs->edx = static_cast<DWORD>(v) - regs->eax;
+}
+
+using Effect = int(__fastcall*)(BYTE*, Cmd);
+void cue(BYTE* b, int v) noexcept {
+    if (!voice(b[0], v)) return;
+    alignas(16) const int ef[14] = {9, 1, v};
+    remember(b[0], v);
+    reinterpret_cast<Effect>(gameImage + 0x0B6370)(b, ef);
+}
+
+bool duoEffects(BYTE* b, const BYTE* f) noexcept {
+    const unsigned side = b[0x2F0];
+    if (side > 1 || !starter(side) || at<DWORD>(b, 0x0C) != 50) return false;
+    const unsigned cid = g_prebattle.starterCid[side];
+    if (!duo(side, cid)) return false;
+    auto* main = tagFighterBody(side);
+    auto* partner = tagFighterBody(side + 2);
+    if ((b != main && b != partner) || at<BYTE*>(main, 0x328) != partner) return false;
+    const auto id = g_prebattle.sideVariant[side];
+    const bool ps2 = id == IntroId::DuoMechNeco_Ps2Aa || id == IntroId::DuoKohakuMech_Ps2Aa;
+    auto& e = events[side];
+    if (b == main && on(b, 50, cid == 34 ? 1 : 0)) {
+        const unsigned n = cid == 34 ? 1u : 0u;
+        const auto skit = command(f, n);
+        if (f[0x41] != n + 1 || !matches(skit, {11,111,0,0,0,0,5,1}) ||
+            (n && !matches(command(f, 0), {9,1,32}))) return false;
+        if (g_prebattle.sideApplied[side]) return true;
+        if (n && ps2) {
+            // The same readiness gate as E6.150 at 4B5EEA.
+            const auto* pf = at<const BYTE*>(partner, 0x31C);
+            const auto* state = pf ? at<const BYTE*>(pf, 0x38) : nullptr;
+            if (!state || !state[0x11]) return false;
+        }
+        if (!g_prebattle.markSideApplied(side, g_introMatch.generation)) return false;
+        if (n) reinterpret_cast<Effect>(gameImage + 0x0B6370)(main, command(f, 0)); // original V32 first
+        alignas(16) int ef[14]{};
+        if (!ps2) {
+            std::memcpy(ef, skit, sizeof(ef));
+            ef[1] = 111 + static_cast<int>(prebattle::nativeDuoSkit(g_prebattle.introSubSeed, side));
+            ef[6] = ef[7] = 1; // Keep E11's selection and position draws in the native streams.
+            reinterpret_cast<Effect>(gameImage + 0x0AB7F0)(main, ef);
+        } else if (cid == 34) {
+            ef[0] = 6; ef[1] = 150; ef[2] = 50;
+            reinterpret_cast<Effect>(gameImage + 0x0B47B0)(main, ef);
+        } else {
+            cue(main, 200); // 35 retains its own 50.1 E6.150(50).
+        }
+        return true; // All original events for this frame have been accounted for.
+    }
+    if (!ps2 || !g_prebattle.sideApplied[side]) return false;
+    if (cid == 34 && b == main && on(b, 50, 3) && !f[0x41] && !e.mainCue) {
+        e.mainCue = true;
+        cue(main, 222);
+    }
+    if (b == partner && !e.partnerCue && at<BYTE*>(partner, 0x328) == main) {
+        if (cid == 34 && on(b, 50, 1) && !f[0x41]) {
+            e.partnerCue = true;
+            cue(partner, 200);
+        }
+        if (cid == 35 && on(b, 50, 4) && f[0x41] == 2 &&
+            matches(command(f, 0), {6,254}) && matches(command(f, 1), {6,105,1,1})) {
+            e.partnerCue = true;
+            cue(partner, 216);
+        }
+    }
+    return false; // Preserve both END and the partner counter used by 35's 50.18.
+}
+
+int __stdcall effects(BYTE* b, const BYTE* f) noexcept {
+    if (!inRound() || !f || f != at<const BYTE*>(b, 0x31C) || b[0x2F0] > 1) return 0;
+    const unsigned side = b[0x2F0];
+    const auto cid = g_prebattle.starterCid[side];
+    if (cid == 34 || cid == 35) return duoEffects(b, f) ? 1 : 0;
+    const auto id = g_prebattle.sideVariant[side];
+    if ((id != IntroId::MiyakoRare_Mb2002 && id != IntroId::MechHisuiRare_Legacy) ||
+        !g_prebattle.sideApplied[side] || !starter(side)) return 0;
+    const auto* root = tagFighterBody(g_prebattle.starterSlot[side]);
+    auto& e = events[side];
+    const bool miyako = id == IntroId::MiyakoRare_Mb2002;
+    if (b == root && on(root, 992, miyako ? 16 : 3) && matches(command(f, 0), {6,254})) {
+        e.ended = true;
+        releaseChildren(side);
+    } else if (!e.ended && on(root, 992, 0) && ownedChild(b, root) &&
+               at<const BYTE*>(b, 0x2CC) == root && at<DWORD>(b, 0x10) == 0) {
+        // E1 refreshes the new child synchronously, including empty EF frames.
+        const auto pat = at<DWORD>(b, 0x0C);
+        if (miyako ? pat >= 80 && pat <= 82 : pat == 993) {
+            auto& child = e.children[miyako ? pat - 80 : 0];
+            if (!child.body) child = {b, pat, b[-3]};
+        }
+    }
+    return 0;
+}
+
+DWORD if21Next, ifExit, ifHit, ifForce, if8Next, if32Next;
+DWORD stockOpponent, voiceNext, efSingle, efSingleEnd, efFour, efFourEnd;
+DWORD curtainNext, curtainSkip, stockSeList;
+
+__declspec(naked) void if21Hook() {
+    __asm {
+        pushfd
+        cmp byte ptr [g_introHot], 0
+        je inactive
+        popfd
+    }
+    MBAACC_SAVE_STATE
+    __asm {
+        push ebp
+        call condition
+        cmp eax, Miss
+        je missPath
+        cmp eax, Hit
+        je hitPath
+        cmp eax, Force
+        je forcePath
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+        jmp original
+    inactive:
+        popfd
+    original:
+        jnz rejected
+        jmp dword ptr [if21Next]
+    missPath:
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+    rejected:
+        jmp dword ptr [ifExit]
+    hitPath:
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+        jmp dword ptr [ifHit]
+    forcePath:
+    }
+    MBAACC_RESTORE_STATE
+    __asm jmp dword ptr [ifForce]
+}
+
+__declspec(naked) void if8Hook() {
+    __asm {
+        cmp byte ptr [g_introHot], 0
+        je original
+    }
+    MBAACC_SAVE_STATE
+    __asm {
+        push ebp
+        call condition
+        cmp eax, Force
+        je forcePath
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+    original:
+        mov ecx, [esi+8]
+        cmp ecx, eax
+        jmp dword ptr [if8Next]
+    forcePath:
+    }
+    MBAACC_RESTORE_STATE
+    __asm jmp dword ptr [ifForce]
+}
+
+__declspec(naked) void if32Hook() {
+    __asm {
+        cmp byte ptr [g_introHot], 0
+        je original
+    }
+    MBAACC_SAVE_STATE
+    __asm {
+        push ebp
+        call mirror
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+    original:
+        test edi, edi
+        jz rejected
+        jmp dword ptr [if32Next]
+    rejected:
+        jmp dword ptr [ifExit]
+    }
+}
+
+__declspec(naked) void opponentHook() {
+    __asm {
+        pushfd
+        cmp byte ptr [g_introHot], 0
+        je inactive
+        popfd
+    }
+    MBAACC_SAVE_STATE
+    __asm {
+        push ebp
+        call directedSound
+        test eax, eax
+        jz passthrough
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+        ret
+    passthrough:
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+        jmp dword ptr [stockOpponent]
+    inactive:
+        popfd
+        jmp dword ptr [stockOpponent]
+    }
+}
+
+__declspec(naked) void voiceHook() {
+    __asm {
+        cmp byte ptr [g_introHot], 0
+        je original
+    }
+    MBAACC_SAVE_STATE
+    __asm {
+        push ebp
+        call remapSound
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+    original:
+        add eax, 190h
+        jmp dword ptr [voiceNext]
+    }
+}
+
+#define INTRO_EFFECT_HOOK(Name, ContAddr, EndAddr) \
+__declspec(naked) void Name() { \
+    __asm cmp byte ptr [g_introHot], 0 \
+    __asm je original \
+    MBAACC_SAVE_STATE \
+    __asm push eax \
+    __asm push esi \
+    __asm call effects \
+    __asm test eax, eax \
+    __asm jnz replaced \
+    MBAACC_RESTORE_STATE \
+    __asm original: \
+    __asm cmp byte ptr [eax+41h], 0 \
+    __asm jbe done \
+    __asm jmp dword ptr [ContAddr] \
+    __asm replaced: \
+    MBAACC_RESTORE_STATE \
+    __asm done: \
+    __asm jmp dword ptr [EndAddr] \
+}
+
+INTRO_EFFECT_HOOK(singleEffectHook, efSingle, efSingleEnd)
+INTRO_EFFECT_HOOK(fourEffectHook, efFour, efFourEnd)
+#undef INTRO_EFFECT_HOOK
+
+void __stdcall closeCurtain(DWORD skip) noexcept { finishPrebattleIntro(skip != 0); }
+
+__declspec(naked) void exitHook() {
+    __asm {
+        cmp byte ptr [g_introHot], 0
+        je original
+        test eax, eax
+        jnz finish
+        cmp esi, 4
+        jne original
+    finish:
+    }
+    MBAACC_SAVE_STATE
+    __asm {
+        push eax
+        call closeCurtain
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+    original:
+        test eax, eax
+        jnz skipped
+        cmp esi, 4
+        jmp dword ptr [curtainNext]
+    skipped:
+        jmp dword ptr [curtainSkip]
+    }
+}
+
+__declspec(naked) void seListHook() {
+    __asm {
+        pushfd
+        cmp dword ptr [g_introLoading], 0
+        je inactive
+        popfd
+    }
+    MBAACC_SAVE_STATE
+    __asm {
+        push dword ptr [ebp+2Ch]
+        push dword ptr [ebp+28h]
+        push ecx
+        call enterPrebattleSound
+        test eax, eax
+        jz passthrough
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+        // 473030 takes ECX plus two caller-cleaned arguments and a pad.
+        push dword ptr [esp+0Ch]
+        push dword ptr [esp+0Ch]
+        push dword ptr [esp+0Ch]
+        call dword ptr [stockSeList]
+        add esp, 0Ch
+    }
+    MBAACC_SAVE_STATE
+    __asm call leavePrebattleSound
+    MBAACC_RESTORE_STATE
+    __asm {
+        ret
+    passthrough:
+    }
+    MBAACC_RESTORE_STATE
+    __asm {
+        jmp dword ptr [stockSeList]
+    inactive:
+        popfd
+        jmp dword ptr [stockSeList]
+    }
+}
+
+void install(BYTE* base, const i18n::StockImage& stock, std::vector<i18n::Hook>& hooks) {
+    using namespace i18n;
+    const auto va = [base](DWORD rva) { return reinterpret_cast<DWORD>(base + rva); };
+    if21Next = va(0x0C1BC7);
+    ifExit = va(0x0C28B9);
+    ifHit = va(0x0C27F7);
+    ifForce = va(0x0C27FA);
+    if8Next = va(0x0C0FA0);
+    if32Next = va(0x0C203C);
+    stockOpponent = va(0x0BFA40);
+    voiceNext = va(0x0B646F);
+    efSingle = va(0x0A9B04);
+    efSingleEnd = va(0x0A9BD8);
+    efFour = va(0x0C62F4);
+    efFourEnd = va(0x0C63C8);
+    curtainNext = va(0x0CB659);
+    curtainSkip = va(0x0CB6BD);
+    stockSeList = va(0x073030);
+    const auto add = [&](Hook h, std::initializer_list<BYTE> bytes) {
+        require(bytes.size() == h.span && !std::memcmp(bytes.begin(), base + h.rva, h.span),
+                "Prebattle instruction check failed");
+        hooks.push_back(h);
+    };
+    (void)stock;
+    add(jump(0x0C1BC1, 6, if21Hook), {0x0F,0x85,0xF2,0x0C,0x00,0x00});
+    add(jump(0x0C0F9B, 5, if8Hook), {0x8B,0x4E,0x08,0x3B,0xC8});
+    add(call(0x0B63E3, 0x0BFA40, opponentHook), {0xE8,0x58,0x96,0x00,0x00});
+    add(jump(0x0B646A, 5, voiceHook), {0x05,0x90,0x01,0x00,0x00});
+    add(jump(0x0C2034, 8, if32Hook), {0x85,0xFF,0x0F,0x84,0x7D,0x08,0x00,0x00});
+    add(jump(0x0A9AFA, 10, singleEffectHook), {0x80,0x78,0x41,0,0x0F,0x86,0xD4,0,0,0});
+    add(jump(0x0C62EA, 10, fourEffectHook), {0x80,0x78,0x41,0,0x0F,0x86,0xD4,0,0,0});
+    add(jump(0x0CB652, 7, exitHook), {0x85,0xC0,0x75,0x67,0x83,0xFE,0x04});
+    add(call(0x09FEBD, 0x073030, seListHook), {0xE8,0x6E,0x31,0xFD,0xFF});
+}
+} // namespace intro
+
+
+bool hasIntroPattern(const BYTE* body, DWORD pat) noexcept {
+    const auto* f = intro::frames(body, pat);
+    return f && f[3] != 0;
+}
+
+bool startSiblingIntro(const IntroPair& pair) noexcept {
+    if (!pair.valid() || !hasIntroPattern(pair.shiki, 48) || !hasIntroPattern(pair.shiki, 50) ||
+        !hasIntroPattern(pair.akiha, 50)) return false;
+    // Replay the local initializers from 47DFD0..47E065 only. Never restart
+    // the entire round or reissue the dialogue. PAT 48 owns the reply RNG.
+    const auto start = [](BYTE* body, DWORD pat) {
+        body[0x1B0] = pat ? 0 : 1;
+        auto& action = *reinterpret_cast<DWORD*>(body + 0x0C);
+        action = pat;
+        *reinterpret_cast<DWORD*>(body + 0x10) = 0;
+        *reinterpret_cast<WORD*>(body + 0x308) = 0xFFFF;
+        reinterpret_cast<void(__thiscall*)(BYTE*)>(gameImage + kIntroSetPattern)(body);
+        if (battleWord(0xF1EE00) || battleWord(0xF1EE04) || !battleWord(0xF1EDDC))
+            reinterpret_cast<void(__thiscall*)(BYTE*)>(gameImage + kIntroSetFrame)(body);
+        return action == pat;
+    };
+    if (start(pair.shiki, 50) && start(pair.akiha, 50)) return true;
+    start(pair.shiki, 0);
+    start(pair.akiha, 0);
+    logLine("Boss Rush: PAT 50 unavailable, restored ordinary round start\r\n");
+    return false;
 }
 
 bool restoreBossRushGAkihaStage() {
-    if (!inBossRush()) return true;
-    const unsigned side = arcadePlayerSide();
+    if (!shikiBossRushGAkihaPreFightDialogue()) return true;
+    const unsigned side = g_bossRush.side;
     const auto* route = arcadeRoute(side);
     if (arcadeFighter(side)[2] != boss_rush::shikiId || route[0] >= route[1]) return true;
     const DWORD* encounter = route + 3 + route[0] * 9;
@@ -1871,11 +4526,18 @@ bool restoreBossRushGAkihaStage() {
 
 int __fastcall loadArcadeBattleDialogue(const char* path) {
     // The native caller treats zero as an encounter without a dialogue and proceeds into the match.
-    if (g_vn.battle.active()) {
-        logLine("VN battle: using native encounter without dialogue\r\n");
+    if (g_vn.battle.active() || isSurvivalActive() || isTagActive() || isTeamActive()) {
+        if (g_vn.battle.active()) logLine("VN battle: using native encounter without dialogue\r\n");
         return 0;
     }
+    g_bossIntro.reset();
+    if (g_bossOwnsIntrusion && inBossRush()) return 0;
+    const auto pair = introPair();
+    const char* leaf = path;
+    if (path) for (const char* p = path; *p; ++p) if (*p == '\\' || *p == '/') leaf = p + 1;
+    const bool script08 = pair.valid() && leaf && !_stricmp(leaf, "shiki08.txt");
     const int loaded = reinterpret_cast<int (__fastcall*)(const char*)>(gameImage + kArcadeBattleDialogue)(path);
+    if (script08) g_bossIntro.onDialogueLoaded(introContext(pair), loaded != 0);
     if (!loaded && shikiBossRushGAkihaPreFightDialogue()) {
         restoreBossRushGAkihaStage();
     }
@@ -1891,6 +4553,7 @@ int __fastcall stepArcadeBattleDialogue(void* input) {
     // state 0x64's curtain runs on Frame N+1; cover Frame N with the same opaque black
     // layer-0x3FA quad so bg44 and un-reset fighters never flash for 1 frame.
     if ((result == 0xFF || result == 0x100) && shikiBossRushGAkihaPreFightDialogue()) {
+        g_bossIntro.onDialogueResult(introContext(introPair()), result);
         static constexpr int kBlackCover[11] = {
             0, 0, 640, 480, 0, 0, 0, 0, static_cast<int>(0xFF000000u), 0, 0x3FA
         };
@@ -1902,60 +4565,120 @@ int __fastcall stepArcadeBattleDialogue(void* input) {
 }
 
 void __cdecl resumeArcadeFight() {
-    restoreBossRushGAkihaStage();
+    const bool restored = restoreBossRushGAkihaStage();
+    if (g_bossIntro.phase == boss_rush::IntroPhase::AwaitingResume) {
+        const auto pair = introPair();
+        const bool ready = restored && battleWord(kLoadedStage) == boss_rush::gAkihaStage &&
+            battleWord(0x1B4E18) == boss_rush::gAkihaStage && battleWord(kActiveStageData) && battleWord(0x3B63C8);
+        g_bossIntro.onResume(introContext(pair), battleWord(0x3B40A4), ready,
+                             [&]() noexcept { return startSiblingIntro(pair); });
+    }
     reinterpret_cast<void (__cdecl*)()>(gameImage + kArcadeResumeFight)();
 }
 
+void __cdecl finishRoundCurtain() {
+    if (g_prebattle.active) finishPrebattleIntro(false);
+    if (g_bossIntro.phase == boss_rush::IntroPhase::IntroReady) {
+        const auto pair = introPair();
+        auto& state = battleWord(0x3B40A4);
+        const bool unfinished = pair.valid() && (!pair.shiki[0x1B0] || !pair.akiha[0x1B0]);
+        if (g_bossIntro.consumeIntro(introContext(pair), state, unfinished)) {
+            state = 1;
+            return;
+        }
+    }
+    // Normal completion and manual skip both revisit this exact call.
+    reinterpret_cast<void(__cdecl*)()>(gameImage + 0x0CB1C0)();
+}
+
 bool bossRushCleared() {
-    if (!inBossRush()) return false;
-    const auto* route = arcadeRoute(arcadePlayerSide());
-    return route[1] != 0 && route[0] >= route[1];
+    return g_bossRush.shikiEndingPending && ownsRushRun() &&
+        arcadeRoute(g_bossRush.side)[0] == boss_rush::retailRouteCount;
 }
 
 int __cdecl loadArcadeEnding() {
     const auto load = reinterpret_cast<int (__cdecl*)()>(gameImage + kArcadeEndingLoad);
-    if (!bossRushCleared()) return load();
-
-    // SLPM-55184 0x1D7BA8 branches around the arcade ED controller in
-    // Boss Rush. Only Shiki reaches SHIKI_BOSS_END at 0x1D7D78.
-    int loaded = 0;
-    if (arcadeFighter(arcadePlayerSide())[2] == boss_rush::shikiId)
-        loaded = load();
-    else
+    if (!inBossRush()) return load();
+    if (g_bossRush.phase == RushPhase::TerminalGameOver) return 0;
+    if (!bossRushCleared()) {
+        // An abort or an unconfirmed result never grants an ending or credit.
         reinterpret_cast<void (__cdecl*)()>(gameImage + kArcadeDialogueReset)();
-    if (!loaded) reinterpret_cast<void (__cdecl*)()>(gameImage + kVnReturnToMenu)();
+        reinterpret_cast<void (__cdecl*)()>(gameImage + kVnReturnToMenu)();
+        return 0;
+    }
+    const int loaded = load();
+    if (!loaded && g_bossRush.onShikiEndingLoadFailed()) queueBossGameOver();
     return loaded;
 }
 
 int __stdcall finishArcadeDialogue(int result) {
-    // The Shiki epilogue returns ED, or the native skip/fade completion.
-    const bool rushEndingComplete = (result == 0xFF || result == 0x100) &&
-        bossRushCleared() &&
-        *reinterpret_cast<const DWORD*>(gameImage + kVnCurrentScreen) == 9 &&
-        *reinterpret_cast<const DWORD*>(gameImage + kArcadeDialoguePhase) == 1;
-    const int nativeResult = reinterpret_cast<int (__stdcall*)(int)>(gameImage + kArcadeDialogueResult)(result);
-    if (rushEndingComplete) {
-        reinterpret_cast<void (__cdecl*)()>(gameImage + kVnReturnToMenu)();
-        return 1; // The caller releases the dialogue, stage and voice.
+    if (battleWord(kVnCurrentScreen) == 9 && battleWord(kArcadeDialoguePhase) == 1 &&
+        bossRushCleared() && g_bossRush.onShikiEndingFinished(result)) {
+        // 490820 phase 1 submits normal Arcade unlocks. This route has only
+        // the private save. Return 1 so 490655 still calls the native cleanup.
+        queueBossGameOver();
+        return 1;
     }
-    return nativeResult;
+    return reinterpret_cast<int (__stdcall*)(int)>(gameImage + kArcadeDialogueResult)(result);
 }
 
 void __fastcall submitStageSprite(DWORD* sprite) {
-    // Keep the native camera, tile alpha and effects. The floor sorts after
-    // the giant body and before ordinary fighters.
+    // Keep the native camera, tile alpha and effects. G-Akiha's giant body
+    // sorts at 0x10D (269), AFPR=25 background skill effects at 0x10F (271),
+    // normal-stage skill cut-ins at 0x132 (306), and fighters at 0x171..0x180.
+    // Bucket 0x10E (270) places the floor strictly after the giant body and
+    // strictly before all skill effects, cut-ins, shadows, dust, and fighters.
     const bool reactFloor = g_vn.gakihaBattle && sprite[6] == 0x700E0001 && sprite[14] == 1;
-    // Keep stage 58's floor ahead of G-Akiha even while the battle actors
-    // are being removed during the switch to dialogue.
-    const bool bossRushFloor = sprite[6] == 0x703A0000 && sprite[14] == 0 && inBossRush()
-        && (arcadeFighter(0)[2] == boss_rush::gAkihaId || arcadeFighter(1)[2] == boss_rush::gAkihaId);
-    if (reactFloor || bossRushFloor) sprite[1] = 320;
+    // Keep stage 58's floor ahead of G-Akiha in Boss Rush and authorized local boss modes
+    // (VS, Training, TAG, TEAM), including during Boss Rush dialogue transitions.
+    bool bossRushFloor = false;
+    if (sprite[6] == 0x703A0000 && sprite[14] == 0) {
+        if (inBossRush()) {
+            bossRushFloor = arcadeFighter(0)[2] == boss_rush::gAkihaId ||
+                            arcadeFighter(1)[2] == boss_rush::gAkihaId;
+        } else if (isAuthorizedBossPlayMode()) {
+            for (unsigned slot = 0; slot < 4; ++slot) {
+                const BYTE* body = tagFighterBody(slot);
+                if (body[-4] && body[1] == boss_rush::gAkihaId) {
+                    bossRushFloor = true;
+                    break;
+                }
+            }
+        }
+    }
+    if (reactFloor || bossRushFloor) sprite[1] = 270;
     reinterpret_cast<void (__thiscall*)(DWORD*)>(gameImage + kSubmitSprite)(sprite);
+}
+
+bool __cdecl useMbacGiantKo() {
+    return (g_storyEdition == 1 && isArcadeMode()) || isAuthorizedBossPlayMode();
+}
+
+__declspec(naked) void giantBossKoHook() {
+    __asm {
+        // Restore original MBAC Ver.B Black G666 (CharaNo_027) KO melt-down +
+        // 10-burst explosion sequence (PAT 33 -> PAT 109 -> PAT 110) instead of
+        // GiantFlag=1 PAT 44/45 (which are Backdash / Air Forward Dash in g_chaos.ha6).
+        pushfd
+        cmp byte ptr [edi + 1], 27
+        jne native_giant_ko
+        pushad
+        call useMbacGiantKo
+        test al, al
+        popad
+        jz native_giant_ko
+        mov ecx, 33
+    native_giant_ko:
+        popfd
+        mov dword ptr [esp + 3Ch], ecx
+        jmp dword ptr [giantBossKoResume]
+    }
 }
 
 void __stdcall onD3dPresent(IDirect3DDevice9* dev) {
     ensureThreadStackGuarantee();
     if (!dev || !gameImage || deviceLost) return;
+    g_team.device = dev;
     if (isHeroine12Active()) {
         updateHeroine12(dev);
         return;
@@ -2034,6 +4757,8 @@ bool checkPatch(const BYTE* base) {
         || readDword(alt + 6) != 1) return false;
     if (memcmp(base + kStageCursorFilter, kStockStageCursorFilter,
                sizeof(kStockStageCursorFilter)) != 0) return false;
+    if (memcmp(base + kStageTitleCheck, kStockStageTitleCheck,
+               sizeof(kStockStageTitleCheck)) != 0) return false;
     if (memcmp(base + kRandomStageLimit, kStockRandomStageLimit,
                sizeof(kStockRandomStageLimit)) != 0) return false;
     const auto delta = reinterpret_cast<DWORD>(base) - 0x400000;
@@ -2043,11 +4768,6 @@ bool checkPatch(const BYTE* base) {
         memcpy(&field, at + 2, sizeof(field));
         if (at[0] != 0x83 || at[1] != 0x3D || field != reinterpret_cast<DWORD>(base + kCpuModeField)
             || at[6] != 0x10 || at[13] != 0x75) return false;
-    }
-    for (DWORD rva : kStoryBaseDirRefs) {
-        DWORD actual;
-        memcpy(&actual, base + rva, sizeof(actual));
-        if (actual != kStoryBaseDirOperand + delta) return false;
     }
     DWORD dispatchCtx = 0;
     memcpy(&dispatchCtx, base + kStoryDispatchHook + 2, sizeof(dispatchCtx));
@@ -2075,10 +4795,17 @@ bool checkPatch(const BYTE* base) {
         || memcmp(base + kDialogueAutoWaitHook, kStockDialogueAutoWait, sizeof(kStockDialogueAutoWait)) != 0
         || memcmp(base + kDialogueVoiceCall, kStockDialogueVoiceCall, sizeof(kStockDialogueVoiceCall)) != 0
         || memcmp(base + kDialogueGlyphHook, kStockDialogueGlyph, sizeof(kStockDialogueGlyph)) != 0
+        || memcmp(base + kKorCommandListStep, kStockKorCommandListStep, sizeof(kStockKorCommandListStep)) != 0
+        || memcmp(base + kKorWinStep, kStockKorWinStep, sizeof(kStockKorWinStep)) != 0
+        || memcmp(base + kKorStoryX, kStockKorStoryX, sizeof(kStockKorStoryX)) != 0
+        || memcmp(base + kKorStoryBreak, kStockKorStoryBreak, sizeof(kStockKorStoryBreak)) != 0
+        || memcmp(base + kKorStoryStep, kStockKorStoryStep, sizeof(kStockKorStoryStep)) != 0
+        || memcmp(base + kKorStoryTriangle, kStockKorStoryTriangle, sizeof(kStockKorStoryTriangle)) != 0
         || memcmp(base + kEndingLineSlotCall, kStockEndingLineSlotCall, sizeof(kStockEndingLineSlotCall)) != 0
         || base[kStoryWaitHook] != 0xA1 || waitOperand != reinterpret_cast<DWORD>(base + kStoryWaitRva)
         || base[kStoryWaitHook + 5] != 0x85 || base[kStoryWaitHook + 6] != 0xC0
         || memcmp(base + kCssDrawHook, kStockCssDraw, sizeof(kStockCssDraw)) != 0
+        || memcmp(base + kGiantBossKoHook, kStockGiantBossKo, sizeof(kStockGiantBossKo)) != 0
         || base[kOpMoviePlayHook] != 0x51 || base[kOpMoviePlayHook + 1] != 0x68
         || opOperand != kOpMovieOperand + delta || base[kOpMoviePlayHook + 6] != 0xE8) {
         return false;
@@ -2131,12 +4858,95 @@ bool checkPatch(const BYTE* base) {
         && checkCalls(base, kNextStageTextureCalls, kDrawQuad)
         && checkCalls(base, kArcadeIntrusionCalls, kArcadeIntrusionTarget)
         && checkCalls(base, kStoryBgmCalls, kStoryBgmTarget)
-        && checkCalls(base, kCommitStageCalls, kCommitStageTarget);
+        && checkCalls(base, kCssBgmCalls, kStoryBgmTarget)
+        && checkCalls(base, kRushCurtainCalls, 0x0CB1C0)
+        && checkCalls(base, kRushParticipationCalls, 0x029310)
+        && checkCalls(base, kRushStageVisitCalls, 0x0293F0)
+        && checkCalls(base, kRushEventCalls, 0x09F630)
+        && checkCalls(base, kRushContinueCalls, 0x093E20)
+        && checkCalls(base, kLocalWheelInitCalls, 0x0E7ED0)
+        && checkCalls(base, kLocalWheelCycleCalls, 0x0E8070)
+        && checkCalls(base, kLocalWheelConfirmCalls, 0x0E8220)
+        && checkCalls(base, kLocalWheelDrawCalls, 0x0E7090)
+        && checkCalls(base, kLocalPaletteInputCalls, 0x0E49E0)
+        && checkCalls(base, kLocalPaletteDrawCalls, 0x0E4FE0)
+        && checkCalls(base, kLocalPreviewRefreshCalls, 0x0E36C0)
+        && checkCalls(base, kLocalPreviewDrawCalls, 0x0DFC60)
+        && checkCalls(base, kLocalCommandListCalls, 0x0A6390)
+        && checkCalls(base, kLocalScrollBarCalls, 0x0A5F60)
+        && checkCalls(base, kLocalReplayNameCalls, 0x096A80)
+        && checkCalls(base, kCssArcadeResetCalls, kCssRouteInitTarget)
+        && checkCalls(base, kCommitStageCalls, kCommitStageTarget)
+        && checkCalls(base, kSurvivalCssCommitCalls, kSurvivalCssCommitTarget)
+        && checkCalls(base, kSurvivalCssExitCalls, kSurvivalCssExitTarget)
+        && checkCalls(base, kSurvivalRoundInitCalls, kSurvivalRoundInitTarget)
+        && checkCalls(base, kSurvivalCpuStyleMirrorCalls, kArcadeCpuStyle)
+        && checkCalls(base, kApmBezelLoadCalls, kApmBezelLoadTarget)
+        && memcmp(base + kSurvivalStageHudIndexSite, kStockSurvivalStageHudIndexOp, sizeof(kStockSurvivalStageHudIndexOp)) == 0
+        && memcmp(base + kSurvivalDamageScaleModeSite, kStockSurvivalDamageScaleModeOp, sizeof(kStockSurvivalDamageScaleModeOp)) == 0
+        && memcmp(base + kSurvivalDamageScaleWinsSite, kStockSurvivalDamageScaleWinsOp, sizeof(kStockSurvivalDamageScaleWinsOp)) == 0
+        && checkCalls(base, kSurvivalWinBannerCalls, kSurvivalWinBannerTarget)
+        && checkCalls(base, kSurvivalWinDemoSetupCalls, kSurvivalWinDemoSetupTarget)
+        && checkCalls(base, kSurvivalWinDemoInitCalls, kSurvivalWinDemoInitTarget)
+        && checkCalls(base, kSurvivalWinDemoRenderCalls, kSurvivalWinDemoRenderTarget)
+        && checkCalls(base, kSurvivalWinHeaderSuppressCalls, kDrawQuad)
+        && checkCalls(base, kSurvivalWinDemoWaitCalls, kSurvivalWinDemoWaitTarget)
+        && checkCalls(base, kSurvivalWinDemoAdvanceCalls, kSurvivalWinDemoAdvanceTarget)
+        && checkCalls(base, kSurvivalNameCommitCalls, kSurvivalNameCommitTarget)
+        && checkCalls(base, kSurvivalRankSceneCalls, kSurvivalRankSceneTarget)
+        && checkCalls(base, kSurvivalRankLoadCalls, kSurvivalRankLoadTarget)
+        && checkCalls(base, kSurvivalRankRenderCalls, kSurvivalRankRenderTarget)
+        && checkCalls(base, kSurvivalRankTop1ScoreCalls, kSurvivalRankTop1ScoreTarget)
+        && checkCalls(base, kSurvivalRankSubScoreCalls, kSurvivalRankSubScoreTarget)
+        && memcmp(base + kSurvivalRankModePush, kSurvivalRankModePushOp, sizeof(kSurvivalRankModePushOp)) == 0
+        && checkCalls(base, kTagReplayRuleSyncCalls, kTagReplayRuleSyncTarget)
+        && checkCalls(base, kTagReplaySaveDirCalls, kTagReplaySaveDirTarget)
+        && checkCalls(base, kTagReplaySaveFileCalls, kTagReplaySaveFileTarget)
+        && checkCalls(base, kTagReplayBrowserRootCalls, kTagReplayBrowserRootTarget)
+        && checkCalls(base, kTagReplayValidateCalls, kTagReplayValidateTarget)
+        && checkCalls(base, kTagReplayLoadFileCalls, kTagReplayLoadFileTarget)
+        && checkCalls(base, kTagReplayInitPlaybackCalls, kTagReplayInitPlaybackTarget)
+        && checkCalls(base, kTagReplayRowPortraitsCalls, kTagReplayRowPortraitsTarget)
+        && checkCalls(base, kTagReplayMatchupCalls, kTagReplayMatchupTarget)
+        && checkCalls(base, kTagReplayReturnToMenuCalls, kVnReturnToMenu)
+        && checkCalls(base, kTagReplayReturnToBrowserCalls, kTagReplayReturnToBrowserTarget)
+        && checkCalls(base, kTagReplayExhaustionCalls, kTagReplayExhaustionTarget)
+        && checkCalls(base, kTagLoadPartnerSlotCalls, kTagLoadPartnerSlotTarget)
+        && checkCalls(base, kTagLoadCpfCalls, kTagLoadCpfTarget)
+        && checkCalls(base, kTagInitMatchCalls, kTagInitMatchTarget)
+        && checkCalls(base, kTagCssStageCancelCalls, kTagCssStageCancelTarget)
+        && checkCalls(base, kTagCssGridUpdateCalls, kTagCssGridUpdateTarget)
+        && checkCalls(base, kTagCssState4LockCalls, kTagCssState4LockTarget)
+        && checkCalls(base, kTagCssState5UnlockCalls, kTagCssState5UnlockTarget)
+        && checkCalls(base, kTagCssDrawSceneCalls, kTagCssDrawSceneTarget)
+        && checkCalls(base, kTagBattleInputCalls, kTagBattleInputTarget)
+        && checkCalls(base, kTagDetectCalls, kTagDetectTarget)
+        && checkCalls(base, kTagAiTagTypeCalls, kTagAiTagTypeTarget)
+        && checkCalls(base, kTagAiTrySwitchCalls, kTagTrySwitchTarget)
+        && checkCalls(base, kTagSwapCalls, kTagSwapTarget)
+        && checkCalls(base, kTagInactiveCalls, kTagInactiveTarget)
+        && checkCalls(base, kTagRetreatWallCalls, kTagRetreatWallTarget)
+        && checkCalls(base, kTagHeatHealCalls, kTagHeatHealTarget)
+        && checkCalls(base, kTagFullMoonChargeCalls, kTagFullMoonChargeTarget)
+        && checkCalls(base, kTagPrincessKoCalls, kTagPrincessKoTarget)
+        && checkCalls(base, kTagCheckRoundEndCalls, kTagCheckRoundEndTarget)
+        && checkCalls(base, kTagTimeOverCalls, kTagTimeOverTarget)
+        && checkCalls(base, kTagGaugeRatioCalls, kTagGaugeRatioTarget)
+        && checkCalls(base, kTagDrawBattleGaugesCalls, kTagDrawBattleGaugesTarget)
+        && checkCalls(base, kTagDrawFightersCalls, kTagDrawFightersTarget)
+        && checkCalls(base, kGiantBossSpriteDispatchCalls, kGiantBossSpriteDispatchTarget)
+        && checkCalls(base, kTagBezelDrawCalls, kTagBezelDrawTarget)
+        && checkCalls(base, kTagCmdListOpenCalls, kTagCmdListOpenTarget)
+        && memcmp(base + kTagPauseStartSite, kStockTagPauseStart, sizeof(kStockTagPauseStart)) == 0
+        && memcmp(base + kTagPauseCharaSelSite, kStockTagPauseCharaSelOp, sizeof(kStockTagPauseCharaSelOp)) == 0
+        && memcmp(base + kTagDrawGameSite, kStockTagDrawGameOp, sizeof(kStockTagDrawGameOp)) == 0
+        && memcmp(base + kTagLastArcSite, kStockTagLastArc, sizeof(kStockTagLastArc)) == 0;
 }
 
 std::vector<i18n::Write> buildBatch(BYTE* base, const i18n::StockImage& stock) {
     using namespace i18n;
     require(image == base && checkPatch(base), "Host instruction check failed");
+    require(checkTeamPatch(base, stock), "TEAM instruction check failed");
     std::vector<Hook> hooks;
     const auto append = [&](const auto& entries) {
         hooks.insert(hooks.end(), std::begin(entries), std::end(entries));
@@ -2164,7 +4974,7 @@ std::vector<i18n::Write> buildBatch(BYTE* base, const i18n::StockImage& stock) {
     }
     for (auto operand : {0x065572u, 0x119715u}) {
         stock.match(operand - 2, 6);
-        require(stock.relocations.count(operand) != 0, "Missing LOGFONT loop relocation");
+        require(stock.hasRelocation(operand), "Missing LOGFONT loop relocation");
     }
     stock.operand(0x1835B4 + 0x44, 0x034FA0);
     for (DWORD fieldRva : kStoryBaseDirRefs) stock.operand(fieldRva, 0x185FA8);
@@ -2199,6 +5009,7 @@ std::vector<i18n::Write> buildBatch(BYTE* base, const i18n::StockImage& stock) {
     stageAccept = reinterpret_cast<DWORD>(base + 0x0E29AB);
     stageSkip = reinterpret_cast<DWORD>(base + 0x0E2948);
     hooks.push_back(jump(kStageCursorFilter, sizeof(kStockStageCursorFilter), extendedStageCursor));
+    hooks.push_back({kStageTitleCheck, PatchKind::InlineCall, 7, 0, reinterpret_cast<const void*>(stageTitleCheck)});
     calls(kCommitStageCalls, kCommitStageTarget, commitExtendedStage);
     gameDrawQuad = reinterpret_cast<DWORD>(base + kDrawQuad);
     originalDialogueBloom = reinterpret_cast<DialogueBloom>(base + kDialogueBloom);
@@ -2222,6 +5033,8 @@ std::vector<i18n::Write> buildBatch(BYTE* base, const i18n::StockImage& stock) {
     hooks.push_back(jump(kStoryDispatchHook, kStoryDispatchPatchSize, storyDispatchHook));
     calls(kArcadeMenuLaunchCalls, kArcadeMenuLaunch, launchStoryArcade);
     calls(kStageSpriteCalls, kSubmitSprite, submitStageSprite);
+    giantBossKoResume = reinterpret_cast<DWORD>(base + 0x0CA930);
+    hooks.push_back(jump(kGiantBossKoHook, sizeof(kStockGiantBossKo), giantBossKoHook));
     calls(kArcadeEndingLoadCalls, kArcadeEndingLoad, loadArcadeEnding);
     calls(kArcadeDialogueResultCalls, kArcadeDialogueResult, finishArcadeDialogue);
     calls(kVnMenuTickCalls, kVnMenuTickTarget, tickMenuWithVn);
@@ -2230,6 +5043,76 @@ std::vector<i18n::Write> buildBatch(BYTE* base, const i18n::StockImage& stock) {
     calls(kVnArcadeResultCalls, kVnArcadeResult, captureVnArcadeResult);
     calls(kVnArcadeRulesCalls, kVnArcadeRules, loadVnArcadeRules);
     calls(kArcadeCpuStyleCalls, kArcadeCpuStyle, selectVnCpuStyle);
+    calls(kSurvivalCpuStyleMirrorCalls, kArcadeCpuStyle, selectVnCpuStyle);
+    calls(kSurvivalCssCommitCalls, kSurvivalCssCommitTarget, commitLocalSelection);
+    calls(kSurvivalCssExitCalls, kSurvivalCssExitTarget, survivalCssExitHook);
+    calls(kSurvivalRoundInitCalls, kSurvivalRoundInitTarget, initLocalRound);
+    calls(kApmBezelLoadCalls, kApmBezelLoadTarget, apmBezelLoadHook);
+    hooks.push_back({kSurvivalStageHudIndexSite, PatchKind::InlineCall, 6, 0x3D5EE0, reinterpret_cast<const void*>(survivalStageHudIndexHook)});
+    hooks.push_back({kSurvivalDamageScaleModeSite, PatchKind::InlineCall, 5, 0x1CA794, reinterpret_cast<const void*>(localDamageScaleMode)});
+    hooks.push_back({kSurvivalDamageScaleWinsSite, PatchKind::InlineCall, 6, 0x3D5EE0, reinterpret_cast<const void*>(survivalDamageScaleWinsHook)});
+    calls(kSurvivalWinBannerCalls, kSurvivalWinBannerTarget, survivalWinBannerHook);
+    calls(kSurvivalWinDemoSetupCalls, kSurvivalWinDemoSetupTarget, setupLocalWinDemo);
+    calls(kSurvivalWinDemoInitCalls, kSurvivalWinDemoInitTarget, survivalWinDemoInitHook);
+    calls(kSurvivalWinDemoRenderCalls, kSurvivalWinDemoRenderTarget, survivalWinDemoRenderHook);
+    calls(kSurvivalWinHeaderSuppressCalls, kDrawQuad, survivalSuppressWinHeaderQuad);
+    calls(kSurvivalWinDemoWaitCalls, kSurvivalWinDemoWaitTarget, survivalWinDemoWaitHook);
+    calls(kSurvivalWinDemoAdvanceCalls, kSurvivalWinDemoAdvanceTarget, survivalWinDemoAdvanceHook);
+    calls(kSurvivalNameCommitCalls, kSurvivalNameCommitTarget, survivalNameCommitHook);
+    calls(kSurvivalRankSceneCalls, kSurvivalRankSceneTarget, survivalRankSceneHook);
+    calls(kSurvivalRankLoadCalls, kSurvivalRankLoadTarget, survivalRankLoadHook);
+    calls(kSurvivalRankRenderCalls, kSurvivalRankRenderTarget, survivalRankRenderHook);
+    calls(kSurvivalRankTop1ScoreCalls, kSurvivalRankTop1ScoreTarget, survivalRankTop1ScoreHook);
+    calls(kSurvivalRankSubScoreCalls, kSurvivalRankSubScoreTarget, survivalRankSubScoreHook);
+    stock.operand(kSurvivalRankModeOperand, kSurvivalRankModeOrigLiteral);
+    hooks.push_back(pointer(kSurvivalRankModeOperand, kSurvivalRankModeFmt, kSurvivalRankModeOrigLiteral));
+    // Isolated AACC-native TAG BATTLE (Mode 0x101) hooks
+    calls(kTagReplayRuleSyncCalls, kTagReplayRuleSyncTarget, tagReplayRuleSyncHook);
+    calls(kTagReplaySaveDirCalls, kTagReplaySaveDirTarget, tagReplaySaveDirHook);
+    calls(kTagReplaySaveFileCalls, kTagReplaySaveFileTarget, tagReplaySaveFileHook);
+    calls(kTagReplayBrowserRootCalls, kTagReplayBrowserRootTarget, tagReplayBrowserRootHook);
+    calls(kTagReplayValidateCalls, kTagReplayValidateTarget, tagReplayValidateHook);
+    calls(kTagReplayLoadFileCalls, kTagReplayLoadFileTarget, tagReplayLoadFileHook);
+    calls(kTagReplayInitPlaybackCalls, kTagReplayInitPlaybackTarget, tagReplayInitPlaybackHook);
+    calls(kTagReplayRowPortraitsCalls, kTagReplayRowPortraitsTarget, tagReplayRowPortraitsHook);
+    calls(kTagReplayMatchupCalls, kTagReplayMatchupTarget, tagReplayMatchupHook);
+    calls(kTagReplayReturnToMenuCalls, kVnReturnToMenu, tagReplayReturnToMenuHook);
+    calls(kTagReplayReturnToBrowserCalls, kTagReplayReturnToBrowserTarget, tagReplayReturnToBrowserHook);
+    calls(kTagReplayExhaustionCalls, kTagReplayExhaustionTarget, tagReplayExhaustionHook);
+    calls(kVnReturnToMenuCalls, kVnReturnToMenu, tagReplayReturnToMenuHook);
+    calls(kTagLoadPartnerSlotCalls, kTagLoadPartnerSlotTarget, tagLoadPartnerSlotHook);
+    calls(kTagLoadCpfCalls, kTagLoadCpfTarget, tagLoadCpfHook);
+    calls(kTagInitMatchCalls, kTagInitMatchTarget, initLocalMatch);
+    calls(kTagCssStageCancelCalls, kTagCssStageCancelTarget, localStageCancel);
+    calls(kTagCssGridUpdateCalls, kTagCssGridUpdateTarget, tagCssGridUpdateHook);
+    calls(kTagCssState4LockCalls, kTagCssState4LockTarget, tagCssState4LockHook);
+    calls(kTagCssState5UnlockCalls, kTagCssState5UnlockTarget, tagCssState5UnlockHook);
+    calls(kTagCssDrawSceneCalls, kTagCssDrawSceneTarget, tagCssDrawSceneHook);
+    calls(kTagBattleInputCalls, kTagBattleInputTarget, tagBattleInputHook);
+    calls(kTagDetectCalls, kTagDetectTarget, tagDetectHook);
+    calls(kTagAiTagTypeCalls, kTagAiTagTypeTarget, tagAiTagTypeHook);
+    calls(kTagAiTrySwitchCalls, kTagTrySwitchTarget, tagAiTrySwitchHook);
+    calls(kTagSwapCalls, kTagSwapTarget, tagSwapHook);
+    calls(kTagInactiveCalls, kTagInactiveTarget, tagInactiveHook);
+    calls(kTagRetreatWallCalls, kTagRetreatWallTarget, tagRetreatWallHook);
+    calls(kTagHeatHealCalls, kTagHeatHealTarget, tagHeatHealHook);
+    calls(kTagFullMoonChargeCalls, kTagFullMoonChargeTarget, tagFullMoonChargeHook);
+    calls(kTagPrincessKoCalls, kTagPrincessKoTarget, tagPrincessKoHook);
+    calls(kTagCheckRoundEndCalls, kTagCheckRoundEndTarget, tagCheckRoundEndHook);
+    calls(kTagTimeOverCalls, kTagTimeOverTarget, tagTimeOverHook);
+    calls(kTagGaugeRatioCalls, kTagGaugeRatioTarget, tagGaugeRatioHook);
+    calls(kTagDrawBattleGaugesCalls, kTagDrawBattleGaugesTarget, tagDrawBattleGaugesHook);
+    calls(kTagDrawFightersCalls, kTagDrawFightersTarget, tagDrawFightersHook);
+    calls(kGiantBossSpriteDispatchCalls, kGiantBossSpriteDispatchTarget, giantBossSpriteDispatchHook);
+    calls(kTagBezelDrawCalls, kTagBezelDrawTarget, tagBezelDrawHook);
+    calls(kTagCmdListOpenCalls, kTagCmdListOpenTarget, tagCmdListOpenHook);
+    g_tagPauseStartAllow = reinterpret_cast<DWORD>(base + 0x0A2AF8);
+    g_tagPauseStartAbove = reinterpret_cast<DWORD>(base + 0x0A2B01);
+    g_tagPauseStartNext = reinterpret_cast<DWORD>(base + 0x0A2AF0);
+    hooks.push_back(jump(kTagPauseStartSite, sizeof(kStockTagPauseStart), tagPauseStartHook));
+    hooks.push_back({kTagPauseCharaSelSite, PatchKind::InlineCall, 5, 0x1CA794, reinterpret_cast<const void*>(tagPauseCharaSelModeHook)});
+    hooks.push_back({kTagDrawGameSite, PatchKind::InlineCall, 7, 0x1CA794, reinterpret_cast<const void*>(tagDrawGameModeHook)});
+    hooks.push_back({kTagLastArcSite, PatchKind::InlineCall, sizeof(kStockTagLastArc), 0, reinterpret_cast<const void*>(tagLastArcCheckHook)});
     for (DWORD rva : kCpuArcadeModeChecks)
         hooks.push_back({rva, PatchKind::InlineCall, 7, kCpuModeField, reinterpret_cast<const void*>(compareCpuArcadeMode)});
     calls(kVnCircuitUpdateCalls, kVnCircuitUpdate, updateVnCircuit);
@@ -2270,39 +5153,87 @@ std::vector<i18n::Write> buildBatch(BYTE* base, const i18n::StockImage& stock) {
     hooks.push_back(jump(kDialogueAutoWaitHook, sizeof(kStockDialogueAutoWait), dialogueAutoWaitHook));
     hooks.push_back(jump(kDialogueVoiceCall, sizeof(kStockDialogueVoiceCall), dialogueVoiceHook));
     hooks.push_back(jump(kDialogueGlyphHook, sizeof(kStockDialogueGlyph), dialogueGlyphHook));
+    hooks.push_back({kKorCommandListStep, PatchKind::InlineCall, sizeof(kStockKorCommandListStep), 0, reinterpret_cast<const void*>(korCommandListStepHook)});
+    hooks.push_back({kKorWinStep, PatchKind::InlineCall, sizeof(kStockKorWinStep), 0, reinterpret_cast<const void*>(korWinStepHook)});
+    hooks.push_back({kKorStoryX, PatchKind::InlineCall, sizeof(kStockKorStoryX), 0, reinterpret_cast<const void*>(korStoryXHook)});
+    hooks.push_back({kKorStoryBreak, PatchKind::InlineCall, sizeof(kStockKorStoryBreak), 0, reinterpret_cast<const void*>(korStoryBreakHook)});
+    hooks.push_back({kKorStoryStep, PatchKind::InlineCall, sizeof(kStockKorStoryStep), 0, reinterpret_cast<const void*>(korStoryStepHook)});
+    hooks.push_back({kKorStoryTriangle, PatchKind::InlineCall, sizeof(kStockKorStoryTriangle), 0, reinterpret_cast<const void*>(korStoryTriangleHook)});
     hooks.push_back(jump(kEndingLineSlotCall, sizeof(kStockEndingLineSlotCall), endingLineHook));
     hooks.push_back(jump(kStoryWaitHook, kStoryWaitSize, storyWaitHook));
     calls(kStoryBgmCalls, kStoryBgmTarget, storyBgmHook);
+    calls(kCssBgmCalls, kStoryBgmTarget, cssBgmLoadHook);
+    calls(kRushCurtainCalls, 0x0CB1C0, finishRoundCurtain);
+    calls(kRushParticipationCalls, 0x029310, rushParticipation);
+    calls(kRushStageVisitCalls, 0x0293F0, rushStageVisit);
+    calls(kRushEventCalls, 0x09F630, rushEventCheck);
+    calls(kRushContinueCalls, 0x093E20, rushContinue);
+    calls(kLocalWheelInitCalls, 0x0E7ED0, initLocalWheel);
+    calls(kLocalWheelCycleCalls, 0x0E8070, cycleLocalWheel);
+    calls(kLocalWheelConfirmCalls, 0x0E8220, confirmLocalWheel);
+    calls(kLocalWheelDrawCalls, 0x0E7090, drawLocalWheels);
+    calls(kLocalPaletteInputCalls, 0x0E49E0, localPaletteInput);
+    calls(kLocalPaletteDrawCalls, 0x0E4FE0, localPaletteDraw);
+    calls(kLocalPreviewRefreshCalls, 0x0E36C0, refreshLocalPreview);
+    calls(kLocalPreviewDrawCalls, 0x0DFC60, drawLocalPreview);
+    calls(kLocalCommandListCalls, 0x0A6390, loadLocalCommandList);
+    calls(kLocalScrollBarCalls, 0x0A5F60, drawLocalScrollBar);
+    calls(kLocalReplayNameCalls, 0x096A80, localReplayName);
+    calls(kCssArcadeResetCalls, kCssRouteInitTarget, resetLocalSelection);
+    // Validate direct entries and the relocated operands of the six inline sites.
+    stock.match(kRushGameOver, 0x38);
+    stock.match(kIntroSetPattern, 16);
+    stock.match(kIntroSetFrame, 16);
+    stock.match(0x07E950, 15);
+    stock.match(0x172C28, 4 * sizeof(DWORD)); // wheel display -> raw moon
+    stock.match(0x0B6B30, 0x59); // pattern and frame lookup used above
+    stock.match(0x0E3A7D, 12);
+    stock.match(0x0E3B77, 14);
+    stock.match(0x0A6083, 0x73);
+    stock.operand(0x0A6084, 0x1CB6BC);
+    stock.operand(0x0E5985, 0x1897E8);
+    stock.operand(0x0E5B29, 0x1897E8);
+    stock.operand(0x0E487B, 0x189980);
+    stock.operand(0x081586, 0x1895F0);
+    hooks.push_back({0x0E5982, PatchKind::InlineCall, 7, 0x1897E8, reinterpret_cast<const void*>(cssTileLookup)});
+    hooks.push_back({0x0E5B26, PatchKind::InlineCall, 7, 0x1897E8, reinterpret_cast<const void*>(cssCursorTileLookup)});
+    hooks.push_back({0x0E4878, PatchKind::InlineCall, 7, 0x189980, reinterpret_cast<const void*>(cssNameLookup)});
+    hooks.push_back({0x081583, PatchKind::InlineCall, 7, 0x1895F0, reinterpret_cast<const void*>(cssGridLookup)});
+    previewProjectStart = reinterpret_cast<DWORD>(base + 0x0E3A89);
+    previewProjectDone = reinterpret_cast<DWORD>(base + 0x0E3B77);
+    nativePreviewDraw = reinterpret_cast<DWORD>(base + 0x0DFC60);
+    commandHeaderOriginal = reinterpret_cast<DWORD>(base + 0x0A6088);
+    commandHeaderDone = reinterpret_cast<DWORD>(base + 0x0A60F3);
+    hooks.push_back(jump(0x0E3A7D, 12, loadLocalPreview));
+    hooks.push_back(jump(0x0A6083, 5, localCommandHeader));
     hooks.push_back(jump(kOpMoviePlayHook, kOpMoviePatchSize, opMoviePlayHook));
     hooks.push_back(jump(kCssDrawHook, sizeof(kStockCssDraw), cssDrawHook));
+    intro::install(base, stock, hooks);
+    installTeamHooks(base, hooks);
     return validateBatch(stock, std::move(hooks));
 }
 
 void validateRelease(const Snapshot& s) {
     using namespace i18n;
     const auto& catalog = *s->catalog;
-    std::string fontId;
-    const auto zh = std::make_shared<LocaleSnapshot>(AppLang::Zh, 1, 0, s->catalog);
-    for (const auto* key : fontPaths) {
-        auto r = resolve(*zh, "base", key, Operation::PackCheck);
-        require(r.file && r.action == Action::Override && r.file->lang == "zh" &&
-                r.file->encoding == "bitmap-zh" && !r.file->font_set_id.empty(), "Missing zh font");
-        if (fontId.empty()) fontId = r.file->font_set_id;
-        const auto raw = readDocument(catalog.gameDirectory, r.file->relative);
-        require(validBitmap(raw.data(), raw.size()), "Invalid bitmap bank");
-    }
-    for (const auto& item : catalog.records()) if (item.second.encoding == "bitmap-zh")
-        require(item.second.font_set_id == fontId, "Incompatible bitmap font set");
-    require(resolve(*zh, "base", "grp/fontex00.dds", Operation::PackCheck).action == Action::Override,
-            "Missing zh FontEx00");
-    for (int i = 0; i < 3; ++i) {
+    for (size_t i = 0; i < std::size(locales); ++i) {
         auto target = std::make_shared<LocaleSnapshot>(AppLang(i), 1, 0, s->catalog);
         ScopedResolveMode scope(target, "base");
+        if (isLocalizedSpriteLang(target->lang)) {
+            FontFiles fonts;
+            require(fonts.resolveFor(*target), "Missing localized font bank or FontEx texture");
+            for (size_t j = 0; j < fonts.count; ++j) {
+                const auto raw = readDocument(catalog.gameDirectory, fonts.slots[j]->relative);
+                require(fonts.validate(raw.data(), raw.size()), "Invalid bitmap bank");
+            }
+            for (const auto& item : catalog.records()) if (item.second.encoding == fonts.encoding)
+                require(item.second.font_set_id == fonts.slots[0]->font_set_id, "Incompatible bitmap font set");
+        }
         auto atlas = routeScene(target, wideAscii(std::string(menuStems[i]) + ".dds"), Operation::PackCheck);
-        require(atlas.action == Action::Override && atlas.file->lang == locales[i], "Missing menu atlas");
-        auto info = routeScene(target, i == 1 ? L"information/eng/gamemenuinfo.ini"
-                                              : L"information/jpn/gamemenuinfo.ini", Operation::PackCheck);
-        require(info.action == Action::Override && info.file->lang == locales[i], "Missing menu information");
+        require(atlas.action == Action::Override && atlas.file && atlas.file->lang == locales[i], "Missing menu atlas");
+        auto info = routeScene(target, target->nativeSlot == 1 ? L"information/eng/gamemenuinfo.ini"
+                                                               : L"information/jpn/gamemenuinfo.ini", Operation::PackCheck);
+        require(info.action == Action::Override && info.file && info.file->lang == locales[i], "Missing menu information");
     }
 }
 
@@ -2314,29 +5245,39 @@ void initialize() noexcept {
         wchar_t* name = wcsrchr(gameDirectory, L'\\');
         if (!name || _wcsicmp(name + 1, L"MBAA.exe")) return;
         name[1] = 0;
-        if (wcslen(gameDirectory) + 16 >= MAX_PATH || !appendPath(modDirectory, gameDirectory, L"MBAACC_CN\\")) return;
+        if (!appendPath(modDirectory, gameDirectory, L"MBAACC_CN\\")) return;
+        const auto dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(image);
+        const auto pe = reinterpret_cast<const IMAGE_NT_HEADERS32*>(image + dos->e_lfanew);
+        require(dos->e_magic == IMAGE_DOS_SIGNATURE &&
+                pe->Signature == IMAGE_NT_SIGNATURE && pe->FileHeader.Machine == IMAGE_FILE_MACHINE_I386 &&
+                pe->FileHeader.TimeDateStamp == kTimeStamp && pe->OptionalHeader.SizeOfImage == kImageSize &&
+                pe->OptionalHeader.AddressOfEntryPoint == kEntryPoint, "Unsupported PE");
         ensureThreadStackGuarantee();
         AddVectoredExceptionHandler(1, onStackOverflow);
         std::string error;
         auto catalog = Catalog::load(gameDirectory, error);
         if (!catalog) { report(error.c_str()); return; }
         const StockImage stock(readDocument(gameDirectory, L"MBAA.exe"), image);
-        const auto dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(image);
-        const auto pe = reinterpret_cast<const IMAGE_NT_HEADERS32*>(image + dos->e_lfanew);
-        require(pe->Signature == IMAGE_NT_SIGNATURE && pe->FileHeader.Machine == IMAGE_FILE_MACHINE_I386 &&
-                pe->FileHeader.TimeDateStamp == kTimeStamp && pe->OptionalHeader.SizeOfImage == kImageSize &&
-                pe->OptionalHeader.AddressOfEntryPoint == kEntryPoint, "Unsupported PE");
-        auto first = std::make_shared<LocaleSnapshot>(languageIni.read(gameDirectory, AppLang::Zh), 1, 0, catalog);
+        auto first = std::make_shared<LocaleSnapshot>(languageIni.read(gameDirectory, AppLang::Jpn), 1, 0, catalog);
         validateRelease(first);
         auto writes = buildBatch(image, stock);
         sceneRoute = routeScene;
+        tagBindSprite = resolveTagBindSprite;
         mediaOpened = mediaWasOpened;
         mediaAlias = opMovieAlias;
         afterFonts = startupBanks;
-        beforeFontsReleased = shutdownBanks;
+        beforeFontsReleased = shutdownTeamRuntime;
         options.initialize(first, {beginSwitch, prepareSwitch, validateSwitch, nullptr, finishSwitch,
                                    setLanguageControl, applySwitch});
-        require(commitBatch(writes), "Cannot install validated hooks");
+        if (!commitBatch(writes)) {
+            sceneRoute = nullptr;
+            tagBindSprite = nullptr;
+            mediaOpened = nullptr;
+            mediaAlias = nullptr;
+            afterFonts = nullptr;
+            beforeFontsReleased = nullptr;
+            throw std::runtime_error("Cannot install validated hooks");
+        }
         localeLog = [](const char* message) noexcept { logLine(message); };
         report("v2 catalog active");
         report(catalog->rev.c_str());
@@ -2347,9 +5288,10 @@ void initialize() noexcept {
 using DirectInputCreate = HRESULT(WINAPI*)(HINSTANCE, DWORD, REFIID, LPVOID*, LPUNKNOWN);
 
 DirectInputCreate loadSystemDirectInput() {
+    constexpr wchar_t kSuffix[] = L"\\dinput8.dll";
     wchar_t path[MAX_PATH];
     const UINT length = GetSystemDirectoryW(path, MAX_PATH);
-    if (!length || length >= MAX_PATH || wcscat_s(path, L"\\dinput8.dll") != 0) return nullptr;
+    if (!length || length + _countof(kSuffix) > MAX_PATH || wcscat_s(path, kSuffix) != 0) return nullptr;
     const HMODULE library = LoadLibraryW(path);
     if (!library) return nullptr;
     const auto create = reinterpret_cast<DirectInputCreate>(GetProcAddress(library, "DirectInput8Create"));

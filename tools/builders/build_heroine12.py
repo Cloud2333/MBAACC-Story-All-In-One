@@ -1,4 +1,4 @@
-"""Build isolated MBAACC_CN/extra/heroine12 asset package from scraped site, zh scripts & localized gfx."""
+"""Build the legacy Heroine12 package or shared v2 media and localized chapters and art."""
 
 import argparse
 import hashlib
@@ -16,6 +16,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "source/patch"))
+sys.path.insert(0, str(Path(__file__).resolve().with_name("i18n_art")))
 from asset_io import digest
 
 BUILD = ROOT / ".build" / "tmfools2013"
@@ -772,7 +773,9 @@ def _build_package(out_dir: Path, allow_jp_fallback: bool) -> int:
 
 V2_ROOT = ROOT / ".build/work/heroine12_v2"
 CONTENT = ROOT / "source/content"
-LANGS = ("jpn", "eng", "zh")
+ART = V2_ROOT.parent / "i18n_5lang_art/heroine12"
+EXTRA = ("kor", "rus")
+LANGS = ("jpn", "eng", "zh", *EXTRA)
 
 
 def require(ok, what):
@@ -784,10 +787,33 @@ def compact(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
 
 
+def english_prose(text):
+    # The VM lays out future gesture segments together. Both separators
+    # are one UTF-8 byte, so cuts and partial reveals keep their offsets.
+    # Preserve blank lines, indents and explicit script-level [r]/[lr].
+    return re.sub(r"(?<=\S)\n(?=\S)", " ", text)
+
+
+def check_english_beats(row, where):
+    if where[0] == "eng":
+        # Preserve the reviewed English resume strings, including deliberate stutters.
+        from import_heroine12_trilang import check_english_beats as check_anchors
+        check_anchors(row, where)
+        return
+    raw = row["text"].encode()
+    letters = re.compile(r"[A-Za-z\u0400-\u052f]{2}")
+    for resume, offset in row["cuts"]:
+        left, right = raw[:offset].decode()[-1:], raw[offset:].decode()[:1]
+        require(not letters.fullmatch(left + right), (*where, "mid-word beat", resume, offset))
+
+
 def compile_locale(lang, num, reference, catalog, beats):
-    from import_heroine12_trilang import ZH_CHAPTER_OVERRIDES, check_english_beats
+    from import_heroine12_trilang import ZH_CHAPTER_OVERRIDES
     source = json.loads(reference)
     cues = {c["pc"]: c for c in source["text_cues"]}
+    # Battle macros use positioned, fixed-size text and authored line breaks.
+    battle = next((i for i, op in enumerate(source["script"]) if op["name"] == "label"
+                   and op["vars"]["name"]["val"].endswith("__event_戦闘開始")), len(source["script"]))
     pcs = {str(i) for i, op in enumerate(source["script"]) if op["name"] == "text"}
     require(pcs == catalog.keys(), (lang, num, "text PCs"))
     for k, row in catalog.items():
@@ -796,8 +822,8 @@ def compile_locale(lang, num, reference, catalog, beats):
         text = row["text"]
         signature = (row["id"], row["append_r"], [p for p, _ in row["cuts"]])
         where = (lang, num, pc)
-        if lang == "eng":
-            check_english_beats(row, where)
+        if lang in ("eng", "rus") and pc < battle:
+            text = english_prose(text)
         if row["id"] not in beats:
             beats[row["id"]] = {
                 "chapter": num, "pc": pc, "append_r": row["append_r"],
@@ -812,10 +838,14 @@ def compile_locale(lang, num, reference, catalog, beats):
         last = 0
         raw = text.encode()
         for resume, end in row["cuts"]:
-            require(last <= end <= len(raw) and pc < resume < len(source["script"]), where)
+            require(type(end) is int and last <= end <= len(raw) and pc < resume < len(source["script"]),
+                    (*where, "cut range", resume, end, len(raw)))
+            require(end == len(raw) or raw[end] & 0xc0 != 0x80, (*where, "cut inside UTF-8", end))
             prefix = raw[:end].decode()
             require(prefix.count("{") == prefix.count("}"), where)
             last = end
+        if lang in ("eng", "rus"):
+            check_english_beats(row, where)
         cue["cuts"] = row["cuts"]
         source["script"][pc]["vars"]["text"]["val"] = text
     data = compact(source)
@@ -947,11 +977,172 @@ def patch_zh_episode_title(rel, data):
     return buf.getvalue()
 
 
-def build_v2(out, verify):
+CARD102_REL = "image/e5bff6381f2e8dfc6aa47e6d067c1559.jpg"
+LAUGH_OVERLAY_REL = "image/c45fb5ef3a66992888d28fd2c09ffad1.jpg"
+PODIUM14_REL = "image/197a416cda5f8458979155e291761bed.png"
+PODIUM16_REL = "image/241a21a06f0fcaa2a3c34c28e3401d3e.png"
+BOOK68_REL = "image/a1f8474bf65fcfce88059b728ac89590.png"
+
+
+def patch_zh_podium16_and_book68(rel, data):
+    """Sharpen ZH podium 16 hair occlusion (matching podium 14) and apply 4-point perspective to ZH book 68."""
+    import cv2, numpy as np
+    import heroine12_en_art_scenes as sc
+    if rel == PODIUM16_REL:
+        zh14 = Image.open(DEFAULT_OUT / PODIUM14_REL).convert("RGBA")
+        zh16 = Image.open(BytesIO(data)).convert("RGBA")
+        jp16 = sc.source(16).convert("RGBA")
+        hair = sc.podium_hair_mask(jp16)
+        # Copy crisp podium face from ZH 14 onto ZH 16, then layer the exact JP 16 hair lock cleanly on top.
+        face_box = (212, 232, 306, 284)
+        zh16.paste(zh14.crop(face_box), face_box[:2])
+        zh16.paste(jp16, (0, 0), Image.fromarray(hair))
+        buf = BytesIO()
+        zh16.save(buf, format="PNG", optimize=True)
+        return buf.getvalue()
+    if rel == BOOK68_REL:
+        from PIL import ImageFont
+        im = sc.source(68).convert("RGBA")
+        m = sc.ink_mask(im, [(126, 87, 173, 135), (179, 131, 244, 159)], lambda r, g, b: r < 192, 1)
+        sc.heal(im, m, 0)
+        font_path = ROOT / "source/fonts/ZCOOLKuaiLe-Regular.ttf"
+        if not font_path.is_file():
+            font_path = Path(r"C:\Windows\Fonts\simhei.ttf")
+        def warp_zh(text, quad):
+            f = ImageFont.truetype(str(font_path), 140)
+            gm = f.getmask(text, mode="L")
+            g = Image.frombytes("L", gm.size, bytes(gm)).crop(Image.frombytes("L", gm.size, bytes(gm)).getbbox())
+            mx, my = round(g.width * 0.14), round(g.height * 0.16)
+            src = np.zeros((g.height + 2 * my, g.width + 2 * mx), np.uint8)
+            src[my:my + g.height, mx:mx + g.width] = np.asarray(g)
+            sh, sw = src.shape
+            ss = 4
+            M = cv2.getPerspectiveTransform(np.float32([(0, 0), (sw, 0), (sw, sh), (0, sh)]), np.float32(quad) * ss)
+            warped = cv2.warpPerspective(src, M, (im.width * ss, im.height * ss), flags=cv2.INTER_CUBIC)
+            alpha = Image.fromarray(warped).resize(im.size, Image.Resampling.LANCZOS)
+            im.paste("#100d13", (0, 0), alpha)
+        warp_zh("活该", [(118, 86), (171, 125), (153, 150), (100, 112)])
+        warp_zh("哈哈哈", [(193, 126), (255, 136), (241, 166), (180, 156)])
+        buf = BytesIO()
+        im.save(buf, format="PNG", optimize=True)
+        return buf.getvalue()
+    return data
+
+
+def patch_zh_card102(rel, data):
+    """Repack the 6-char left column of ZH card 102 above y=412 so the (笑) overlay at (211,457) never covers '？'."""
+    if rel != CARD102_REL:
+        return data
+    import numpy as np
+    with Image.open(BytesIO(data)) as src:
+        im = src.convert("RGB")
+    arr = np.asarray(im)
+    x0, x1 = 40, 118
+    sub = arr[:, x0:x1]
+    row_ink = (sub.min(axis=2) < 220).any(axis=1)
+    bands = []
+    start = None
+    for y, has in enumerate(row_ink):
+        if has and start is None:
+            start = y
+        elif not has and start is not None:
+            bands.append((start, y))
+            start = None
+    if start is not None:
+        bands.append((start, len(row_ink)))
+    # Merge the dot of '？' with its hook (gap <= 14px inside a single glyph).
+    merged = []
+    for a, b in bands:
+        if merged and a - merged[-1][1] <= 12 and (b - merged[-1][0]) <= 68:
+            merged[-1] = (merged[-1][0], b)
+        else:
+            merged.append((a, b))
+    require(len(merged) == 6, f"Expected 6 vertical characters in ZH card 102 left column, got {merged}")
+    glyphs = [im.crop((x0, a, x1, b)) for a, b in merged]
+    im.paste((255, 255, 255), (x0, 44, x1, 496))
+    top_y, bottom_y = 50, 410
+    total_h = sum(g.height for g in glyphs)
+    gap = (bottom_y - top_y - total_h) / (len(glyphs) - 1)
+    y_cur = float(top_y)
+    for g in glyphs:
+        im.paste(g, (x0, round(y_cur)))
+        y_cur += g.height + gap
+    buf = BytesIO()
+    im.save(buf, format="JPEG", quality=95, subsampling=0)
+    return buf.getvalue()
+
+
+def render_laugh_overlay(lang, original):
+    """Localize the delayed Ch11 (笑) overlay (118x67) into matching serif lettering per locale."""
+    if lang in ("jpn", "zh"):
+        return original
+    from PIL import ImageDraw, ImageFont
+    spec = {
+        "eng": ("(laughs)", Path(r"C:\Windows\Fonts\palabi.ttf")),
+        "kor": ("(웃음)", ROOT / "source/fonts/SongMyung-Regular.ttf"),
+        "rus": ("(смех)", Path(r"C:\Windows\Fonts\timesbi.ttf")),
+    }[lang]
+    text, font_path = spec
+    w, h = 118, 67
+    ss = 4
+    canvas = Image.new("RGB", (w * ss, h * ss), (255, 255, 255))
+    draw = ImageDraw.Draw(canvas)
+    max_w, max_h = int((w - 10) * ss), int((h - 14) * ss)
+    best_font = None
+    best_box = None
+    for px in range(220, 40, -4):
+        f = ImageFont.truetype(str(font_path), px)
+        l, t, r, b = f.getbbox(text)
+        if (r - l) <= max_w and (b - t) <= max_h:
+            best_font = f
+            best_box = (l, t, r, b)
+            break
+    require(best_font is not None, f"Could not fit laugh overlay for {lang}")
+    l, t, r, b = best_box
+    ox = (w * ss - (r - l)) // 2 - l
+    oy = (h * ss - (b - t)) // 2 - t
+    draw.text((ox, oy), text, font=best_font, fill=(0, 0, 0))
+    out = canvas.resize((w, h), Image.Resampling.LANCZOS)
+    buf = BytesIO()
+    out.save(buf, format="JPEG", quality=95, subsampling=0)
+    return buf.getvalue()
+
+
+def localized_art(lang, manifest, rows):
+    from art_heroine12_5lang import resolve_plan
+
+    copy, origin = resolve_plan(lang)
+    require(manifest["plans"][lang] == origin,
+            f"Stale {lang} lettering. Run python -B tools/builders/i18n_art/art_heroine12_5lang.py")
+    records = [row for row in manifest["images"] if row["locale"] == lang]
+    require(len(records) == manifest["plans"][lang]["count"] == len(rows)
+            and {item["path"] for item in records} == rows.keys(), (lang, "art inventory"))
+    result = {}
+    for item in records:
+        rel = item["path"]
+        require(item["text"] == copy[item["index"]] and item["file"] == f"{lang}/{rel}"
+                and item["size"] == rows[rel]["size"]
+                and item["jp_sha256"] == rows[rel]["jp_sha256"], (lang, rel, "art source"))
+        data = (ART / lang / rel).read_bytes()
+        require(hashlib.sha256(data).hexdigest() == item["sha256"], (lang, rel, "art hash"))
+        with Image.open(BytesIO(data)) as image:
+            image.load()
+            require(list(image.size) == item["size"] and image.mode == item["mode"]
+                    and image.format == item["format"], (lang, rel, "art geometry"))
+        result[rel] = data
+    return result
+
+
+def build_v2(out, verify, locales=LANGS):
     from build_heroine12_en_gfx import build_gfx
     from import_heroine12_trilang import extract
     out = out.resolve()
     require(out.is_relative_to((ROOT / ".build/work").resolve()), "Use a .build/work staging directory")
+    require(locales and set(locales) <= set(LANGS) and len(set(locales)) == len(locales), locales)
+    catalogs = ["ui_and_hub.json", *(f"ch{num:02}.json" for num, _ in CHAPTER_HASHES)]
+    missing = [f"{lang}/heroine12/{name}" for lang in locales for name in catalogs
+               if not (CONTENT / lang / "heroine12" / name).is_file()]
+    require(not missing, f"Missing Heroine12 sources (use --locales for a subset): {', '.join(missing)}")
     cache = out / "eng_gfx_cache"
     files, inputs, beats = {}, {}, {}
     def read(path):
@@ -979,20 +1170,43 @@ def build_v2(out, verify):
     assets = list(runtime_files(DEFAULT_OUT))
     referenced = {p.name for p in assets if p.parent.name == "image"}
     require(image_names == referenced | {dup["unreferenced_duplicate"]}, "site image reconciliation")
-    build_gfx(out, verify)
+    extra = [lang for lang in locales if lang in EXTRA]
+    artwork = {}
+    if extra:
+        art_manifest = json.loads(read(ART / "manifest.json"))
+        for lang in extra:
+            plan_path = CONTENT / lang / "heroine12/image_text_plan.json"
+            if plan_path.is_file():
+                read(plan_path)
+            artwork[lang] = localized_art(lang, art_manifest, rows)
+    if "eng" in locales:
+        build_gfx(out, verify)
     for p in (Path(__file__), Path(__file__).with_name("build_heroine12_en_gfx.py"),
               Path(__file__).with_name("heroine12_en_art_scenes.py"),
               Path(__file__).with_name("heroine12_en_art_ui.py"),
-              Path(__file__).with_name("import_heroine12_trilang.py")):
+              Path(__file__).with_name("import_heroine12_trilang.py"),
+              ROOT / "source/fonts/SongMyung-Regular.ttf",
+              ROOT / "source/fonts/ZCOOLKuaiLe-Regular.ttf"):
         read(p)
     legacy = json.loads(read(DEFAULT_OUT / "manifest.json"))
-    ui = {lang: json.loads(read(CONTENT/lang/"heroine12/ui_and_hub.json")) for lang in LANGS}
-    jp_names = ui["jpn"]["emb_display_names"]
-    for lang, doc in ui.items():
+    jp_ui = json.loads(read(CONTENT / "jpn/heroine12/ui_and_hub.json"))
+    jp_names = jp_ui["emb_display_names"]
+    for lang in locales:
+        doc = jp_ui.copy() if lang == "jpn" else json.loads(read(CONTENT / lang / "heroine12/ui_and_hub.json"))
+        require(doc.keys() == jp_ui.keys() and doc["emb_display_names"].keys() == jp_names.keys(), lang)
+        subtitles = doc["yokoku_subtitles"]
+        require(subtitles.keys() == jp_ui["yokoku_subtitles"].keys(), (lang, "preview inventory"))
+        for key, cues in subtitles.items():
+            require([c["t"] for c in cues] == [c["t"] for c in jp_ui["yokoku_subtitles"][key]]
+                    and all(c["zh"].strip() for c in cues), (lang, key, "preview subtitles"))
         doc.pop("image_text")
+        if lang in ("eng", "rus"):
+            for cues in subtitles.values():
+                for cue in cues:
+                    cue["zh"] = english_prose(cue["zh"])
         doc["ui"] = doc.pop("player_ui")
         doc.update(locale=lang, version=2, counts=legacy["counts"])
-        require(doc["ui"].keys() == ui["jpn"]["ui"].keys() and all(doc["ui"].values()), lang)
+        require(doc["ui"].keys() == jp_ui["player_ui"].keys() and all(doc["ui"].values()), lang)
         for key in ("id", "hash", "battle", "x", "y"):
             require([r[key] for r in doc["palaces"]] == [r[key] for r in legacy["palaces"]], (lang, key))
         doc["emb_display_names"] = {jp: doc["emb_display_names"][k] for k,jp in jp_names.items()}
@@ -1009,10 +1223,15 @@ def build_v2(out, verify):
             site_bytes = read(SITE / (chapter_hash + ".js"))
             # Reconstruct the source runs and repaired PCs as data, never evaluate JS.
             jp, zh = extract(num, chapter_hash, native=json.loads(data), site_bytes=site_bytes)
-            for lang in LANGS:
+            for lang in locales:
                 catalog = json.loads(read(CONTENT/lang/"heroine12"/("ch"+path.name)))
-                if lang != "eng":
+                if lang in ("jpn", "zh"):
                     require(catalog == (jp if lang == "jpn" else zh), (num, lang, "source parity"))
+                else:
+                    require(catalog.keys() == jp.keys(), (lang, num, "text PCs"))
+                    for pc, row in catalog.items():
+                        require(row.keys() == jp[pc].keys() and row["id"] == jp[pc]["id"]
+                                and row["append_r"] is jp[pc]["append_r"], (lang, num, pc, "node identity"))
                 emit(lang, rel, compile_locale(lang, num, data, catalog, beats))
         elif rel.startswith("sound/"):
             emit("common", rel, data)
@@ -1031,27 +1250,37 @@ def build_v2(out, verify):
                     require(list(localized.size) == row["size"], rel)
                 for payload, key in ((original, "jp_sha256"), (data, "zh_sha256")):
                     require(hashlib.sha256(payload).hexdigest() == row[key], rel)
-                emit("jpn", rel, original)
-                emit("zh", rel, patch_zh_episode_title(rel, patch_zh_credit_nokitsu(rel, data)))
-                emit("eng", rel, (cache/rel).read_bytes())
+                if "jpn" in locales:
+                    emit("jpn", rel, original)
+                if "zh" in locales:
+                    emit("zh", rel, patch_zh_podium16_and_book68(
+                        rel, patch_zh_card102(rel, patch_zh_episode_title(rel, patch_zh_credit_nokitsu(rel, data)))))
+                if "eng" in locales:
+                    emit("eng", rel, (cache/rel).read_bytes())
+                for lang in extra:
+                    emit(lang, rel, artwork[lang][rel])
+            elif rel == LAUGH_OVERLAY_REL:
+                require(original == data, f"Laugh overlay differs in legacy ZH: {rel}")
+                for lang in locales:
+                    emit(lang, rel, render_laugh_overlay(lang, original))
             else:
                 require(original == data, f"Neutral asset differs: {rel}")
                 emit("common", rel, original)
     require(not rows and len(beats) == 2209, "unresolved assets or beats")
-    for layer in ("common", *LANGS):
+    for layer in ("common", *locales):
         root = out/layer/"heroine12"
         local = [p for p in root.rglob("*") if p.is_file()]
         require(all(p.relative_to(out).as_posix() in files for p in local), f"Extra files: {layer}")
         folders = Counter(p.parent.name for p in local)
         counts = tuple(folders[k] for k in ("image", "hub", "sound", "chapters"))
-        require(counts == ((394,17,69,0) if layer=="common" else (120,18,0,13)), layer)
+        require(counts == ((393,17,69,0) if layer=="common" else (121,18,0,13)), layer)
         print(layer, len(local), "image/hub/sound/chapters", counts)
     manifest = out/"heroine12_v2_manifest.json"
     payload = json.dumps(dict(schema=2, inputs=inputs, files=files, text_beats=beats), sort_keys=True, indent=2).encode()
     if not verify:
         manifest.write_bytes(payload)
     require(manifest.read_bytes() == payload, "v2 hash manifest mismatch")
-    print(f"Verified {len(files)} files, {len(beats)} text nodes x 3")
+    print(f"Verified {len(files)} files, {len(beats)} text nodes x {len(locales)}")
     return 0
 
 
@@ -1062,9 +1291,12 @@ def main():
     ap.add_argument("--allow-jp-fallback", action="store_true", help="Only for staging/engine testing before zh completes")
     ap.add_argument("--v2-output", type=Path)
     ap.add_argument("--v2-verify-only", action="store_true")
+    ap.add_argument("--locales", nargs="+", choices=LANGS, help="Build the selected v2 languages")
     args = ap.parse_args()
-    if args.v2_output or args.v2_verify_only:
-        sys.exit(build_v2(args.v2_output or V2_ROOT, args.v2_verify_only or args.verify_only))
+    if args.v2_output or args.v2_verify_only or args.locales:
+        if args.output != DEFAULT_OUT or args.allow_jp_fallback:
+            ap.error("Use --v2-output for localized staging. Japanese fallback is unavailable in v2.")
+        sys.exit(build_v2(args.v2_output or V2_ROOT, args.v2_verify_only or args.verify_only, args.locales or LANGS))
     rc = verify_package(args.output) if args.verify_only else build_package(args.output, args.allow_jp_fallback)
     sys.exit(rc)
 

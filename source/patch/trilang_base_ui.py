@@ -1,4 +1,4 @@
-"""Build the three base menu overlays and an i18n-compatible C++ catalog, offline."""
+"""Build the five base menu overlays and an i18n-compatible C++ catalog, offline."""
 from __future__ import annotations
 
 import argparse
@@ -15,19 +15,19 @@ import pefile
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
-from asset_io import DATA, MOD, STOCK_EXE, digest, read_unique_json as read
+from asset_io import DATA, MOD, STOCK_EXE, default_game_dir, digest, read_unique_json as read
 from catalog import LOCALES, MODES, require
 from filepac import FilePac
 from latin_text import narrow_latin
 from textures import MENU_FACE, MENU_FACE_NAME, MENU_LINE_HEIGHT, MENU_TEXTURE_SCALE
 from ui_labels import LABELS, GBK_STRINGS, SETTINGS_VALUES, BINDING_ACTIONS, TRAINING_VALUES
 
-STEAM = Path(r"G:\SteamLibrary\steamapps\common\MELTY BLOOD Actress Again Current Code")
+STEAM = default_game_dir()
 WORK = MOD / ".build/work"
 OUT = WORK / "base_ui"
 SPEC = MOD / "source/content/common/base/trilang_menu_spec.json"
 HEADERS = MOD / "source/runtime/i18n"
-CODECS = dict(jpn="cp932", eng="cp932", zh="gbk")
+CODECS = dict(jpn="cp932", eng="cp932", zh="gbk", kor="cp949", rus="cp1251")
 PACKS = {
     "MBAA.exe": STOCK_EXE,
     "0003.p": "848fc09e2a5839f2a37256e025ade49161c564b59b0f5e013d6e841623fcb31e",
@@ -39,6 +39,17 @@ GROUPS = {"Settings": SETTINGS_VALUES, "Binding": BINDING_ACTIONS, "Training": T
 CONTROL = re.compile(r"%(?:[0-9.\-+]*[diufgs]|%)|@[A-Z]+@<[^>]*>")
 JP_FACE = MENU_FACE.with_name("YuGothB.ttc")
 INI = "information/gamemenuinfo.ini"
+OPTION_INI = "information/optioninfo.ini"
+STOCK_HINTS = {"gamemenuinfo.ini": ("VERSUS", "TRAINING_MODE"), "optioninfo.ini": ("SELECT_LANGUAGE",)}
+MENU_COUNT = 354
+CONTENT = MOD / "source/content"
+SPRITE_FACES = {"zh": MENU_FACE, "kor": MENU_FACE.with_name("malgunbd.ttf"),
+                "rus": MENU_FACE.with_name("segoeuib.ttf")}
+AUTONYMS = {138: ("SIMPLIFIED_CHINESE", "zh", "简体中文"),
+            352: ("KOREAN", "kor", "한국어"), 353: ("RUSSIAN", "rus", "Русский")}
+ALIAS_FIELDS = {"Settings": "settings_values", "Binding": "binding_actions", "Training": "training_values"}
+SA_TAG = re.compile(r"゜\[SA:[A-Z0-9]+\]")
+HINT_GROUPS = ("tag_hints", "team_hints")
 
 
 def write(path, obj):
@@ -54,49 +65,155 @@ def parse_ini(text):
 
 def specification():
     spec = read(SPEC)
+    require(SPEC.read_bytes() == SPEC.with_name("trilang_menu_spec_5lang.json").read_bytes(),
+            "Five-language menu specification drift")
+    require(spec["stock_hint_overrides"].keys() == {k for keys in STOCK_HINTS.values() for k in keys},
+            "Unexpected stock overrides")
     require(int(spec["stock_references"]["SELECT_LANGUAGE"], 16) == LANGUAGE_ROW
-            and spec["language_row"] == dict(jpn="SELECT LANGUAGE", eng="SELECT LANGUAGE", zh="选择语言"),
+            and spec["language_row"] == dict(jpn="SELECT LANGUAGE", eng="SELECT LANGUAGE", zh="选择语言",
+                                             kor="언어 선택", rus="Выбор языка"),
             "language row")
     items = spec["items"]
-    require(sorted(v["id"] for v in items.values()) == [138, 161, *range(293, 325)], "menu IDs")
-    require(items["SIMPLIFIED_CHINESE"]["id"] == 138 and items["BORDERLESS"]["id"] == 161, "option IDs")
-    require(len({v["action"] for v in items.values()}) == len(items), "duplicate actions")
+    require([row["id"] for row in items.values()] == [138, 161, *range(293, MENU_COUNT)],
+            "hook.cpp indexes the ordered menu array by ID")
+    require(items["BORDERLESS"]["id"] == 161 and
+            all(items[key]["id"] == n and items[key]["action"] == key and "hints" not in items[key]
+                for n, (key, _, _) in AUTONYMS.items()), "option IDs")
+    actions = {v["action"] for v in items.values()}
+    require(len(actions) == len(items), "duplicate actions")
     for key, row in items.items():
         require(row["mode"] in MODES and re.fullmatch("[A-Z0-9_]+", key)
                 and re.fullmatch("[A-Z0-9_]+", row["action"]), key)
-        for field in (["labels", "hints"] if row["id"] >= 293 else ["labels"]):
+        for field in (["labels", "hints"] if row["id"] >= 293 and row["id"] not in AUTONYMS else ["labels"]):
             require(set(row[field]) == set(LOCALES), key)
             for lang, value in row[field].items():
                 require(value and value.isprintable() and "=" not in value, (key, value))
-                if row["id"] != 138:
+                if row["id"] not in AUTONYMS:
                     require(value.encode(CODECS[lang]).decode(CODECS[lang]) == value, key)
                     require(lang != "eng" or value.isascii(), key)
                 else:
-                    require(value == "简体中文", key)
+                    require(value == AUTONYMS[row["id"]][2], key)
     # The catalog owns the final wording. Reject stale imports instead of appending overlays.
-    boss = read(WORK / "boss_rush/boss_rush_menu.json")
-    require(boss["action"] == "ARCADE_BOSS_RUSH", "boss action")
+    boss = read(DATA / "boss_rush_fixes.json")["menu"]
+    require(boss["action"] == "ARCADE_BOSS_RUSH" and boss == read(WORK / "boss_rush/boss_rush_menu.json"),
+            "Boss Rush menu staging drift")
     b = items[boss["action"]]
     rows = {k: v for k, v in items.items() if v["mode"] == "drama"}
     for lang in LOCALES:
         require(boss[lang] == {"label": b["labels"][lang], "hint": b["hints"][lang]}, "boss drift")
-        drama = read(WORK / f"drama_v2/{lang}/drama/drama_menu.json")
+        drama_path = WORK / f"drama_v2/{lang}/drama/drama_menu.json"
+        if lang in ("kor", "rus"):
+            # Playback uses full chapter titles and synopses. Its IDs must agree
+            # with the compact menu even when its own assets are built later.
+            validate_playback(lang, rows, drama_path)
+            continue
+        drama = read(drama_path)
         require(drama["hints"] == {v["action"]: v["hints"][lang] for v in rows.values()}, "drama hints")
         # The short parent label is a deliberate UI override of the disc library title.
         require({k: v for k, v in drama["labels"].items() if k != "STORY_DRAMA"} ==
                 {k: v["labels"][lang] for k, v in rows.items() if k != "STORY_DRAMA"}, "drama labels")
+    for group in (*HINT_GROUPS, "stock_hint_overrides"):
+        require(actions.isdisjoint(spec[group]), f"duplicate actions in {group}")
+        actions.update(spec[group])
+        for key, row in spec[group].items():
+            require(re.fullmatch("[A-Z0-9_]+", key) and set(row) == set(LOCALES), key)
+            for lang, value in row.items():
+                require(value and value.isprintable() and "=" not in value, (key, value))
+                require(value.encode(CODECS[lang]).decode(CODECS[lang]) == value, key)
+                require(lang != "eng" or value.isascii(), key)
+    for key, values in spec["stock_hint_overrides"].items():
+        for lang, value in values.items():
+            lines = value.split(r"\n")
+            require(len(lines) == (1 if key == "SELECT_LANGUAGE" else 2) and
+                    all(line.strip() and "\\" not in line and not CONTROL.search(line) for line in lines),
+                    (lang, key, "stock override controls"))
     return spec
 
 
-def menu_ini(pack, items, lang):
-    src = "jpn" if lang == "zh" else lang
-    raw = pack.read(f"information/{src}/gamemenuinfo.ini").decode("cp932")
+def checked_bytes(text, lang, where):
+    value = text.encode(CODECS[lang])
+    require(value and b"\0" not in value and value.decode(CODECS[lang]) == text, (lang, where))
+    return value
+
+
+def validate_playback(lang, rows, path):
+    library = read(CONTENT / lang / "drama/library.json")
+    require(library["locale"] == lang, lang + " playback locale")
+    ui = library["ui"]
+    titles = {"STORY_DRAMA": ui["menu"], "DRAMA_RADIO": ui["radio"]}
+    for album in library["albums"]:
+        key = "DRAMA_" + album["id"].upper()
+        titles[key] = album["title"]
+        for chapter in album["chapters"]:
+            titles[key + "_" + chapter["id"]] = ui["chapter"].format(int(chapter["id"])) + " " + chapter["title"]
+    for video in library["videos"]:
+        titles["DRAMA_" + video["id"].replace("/", "_").upper()] = video["title"]
+    require(titles.keys() == rows.keys(), lang + " drama label IDs")
+    if path.is_file():
+        menu = read(path)
+        require(menu["labels"] == titles and menu["hints"].keys() == {r["action"] for r in rows.values()},
+                lang + " drama menu drift")
+        for key, value in menu["hints"].items():
+            checked_bytes(value, lang, key)
+    for key, value in titles.items():
+        checked_bytes(value, lang, key)
+
+
+def information_bytes(text, stock, lang, key):
+    # U+309C is not representable in CP949/1251. The four stock SA markers
+    # are CP932 control bytes, not UI text, and must remain byte-identical.
+    if key != "netvsselectword.ini":
+        return checked_bytes(text, lang, key)
+    tags = SA_TAG.findall(stock)
+    require(len(tags) == 4 and SA_TAG.findall(text) == tags and text.count("[SA:") == 4, (lang, key))
+    pieces = SA_TAG.split(text)
+    result = bytearray()
+    for i, part in enumerate(pieces):
+        if part:
+            result.extend(checked_bytes(part, lang, key))
+        if i < len(tags):
+            result.extend(tags[i].encode("cp932"))
+    return bytes(result)
+
+
+def override_stock(text, spec, lang, name):
+    for key in STOCK_HINTS.get(name, ()):
+        value = spec["stock_hint_overrides"][key][lang]
+        text, count = re.subn(rf"(?m)^({key} *= *)[^\r\n]*", lambda m: m[1] + value, text)
+        require(count == 1, (name, key, "expected one stock key"))
+    return text
+
+
+def localized_information(pack, lang, src, spec):
+    menu = read(CONTENT / lang / "base/menu.json")
+    info = menu["information_inis"]
+    require(len(info) == 10 and "netvsselectword.ini" in info, f"{lang} INI inventory")
+    for key, text in info.items():
+        stock = pack.read(f"information/{src}/{key}").decode("cp932")
+        def controls(value):
+            return [(CONTROL.findall(line), line.count(r"\n")) for line in value.splitlines()]
+        reference = override_stock(stock, spec, lang, key)
+        require(controls(reference) == controls(text), (lang, key, "INI controls"))
+        information_bytes(text, stock, lang, key)
+    for field, obj in menu.items():
+        if field != "information_inis":
+            checked_bytes(json.dumps(obj, ensure_ascii=False), lang, field)
+    raw = info["gamemenuinfo.ini"]
+    parsed = parse_ini(raw)
+    require(parsed["Font"]["Name"] == {"kor": "Malgun Gothic", "rus": "Segoe UI"}[lang]
+            and dict(parsed["Information"]) == menu["gamemenuinfo_ini"], lang + " menu drift")
+    return info
+
+
+def base_information(pack, spec, lang, name):
+    src = "eng" if lang in ("eng", "rus") else "jpn"
+    stock = pack.read(f"information/{src}/{name}").decode("cp932")
+    raw = override_stock(stock, spec, lang, name)
     base = parse_ini(raw)["Information"]
-    hints = {v["action"]: v["hints"][lang] for v in items.values() if "hints" in v}
-    require(base.keys() & hints.keys() == {"ARCADE_MODE"}, "stock/action collision")
     if lang == "zh":
-        zh = read(DATA / "menu_zh.json")["gamemenuinfo.ini"]
-        require(base.keys() <= zh.keys() <= (base.keys() | hints.keys()), "Chinese menu coverage")
+        zh = read(DATA / "menu_zh.json")[name]
+        require(base.keys() <= zh.keys(), "Chinese INI coverage: " + name)
+
         def translate(match):
             prefix, key, original = match.groups()
             if key == "Name":
@@ -107,7 +224,33 @@ def menu_ini(pack, items, lang):
             require(CONTROL.findall(original) == CONTROL.findall(value)
                     and original.count(r"\n") == value.count(r"\n"), key)
             return prefix + value
-        raw = re.sub(r"(?m)^((\w+) *= *)([^\r\n]*)", translate, raw)
+        raw = re.sub(r"(?m)^(([\w()]+) *= *)([^\r\n]*)", translate, raw)
+    elif lang in ("kor", "rus"):
+        raw = localized_information(pack, lang, src, spec)[name]
+    translated = parse_ini(raw)["Information"]
+    require(list(base) == list(translated), (lang, name, "INI keys"))
+    for key in STOCK_HINTS[name]:
+        require(translated[key] == spec["stock_hint_overrides"][key][lang], (lang, name, key, "source drift"))
+    return raw
+
+
+def option_ini(pack, spec, lang):
+    return checked_bytes(base_information(pack, spec, lang, "optioninfo.ini"), lang, OPTION_INI)
+
+
+def menu_ini(pack, spec, lang):
+    raw = base_information(pack, spec, lang, "gamemenuinfo.ini")
+    base = parse_ini(raw)["Information"]
+    hints = {v["action"]: v["hints"][lang] for v in spec["items"].values() if "hints" in v}
+    for group in HINT_GROUPS:
+        hints.update({k: v[lang] for k, v in spec[group].items()})
+    require(base.keys() & hints.keys() == {"ARCADE_MODE"}, "stock/action collision")
+    if lang == "zh":
+        require(read(DATA / "menu_zh.json")["gamemenuinfo.ini"].keys() <= (base.keys() | hints.keys()),
+                "Chinese menu coverage")
+    elif lang in ("kor", "rus"):
+        # The shared menu spec owns the route description for the two new slots.
+        raw = re.sub(r"(?m)^(ARCADE_MODE *= *)[^\r\n]*", lambda m: m[1] + hints["ARCADE_MODE"], raw)
     require(parse_ini(raw)["Information"]["ARCADE_MODE"] == hints.pop("ARCADE_MODE"), "AACC stock hint")
     return (raw.rstrip("\r\n") + "\r\n\r\n" +
             "".join(f"{k} = {v}\r\n" for k, v in hints.items())).encode(CODECS[lang])
@@ -116,17 +259,30 @@ def menu_ini(pack, items, lang):
 def game_text(pack):
     src = parse_ini(pack.read("gametext.ini").decode("cp932"))
     jp, en = src["Japanese"], src["English"]
-    zh = read(DATA / "gametext_zh.json")
-    require(len(jp) == len(zh) == 134 and list(jp) == list(en), "GameText stock order")
-    rows = []
-    for key in jp:
-        name = key.removeprefix("GAMETEXT_")
-        value = narrow_latin(zh[name])
-        if name == "STARTUP_ERROR4":
-            value = value.replace("。继续运行", r"。\n继续运行")
-        require(CONTROL.findall(jp[key]) == CONTROL.findall(en[key]) == CONTROL.findall(value), key)
-        rows.append((name, value.encode("gbk")))
-    return rows
+    names = [k.removeprefix("GAMETEXT_") for k in jp]
+    require(len(names) == 134 and list(jp) == list(en), "GameText stock order")
+    header = (HEADERS / "gametext.h").read_text("utf8")
+    result = {}
+    for lang in SPRITE_FACES:
+        source = read(DATA / "gametext_zh.json" if lang == "zh" else CONTENT / lang / "base/gametext.json")
+        require(set(source) == set(names), lang + " GameText keys")
+        values = []
+        for key, name in zip(jp, names, strict=True):
+            value = source[name]
+            if lang == "zh":
+                value = narrow_latin(value)
+                if name == "STARTUP_ERROR4":
+                    value = value.replace("。继续运行", r"。\n继续运行")
+            require(CONTROL.findall(jp[key]) == CONTROL.findall(en[key]) == CONTROL.findall(value), (lang, key))
+            if lang in ("kor", "rus"):
+                require(jp[key].count(r"\n") == value.count(r"\n"), (lang, key, "GameText breaks"))
+            values.append((name, checked_bytes(value, lang, name)))
+        body = _cpp_array_body(header, lang + "GameText")
+        native = [(name, ast.literal_eval(s).encode("latin1")) for s, name in
+                  re.findall(r'^\s*("(?:\\.|[^"\\])*")\s*,?\s*//\s*(\w+)\s*$', body, re.M)]
+        require(native == values, lang + " GameText header drift")
+        result[lang] = values
+    return result
 
 
 def counted_sites(img, texts):
@@ -138,7 +294,8 @@ def counted_sites(img, texts):
             continue
         pc = a + 4
         for _ in range(16):
-            ins = next(decoder.disasm(img[pc:pc+15], pc, count=1))
+            ins = next(decoder.disasm(img[pc:pc+15], pc, count=1), None)
+            require(ins is not None, f"undecodable instruction at {pc:06X}")
             if ins.mnemonic == "call":
                 target = int(ins.op_str, 0)
                 require(ins.bytes[0] == 0xe8 and target == (0x52140 if a in (0x96962, 0x96970)
@@ -153,50 +310,99 @@ def counted_sites(img, texts):
     return calls
 
 
+def _cpp_array_body(text, name):
+    marker = f"{name}[] = {{"
+    require(marker in text, f"missing {name} table")
+    body = text.split(marker, 1)[1]
+    require("};" in body, f"unterminated {name} table")
+    return body.split("};", 1)[0]
+
+
 def read_operands(steam):
     """Cross-check the Appendix B sites against the relocated PE and the source dictionaries."""
     with pefile.PE(str(steam / "MBAA.exe"), fast_load=True) as pe:
         pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_BASERELOC"]])
-        relocs = {e.rva for b in pe.DIRECTORY_ENTRY_BASERELOC for e in b.entries if e.type == 3}
+        relocs = {e.rva for b in getattr(pe, "DIRECTORY_ENTRY_BASERELOC", ())
+                  for e in b.entries if e.type == 3}
         img = pe.get_memory_mapped_image()
         base = pe.OPTIONAL_HEADER.ImageBase
     menu = (HEADERS / "menu.h").read_text("utf8")
-    labels = [(int(a, 16), int(b, 16), s) for a, b, s in
-              re.findall(r'\{0x(\w+), 0x(\w+), "([^"]+)"\}', menu)]
+    labels = []
+    for line in _cpp_array_body(menu, "kLabels").splitlines():
+        s = line.strip()
+        if not s or s.startswith("//"):
+            continue
+        m = re.fullmatch(
+            r'\{\s*0x([0-9A-Fa-f]+)\s*,\s*0x([0-9A-Fa-f]+)\s*,\s*("(?:\\.|[^"\\])*")\s*\}\s*,?(?:\s*//.*)?',
+            s,
+        )
+        require(m, f"unparsed kLabels entry: {s}")
+        labels.append((int(m.group(1), 16), int(m.group(2), 16), ast.literal_eval(m.group(3))))
     sites = []
-    for line in (HEADERS / "windows_text.h").read_text("utf8").splitlines():
-        if line.strip().startswith("{0x") and "TextUse::" in line:
-            fields = re.sub(r"TextUse::(\w+)", r"'\1'", line.strip()[1:-2])
-            sites.append(ast.literal_eval("(" + fields + ")"))
-    require(len(labels) == 138 and len(sites) == 60 and sites == sorted(sites), "runtime counts/order")
+    windows_text = (HEADERS / "windows_text.h").read_text("utf8")
+    for line in _cpp_array_body(windows_text, "textSites").splitlines():
+        s = line.strip()
+        if not s or s.startswith("//"):
+            continue
+        m = re.fullmatch(
+            r'\{\s*0x([0-9A-Fa-f]+)\s*,\s*0x([0-9A-Fa-f]+)\s*,\s*TextUse::(\w+)\s*,\s*(\d+)\s*,\s*'
+            r'("(?:\\.|[^"\\])*")\s*,\s*("(?:\\.|[^"\\])*")\s*,\s*'
+            r'("(?:\\.|[^"\\])*")\s*,\s*("(?:\\.|[^"\\])*")\s*\}\s*,?(?:\s*//.*)?',
+            s,
+        )
+        require(m, f"unparsed textSites entry: {s}")
+        sites.append((int(m.group(1), 16), int(m.group(2), 16), m.group(3), int(m.group(4)),
+                      *(ast.literal_eval(s) for s in m.groups()[4:])))
+    require(len(labels) == 138 and len(sites) == 60
+            and all(sites[i][0] < sites[i + 1][0] for i in range(len(sites) - 1)),
+            "runtime counts/order")
     require({a + base for a, _, _ in labels} == LABELS.keys(), "L coverage")
     fonts = {0x065572, 0x119715}
     require({a + base for a, *_ in sites} == GBK_STRINGS.keys() - {a + base for a in fonts}, "S coverage")
 
     def literal(a, b, table):
+        require(0 <= a <= len(img) - 4 and 0 <= b < len(img), f"operand bounds {a:06X}")
         require(a in relocs and int.from_bytes(img[a:a+4], "little") == b + base
                 == table[a + base][0], f"operand {a:06X}")
-        return img[b:img.index(b"\0", b)]
+        end = img.find(b"\0", b)
+        require(end != -1, f"unterminated literal {b:06X}")
+        return img[b:end]
     for a, b, s in labels:
-        require(img[a-1] == 0x68 and literal(a, b, LABELS) == s.encode("ascii") == FIXED.get(a, s).encode(), s)
+        require(a >= 1 and img[a-1] == 0x68
+                and literal(a, b, LABELS) == s.encode("ascii") == FIXED.get(a, s).encode(), s)
     for a in fonts:
-        require(img[a-2:a] == b"\x8a\x81" and literal(a, 0x185B08, GBK_STRINGS).decode("cp932")
-                == "ＭＳ ゴシック", "font loop")
+        require(a >= 2 and img[a-2:a] == b"\x8a\x81"
+                and literal(a, 0x185B08, GBK_STRINGS).decode("cp932") == "ＭＳ ゴシック", "font loop")
     texts = []
-    for a, b, use, n, eng, zh in sites:
+    translations = {lang: read(CONTENT / lang / "base/ui_labels.json")["text_sites"]
+                    for lang in ("kor", "rus")}
+    require(all(len(rows) == len(sites) for rows in translations.values()), "Windows translation count")
+    for i, (a, b, use, n, eng, zh, kor, rus) in enumerate(sites):
         jp = literal(a, b, GBK_STRINGS)
         cn = GBK_STRINGS[a + base][1].encode("gbk")
-        require(zh.encode("latin1") == cn and eng.isascii() and eng and n <= 255, hex(a))
+        require(zh.encode("latin1") == cn and eng.isascii() and eng and 0 <= n <= 255, hex(a))
         require(CONTROL.findall(jp.decode("cp932")) == CONTROL.findall(eng) ==
                 CONTROL.findall(cn.decode("gbk")), hex(a))
+        for lang, encoded in (("kor", kor), ("rus", rus)):
+            row = translations[lang][i]
+            require(int(row["operand"], 16) == a and checked_bytes(row[lang], lang, hex(a)) ==
+                    encoded.encode("latin1") and CONTROL.findall(row[lang]) == CONTROL.findall(eng),
+                    (lang, hex(a), "Windows text drift"))
         if use in ("Counted", "Title"):
-            require(len(jp) == n and img[a-3:a] == bytes([0x6a, n, 0x68]), hex(a))
-        texts.append((a, b, use, n, jp, eng.encode(), cn))
+            require(a >= 3 and len(jp) == n <= 127 and img[a-3:a] == bytes([0x6a, n, 0x68]), hex(a))
+        texts.append((a, b, use, n, jp, eng.encode(), cn, kor.encode("latin1"), rus.encode("latin1")))
     aliases = {}
     next_id = 139
     for name, table in GROUPS.items():
-        group = menu.split(f"k{name}Aliases[] = {{", 1)[1].split("};", 1)[0]
-        aliases[name] = [(k, int(i)) for k, i in re.findall(r'\{"([^"]+)", (\d+)\}', group)]
+        parsed = []
+        for line in _cpp_array_body(menu, f"k{name}Aliases").splitlines():
+            s = line.strip()
+            if not s or s.startswith("//"):
+                continue
+            m = re.fullmatch(r'\{\s*("(?:\\.|[^"\\])*")\s*,\s*(\d+)\s*\}\s*,?(?:\s*//.*)?', s)
+            require(m, f"unparsed k{name}Aliases entry: {s}")
+            parsed.append((ast.literal_eval(m.group(1)), int(m.group(2))))
+        aliases[name] = parsed
         require(aliases[name] == [(k, next_id+i) for i, k in enumerate(sorted(table))], name)
         next_id += len(table)
     require(next_id == 293 and ("BORDERLESS", 161) in aliases["Settings"], "alias IDs")
@@ -208,9 +414,21 @@ def routes(lang, spec, labels, aliases):
     def add(i, key, label, sprite):
         require(i == len(rows) and i < 1000, (i, key))
         rows.append(dict(id=i, token=f"\x1f{i:03}", key=key, label=label, sprite=sprite))
+    local = read(CONTENT / lang / "base/ui_labels.json") if lang in ("kor", "rus") else None
+    if local is not None:
+        require(set(local["labels"]) == {f"0x{a:06X}" for a, _, _ in labels}, lang + " label coverage")
+        for group, field in ALIAS_FIELDS.items():
+            require(local[field].keys() == GROUPS[group].keys(), (lang, field))
+        for field in ("labels", *ALIAS_FIELDS.values()):
+            for key, value in local[field].items():
+                require(value.isprintable() and value.strip(), (lang, key))
+                checked_bytes(value, lang, key)
     for i, (a, _, stock) in enumerate(labels):
-        sprite = lang == "zh" and a not in FIXED
-        value = narrow_latin(LABELS[a+0x400000][1]) if sprite else stock
+        sprite = lang in SPRITE_FACES and a not in FIXED
+        value = narrow_latin(LABELS[a+0x400000][1]) if lang == "zh" and sprite else stock
+        if local is not None:
+            value = local["labels"][f"0x{a:06X}"]
+            require(sprite or value == stock, (lang, a))
         if a == LANGUAGE_ROW:
             require(stock == "SELECT LANGUAGE", "unexpected language operand")
             value = spec["language_row"][lang]
@@ -220,9 +438,11 @@ def routes(lang, spec, labels, aliases):
     for group, entries in aliases.items():
         for original, i in entries:
             value = GROUPS[group][original] if lang == "zh" else original
+            if local is not None:
+                value = local[ALIAS_FIELDS[group]][original]
             if i == 161:
                 value = items["BORDERLESS"]["labels"][lang]
-            add(i, group + ":" + original, value, lang == "zh" or i == 161)
+            add(i, group + ":" + original, value, lang in SPRITE_FACES or i == 161)
     for k, v in sorted(items.items(), key=lambda pair: pair[1]["id"]):
         if v["id"] >= 293:
             add(v["id"], k, v["labels"][lang], True)
@@ -258,6 +478,33 @@ def glyph(text, face):
     return alpha, advance
 
 
+def _glyph_edges(tile):
+    data = tile.tobytes()
+    first1, last1, first128, last128 = [], [], [], []
+    for y in range(16):
+        row = data[y * 16:(y + 1) * 16]
+        first1.append(next((x for x, v in enumerate(row) if v >= 1), 16))
+        last1.append(max((x for x, v in enumerate(row) if v >= 1), default=-1))
+        first128.append(next((x for x, v in enumerate(row) if v >= 128), 16))
+        last128.append(max((x for x, v in enumerate(row) if v >= 128), default=-1))
+    left, _, right, _ = tile.getbbox()
+    return left, right, tuple(first1), tuple(last1), tuple(first128), tuple(last128)
+
+
+class StockFont(dict):
+    """DBGFNT02 glyph map (char -> 16x16 L tile) with precomputed scanline edges."""
+
+    def __init__(self, tiles):
+        super().__init__(tiles)
+        self.metrics = {ch: _glyph_edges(tile) for ch, tile in self.items()}
+
+
+def _glyph_metrics(letters, ch):
+    if isinstance(letters, StockFont):
+        return letters.metrics[ch]
+    return _glyph_edges(letters[ch])
+
+
 def stock_font(steam, pack, stock=None):
     # RVA 07427D..074334 indexes (byte - 32), then advances by
     # trunc(width[byte] * size / FontWidth). The menu wrapper uses DATA02
@@ -278,7 +525,7 @@ def stock_font(steam, pack, stock=None):
         tile = alpha.crop((x, y, x+16, y+16))
         require(tile.getbbox(), f"DBGFNT02 missing {chr(n+32)}")
         letters[chr(n+32)] = tile
-    return letters
+    return StockFont(letters)
 
 
 def pair_step(left, right, letters):
@@ -288,16 +535,15 @@ def pair_step(left, right, letters):
     if pair in ("MO", "OD", "DE"):
         return 14
     target = 3 if pair.isupper() and pair.isalpha() else 2
-    a, b = letters[left], letters[right]
+    _, a_right, _, a_last1, _, a_last128 = _glyph_metrics(letters, left)
+    b_left, _, b_first1, _, b_first128, _ = _glyph_metrics(letters, right)
     step = 0
-    for threshold, gap in ((1, 1), (128, target)):
-        for y in range(16):
-            last = max((x for x in range(16) if a.getpixel((x, y)) >= threshold), default=-1)
-            first = next((x for x in range(16) if b.getpixel((x, y)) >= threshold), 16)
+    for a_lasts, b_firsts, gap in ((a_last1, b_first1, 1), (a_last128, b_first128, target)):
+        for last, first in zip(a_lasts, b_firsts):
             if last >= 0 and first < 16:
                 step = max(step, last+1 + gap - first)
     # Punctuation can have no common scanlines with its neighbor.
-    return min(14, max(step, a.getbbox()[2] - b.getbbox()[0] - 1))
+    return min(14, max(step, a_right - b_left - 1))
 
 
 def stock_positions(text, letters):
@@ -308,7 +554,9 @@ def stock_positions(text, letters):
             # Keep the native 8px word break, trimming excess side bearings
             # only for narrow letters at the boundary.
             prev, x = positions[-1]
-            cursor = x + 8 + min(14, letters[prev].getbbox()[2] + 2 - letters[word[0]].getbbox()[0])
+            prev_right = _glyph_metrics(letters, prev)[1]
+            first_left = _glyph_metrics(letters, word[0])[0]
+            cursor = x + 8 + min(14, prev_right + 2 - first_left)
         for index, c in enumerate(word):
             if index:
                 cursor += pair_step(word[index-1], c, letters)
@@ -316,9 +564,10 @@ def stock_positions(text, letters):
     return positions
 
 
-def stock_label(text, letters):
+def stock_label(text, letters, positions=None):
     """Compose the full mask for mixed-script runs and width-limited titles."""
-    positions = stock_positions(text, letters)
+    if positions is None:
+        positions = stock_positions(text, letters)
     alpha = Image.new("L", (positions[-1][1]+16, 16))
     for c, x in positions:
         box = (x, 0, x+16, 16)
@@ -364,8 +613,9 @@ def japanese_label(text, face, letters):
 def menu_sprite(lang, row, faces, letters):
     label = row["label"]
     origins = None
-    if lang == "zh" or row["id"] == 138:
-        alpha, advance = glyph(label, faces[MENU_FACE])
+    face_lang = AUTONYMS[row["id"]][1] if row["id"] in AUTONYMS else lang
+    if face_lang in SPRITE_FACES:
+        alpha, advance = glyph(label, faces[SPRITE_FACES[face_lang]])
         color = 255
     elif label.isascii():
         positions = stock_positions(label, letters)
@@ -379,7 +629,7 @@ def menu_sprite(lang, row, faces, letters):
                 alpha.paste(letters[c], (i*16, 0))
         else:
             # Keep every source pixel and fit the full title as a single quad.
-            alpha = stock_label(label, letters)
+            alpha = stock_label(label, letters, positions)
             advance = 320
         color = 254  # DBGFNT02 nontransparent texels are FE FE FE.
     else:
@@ -393,23 +643,27 @@ def menu_sprite(lang, row, faces, letters):
 
 def atlas(lang, rows, faces, letters):
     width = 2048
-    x = y = 2
-    cells = {}
+    # First-fit decreasing keeps all Russian titles at full resolution on one page.
+    tiles = {}
     for row in rows:
-        if not row["sprite"]:
-            continue
-        label = row["label"]
-        if label not in cells:
-            tile, advance, origins = menu_sprite(lang, row, faces, letters)
-            require(tile.width + 4 <= width, f"label exceeds atlas: {label}")
-            if x + tile.width + 2 > width:
-                x, y = 2, y + MENU_LINE_HEIGHT*MENU_TEXTURE_SCALE + 2
-            cells[label] = (tile, [0, x, y, *tile.size, 0, advance], origins)
-            x += tile.width + 2
-        row["placement"] = cells[label][1]
-        if cells[label][2]:
-            row["origins"] = cells[label][2]
-    height = 1 << (y + MENU_LINE_HEIGHT*MENU_TEXTURE_SCALE + 1).bit_length()
+        if row["sprite"] and row["label"] not in tiles:
+            tiles[row["label"]] = menu_sprite(lang, row, faces, letters)
+    cells, shelves = {}, []
+    stride = MENU_LINE_HEIGHT * MENU_TEXTURE_SCALE + 2
+    for label, (tile, advance, origins) in sorted(tiles.items(), key=lambda p: -p[1][0].width):
+        require(tile.width + 4 <= width and tile.height <= stride-2, f"label exceeds atlas: {label}")
+        shelf = next((i for i, x in enumerate(shelves) if x + tile.width + 2 <= width), len(shelves))
+        if shelf == len(shelves):
+            shelves.append(2)
+        x, y = shelves[shelf], 2 + stride*shelf
+        cells[label] = (tile, [0, x, y, *tile.size, 0, advance], origins)
+        shelves[shelf] += tile.width + 2
+    for row in rows:
+        if row["sprite"]:
+            _, row["placement"], origins = cells[row["label"]]
+            if origins:
+                row["origins"] = origins
+    height = 1 << (len(shelves)*stride + 1).bit_length()
     require(height <= 2048, "atlas exceeds page limit")
     page = Image.new("RGBA", (width, height), (255, 255, 255, 0))
     for tile, placement, _ in cells.values():
@@ -455,7 +709,14 @@ def chapters(spec):
         folder = album.removeprefix("DRAMA_").lower()
         for lang in LOCALES:
             path = WORK / f"drama_v2/{lang}/drama/chapters/{folder}"
-            require(sorted(p.stem for p in path.glob("*.json")) == [k[-2:] for k in keys], path)
+            if not path.exists() and lang in ("kor", "rus"):
+                library = read(CONTENT / lang / "drama/library.json")
+                ids = ([v["id"].split("/")[-1] for v in library["videos"] if v["id"].startswith("radio/")]
+                       if folder == "radio" else [v["id"] for a in library["albums"] if a["id"] == folder
+                                                 for v in a["chapters"]])
+            else:
+                ids = [p.stem for p in path.glob("*.json")]
+            require(sorted(ids) == [k[-2:] for k in keys], path)
         yield album, [(key, f"{folder}/{key[-2:]}") for key in keys]
 
 
@@ -466,7 +727,7 @@ def literal(data):
 def header(spec, labels, aliases, texts, counted, gt, tables):
     lines = ['#pragma once', '#include "i18n/menu.h"', '#include "i18n/gametext.h"',
              '#include "i18n/windows_text.h"', 'namespace i18n::base_ui {',
-             'static_assert(int(AppLang::Jpn)==0 && int(AppLang::Eng)==1 && int(AppLang::Zh)==2);',
+             'static_assert(int(AppLang::Jpn)==0 && int(AppLang::Eng)==1 && int(AppLang::Zh)==2 && int(AppLang::Kor)==3 && int(AppLang::Rus)==4);',
              'inline constexpr auto& labels = kLabels;',
              'inline constexpr auto& gameText = zhGameText;',
              'inline constexpr auto& windowsText = textSites;']
@@ -474,17 +735,20 @@ def header(spec, labels, aliases, texts, counted, gt, tables):
     for i, (a, b, s) in enumerate(labels):
         emit(f'static_assert(labels[{i}].operand == 0x{a:06X} && labels[{i}].literal == 0x{b:06X} '
              f'&& std::string_view(labels[{i}].stock) == {json.dumps(s)});')
-    for i, (name, value) in enumerate(gt):
-        emit(f'static_assert(gameText[{i}] == {literal(value)}); // {name}')
-    emit('struct TextRow { std::string_view value[3]; };')
+    for lang, entries in gt.items():
+        for i, (name, value) in enumerate(entries):
+            emit(f'static_assert({lang}GameText[{i}] == {literal(value)}); // {name}')
+    emit('struct TextRow { std::string_view value[5]; };')
     emit('inline constexpr TextRow strings[] = {')
-    for a, b, use, n, jp, en, zh in texts:
-        emit(f'    {{{{{literal(jp)}, {literal(en)}, {literal(zh)}}}}},')
+    for a, b, use, n, *values in texts:
+        require(len(values) == len(LOCALES), hex(a))
+        emit('    {{' + ', '.join(map(literal, values)) + '}},')
     emit('};')
     for i, (a, b, use, n, *_) in enumerate(texts):
         emit(f'static_assert(windowsText[{i}].operand == 0x{a:06X} && windowsText[{i}].literal == 0x{b:06X} '
              f'&& windowsText[{i}].use == TextUse::{use} && windowsText[{i}].stockLength == {n} '
-             f'&& strings[{i}].value[1] == windowsText[{i}].eng && strings[{i}].value[2] == windowsText[{i}].zh);')
+             f'&& strings[{i}].value[1] == windowsText[{i}].eng && strings[{i}].value[2] == windowsText[{i}].zh '
+             f'&& strings[{i}].value[3] == windowsText[{i}].kor && strings[{i}].value[4] == windowsText[{i}].rus);')
     emit('// Metadata for the installer. 052140 appends to the existing string, 003F50 assigns.')
     emit('struct CountedSite { unsigned index; DWORD operand, callRva, targetRva; };')
     emit('inline constexpr CountedSite countedSites[] = {')
@@ -521,13 +785,13 @@ def header(spec, labels, aliases, texts, counted, gt, tables):
         for i, (key, ident) in enumerate(entries):
             field = f'k{group}Aliases[{i}]'
             emit(f'static_assert({field}.id == {ident} && std::string_view({field}.original) == {json.dumps(key)});')
-    emit('inline constexpr MenuAliases aliases[3][3] = {')
+    emit('inline constexpr MenuAliases aliases[5][3] = {')
     for lang in LOCALES:
         emit('    {' + ', '.join(f'aliasesFor(AppLang::{lang.title()}, MenuContext::{group})'
                                  for group in aliases) + '},')
     emit('};')
-    emit('inline constexpr unsigned count = 325;')
-    emit('inline constexpr SpritePlacement sprites[3][count] = {')
+    emit(f'inline constexpr unsigned count = {MENU_COUNT};')
+    emit('inline constexpr SpritePlacement sprites[5][count] = {')
     for lang, rows in tables.items():
         emit('    { // ' + lang)
         for r in rows:
@@ -539,7 +803,7 @@ def header(spec, labels, aliases, texts, counted, gt, tables):
     for (i, ident), origins in runs.items():
         emit(f'inline constexpr uint16_t x_{i}_{ident}[] = {{{", ".join(map(str, origins))}}};')
     emit('inline constexpr auto glyphRuns = [] {')
-    emit('    std::array<std::array<GlyphRun, count>, 3> runs{};')
+    emit('    std::array<std::array<GlyphRun, count>, 5> runs{};')
     for i, ident in runs:
         emit(f'    runs[{i}][{ident}] = {{x_{i}_{ident}, std::size(x_{i}_{ident})}};')
     emit('    return runs;')
@@ -573,8 +837,8 @@ def build(steam):
     gt = game_text(pack)
     stock = FilePac(steam / "0003.p")
     letters = stock_font(steam, pack, stock)
-    faces = {path: font_face(path) for path in (JP_FACE, MENU_FACE)}
-    manifest = dict(stock=PACKS, counted_sites=counted, game_text=len(gt), labels=len(labels), strings=len(texts),
+    faces = {path: font_face(path) for path in (JP_FACE, *SPRITE_FACES.values())}
+    manifest = dict(stock=PACKS, counted_sites=counted, game_text=len(gt["zh"]), labels=len(labels), strings=len(texts),
                     excluded_font_loops=["065572", "119715"], vs_command=blank_routes(steam, stock),
                     integration=dict(bind="i18n::base_ui::bind(catalog, lang, page)",
                                      display="Rebuild extensions via i18n::base_ui::display(lang, id) on locale changes.",
@@ -584,19 +848,21 @@ def build(steam):
     for lang in LOCALES:
         root = OUT / lang / "base"
         (root / "information").mkdir(parents=True, exist_ok=True)
-        ini = menu_ini(pack, spec["items"], lang)
+        ini = menu_ini(pack, spec, lang)
         (root / INI).write_bytes(ini)
+        (root / OPTION_INI).write_bytes(option_ini(pack, spec, lang))
         rows = tables[lang] = routes(lang, spec, labels, aliases)
         page = atlas(lang, rows, faces, letters)
         stem = f"menu_atlas_{lang}"
         page.save(root / (stem + ".png"))
+        page.save(root / (stem + ".dds"), format="DDS")
         write(root / (stem + ".json"), dict(locale=lang, size=page.size, aliases=aliases, rows=rows))
         info = dict(codec=CODECS[lang], keys=len(parse_ini(ini.decode(CODECS[lang]))["Information"]),
                     sprites=sum(r["sprite"] for r in rows), cells=len({tuple(r["placement"]) for r in rows
                                                                        if r["sprite"]}), size=page.size,
                     native_custom_ids=[r["id"] for r in rows[293:] if not r["sprite"]],
                     max_advance=max(r["placement"][-1] for r in rows if r["sprite"]),
-                    files={k: digest(root/k) for k in (INI, stem + ".png", stem + ".json")})
+                    files={k: digest(root/k) for k in (INI, OPTION_INI, stem + ".dds", stem + ".png", stem + ".json")})
         manifest["locales"][lang] = info
         print(lang, info["keys"], "keys,", info["sprites"], "sprites,", info["cells"], "cells", page.size)
     inc = OUT / "trilang_tables.inc"

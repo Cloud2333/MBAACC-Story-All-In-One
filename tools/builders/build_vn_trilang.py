@@ -1,12 +1,14 @@
-"""Compile the Re-ACT VN with shared media and three PC-identical instruction streams."""
+"""Compile the Re-ACT VN with shared media and PC-identical localized instruction streams."""
 import argparse
 from collections import Counter
 from io import BytesIO
+import json
 import os
 from pathlib import Path
 import re
 import sys
 
+import numpy as np
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
@@ -15,15 +17,19 @@ from import_vn_trilang import (ROOT, FILES, EN_PATH, PACKAGE, LS, digest, encode
                                read, require, editorial_tables, STAFF_ZH, AUDIT_SHA256)
 
 from background_text import letter_card, regions
+import prepare_prebattle_intros as prebattle
+from story_audio import read as read_audio
 from import_vn_trilang import Pack, decode_llif
 from functools import lru_cache
 
 DEFAULT = ROOT / ".build/work/vn_v2"
-LANGS = ("jpn", "eng", "zh")
+ART = ROOT / ".build/work/i18n_5lang_art/vn"
+EXTRA = {"kor": "ko", "rus": "ru"}
+LANGS = ("jpn", "eng", "zh", *EXTRA)
 FONTS = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
 STAFF_FACES = {"eng": "segoeui.ttf", "zh": "msyh.ttc"}
 HEADINGS = (0, 17, 28, 44, 50)
-LOCAL = {"story.json", "text.json", "prologue/story.json", "credits/staff.png", "ui/title_logo.png"}
+LOCAL = {"story.json", "text.json", "prologue/story.json", "credits/staff.png"}
 EXCLUDED = LOCAL | {"ui/story-font.ttf"}  # Old private SC font is only used by single-root playback.
 
 
@@ -74,7 +80,7 @@ def render_staff(lang, credits):
 
 
 def contact(art, slots, logo_bytes):
-    sheet = Image.new("RGB", (3*528, 132 + 40*len(slots)), "#111a2c")
+    sheet = Image.new("RGB", (len(art)*528, 132 + 40*len(slots)), "#111a2c")
     draw = ImageDraw.Draw(sheet)
     font = ImageFont.truetype(str(FONTS / "segoeuib.ttf"), 19)
     with Image.open(BytesIO(logo_bytes)) as image:
@@ -126,7 +132,50 @@ def compile_rows(rows, section, table, pages):
     return {"language": table["meta"]["language"], "instructions": out}
 
 
-def build(output, verify):
+def encode_cue(name, raw):
+    samples, rate = read_audio(raw)
+    if name.startswith("battle/"):
+        require((rate, samples.shape[1]) == (22050, 1), name)
+        # The shared VS / TAG take must round to the stock median at two decimal places.
+        shared = "common/vn/" + name == prebattle.VN95
+        if shared:
+            require(digest(raw) == prebattle.VN_SOURCE_HASH, name)
+        ogg, _ = prebattle.encode(raw, tolerance=.0025 if shared else .08)
+        if shared:
+            require(digest(ogg) == prebattle.VN_HASH, f"Shared prebattle cue changed: {name}")
+    else:
+        require((rate, samples.shape[1]) == (44100, 2), name)
+        ogg = prebattle.vorbis(samples, rate)
+    decoded, hz = read_audio(ogg)
+    require(hz == rate and decoded.shape == samples.shape and 0 < np.max(np.abs(decoded)) < 1,
+            f"Invalid decoded cue: {name}")
+    return ogg
+
+
+def read_translation(lang, jp, artwork, hashes):
+    stem = ROOT / f"source/content/{lang}/vn/vn_{EXTRA[lang]}"
+    source = stem.with_suffix(".json")
+    cards = stem.with_name(stem.name + "_bg_cards.json")
+    table = read(source, hashes)
+    require(table.keys() == jp.keys() and table["meta"] == dict(jp["meta"], language=lang), source)
+    for section in jp.keys() - {"meta"}:
+        require(table[section].keys() == jp[section].keys(), (lang, section, "keys"))
+        for key, text in table[section].items():
+            require(isinstance(text, str) and text.strip() and not re.search(r"[\x00-\x1f\ufffd]", text)
+                    and text.count("|") == jp[section][key].count("|"), (lang, section, key))
+    read(cards, hashes)
+    for path in (source, cards):
+        require(artwork["inputs"].get(path.relative_to(ROOT).as_posix()) == hashes[path],
+                f"Stale {lang} art for {path.name}. Run python -B tools/builders/i18n_art/art_vn_5lang.py")
+    checks = artwork["checks"][lang]
+    require(not checks["builtin_ids"] and not checks["builtin_credits"], (lang, "incomplete art"))
+    slots = artwork["files"][f"{lang}/vn/credits/staff.png"]["slots"]
+    require({k: v["text"] for k, v in slots.items()} == table["credits"], (lang, "credit mismatch"))
+    return table
+
+
+def build(output, verify, locales=LANGS):
+    require(locales and set(locales) <= set(LANGS) and len(set(locales)) == len(locales), locales)
     hashes = {}
     jp, zh, seed, audit = (read(path, hashes) for path in FILES)
     require(hashes[FILES[-1]] == AUDIT_SHA256, "Unexpected v1 audit revision")
@@ -134,6 +183,22 @@ def build(output, verify):
             "Unexpected reviewed Japanese reflow")
     require(hashes[FILES[2]] == audit["outputs"][FILES[2].name], FILES[2])
     zh, en, checks = editorial_tables(jp, zh, seed, audit, hashes)
+    require(hashes.get(EN_PATH) == digest(encode(en)), f"Missing or stale English merge: {EN_PATH}")
+    tables = {"jpn": jp, "eng": en, "zh": zh}
+    extra = [lang for lang in locales if lang in EXTRA]
+    if extra:
+        artwork = read(ART / "manifest.json", hashes)
+        require(artwork["schema"] == "vn-art-5lang-v1", "VN art schema")
+        for lang in extra:
+            tables[lang] = read_translation(lang, jp, artwork, hashes)
+
+    def localized_image(lang, name):
+        key = f"{lang}/vn/{name}"
+        record = artwork["files"][key]
+        raw = (ART / key).read_bytes()
+        require(len(raw) == record["bytes"] and digest(raw) == record["sha256"], key)
+        return raw
+
     manifest = read(PACKAGE / "manifest.json", hashes)
     require(len(manifest["chapters"]) == 59 and len(audit["pages"]) == 4888, "VN source coverage")
     files = {}
@@ -152,16 +217,14 @@ def build(output, verify):
         emit(output / name, raw)
         files[name] = {"bytes": len(raw), "sha256": digest(raw)}
 
-    english = encode(en)
-    emit(EN_PATH, english)
-    hashes[EN_PATH] = digest(english)
     stock = Path(os.environ.get("MB2002_DATA02", ROOT / ".build/mb2002_iso/MeltyBlood/data02.p"))
     archive = None
-    if stock.is_file() or "MB2002_DATA02" in os.environ:
+    if "jpn" in locales and (stock.is_file() or "MB2002_DATA02" in os.environ):
         require(digest(stock.read_bytes()) == manifest["source_archives"]["data02.p"]["sha256"], stock)
         archive = Pack(stock)
-    checks["jpn_backgrounds"] = "stock" if archive else "reconstructed"
-    print("Japanese background source:", checks["jpn_backgrounds"])
+    if "jpn" in locales:
+        checks["jpn_backgrounds"] = "stock" if archive else "reconstructed"
+        print("Japanese background source:", checks["jpn_backgrounds"])
 
     @lru_cache(None)
     def picture(key):
@@ -170,8 +233,14 @@ def build(output, verify):
             path = PACKAGE / "prologue/backgrounds" / (key + ".png")
         return Image.open(path).convert("RGB")
 
+    conversions = {name: name[:-4] + ".ogg" for name in manifest["files"] if name.lower().endswith(".wav")}
+    require(len(conversions) == 38 and sum(k.startswith("battle/") for k in conversions) == 14,
+            "Expected 14 battle and 24 story WAV inputs")
     split = 0
     logo = (PACKAGE / "ui/title_logo.png").read_bytes()
+    if extra:
+        require(artwork["title_logo"] == dict(text="MELTY BLOOD", shared=True, sha256=digest(logo)),
+                "Shared VN logo changed")
     for name, record in manifest["files"].items():
         raw = logo if name == "ui/title_logo.png" else (PACKAGE / name).read_bytes()
         require(digest(raw) == record["sha256"] and len(raw) == record["bytes"], name)
@@ -181,23 +250,35 @@ def build(output, verify):
         if match and regions(int(match[1])):
             key = "BG" + match[1]
             index = int(match[1])
-            source = Image.open(BytesIO(raw)).convert("RGB")
-            if not archive:
-                jp_image = letter_card(index, source, picture, "jpn", jp["ui"])
-            else:
-                data = archive.read(archive.entries[key + ".EX3"])
-                jp_image = Image.open(BytesIO(decode_llif(data) if data.startswith(b"LLIF") else data)).convert("RGB")
-            put("jpn/vn/" + name, png(jp_image))
-            put("eng/vn/" + name, png(letter_card(index, source, picture, "eng", en["ui"])))
-            put("zh/vn/" + name, raw)
+            for lang in locales:
+                if lang in EXTRA:
+                    card = localized_image(lang, name)
+                elif lang == "zh":
+                    card = raw
+                elif lang == "jpn" and archive:
+                    data = archive.read(archive.entries[key + ".EX3"])
+                    card = png(Image.open(BytesIO(decode_llif(data) if data.startswith(b"LLIF") else data)).convert("RGB"))
+                else:
+                    source = Image.open(BytesIO(raw)).convert("RGB")
+                    card = png(letter_card(index, source, picture, lang, tables[lang]["ui"]))
+                put(lang + "/vn/" + name, card)
             stale = output / "common/vn" / name
             if not verify and stale.exists():
                 require(stale.read_bytes() == raw, stale)
                 stale.unlink()
             split += 1
+        elif name in conversions:
+            dest = conversions[name]
+            put("common/vn/" + dest, encode_cue(dest, raw))
         elif name not in EXCLUDED:
+            if name == "audio-levels.json":
+                levels = json.loads(raw)
+                remapped = {conversions.get(k, k): gain for k, gain in levels.items()}
+                require(len(remapped) == len(levels) and not any(k.lower().endswith(".wav") for k in remapped),
+                        "Invalid audio gain bindings")
+                raw = encode(remapped)
             put("common/vn/" + name, raw)
-    require(split == 50 and len(files) == 337 + 2 * split, "Shared asset inventory")
+    require(split == 50 and len(files) == 288 + len(locales) * split, "Shared asset inventory")
     streams = {"story": read(PACKAGE / "story.json")["instructions"],
                "prologue": read(PACKAGE / "prologue/story.json")["instructions"]}
     # Common PC index is also used by the native traversal to prove coverage.
@@ -205,7 +286,8 @@ def build(output, verify):
              for key, page in audit["pages"].items()}
     put("common/vn/nodes.json", encode(index))
     art = {}
-    for lang, table in zip(LANGS, (jp, en, zh), strict=True):
+    for lang in locales:
+        table = tables[lang]
         base = lang + "/vn/"
         require(table["meta"]["language"] == lang, lang)
         for section, rows in streams.items():
@@ -213,26 +295,43 @@ def build(output, verify):
             put(base + ("story.json" if section == "story" else "prologue/story.json"), encode(compiled))
         put(base + "text.json", encode({k: display(v) for k, v in table["overrides"].items()}))
         put(base + "ui.json", encode({k: table[k] for k in ("meta", "ui", "speakers", "credits")}))
-        put(base + "ui/title_logo.png", logo)
-        art[lang] = render_staff(lang, table["credits"])
+        art[lang] = (localized_image(lang, "credits/staff.png") if lang in EXTRA
+                     else render_staff(lang, table["credits"]))
         put(base + "credits/staff.png", art[lang])
     put("review_credits_ui.png", contact(art, [int(k[-2:]) for k in zh["credits"]], logo))
     inputs = [ROOT / "vn_ingame/background_text.py", *FILES, STAFF_ZH, EN_PATH, *sorted(EN_PATH.parent.glob("vn_en_shard_*.json")), PACKAGE / "manifest.json",
               ROOT / "vn_ingame/runtime/overlay.h", ROOT / "vn_ingame/runtime/story.h",
-              Path(__file__).resolve(), Path(__file__).with_name("import_vn_trilang.py").resolve()]
-    result = dict(schema="vn-v2", languages=LANGS, chapters=manifest["chapters"], checks=checks,
+              Path(__file__).resolve(), Path(__file__).with_name("import_vn_trilang.py").resolve(),
+              Path(prebattle.__file__).resolve()]
+    inputs.extend(p for p in hashes if p not in inputs)
+    result = dict(schema="vn-v2", languages=locales, chapters=manifest["chapters"], checks=checks,
                   inputs={p.relative_to(ROOT).as_posix(): hashes[p] if p in hashes else digest(p.read_bytes())
                           for p in inputs}, files=files)
-    emit(output / "vn_v2_manifest.json", encode(result))
-    actual = {p.relative_to(output).as_posix() for lang in ("common", *LANGS)
+    # Only retire known v1 copies after every replacement has been written and read back.
+    if not verify:
+        for lang in locales:
+            stale = output / lang / "vn/ui/title_logo.png"
+            if stale.exists():
+                require(stale.resolve().is_relative_to(output) and stale.read_bytes() == logo, stale)
+                stale.unlink()
+        for name in conversions:
+            stale = output / "common/vn" / name
+            if stale.exists():
+                require(stale.resolve().is_relative_to(output) and
+                        digest(stale.read_bytes()) == manifest["files"][name]["sha256"], stale)
+                stale.unlink()
+    actual = {p.relative_to(output).as_posix() for lang in ("common", *locales)
               for p in (output / lang).rglob("*") if p.is_file()}
     require(actual == files.keys() - {"review_credits_ui.png"}, "Unexpected layer files")
+    require(not any(p.is_file() for p in output.rglob("*.wav")), "Stale VN WAV output")
+    emit(output / "vn_v2_manifest.json", encode(result))
     print("Verified" if verify else "Built", output, Counter(p.split("/")[0] for p in actual), checks)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT)
+    parser.add_argument("--locales", nargs="+", choices=LANGS, default=LANGS)
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
-    build(args.output.resolve(), args.verify_only)
+    build(args.output.resolve(), args.verify_only, args.locales)

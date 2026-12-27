@@ -3,18 +3,13 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
-import math
 from pathlib import Path
 import re
-import statistics
 import struct
-import subprocess
 import sys
 
-import imageio_ffmpeg
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy.signal import resample_poly
 
 MOD = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(MOD / "source/patch"))
@@ -22,14 +17,13 @@ import story
 from asset_io import sha256_bytes as digest, sha256_file
 from base_zh_updates import _latin, build_zh_story_overrides
 from build_react_ending_subtitles import encoding_session, installed_encoding
-from trilang_legacy_arcades import WinFont, format_wins
+from trilang_legacy_arcades import (CONTENT, LANGS, NEW_LANGS, SUFFIX, BitmapText, WinFont, format_wins,
+                                    localized_art, md_advances, read_hashed_json, wrap_md)
 from filepac import FilePac
 from story_audio import loudness, read
-from latin_text import narrow_latin
 from textures import CHINESE_FACE, encoded, opening
 from ui_textures import reletter, write_sprite
 
-STAGES = (1, 3, 5, 7, 8)
 MISSING_VOICES = {"boss_e2aa50", "boss_e2aa51", "boss_s2aa081_082", "boss_s2aa150"}
 BOSS_ART = {3: 53, 8: 58, 9: 59, 22: 72, 23: 73, 35: 85}
 CHARACTER_ART = re.compile(
@@ -41,31 +35,6 @@ CHARACTER_ART = re.compile(
     r"(\d{2})(?:_?\d{2})?\.(?:png|dds|bmp)$"
 )
 
-def calibrate(job):
-    source, target = job
-    samples, rate = read(source)
-    return calibrate_samples(samples, rate, target, source)
-
-
-def calibrate_samples(samples, rate, target, source=None):
-    before = float(loudness(samples, rate))
-    peak = float(np.abs(samples).max())
-    if not peak or not math.isfinite(before):
-        if source is None:
-            raise ValueError("Missing samples in mixed Boss Rush cue")
-        return source, None, None, target
-    gain = min(10 ** ((target - before) / 20), 0.78 / peak)
-    result = subprocess.run(
-        [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-xerror", "-f", "f32le",
-         "-ar", str(rate), "-ac", str(samples.shape[1]), "-i", "pipe:0",
-         "-c:a", "libvorbis", "-q:a", "8", "-f", "ogg", "pipe:1"],
-        input=(samples * gain).astype("<f4").tobytes(), capture_output=True, check=True,
-    ).stdout
-    adjusted, adjusted_rate = read(result)
-    if adjusted_rate != rate or adjusted.shape != samples.shape or float(np.abs(adjusted).max()) > 1:
-        raise ValueError("Encoded Boss Rush audio changed length or exceeded full scale")
-    return result, before, float(loudness(adjusted, rate)), target
-
 
 def write(root, relative, data):
     target = root / relative
@@ -74,46 +43,6 @@ def write(root, relative, data):
         pending = target.with_suffix(target.suffix + ".tmp")
         pending.write_bytes(data)
         pending.replace(target)
-
-
-def build_character_art(pack, output):
-    counts = {actor: 0 for actor in BOSS_ART.values()}
-    for path in pack.entries:
-        id_match = CHARACTER_ART.fullmatch(path)
-        if not id_match or int(id_match[1]) not in BOSS_ART:
-            continue
-        actor = BOSS_ART[int(id_match[1])]
-        target = path[:id_match.start(1)] + f"{actor:02}" + path[id_match.end(1):]
-        write(output, target, pack.read(path))
-        counts[actor] += 1
-    for actor in counts:
-        assert (output / f"grp/c_sel_aa/chara/csel_c{actor:02}.png").is_file()
-        assert (output / f"grp/cut/cut_{actor:02}00.png").is_file()
-        for side in range(2):
-            assert (output / f"grp/gauge_aa/face/face{actor:02}_{side:02}.png").is_file()
-        assert (output / f"grp/win_aa/win_name/win_name{actor:02}.dds").is_file()
-    return sum(counts.values())
-
-
-def build_victory_scripts(pack, output):
-    prefix = "story/battle/jpn/"
-    shared = {path.removeprefix(prefix): pack.read(path) for path in pack.entries
-              if path.startswith(prefix) and path.endswith("_win.txt")}
-    aliases = {
-        "b_akiha": "akiha",
-        "b_aoko": "aoko",
-        "b_hermes": "hermes",
-        "b_mech_and_kohaku": "mech_and_kohaku",
-        "b_miyako": "miyako",
-        "b_warakia": "warakia",
-        "b_wlen": "wlen",
-        "g_akiha": "gakiha",
-    }
-    for actor, base in aliases.items():
-        shared[f"{actor}_win.txt"] = shared[f"{base}_win.txt"]
-    for leaf, raw in sorted(shared.items()):
-        write(output, "scripts/" + leaf, raw)
-    return len(shared)
 
 
 def decode_ps2_agi(raw, dimensions):
@@ -156,19 +85,6 @@ def akiha_portrait(donor, graphics):
     return write_sprite(template, original, portrait)
 
 
-def build_akiha_nextstage_art(donor, graphics, output):
-    prefix = "grp/nextstage_aa/"
-    write(output, prefix + "face/map_c16.dds", akiha_portrait(donor, graphics))
-
-    # The legacy install uses its jpn folder for Chinese display.
-    specs = json.loads(FIXES.read_bytes())["nameplates"]["map_cn16.dds"]
-    for lang in ("eng", "jpn"):
-        folder = prefix + f"c_name/{lang}/"
-        template = graphics.read(folder + "map_cn03.dds")
-        display = "zh" if lang == "jpn" else lang
-        write(output, folder + "map_cn16.dds", render_map16(template, display, specs[display]))
-
-
 def akiha_art(donor):
     source = donor / "SPR"
     picture = Image.new("RGBA", (640, 480))
@@ -187,31 +103,6 @@ def akiha_art(donor):
         yield target, encoded(decode_ps2_agi(assets[name], size), "PNG")
 
 
-def ps2_voice(donor, cue):
-    source = donor / "ADX" / f"{cue.upper()}.ADX"
-    return subprocess.run(
-        [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", str(source),
-         "-c:a", "libvorbis", "-q:a", "8", "-f", "ogg", "pipe:1"],
-        capture_output=True, check=True,
-    ).stdout
-
-
-def mix_collapse_voice(donor, target):
-    # AA plays the spoken line and the collapse simultaneously via two SE channels.
-    # AACC replaces the previous story sound even when the second SE has a channel argument.
-    voice, rate = read(ps2_voice(donor, "boss_e2aa08"))
-    effect, effect_rate = read(ps2_voice(donor, "boss_e2aa50"))
-    divisor = math.gcd(rate, effect_rate)
-    effect = resample_poly(effect, rate // divisor, effect_rate // divisor)
-    channels = max(voice.shape[1], effect.shape[1])
-    length = max(len(voice), len(effect))
-    mixed = np.zeros((length, channels), dtype=np.float32)
-    mixed[:len(voice)] += voice
-    # The crash should be audible under Kohaku's voice.
-    mixed[:len(effect)] += effect * 0.40
-    return calibrate_samples(mixed, rate, target)
-
-
 def apply_ps2_subtitles(name, original, translations, encoding):
     spans = []
     for page in story.scan(name, original):
@@ -224,6 +115,11 @@ def apply_ps2_subtitles(name, original, translations, encoding):
 
 
 def adapt_boss_script(name, raw):
+    if name == "shiki_boss_rash05.txt":
+        # Stock left CD 6 0 uncommented while commenting out CD 6 1, so Kohaku
+        # stayed invisible during the intro and popped in at ED. Keep her visible.
+        raw, count = re.subn(rb"(?m)^CD 6 0(?=\r?$)", b"//CD 6 0", raw, count=1)
+        require(count == 1, name)
     if name == "shiki_boss_rash08.txt":
         # AACC parses CG without drawing. XH displays the same full-screen artwork.
         raw, count = re.subn(rb"(?m)^CG iv_bossG(?=\r?$)", b"XH 9700 1", raw)
@@ -238,126 +134,8 @@ def adapt_boss_script(name, raw):
     return raw
 
 
-def build_menu(pack, output):
-    description = "游玩《Actress Again》PS2 版头目连战模式（共 8 场对战）。"
-    text = FilePac(pack / "0004.p")
-    for lang in ("jpn", "eng"):
-        path = f"information/{lang}/gamemenuinfo.ini"
-        data = text.read(path).rstrip(b"\r\n\x00") + b"\r\n"
-        line = f"ARCADE_BOSS_RUSH = {narrow_latin(description)}\r\n".encode("gbk")
-        write(output, path, data + line)
-
-
-def build(game, donor, output):
-
-    coverage = json.loads((MOD / "coverage.json").read_text(encoding="utf8"))
-    pack = MOD / coverage["pack_directory"]
-    subtitles = FilePac(pack / "0007.p")
-    sound = FilePac(game / "0005.p")
-    graphics = FilePac(pack / "0003.p")
-    art_count = build_character_art(graphics, output)
-    victory_count = build_victory_scripts(subtitles, output)
-    # The PS2's story name for G-Akiha is Tohno Akiha. Keep actor 16's portrait.
-    for language in ("jpn", "eng"):
-        prefix = f"story/st_name/{language}/st_name00_"
-        write(output, prefix + "16.dds", subtitles.read(prefix + "03.dds"))
-    build_menu(pack, output)
-    for path, data in akiha_art(donor):
-        write(output, path, data)
-    build_akiha_nextstage_art(donor, graphics, output)
-    scripts = {f"boss_rash_start{n:02}.txt" for n in range(3)}
-    scripts.update(("shiki_boss_start.txt", "shiki_boss_end.txt"))
-    scripts.update(f"shiki_boss_rash{stage:02}.txt" for stage in STAGES)
-    translations = json.loads((MOD / "source/data/story_corrections.json").read_bytes())
-    encoding = installed_encoding(game, exclude_scripts=scripts)
-    voices = set()
-    dialogue_music = set()
-    for name in sorted(scripts):
-        original = (donor / "SCR" / name.upper()).read_bytes()
-        raw = apply_ps2_subtitles(name, original, translations, encoding)
-        voices.update(cue.decode("ascii").lower() for cue in re.findall(rb"(?im)^SE[ \t]+(\w+)", original))
-        dialogue_music.update(map(int, re.findall(rb"(?m)^BP[ \t]+(\d+)", original)))
-        write(output, "scripts/" + name, adapt_boss_script(name, raw))
-
-    stage_music = set()
-    for name in ("boss_rash_table.txt", "shiki_boss_table.txt"):
-        raw = (donor / "SCR" / name.upper()).read_bytes()
-        rows = re.findall(rb"(?m)^\s*(\d+),[ \t]*(\d+),", raw)
-        assert len(rows) == 8 and tuple(int(actor) for actor, _ in rows) == (59, 58, 73, 72, 85, 82, 53, 16)
-        stage_music.update(int(stage) for _, stage in rows)
-        # AACC registers Hermes as 32. Its geometry is shared with AA's boss 82.
-        raw, changed = re.subn(rb"(?m)^82,", b"32,", raw)
-        assert changed == 1
-        write(output, "scripts/" + name, raw)
-
-    actors = FilePac(game / "0002.p")
-    for source, target in (
-        ("b_hermes_9_c.txt", "hermes_0_c.txt"),
-        ("b_hermes.cpf", "hermes.cpf"),
-        ("b_hermes.wmt", "hermes.wmt"),
-    ):
-        write(output, "data/" + target, actors.read("data/" + source))
-
-    music = FilePac(game / "0001.p")
-    bgm_config = (MOD / "extra/bgm/bgm.txt").read_bytes()
-    tracks = {
-        int(slot): file.decode("ascii").lower() for slot, file in re.findall(
-            rb"(?m)^\[BGM_(\d+)\][\r\n]+File[ \t]*=[ \t]*([\w-]+)", bgm_config)
-    }
-    missing = set()
-    native_voices = {}
-    for cue in sorted(voices):
-        key = f"se/story_se/{cue}.ogg"
-        if key in sound.entries:
-            native_voices[key] = sound.read(key)
-        else:
-            missing.add(cue)
-    assert missing == MISSING_VOICES, missing
-
-    def median(values):
-        levels = [loudness(*read(raw)) for raw in values]
-        return statistics.median(value for value in levels if math.isfinite(value) and value >= -45)
-
-    voice_target = median(native_voices.values())
-    jobs = {}
-
-    def add(key, raw, target):
-        jobs[key] = raw, target
-
-    for key, raw in native_voices.items():
-        if key != "se/story_se/boss_e2aa08.ogg":
-            add(key, raw, voice_target)
-    for cue in sorted(missing):
-        if cue != "boss_e2aa50":
-            add(f"se/story_se/{cue}.ogg", ps2_voice(donor, cue), voice_target)
-    targets = {"voice": voice_target}
-    for group, slots in (("dialogue_bgm", dialogue_music), ("battle_bgm", stage_music)):
-        bank = {f"bgm/{tracks[slot]}.ogg": music.read(f"bgm/{tracks[slot]}.ogg") for slot in slots}
-        targets[group] = median(bank.values())
-        for key, raw in bank.items():
-            add(key, raw, targets[group])
-
-    measurements = {}
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for key, (data, old, actual, target) in zip(jobs, pool.map(calibrate, jobs.values())):
-            write(output, key, data)
-            measurements[key] = {"source": old, "installed": actual, "target": target}
-    key = "se/story_se/boss_e2aa08.ogg"
-    data, old, actual, target = mix_collapse_voice(donor, voice_target)
-    write(output, key, data)
-    measurements[key] = {"source": old, "installed": actual, "target": target}
-    report = {"targets_lufs": targets, "audio": measurements,
-              "voices_from_ps2": sorted(missing | {"boss_e2aa08"})}
-    write(output, "audio-audit.json", (json.dumps(report, indent=2) + "\n").encode())
-    print(f"{len(scripts)} scripts, 2 routes, {len(voices)} voices, "
-          f"{len(stage_music | dialogue_music)} BGM slots, {art_count} character textures, "
-          f"{victory_count} victory scripts. Targets {targets}")
-
-
-
 FIXES = MOD / "source/data/boss_rush_fixes.json"
 SUBTITLES = MOD / "source/data/boss_rush_subtitles.json"
-LANGS = ("jpn", "eng", "zh")
 MAP_DIR = "grp/nextstage_aa/c_name/"
 STORY_PLATE = "story/st_name/st_name00_16.dds"
 JAPANESE = re.compile(r"[\u3041-\u309f\u30a1-\u30fa\u30fc-\u30ff\u3400-\u9fff\uf900-\ufaff\uff66-\uff9f]")
@@ -429,7 +207,7 @@ def check_legacy_wins(banks, donor):
         require([v.replace("\r\n", "") for v in bodies] == expected, name)
 
 
-def build_wins(files, origins, packs, donor, rules, font, game):
+def build_wins(files, origins, packs, donor, rules, font, game, codecs, inputs):
     zh_overrides = build_zh_story_overrides(game)
     banks = {}
     for lang, (pack, source) in packs.items():
@@ -442,6 +220,10 @@ def build_wins(files, origins, packs, donor, rules, font, game):
     check_legacy_wins(banks, donor)
     jp_controls = {name: [(p.key, p.voice.split()) for p in story.scan(name, raw)]
                    for name, raw in jp.items()}
+    for lang, codec in codecs.items():
+        values = read_hashed_json(CONTENT / lang / "base" / f"story_{SUFFIX[lang]}.json", inputs)
+        banks[lang] = {name: codec.script(name, raw, values) if jp_controls[name] else raw
+                       for name, raw in jp.items()}
     for lang, bank in banks.items():
         folder = f"{lang}/boss_rush/scripts/"
         for name, original in bank.items():
@@ -452,9 +234,9 @@ def build_wins(files, origins, packs, donor, rules, font, game):
                 raw = repair_ciel(original, jp[name], rules)
             elif lang == "eng" and name == "riesex_win.txt":
                 raw = repair_riesex(bank, jp, rules)
-            if lang != "eng":
+            if lang in ("jpn", "zh"):
                 raw = format_wins(name, raw, lang)
-            pages = list(story.scan(name, raw))
+            pages = list(codecs[lang].scan(name, raw) if lang in codecs else story.scan(name, raw))
             signature = [(p.key, p.voice.split()) for p in pages]
             require(signature == jp_controls[name], lang + "/" + name)
             if lang == "eng":
@@ -463,8 +245,9 @@ def build_wins(files, origins, packs, donor, rules, font, game):
                     font.check_stock_bytes(page.key, raw[page.begin:page.end])
             target = folder + name
             files[target] = raw
-            origins[target] = dict(source=f"story/battle/{packs[lang][1]}/{name}",
-                                   source_sha256=digest(original), status=rules.get(name, {}).get("status", "active"),
+            slot = "jpn" if lang in codecs else packs[lang][1]
+            origins[target] = dict(source=f"story/battle/{slot}/{name}",
+                                   source_sha256=digest(jp[name] if lang in codecs else original), status=rules.get(name, {}).get("status", "active"),
                                    rows=dict(signature))
         for alias, base in rules["aliases"].items():
             target, ref = folder + alias + "_win.txt", folder + base + "_win.txt"
@@ -473,7 +256,7 @@ def build_wins(files, origins, packs, donor, rules, font, game):
             origins[target] = dict(fileId=ref, status=origins[ref]["status"])
 
 
-def restore_speech(name, raw, lang, subtitles):
+def restore_speech(name, raw, lang, subtitles, advances):
     spans = []
     for page in story.scan(name, raw):
         row = subtitles.get(page.key)
@@ -482,7 +265,7 @@ def restore_speech(name, raw, lang, subtitles):
         require(page.voice == row["voice"], f"Voice mismatch: {page.key}")
         text = row[lang]
         if lang == "eng":
-            text = story.to_fullwidth_dialogue(text)
+            text = story.to_fullwidth_dialogue(wrap_md(text, advances))
         lines = text.split("\n")
         require(1 <= len(lines) <= 3 and all(line.strip() for line in lines)
                 and not re.search(r"[\\\x00-\x09\x0b-\x1f\x7f]", text), page.key)
@@ -500,9 +283,18 @@ def restore_speech(name, raw, lang, subtitles):
     return story.replace_spans(raw, spans)
 
 
-def build_stories(files, origins, stock, game, donor, spec):
+def build_stories(files, origins, stock, game, donor, spec, font, codecs, inputs):
     scripts = spec["story_units"]
+    banks = {lang: read_hashed_json(CONTENT / lang / "boss_rush" / f"boss_rush_{SUFFIX[lang]}.json", inputs)
+             for lang in codecs}
+    expected = {f"{name}:MD:{i}" for name, count in scripts.items() for i in range(1, count + 1)}
+    require(all(bank.keys() == expected for bank in banks.values()), "Boss Rush dictionary coverage")
     subtitles = json.loads(SUBTITLES.read_bytes())
+    advances = md_advances(font)
+    # These restorations retain the Steam FA56 apostrophe, unlike the
+    # legacy arcade scripts' curved quote. Only listed speech is reflowed.
+    advances["'"] = font.advance[0x6f47] * .85
+    advances["…"] = font.width("…") * .85
     restored = set()
     translations = json.loads((MOD / "source/data/story_corrections.json").read_bytes())
     encoding = installed_encoding(game, exclude_scripts=scripts)
@@ -520,11 +312,14 @@ def build_stories(files, origins, stock, game, donor, spec):
         zh = apply_ps2_subtitles(name, jp, translations, encoding)
         adapted_jp = adapt_boss_script(name, jp)
         skeleton = controls(name, adapted_jp)
-        for lang, source in zip(LANGS, (jp, eng, zh)):
-            raw = adapted_jp if lang == "jpn" else adapt_boss_script(name, source)
+        originals = dict(jpn=jp, eng=eng, zh=zh, kor=jp, rus=eng)
+        for lang, source in originals.items():
+            raw = adapted_jp if lang in ("jpn", "kor") else adapt_boss_script(name, source)
+            if lang in codecs:
+                raw = codecs[lang].script(name, raw, banks[lang], max_rows=3)
             if lang in ("jpn", "eng"):
-                raw = restore_speech(name, raw, lang, subtitles)
-            pages = list(story.scan(name, raw))
+                raw = restore_speech(name, raw, lang, subtitles, advances)
+            pages = list(codecs[lang].scan(name, raw) if lang in codecs else story.scan(name, raw))
             require(len(pages) == scripts[name] and controls(name, raw, pages) == skeleton, lang + "/" + name)
             for p in pages:
                 if lang != "zh" and p.key in subtitles and lang in subtitles[p.key]:
@@ -541,7 +336,7 @@ def build_stories(files, origins, stock, game, donor, spec):
                 require(controls(name, raw) == skeleton, name)
             target = f"{lang}/boss_rush/scripts/{name}"
             files[target] = raw
-            origins[target] = dict(source_sha256=digest(eng if lang == "eng" else jp),
+            origins[target] = dict(source_sha256=digest(eng if lang in ("eng", "rus") else jp),
                                    pages={p.key: p.voice for p in pages})
     require(restored == {(key, lang) for key, row in subtitles.items() for lang in row if lang != "voice"}
             and {key for key, _ in restored} == subtitles.keys(), "Unmatched Boss Rush subtitles")
@@ -566,7 +361,18 @@ def render_map16(template, lang, labels):
     return write_sprite(template, original, label)
 
 
-def build_plates(files, origins, stories, graphics, spec):
+def build_plates(files, origins, stories, graphics, spec, inputs):
+    for row, data in localized_art(inputs, {"boss_rush": 8}):
+        target = row["rel_path"]
+        lang, mode, local = target.split("/", 2)
+        require(mode == "boss_rush" and local in {STORY_PLATE, *(MAP_DIR + f"map_cn{cid}.dds"
+                for cid in (16, *BOSS_ART.values()))}, target)
+        if local == MAP_DIR + "map_cn16.dds":
+            require(row["labels"] == spec["map_cn16.dds"][lang], target)
+        require(target not in files and opening(data).getbbox(), target)
+        files[target] = data
+        origins[target] = dict(source="i18n_5lang_art/apm_vs_eboss_legacy/" + target,
+                               source_sha256=row["sha256"])
     donors = {}
     for lang, (subtitles, source) in stories.items():
         prefix = f"{lang}/boss_rush/"
@@ -585,7 +391,7 @@ def build_plates(files, origins, stories, graphics, spec):
 
 
 def review_sheet(files):
-    sheet = Image.new("RGB", (1750, 780), "#172133")
+    sheet = Image.new("RGB", (165 + 526*len(LANGS), 780), "#172133")
     draw = ImageDraw.Draw(sheet)
     font = ImageFont.truetype(str(CHINESE_FACE.with_name("arialbd.ttf")), 21)
     paths = [MAP_DIR + f"map_cn{n}.dds" for n in (16, *BOSS_ART.values())] + [STORY_PLATE]
@@ -665,11 +471,17 @@ def v2_assets(game, donor):
     art = FilePac(game / "0003.p")
     graphics = {"jpn": art, "eng": art, "zh": FilePac(localized / "0003.p")}
     files, origins = {}, {}
-    research = build_stories(files, origins, stock, game, donor, spec)
-    build_wins(files, origins, stories, donor, spec["wins"], WinFont(game), game)
+    font = WinFont(game)
+    hashes = {}
+    codecs = {lang: BitmapText(lang, hashes) for lang in NEW_LANGS}
+    research = build_stories(files, origins, stock, game, donor, spec, font, codecs, hashes)
+    build_wins(files, origins, stories, donor, spec["wins"], font, game, codecs, hashes)
     build_common(files, origins, game, donor, art)
-    build_plates(files, origins, stories, graphics, spec["nameplates"])
+    build_plates(files, origins, stories, graphics, spec["nameplates"], hashes)
     calibrated_audio(files, spec["audio"])
+    item = read_hashed_json(CONTENT / "common/base/trilang_menu_spec.json", hashes)["items"]["ARCADE_BOSS_RUSH"]
+    require(spec["menu"] == {"action": item["action"], **{lang: dict(label=item["labels"][lang],
+            hint=item["hints"][lang]) for lang in LANGS}}, "Boss Rush menu mismatch")
     files["boss_rush_menu.json"] = as_json(spec["menu"])
     files["review_nameplates.png"] = review_sheet(files)
     inputs = {"fixes": FIXES, "subtitles": SUBTITLES,
@@ -680,10 +492,11 @@ def v2_assets(game, donor):
             inputs[label + "/" + pack] = directory / pack
     for path in ("IV_BOSSG00.AGI", "IV_BOSSG01.AGI", "VSCHARA16.ARX", "FACECHARA16.ARX"):
         inputs["ps2/SPR/" + path] = donor / "SPR" / path
-    hashes = {key: sha256_file(path) for key, path in inputs.items()}
+    hashes.update({key: sha256_file(path) for key, path in inputs.items()})
     for name, expected in spec["stock_sha256"].items():
         require(hashes["steam/" + name] == expected, f"Steam source mismatch: {name}")
     manifest = dict(schema=2, mode="boss_rush", edition=3, research=research, inputs=hashes,
+                    bitmap_text={lang: dict(max_width=codec.max_width, pages=codec.rows) for lang, codec in codecs.items()},
                     sources=spec["nameplates"]["sources"],
                     files={key: dict(sha256=digest(data), size=len(data), **origins.get(key, {}))
                            for key, data in files.items()})
@@ -708,11 +521,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path, required=True)
     parser.add_argument("--donor", type=Path, required=True)
-    outputs = parser.add_mutually_exclusive_group()
-    outputs.add_argument("--output", type=Path, default=MOD / "extra/boss_rush")
-    outputs.add_argument("--v2-output", type=Path, help="Stage isolated multilingual Boss Rush assets")
+    parser.add_argument("--v2-output", type=Path, default=MOD / ".build/work/boss_rush",
+                        help="Stage isolated multilingual Boss Rush assets")
     args = parser.parse_args()
-    if args.v2_output:
-        build_v2(args.game, args.donor, args.v2_output)
-    else:
-        build(args.game, args.donor, args.output)
+    build_v2(args.game, args.donor, args.v2_output)

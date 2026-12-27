@@ -11,11 +11,12 @@ from PIL import Image, ImageDraw, ImageFont
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "source/patch"))
+from asset_io import default_game_dir
 from filepac import FilePac
 from textures import opening
 from ui_textures import write_sprite
 
-GAME = Path("G:/SteamLibrary/steamapps/common/MELTY BLOOD Actress Again Current Code")
+GAME = default_game_dir()
 OUTPUT = ROOT / ".build/work/legacy_arcades_v2"
 FONTS = Path("C:/Windows/Fonts")
 STORY = "story/st_name"

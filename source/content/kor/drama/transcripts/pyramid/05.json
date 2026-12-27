@@ -1,0 +1,910 @@
+{
+  "cues": [
+    {
+      "start_ms": 2140,
+      "end_ms": 4920,
+      "speaker": "sion",
+      "kor": "이번엔 유난히 호화로워졌군요."
+    },
+    {
+      "start_ms": 5460,
+      "end_ms": 8570,
+      "speaker": "sion",
+      "kor": "영화관 같달까, 오페라풍이랄까..."
+    },
+    {
+      "start_ms": 8875,
+      "end_ms": 11430,
+      "speaker": "sion",
+      "kor": "다들 발밑을 조심하세요."
+    },
+    {
+      "start_ms": 11510,
+      "end_ms": 16130,
+      "speaker": "ries",
+      "kor": "난 원래 시온이 재구성해 준 몸이라 괜찮지만,"
+    },
+    {
+      "start_ms": 16210,
+      "end_ms": 18150,
+      "speaker": "ries",
+      "kor": "시온과 사츠키는 조심해라."
+    },
+    {
+      "start_ms": 18810,
+      "end_ms": 20510,
+      "speaker": "ries",
+      "kor": "떨어지면 농담으로 안 끝나."
+    },
+    {
+      "start_ms": 20590,
+      "end_ms": 21235,
+      "speaker": "satsuki",
+      "kor": "응..."
+    },
+    {
+      "start_ms": 21315,
+      "end_ms": 23425,
+      "speaker": "sion",
+      "kor": "리즈, 당신도 마찬가지입니다."
+    },
+    {
+      "start_ms": 23505,
+      "end_ms": 27735,
+      "speaker": "sion",
+      "kor": "재구성할 수 있다 해도\n죽음의 고통은 그대로입니다."
+    },
+    {
+      "start_ms": 27900,
+      "end_ms": 28880,
+      "speaker": "ries",
+      "kor": "그렇군..."
+    },
+    {
+      "start_ms": 28960,
+      "end_ms": 31440,
+      "speaker": "ries",
+      "kor": "맞는 말이다, 조심하지."
+    },
+    {
+      "start_ms": 31555,
+      "end_ms": 36250,
+      "speaker": "ries",
+      "kor": "그런 고통에 익숙해지면 그때야말로 인간이 아니게 되니."
+    },
+    {
+      "start_ms": 36330,
+      "end_ms": 40730,
+      "speaker": "akiha",
+      "kor": "망설임과 두려움이 있기에 인간이라는 거군요."
+    },
+    {
+      "start_ms": 41890,
+      "end_ms": 47255,
+      "speaker": "akiha",
+      "kor": "하늘을 향하는 자일수록 땅의 부자유함을 잊어선 안 되겠죠."
+    },
+    {
+      "start_ms": 47485,
+      "end_ms": 51705,
+      "speaker": "akiha",
+      "kor": "그 논리대로라면 이 건물은 대체 어떤 취급일까요?"
+    },
+    {
+      "start_ms": 52245,
+      "end_ms": 56235,
+      "speaker": "akiha",
+      "kor": "아무리 올라가도 점점 지하로 떨어지는 기분인데요."
+    },
+    {
+      "start_ms": 56315,
+      "end_ms": 60210,
+      "speaker": "ries",
+      "kor": "그래. 하늘에 닿는 탑을 계속 쌓아 올렸더니,"
+    },
+    {
+      "start_ms": 60290,
+      "end_ms": 64920,
+      "speaker": "ries",
+      "kor": "마침내 다다른 우주의 천장이 시작했던 땅이었다..."
+    },
+    {
+      "start_ms": 65035,
+      "end_ms": 67020,
+      "speaker": "ries",
+      "kor": "그런 SF 소설이 있었지."
+    },
+    {
+      "start_ms": 67125,
+      "end_ms": 67935,
+      "speaker": "sion",
+      "kor": "아니면,"
+    },
+    {
+      "start_ms": 68015,
+      "end_ms": 71670,
+      "speaker": "sion",
+      "kor": "영원히 낙하할 수 있는 뫼비우스 구조일까요."
+    },
+    {
+      "start_ms": 72015,
+      "end_ms": 76270,
+      "speaker": "sion",
+      "kor": "궤도 위성처럼 별 주위를 계속 도는 듯 보여도,"
+    },
+    {
+      "start_ms": 76350,
+      "end_ms": 79770,
+      "speaker": "sion",
+      "kor": "실상은 별의 표면을 따라 끝없이 추락하는 것처럼."
+    },
+    {
+      "start_ms": 80090,
+      "end_ms": 83030,
+      "speaker": "satsuki",
+      "kor": "뭔가 어려운 얘기 하네..."
+    },
+    {
+      "start_ms": 83415,
+      "end_ms": 84735,
+      "speaker": "satsuki",
+      "kor": "잘 모르겠지만,"
+    },
+    {
+      "start_ms": 84830,
+      "end_ms": 88335,
+      "speaker": "satsuki",
+      "kor": "어쨌든 이런 집에선 살기 싫어~!"
+    },
+    {
+      "start_ms": 89140,
+      "end_ms": 90725,
+      "speaker": "ries",
+      "kor": "동감이다."
+    },
+    {
+      "start_ms": 90805,
+      "end_ms": 93635,
+      "speaker": "ries",
+      "kor": "얼른 때려 부수고 새집을 짓고 싶군."
+    },
+    {
+      "start_ms": 93850,
+      "end_ms": 97690,
+      "speaker": "sion",
+      "kor": "그러려면 이 증축 속도를 따라잡아야 합니다."
+    },
+    {
+      "start_ms": 97830,
+      "end_ms": 101030,
+      "speaker": "sion",
+      "kor": "최전선 현장에 공사 로봇이 있을 테니,"
+    },
+    {
+      "start_ms": 101110,
+      "end_ms": 102385,
+      "speaker": "sion",
+      "kor": "따라잡아 멈춰야죠."
+    },
+    {
+      "start_ms": 102740,
+      "end_ms": 104885,
+      "speaker": "satsuki",
+      "kor": "앗, 또 문이야!"
+    },
+    {
+      "start_ms": 105365,
+      "end_ms": 110040,
+      "speaker": "ries",
+      "kor": "방음문인가... 이건 아마 내 방이겠군."
+    },
+    {
+      "start_ms": 115255,
+      "end_ms": 117065,
+      "speaker": "ries",
+      "kor": "앗... 여긴..."
+    },
+    {
+      "start_ms": 119235,
+      "end_ms": 120435,
+      "speaker": "akiha",
+      "kor": "어머, 멋지네."
+    },
+    {
+      "start_ms": 121010,
+      "end_ms": 124795,
+      "speaker": "akiha",
+      "kor": "여긴 방이라기보다 아담한 콘서트홀이네요."
+    },
+    {
+      "start_ms": 124875,
+      "end_ms": 127290,
+      "speaker": "ries",
+      "kor": "좋은데, 정말 끝내주군!"
+    },
+    {
+      "start_ms": 127370,
+      "end_ms": 131130,
+      "speaker": "satsuki",
+      "kor": "그래도 생활하기엔 너무 넓어서 허전하지 않을까?"
+    },
+    {
+      "start_ms": 131130,
+      "end_ms": 134490,
+      "speaker": "sion",
+      "kor": "넓든 좁든 리즈는 신경 쓰지 않습니다."
+    },
+    {
+      "start_ms": 134785,
+      "end_ms": 137625,
+      "speaker": "sion",
+      "kor": "조심하세요, 또 누군가 매복해 있습니다!"
+    },
+    {
+      "start_ms": 138775,
+      "end_ms": 142870,
+      "speaker": "amber",
+      "kor": "네에~! 여러분, 손 드세요~!"
+    },
+    {
+      "start_ms": 143330,
+      "end_ms": 144010,
+      "speaker": "akiha",
+      "kor": "코, 코하쿠?"
+    },
+    {
+      "start_ms": 144090,
+      "end_ms": 145135,
+      "speaker": "amber",
+      "kor": "노!"
+    },
+    {
+      "start_ms": 145215,
+      "end_ms": 151620,
+      "speaker": "amber",
+      "kor": "저는 신을 거역한 반역의 앞치마 무녀, 흑막 소녀, 닥터 앰버입니다!"
+    },
+    {
+      "start_ms": 151620,
+      "end_ms": 153040,
+      "speaker": "ries",
+      "kor": "알 게 뭐냐!"
+    },
+    {
+      "start_ms": 153120,
+      "end_ms": 156925,
+      "speaker": "ries",
+      "kor": "거기 수상한 자, 내 무대를 멋대로 쓰지 마라!"
+    },
+    {
+      "start_ms": 157005,
+      "end_ms": 161085,
+      "speaker": "amber",
+      "kor": "어머, 진짜 화내셨네. 무서워라, 스트로베리 파르페 씨."
+    },
+    {
+      "start_ms": 161120,
+      "end_ms": 164650,
+      "speaker": "ries",
+      "kor": "리즈바이페! 리즈바이페 스트린드바리다!"
+    },
+    {
+      "start_ms": 164730,
+      "end_ms": 167450,
+      "speaker": "ries",
+      "kor": "정정해라! 그렇게 맛있어 보이는 이름이었으면"
+    },
+    {
+      "start_ms": 167450,
+      "end_ms": 169250,
+      "speaker": "ries",
+      "kor": "지금까지 고생하지도 않았어!"
+    },
+    {
+      "start_ms": 169250,
+      "end_ms": 171980,
+      "speaker": "akiha",
+      "kor": "거기, 말려들면 안 됩니다!"
+    },
+    {
+      "start_ms": 172060,
+      "end_ms": 173420,
+      "speaker": "akiha",
+      "kor": "코하쿠, 뭐 하는 거야!"
+    },
+    {
+      "start_ms": 173725,
+      "end_ms": 176470,
+      "speaker": "amber",
+      "kor": "어, 사실은...이 아니라!"
+    },
+    {
+      "start_ms": 176550,
+      "end_ms": 179235,
+      "speaker": "amber",
+      "kor": "닥터라고 불러 주세요, 아키하 님."
+    },
+    {
+      "start_ms": 179315,
+      "end_ms": 183245,
+      "speaker": "ries",
+      "kor": "됐으니 본론을 말해라. 그리고 무대에서 내려와."
+    },
+    {
+      "start_ms": 183325,
+      "end_ms": 186040,
+      "speaker": "amber",
+      "kor": "어머나, 성격도 급하시긴~."
+    },
+    {
+      "start_ms": 186120,
+      "end_ms": 188290,
+      "speaker": "amber",
+      "kor": "평소엔 쿨하신 리즈 씨지만,"
+    },
+    {
+      "start_ms": 188370,
+      "end_ms": 191555,
+      "speaker": "amber",
+      "kor": "유독 음악에 관해선 진지하시네요."
+    },
+    {
+      "start_ms": 191635,
+      "end_ms": 195610,
+      "speaker": "ries",
+      "kor": "아니, 그저 전례 없는 사악함을\n느끼고 있을 뿐이다."
+    },
+    {
+      "start_ms": 195945,
+      "end_ms": 198925,
+      "speaker": "ries",
+      "kor": "됐으니 내려와라, 끝장내 주마."
+    },
+    {
+      "start_ms": 199005,
+      "end_ms": 201290,
+      "speaker": "ries",
+      "kor": "어차피 자네도 무슨 승부를 걸 셈이지?"
+    },
+    {
+      "start_ms": 201475,
+      "end_ms": 204860,
+      "speaker": "amber",
+      "kor": "어머, 눈치가 빠르셔서 편하네요!"
+    },
+    {
+      "start_ms": 204940,
+      "end_ms": 206850,
+      "speaker": "amber",
+      "kor": "자, 이번 스테이지의 주제는..."
+    },
+    {
+      "start_ms": 206850,
+      "end_ms": 209970,
+      "speaker": "amber",
+      "kor": "하이퍼 언리얼 마작입니다~!"
+    },
+    {
+      "start_ms": 213620,
+      "end_ms": 216695,
+      "speaker": "akiha",
+      "kor": "마작...이라고요?"
+    },
+    {
+      "start_ms": 217050,
+      "end_ms": 219305,
+      "speaker": "ries",
+      "kor": "현수막까지 걸어 놓고..."
+    },
+    {
+      "start_ms": 219385,
+      "end_ms": 223450,
+      "speaker": "ries",
+      "kor": "모처럼의 개관 기념 무대를 이딴 알 수 없는 짓에..."
+    },
+    {
+      "start_ms": 224420,
+      "end_ms": 227425,
+      "speaker": "amber",
+      "kor": "리허설도 듬뿍 해 두었답니다~!"
+    },
+    {
+      "start_ms": 227425,
+      "end_ms": 228925,
+      "speaker": "ries",
+      "kor": "이놈~!"
+    },
+    {
+      "start_ms": 229005,
+      "end_ms": 233100,
+      "speaker": "ries",
+      "kor": "자체 신기록 16톤 펀치를 먹여 줄 테니 덤벼라!"
+    },
+    {
+      "start_ms": 233260,
+      "end_ms": 234640,
+      "speaker": "sion",
+      "kor": "안 됩니다, 리즈!"
+    },
+    {
+      "start_ms": 234720,
+      "end_ms": 237945,
+      "speaker": "sion",
+      "kor": "닥터에게 약점을 보이면 끝까지 물고 늘어집니다."
+    },
+    {
+      "start_ms": 238105,
+      "end_ms": 239970,
+      "speaker": "sion",
+      "kor": "일단 진정하세요."
+    },
+    {
+      "start_ms": 240050,
+      "end_ms": 243960,
+      "speaker": "sion",
+      "kor": "이대로 가면 결국 로아와\n똑같은 취급을 받게 됩니다."
+    },
+    {
+      "start_ms": 244325,
+      "end_ms": 246255,
+      "speaker": "ries",
+      "kor": "그건 싫군..."
+    },
+    {
+      "start_ms": 250270,
+      "end_ms": 252150,
+      "speaker": "ries",
+      "kor": "자네에게 이기면 지나갈 수 있나?"
+    },
+    {
+      "start_ms": 252230,
+      "end_ms": 254170,
+      "speaker": "amber",
+      "kor": "네에, 물론이죠!"
+    },
+    {
+      "start_ms": 254250,
+      "end_ms": 260940,
+      "speaker": "amber",
+      "kor": "아, 그나저나 여러분 중 마작 칠 줄 아는 분은... 아키하 님은 알고 있으니,"
+    },
+    {
+      "start_ms": 261020,
+      "end_ms": 262500,
+      "speaker": "amber",
+      "kor": "다른 세 분 중에서요."
+    },
+    {
+      "start_ms": 262580,
+      "end_ms": 264880,
+      "speaker": "satsuki",
+      "kor": "전 몰라요."
+    },
+    {
+      "start_ms": 264965,
+      "end_ms": 267495,
+      "speaker": "ries",
+      "kor": "나도 한자는 좀 약해서..."
+    },
+    {
+      "start_ms": 267575,
+      "end_ms": 269205,
+      "speaker": "sion",
+      "kor": "기본 룰 정도라면요."
+    },
+    {
+      "start_ms": 269285,
+      "end_ms": 272055,
+      "speaker": "amber",
+      "kor": "어머나, 곤란하게 됐네요~."
+    },
+    {
+      "start_ms": 272290,
+      "end_ms": 274715,
+      "speaker": "amber",
+      "kor": "이래선 멤버가 다 안 모이니,"
+    },
+    {
+      "start_ms": 274795,
+      "end_ms": 277040,
+      "speaker": "amber",
+      "kor": "유감스럽지만 여기선 그만,"
+    },
+    {
+      "start_ms": 277120,
+      "end_ms": 279090,
+      "speaker": "amber",
+      "kor": "여러분 부전패로 하지요!"
+    },
+    {
+      "start_ms": 279090,
+      "end_ms": 281450,
+      "speaker": "akiha",
+      "kor": "무슨 편한 소리만 하고 있어!"
+    },
+    {
+      "start_ms": 281530,
+      "end_ms": 284155,
+      "speaker": "akiha",
+      "kor": "순순히 안 비키면 나중에 혼날 줄 알아!"
+    },
+    {
+      "start_ms": 284235,
+      "end_ms": 287800,
+      "speaker": "amber",
+      "kor": "우으, 사생활로 협박하는 건 반칙이에요!"
+    },
+    {
+      "start_ms": 288215,
+      "end_ms": 289595,
+      "speaker": "amber",
+      "kor": "공포와 슬픔 때문에"
+    },
+    {
+      "start_ms": 289925,
+      "end_ms": 293650,
+      "speaker": "amber",
+      "kor": "이 폭파 스위치가\n뜻하지 않게 켜져 버릴지도 몰라요!"
+    },
+    {
+      "start_ms": 293675,
+      "end_ms": 295190,
+      "speaker": "akiha",
+      "kor": "누가 누구를 협박하는 거야!"
+    },
+    {
+      "start_ms": 295295,
+      "end_ms": 297455,
+      "speaker": "satsuki",
+      "kor": "둘 다 협박하고 있잖아..."
+    },
+    {
+      "start_ms": 298450,
+      "end_ms": 301945,
+      "speaker": "ries",
+      "kor": "사이가 좋은 건지 나쁜 건지 알 수 없는 둘이군."
+    },
+    {
+      "start_ms": 302025,
+      "end_ms": 304535,
+      "speaker": "akiha",
+      "kor": "에이, 끝이 안 나겠네요!"
+    },
+    {
+      "start_ms": 304670,
+      "end_ms": 309850,
+      "speaker": "akiha",
+      "kor": "좋아요. 저, 유미즈카 씨, 시온\n셋이 상대해 드리죠."
+    },
+    {
+      "start_ms": 310150,
+      "end_ms": 311905,
+      "speaker": "akiha",
+      "kor": "괜찮죠, 두 사람?"
+    },
+    {
+      "start_ms": 311985,
+      "end_ms": 313810,
+      "speaker": "satsuki",
+      "kor": "아, 네! 힘낼게요!"
+    },
+    {
+      "start_ms": 313890,
+      "end_ms": 317360,
+      "speaker": "sion",
+      "kor": "당연한 선택이군요. 닥터는 OK인가요?"
+    },
+    {
+      "start_ms": 317440,
+      "end_ms": 319050,
+      "speaker": "amber",
+      "kor": "네에, 좋습니다~!"
+    },
+    {
+      "start_ms": 319175,
+      "end_ms": 320325,
+      "speaker": "akiha",
+      "kor": "단,"
+    },
+    {
+      "start_ms": 320405,
+      "end_ms": 322280,
+      "speaker": "amber",
+      "kor": "어, 뭔가요?"
+    },
+    {
+      "start_ms": 322360,
+      "end_ms": 325690,
+      "speaker": "akiha",
+      "kor": "우리 쪽 지불은 평소처럼 점수봉으로 하겠지만,"
+    },
+    {
+      "start_ms": 325800,
+      "end_ms": 330700,
+      "speaker": "akiha",
+      "kor": "당신 쪽 지불은 전부 피로 즉납하는 건 어떨까요?"
+    },
+    {
+      "start_ms": 330780,
+      "end_ms": 331915,
+      "speaker": "amber",
+      "kor": "그, 그, 그, 그,"
+    },
+    {
+      "start_ms": 331995,
+      "end_ms": 335715,
+      "speaker": "amber",
+      "kor": "그 룰로 그쪽 업계 분 세 명과 마주 앉으라고요?!"
+    },
+    {
+      "start_ms": 335795,
+      "end_ms": 338100,
+      "speaker": "satsuki",
+      "kor": "앗, 그렇다면 열심히 할게요~!"
+    },
+    {
+      "start_ms": 338180,
+      "end_ms": 339720,
+      "speaker": "sion",
+      "kor": "의욕이 솟아오르네요."
+    },
+    {
+      "start_ms": 339800,
+      "end_ms": 341240,
+      "speaker": "amber",
+      "kor": "저기, 참고로"
+    },
+    {
+      "start_ms": 341385,
+      "end_ms": 342680,
+      "speaker": "amber",
+      "kor": "환율은...?"
+    },
+    {
+      "start_ms": 342760,
+      "end_ms": 345750,
+      "speaker": "akiha",
+      "kor": "점수봉 대신이니까요."
+    },
+    {
+      "start_ms": 345840,
+      "end_ms": 348715,
+      "speaker": "akiha",
+      "kor": "당연히 1점에 1mL죠."
+    },
+    {
+      "start_ms": 348795,
+      "end_ms": 351580,
+      "speaker": "amber",
+      "kor": "피, 피로 1점당 1mL 내기라고요?!"
+    },
+    {
+      "start_ms": 351660,
+      "end_ms": 357560,
+      "speaker": "amber",
+      "kor": "그, 그런 법이, 3900점만 쏘여도 완전 즉사잖아요!"
+    },
+    {
+      "start_ms": 357640,
+      "end_ms": 361865,
+      "speaker": "amber",
+      "kor": "삼천구백 점에 구천행,\n그런 끔찍한 삼구사는 싫어요~!"
+    },
+    {
+      "start_ms": 361945,
+      "end_ms": 365805,
+      "speaker": "satsuki",
+      "kor": "저기, 최대한 천~천히 마실 테니까..."
+    },
+    {
+      "start_ms": 365885,
+      "end_ms": 367650,
+      "speaker": "amber",
+      "kor": "그게 더 싫어요~!"
+    },
+    {
+      "start_ms": 367765,
+      "end_ms": 370170,
+      "speaker": "akiha",
+      "kor": "먼저 꺼내 놓고 무슨 소리죠?"
+    },
+    {
+      "start_ms": 370600,
+      "end_ms": 373705,
+      "speaker": "akiha",
+      "kor": "그 외엔 보통 룰로 응하겠다고 했으니,"
+    },
+    {
+      "start_ms": 373785,
+      "end_ms": 375705,
+      "speaker": "akiha",
+      "kor": "당신 쪽이 유리하지 않나요?"
+    },
+    {
+      "start_ms": 375785,
+      "end_ms": 377065,
+      "speaker": "amber",
+      "kor": "으음..."
+    },
+    {
+      "start_ms": 377145,
+      "end_ms": 378760,
+      "speaker": "amber",
+      "kor": "알겠습니다."
+    },
+    {
+      "start_ms": 378840,
+      "end_ms": 381570,
+      "speaker": "amber",
+      "kor": "아키하 님의 악귀 같은 얼굴을 봐서,"
+    },
+    {
+      "start_ms": 381650,
+      "end_ms": 383940,
+      "speaker": "amber",
+      "kor": "여러분께 아~주 유리한 제안을 드리죠!"
+    },
+    {
+      "start_ms": 383985,
+      "end_ms": 385655,
+      "speaker": "akiha",
+      "kor": "누구 얼굴이 악귀 같다는 거야?!"
+    },
+    {
+      "start_ms": 385520,
+      "end_ms": 388850,
+      "speaker": "amber",
+      "kor": "꺄악! 딱 주문한 대로의 리액션이에요~!"
+    },
+    {
+      "start_ms": 388930,
+      "end_ms": 391960,
+      "speaker": "sion",
+      "kor": "아키하, 일단 닥터 이야기를 들어 보죠."
+    },
+    {
+      "start_ms": 392445,
+      "end_ms": 393635,
+      "speaker": "amber",
+      "kor": "앗, 큰일 났다!"
+    },
+    {
+      "start_ms": 394070,
+      "end_ms": 395800,
+      "speaker": "satsuki",
+      "kor": "무슨 종소리지?"
+    },
+    {
+      "start_ms": 395880,
+      "end_ms": 401300,
+      "speaker": "amber",
+      "kor": "과학의 서번트, 닥터 앰버는 3분밖에 현계할 수 없답니다!"
+    },
+    {
+      "start_ms": 401385,
+      "end_ms": 403275,
+      "speaker": "satsuki",
+      "kor": "왠지 불편한 분이네요..."
+    },
+    {
+      "start_ms": 403490,
+      "end_ms": 405155,
+      "speaker": "amber",
+      "kor": "무대 아래에 숨겨 둔"
+    },
+    {
+      "start_ms": 405390,
+      "end_ms": 407630,
+      "speaker": "amber",
+      "kor": "C4 폭탄이 작렬할 때,"
+    },
+    {
+      "start_ms": 407710,
+      "end_ms": 411895,
+      "speaker": "amber",
+      "kor": "닥터 앰버는 꿈의 케미컬 별로 귀환합니다!"
+    },
+    {
+      "start_ms": 412295,
+      "end_ms": 412645,
+      "speaker": "amber",
+      "kor": "딸깍!"
+    },
+    {
+      "start_ms": 412555,
+      "end_ms": 414070,
+      "speaker": "akiha",
+      "kor": "다들 저 애를 붙잡아요!"
+    },
+    {
+      "start_ms": 414150,
+      "end_ms": 415450,
+      "speaker": "akiha",
+      "kor": "데스 스위치를 쥐고 있으니까,"
+    },
+    {
+      "start_ms": 415615,
+      "end_ms": 416895,
+      "speaker": "akiha",
+      "kor": "절대 손을 펴지\n못하게 해요!"
+    },
+    {
+      "start_ms": 417050,
+      "end_ms": 417460,
+      "speaker": "ries",
+      "kor": "이야압!"
+    },
+    {
+      "start_ms": 417125,
+      "end_ms": 418230,
+      "speaker": "amber",
+      "kor": "어?! 윽..."
+    },
+    {
+      "start_ms": 418310,
+      "end_ms": 422920,
+      "speaker": "amber",
+      "kor": "아, 아파요! 안 돼요, 후드는 벗기지 마세요!"
+    },
+    {
+      "start_ms": 423000,
+      "end_ms": 427130,
+      "speaker": "amber",
+      "kor": "제, 제 정체가 들통나고 말아요~!"
+    },
+    {
+      "start_ms": 427995,
+      "end_ms": 431320,
+      "speaker": "satsuki",
+      "kor": "아, 역시 그런 설정은 신경 쓰시는군요..."
+    },
+    {
+      "start_ms": 434330,
+      "end_ms": 436045,
+      "speaker": "akiha",
+      "kor": "참 나..."
+    },
+    {
+      "start_ms": 436615,
+      "end_ms": 439095,
+      "speaker": "akiha",
+      "kor": "입구에서 얌전히 돌아갔으면 좋았을 텐데,"
+    },
+    {
+      "start_ms": 439330,
+      "end_ms": 440695,
+      "speaker": "akiha",
+      "kor": "너란 애는 정말..."
+    },
+    {
+      "start_ms": 440775,
+      "end_ms": 442300,
+      "speaker": "kohaku",
+      "kor": "네? 저는"
+    },
+    {
+      "start_ms": 442380,
+      "end_ms": 445890,
+      "speaker": "kohaku",
+      "kor": "사랑과 정의의 케미컬 성인,\n닥터 앰버가 아니랍니다?"
+    },
+    {
+      "start_ms": 446410,
+      "end_ms": 447130,
+      "speaker": "kohaku",
+      "kor": "지금은 아니에요!"
+    },
+    {
+      "start_ms": 447130,
+      "end_ms": 450840,
+      "speaker": "akiha",
+      "kor": "됐으니까 얼른 일어나서 척척 걸어가!"
+    },
+    {
+      "start_ms": 450970,
+      "end_ms": 452020,
+      "speaker": "kohaku",
+      "kor": "네에~!"
+    }
+  ]
+}

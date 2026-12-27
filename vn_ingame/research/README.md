@@ -2,6 +2,13 @@
 
 本次分析基于本机光盘镜像。清单记录资源名、封包偏移、字节数、章节标识和控制指令参数。脚本在内存中读取，清单不含对白正文或可直接播放的原版素材。当前 MBAACC 的 DLL、剧情和存档未改动。
 
+本目录保留的脚本与数据文件如下：
+- `mb2002_catalog.py`：读取无印封包与可执行文件并生成资源与分支清点。
+- `unpack_mb2002.py`：按原生索引与分段规则将 `data00.p`–`data03.p` 解包至 `.build/mb2002-decoded`。
+- `mb2002_catalog.json`：实测源信息、封包目录、章节表、战斗参数及 BGM/SE 事件清点。
+- `mb2002_presentation.json`：原版画面演出与界面坐标参数记录。
+- `UI_TEXT.md`：[剧情界面与资源调用](UI_TEXT.md) 详细说明。
+
 ## 封包清点
 
 | 源文件 | 条目 | 已确认分类 |
@@ -15,10 +22,10 @@
 
 ## 原始包体解包输出
 
-完整输出在 `MBAACC_CN/.build/mb2002-decoded`，按 `data00` 到 `data03` 分开。各包的 `index.json` 记录原条目序号、偏移、长度、解包后 SHA-256、结构状态和输出文件。顶层 `manifest.json` 记录源封包与本机 ZIP 对照；`routes.json` 提供 59 章的流程目标、事件和战斗编号。用以下命令可复现输出。
+完整输出在 `.build/mb2002-decoded`，按 `data00` 到 `data03` 分开。各包的 `index.json` 记录原条目序号、偏移、长度、解包后 SHA-256、结构状态和输出文件。顶层 `manifest.json` 记录源封包与本机 ZIP 对照；`routes.json` 提供 59 章的流程目标、事件和战斗编号。在仓库根目录运行以下命令可复现输出：
 
 ```powershell
-python MBAACC_CN/vn_ingame/research/unpack_mb2002.py --zip 'G:\Downloads\meltyblood.zip' --out 'MBAACC_CN\.build\mb2002-decoded'
+python -B vn_ingame/research/unpack_mb2002.py --zip "<PATH_TO_MB2002_ZIP>" --out ".build/mb2002-decoded"
 ```
 
 外层头是两个小端 DWORD，分别为内容标志和异或后的条目数。每条索引占 `0x44` 字节。前 `0x3B` 字节是按条目序号及字符位置解码的 CP932 名称，随后一个字节在这四包中均为 0。`0x3C` 是原包偏移，`0x40` 是异或后的字节数。只有 `data00.p` 的标志为 1，其他三个包对每项开头最多 `0x2173` 字节做第二层解码。
@@ -27,15 +34,13 @@ python MBAACC_CN/vn_ingame/research/unpack_mb2002.py --zip 'G:\Downloads\meltybl
 - 22 个内层容器按 MB.EXE 的 RVA `0x2ED30` 拆出 `header.bin`、`motion.bin` 和存在的图形段。两个图形分段的索引由 RVA `0x2F0C0` 验证。每个容器的 `sections.json` 记录偏移、字节数、图形表及动作候选偏移。75 个已解码分段的开头用原程序的 RVA `0x24D40` 独立复核。段尾的 `0x4000` 字节原样写到 `unknown_tail.bin`，用途待确认。
 - 两个 FNT 已核对字形尺寸、打包方式及索引范围。CPF 的 100 组、每组 43 步和每步 44 字节按原程序读址拆开，导出时长、随机时长幅度、标志和原字段。完整 CT、角色选择表和常规 WMT 已核对记录边界。20 个 CPF、4 个短版 CT／CT2、少 10 字节的 `HISKOH.WMT` 标为 `partial`。
 
-`parsed` 表示该条目的格式及上述边界已通过检查。DAT 动作指令语义、图元像素重组、内层尾块用途及标为 `partial` 的字段可从分段文件继续研究。解包输出用于独立模拟，游戏启动器仍指向原来的播放包。
+`parsed` 表示该条目的格式及上述边界已通过检查。DAT 动作指令语义、图元像素重组、内层尾块用途及标为 `partial` 的字段可从分段文件继续研究。解包输出用于独立研究分析，游戏启动器仍指向正式发布包。
 
 ### BGM 格式复核
 
-无印 `data00.p` 的 30 个编号音乐均为 MPEG-1 Layer III。光盘和备用 ZIP 中均未发现松散 OGG、MP3、WAV 或 BGM 配置。无印可执行文件包含编号 MP3 和 WAV 读取模板。MBAACC 的 `0001.p` 有 73 个 OGG Vorbis 音频条目，曲号由 `bgm.txt` 指向文件名。独立 VN 播放器使用 PCM WAV。
+无印 `data00.p` 的 30 个编号音乐均为 MPEG-1 Layer III。光盘和备用 ZIP 中均未发现松散 OGG、MP3、WAV 或 BGM 配置。无印可执行文件包含编号 MP3 和 WAV 读取模板。MBAACC 的 `0001.p` 有 73 个 OGG Vorbis 音频条目，曲号由 `bgm.txt` 指向文件名。v2 视觉小说发布层统一使用 Ogg Vorbis（`.ogg`）存储音乐与音效（运行时亦兼容独立包中的 PCM WAV）。
 
-无印的 `BP 0` 在当前来源没有可播放的条目。MBAACC 同号为 `bgmme00.ogg`（Blood Drain）。MBAACC 的 81、83、84 号也是本作的短提示音乐，和无印同号条目时长不同。首战配置检查确认 MBAACC 03 号为 `bgmme03.ogg`、循环起点为 12.725 秒，两版是否使用同一录音仍待确认。
-
-运行 `python MBAACC_CN/vn_ingame/research/check_mb2002_bgm.py --zip 'G:\Downloads\meltyblood.zip'` 可在独立解包目录生成 `bgm-check.json`。
+无印的 `BP 0` 在当前来源没有可播放的条目。MBAACC 同号为 `bgmme00.ogg`（Blood Drain）。MBAACC 的 81、83、84 号也是本作的短提示音乐，和无印同号条目时长不同。首战配置确认 MBAACC 03 号为 `bgmme03.ogg`、循环起点为 12.725 秒，两版是否使用同一录音仍待确认。
 
 ## 剧情和战斗
 
@@ -65,4 +70,4 @@ python MBAACC_CN/vn_ingame/research/unpack_mb2002.py --zip 'G:\Downloads\meltybl
 
 ## 重跑清点
 
-从游戏根目录运行 `python MBAACC_CN/vn_ingame/research/mb2002_catalog.py --simulate-results`。默认读取本项目的本机原版路径记录。需要 Python、pefile 和 Unicorn。输出的 `mb2002_catalog.json` 包含实测源信息、封包全目录、章节表、每条战斗参数及 BGM 和 SE 事件。
+从仓库根目录运行 `python -B vn_ingame/research/mb2002_catalog.py --simulate-results`（默认读取 `.build/original-path.txt`，也可用 `--source-root "<原版目录>"` 指定来源）。需要 Python、`pefile` 和 `unicorn`。输出的 `mb2002_catalog.json` 包含实测源信息、封包全目录、章节表、每条战斗参数及 BGM 和 SE 事件。

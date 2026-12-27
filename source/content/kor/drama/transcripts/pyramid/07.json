@@ -1,0 +1,604 @@
+{
+  "cues": [
+    {
+      "start_ms": 1665,
+      "end_ms": 4540,
+      "speaker": "akiha",
+      "kor": "아무래도 여기가 종점인 모양이네요."
+    },
+    {
+      "start_ms": 4810,
+      "end_ms": 10605,
+      "speaker": "ries",
+      "kor": "음, 보스방치고는 뭐랄까, 미완성 분위기군."
+    },
+    {
+      "start_ms": 10685,
+      "end_ms": 12915,
+      "speaker": "satsuki",
+      "kor": "공사 현장 같네."
+    },
+    {
+      "start_ms": 12995,
+      "end_ms": 14925,
+      "speaker": "kohaku",
+      "kor": "앗, 저기 있네요, 있어요!"
+    },
+    {
+      "start_ms": 15005,
+      "end_ms": 16695,
+      "speaker": "kohaku",
+      "kor": "헤이! 오시!"
+    },
+    {
+      "start_ms": 17290,
+      "end_ms": 18890,
+      "speaker": "sion",
+      "kor": "오시?"
+    },
+    {
+      "start_ms": 20080,
+      "end_ms": 22320,
+      "speaker": "osiris",
+      "kor": "체키라웃, 코하키."
+    },
+    {
+      "start_ms": 22490,
+      "end_ms": 25530,
+      "speaker": "osiris",
+      "kor": "허나 이곳은 묘실, 죽음의 옥좌."
+    },
+    {
+      "start_ms": 25915,
+      "end_ms": 29050,
+      "speaker": "osiris",
+      "kor": "설령 불완전하고 임시로 만든 것일지라도,"
+    },
+    {
+      "start_ms": 29180,
+      "end_ms": 31895,
+      "speaker": "osiris",
+      "kor": "산 자가 발을 들일 곳이 아닙니다."
+    },
+    {
+      "start_ms": 32445,
+      "end_ms": 35225,
+      "speaker": "osiris",
+      "kor": "즉시 떠나십시오, 오어 다이."
+    },
+    {
+      "start_ms": 35675,
+      "end_ms": 38290,
+      "speaker": "ries",
+      "kor": "아, 작군..."
+    },
+    {
+      "start_ms": 38370,
+      "end_ms": 42125,
+      "speaker": "ries",
+      "kor": "색감도 그렇고 왠지 독버섯 같아."
+    },
+    {
+      "start_ms": 42205,
+      "end_ms": 43830,
+      "speaker": "satsuki",
+      "kor": "귀여워~!"
+    },
+    {
+      "start_ms": 43910,
+      "end_ms": 51265,
+      "speaker": "sion",
+      "kor": "거기까지입니다, 오시리스 카이. 크리에이터 권한으로 현재 부정 명령을 파기,"
+    },
+    {
+      "start_ms": 51345,
+      "end_ms": 53750,
+      "speaker": "sion",
+      "kor": "최초 명령 개시 시점까지 롤백!"
+    },
+    {
+      "start_ms": 54195,
+      "end_ms": 55145,
+      "speaker": "osiris",
+      "kor": "거절한다."
+    },
+    {
+      "start_ms": 55225,
+      "end_ms": 56825,
+      "speaker": "sion",
+      "kor": "뭣...!"
+    },
+    {
+      "start_ms": 57555,
+      "end_ms": 59595,
+      "speaker": "akiha",
+      "kor": "단도직입적인 명령 거부네요."
+    },
+    {
+      "start_ms": 59675,
+      "end_ms": 63450,
+      "speaker": "sion",
+      "kor": "어쩔 수 없군요.\n오시리스 카이, 전 기능 강제 정지!"
+    },
+    {
+      "start_ms": 63550,
+      "end_ms": 64270,
+      "speaker": "osiris",
+      "kor": "하지만 거절한다."
+    },
+    {
+      "start_ms": 64350,
+      "end_ms": 65915,
+      "speaker": "sion",
+      "kor": "뭐라고요?!"
+    },
+    {
+      "start_ms": 65995,
+      "end_ms": 73860,
+      "speaker": "osiris",
+      "kor": "걸어 주신 회선은 현재 사용되지 않습니다. 암호를 확인하신 뒤 다시 걸어 주십시오."
+    },
+    {
+      "start_ms": 73940,
+      "end_ms": 76445,
+      "speaker": "satsuki",
+      "kor": "앗, 조금 대화가 통했어!"
+    },
+    {
+      "start_ms": 76525,
+      "end_ms": 79130,
+      "speaker": "akiha",
+      "kor": "전혀 말을 안 듣는 것 같지만요."
+    },
+    {
+      "start_ms": 79350,
+      "end_ms": 80490,
+      "speaker": "sion",
+      "kor": "이건..."
+    },
+    {
+      "start_ms": 80570,
+      "end_ms": 85370,
+      "speaker": "sion",
+      "kor": "원격 조작용 암호 코드 불일치로 통신이 거부되고 있습니다."
+    },
+    {
+      "start_ms": 85665,
+      "end_ms": 88165,
+      "speaker": "ries",
+      "kor": "기계는 잘 모르겠지만,"
+    },
+    {
+      "start_ms": 88245,
+      "end_ms": 91970,
+      "speaker": "ries",
+      "kor": "45도 각도로 알맞게 때리면 고쳐지지 않을까?"
+    },
+    {
+      "start_ms": 92170,
+      "end_ms": 96565,
+      "speaker": "satsuki",
+      "kor": "리즈 씨, 그건 아주 옛날 TV 고치는 법이에요."
+    },
+    {
+      "start_ms": 96645,
+      "end_ms": 101155,
+      "speaker": "sion",
+      "kor": "에테라이트를 오시리스 카이의 코어에 직결하면 직접 제어할 수 있습니다!"
+    },
+    {
+      "start_ms": 101235,
+      "end_ms": 104310,
+      "speaker": "osiris",
+      "kor": "허나 나는 당신의 과거."
+    },
+    {
+      "start_ms": 104435,
+      "end_ms": 107450,
+      "speaker": "osiris",
+      "kor": "고로 당신의 행동은 이미 예측 완료."
+    },
+    {
+      "start_ms": 107685,
+      "end_ms": 111705,
+      "speaker": "osiris",
+      "kor": "이 묘실에서는 에테라이트와 총기 사용이 금지되어 있다."
+    },
+    {
+      "start_ms": 111815,
+      "end_ms": 112485,
+      "speaker": "sion",
+      "kor": "어?!"
+    },
+    {
+      "start_ms": 112565,
+      "end_ms": 120370,
+      "speaker": "satsuki",
+      "kor": "저기, 지구 전체를 무덤처럼 만드는 건 그만두는 게 좋을 것 같아. 그건 안 좋아."
+    },
+    {
+      "start_ms": 120580,
+      "end_ms": 121930,
+      "speaker": "osiris",
+      "kor": "사츠키."
+    },
+    {
+      "start_ms": 122010,
+      "end_ms": 126950,
+      "speaker": "osiris",
+      "kor": "최종 오의 '부치지 못한 연애편지'를 여기서 작렬시켜도..."
+    },
+    {
+      "start_ms": 126950,
+      "end_ms": 127600,
+      "speaker": "satsuki",
+      "kor": "헉...!"
+    },
+    {
+      "start_ms": 127680,
+      "end_ms": 130330,
+      "speaker": "ries",
+      "kor": "윽, 사츠키가 굳어 버렸군."
+    },
+    {
+      "start_ms": 130555,
+      "end_ms": 133150,
+      "speaker": "ries",
+      "kor": "역시 이렇게 되면 내 차례인가."
+    },
+    {
+      "start_ms": 133230,
+      "end_ms": 134420,
+      "speaker": "osiris",
+      "kor": "음악 감상실."
+    },
+    {
+      "start_ms": 134500,
+      "end_ms": 135530,
+      "speaker": "ries",
+      "kor": "어?"
+    },
+    {
+      "start_ms": 135610,
+      "end_ms": 137585,
+      "speaker": "osiris",
+      "kor": "전용 만화카페."
+    },
+    {
+      "start_ms": 137665,
+      "end_ms": 138755,
+      "speaker": "ries",
+      "kor": "우웃..."
+    },
+    {
+      "start_ms": 138835,
+      "end_ms": 140880,
+      "speaker": "osiris",
+      "kor": "레코딩 스튜디오."
+    },
+    {
+      "start_ms": 141075,
+      "end_ms": 142435,
+      "speaker": "ries",
+      "kor": "그, 그럴 수가..."
+    },
+    {
+      "start_ms": 142515,
+      "end_ms": 143780,
+      "speaker": "sion",
+      "kor": "리즈?"
+    },
+    {
+      "start_ms": 143860,
+      "end_ms": 145460,
+      "speaker": "ries",
+      "kor": "미안하다, 시온!"
+    },
+    {
+      "start_ms": 145540,
+      "end_ms": 148625,
+      "speaker": "ries",
+      "kor": "그 콘서트홀을 보고 나니 도저히 거절할 수가 없어!"
+    },
+    {
+      "start_ms": 148625,
+      "end_ms": 150070,
+      "speaker": "ries",
+      "kor": "나에겐 무리다!"
+    },
+    {
+      "start_ms": 150070,
+      "end_ms": 153815,
+      "speaker": "sion",
+      "kor": "아 진짜, 정말 자기 욕망에 약하시군요, 당신은!"
+    },
+    {
+      "start_ms": 154080,
+      "end_ms": 156360,
+      "speaker": "sion",
+      "kor": "어쩔 수 없군요, 일단 후퇴합니다!"
+    },
+    {
+      "start_ms": 156440,
+      "end_ms": 157695,
+      "speaker": "sion",
+      "kor": "사츠키, 리즈!"
+    },
+    {
+      "start_ms": 157775,
+      "end_ms": 158425,
+      "speaker": "satsuki",
+      "kor": "어?!"
+    },
+    {
+      "start_ms": 158220,
+      "end_ms": 159820,
+      "speaker": "ries",
+      "kor": "우왓..."
+    },
+    {
+      "start_ms": 162015,
+      "end_ms": 163575,
+      "speaker": "akiha",
+      "kor": "고철 씨?"
+    },
+    {
+      "start_ms": 163655,
+      "end_ms": 165495,
+      "speaker": "akiha",
+      "kor": "저에게는 뭘 해 주실 건가요?"
+    },
+    {
+      "start_ms": 165565,
+      "end_ms": 166605,
+      "speaker": "kohaku",
+      "kor": "이야압!"
+    },
+    {
+      "start_ms": 166475,
+      "end_ms": 168970,
+      "speaker": "akiha",
+      "kor": "윽, 뭐... 코, 코하쿠?!"
+    },
+    {
+      "start_ms": 169050,
+      "end_ms": 171145,
+      "speaker": "akiha",
+      "kor": "혹시 너, 조종당하고...!"
+    },
+    {
+      "start_ms": 171225,
+      "end_ms": 172160,
+      "speaker": "kohaku",
+      "kor": "아니요, 아니요!"
+    },
+    {
+      "start_ms": 172240,
+      "end_ms": 173730,
+      "speaker": "kohaku",
+      "kor": "저는 오시 회장님의"
+    },
+    {
+      "start_ms": 174055,
+      "end_ms": 176745,
+      "speaker": "kohaku",
+      "kor": "'폐인과 야망으로 반짝반짝 지구회'의 취지에"
+    },
+    {
+      "start_ms": 176825,
+      "end_ms": 178670,
+      "speaker": "kohaku",
+      "kor": "개인적으로 찬동하고 있어서요!"
+    },
+    {
+      "start_ms": 179005,
+      "end_ms": 180585,
+      "speaker": "akiha",
+      "kor": "폐, 폐인과 야망?!"
+    },
+    {
+      "start_ms": 180665,
+      "end_ms": 181800,
+      "speaker": "akiha",
+      "kor": "꿈과 희망이 아니라?!"
+    },
+    {
+      "start_ms": 181880,
+      "end_ms": 182660,
+      "speaker": "kohaku",
+      "kor": "네!"
+    },
+    {
+      "start_ms": 182740,
+      "end_ms": 184140,
+      "speaker": "kohaku",
+      "kor": "분수에 넘치는 야망으로"
+    },
+    {
+      "start_ms": 184395,
+      "end_ms": 186080,
+      "speaker": "kohaku",
+      "kor": "시커멓게 불타오르는 하트와,"
+    },
+    {
+      "start_ms": 186440,
+      "end_ms": 187620,
+      "speaker": "kohaku",
+      "kor": "바깥세상 모든 것을"
+    },
+    {
+      "start_ms": 187675,
+      "end_ms": 190285,
+      "speaker": "kohaku",
+      "kor": "완강히 거부하는 폐인 영혼의 결정으로,"
+    },
+    {
+      "start_ms": 190365,
+      "end_ms": 191880,
+      "speaker": "kohaku",
+      "kor": "지구를 미러볼처럼"
+    },
+    {
+      "start_ms": 191965,
+      "end_ms": 193855,
+      "speaker": "kohaku",
+      "kor": "반짝반짝 빛나게 만들자는,"
+    },
+    {
+      "start_ms": 193935,
+      "end_ms": 196615,
+      "speaker": "kohaku",
+      "kor": "멋지게 부정적인 비밀결사랍니다~!"
+    },
+    {
+      "start_ms": 196695,
+      "end_ms": 197975,
+      "speaker": "osiris",
+      "kor": "아주 잘했다."
+    },
+    {
+      "start_ms": 198055,
+      "end_ms": 201110,
+      "speaker": "osiris",
+      "kor": "현자의 돌 스탬프 1개."
+    },
+    {
+      "start_ms": 201810,
+      "end_ms": 205105,
+      "speaker": "kohaku",
+      "kor": "땡큐, 오시! 참고로 미러볼이니까"
+    },
+    {
+      "start_ms": 205305,
+      "end_ms": 208485,
+      "speaker": "kohaku",
+      "kor": "빛나는 것도 자력이 아니라 남에게 맡긴답니다~!"
+    },
+    {
+      "start_ms": 208565,
+      "end_ms": 211545,
+      "speaker": "akiha",
+      "kor": "그게 아니라! 적당히 좀 해~!"
+    },
+    {
+      "start_ms": 211850,
+      "end_ms": 214535,
+      "speaker": "kohaku",
+      "kor": "꺄악! 올림픽급의"
+    },
+    {
+      "start_ms": 214535,
+      "end_ms": 216750,
+      "speaker": "kohaku",
+      "kor": "업어치기 한판이에요~!"
+    },
+    {
+      "start_ms": 218975,
+      "end_ms": 220025,
+      "speaker": "kohaku",
+      "kor": "끽..."
+    },
+    {
+      "start_ms": 220565,
+      "end_ms": 221615,
+      "speaker": "akiha",
+      "kor": "자 그럼..."
+    },
+    {
+      "start_ms": 222340,
+      "end_ms": 225150,
+      "speaker": "akiha",
+      "kor": "감히 내 밉살맞고 귀여운 하인을"
+    },
+    {
+      "start_ms": 225175,
+      "end_ms": 227535,
+      "speaker": "akiha",
+      "kor": "꼬드겨 놓았군요."
+    },
+    {
+      "start_ms": 227655,
+      "end_ms": 229660,
+      "speaker": "osiris",
+      "kor": "일하던 중에 들이닥쳐서"
+    },
+    {
+      "start_ms": 229740,
+      "end_ms": 232140,
+      "speaker": "osiris",
+      "kor": "이 파츠를 달면 기능이 300배가 된다며"
+    },
+    {
+      "start_ms": 232140,
+      "end_ms": 234035,
+      "speaker": "osiris",
+      "kor": "꼬드김당한 건 내 쪽이다."
+    },
+    {
+      "start_ms": 234370,
+      "end_ms": 234690,
+      "speaker": "akiha",
+      "kor": "하?"
+    },
+    {
+      "start_ms": 234770,
+      "end_ms": 235900,
+      "speaker": "kohaku",
+      "kor": "으응..."
+    },
+    {
+      "start_ms": 235980,
+      "end_ms": 237740,
+      "speaker": "kohaku",
+      "kor": "음냐음냐..."
+    },
+    {
+      "start_ms": 237820,
+      "end_ms": 240695,
+      "speaker": "kohaku",
+      "kor": "300배랍니다~..."
+    },
+    {
+      "start_ms": 240775,
+      "end_ms": 242255,
+      "speaker": "osiris",
+      "kor": "꼬드긴다기보다,"
+    },
+    {
+      "start_ms": 242335,
+      "end_ms": 244130,
+      "speaker": "osiris",
+      "kor": "살 때까지 안 돌아갔다."
+    },
+    {
+      "start_ms": 244210,
+      "end_ms": 247545,
+      "speaker": "osiris",
+      "kor": "오히려 내가 크리에이터에게 거역하게 된 건"
+    },
+    {
+      "start_ms": 247625,
+      "end_ms": 249230,
+      "speaker": "osiris",
+      "kor": "코하키 탓이다."
+    },
+    {
+      "start_ms": 249310,
+      "end_ms": 250820,
+      "speaker": "kohaku",
+      "kor": "사 주시면"
+    },
+    {
+      "start_ms": 250900,
+      "end_ms": 253910,
+      "speaker": "kohaku",
+      "kor": "바로 돌아갈게요... 드르렁..."
+    },
+    {
+      "start_ms": 262615,
+      "end_ms": 265815,
+      "speaker": "akiha",
+      "kor": "시온 일행에겐 비밀로 해 줘..."
+    }
+  ]
+}

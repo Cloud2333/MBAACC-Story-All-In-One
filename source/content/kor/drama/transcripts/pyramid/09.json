@@ -1,0 +1,352 @@
+{
+  "cues": [
+    {
+      "start_ms": 470,
+      "end_ms": 2165,
+      "speaker": "akiha",
+      "kor": "그럼 이렇게 하죠."
+    },
+    {
+      "start_ms": 2245,
+      "end_ms": 4365,
+      "speaker": "akiha",
+      "kor": "시온은 무기가 봉인되었으니,"
+    },
+    {
+      "start_ms": 4445,
+      "end_ms": 6325,
+      "speaker": "akiha",
+      "kor": "케이블 위치를 탐사해서 알려 줘요."
+    },
+    {
+      "start_ms": 6405,
+      "end_ms": 7265,
+      "speaker": "sion",
+      "kor": "알겠습니다."
+    },
+    {
+      "start_ms": 7345,
+      "end_ms": 10200,
+      "speaker": "akiha",
+      "kor": "유미즈카 씨와 리즈 씨가 케이블을 절단,"
+    },
+    {
+      "start_ms": 10280,
+      "end_ms": 11870,
+      "speaker": "akiha",
+      "kor": "제가 배터리를 분리하겠습니다."
+    },
+    {
+      "start_ms": 11950,
+      "end_ms": 12710,
+      "speaker": "ries",
+      "kor": "알았다."
+    },
+    {
+      "start_ms": 12790,
+      "end_ms": 13840,
+      "speaker": "satsuki",
+      "kor": "아, 네!"
+    },
+    {
+      "start_ms": 14065,
+      "end_ms": 15980,
+      "speaker": "akiha",
+      "kor": "준비됐나요?"
+    },
+    {
+      "start_ms": 16355,
+      "end_ms": 17650,
+      "speaker": "akiha",
+      "kor": "행패는 여기까지예요!"
+    },
+    {
+      "start_ms": 17890,
+      "end_ms": 19420,
+      "speaker": "akiha",
+      "kor": "오시리스 카이!"
+    },
+    {
+      "start_ms": 19500,
+      "end_ms": 20400,
+      "speaker": "osiris",
+      "kor": "앗."
+    },
+    {
+      "start_ms": 20480,
+      "end_ms": 22425,
+      "speaker": "akiha",
+      "kor": "당신이 어지럽힌 이 세계,"
+    },
+    {
+      "start_ms": 22505,
+      "end_ms": 24580,
+      "speaker": "akiha",
+      "kor": "순순히 되돌려 놓으면 그만!"
+    },
+    {
+      "start_ms": 24660,
+      "end_ms": 25700,
+      "speaker": "akiha",
+      "kor": "그렇지 않으면,"
+    },
+    {
+      "start_ms": 25780,
+      "end_ms": 27380,
+      "speaker": "akiha",
+      "kor": "이 거리의 정당한 지배자,"
+    },
+    {
+      "start_ms": 27675,
+      "end_ms": 28855,
+      "speaker": "akiha",
+      "kor": "토오노가 당주로서"
+    },
+    {
+      "start_ms": 28935,
+      "end_ms": 30810,
+      "speaker": "akiha",
+      "kor": "정의의 철퇴를 내리겠어요!"
+    },
+    {
+      "start_ms": 30975,
+      "end_ms": 31990,
+      "speaker": "sion",
+      "kor": "무슨 일이시죠?"
+    },
+    {
+      "start_ms": 32070,
+      "end_ms": 32725,
+      "speaker": "sion",
+      "kor": "아키하,"
+    },
+    {
+      "start_ms": 32805,
+      "end_ms": 33620,
+      "speaker": "sion",
+      "kor": "갑자기..."
+    },
+    {
+      "start_ms": 33700,
+      "end_ms": 35600,
+      "speaker": "akiha",
+      "kor": "크흠, 큼..."
+    },
+    {
+      "start_ms": 36045,
+      "end_ms": 39930,
+      "speaker": "akiha",
+      "kor": "어때요, 오시리스 카이? 뭐 변명할 말 있나요?"
+    },
+    {
+      "start_ms": 40390,
+      "end_ms": 41335,
+      "speaker": "osiris",
+      "kor": "어..."
+    },
+    {
+      "start_ms": 41415,
+      "end_ms": 47245,
+      "speaker": "akiha",
+      "kor": "흥... 끝까지 저항하겠다면 어쩔 수 없죠. 여러분, 배치로!"
+    },
+    {
+      "start_ms": 47325,
+      "end_ms": 53830,
+      "speaker": "ries",
+      "kor": "아키하 왜 저러지, 사츠키? 묘하게 신난 것 같은데, 아까까진 저렇게 의욕이 없지 않았나..."
+    },
+    {
+      "start_ms": 53915,
+      "end_ms": 57815,
+      "speaker": "satsuki",
+      "kor": "으음, 모르겠어요. 왜 그러시는 걸까요?"
+    },
+    {
+      "start_ms": 58000,
+      "end_ms": 63095,
+      "speaker": "kohaku",
+      "kor": "으음... 아키하 님, 살려 주세요~... 음냐음냐..."
+    },
+    {
+      "start_ms": 63860,
+      "end_ms": 65805,
+      "speaker": "akiha",
+      "kor": "시온, 탐사는 어때요?"
+    },
+    {
+      "start_ms": 65885,
+      "end_ms": 71350,
+      "speaker": "sion",
+      "kor": "이상하네요. 케이블이 뒤쪽에 1개, 머리 옆 공중에 1개뿐?"
+    },
+    {
+      "start_ms": 71430,
+      "end_ms": 72290,
+      "speaker": "sion",
+      "kor": "그럴 리가..."
+    },
+    {
+      "start_ms": 72340,
+      "end_ms": 73460,
+      "speaker": "ries",
+      "kor": "시온, 어디지?"
+    },
+    {
+      "start_ms": 73540,
+      "end_ms": 76045,
+      "speaker": "sion",
+      "kor": "잠시만요, 지금 탐사하고..."
+    },
+    {
+      "start_ms": 76395,
+      "end_ms": 78245,
+      "speaker": "satsuki",
+      "kor": "앗, 시온, 왜 그래?"
+    },
+    {
+      "start_ms": 78670,
+      "end_ms": 82620,
+      "speaker": "sion",
+      "kor": "이 방, 바닥 전체가\n무선 충전 장치로 되어 있습니다!"
+    },
+    {
+      "start_ms": 82700,
+      "end_ms": 87180,
+      "speaker": "ries",
+      "kor": "그래? 그럼 좀 화려하게\n날뛰어도 상관없다는 뜻이군."
+    },
+    {
+      "start_ms": 87260,
+      "end_ms": 89705,
+      "speaker": "satsuki",
+      "kor": "아! 마음껏 해도 되는구나!"
+    },
+    {
+      "start_ms": 90010,
+      "end_ms": 91515,
+      "speaker": "osiris",
+      "kor": "어, 뭐지?"
+    },
+    {
+      "start_ms": 91250,
+      "end_ms": 95590,
+      "speaker": "sion",
+      "kor": "케, 케이블은 뒤쪽 바닥에 1개, 머리 왼쪽 공중에 1개요!"
+    },
+    {
+      "start_ms": 95670,
+      "end_ms": 96905,
+      "speaker": "satsuki",
+      "kor": "간다~!"
+    },
+    {
+      "start_ms": 98740,
+      "end_ms": 100735,
+      "speaker": "ries",
+      "kor": "영차!"
+    },
+    {
+      "start_ms": 100815,
+      "end_ms": 101865,
+      "speaker": "satsuki",
+      "kor": "에잇!"
+    },
+    {
+      "start_ms": 102545,
+      "end_ms": 104370,
+      "speaker": "satsuki",
+      "kor": "으악! 너무했어! 아파!"
+    },
+    {
+      "start_ms": 103125,
+      "end_ms": 104460,
+      "speaker": "ries",
+      "kor": "아직 멀었다~!"
+    },
+    {
+      "start_ms": 105195,
+      "end_ms": 108775,
+      "speaker": "osiris",
+      "kor": "직접 전원 공급 두절. 절전 모드로 전환."
+    },
+    {
+      "start_ms": 106105,
+      "end_ms": 109400,
+      "speaker": "satsuki",
+      "kor": "영차~! ...아악~!"
+    },
+    {
+      "start_ms": 109945,
+      "end_ms": 111630,
+      "speaker": "satsuki",
+      "kor": "영차!"
+    },
+    {
+      "start_ms": 111710,
+      "end_ms": 114325,
+      "speaker": "ries",
+      "kor": "이런 전개는 계산 밖이었나!"
+    },
+    {
+      "start_ms": 114405,
+      "end_ms": 118870,
+      "speaker": "osiris",
+      "kor": "이 묘실을 파괴하면 피라미드도 함께 파괴된다."
+    },
+    {
+      "start_ms": 119420,
+      "end_ms": 121720,
+      "speaker": "osiris",
+      "kor": "당신들이 그 길을 택할 확률은..."
+    },
+    {
+      "start_ms": 121930,
+      "end_ms": 127070,
+      "speaker": "ries",
+      "kor": "난 딱히 효율 따지며 움직이는 게 아니거든!"
+    },
+    {
+      "start_ms": 127310,
+      "end_ms": 129580,
+      "speaker": "osiris",
+      "kor": "충전 가능 구역\n소멸."
+    },
+    {
+      "start_ms": 129055,
+      "end_ms": 129815,
+      "speaker": "ries",
+      "kor": "아직이야!"
+    },
+    {
+      "start_ms": 129545,
+      "end_ms": 131880,
+      "speaker": "sion",
+      "kor": "아키하, 지금입니다!"
+    },
+    {
+      "start_ms": 132310,
+      "end_ms": 136845,
+      "speaker": "osiris",
+      "kor": "자아 찾기 속도가... 300배..."
+    },
+    {
+      "start_ms": 136875,
+      "end_ms": 138085,
+      "speaker": "akiha",
+      "kor": "입 다물어요!"
+    },
+    {
+      "start_ms": 138165,
+      "end_ms": 139970,
+      "speaker": "osiris",
+      "kor": "끼익..."
+    },
+    {
+      "start_ms": 143960,
+      "end_ms": 148000,
+      "speaker": "akiha",
+      "kor": "좋아... 집안 망신, 회수 완료."
+    }
+  ]
+}

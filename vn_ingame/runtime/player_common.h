@@ -168,7 +168,7 @@ inline bool uploadBitmapToTexture(Gdiplus::Bitmap& bitmap, IDirect3DTexture9* te
 
 #endif // MBAACC_PLAYER_COMMON_CORE_H
 
-#if defined(STB_VORBIS_NO_PUSHDATA_API) && !defined(MBAACC_PLAYER_COMMON_VORBIS_H)
+#if (defined(STB_VORBIS_NO_PUSHDATA_API) || defined(STB_VORBIS_INCLUDE_STB_VORBIS_H)) && !defined(MBAACC_PLAYER_COMMON_VORBIS_H)
 #define MBAACC_PLAYER_COMMON_VORBIS_H
 
 namespace player_common {

@@ -310,7 +310,6 @@ enum class MenuContext { None, Settings, Binding, Training };
 struct MenuAliases {
     const MenuAlias* data;
     size_t count;
-    bool native;
     const MenuAlias* lookup(std::string_view text) const {
         if (!count) return nullptr;
         auto end = data + count;
@@ -328,12 +327,11 @@ template<size_t N> constexpr bool sortedAliases(const MenuAlias (&items)[N]) {
 }
 static_assert(sortedAliases(kSettingsAliases) && sortedAliases(kBindingAliases) &&
               sortedAliases(kTrainingAliases) && kTrainingAliases[68].id < 1000);
-inline constexpr MenuAliases aliasesFor(AppLang lang, MenuContext context) {
-    const bool native = lang != AppLang::Zh;
+inline constexpr MenuAliases aliasesFor(AppLang, MenuContext context) {
     switch (context) {
-    case MenuContext::Settings: return {kSettingsAliases, std::size(kSettingsAliases), native};
-    case MenuContext::Binding: return {kBindingAliases, std::size(kBindingAliases), native};
-    case MenuContext::Training: return {kTrainingAliases, std::size(kTrainingAliases), native};
+    case MenuContext::Settings: return {kSettingsAliases, std::size(kSettingsAliases)};
+    case MenuContext::Binding: return {kBindingAliases, std::size(kBindingAliases)};
+    case MenuContext::Training: return {kTrainingAliases, std::size(kTrainingAliases)};
     default: return {};
     }
 }
@@ -376,7 +374,7 @@ struct MenuLocale {
 };
 struct MenuCatalog {
     uint64_t deviceEpoch{};
-    MenuLocale languages[3];
+    MenuLocale languages[std::size(locales)];
 };
 enum class LabelKind { NativeBytes, SpritePlacement, Missing };
 struct LabelResult {
@@ -386,6 +384,9 @@ struct LabelResult {
     void* texture = nullptr;
     GlyphRun run{};
 };
+// TAG has two variable values outside the generated atlas. The row retains
+// a printable stock fallback after its marker if a device is unavailable.
+inline LabelResult (*tagBindSprite)(AppLang, bool) noexcept = nullptr;
 inline constexpr unsigned kBorderlessAliasId = 161;
 inline constexpr unsigned kFirstExtensionLabelId = 293;
 static_assert(kSettingsAliases[22].id == kBorderlessAliasId &&
@@ -394,23 +395,38 @@ static_assert(kTrainingAliases[std::size(kTrainingAliases) - 1].id + 1 == kFirst
 inline const char* nativeLabel(unsigned id) noexcept {
     if (id >= kFirstExtensionLabelId) return nullptr;
     if (id < std::size(kLabels)) return kLabels[id].stock;
-    for (auto group : {MenuContext::Settings, MenuContext::Binding, MenuContext::Training}) {
-        auto table = aliasesFor(AppLang::Jpn, group);
-        const auto offset = id - table.data[0].id;
-        if (offset < table.count) return table.data[offset].original;
-    }
-    return nullptr;
+    // ID 138 is reserved for the language option. Alias groups are contiguous.
+    static_assert(kSettingsAliases[0].id == std::size(kLabels) + 1);
+    static_assert(kBindingAliases[0].id == kSettingsAliases[0].id + std::size(kSettingsAliases));
+    static_assert(kTrainingAliases[0].id == kBindingAliases[0].id + std::size(kBindingAliases));
+    if (id < kSettingsAliases[0].id) return nullptr;
+    if (id < kBindingAliases[0].id) return kSettingsAliases[id - kSettingsAliases[0].id].original;
+    if (id < kTrainingAliases[0].id) return kBindingAliases[id - kBindingAliases[0].id].original;
+    return kTrainingAliases[id - kTrainingAliases[0].id].original;
 }
 inline LabelResult resolveLabel(const LocaleSnapshot& snapshot, MenuContext context, const char* text) {
     constexpr LabelResult missing{LabelKind::Missing, ""};
     if (!text) return missing;
+    if (*text == '\x1E') {
+        const bool pad = strncmp(text + 1, "PAD B", 5) == 0;
+        if (!pad && strcmp(text + 1, "CUSTOM") != 0) return missing;
+        if (tagBindSprite && snapshot.lang != AppLang::Eng && snapshot.menu &&
+            snapshot.menu->deviceEpoch == snapshot.deviceEpoch) {
+            auto result = tagBindSprite(snapshot.lang, pad);
+            if (result.kind == LabelKind::SpritePlacement) {
+                result.text = pad ? text + 4 : nullptr;
+                return result;
+            }
+        }
+        return {LabelKind::NativeBytes, text + 1};
+    }
     unsigned id;
     const char* suffix = nullptr;
     if (*text == '\x1F') {
         int parsed = menuTokenId(text);
         if (parsed < 0) return missing;
         id = unsigned(parsed);
-    } else if (snapshot.lang != AppLang::Zh) {
+    } else if (!isLocalizedSpriteLang(snapshot.lang)) {
         if (context == MenuContext::Settings && strcmp(text, "BORDERLESS") == 0) {
             id = kBorderlessAliasId;
         } else {
@@ -433,7 +449,7 @@ inline LabelResult resolveLabel(const LocaleSnapshot& snapshot, MenuContext cont
         if (site == 0x0883F6 || site == 0x088433)
             return {LabelKind::NativeBytes, stock};
     }
-    if (stock && snapshot.lang != AppLang::Zh && strcmp(stock,"BORDERLESS"))
+    if (stock && !isLocalizedSpriteLang(snapshot.lang) && id != kBorderlessAliasId)
         return {LabelKind::NativeBytes, stock};
     // All extension rows stay tokenized, including Japanese ASCII titles.
     // Their atlas cells carry the stock glyphs with pair-specific spacing.
@@ -444,7 +460,7 @@ inline LabelResult resolveLabel(const LocaleSnapshot& snapshot, MenuContext cont
     if (s.page >= locale.pages.size() || !locale.pages[s.page] ||
         s.width <= 0 || s.height <= 0 || s.advance <= 0) return missing;
     const GlyphRun run = locale.runs ? locale.runs[id] : GlyphRun{};
-    if (run.count && (s.height != 16 || run.count*16 != unsigned(s.width) ||
+    if (run.count && (!run.origins || s.height != 16 || run.count*16 != unsigned(s.width) ||
         run.origins[run.count-1]+16 != s.advance)) return missing;
     return {LabelKind::SpritePlacement, suffix, &s, locale.pages[s.page], run};
 }
@@ -480,7 +496,7 @@ inline int __fastcall measureLabel(const char* text, int size) {
     if (result.kind == LabelKind::NativeBytes) return stockMenuMeasure(result.text, size);
     return scaledAdvance(*result.sprite, size) + (result.text ? stockMenuMeasure(result.text, size) : 0);
 }
-inline void drawNativeLabel(int x, int y, const char* text, const DWORD* args) {
+__declspec(noinline) inline void drawNativeLabel(int x, int y, const char* text, const DWORD* args) {
     __asm {
         mov ecx, x
         mov edx, y
@@ -499,37 +515,39 @@ inline void drawNativeLabel(int x, int y, const char* text, const DWORD* args) {
         add esp, 40
     }
 }
-// RAII guard for the host's sprite blend (0x1CB62E) and filter (0x1CB62F) flags.
+// RAII guard for the host's sprite filter (0x1CB62E) and blend (0x1CB62F) flags.
 class ScopedSpriteState {
-    BYTE* blend_ = nullptr;
     BYTE* filter_ = nullptr;
-    BYTE savedBlend_ = 0;
+    BYTE* blend_ = nullptr;
     BYTE savedFilter_ = 0;
+    BYTE savedBlend_ = 0;
 public:
-    ScopedSpriteState(BYTE* base, BYTE blend, BYTE filter) noexcept {
+    ScopedSpriteState(BYTE* base, BYTE filter, BYTE blend) noexcept {
         if (!base) return;
-        blend_ = base + 0x1CB62E;
-        filter_ = base + 0x1CB62F;
-        savedBlend_ = *blend_;
+        filter_ = base + 0x1CB62E;
+        blend_ = base + 0x1CB62F;
         savedFilter_ = *filter_;
+        savedBlend_ = *blend_;
+        *filter_ = filter;
         *blend_ = blend;
+    }
+    ScopedSpriteState(BYTE* base, BYTE filter) noexcept {
+        if (!base) return;
+        filter_ = base + 0x1CB62E;
+        savedFilter_ = *filter_;
         *filter_ = filter;
     }
-    ScopedSpriteState(BYTE* base, BYTE blend) noexcept {
-        if (!base) return;
-        blend_ = base + 0x1CB62E;
-        savedBlend_ = *blend_;
-        *blend_ = blend;
-    }
     ~ScopedSpriteState() noexcept {
-        if (filter_) *filter_ = savedFilter_;
         if (blend_) *blend_ = savedBlend_;
+        if (filter_) *filter_ = savedFilter_;
     }
     ScopedSpriteState(const ScopedSpriteState&) = delete;
     ScopedSpriteState& operator=(const ScopedSpriteState&) = delete;
 };
 // The host's layered quad queue (0x06C160) takes context in ECX and texture in EDX, caller-cleanup.
-inline void drawHostQuad(BYTE* base, void* texture, const int* box) {
+// MUST be noinline: MSVC /O2 cannot see that inline __asm { call fn } clobbers volatile XMM0..XMM7,
+// so inlining this into floating-point callers corrupts live XMM registers across drawHostQuad calls!
+__declspec(noinline) inline void drawHostQuad(BYTE* base, void* texture, const int* box) {
     const auto fn = base + 0x06C160;
     __asm {
         xor ecx, ecx
@@ -600,14 +618,16 @@ __declspec(naked) inline void menuDraw() {
 }
 template<DWORD original, MenuContext context> inline void __fastcall drawPage(void* page, void*) {
     ScopedResolveMode frame(current(), resolveContext.mode, resolveContext.forceStock);
-    const auto saved = menuContext;
-    menuContext = context;
+    struct MenuContextGuard {
+        MenuContext saved;
+        explicit MenuContextGuard(MenuContext next) noexcept : saved(menuContext) { menuContext = next; }
+        ~MenuContextGuard() noexcept { menuContext = saved; }
+    } ctx(context);
     host<void(__thiscall*)(void*)>(original)(page);
-    menuContext = saved;
 }
 inline void* __fastcall bindingRow(void* row, void*, const char* display, const char* key, int flags) {
     // Tokenize the display even on JP/EN so a surviving row can change language.
-    const auto aliases = aliasesFor(current()->lang, MenuContext::Binding);
+    const auto aliases = aliasesFor(AppLang::Jpn, MenuContext::Binding);
     if (display) if (const auto* a = aliases.lookup(display)) display = menuTokens[a->id].data();
     return host<void*(__thiscall*)(void*, const char*, const char*, int)>(0x035100)(row, display, key, flags);
 }

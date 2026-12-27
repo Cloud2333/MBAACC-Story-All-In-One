@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
 import math
 from pathlib import Path
 
@@ -17,20 +18,26 @@ MBAACC_BGM_STEREO_LUFS = -12.67
 MBAACC_SE_STEREO_LUFS = -9.97
 
 
+@lru_cache(maxsize=16)
+def _meter(rate: int) -> pyloudnorm.Meter:
+    return pyloudnorm.Meter(rate)
+
+
 def stereo_playback_lufs(samples: np.ndarray, rate: int) -> float:
     """Measure integrated ITU-R BS.1770 LUFS of the actual stereo speaker output."""
     arr = np.asarray(samples, dtype=np.float32)
-    if arr.ndim == 1:
-        st = np.column_stack([arr, arr])
-    elif arr.shape[1] == 1:
-        st = np.repeat(arr, 2, axis=1)
-    else:
-        st = arr
+    is_mono = arr.ndim == 1 or arr.shape[1] == 1
+    if arr.ndim == 2 and arr.shape[1] == 1:
+        arr = arr[:, 0]
     divisor = math.gcd(int(rate), 16000)
-    res = resample_poly(st, 16000 // divisor, int(rate) // divisor, axis=0)
+    up, down = 16000 // divisor, int(rate) // divisor
+    res = resample_poly(arr, up, down, axis=0) if up != down else arr
     if len(res) < 6400:
-        res = np.pad(res, ((0, 6400 - len(res)), (0, 0)))
-    return float(pyloudnorm.Meter(16000).integrated_loudness(res))
+        pad = (0, 6400 - len(res)) if res.ndim == 1 else ((0, 6400 - len(res)), (0, 0))
+        res = np.pad(res, pad)
+    if is_mono:
+        res = np.column_stack([res, res])
+    return float(_meter(16000).integrated_loudness(res))
 
 
 def _zero_latency_limit(samples: np.ndarray, rate: int, limit: float) -> np.ndarray:

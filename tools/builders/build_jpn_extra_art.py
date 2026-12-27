@@ -12,11 +12,12 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "source/patch"))
 
+from asset_io import default_game_dir
 from filepac import FilePac
 from textures import opening
 from ui_textures import reletter, write_sprite
 
-GAME = Path(r"G:\SteamLibrary\steamapps\common\MELTY BLOOD Actress Again Current Code")
+GAME = default_game_dir()
 OUT_DEFAULT = ROOT / ".build/work/legacy_arcades_v2"
 JP_FONT_PATH = Path(r"C:\Windows\Fonts\YuGothB.ttc")
 ITALIC_FONT_PATH = Path(r"C:\Windows\Fonts\timesbi.ttf")
@@ -38,27 +39,27 @@ MBAC_MAP_CN_JP = {
 STAGES_JP = {
     11: "電波異常空間",
     14: "電波異常空間・裏（G秋葉）",
-    15: "遠野邸ロビー・廃墟",
+    15: "遠野邸ホール・廃墟",
     33: "Gの食卓（MBAC）",
     55: "殺人考察／外",
     57: "Gの食卓（1）",
     58: "Gの食卓（2）",
-    68: "遠野邸ロビー・廃墟（琥珀）",
-    69: "眠らぬ喧騒（MBAC）",
-    70: "遠野邸ロビー・夜（旧版）",
-    71: "遠野邸ロビー・異変（旧版）",
-    72: "遠野邸・正門（旧版）",
-    73: "遠野家地下帝国（旧版）",
+    68: "遠野邸ホール・廃墟（琥珀）",
+    69: "不夜の賑わい（MBAC）",
+    70: "遠野邸ホール・夜（旧版）",
+    71: "遠野邸ホール・異変（旧版）",
+    72: "遠野邸・正面入り口（旧版）",
+    73: "遠野家地下王国（旧版）",
     74: "真夏の雪（MBAC）",
-    75: "星空の交差点（旧版）",
+    75: "星空の辻（旧版）",
     76: "狂王の森（MBAC）",
-    77: "高層ビル・神殿（Re-ACT）",
-    78: "神殿最上階・朱月（Re-ACT）",
+    77: "高層建築・シュライン（Re-ACT）",
+    78: "シュライン最上階・朱月（Re-ACT）",
     79: "食後のひととき（Re-ACT）",
     80: "真夏の雪（Re-ACT）",
     81: "魔法使いの夜（Re-ACT）",
     82: "電波異常空間（静止）",
-    83: "遠野邸ロビー・廃墟（静止）",
+    83: "遠野邸ホール・廃墟（静止）",
     84: "Gの食卓（静止）",
 }
 
@@ -116,7 +117,8 @@ def build(game: Path, out_root: Path) -> None:
         save_dds_dxt5(dst_sel, sel)
 
         card = opening(bg_tpl)
-        reletter(card, (0, 0, *card.size), jp_text, align="right", font=jp_font, slant=0.12, edge=1.25)
+        reletter(card, (0, 0, *card.size), jp_text, align="right", font=jp_font, slant=0.12,
+                 edge=1.25, fit_height=True)
         dst_bg = out_root / f"jpn/mbac/art/grp/nextstage_aa/bg_name/map_bg00{stage:02}.dds"
         save_dds_dxt5(dst_bg, card)
         preview_items.append((f"st{stage:02}", sel))

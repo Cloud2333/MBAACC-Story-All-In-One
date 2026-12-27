@@ -57,8 +57,13 @@ class Video {
         return true;
     }
 
-    bool readNext() {
-        for (unsigned i = 0; !next_ && !end_ && i < 64; ++i) {
+    // Count every ReadSample, including ticks and format changes. One budget
+    // spans the whole update, including the lookahead for the following frame.
+    static constexpr unsigned SampleBudget = 64;
+    unsigned stalled_ = 0;
+    bool readNext(unsigned& remaining) {
+        while (!next_ && !end_ && remaining) {
+            --remaining;
             DWORD flags = 0;
             if (FAILED(reader_->ReadSample(stream, 0, nullptr, &flags, &nextTime_, &next_)) ||
                 (flags & MF_SOURCE_READERF_ERROR)) return false;
@@ -147,6 +152,7 @@ public:
         mf_ = com_ = end_ = dirty_ = hadSample_ = false;
         stride_ = nextStride_ = 0;
         nextTime_ = lastTime_ = 0;
+        stalled_ = 0;
         width_ = height_ = decodedHeight_ = nextHeight_ = 0;
     }
     bool openChapter(const std::filesystem::path& commonRoot, const wchar_t* chapter) {
@@ -193,7 +199,7 @@ public:
     bool advance(unsigned ms) {
         if (!reader_) return false;
         const LONGLONG time = LONGLONG(ms) * 10000;
-        if (time < lastTime_ || time - lastTime_ > 20000000) {
+        if (time < lastTime_ || (!end_ && time - lastTime_ > 20000000)) {
             PROPVARIANT pos{};
             pos.vt = VT_I8;
             pos.hVal.QuadPart = time;
@@ -202,17 +208,25 @@ public:
             current_.Reset();
             dirty_ = true;
             end_ = false;
+            stalled_ = 0;
         }
         lastTime_ = time;
         // Discard late frames without uploading them; keep one pending sample
         // so a future PTS is never shown early.
-        if (!readNext()) return false;
-        while (next_ && nextTime_ <= time) {
+        unsigned remaining = SampleBudget;
+        if (!readNext(remaining)) return false;
+        while (next_ && nextTime_ <= time && remaining) {
+            const auto previous = nextTime_;
             current_ = std::move(next_);
             decodedHeight_ = nextHeight_;
             stride_ = nextStride_;
             dirty_ = true;
-            if (!readNext()) return false;
+            if (!readNext(remaining)) return false;
+            if (next_ && nextTime_ <= previous) {
+                if (++stalled_ >= 4) return false;
+            } else {
+                stalled_ = 0;
+            }
         }
         if (current_ || next_) {
             hadSample_ = true;

@@ -1,0 +1,232 @@
+{
+  "cues": [
+    {
+      "start_ms": 8100,
+      "end_ms": 9220,
+      "speaker": "arc",
+      "kor": "어~이!"
+    },
+    {
+      "start_ms": 9625,
+      "end_ms": 12370,
+      "speaker": "arc",
+      "kor": "다들, 살아 있어~?"
+    },
+    {
+      "start_ms": 12925,
+      "end_ms": 17705,
+      "speaker": "ries",
+      "kor": "으음... 머릿속에서 만종이 쾅쾅 울리는군..."
+    },
+    {
+      "start_ms": 17785,
+      "end_ms": 19875,
+      "speaker": "sion",
+      "kor": "심각한 대미지는 없습니다."
+    },
+    {
+      "start_ms": 19955,
+      "end_ms": 23660,
+      "speaker": "satsuki",
+      "kor": "으으... 일단은 괜찮아요..."
+    },
+    {
+      "start_ms": 23740,
+      "end_ms": 26265,
+      "speaker": "arc",
+      "kor": "응, 역시 튼튼하네."
+    },
+    {
+      "start_ms": 26460,
+      "end_ms": 28580,
+      "speaker": "arc",
+      "kor": "그럼 한 번 헤엄칠까?"
+    },
+    {
+      "start_ms": 28660,
+      "end_ms": 30620,
+      "speaker": "sion",
+      "kor": "그만두는 편이 무난하겠군요."
+    },
+    {
+      "start_ms": 30700,
+      "end_ms": 34190,
+      "speaker": "sion",
+      "kor": "해저 모래가 뒤집어져서 진흙탕 바다가 되어 있고,"
+    },
+    {
+      "start_ms": 34270,
+      "end_ms": 37860,
+      "speaker": "sion",
+      "kor": "로봇에서 새어 나오는 비정상적으로 붉은 액체의 성분도 신경 쓰입니다."
+    },
+    {
+      "start_ms": 38115,
+      "end_ms": 40740,
+      "speaker": "satsuki",
+      "kor": "으악, 전 그만둘래요..."
+    },
+    {
+      "start_ms": 40820,
+      "end_ms": 44055,
+      "speaker": "ries",
+      "kor": "다들, 안 좋은 소식이 하나 더 있어."
+    },
+    {
+      "start_ms": 44135,
+      "end_ms": 46285,
+      "speaker": "sion",
+      "kor": "무슨 일이죠, 리즈?"
+    },
+    {
+      "start_ms": 46470,
+      "end_ms": 52020,
+      "speaker": "ries",
+      "kor": "아무래도 그 워터프루프 지우는 약에 충격이 가해진 모양이야."
+    },
+    {
+      "start_ms": 52100,
+      "end_ms": 54955,
+      "speaker": "arc",
+      "kor": "응? 그게 왜?"
+    },
+    {
+      "start_ms": 55035,
+      "end_ms": 57440,
+      "speaker": "arc",
+      "kor": "약만 무사하면 괜찮지 않아?"
+    },
+    {
+      "start_ms": 57520,
+      "end_ms": 65260,
+      "speaker": "satsuki",
+      "kor": "아, 저기, 시온? 우리가 무사할 확률이 얼마나 돼?"
+    },
+    {
+      "start_ms": 65340,
+      "end_ms": 66590,
+      "speaker": "sion",
+      "kor": "1할 이하입니다."
+    },
+    {
+      "start_ms": 66670,
+      "end_ms": 68965,
+      "speaker": "sion",
+      "kor": "진조의 발이라면 몰라도,"
+    },
+    {
+      "start_ms": 69045,
+      "end_ms": 72825,
+      "speaker": "sion",
+      "kor": "저희 다리로는 우선 폭발 반경 밖으로 나갈 수 없습니다."
+    },
+    {
+      "start_ms": 72950,
+      "end_ms": 74065,
+      "speaker": "sion",
+      "kor": "그러니..."
+    },
+    {
+      "start_ms": 74145,
+      "end_ms": 76700,
+      "speaker": "ries",
+      "kor": "그렇군. 영차, 됐다."
+    },
+    {
+      "start_ms": 76800,
+      "end_ms": 78500,
+      "speaker": "arc",
+      "kor": "응? 악수?"
+    },
+    {
+      "start_ms": 78600,
+      "end_ms": 80450,
+      "speaker": "arc",
+      "kor": "좋긴 한데, 갑자기 왜?"
+    },
+    {
+      "start_ms": 80560,
+      "end_ms": 83450,
+      "speaker": "arc",
+      "kor": "어라? 시온이랑 삿칭까지?"
+    },
+    {
+      "start_ms": 83675,
+      "end_ms": 85060,
+      "speaker": "arc",
+      "kor": "아이참~,"
+    },
+    {
+      "start_ms": 85365,
+      "end_ms": 87640,
+      "speaker": "arc",
+      "kor": "왠지 쑥스럽네~!"
+    },
+    {
+      "start_ms": 87720,
+      "end_ms": 95020,
+      "speaker": "arc",
+      "kor": "저기, 약 넣은 가방에서 플라즈마가 튀고 있는데요오오오..."
+    },
+    {
+      "start_ms": 95100,
+      "end_ms": 97000,
+      "speaker": "satsuki",
+      "kor": "알퀘이드 씨, 부탁드려요!"
+    },
+    {
+      "start_ms": 97245,
+      "end_ms": 100625,
+      "speaker": "sion",
+      "kor": "당신이라면 이 정도 폭발은 별일 아닐 겁니다."
+    },
+    {
+      "start_ms": 100705,
+      "end_ms": 105910,
+      "speaker": "sion",
+      "kor": "그리고 아까 혼자 도망친 일은 별로 신경 쓰지 않으니 오해하지 마세요."
+    },
+    {
+      "start_ms": 105990,
+      "end_ms": 109320,
+      "speaker": "sion",
+      "kor": "이건 어디까지나 합리적 판단에 따른 선택입니다."
+    },
+    {
+      "start_ms": 109400,
+      "end_ms": 110515,
+      "speaker": "arc",
+      "kor": "에에에에엣?!"
+    },
+    {
+      "start_ms": 110595,
+      "end_ms": 112560,
+      "speaker": "arc",
+      "kor": "아니야, 저건 무리라고!"
+    },
+    {
+      "start_ms": 112640,
+      "end_ms": 115275,
+      "speaker": "arc",
+      "kor": "나, 환경 파괴 계열 폭발엔 약하단 말이야!"
+    },
+    {
+      "start_ms": 115355,
+      "end_ms": 116840,
+      "speaker": "arc",
+      "kor": "자, 잠깐, 놔 줘!"
+    },
+    {
+      "start_ms": 116840,
+      "end_ms": 119920,
+      "speaker": "arc",
+      "kor": "갑자기 아프고 끔찍했던 기억이 떠올라!"
+    },
+    {
+      "start_ms": 120000,
+      "end_ms": 121990,
+      "speaker": "arc",
+      "kor": "으아아아아악!"
+    }
+  ]
+}

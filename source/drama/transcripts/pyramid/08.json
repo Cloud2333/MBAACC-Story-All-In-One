@@ -24,7 +24,7 @@
     {
       "start_ms": 8490,
       "end_ms": 11675,
-      "en": "A musician's touch...\nWe could all live\nhappily ever...",
+      "en": "A musician's touch... We could all live happily ever...",
       "ja": "あれは音楽家の職人芸……だからみんなで幸せに……",
       "zh": "那是音乐家的精湛手艺……所以大家一起幸福地……",
       "review": "text_review",
@@ -82,7 +82,7 @@
     {
       "start_ms": 18650,
       "end_ms": 26905,
-      "en": "Osiris Mk. II can barely fight, but here in the\nburial chamber she can set the rules at will...",
+      "en": "Osiris Mk. II can barely fight, but here in the burial chamber she can set the rules at will...",
       "ja": "オシリス改の戦闘能力はなきに等しいものです。\nしかし、この玄室内では任意に\n戦闘ルールを設定できる様で……",
       "zh": "奥西里斯改几乎没有战斗力。不过在这间墓室里，它似乎能随意设定战斗规则……",
       "review": "text_review",
@@ -117,7 +117,7 @@
     {
       "start_ms": 31005,
       "end_ms": 38390,
-      "en": "If you were to fit Osiris Mk. II with a performance upgrade, where would you put it?",
+      "en": "If you added a part to boost Osiris Mk. II's performance, where would you put it?",
       "ja": "もし、オシリス改に機能を向上させるパーツを付けるとしたら、どこに付けるのかしら？",
       "zh": "假如要给奥西里斯改加个提升性能的零件，你会装在哪儿呢？",
       "review": "text_review",
@@ -129,7 +129,7 @@
     {
       "start_ms": 38475,
       "end_ms": 41350,
-      "en": "A performance upgrade...?",
+      "en": "A performance-boosting part...?",
       "ja": "機能を向上させるパーツ……ですか？",
       "zh": "提高性能的零件……吗？",
       "review": "text_review",
@@ -175,7 +175,7 @@
     {
       "start_ms": 48105,
       "end_ms": 51165,
-      "en": "In any case, there's no port\nto plug it into. Impossible.",
+      "en": "In any case, there's no port to plug it into. Impossible.",
       "ja": "そもそも取り付けるための\n端子がないので不可能です。",
       "zh": "况且它连安装零件的接口都没有，根本办不到。",
       "review": "text_review",
@@ -241,7 +241,7 @@
     {
       "start_ms": 61980,
       "end_ms": 63925,
-      "en": "I've caused you\nall such trouble...",
+      "en": "I've caused you all such trouble...",
       "ja": "皆さんにご迷惑を……",
       "zh": "给各位添麻烦了……",
       "review": "text_review",
@@ -252,7 +252,7 @@
     {
       "start_ms": 63300,
       "end_ms": 65450,
-      "en": "Oh, that's not\nquite what...",
+      "en": "Oh, that's not quite what...",
       "ja": "えっ、そうじゃなくて……",
       "zh": "哎，不是那样的……",
       "review": "text_review",
@@ -308,7 +308,7 @@
     {
       "start_ms": 75320,
       "end_ms": 77485,
-      "en": "then backups for both the main\nand auxiliary supplies.",
+      "en": "then backups for both the main and auxiliary supplies.",
       "ja": "さらに両方を二重化します。",
       "zh": "再给主电源和备用电源各加一套备份。",
       "review": "text_review",
@@ -364,7 +364,7 @@
     {
       "start_ms": 83995,
       "end_ms": 86055,
-      "en": "Well, Sion did build her.",
+      "en": "Well, Sion did build the robot.",
       "ja": "シオンが作ったロボットなんだし、",
       "zh": "既然是紫苑造的机器人，",
       "review": "text_review",
@@ -498,7 +498,7 @@
     {
       "start_ms": 107085,
       "end_ms": 109995,
-      "en": "By hijacking the signal line that\nreports the battery's charge level,",
+      "en": "By hijacking the signal line that reports the battery's charge level,",
       "ja": "バッテリーの充電状態の通信線を乗っ取れば、",
       "zh": "只要接管传输电池充电状态的信号线，",
       "review": "text_review",

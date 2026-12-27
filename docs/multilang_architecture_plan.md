@@ -1,8 +1,11 @@
 # MBAACC Steam 三语言架构与实施规格
 
+> [!NOTE]
+> **归档说明**：本文档为 v2 多语言架构的原始设计与取证规格（最初按 `jpn` / `eng` / `zh` 三语言拟定）。当前实现已在此架构上扩展为 **5 语言**（`jpn`、`eng`、`zh`、`kor`、`rus`，`System\_App.ini` `[System] Language=0..4`），并新增生存模式、2v2 搭档/团队对战、日食月与 3 名巨型头目、历代战前开场演出及扩展选人 BGM。最新的使用与构建说明请参阅根目录的 [README.md](../README.md) 与 [README.zh-CN.md](../README.zh-CN.md)。下文附录 A、B、C 作为 x86 补丁边界、字符串账本与原版 SHA-256 基线原样保留。
+
 2026-12-20 · x86 Steam · 设计与离线取证 · 代码尚未实施
 
-目标目录为 `F:\MBAACC\MBAACC_CN`，宿主为 `G:\SteamLibrary\steamapps\common\MELTY BLOOD Actress Again Current Code\MBAA.exe`。以下用 R 表示项目根，G 表示游戏目录，D 表示 G 下的 MBAACC_CN。审计仅作静态反汇编、源代码与本地资源比对、原图解码、音频抽样相关分析。没有启动游戏、构建或部署，也没有触发存档。本文的“实测”限于上述离线范围。跨区域系统的显示、未命中路径、线程时序及设备丢失必须通过第 10 节后才能签收。
+目标目录为项目根 `<REPO_ROOT>`，宿主为 `<STEAM_GAME_DIR>\MBAA.exe`。以下用 R 表示项目根，G 表示游戏目录，D 表示 G 下的 MBAACC_CN。审计仅作静态反汇编、源代码与本地资源比对、原图解码、音频抽样相关分析。没有启动游戏、构建或部署，也没有触发存档。本文的“实测”限于上述离线范围。跨区域系统的显示、未命中路径、线程时序及设备丢失必须通过第 10 节后才能签收。
 
 ## 1. 结论与产品约定
 
@@ -34,8 +37,7 @@ R/
     third_party/         JSON、stb_vorbis 等及原授权
   tools/
     builders/            各模式生成器及 vn/，共用 source/patch，不反向导入 tools
-    checks/              离线、原生、Unicorn、资源覆盖、ZIP 和迁移对账
-    authoring/ research/ 翻译工具、原版研究与离线探针
+    authoring/           内容编辑辅助工具
     package_release.py   玩家说明.txt
   .build/
     inputs.local.json    仅本机路径、来源与哈希，原始提取物保留原位
@@ -318,7 +320,7 @@ Options 当前页 VA 81E970，大小 E0h，+D8 指向 104h 帮助对象。`11E58
 
 - 实读 source/drama/transcripts 19 章（pyramid 10、ladies 9），1626 cue，ja/zh 字段齐备。radio 两章 173+174=347 cue，含 ja 和 text，后者为旧中文字段。35 条 comments 外加第一集 sign 一条，同样用 ja/text。字段存在不代表审校完成。导入统一为 jpn/eng/zh，缺少的英文按说话者、角色口吻和原音上下文翻译。场景、时钟、角色 ID、立绘、音频、视频与无字 UI 进 common；每语一个 library.json、21 章文字、姓名牌、ED 字图与字形索引、菜单提示、专辑及章节名、评论、标牌。保持同一说话者连续 cue 不闪动头像。
 - `build_drama.py`、`drama_menu.py` 和 `drama_player.h` 共用一个曲目 ID 清单，播放器接受 `commonRoot + localeRoot`。禁止把旧编译器丢弃 ja 后的成品当作唯一来源。关闭时停止视频读取、清理字幕纹理、picture 和 ink_ 缓存，按 epoch 加载。暂停与退出走原生接口，沿用既有音量、响度与样本时钟。
-- 新源在 `G:\Downloads\Back_Alley_Alliance_1.mp4` 和 `_2.mp4`，分别 SHA-256 `0cf9029b2f406add1edb5eec5df6f4526d8f436b0999e53600668693d9937bf8`、`daca8342289c34749b349600c88277d074a2824e09235077ed6d9a21e4363310`。两集均 H.264、640×360、30 fps、AAC 44100 Hz，起点 0，分别 22800/24300 帧，760/810 秒。原版成品为 640×360 15 fps 与 512×288 30000/1001。按解码单声道混合的 4 秒窗口，在 15、200、430、690 秒实测 `新事件时间−旧事件时间` 约 +27.80 ms、−90.43 至 −90.45 ms。第二集 746 秒窗口无有效相关，不能作为锚点。
+- 新源为 `Back_Alley_Alliance_1.mp4` 和 `_2.mp4`，分别 SHA-256 `0cf9029b2f406add1edb5eec5df6f4526d8f436b0999e53600668693d9937bf8`、`daca8342289c34749b349600c88277d074a2824e09235077ed6d9a21e4363310`。两集均 H.264、640×360、30 fps、AAC 44100 Hz，起点 0，分别 22800/24300 帧，760/810 秒。原版成品为 640×360 15 fps 与 512×288 30000/1001。按解码单声道混合的 4 秒窗口，在 15、200、430、690 秒实测 `新事件时间−旧事件时间` 约 +27.80 ms、−90.43 至 −90.45 ms。第二集 746 秒窗口无有效相关，不能作为锚点。
 - `drama_radio.prepare` 现写死旧日文源名，改成显式来源清单。以新版视频 PTS 为基准，新片音轨生成校准 OGG，记录源 SHA、帧数、采样数、版本、目标响度与 peak。若源 cue 在旧时间轴，仅构建时应用一次 `newMs=clamp(oldMs+{28,-90},0,duration)`，包括 cue 两端、基于旧画面的评论、标牌、章节锚点和截止时间。旧 Ep2 play_until_ms=774500，如保持同一内容应为 774410，不能自行延长到 810000。时间基准改变时更新旧 source_sha256 校验并保留 provenance。已按新片重打的时间戳不二次移动。播放器按 OGG 采样时钟取视频样本，不能再移音轨；重新核对固定画面文字、开头、中段、尾段、暂停、快进和结束。复核媒体中内嵌文字，若需本地覆盖则另建每语遮罩/字幕。
 
 ### 7.7 Heroine12
@@ -337,7 +339,7 @@ Options 当前页 VA 81E970，大小 E0h，+D8 指向 104h 帮助对象。`11E58
 
 ### 8.1 权威来源与实际差异
 
-PS2 `F:\MBAACC\AA_PS2_SLPM-55184\mepRofs\SCR` 共有 234 个 TXT，含 13 个文件名匹配 BOSS。逐项检查表明，**Steam 原版 0007.p 同时包含正式 10 个剧情脚本与 2 张表的 jpn、eng 文件**。十二份 jpn 全部和 PS2 同名文件逐字节相同。对十份正式脚本用 story.scan 检查 kind、ordinal、voice；将可见文字替换为占位符，去空白与整行注释再比较，两语指令序列一致。英文 137 个单元无日文假名或汉字命中，含日文注释无需误判为画面残留。story_corrections 的 137 键均有非空中文。该结果证明来源和键覆盖，不代表译文、字形和运行时已验收。
+PS2 `<PS2_AA_DIR>\mepRofs\SCR` 共有 234 个 TXT，含 13 个文件名匹配 BOSS。逐项检查表明，**Steam 原版 0007.p 同时包含正式 10 个剧情脚本与 2 张表的 jpn、eng 文件**。十二份 jpn 全部和 PS2 同名文件逐字节相同。对十份正式脚本用 story.scan 检查 kind、ordinal、voice；将可见文字替换为占位符，去空白与整行注释再比较，两语指令序列一致。英文 137 个单元无日文假名或汉字命中，含日文注释无需误判为画面残留。story_corrections 的 137 键均有非空中文。该结果证明来源和键覆盖，不代表译文、字形和运行时已验收。
 
 |脚本（省略 .txt）|JP 页|EN 页|ZH 键|触发与必要处理|
 |---|---:|---:|---:|---|
@@ -393,19 +395,19 @@ PS2 `F:\MBAACC\AA_PS2_SLPM-55184\mepRofs\SCR` 共有 234 个 TXT，含 13 个文
 
 |包|唯一写入范围|输出与依赖|
 |---|---|---|
-|A 集成与 ABI|build.cmd、source/runtime/hook.cpp、dinput8.def、README.md、source/runtime/i18n/api.h、source/patch/make_patch.py|冻结 ABI、调用约定、构建入口和 patch list，合并各模块，唯一发布 stage 的进程|
+|A 集成与 ABI|build.cmd、source/runtime/hook.cpp、dinput8.def、README.md、source/runtime/i18n/api.h、source/patch/build_v2_release.py|冻结 ABI、调用约定、构建入口和 patch list，合并各模块，唯一发布 stage 的进程|
 |B 账本、目录、打包|source/patch/catalog.py、source/patch/filepac.py、tools/builders/migrate_content.py、tools/package_release.py、tools/玩家说明.txt|旧树清单、规范化和目录 schema、增量导出、manifest、授权与 ZIP，先于各模式写入|
 |C 文件与语言运行时|source/runtime/i18n/{overlay,language,options}.h|resolver、INI、选项、原包保护和事务，向 A 交付明确回调，不改 hook.cpp|
 |D 缓存|source/runtime/i18n/{resources,info,gametext}.h|字库、纹理、场景生命周期、网络、GameText 与设备重建，依赖 C 的快照接口|
-|E Windows 文字|source/runtime/i18n/{gdi,d3dx,windows_text}.h、tools/checks/check_text_native.cpp|宽字符桥、边界、字形、回放提示、字体缺失与错误注入|
-|F 基础 UI|source/patch/{ui_labels,ui_textures,textures,command_textures,preview_text,extra_text,drama_menu}.py、source/runtime/i18n/menu.h、各语言 base/ui|菜单 token、字图、别名、三语提示合成、系统和训练资源，收集各模式提供的键值片段|
+|E Windows 文字|source/runtime/i18n/{gdi,d3dx,windows_text}.h|宽字符桥、边界、字形、回放提示、字体缺失与错误注入|
+|F 基础 UI|source/patch/{ui_labels,ui_textures,textures,command_textures,preview_text,extra_text,drama_menu}.py、source/runtime/i18n/menu.h、各语言 base/ui|菜单 token、字图、别名、多语言提示合成、系统和训练资源，收集各模式提供的键值片段|
 |G 剧情引擎与 VS|source/patch/{font_cn,story,legacy_stories,react_endings,latin_text}.py、source/runtime/edition_ui.h、各语言 base/story、vs|统一中间格式、字库分配和编码、胜利表及唯一 alias registry。其他人只交 UTF-8 槽和控制模板|
-|H Boss|tools/builders/prepare_boss_rush.py、source/runtime/boss_rush.h、各层 boss_rush、tools/checks/check_boss_ha6.py|先复用 Steam 137 英文单元和日文，适配表、脚本、声音、姓名并交 G 编译|
+|H Boss|tools/builders/prepare_boss_rush.py、source/runtime/boss_rush.h、各层 boss_rush|先复用 Steam 137 英文单元和日文，适配表、脚本、声音、姓名并交 G 编译|
 |I 两个旧街机|tools/builders/{import_react,import_mbac}.py、各层 react、mbac|按来源提取、语义对齐、英译、结局和角色素材，G 处理共享转换器。可按两个作品再拆|
-|J VN|vn_ingame 源码、研究、构建和原生检查的迁移目标及各层 vn|维护脚本 PC、路线、UI、存档与新源补齐，迁移后仅编辑新位置|
-|K Drama|tools/builders/{build_drama,drama_radio}.py、source/runtime/drama_{player,video}.h、各层 drama、tools/checks/check_drama_native.cpp|三语剧本与 UI、视频、声音、时钟、字幕检查|
-|L Heroine12|tools/builders/build_heroine12.py、source/runtime/heroine12_{player,vm,audio}.h、各层 heroine12、tools/checks/check_heroine12_native.cpp、audit_heroine12_*|原站解析、13 章、分句、图像、战斗和原生回归|
-|M 独立 QA|tools/checks/offline_regression.py、tools/checks/check_multilang*.py、tools/checks/check_switch_native.cpp、测试基准|从原版和旧版本独立生成对照，验证 A–L 的输出，不改被测实现|
+|J VN|vn_ingame 源码、研究、构建与各层 vn|维护脚本 PC、路线、UI、存档与新源补齐，迁移后仅编辑新位置|
+|K Drama|tools/builders/{build_drama,drama_radio}.py、source/runtime/drama_{player,video}.h、各层 drama|多语言剧本与 UI、视频、声音、时钟、字幕生成|
+|L Heroine12|tools/builders/build_heroine12.py、source/runtime/heroine12_{player,vm,audio}.h、各层 heroine12|原站解析、13 章、分句、图像与战斗脚本编译|
+|M 独立 QA|发布清单与只读核对基准|从原版和旧版本独立生成对照，验证 A–L 的输出，不改被测实现|
 
 **顺序和准入。**
 
@@ -417,21 +419,17 @@ PS2 `F:\MBAACC\AA_PS2_SLPM-55184\mepRofs\SCR` 共有 234 个 TXT，含 13 个文
 
 ## 10. 验证矩阵与拒收条件
 
-**既有基准入口。** 以下是后续执行说明，当前审计没有运行这些会生成文件或修改构建树的命令。x86 MSVC 环境，G 指上文游戏目录。迁移后入口转发到同一套断言；三语检查通过独立的只读 manifest 视图给原生 harness 提供目标目录。
+**构建与只读校验入口。** 以下为公开源码仓保留的构建、只读核对与打包命令（x86 MSVC 环境，G 指上文游戏目录）：
 
 ```powershell
 .\build.cmd --game "$G"
-python tools/checks/offline_regression.py --staged --game "$G" --drama-native "$DramaCheck"
-python tools/builders/build_drama.py --verify-only
-python tools/builders/build_heroine12.py --verify-only
-python vn_ingame/run_offline.py --rounds 3
-python vn_ingame/local_opening.py --package vn_ingame/packages/react-story-opening --check .build/vn_ingame/offline_check.exe
-& $DramaCheck $DramaView $DramaPreview "$G\MBAA.exe"
-& $HeroineCheck $HeroineView $HeroinePreview
-python tools/package_release.py --staged --game "$G" --output "$Zip"
+python -B source/patch/build_v2_release.py --verify-only --game "$G"
+python -B tools/builders/build_drama.py --verify-only
+python -B tools/builders/build_heroine12.py --verify-only
+python -B tools/package_release.py --staged --game "$G" --output "$Zip"
 ```
 
-连同 check_arcade_sources、check_arcade_endings、check_boss_ha6、check_dialogue_bgm、audit_heroine12_battles.cjs、audit_heroine12_glossary、VN 既有原版指令模拟和播放器检查一起执行。Heroine12 的 web-routes.json 依赖与原生预览目录一并固定。保留原始退出码、测试版本、输入 SHA、输出清单、截图与失败位置。旧检查依赖硬编码路径时迁移输入适配层，禁止用空目录、跳过检测、--allow-jp-fallback 或拷贝旧成品骗过检查。
+验收时需保留原始退出码、输入 SHA、输出清单与失败位置，禁止用空目录、跳过检测、--allow-jp-fallback 或拷贝旧成品绕过校验。
 
 |层级|必须完成的观察|拒收条件|
 |---|---|---|

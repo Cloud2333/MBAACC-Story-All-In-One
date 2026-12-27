@@ -11,9 +11,9 @@ from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED, ZipInfo
 sys.dont_write_bytecode = True
 MOD = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MOD / "source/patch"))
-from build_v2_release import GAME, STAGE, verify_master, verify_release_tree
+from build_v2_release import GAME, STAGE, verify_master
 from asset_io import read_unique_json
-from catalog import ABI, SCHEMA, ActivePointer, file_hash, require
+from catalog import ABI, SCHEMA, ActivePointer, file_hash, require, verify_release_tree
 
 
 def check_exports(raw, pe):
@@ -62,8 +62,9 @@ def proxy(path):
     check_exports(raw, pe)
     require((SCHEMA, ABI) == (2, 1) and all(token in raw for token in (
         b"v2 catalog active", b"Manifest revision mismatch",
-        b"grp/menu_atlas_jpn", b"grp/menu_atlas_eng", b"grp/menu_atlas_zh")),
-        "Missing v2 catalog or trilingual proxy support")
+        b"grp/menu_atlas_jpn", b"grp/menu_atlas_eng", b"grp/menu_atlas_zh",
+        b"grp/menu_atlas_kor", b"grp/menu_atlas_rus")),
+        "Missing v2 catalog or 5-language proxy support")
     return raw
 
 
@@ -93,12 +94,14 @@ def player_files(dll):
         "MBAACC_CN/licenses/stb_vorbis-LICENSE.txt": license_text.encode(),
         "MBAACC_CN/玩家说明.txt": (MOD / "tools/玩家说明.txt").read_bytes(),
     }
-    require(all(files.values()) and "v2.1".encode() in files["MBAACC_CN/玩家说明.txt"], "Incomplete player files")
+    require(all(files.values()) and "v2".encode() in files["MBAACC_CN/玩家说明.txt"], "Incomplete player files")
     return files
 
 
 def output_path(target, root, game, dry_run=False):
-    target = target.resolve()
+    target = Path(target).resolve()
+    root = Path(root).resolve()
+    game = Path(game).resolve()
     require(target.suffix.lower() == ".zip" and target.name.lower() != "mbaacc_cn_steam_v1.0.zip",
             "Expected a ZIP destination distinct from the protected v1.0 archive")
     require(not target.is_relative_to(root) and not target.is_relative_to(game),
@@ -122,7 +125,8 @@ def package(root, game, hook, output, dry_run=False, *, staged=False):
     paths = ["active.json", prefix + "manifest.json", *(prefix + r.rel_path for r in catalog.files)]
     entries = {**extras, **{"MBAACC_CN/" + path: root / path for path in paths}}
     names = sorted(entries)
-    require(len(names) == len(set(k.casefold() for k in names)) == len(catalog.files) + 6, "ZIP collision")
+    require(len(names) == len(set(k.casefold() for k in names)) == len(catalog.files) + len(extras) + 2,
+            "ZIP collision")
     print(f"rev={catalog.rev} files={len(entries)} stock=11/11 DLL={sha256(extras['dinput8.dll']).hexdigest()}",
           flush=True)
     if dry_run:
@@ -147,8 +151,7 @@ def package(root, game, hook, output, dry_run=False, *, staged=False):
                             shutil.copyfileobj(stream, dest, 1 << 20)
         with ZipFile(pending) as archive:
             require(archive.namelist() == names, "Unexpected ZIP member or order")
-            bad = archive.testzip()
-            require(bad is None, f"ZIP CRC mismatch: {bad}")
+            # extractall reads every member to EOF, checking its CRC before SHA-256 readback.
             archive.extractall(extracted)
         check = verify_release_tree(extracted / "MBAACC_CN", catalog.stock_hashes)
         require(check.rev == catalog.rev, "Revision changed while packaging")

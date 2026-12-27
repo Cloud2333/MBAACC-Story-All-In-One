@@ -1,0 +1,214 @@
+{
+  "cues": [
+    {
+      "start_ms": 9335,
+      "end_ms": 15070,
+      "speaker": "satsuki",
+      "kor": "좋다~, 다 같이 나들이! 바다는 정말 오랜만이거든!"
+    },
+    {
+      "start_ms": 15150,
+      "end_ms": 18650,
+      "speaker": "sion",
+      "kor": "뭐, 이런 시간에\n돌아다니는 것 자체가 없었으니까요."
+    },
+    {
+      "start_ms": 18650,
+      "end_ms": 21365,
+      "speaker": "arc",
+      "kor": "시엘 같은 애가 시끄럽게 구니까~."
+    },
+    {
+      "start_ms": 21675,
+      "end_ms": 25555,
+      "speaker": "arc",
+      "kor": "아, 근데 이 멤버면\n차가 아니어도 됐을지 모르겠네."
+    },
+    {
+      "start_ms": 25635,
+      "end_ms": 27620,
+      "speaker": "sion",
+      "kor": "아니요, 밤이라면 몰라도,"
+    },
+    {
+      "start_ms": 27700,
+      "end_ms": 31610,
+      "speaker": "sion",
+      "kor": "대낮에 저희가 전력 질주하고 있으면 너무 눈에 띕니다."
+    },
+    {
+      "start_ms": 32070,
+      "end_ms": 36125,
+      "speaker": "sion",
+      "kor": "그건 그렇고, 이것저것\n다 준비해 주셔서 감사합니다,"
+    },
+    {
+      "start_ms": 36205,
+      "end_ms": 37045,
+      "speaker": "sion",
+      "kor": "진조의 공주님."
+    },
+    {
+      "start_ms": 37125,
+      "end_ms": 41785,
+      "speaker": "arc",
+      "kor": "그야 너희가 초강력 자외선 차단제를 사느라\n가진 돈을 몽땅 써 버려서,"
+    },
+    {
+      "start_ms": 41865,
+      "end_ms": 44700,
+      "speaker": "arc",
+      "kor": "차는커녕 도시락도 못 준비한다고 하잖아."
+    },
+    {
+      "start_ms": 45005,
+      "end_ms": 46255,
+      "speaker": "arc",
+      "kor": "어쩔 수 없잖아."
+    },
+    {
+      "start_ms": 46440,
+      "end_ms": 49655,
+      "speaker": "satsuki",
+      "kor": "으, 죄송해요! 정말 감사합니다!"
+    },
+    {
+      "start_ms": 49735,
+      "end_ms": 52825,
+      "speaker": "satsuki",
+      "kor": "이 은혜는 언젠가 꼭 보답할게요!"
+    },
+    {
+      "start_ms": 52930,
+      "end_ms": 56050,
+      "speaker": "arc",
+      "kor": "'언젠가'라... 음."
+    },
+    {
+      "start_ms": 56135,
+      "end_ms": 57885,
+      "speaker": "arc",
+      "kor": "별로 신경 쓰지 않아도 돼."
+    },
+    {
+      "start_ms": 57965,
+      "end_ms": 59980,
+      "speaker": "arc",
+      "kor": "삿칭은 평소에도 열심히 하잖아."
+    },
+    {
+      "start_ms": 60060,
+      "end_ms": 63225,
+      "speaker": "arc",
+      "kor": "밤거리 순찰한 보답이라고 치지 뭐."
+    },
+    {
+      "start_ms": 63415,
+      "end_ms": 64700,
+      "speaker": "ries",
+      "kor": "그런가..."
+    },
+    {
+      "start_ms": 64780,
+      "end_ms": 67045,
+      "speaker": "ries",
+      "kor": "오해하고 있었군, 흡혈귀."
+    },
+    {
+      "start_ms": 67125,
+      "end_ms": 69580,
+      "speaker": "ries",
+      "kor": "무자비한 폭군인 줄만 알았는데,"
+    },
+    {
+      "start_ms": 69660,
+      "end_ms": 72080,
+      "speaker": "ries",
+      "kor": "당신도 제법 훌륭한 인물이었군요."
+    },
+    {
+      "start_ms": 72160,
+      "end_ms": 73360,
+      "speaker": "arc",
+      "kor": "아하하하하!"
+    },
+    {
+      "start_ms": 73595,
+      "end_ms": 76645,
+      "speaker": "arc",
+      "kor": "오해 아니니까 딱히 상관없어!"
+    },
+    {
+      "start_ms": 76725,
+      "end_ms": 77670,
+      "speaker": "arc",
+      "kor": "좋~아!"
+    },
+    {
+      "start_ms": 77750,
+      "end_ms": 80270,
+      "speaker": "arc",
+      "kor": "더 스피드 업!"
+    },
+    {
+      "start_ms": 85600,
+      "end_ms": 88715,
+      "speaker": "arc",
+      "kor": "평일 낮에는 도로가 한산해서 좋네~!"
+    },
+    {
+      "start_ms": 89300,
+      "end_ms": 90635,
+      "speaker": "sion",
+      "kor": "그나저나,"
+    },
+    {
+      "start_ms": 90715,
+      "end_ms": 93280,
+      "speaker": "sion",
+      "kor": "교통량이 너무 적은 게 아닐까요."
+    },
+    {
+      "start_ms": 93360,
+      "end_ms": 95183,
+      "speaker": "ries",
+      "kor": "원래 늘 이렇지 않아?"
+    },
+    {
+      "start_ms": 95540,
+      "end_ms": 97090,
+      "speaker": "sion",
+      "kor": "이 해안도로로 접어든 뒤로,"
+    },
+    {
+      "start_ms": 97515,
+      "end_ms": 100185,
+      "speaker": "sion",
+      "kor": "마주 오는 차가 단 한 대도 없다는 건..."
+    },
+    {
+      "start_ms": 100265,
+      "end_ms": 103990,
+      "speaker": "arc",
+      "kor": "으음... 저게 뭐지?"
+    },
+    {
+      "start_ms": 104185,
+      "end_ms": 108045,
+      "speaker": "sion",
+      "kor": "소동물 형태의 무언가가 도로에 바리케이드를 설치하고,"
+    },
+    {
+      "start_ms": 108125,
+      "end_ms": 109985,
+      "speaker": "sion",
+      "kor": "검문하고 있는 듯 보입니다."
+    },
+    {
+      "start_ms": 110065,
+      "end_ms": 113085,
+      "speaker": "satsuki",
+      "kor": "소동물 형태...라고요?"
+    }
+  ]
+}

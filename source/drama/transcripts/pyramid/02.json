@@ -60,7 +60,7 @@
     {
       "start_ms": 13130,
       "end_ms": 15945,
-      "en": "but I trust it'll be as\nsoundproof as a karaoke booth.",
+      "en": "but I trust it'll be as soundproof as a karaoke booth.",
       "ja": "カラオケボックスぐらいの防音は欲しいところだ。",
       "zh": "至少也得有卡拉OK包厢那样的隔音效果吧。",
       "review": "text_review",
@@ -82,7 +82,7 @@
     {
       "start_ms": 17690,
       "end_ms": 20410,
-      "en": "The robot operates on a simple principle.",
+      "en": "The concept behind the robot is simple.",
       "ja": "あのロボットのコンセプトは単純ですから。",
       "zh": "那台机器人的设计思路很简单。",
       "review": "text_review",
@@ -93,7 +93,7 @@
     {
       "start_ms": 20650,
       "end_ms": 23705,
-      "en": "We're playing SimHouse here, hardly SimCity.",
+      "en": "The model's more SimHouse than SimCity.",
       "ja": "シムシティならぬシムハウス程度のモデル、",
       "zh": "这次要做的是「模拟住宅」，又不是《模拟城市》，",
       "review": "text_review",
@@ -104,7 +104,7 @@
     {
       "start_ms": 23990,
       "end_ms": 25870,
-      "en": "It should arrive at\nan optimal solution with ease.",
+      "en": "It should arrive at an optimal solution with ease.",
       "ja": "たやすく最適値を叩き出すでしょう。",
       "zh": "它应该很容易就能算出最优解。",
       "review": "text_review",
@@ -137,9 +137,9 @@
     {
       "start_ms": 30405,
       "end_ms": 35495,
-      "en": "Yes! By tomorrow I'll have my dream house!\nOne story, with an actual roof!",
+      "en": "All right! Tomorrow I get my very own dream house! One story, roof included!",
       "ja": "よーし！一日明けたら、\n念願の屋根付き平屋ゲットだぜー！",
-      "zh": "好嘞！再过一天，梦寐以求的带屋顶的平房就到手啦！",
+      "zh": "好嘞！明天，梦寐以求的带屋顶平房就要到手啦！",
       "review": "text_review",
       "speaker": "satsuki",
       "attribution": "audio_and_context_review",
@@ -170,7 +170,7 @@
     {
       "start_ms": 39420,
       "end_ms": 43960,
-      "en": "Given the chance, why not wish for\na house with a garden, at least?",
+      "en": "Given the chance, why not wish for a house with a garden, at least?",
       "ja": "どうせなら、庭付き一戸建てぐらいは\n夢見てもいいんじゃないか？",
       "zh": "难得有机会，至少也可以\n盼着住上带院子的独栋房子吧？",
       "review": "text_review",
@@ -192,7 +192,7 @@
     {
       "start_ms": 52475,
       "end_ms": 55450,
-      "en": "(The back alleys form a labyrinth,\na spiderweb of intersecting paths.)",
+      "en": "(The back alleys form a labyrinth, a spiderweb of intersecting paths.)",
       "ja": "（路地裏は入り組んだ蜘蛛の巣状の迷路です。）",
       "zh": "（小巷子就像一座迷宫，巷道交错如蛛网。）",
       "review": "text_review",
@@ -236,7 +236,7 @@
     {
       "start_ms": 68095,
       "end_ms": 71610,
-      "en": "(the three of us left our familiar\nalley, chatting and laughing.)",
+      "en": "(the three of us left our familiar alley, chatting and laughing.)",
       "ja": "（和気藹々と慣れ親しんだ路地裏を後にした。）",
       "zh": "（有说有笑地离开了住惯的小巷子。）",
       "review": "text_review",
@@ -247,7 +247,7 @@
     {
       "start_ms": 73565,
       "end_ms": 78840,
-      "en": "(When we met back there\nthe following evening, however,)",
+      "en": "(When we met back there the following evening, however,)",
       "ja": "（しかし、次の夜、\n再び路地裏に集まった私たちは、）",
       "zh": "（然而，第二天晚上，我们再度聚在小巷子时，）",
       "review": "text_review",
@@ -258,7 +258,7 @@
     {
       "start_ms": 79025,
       "end_ms": 82550,
-      "en": "(none of us could have predicted\nthe sight that awaited us.)",
+      "en": "(none of us could have predicted the sight that awaited us.)",
       "ja": "（想定外の光景を目の当たりにすることになる。）",
       "zh": "（眼前的景象却完全出乎我们的意料。）",
       "review": "text_review",
@@ -313,7 +313,7 @@
     {
       "start_ms": 111130,
       "end_ms": 113160,
-      "en": "I suspect a conspiracy at\nthe highest levels of government.",
+      "en": "I suspect a conspiracy at the highest levels of government.",
       "ja": "国家規模の陰謀を感じます。",
       "zh": "我怀疑这是国家级的阴谋。",
       "review": "text_review",
@@ -335,7 +335,7 @@
     {
       "start_ms": 115545,
       "end_ms": 118550,
-      "en": "Failure? Responsibility? Those\nwords mean nothing to me. I mean...",
+      "en": "Failure? Responsibility? Those words mean nothing to me. I mean...",
       "ja": "失敗とか責任とか、そういうのは\n私には関わりのないことっていうか、",
       "zh": "什么失败啦、责任啦，跟我都没关系，再说了……",
       "review": "text_review",
@@ -401,7 +401,7 @@
     {
       "start_ms": 131095,
       "end_ms": 135040,
-      "en": "I've long suspected it, Sion. You have no artistic taste whatsoever.",
+      "en": "I've long suspected it, Sion. You have zero artistic sense.",
       "ja": "かねがね思っていたが、\nシオンにはアートのセンスはないな。",
       "zh": "我早就这么觉得了，紫苑果然没什么艺术品位啊。",
       "review": "text_review",
@@ -423,7 +423,7 @@
     {
       "start_ms": 137925,
       "end_ms": 143855,
-      "en": "I specified an interior remodel with\nminimal changes to the exterior.",
+      "en": "I specified an interior remodel with minimal changes to the exterior.",
       "ja": "私はちゃんと外観は現状を極力変更せず、内部だけ改装するよう指示したのです。",
       "zh": "我明明吩咐过它，尽量让外观保持原样，只改造内部。",
       "review": "text_review",
@@ -467,7 +467,7 @@
     {
       "start_ms": 159065,
       "end_ms": 164675,
-      "en": "Well, what a surprise. I took it\nfor another of your tasteless jokes.",
+      "en": "Well, what a surprise. I took it for another of your tasteless jokes.",
       "ja": "まあ驚いた。またあなたのタチの\n悪い冗談だと思っていたのに。",
       "zh": "哎呀，真意外。我还以为你又在开那种恶劣的玩笑呢。",
       "review": "text_review",
@@ -489,7 +489,7 @@
     {
       "start_ms": 167655,
       "end_ms": 172750,
-      "en": "You can tell we're in for\na treat! Isn't it exciting?",
+      "en": "You can tell we're in for a treat! Isn't it exciting?",
       "ja": "見るからに面白おかしくなりそうで、ワクワクいたしますよね！",
       "zh": "一看就知道有好戏可瞧了，真叫人期待，对吧！",
       "review": "text_review",
@@ -500,7 +500,7 @@
     {
       "start_ms": 172910,
       "end_ms": 177305,
-      "en": "Judging by your delight,\nthe situation must be dire.",
+      "en": "Judging by your delight, the situation must be dire.",
       "ja": "あなたがそれほど喜ぶということは、\nかなり深刻な事態のようね。",
       "zh": "你这么高兴，看来事态相当严重呢。",
       "review": "text_review",
@@ -632,7 +632,7 @@
     {
       "start_ms": 209325,
       "end_ms": 213495,
-      "en": "Much as I hate to admit it,\nthe witnesses seem to agree.",
+      "en": "Much as I hate to admit it, the witnesses seem to agree.",
       "ja": "認めがたいですが、\n目撃証言的にはそうなるようです。",
       "zh": "虽然不愿承认，但从目击证词来看，似乎确实如此。",
       "review": "text_review",
@@ -665,7 +665,7 @@
     {
       "start_ms": 219385,
       "end_ms": 225265,
-      "en": "Are you aware that the base of this\npyramid is eating away at the city?",
+      "en": "Are you aware that the base of this pyramid is eating away at the city?",
       "ja": "じゃあ、このピラミッドの根にあたる部分が街を侵食していることは、もうご存知かしら？",
       "zh": "那你可知道，这座金字塔根部正在侵蚀城市？",
       "review": "text_review",
@@ -698,7 +698,7 @@
     {
       "start_ms": 236700,
       "end_ms": 239790,
-      "en": "It sounded just like someone\ntunneling for a subway.",
+      "en": "It sounded just like someone tunneling for a subway.",
       "ja": "地下鉄工事でも始まったような騒ぎでして。",
       "zh": "那动静，简直就像在挖地铁隧道呢。",
       "review": "text_review",
@@ -709,7 +709,7 @@
     {
       "start_ms": 239870,
       "end_ms": 242460,
-      "en": "Yes, and much as I'd have liked\nto pretend I couldn't hear it,",
+      "en": "Yes, and much as I'd have liked to pretend I couldn't hear it,",
       "ja": "ええ、無視したいところですが、",
       "zh": "是啊，我倒是很想当作没听见，",
       "review": "text_review",
@@ -731,7 +731,7 @@
     {
       "start_ms": 245315,
       "end_ms": 248250,
-      "en": "I came to investigate in hopes\nof nipping it in the bud.",
+      "en": "I came to investigate in hopes of nipping it in the bud.",
       "ja": "早急に解決しようと調べに来たのですが、",
       "zh": "我是想尽快解决问题，才来调查的，",
       "review": "text_review",
@@ -764,7 +764,7 @@
     {
       "start_ms": 252840,
       "end_ms": 257495,
-      "en": "Ten minutes ago this pyramid\nstood less than forty meters tall.",
+      "en": "Ten minutes ago this pyramid stood less than forty meters tall.",
       "ja": "このピラミッド、ほんの10分前までは\n40メートルもなかったのに、",
       "zh": "这座金字塔，明明10分钟前还不到40米高，",
       "review": "text_review",
@@ -808,7 +808,7 @@
     {
       "start_ms": 266980,
       "end_ms": 270455,
-      "en": "The pyramid's swallowing it up\nas if it were the most natural thing.",
+      "en": "The pyramid's swallowing it up as if it were the most natural thing.",
       "ja": "さりげなく自然にこのピラミッドに\n取り込まれていっている。",
       "zh": "正被这座金字塔一点点吞进去，\n好像再自然不过似的。",
       "review": "text_review",
@@ -863,7 +863,7 @@
     {
       "start_ms": 285470,
       "end_ms": 288280,
-      "en": "but what about human rights?\nAre those covered too?",
+      "en": "but what about human rights? Are those covered too?",
       "ja": "人権は守られているんでしょうかね？",
       "zh": "那人权呢？也有保障吗？",
       "review": "text_review",
@@ -885,7 +885,7 @@
     {
       "start_ms": 290015,
       "end_ms": 294945,
-      "en": "W-well... The definition of human\nrights is largely subjective.",
+      "en": "W-well... The definition of human rights is largely subjective.",
       "ja": "そ、それは……人権の基準は\n割と主観によるものが多いので、",
       "zh": "这、这个嘛……\n人权的标准很大程度上取决于主观感受，",
       "review": "text_review",
@@ -1050,7 +1050,7 @@
     {
       "start_ms": 332180,
       "end_ms": 335930,
-      "en": "Reluctant as I am, I'll go in and shut\ndown the construction robot at once.",
+      "en": "Reluctant as I am, I'll go in and shut down the construction robot at once.",
       "ja": "不本意ですが、中に入って\n工事ロボットを止めてみせましょう。",
       "zh": "虽然很不情愿，我这就进去让施工机器人停下来。",
       "review": "text_review",
@@ -1094,7 +1094,7 @@
     {
       "start_ms": 341930,
       "end_ms": 346920,
-      "en": "B-but this is way too much\nfor just a couple of people...",
+      "en": "B-but this is way beyond the level one or two people can handle...",
       "ja": "でも、これもう、1人や2人で\nなんとかできるってレベルの話じゃ……",
       "zh": "可、可这已经不是一两个人能应付的了……",
       "review": "text_review",
@@ -1149,7 +1149,7 @@
     {
       "start_ms": 358160,
       "end_ms": 362520,
-      "en": "And surely you two came to do\nmore than give Sion an earful?",
+      "en": "And surely you two came to do more than give Sion an earful?",
       "ja": "そこの2人は、シオンに文句を\n言いに来ただけではあるまい？",
       "zh": "那边的两位，想必也不只是来找紫苑兴师问罪的吧？",
       "review": "text_review",
@@ -1193,7 +1193,7 @@
     {
       "start_ms": 373555,
       "end_ms": 376605,
-      "en": "On the way, I shall expect a full account\nof how this happened.",
+      "en": "On the way, I shall expect a full account of how this happened.",
       "ja": "道すがら事情を説明してもらいますから、",
       "zh": "路上你可得把来龙去脉给我交代清楚，",
       "review": "text_review",
@@ -1215,7 +1215,7 @@
     {
       "start_ms": 379300,
       "end_ms": 384220,
-      "en": "Th-that's a great relief.\nI'm counting on you, Akiha, Kohaku.",
+      "en": "Th-that's a great relief. I'm counting on you, Akiha, Kohaku.",
       "ja": "そ、それは心強い。\nよろしくお願いします、秋葉、琥珀。",
       "zh": "那、那我就放心多了。拜托你们了，秋叶、琥珀。",
       "review": "text_review",
@@ -1226,7 +1226,7 @@
     {
       "start_ms": 384300,
       "end_ms": 388375,
-      "en": "Ah ha ha! I feel so much safer\nwith you here, Miss Akiha!",
+      "en": "Ah ha ha! I feel so much safer with you here, Miss Akiha!",
       "ja": "あははは、秋葉さんがいるなら心強いなー！",
       "zh": "啊哈哈哈，有秋叶小姐在就安心多了！",
       "review": "text_review",
@@ -1281,7 +1281,7 @@
     {
       "start_ms": 398060,
       "end_ms": 400665,
-      "en": "According to my specifications,\nthe front door should be over there.",
+      "en": "According to my specifications, the front door should be over there.",
       "ja": "玄関の設定位置はあちらのはずだ。",
       "zh": "按我的设定，正门应该在那边。",
       "review": "text_review",

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from contextlib import ExitStack
 import json
 from pathlib import Path
-from shutil import copyfile
 import sys
+
+sys.dont_write_bytecode = True
 
 import numpy as np
 from PIL import Image
@@ -13,14 +15,14 @@ from PIL import Image
 MOD = Path(__file__).resolve().parents[2]
 BUILDERS = MOD / "tools/builders"
 AUTHOR = MOD / "source/drama"
-AUDIT_DIR = MOD / ".build/drama/previews-ed-v2/audit"
-STOCK = Path("G:/SteamLibrary/steamapps/common/MELTY BLOOD Actress Again Current Code")
 ASSETS_STAGES_DIR = Path(__file__).parent / "drama_editor_assets/stages"
 OUTPUT_HTML = Path(__file__).parent / "drama_editor.html"
 
 sys.path.insert(0, str(MOD / "source/patch"))
 sys.path.insert(0, str(BUILDERS))
+from asset_io import default_game_dir
 from filepac import FilePac
+STOCK = default_game_dir()
 from textures import STAGES, opening
 from build_drama import stage_assets
 
@@ -220,7 +222,7 @@ def synthesize_stage57(stage58_path: Path, dest_path: Path) -> None:
     """
     with Image.open(stage58_path) as im:
         rgba = np.asarray(im.convert("RGBA"), dtype=np.float32)
-    h, w, _ = rgba.shape
+    h = rgba.shape[0]
     lum = np.clip(rgba[:, :, 0] / 255.0, 0.0, 1.0)
     y_norm = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
     sky_mask = np.clip((0.46 - y_norm) / 0.14, 0.0, 1.0)
@@ -241,50 +243,55 @@ def synthesize_stage57(stage58_path: Path, dest_path: Path) -> None:
 def prepare_stage_thumbnails(native_stages: dict[int, str], game_dir: Path) -> list[dict[str, object]]:
     """Copy or extract preview PNG thumbnails for every native stage in 0000.p bg/bglist.ini."""
     ASSETS_STAGES_DIR.mkdir(parents=True, exist_ok=True)
-    pack3: FilePac | None = None
-    stages_list: list[dict[str, object]] = []
+    sorted_sids = sorted(native_stages)
+    # Process stage 57 last so stage 58 is already materialized on a clean checkout.
+    ordered_sids = [sid for sid in sorted_sids if sid != 57] + ([57] if 57 in native_stages else [])
 
-    for sid in sorted(native_stages):
-        dest = ASSETS_STAGES_DIR / f"stage{sid}.png"
-        audit_src = AUDIT_DIR / f"stage{sid}.png"
-        if audit_src.is_file():
-            copyfile(audit_src, dest)
-        else:
+    def extract_from_pack(pack: FilePac, read_entry, sid: int, dest: Path) -> bool:
+        for ext in ("dds", "png"):
+            entry = f"grp/nextstage_aa/info_bg/map_infobg{sid:02d}.{ext}"
+            if entry in pack.entries:
+                im = opening(read_entry(entry))
+                bbox = im.getbbox()
+                if bbox:
+                    im = im.crop(bbox)
+                im.thumbnail((238, 99), Image.Resampling.LANCZOS)
+                im.save(dest)
+                return True
+        return False
+
+    with ExitStack() as stack:
+        pack3: FilePac | None = None
+        read_pack3 = None
+        for sid in ordered_sids:
+            dest = ASSETS_STAGES_DIR / f"stage{sid}.png"
             if pack3 is None:
                 pack3 = FilePac(game_dir / "0003.p")
-            extracted = False
-            for ext in ("dds", "png"):
-                entry = f"grp/nextstage_aa/info_bg/map_infobg{sid:02d}.{ext}"
-                if entry in pack3.entries:
-                    im = opening(pack3.read(entry))
-                    bbox = im.getbbox()
-                    if bbox:
-                        im = im.crop(bbox)
-                    im.thumbnail((238, 99), Image.Resampling.LANCZOS)
-                    im.save(dest)
-                    extracted = True
-                    break
+                read_pack3 = stack.enter_context(pack3.batch_reader())
+            extracted = extract_from_pack(pack3, read_pack3, sid, dest)
             if not extracted:
-                if sid == 57 and (ASSETS_STAGES_DIR / "stage58.png").is_file():
-                    synthesize_stage57(ASSETS_STAGES_DIR / "stage58.png", dest)
-                elif sid == 57 and (AUDIT_DIR / "stage58.png").is_file():
-                    synthesize_stage57(AUDIT_DIR / "stage58.png", dest)
+                if sid == 57:
+                    stage58_src = ASSETS_STAGES_DIR / "stage58.png"
+                    if not stage58_src.is_file() and not extract_from_pack(pack3, read_pack3, 58, stage58_src):
+                        raise FileNotFoundError(f"Could not locate or extract thumbnail for stage {sid}")
+                    synthesize_stage57(stage58_src, dest)
                 else:
                     raise FileNotFoundError(f"Could not locate or extract thumbnail for stage {sid}")
 
-        # Verify saved thumbnail is readable
-        with Image.open(dest) as check_im:
-            check_im.verify()
+            # Verify saved thumbnail is readable
+            with Image.open(dest) as check_im:
+                check_im.verify()
 
-        stages_list.append({
+    return [
+        {
             "id": sid,
             "name": STAGES.get(sid, f"场地 {sid}"),
             "dat": native_stages[sid],
             "default_bg": STAGE_FALLBACK_BG.get(sid, "alley"),
             "thumb": f"./drama_editor_assets/stages/stage{sid}.png",
-        })
-
-    return stages_list
+        }
+        for sid in sorted_sids
+    ]
 
 
 def collect_editor_data(game_dir: Path) -> dict[str, object]:
@@ -364,6 +371,8 @@ def collect_editor_data(game_dir: Path) -> dict[str, object]:
                 }
                 if "stage" in sc:
                     item["stage"] = sc["stage"]
+                if "cast" in sc:
+                    item["cast"] = list(sc["cast"])
                 scenes_clean.append(item)
             chapters_out[key] = {
                 "key": key,
@@ -442,13 +451,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   --accent-strong: #5c7cfa;
   --accent-bg: rgba(92, 124, 250, 0.16);
   --gold: #fbbf24;
-  --gold-strong: #f59e0b;
   --gold-bg: rgba(251, 191, 36, 0.14);
   --danger: #f87171;
   --danger-bg: rgba(248, 113, 113, 0.14);
   --ok: #34d399;
-  --ok-bg: rgba(52, 211, 153, 0.14);
-  --crimson: #e11d48;
   --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
   --sans: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
   --radius: 8px;
@@ -1984,8 +1990,32 @@ select:focus, .input-text:focus { border-color: var(--accent); background: var(-
     return scenes.map((sc) => {
       const out = { start_ms: Number(sc.start_ms), background: String(sc.background) };
       if (sc.stage !== undefined && sc.stage !== null) out.stage = Number(sc.stage);
+      if (Array.isArray(sc.cast)) out.cast = sc.cast.map(String);
       return out;
     });
+  }
+
+  function castsEqual(a, b) {
+    const hasA = Array.isArray(a);
+    const hasB = Array.isArray(b);
+    if (hasA !== hasB) return false;
+    if (!hasA) return true;
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] !== b[i]) return false;
+    }
+    return true;
+  }
+
+  function isValidCast(cast) {
+    if (cast === undefined) return true;
+    if (!Array.isArray(cast)) return false;
+    const seen = new Set();
+    for (const role of cast) {
+      if (typeof role !== "string" || !BASE.speakers[role] || seen.has(role)) return false;
+      seen.add(role);
+    }
+    return true;
   }
 
   function scenesEqual(a, b) {
@@ -1996,6 +2026,7 @@ select:focus, .input-text:focus { border-color: var(--accent); background: var(-
       const sa = a[i].stage === undefined ? null : a[i].stage;
       const sb = b[i].stage === undefined ? null : b[i].stage;
       if (sa !== sb) return false;
+      if (!castsEqual(a[i].cast, b[i].cast)) return false;
     }
     return true;
   }
@@ -2106,7 +2137,7 @@ select:focus, .input-text:focus { border-color: var(--accent); background: var(-
     if (!match) return "added";
     const s1 = sc.stage === undefined ? null : sc.stage;
     const s2 = match.stage === undefined ? null : match.stage;
-    if (sc.background !== match.background || s1 !== s2) return "changed";
+    if (sc.background !== match.background || s1 !== s2 || !castsEqual(sc.cast, match.cast)) return "changed";
     return "same";
   }
 
@@ -2122,7 +2153,7 @@ select:focus, .input-text:focus { border-color: var(--accent); background: var(-
       const curMap = new Map(ce.scenes.map((s) => [s.start_ms, s]));
       for (const [ms, sc] of curMap) {
         const o = origMap.get(ms);
-        if (!o || o.background !== sc.background || (o.stage ?? null) !== (sc.stage ?? null)) {
+        if (!o || o.background !== sc.background || (o.stage ?? null) !== (sc.stage ?? null) || !castsEqual(o.cast, sc.cast)) {
           sceneChanged++;
         }
       }
@@ -2219,7 +2250,8 @@ select:focus, .input-text:focus { border-color: var(--accent); background: var(-
               (sc) =>
                 typeof sc.start_ms === "number" &&
                 BG_MAP[sc.background] &&
-                (sc.stage === undefined || sc.stage === null || STAGE_MAP[sc.stage])
+                (sc.stage === undefined || sc.stage === null || STAGE_MAP[sc.stage]) &&
+                isValidCast(sc.cast)
             );
             if (valid && !scenesEqual(ce.scenes, baseCh.scenes)) {
               scenes = cloneScenes(ce.scenes);
@@ -2403,8 +2435,10 @@ select:focus, .input-text:focus { border-color: var(--accent); background: var(-
       }
       let scenes = null;
       if (Array.isArray(entry.scenes) && entry.scenes.length > 0) {
-        const cleaned = cloneScenes(entry.scenes).sort((a, b) => a.start_ms - b.start_ms);
+        const rawCastValid = entry.scenes.every((sc) => sc && typeof sc === "object" && isValidCast(sc.cast));
+        const cleaned = rawCastValid ? cloneScenes(entry.scenes).sort((a, b) => a.start_ms - b.start_ms) : [];
         const valid =
+          rawCastValid &&
           cleaned[0].start_ms === 0 &&
           cleaned.every(
             (sc, i) =>
@@ -3041,6 +3075,7 @@ select:focus, .input-text:focus { border-color: var(--accent); background: var(-
       const scIdx = resolveSceneIndex(scenes, cue.start_ms);
       const next = { start_ms: scenes[scIdx].start_ms, background };
       if (stage !== undefined && stage !== null) next.stage = stage;
+      if (Array.isArray(scenes[scIdx].cast)) next.cast = [...scenes[scIdx].cast];
       scenes[scIdx] = next;
 
       const ce = ensureChapterEdit();
@@ -3056,6 +3091,11 @@ select:focus, .input-text:focus { border-color: var(--accent); background: var(-
     const insertMs = state.selectedCueIdx === 0 ? 0 : cue.start_ms;
     const newScene = { start_ms: insertMs, background };
     if (stage !== undefined && stage !== null) newScene.stage = stage;
+    const existingIdx = scenes.findIndex((s) => s.start_ms === insertMs);
+    const inheritedCast = existingIdx !== -1
+      ? scenes[existingIdx].cast
+      : (!state.flashbackEnabled ? scenes[resolveSceneIndex(scenes, insertMs)].cast : undefined);
+    if (Array.isArray(inheritedCast)) newScene.cast = [...inheritedCast];
 
     let toastMsg = "";
     if (state.flashbackEnabled && state.flashbackEndCueNo < ch.cues.length) {
@@ -3064,6 +3104,7 @@ select:focus, .input-text:focus { border-color: var(--accent); background: var(-
       const origAtEnd = scenes[resolveSceneIndex(scenes, ch.cues[endCueIdx].start_ms)];
       const returnScene = { start_ms: returnCue.start_ms, background: origAtEnd.background };
       if (origAtEnd.stage !== undefined && origAtEnd.stage !== null) returnScene.stage = origAtEnd.stage;
+      if (Array.isArray(origAtEnd.cast)) returnScene.cast = [...origAtEnd.cast];
 
       // Remove scenes in [insertMs, returnCue.start_ms] and insert our pair cleanly
       const filtered = scenes.filter((s) => s.start_ms < insertMs || s.start_ms > returnCue.start_ms);
@@ -3073,7 +3114,6 @@ select:focus, .input-text:focus { border-color: var(--accent); background: var(-
       ce.scenes = filtered;
       toastMsg = `已从 #${state.selectedCueIdx + 1} 切入 ${sceneDisplayLabel(newScene)}，并在 #${endCueIdx + 2} 自动切回原背景`;
     } else {
-      const existingIdx = scenes.findIndex((s) => s.start_ms === insertMs);
       if (existingIdx !== -1) scenes[existingIdx] = newScene;
       else {
         scenes.push(newScene);

@@ -1,0 +1,2505 @@
+{
+  "version": 1,
+  "source_baseline": "jpn",
+  "languages": [
+    "jpn",
+    "eng",
+    "zh",
+    "kor",
+    "rus"
+  ],
+  "encoding_policy": {
+    "jpn": "UTF-8 canonical; legacy pack text uses CP932 (Shift-JIS).",
+    "eng": "UTF-8 canonical; legacy pack text uses ASCII / CP932 fullwidth.",
+    "zh": "UTF-8 canonical; runtime UI uses GBK/CP936 and bitmap-zh.",
+    "kor": "UTF-8 canonical; every kor string verified 100% encodable in CP949 (no U+30FB).",
+    "rus": "UTF-8 canonical; every rus string verified 100% encodable in CP1251 (no U+30FB, U+00B7, or U+00D7)."
+  },
+  "characters": {
+    "roster": {
+      "0": {
+        "jpn": "シオン",
+        "eng": "Sion",
+        "zh": "紫苑",
+        "kor": "시온",
+        "rus": "Сион",
+        "full": {
+          "jpn": "シオン・エルトナム・アトラシア",
+          "eng": "Sion Eltnam Atlasia",
+          "zh": "紫苑·艾尔特纳姆·阿特拉西亚",
+          "kor": "시온 엘트남 아틀라시아",
+          "rus": "Сион Эльтнам Атласия"
+        }
+      },
+      "1": {
+        "jpn": "アルクェイド",
+        "eng": "Arcueid",
+        "zh": "爱尔奎特",
+        "kor": "알퀘이드",
+        "rus": "Арквейд",
+        "full": {
+          "jpn": "アルクェイド・ブリュンスタッド",
+          "eng": "Arcueid Brunestud",
+          "zh": "爱尔奎特·布伦史塔德",
+          "kor": "알퀘이드 브륜스터드",
+          "rus": "Арквейд Брюнстад"
+        }
+      },
+      "2": {
+        "jpn": "シエル",
+        "eng": "Ciel",
+        "zh": "希耶尔",
+        "kor": "시엘",
+        "rus": "Сиэль"
+      },
+      "3": {
+        "jpn": "遠野秋葉",
+        "eng": "Tohno Akiha",
+        "zh": "远野秋叶",
+        "kor": "토오노 아키하",
+        "rus": "Тоно Акиха",
+        "short": {
+          "jpn": "秋葉",
+          "eng": "Akiha",
+          "zh": "秋叶",
+          "kor": "아키하",
+          "rus": "Акиха"
+        }
+      },
+      "4": {
+        "jpn": "翡翠＆琥珀",
+        "eng": "Hisui & Kohaku",
+        "zh": "翡翠与琥珀",
+        "kor": "히스이 & 코하쿠",
+        "rus": "Хисуи и Кохаку",
+        "short": {
+          "jpn": "翡翠＆琥珀",
+          "eng": "Hisui&Kohaku",
+          "zh": "翡翠＆琥珀",
+          "kor": "히스이&코하쿠",
+          "rus": "Хисуи и Кохаку"
+        }
+      },
+      "5": {
+        "jpn": "翡翠",
+        "eng": "Hisui",
+        "zh": "翡翠",
+        "kor": "히스이",
+        "rus": "Хисуи"
+      },
+      "6": {
+        "jpn": "琥珀",
+        "eng": "Kohaku",
+        "zh": "琥珀",
+        "kor": "코하쿠",
+        "rus": "Кохаку"
+      },
+      "7": {
+        "jpn": "遠野志貴",
+        "eng": "Tohno Shiki",
+        "zh": "远野志贵",
+        "kor": "토오노 시키",
+        "rus": "Тоно Сики",
+        "short": {
+          "jpn": "志貴",
+          "eng": "Shiki",
+          "zh": "志贵",
+          "kor": "시키",
+          "rus": "Сики"
+        }
+      },
+      "8": {
+        "jpn": "有間都古",
+        "eng": "Arima Miyako",
+        "zh": "有间都古",
+        "kor": "아리마 미야코",
+        "rus": "Арима Мияко",
+        "short": {
+          "jpn": "都古",
+          "eng": "Miyako",
+          "zh": "都古",
+          "kor": "미야코",
+          "rus": "Мияко"
+        }
+      },
+      "9": {
+        "jpn": "ワラキアの夜",
+        "eng": "Wallachia",
+        "zh": "瓦拉齐亚之夜",
+        "kor": "왈라키아의 밤",
+        "rus": "Ночь Валахии",
+        "short": {
+          "jpn": "ワラキア",
+          "eng": "Wallachia",
+          "zh": "瓦拉齐亚",
+          "kor": "왈라키아",
+          "rus": "Валахия"
+        }
+      },
+      "10": {
+        "jpn": "ネロ・カオス",
+        "eng": "Nrvnqsr Chaos",
+        "zh": "尼禄·卡奥斯",
+        "kor": "네로 카오스",
+        "rus": "Неро Хаос",
+        "short": {
+          "jpn": "ネロ",
+          "eng": "Nero",
+          "zh": "尼禄",
+          "kor": "네로",
+          "rus": "Неро"
+        }
+      },
+      "11": {
+        "jpn": "吸血鬼シオン",
+        "eng": "Vampire Sion",
+        "zh": "吸血鬼紫苑",
+        "kor": "흡혈귀 시온",
+        "rus": "Вампир Сион",
+        "short": {
+          "jpn": "Vシオン",
+          "eng": "Sion TATARI",
+          "zh": "吸血鬼紫苑",
+          "kor": "흡혈귀 시온",
+          "rus": "Вампир Сион"
+        }
+      },
+      "12": {
+        "jpn": "暴走アルクェイド",
+        "eng": "Red Arcueid",
+        "zh": "暴走爱尔奎特",
+        "kor": "폭주 알퀘이드",
+        "rus": "Красная Арквейд",
+        "note": "In Russian lore contexts where JP '暴走' is emphasized literally, 'Безумная Арквейд' is an acceptable synonym; use 'Красная Арквейд' for roster/UI consistency."
+      },
+      "13": {
+        "jpn": "赤主秋葉",
+        "eng": "Vermilion Akiha",
+        "zh": "赤主秋叶",
+        "kor": "적주 아키하",
+        "rus": "Алая Акиха"
+      },
+      "14": {
+        "jpn": "メカヒスイ",
+        "eng": "Mech-Hisui",
+        "zh": "机械翡翠",
+        "kor": "메카히스이",
+        "rus": "Меха-Хисуи"
+      },
+      "15": {
+        "jpn": "七夜志貴",
+        "eng": "Nanaya Shiki",
+        "zh": "七夜志贵",
+        "kor": "나나야 시키",
+        "rus": "Наная Сики",
+        "short": {
+          "jpn": "七夜",
+          "eng": "Nanaya",
+          "zh": "七夜",
+          "kor": "나나야",
+          "rus": "Наная"
+        }
+      },
+      "16": {
+        "jpn": "G秋葉",
+        "eng": "G-Akiha",
+        "zh": "巨型秋叶",
+        "kor": "G 아키하",
+        "rus": "G-Акиха",
+        "full": {
+          "jpn": "巨大秋葉",
+          "eng": "Giant Akiha",
+          "zh": "巨型秋叶",
+          "kor": "거대 아키하",
+          "rus": "Гигантская Акиха"
+        },
+        "short": {
+          "jpn": "G秋葉",
+          "eng": "G-Akiha",
+          "zh": "G秋叶",
+          "kor": "G 아키하",
+          "rus": "G-Акиха"
+        }
+      },
+      "17": {
+        "jpn": "弓塚さつき",
+        "eng": "Yumizuka Satsuki",
+        "zh": "弓冢五月",
+        "kor": "유미즈카 사츠키",
+        "rus": "Юмидзука Сацуки",
+        "short": {
+          "jpn": "さつき",
+          "eng": "Satsuki",
+          "zh": "五月",
+          "kor": "사츠키",
+          "rus": "Сацуки"
+        },
+        "nickname": {
+          "jpn": "さっちん",
+          "eng": "Sacchin",
+          "zh": "小五月",
+          "kor": "삿칭",
+          "rus": "Саттин"
+        }
+      },
+      "18": {
+        "jpn": "レン",
+        "eng": "Len",
+        "zh": "莲",
+        "kor": "렌",
+        "rus": "Лен"
+      },
+      "19": {
+        "jpn": "完全武装シエル",
+        "eng": "Powered Ciel",
+        "zh": "完全武装希耶尔",
+        "kor": "완전무장 시엘",
+        "rus": "Вооружённая Сиэль",
+        "full": {
+          "jpn": "完全武装シエル",
+          "eng": "Powered Ciel",
+          "zh": "完全武装希耶尔",
+          "kor": "완전무장 시엘",
+          "rus": "Полностью вооружённая Сиэль"
+        }
+      },
+      "20": {
+        "jpn": "ネコアルク",
+        "eng": "Neco-Arc",
+        "zh": "猫姬",
+        "kor": "네코알크",
+        "rus": "Неко-Арк"
+      },
+      "22": {
+        "jpn": "蒼崎青子",
+        "eng": "Aozaki Aoko",
+        "zh": "苍崎青子",
+        "kor": "아오자키 아오코",
+        "rus": "Аодзаки Аоко",
+        "short": {
+          "jpn": "青子",
+          "eng": "Aoko",
+          "zh": "青子",
+          "kor": "아오코",
+          "rus": "Аоко"
+        }
+      },
+      "23": {
+        "jpn": "白レン",
+        "eng": "White Len",
+        "zh": "白莲",
+        "kor": "화이트 렌",
+        "rus": "Белая Лен",
+        "note": "In Korean story prose, '하얀 렌' is also acceptable when describing her appearance; use '화이트 렌' for roster/UI consistency."
+      },
+      "25": {
+        "jpn": "ネコアルク・カオス",
+        "eng": "Neco-Arc Chaos",
+        "zh": "混沌猫姬",
+        "kor": "네코알크 카오스",
+        "rus": "Неко-Арк Хаос",
+        "short": {
+          "jpn": "ネコカオス",
+          "eng": "Neco-Chaos",
+          "zh": "混沌猫",
+          "kor": "네코 카오스",
+          "rus": "Неко-Хаос"
+        }
+      },
+      "26": {
+        "jpn": "ダミアン軍団",
+        "eng": "Damien Armies",
+        "zh": "达米安军团",
+        "kor": "다미안 군단",
+        "rus": "Армия Дамиана"
+      },
+      "27": {
+        "jpn": "ネコカオス・黒G666",
+        "eng": "Neco Chaos Black G666",
+        "zh": "混沌猫姬·黑G666",
+        "kor": "네코 카오스·블랙 G666",
+        "rus": "Неко-Хаос Чёрный G666",
+        "short": {
+          "jpn": "黒G666",
+          "eng": "Black G666",
+          "zh": "黑G666",
+          "kor": "블랙 G666",
+          "rus": "Чёрный G666"
+        }
+      },
+      "28": {
+        "jpn": "軋間紅摩",
+        "eng": "Kishima Kouma",
+        "zh": "轧间红摩",
+        "kor": "키시마 코우마",
+        "rus": "Кисима Коума",
+        "short": {
+          "jpn": "紅摩",
+          "eng": "Kouma",
+          "zh": "红摩",
+          "kor": "코우마",
+          "rus": "Коума"
+        }
+      },
+      "29": {
+        "jpn": "遠野秋葉（制服）",
+        "eng": "Tohno Akiha (Uniform)",
+        "zh": "远野秋叶（制服）",
+        "kor": "토오노 아키하(교복)",
+        "rus": "Тоно Акиха (форма)",
+        "short": {
+          "jpn": "制服秋葉",
+          "eng": "Seifuku Akiha",
+          "zh": "制服秋叶",
+          "kor": "교복 아키하",
+          "rus": "Акиха (форма)"
+        }
+      },
+      "30": {
+        "jpn": "リーズバイフェ",
+        "eng": "Riesbyfe",
+        "zh": "莉兹拜斐",
+        "kor": "리즈바이페",
+        "rus": "Ризбайфе",
+        "full": {
+          "jpn": "リーズバイフェ・ストリンドヴァリ",
+          "eng": "Riesbyfe Stridberg",
+          "zh": "莉兹拜斐·斯托琳多巴利",
+          "kor": "리즈바이페 스트린드바리",
+          "rus": "Ризбайфе Стридберг"
+        },
+        "short": {
+          "jpn": "リーズ",
+          "eng": "Ries",
+          "zh": "莉兹",
+          "kor": "리즈",
+          "rus": "Риз"
+        }
+      },
+      "31": {
+        "jpn": "ロア",
+        "eng": "Roa",
+        "zh": "罗亚",
+        "kor": "로아",
+        "rus": "Роа",
+        "full": {
+          "jpn": "ミハイル・ロア・バルダムヨォン",
+          "eng": "Michael Roa Valdamjong",
+          "zh": "米哈伊尔·罗亚·巴尔丹姆杨",
+          "kor": "미하일 로아 발담용",
+          "rus": "Михаэль Роа Валдамьонг"
+        }
+      },
+      "32": {
+        "jpn": "オシリスの砂",
+        "eng": "Dust of Osiris",
+        "zh": "奥西里斯之砂",
+        "kor": "오시리스의 모래",
+        "rus": "Прах Осириса"
+      },
+      "33": {
+        "jpn": "両儀式",
+        "eng": "Ryougi Shiki",
+        "zh": "两仪式",
+        "kor": "료우기 시키",
+        "rus": "Рёги Сики",
+        "short": {
+          "jpn": "式",
+          "eng": "Ryougi",
+          "zh": "式",
+          "kor": "료우기",
+          "rus": "Рёги"
+        }
+      },
+      "34": {
+        "jpn": "ネコ＆メカヒスイ",
+        "eng": "Neco & Mech-Hisui",
+        "zh": "猫姬与机械翡翠",
+        "kor": "네코 & 메카히스이",
+        "rus": "Неко и Меха-Хисуи",
+        "short": {
+          "jpn": "ネコ＆メカ",
+          "eng": "Neco & Mech",
+          "zh": "猫姬＆机械翡翠",
+          "kor": "네코&메카",
+          "rus": "Неко и Меха"
+        }
+      },
+      "35": {
+        "jpn": "琥珀＆メカヒスイ",
+        "eng": "Kohaku & Mech-Hisui",
+        "zh": "琥珀与机械翡翠",
+        "kor": "코하쿠 & 메카히스이",
+        "rus": "Кохаку и Меха-Хисуи",
+        "short": {
+          "jpn": "琥珀＆メカ",
+          "eng": "Koha & Mech",
+          "zh": "琥珀＆机械翡翠",
+          "kor": "코하쿠&메카",
+          "rus": "Кохаку и Меха"
+        }
+      },
+      "51": {
+        "jpn": "真祖アルクェイド",
+        "eng": "Archetype: Earth",
+        "zh": "真祖爱尔奎特",
+        "kor": "아키타입: 어스",
+        "rus": "Архетип: Земля",
+        "full": {
+          "jpn": "アーキタイプ：アース（真祖アルクェイド）",
+          "eng": "Archetype: Earth",
+          "zh": "真祖爱尔奎特（Archetype: Earth）",
+          "kor": "아키타입: 어스 (진조 알퀘이드)",
+          "rus": "Архетип: Земля (Истинный Предок Арквейд)"
+        },
+        "short": {
+          "jpn": "真祖アルク",
+          "eng": "Archetype: Earth",
+          "zh": "真祖爱尔奎特",
+          "kor": "아키타입: 어스",
+          "rus": "Архетип: Земля"
+        }
+      },
+      "70": {
+        "jpn": "ネコアルク・ブラック",
+        "eng": "Neco-Arc Black",
+        "zh": "猫姬·布莱克",
+        "kor": "네코알크 블랙",
+        "rus": "Неко-Арк Блэк"
+      },
+      "71": {
+        "jpn": "ネコアルク・ノワール",
+        "eng": "Neco-Arc Noir",
+        "zh": "猫姬·诺瓦尔",
+        "kor": "네코알크 누아르",
+        "rus": "Неко-Арк Нуар"
+      },
+      "72": {
+        "jpn": "ネコアルク・シュヴァルツ",
+        "eng": "Neco-Arc Schwarz",
+        "zh": "猫姬·施瓦茨",
+        "kor": "네코알크 슈바르츠",
+        "rus": "Неко-Арк Шварц"
+      },
+      "73": {
+        "jpn": "ネコアルク・ネロ",
+        "eng": "Neco-Arc Nero",
+        "zh": "猫姬·尼禄",
+        "kor": "네코알크 네로",
+        "rus": "Неко-Арк Неро"
+      },
+      "90": {
+        "jpn": "子供A",
+        "eng": "Child A",
+        "zh": "孩子Ａ",
+        "kor": "아이 A",
+        "rus": "Ребёнок A"
+      },
+      "91": {
+        "jpn": "子供B",
+        "eng": "Child B",
+        "zh": "孩子Ｂ",
+        "kor": "아이 B",
+        "rus": "Ребёнок B"
+      },
+      "92": {
+        "jpn": "子供C",
+        "eng": "Child C",
+        "zh": "孩子Ｃ",
+        "kor": "아이 C",
+        "rus": "Ребёнок C"
+      },
+      "93": {
+        "jpn": "発掘されしモノ",
+        "eng": "Discovered Entity",
+        "zh": "被挖掘之物",
+        "kor": "발굴된 존재",
+        "rus": "Раскопанное нечто"
+      },
+      "96": {
+        "jpn": "逃げまどうネコたち",
+        "eng": "Escaping Cats",
+        "zh": "惊逃的猫群",
+        "kor": "도망치는 고양이들",
+        "rus": "Убегающие коты"
+      },
+      "97": {
+        "jpn": "メガヒスイ",
+        "eng": "Mega-Hisui",
+        "zh": "巨型翡翠",
+        "kor": "메가히스이",
+        "rus": "Мега-Хисуи"
+      },
+      "98": {
+        "jpn": "瀬尾あきら",
+        "eng": "Seo Akira",
+        "zh": "濑尾晶",
+        "kor": "세오 아키라",
+        "rus": "Сэо Акира"
+      },
+      "99": {
+        "jpn": "？？？",
+        "eng": "???",
+        "zh": "？？？",
+        "kor": "???",
+        "rus": "???"
+      }
+    },
+    "extra_cast": {
+      "crimson_moon": {
+        "jpn": "朱い月",
+        "eng": "Crimson Moon",
+        "zh": "朱月",
+        "kor": "붉은 달",
+        "rus": "Алая Луна",
+        "full": {
+          "jpn": "朱い月のブリュンスタッド",
+          "eng": "Crimson Moon Brunestud",
+          "zh": "朱月·布伦史塔德",
+          "kor": "붉은 달 브륜스터드",
+          "rus": "Алая Луна Брюнстад"
+        }
+      },
+      "zepia": {
+        "jpn": "ズェピア・エルトナム・オベローン",
+        "eng": "Zepia Eltnam Oberon",
+        "zh": "茨比亚·艾尔特纳姆·奥贝隆",
+        "kor": "제피아 엘트남 오베론",
+        "rus": "Зепия Эльтнам Оберон"
+      },
+      "tatari_speaker": {
+        "jpn": "タタリ",
+        "eng": "TATARI",
+        "zh": "TATARI",
+        "kor": "타타리",
+        "rus": "ТАТАРИ"
+      },
+      "osiris_mk2": {
+        "jpn": "オシリス改",
+        "eng": "Osiris Mk. II",
+        "zh": "奥西里斯改",
+        "kor": "오시리스 카이",
+        "rus": "Осирис Мк. II"
+      },
+      "mask_voice": {
+        "jpn": "仮面の声",
+        "eng": "Voice of the Mask",
+        "zh": "面具语音",
+        "kor": "가면의 목소리",
+        "rus": "Голос маски"
+      },
+      "dr_amber": {
+        "jpn": "ドクターアンバー",
+        "eng": "Dr. Amber",
+        "zh": "琥珀博士",
+        "kor": "닥터 앰버",
+        "rus": "Доктор Эмбер"
+      },
+      "hermes": {
+        "jpn": "ヘルメス",
+        "eng": "Hermes",
+        "zh": "赫尔墨斯",
+        "kor": "헤르메스",
+        "rus": "Гермес"
+      },
+      "heroine_x": {
+        "jpn": "ヒロインX",
+        "eng": "Heroine X",
+        "zh": "女主角X",
+        "kor": "히로인 X",
+        "rus": "Героиня X"
+      },
+      "shirou_emiya": {
+        "jpn": "衛宮士郎",
+        "eng": "Emiya Shirou",
+        "zh": "卫宫士郎",
+        "kor": "에미야 시로",
+        "rus": "Эмия Сиро"
+      },
+      "shirou_p": {
+        "jpn": "士郎P",
+        "eng": "Producer Shirou",
+        "zh": "士郎P",
+        "kor": "시로 P",
+        "rus": "Сиро-P"
+      },
+      "hasako": {
+        "jpn": "ハサ子",
+        "eng": "Hasako",
+        "zh": "哈桑子",
+        "kor": "하사코",
+        "rus": "Хасако"
+      },
+      "ayaka_sajyou": {
+        "jpn": "沙条綾香",
+        "eng": "Sajyou Ayaka",
+        "zh": "沙条绫香",
+        "kor": "사죠 아야카",
+        "rus": "Садзё Аяка"
+      },
+      "stheno": {
+        "jpn": "ステンノ",
+        "eng": "Stheno",
+        "zh": "丝西娜",
+        "kor": "스텐노",
+        "rus": "Сфено"
+      },
+      "euryale": {
+        "jpn": "エウリュアレ",
+        "eng": "Euryale",
+        "zh": "尤瑞艾莉",
+        "kor": "에우리알레",
+        "rus": "Эвриала"
+      },
+      "medusa": {
+        "jpn": "メドゥーサ",
+        "eng": "Medusa",
+        "zh": "美杜莎",
+        "kor": "메두사",
+        "rus": "Медуза"
+      },
+      "armed_gorgon": {
+        "jpn": "アームド・ゴルゴーン",
+        "eng": "Armed Gorgon",
+        "zh": "武装戈尔贡",
+        "kor": "암드 고르곤",
+        "rus": "Вооружённая Горгона"
+      },
+      "red_saber": {
+        "jpn": "赤セイバー",
+        "eng": "Red Saber",
+        "zh": "红Saber",
+        "kor": "붉은 세이버",
+        "rus": "Красная Сэйбер"
+      },
+      "nero_claudius": {
+        "jpn": "ネロ",
+        "eng": "Nero",
+        "zh": "尼禄",
+        "kor": "네로",
+        "rus": "Нерон"
+      },
+      "saber": {
+        "jpn": "セイバー",
+        "eng": "Saber",
+        "zh": "Saber",
+        "kor": "세이버",
+        "rus": "Сэйбер"
+      },
+      "azaka_kokutou": {
+        "jpn": "黒桐鮮花",
+        "eng": "Kokutou Azaka",
+        "zh": "黑桐鲜花",
+        "kor": "코쿠토 아자카",
+        "rus": "Кокуто Адзака",
+        "short": {
+          "jpn": "鮮花",
+          "eng": "Azaka",
+          "zh": "鲜花",
+          "kor": "아자카",
+          "rus": "Адзака"
+        }
+      },
+      "mikiya_kokutou": {
+        "jpn": "黒桐幹也",
+        "eng": "Kokutou Mikiya",
+        "zh": "黑桐干也",
+        "kor": "코쿠토 미키야",
+        "rus": "Кокуто Микия",
+        "short": {
+          "jpn": "幹也",
+          "eng": "Mikiya",
+          "zh": "干也",
+          "kor": "미키야",
+          "rus": "Микия"
+        }
+      },
+      "red_lancer": {
+        "jpn": "赤ランサー",
+        "eng": "Red Lancer",
+        "zh": "红Lancer",
+        "kor": "붉은 랜서",
+        "rus": "Красная Лансер"
+      },
+      "kanata_ishizue": {
+        "jpn": "石杖カナタ",
+        "eng": "Ishizue Kanata",
+        "zh": "石杖火铊",
+        "kor": "이시즈에 카나타",
+        "rus": "Исидзуэ Каната"
+      },
+      "arika_ishizue": {
+        "jpn": "石杖所在",
+        "eng": "Ishizue Arika",
+        "zh": "石杖所在",
+        "kor": "이시즈에 아리카",
+        "rus": "Исидзуэ Арика"
+      },
+      "alice_kuonji": {
+        "jpn": "久遠寺有珠",
+        "eng": "Kuonji Alice",
+        "zh": "久远寺有珠",
+        "kor": "쿠온지 아리스",
+        "rus": "Куондзи Алиса"
+      },
+      "fluffcueid": {
+        "jpn": "モコゥエイド",
+        "eng": "Fluffcueid",
+        "zh": "毛绒奎特",
+        "kor": "모코퀘이드",
+        "rus": "Пушисквейд"
+      },
+      "homura_hinooka": {
+        "jpn": "日ノ岡ほむら",
+        "eng": "Hinooka Homura",
+        "zh": "日之冈焰",
+        "kor": "히노오카 호무라",
+        "rus": "Хиноока Хомура"
+      },
+      "kaede_makidera": {
+        "jpn": "蒔寺楓",
+        "eng": "Makidera Kaede",
+        "zh": "莳寺枫",
+        "kor": "마키데라 카에데",
+        "rus": "Макидэра Каэдэ",
+        "short": {
+          "jpn": "蒔寺",
+          "eng": "Makidera",
+          "zh": "莳寺",
+          "kor": "마키데라",
+          "rus": "Макидэра"
+        }
+      },
+      "hibiki_hibino": {
+        "jpn": "日比乃ひびき",
+        "eng": "Hibino Hibiki",
+        "zh": "日比乃响",
+        "kor": "히비노 히비키",
+        "rus": "Хибино Хибики"
+      },
+      "chikagi_katsuragi": {
+        "jpn": "桂木千鍵",
+        "eng": "Katsuragi Chikagi",
+        "zh": "桂木千键",
+        "kor": "카츠라기 치카기",
+        "rus": "Кацураги Тикаги"
+      },
+      "sakurako_megabayashi": {
+        "jpn": "メガ林桜子",
+        "eng": "Megabayashi Sakurako",
+        "zh": "巨型林樱子",
+        "kor": "메가바야시 사쿠라코",
+        "rus": "Мегабаяси Сакурако",
+        "short": {
+          "jpn": "メガ桜",
+          "eng": "Giant Sakura",
+          "zh": "巨型樱",
+          "kor": "메가 사쿠라",
+          "rus": "Мега-Сакура"
+        }
+      },
+      "sakura_matou": {
+        "jpn": "間桐桜",
+        "eng": "Matou Sakura",
+        "zh": "间桐樱",
+        "kor": "마토 사쿠라",
+        "rus": "Мато Сакура"
+      },
+      "rin_tohsaka": {
+        "jpn": "遠坂凛",
+        "eng": "Tohsaka Rin",
+        "zh": "远坂凛",
+        "kor": "토오사카 린",
+        "rus": "Тосака Рин"
+      },
+      "jeanne": {
+        "jpn": "ジャンヌ",
+        "eng": "Jeanne",
+        "zh": "贞德",
+        "kor": "잔 다르크",
+        "rus": "Жанна д'Арк"
+      },
+      "astolfo": {
+        "jpn": "アストルフォ",
+        "eng": "Astolfo",
+        "zh": "阿斯托尔福",
+        "kor": "아스톨포",
+        "rus": "Астольфо",
+        "variant": {
+          "jpn": "アストルファ嬢",
+          "eng": "Lady Astolfa",
+          "zh": "阿斯托尔法小姐",
+          "kor": "아스톨파 아가씨",
+          "rus": "Леди Астольфа"
+        }
+      },
+      "satsukigami": {
+        "jpn": "神さっちん",
+        "eng": "Satsukigami",
+        "zh": "五月神",
+        "kor": "신 삿칭",
+        "rus": "Богиня Саттин"
+      },
+      "ultimate_satsuki": {
+        "jpn": "アルティメット・さつき",
+        "eng": "Ultimate Satsuki",
+        "zh": "终极五月",
+        "kor": "얼티밋 사츠키",
+        "rus": "Ультимативная Сацуки"
+      }
+    }
+  },
+  "stages": {
+    "0": {
+      "jpn": "ランダム選択",
+      "eng": "Random Select.",
+      "zh": "随机选择",
+      "kor": "랜덤 선택",
+      "rus": "Случайный выбор"
+    },
+    "1": {
+      "jpn": "高層建築・シュライン",
+      "eng": "Artificial Eden",
+      "zh": "高层建筑·神殿",
+      "kor": "고층 건축·슈라인",
+      "rus": "Высотка - Святилище"
+    },
+    "2": {
+      "jpn": "遠野邸ホール・夜",
+      "eng": "Classic home.Evening party",
+      "zh": "远野邸大厅·夜",
+      "kor": "토오노 저택 홀·밤",
+      "rus": "Зал особняка Тоно (ночь)"
+    },
+    "3": {
+      "jpn": "遠野邸ホール・異変",
+      "eng": "Classic home.Invade",
+      "zh": "远野邸大厅·异变",
+      "kor": "토오노 저택 홀·이변",
+      "rus": "Зал особняка Тоно (аномалия)"
+    },
+    "4": {
+      "jpn": "影絵の悪夢",
+      "eng": "Shade Town Mad Parade",
+      "zh": "剪影的噩梦",
+      "kor": "그림자 인형의 악몽",
+      "rus": "Кошмар теней"
+    },
+    "5": {
+      "jpn": "遠野邸・正面入り口",
+      "eng": "Tohno's mansion.Main gate",
+      "zh": "远野邸·正门",
+      "kor": "토오노 저택·정문",
+      "rus": "Особняк Тоно - Главные ворота"
+    },
+    "6": {
+      "jpn": "シュライン最上階・蒼月",
+      "eng": "Night of Walpurgis",
+      "zh": "神殿顶层·苍月",
+      "kor": "슈라인 최상층·창월",
+      "rus": "Вершина Святилища - Синяя Луна"
+    },
+    "7": {
+      "jpn": "シュライン最上階・朱月",
+      "eng": "sabbath",
+      "zh": "神殿顶层·朱月",
+      "kor": "슈라인 최상층·주월",
+      "rus": "Вершина Святилища - Алая Луна"
+    },
+    "8": {
+      "jpn": "無影公園",
+      "eng": "Midnight Park",
+      "zh": "无影公园",
+      "kor": "무영 공원",
+      "rus": "Парк без теней"
+    },
+    "9": {
+      "jpn": "遠野家地下王国",
+      "eng": "Magical Kohaku Prison",
+      "zh": "远野家地下王国",
+      "kor": "토오노가 지하 왕국",
+      "rus": "Подземное царство Тоно"
+    },
+    "10": {
+      "jpn": "死角の辻",
+      "eng": "Back alley",
+      "zh": "死角路口",
+      "kor": "사각의 교차로",
+      "rus": "Переулок в слепой зоне"
+    },
+    "11": {
+      "jpn": "電波異常空間",
+      "eng": "LOST SIGNAL",
+      "zh": "电波失真空间",
+      "kor": "전파 이상 공간",
+      "rus": "Аномальное радиопространство"
+    },
+    "12": {
+      "jpn": "食後のひととき",
+      "eng": "School rush!",
+      "zh": "饭后片刻",
+      "kor": "식후의 한때",
+      "rus": "Миг после обеда"
+    },
+    "13": {
+      "jpn": "千年城ブリュンスタッド",
+      "eng": "Iron Maiden",
+      "zh": "千年城布伦史塔德",
+      "kor": "천년성 브륜스터드",
+      "rus": "Тысячелетний замок Брюнстад"
+    },
+    "14": {
+      "jpn": "電波異常空間・裏（G秋葉）",
+      "eng": "DEAD SIGNAL (G-AKIHA)",
+      "zh": "电波失真空间·里（Ｇ秋叶）",
+      "kor": "전파 이상 공간·이면 (G 아키하)",
+      "rus": "Изнанка радиопространства (G-Акиха)"
+    },
+    "15": {
+      "jpn": "遠野邸ホール・廃墟",
+      "eng": "RUINED TOHNO MANSION",
+      "zh": "远野邸大厅·废墟",
+      "kor": "토오노 저택 홀·폐허",
+      "rus": "Руины особняка Тоно"
+    },
+    "16": {
+      "jpn": "真夏の雪",
+      "eng": "Hologram Summer",
+      "zh": "盛夏的雪",
+      "kor": "한여름의 눈",
+      "rus": "Снег посреди лета"
+    },
+    "17": {
+      "jpn": "星空の辻",
+      "eng": "Starlight crossing",
+      "zh": "星空下的路口",
+      "kor": "별빛 아래 교차로",
+      "rus": "Перекрёсток под звёздами"
+    },
+    "18": {
+      "jpn": "魔法使いの夜",
+      "eng": "Witch on the Holy night",
+      "zh": "魔法使之夜",
+      "kor": "마법사의 밤",
+      "rus": "Ночь волшебницы"
+    },
+    "19": {
+      "jpn": "夏に降る雪",
+      "eng": "Through the Looking-Glass",
+      "zh": "夏日落雪",
+      "kor": "여름에 내리는 눈",
+      "rus": "Летний снегопад"
+    },
+    "20": {
+      "jpn": "始まりの丘",
+      "eng": "Classic",
+      "zh": "起始之丘",
+      "kor": "시작의 언덕",
+      "rus": "Холм начала"
+    },
+    "21": {
+      "jpn": "主よ導き救い給え",
+      "eng": "Temple the Seventh Heaven",
+      "zh": "主啊，请引领并拯救我",
+      "kor": "주여 인도하고 구원하소서",
+      "rus": "Господи, веди и спаси"
+    },
+    "22": {
+      "jpn": "遠野家秘密生産工場",
+      "eng": "Doctor Kohaku Garage",
+      "zh": "远野家秘密生产工厂",
+      "kor": "토오노가 비밀 생산 공장",
+      "rus": "Тайный завод Тоно"
+    },
+    "23": {
+      "jpn": "不思議な不気味な猫の王国",
+      "eng": "Great Cats Village",
+      "zh": "离奇诡异的猫之王国",
+      "kor": "신기하고 기묘한 고양이 왕국",
+      "rus": "Странное жуткое кошачье царство"
+    },
+    "24": {
+      "jpn": "遠野邸・庭園",
+      "eng": "Tohno's mansion.Central garden",
+      "zh": "远野邸·庭院",
+      "kor": "토오노 저택·정원",
+      "rus": "Особняк Тоно - Сад"
+    },
+    "25": {
+      "jpn": "遠野邸・螺旋書庫",
+      "eng": "Huge library",
+      "zh": "远野邸·螺旋书库",
+      "kor": "토오노 저택·나선 서고",
+      "rus": "Особняк Тоно - Спиральный архив"
+    },
+    "26": {
+      "jpn": "狂王の森",
+      "eng": "Forest of king Cruel",
+      "zh": "狂王之森",
+      "kor": "광왕의 숲",
+      "rus": "Лес Безумного Короля"
+    },
+    "27": {
+      "jpn": "廃棄空間",
+      "eng": "Battle field",
+      "zh": "废弃空间",
+      "kor": "폐기 공간",
+      "rus": "Заброшенное пространство"
+    },
+    "28": {
+      "jpn": "不夜の賑わい",
+      "eng": "narvous stray vanguard",
+      "zh": "不夜的喧嚣",
+      "kor": "불야성의 활기",
+      "rus": "Шум неспящего города"
+    },
+    "29": {
+      "jpn": "迷信の跡",
+      "eng": "red moon scherzo",
+      "zh": "迷信的遗迹",
+      "kor": "미신의 흔적",
+      "rus": "Следы суеверий"
+    },
+    "30": {
+      "jpn": "鬼と祠",
+      "eng": "lost world's Biography",
+      "zh": "鬼与小祠",
+      "kor": "오니와 사당",
+      "rus": "Демон и святилище"
+    },
+    "31": {
+      "jpn": "いまは滅び去った王国の詩",
+      "eng": "NECO no you may.",
+      "zh": "已然灭亡的王国之诗",
+      "kor": "지금은 멸망한 왕국의 시",
+      "rus": "Песнь павшего королевства"
+    },
+    "32": {
+      "jpn": "ジョージ映画村の惨劇",
+      "eng": "Loser Cats Company",
+      "zh": "乔治电影村的惨剧",
+      "kor": "조지 영화촌의 참극",
+      "rus": "Трагедия кинодеревни Джорджа"
+    },
+    "33": {
+      "jpn": "Gの食卓（MBAC）",
+      "eng": "G'S TABLE",
+      "zh": "Ｇ的餐桌（MBAC）",
+      "kor": "G의 식탁 (MBAC)",
+      "rus": "Трапеза G (MBAC)"
+    },
+    "34": {
+      "jpn": "終末劇場",
+      "eng": "phantom of the opera",
+      "zh": "终末剧场",
+      "kor": "종말 극장",
+      "rus": "Театр Конца"
+    },
+    "35": {
+      "jpn": "妄信の澱",
+      "eng": "carry back,old village",
+      "zh": "妄信之滓",
+      "kor": "맹신의 앙금",
+      "rus": "Осадок слепой веры"
+    },
+    "36": {
+      "jpn": "主は天にいまし",
+      "eng": "Temple the Seventh Heaven",
+      "zh": "主在天上",
+      "kor": "주께서 하늘에 계시니",
+      "rus": "Господь на небесах"
+    },
+    "37": {
+      "jpn": "空を照らす港",
+      "eng": "stranger",
+      "zh": "照亮天空的港口",
+      "kor": "하늘을 비추는 항구",
+      "rus": "Порт, озаряющий небо"
+    },
+    "38": {
+      "jpn": "午前零時の逢瀬",
+      "eng": "in the park",
+      "zh": "午夜零时的邂逅",
+      "kor": "자정의 밀회",
+      "rus": "Свидание в полночь"
+    },
+    "39": {
+      "jpn": "午前零時の逢瀬",
+      "eng": "on the park",
+      "zh": "午夜零时的邂逅",
+      "kor": "자정의 밀회",
+      "rus": "Свидание в полночь"
+    },
+    "40": {
+      "jpn": "逆螺旋暗黒航洞",
+      "eng": "spiral uroboros",
+      "zh": "逆螺旋暗黑航洞",
+      "kor": "역나선 암흑 항동",
+      "rus": "Обратная спираль тьмы"
+    },
+    "41": {
+      "jpn": "桜花繚乱",
+      "eng": "cherry blossom",
+      "zh": "樱花缭乱",
+      "kor": "앵화요란",
+      "rus": "Вихрь сакуры"
+    },
+    "42": {
+      "jpn": "無人の街並み",
+      "eng": "desert town",
+      "zh": "空无一人的街道",
+      "kor": "무인의 거리",
+      "rus": "Безлюдные улицы"
+    },
+    "43": {
+      "jpn": "巨人の穴蔵",
+      "eng": "Coating earth,Black Land Texture",
+      "zh": "巨人洞窟",
+      "kor": "거인의 지하실",
+      "rus": "Подземелье Великана"
+    },
+    "44": {
+      "jpn": "巨人の穴蔵",
+      "eng": "Emerald Table,Melty Blood Texture",
+      "zh": "巨人洞窟",
+      "kor": "거인의 지하실",
+      "rus": "Подземелье Великана"
+    },
+    "45": {
+      "jpn": "夜明けの静寂",
+      "eng": "Sleeping Forest",
+      "zh": "破晓的寂静",
+      "kor": "새벽의 정적",
+      "rus": "Предрассветная тишина"
+    },
+    "46": {
+      "jpn": "新たな黎明",
+      "eng": "Farewell town",
+      "zh": "新的黎明",
+      "kor": "새로운 여명",
+      "rus": "Новый рассвет"
+    },
+    "47": {
+      "jpn": "月光",
+      "eng": "fateful show down",
+      "zh": "月光",
+      "kor": "월광",
+      "rus": "Лунный свет"
+    },
+    "48": {
+      "jpn": "真昼の辻",
+      "eng": "the crossing crossing",
+      "zh": "正午的路口",
+      "kor": "한낮의 교차로",
+      "rus": "Полуденный перекрёсток"
+    },
+    "49": {
+      "jpn": "遠野家地下王国",
+      "eng": "Magical Kohaku Prison",
+      "zh": "远野家地下王国",
+      "kor": "토오노가 지하 왕국",
+      "rus": "Подземное царство Тоно"
+    },
+    "50": {
+      "jpn": "開放",
+      "eng": "No Control Red",
+      "zh": "开放",
+      "kor": "개방",
+      "rus": "Высвобождение"
+    },
+    "51": {
+      "jpn": "燃え上がるネコの森",
+      "eng": "NECO Burst Camp",
+      "zh": "燃烧的猫之森",
+      "kor": "불타오르는 고양이 숲",
+      "rus": "Пылающий кошачий лес"
+    },
+    "52": {
+      "jpn": "空を照らす港",
+      "eng": "stranger",
+      "zh": "照亮天空的港口",
+      "kor": "하늘을 비추는 항구",
+      "rus": "Порт, озаряющий небо"
+    },
+    "53": {
+      "jpn": "束の間の我が家",
+      "eng": "Arima's Chinese kempo home",
+      "zh": "短暂的家",
+      "kor": "잠시 동안의 우리 집",
+      "rus": "Мимолётный дом"
+    },
+    "54": {
+      "jpn": "ある結末",
+      "eng": "sayonara Dear Friend",
+      "zh": "某个结局",
+      "kor": "어느 결말",
+      "rus": "Некий финал"
+    },
+    "55": {
+      "jpn": "殺人考察／外",
+      "eng": "...and nothing heart.",
+      "zh": "杀人考察／外",
+      "kor": "살인고찰 / 외",
+      "rus": "Исследование убийства / Вне"
+    },
+    "56": {
+      "jpn": "奉納殿六十四層",
+      "eng": "ONE LIFE,ONE DEATE",
+      "zh": "奉纳殿六十四层",
+      "kor": "봉납전 64층",
+      "rus": "64-й ярус Храма Подношений"
+    },
+    "57": {
+      "jpn": "Gの食卓（1）",
+      "eng": "G TABLE (1)",
+      "zh": "Ｇ的餐桌（1）",
+      "kor": "G의 식탁 (1)",
+      "rus": "Трапеза G (1)"
+    },
+    "58": {
+      "jpn": "Gの食卓（2）",
+      "eng": "G TABLE (2)",
+      "zh": "Ｇ的餐桌（2）",
+      "kor": "G의 식탁 (2)",
+      "rus": "Трапеза G (2)"
+    },
+    "59": {
+      "jpn": "星の内海",
+      "eng": "good morning,anima mundi",
+      "zh": "星之内海",
+      "kor": "별의 내해",
+      "rus": "Внутреннее море планеты"
+    },
+    "68": {
+      "jpn": "遠野邸ホール・廃墟（琥珀）",
+      "eng": "TOHNO RUINS (KOHAKU)",
+      "zh": "远野邸大厅·废墟（琥珀）",
+      "kor": "토오노 저택 홀·폐허 (코하쿠)",
+      "rus": "Руины особняка Тоно (Кохаку)"
+    },
+    "69": {
+      "jpn": "不夜の賑わい（MBAC）",
+      "eng": "narvous stray vanguard (MBAC)",
+      "zh": "不夜的喧嚣（MBAC）",
+      "kor": "불야성의 활기 (MBAC)",
+      "rus": "Шум неспящего города (MBAC)"
+    },
+    "70": {
+      "jpn": "遠野邸ホール・夜（旧版）",
+      "eng": "Classic home,Evening party (OLD)",
+      "zh": "远野邸大厅·夜（旧版）",
+      "kor": "토오노 저택 홀·밤 (구판)",
+      "rus": "Зал особняка Тоно - ночь (стар.)"
+    },
+    "71": {
+      "jpn": "遠野邸ホール・異変（旧版）",
+      "eng": "Classic home,Invade (OLD)",
+      "zh": "远野邸大厅·异变（旧版）",
+      "kor": "토오노 저택 홀·이변 (구판)",
+      "rus": "Зал особняка Тоно - аномалия (стар.)"
+    },
+    "72": {
+      "jpn": "遠野邸・正面入り口（旧版）",
+      "eng": "Tohno's mansion,Main gate (OLD)",
+      "zh": "远野邸·正门（旧版）",
+      "kor": "토오노 저택·정문 (구판)",
+      "rus": "Особняк Тоно - ворота (стар.)"
+    },
+    "73": {
+      "jpn": "遠野家地下王国（旧版）",
+      "eng": "Magical Kohaku Prison (OLD)",
+      "zh": "远野家地下王国（旧版）",
+      "kor": "토오노가 지하 왕국 (구판)",
+      "rus": "Подземное царство Тоно (стар.)"
+    },
+    "74": {
+      "jpn": "真夏の雪（MBAC）",
+      "eng": "Hologram Summer (MBAC)",
+      "zh": "盛夏的雪（MBAC）",
+      "kor": "한여름의 눈 (MBAC)",
+      "rus": "Снег посреди лета (MBAC)"
+    },
+    "75": {
+      "jpn": "星空の辻（旧版）",
+      "eng": "Starlight crossing (OLD)",
+      "zh": "星空下的路口（旧版）",
+      "kor": "별빛 아래 교차로 (구판)",
+      "rus": "Перекрёсток под звёздами (стар.)"
+    },
+    "76": {
+      "jpn": "狂王の森（MBAC）",
+      "eng": "Forest of king Cruel (MBAC)",
+      "zh": "狂王之森（MBAC）",
+      "kor": "광왕의 숲 (MBAC)",
+      "rus": "Лес Безумного Короля (MBAC)"
+    },
+    "77": {
+      "jpn": "高層建築・シュライン（Re-ACT）",
+      "eng": "Artificial Eden (Re-ACT)",
+      "zh": "高层建筑·神殿（Re-ACT）",
+      "kor": "고층 건축·슈라인 (Re-ACT)",
+      "rus": "Высотка - Святилище (Re-ACT)"
+    },
+    "78": {
+      "jpn": "シュライン最上階・朱月（Re-ACT）",
+      "eng": "sabbath (Re-ACT)",
+      "zh": "神殿顶层·朱月（Re-ACT）",
+      "kor": "슈라인 최상층·주월 (Re-ACT)",
+      "rus": "Вершина Святилища - Алая Луна (Re-ACT)"
+    },
+    "79": {
+      "jpn": "食後のひととき（Re-ACT）",
+      "eng": "School rush! (Re-ACT)",
+      "zh": "饭后片刻（Re-ACT）",
+      "kor": "식후의 한때 (Re-ACT)",
+      "rus": "Миг после обеда (Re-ACT)"
+    },
+    "80": {
+      "jpn": "真夏の雪（Re-ACT）",
+      "eng": "Hologram Summer (Re-ACT)",
+      "zh": "盛夏的雪（Re-ACT）",
+      "kor": "한여름의 눈 (Re-ACT)",
+      "rus": "Снег посреди лета (Re-ACT)"
+    },
+    "81": {
+      "jpn": "魔法使いの夜（Re-ACT）",
+      "eng": "Witch on the Holy night (Re-ACT)",
+      "zh": "魔法使之夜（Re-ACT）",
+      "kor": "마법사의 밤 (Re-ACT)",
+      "rus": "Ночь волшебницы (Re-ACT)"
+    },
+    "82": {
+      "jpn": "電波異常空間（静止）",
+      "eng": "LOST SIGNAL (STATIC)",
+      "zh": "电波失真空间（静态）",
+      "kor": "전파 이상 공간 (정지)",
+      "rus": "Аномальное радиопространство (стат.)"
+    },
+    "83": {
+      "jpn": "遠野邸ホール・廃墟（静止）",
+      "eng": "RUINED TOHNO MANSION (STATIC)",
+      "zh": "远野邸大厅·废墟（静态）",
+      "kor": "토오노 저택 홀·폐허 (정지)",
+      "rus": "Руины особняка Тоно (стат.)"
+    },
+    "84": {
+      "jpn": "Gの食卓（静止）",
+      "eng": "G'S TABLE (STATIC)",
+      "zh": "Ｇ的餐桌（静态）",
+      "kor": "G의 식탁 (정지)",
+      "rus": "Трапеза G (стат.)"
+    },
+    "99": {
+      "jpn": "？？？",
+      "eng": "???",
+      "zh": "？？？",
+      "kor": "???",
+      "rus": "???"
+    }
+  },
+  "lore_terms": {
+    "tatari": {
+      "jpn": "タタリ（祟り）",
+      "eng": "TATARI",
+      "zh": "TATARI",
+      "kor": "타타리 (TATARI)",
+      "rus": "ТАТАРИ"
+    },
+    "dead_apostle": {
+      "jpn": "死徒",
+      "eng": "Dead Apostle",
+      "zh": "死徒",
+      "kor": "사도",
+      "rus": "Мёртвый Апостол"
+    },
+    "twenty_seven_dead_apostle_ancestors": {
+      "jpn": "死徒二十七祖",
+      "eng": "Twenty-Seven Dead Apostle Ancestors",
+      "zh": "死徒二十七祖",
+      "kor": "사도 27조",
+      "rus": "Двадцать семь Прародителей Мёртвых Апостолов"
+    },
+    "true_ancestor": {
+      "jpn": "真祖",
+      "eng": "True Ancestor",
+      "zh": "真祖",
+      "kor": "진조",
+      "rus": "Истинный Предок"
+    },
+    "mystic_eyes_of_death_perception": {
+      "jpn": "直死の魔眼",
+      "eng": "Mystic Eyes of Death Perception",
+      "zh": "直死之魔眼",
+      "kor": "직사의 마안",
+      "rus": "Мистические Глаза Восприятия Смерти"
+    },
+    "lines_of_death": {
+      "jpn": "死の線",
+      "eng": "Lines of Death",
+      "zh": "死之线",
+      "kor": "죽음의 선",
+      "rus": "Линии Смерти"
+    },
+    "reality_marble": {
+      "jpn": "固有結界",
+      "eng": "Reality Marble",
+      "zh": "固有结界",
+      "kor": "고유결계",
+      "rus": "Зеркало Души"
+    },
+    "marble_phantasm": {
+      "jpn": "空想具現化",
+      "eng": "Marble Phantasm",
+      "zh": "空想具现化",
+      "kor": "공상구현화",
+      "rus": "Мраморный Фантазм"
+    },
+    "inversion_impulse": {
+      "jpn": "反転衝動",
+      "eng": "Inversion Impulse",
+      "zh": "反转冲动",
+      "kor": "반전충동",
+      "rus": "Импульс Инверсии"
+    },
+    "mixed_blood": {
+      "jpn": "混血",
+      "eng": "Mixed-Blood",
+      "zh": "混血",
+      "kor": "혼혈",
+      "rus": "Полукровка"
+    },
+    "crimson_red_vermilion": {
+      "jpn": "紅赤朱",
+      "eng": "Crimson Red Vermilion",
+      "zh": "红赤朱",
+      "kor": "홍적주",
+      "rus": "Алая Киноварь"
+    },
+    "origami_caging_hair": {
+      "jpn": "檻髪",
+      "eng": "Caging Hair",
+      "zh": "槛发",
+      "kor": "함발",
+      "rus": "Пленяющие волосы"
+    },
+    "demon_hunter_organization": {
+      "jpn": "退魔組織",
+      "eng": "Demon Hunter Organization",
+      "zh": "退魔组织",
+      "kor": "퇴마조직",
+      "rus": "Организация охотников на демонов"
+    },
+    "atlas_institute": {
+      "jpn": "アトラス院",
+      "eng": "Atlas Academy",
+      "zh": "阿特拉斯院",
+      "kor": "아틀라스원",
+      "rus": "Институт Атласа"
+    },
+    "holy_church": {
+      "jpn": "聖堂教会",
+      "eng": "Holy Church",
+      "zh": "圣堂教会",
+      "kor": "성당교회",
+      "rus": "Святая Церковь"
+    },
+    "burial_agency": {
+      "jpn": "埋葬機関",
+      "eng": "Burial Agency",
+      "zh": "埋葬机关",
+      "kor": "매장기관",
+      "rus": "Агентство Захоронения"
+    },
+    "executor": {
+      "jpn": "代行者",
+      "eng": "Executor",
+      "zh": "代行者",
+      "kor": "대행자",
+      "rus": "Исполнитель"
+    },
+    "seventh_holy_scripture": {
+      "jpn": "第七聖典",
+      "eng": "Seventh Holy Scripture",
+      "zh": "第七圣典",
+      "kor": "제7성전",
+      "rus": "Седьмое Священное Писание"
+    },
+    "true_apocrypha": {
+      "jpn": "正式外典",
+      "eng": "True Apocrypha",
+      "zh": "正式外典",
+      "kor": "정식외전",
+      "rus": "Официальный Апокриф"
+    },
+    "gamaliel": {
+      "jpn": "ガマリエル",
+      "eng": "Gamaliel",
+      "zh": "伽马列",
+      "kor": "가말리엘",
+      "rus": "Гамалиил"
+    },
+    "black_keys": {
+      "jpn": "黒鍵",
+      "eng": "Black Keys",
+      "zh": "黑键",
+      "kor": "흑건",
+      "rus": "Чёрные Ключи"
+    },
+    "barrel_replica": {
+      "jpn": "バレルレプリカ",
+      "eng": "Barrel Replica",
+      "zh": "模造黑枪",
+      "kor": "배럴 레플리카",
+      "rus": "Реплика Ствола"
+    },
+    "etherlite": {
+      "jpn": "エーテライト",
+      "eng": "Etherlite",
+      "zh": "以太光纤",
+      "kor": "에테라이트",
+      "rus": "Эфирлайт"
+    },
+    "tri_hermes": {
+      "jpn": "トライヘルメス",
+      "eng": "Tri-Hermes",
+      "zh": "三重赫尔墨斯",
+      "kor": "트라이 헤르메스",
+      "rus": "Три-Гермес"
+    },
+    "thought_partition": {
+      "jpn": "分割思考",
+      "eng": "Memory Partition",
+      "zh": "分割思考",
+      "kor": "분할사고",
+      "rus": "Разделение мышления"
+    },
+    "unified_language": {
+      "jpn": "統一言語",
+      "eng": "Unified Language",
+      "zh": "统一语言",
+      "kor": "통일언어",
+      "rus": "Единый Язык"
+    },
+    "spiritron": {
+      "jpn": "霊子",
+      "eng": "Spiritron",
+      "zh": "灵子",
+      "kor": "영자",
+      "rus": "Спиритрон"
+    },
+    "spiritron_calculator": {
+      "jpn": "霊子演算器",
+      "eng": "Spiritron Calculator",
+      "zh": "灵子演算机",
+      "kor": "영자연산기",
+      "rus": "Спиритронный вычислитель"
+    },
+    "magic_circuit": {
+      "jpn": "魔術回路",
+      "eng": "Magic Circuit",
+      "zh": "魔术回路",
+      "kor": "마술회로",
+      "rus": "Магическая цепь"
+    },
+    "fifth_magic": {
+      "jpn": "第五魔法",
+      "eng": "Fifth Magic",
+      "zh": "第五魔法",
+      "kor": "제5마법",
+      "rus": "Пятая Истинная Магия"
+    },
+    "serpent_of_akasha": {
+      "jpn": "アカシャの蛇",
+      "eng": "Serpent of Akasha",
+      "zh": "阿卡夏之蛇",
+      "kor": "아카샤의 뱀",
+      "rus": "Змей Акаши"
+    },
+    "the_root": {
+      "jpn": "根源",
+      "eng": "The Root",
+      "zh": "根源",
+      "kor": "근원",
+      "rus": "Исток"
+    },
+    "philosophers_stone": {
+      "jpn": "賢者の石",
+      "eng": "Philosopher's Stone",
+      "zh": "贤者之石",
+      "kor": "현자의 돌",
+      "rus": "Философский камень"
+    },
+    "back_alley_alliance": {
+      "jpn": "路地裏同盟",
+      "eng": "Back Alley Alliance",
+      "zh": "小巷子同盟",
+      "kor": "뒷골목 동맹",
+      "rus": "Альянс Подворотни"
+    },
+    "millennium_castle": {
+      "jpn": "千年城",
+      "eng": "Millennium Castle",
+      "zh": "千年城",
+      "kor": "천년성",
+      "rus": "Тысячелетний замок"
+    },
+    "misaki_town": {
+      "jpn": "三咲町",
+      "eng": "Misaki Town",
+      "zh": "三咲町",
+      "kor": "미사키초",
+      "rus": "Город Мисаки"
+    },
+    "tohno_mansion": {
+      "jpn": "遠野邸",
+      "eng": "Tohno Mansion",
+      "zh": "远野邸",
+      "kor": "토오노 저택",
+      "rus": "Особняк Тоно"
+    },
+    "asagami_girls_academy": {
+      "jpn": "浅上女学院",
+      "eng": "Asagami Girls' Academy",
+      "zh": "浅上女学院",
+      "kor": "아사가미 여학원",
+      "rus": "Женская академия Асагами"
+    },
+    "depletion_garden": {
+      "jpn": "枯渇庭園",
+      "eng": "Depletion Garden",
+      "zh": "枯竭庭园",
+      "kor": "고갈정원",
+      "rus": "Сад Истощения"
+    },
+    "succubus": {
+      "jpn": "夢魔",
+      "eng": "Succubus",
+      "zh": "梦魔",
+      "kor": "몽마",
+      "rus": "Суккуб"
+    },
+    "familiar": {
+      "jpn": "使い魔",
+      "eng": "Familiar",
+      "zh": "使魔",
+      "kor": "사역마",
+      "rus": "Фамильяр"
+    },
+    "bajiquan": {
+      "jpn": "八極拳",
+      "eng": "Bajiquan",
+      "zh": "八极拳",
+      "kor": "팔극권",
+      "rus": "Бацзицюань"
+    },
+    "arc_drive": {
+      "jpn": "アークドライブ",
+      "eng": "Arc Drive",
+      "zh": "超必杀技",
+      "kor": "아크 드라이브",
+      "rus": "Арк-драйв"
+    },
+    "another_arc_drive": {
+      "jpn": "アナザーアークドライブ",
+      "eng": "Another Arc Drive",
+      "zh": "里超必杀技",
+      "kor": "어나더 아크 드라이브",
+      "rus": "Иной Арк-драйв"
+    },
+    "last_arc": {
+      "jpn": "ラストアーク",
+      "eng": "Last Arc",
+      "zh": "最终奥义",
+      "kor": "라스트 아크",
+      "rus": "Последняя Арка"
+    },
+    "moon_style": {
+      "jpn": "ムーンスタイル",
+      "eng": "Moon Style",
+      "zh": "月模式",
+      "kor": "문 스타일",
+      "rus": "Лунный стиль"
+    },
+    "crescent_moon_style": {
+      "jpn": "クレセントムーンスタイル",
+      "eng": "Crescent Moon Style",
+      "zh": "新月模式",
+      "kor": "크레센트 문 스타일",
+      "rus": "Стиль Полумесяца",
+      "short": {
+        "jpn": "クレセント",
+        "eng": "Crescent",
+        "zh": "新月",
+        "kor": "크레센트 문",
+        "rus": "Полумесяц"
+      }
+    },
+    "full_moon_style": {
+      "jpn": "フルムーンスタイル",
+      "eng": "Full Moon Style",
+      "zh": "满月模式",
+      "kor": "풀 문 스타일",
+      "rus": "Стиль Полнолуния",
+      "short": {
+        "jpn": "フルムーン",
+        "eng": "Full Moon",
+        "zh": "满月",
+        "kor": "풀 문",
+        "rus": "Полнолуние"
+      }
+    },
+    "half_moon_style": {
+      "jpn": "ハーフムーンスタイル",
+      "eng": "Half Moon Style",
+      "zh": "半月模式",
+      "kor": "하프 문 스타일",
+      "rus": "Стиль Полулуния",
+      "short": {
+        "jpn": "ハーフムーン",
+        "eng": "Half Moon",
+        "zh": "半月",
+        "kor": "하프 문",
+        "rus": "Полулуние"
+      }
+    },
+    "eclipse_style": {
+      "jpn": "イクリプススタイル",
+      "eng": "Eclipse Style",
+      "zh": "蚀月模式",
+      "kor": "이클립스 스타일",
+      "rus": "Стиль Затмения",
+      "short": {
+        "jpn": "イクリプス",
+        "eng": "Eclipse",
+        "zh": "蚀月",
+        "kor": "이클립스",
+        "rus": "Затмение"
+      }
+    },
+    "heat": {
+      "jpn": "ヒート",
+      "eng": "HEAT",
+      "zh": "HEAT",
+      "kor": "히트",
+      "rus": "HEAT"
+    },
+    "blood_heat": {
+      "jpn": "ブラッドヒート",
+      "eng": "BLOOD HEAT",
+      "zh": "BLOOD HEAT",
+      "kor": "블러드 히트",
+      "rus": "BLOOD HEAT"
+    },
+    "max_state": {
+      "jpn": "MAX状態",
+      "eng": "MAX",
+      "zh": "MAX状态",
+      "kor": "MAX 상태",
+      "rus": "Состояние MAX"
+    },
+    "magic_circuit_gauge": {
+      "jpn": "マジックサーキット",
+      "eng": "Magic Circuit",
+      "zh": "魔术回路",
+      "kor": "매직 서킷",
+      "rus": "Магическая цепь"
+    },
+    "circuit_spark": {
+      "jpn": "サーキットスパーク",
+      "eng": "Circuit Spark",
+      "zh": "魔术回路爆发",
+      "kor": "서킷 스파크",
+      "rus": "Вспышка цепи"
+    },
+    "auto_spark": {
+      "jpn": "オートスパーク",
+      "eng": "Auto Spark",
+      "zh": "自动回路爆发",
+      "kor": "오토 스파크",
+      "rus": "Авто-вспышка"
+    },
+    "circuit_break": {
+      "jpn": "サーキットブレイク",
+      "eng": "Circuit Break",
+      "zh": "魔术回路破坏",
+      "kor": "서킷 브레이크",
+      "rus": "Разрыв цепи"
+    },
+    "shield": {
+      "jpn": "シールド",
+      "eng": "Shield",
+      "zh": "盾防",
+      "kor": "실드",
+      "rus": "Щит"
+    },
+    "shield_counter": {
+      "jpn": "シールドカウンター",
+      "eng": "Shield Counter",
+      "zh": "盾防反击",
+      "kor": "실드 카운터",
+      "rus": "Контратака щитом"
+    },
+    "shield_bunker": {
+      "jpn": "シールドバンカー",
+      "eng": "Shield Bunker",
+      "zh": "盾防冲击",
+      "kor": "실드 벙커",
+      "rus": "Бункер щита"
+    },
+    "reverse_beat": {
+      "jpn": "リバースビート",
+      "eng": "Reverse Beat",
+      "zh": "反转节拍",
+      "kor": "리버스 비트",
+      "rus": "Реверс-бит"
+    },
+    "dodge": {
+      "jpn": "避け",
+      "eng": "Dodge",
+      "zh": "回避",
+      "kor": "회피",
+      "rus": "Уклонение"
+    },
+    "ex_edge": {
+      "jpn": "EXエッジ",
+      "eng": "EX Edge",
+      "zh": "EX必杀",
+      "kor": "EX 에지",
+      "rus": "EX-приём"
+    },
+    "guard_gauge": {
+      "jpn": "ガードゲージ",
+      "eng": "Guard Gauge",
+      "zh": "防御槽",
+      "kor": "가드 게이지",
+      "rus": "Шкала блока"
+    },
+    "guard_break": {
+      "jpn": "ガードブレイク",
+      "eng": "Guard Break",
+      "zh": "破防",
+      "kor": "가드 브레이크",
+      "rus": "Пробитие блока"
+    },
+    "ukemi": {
+      "jpn": "受け身",
+      "eng": "Air Recovery",
+      "zh": "受身",
+      "kor": "낙법",
+      "rus": "Восстановление"
+    },
+    "heroine12_gold_heroine": {
+      "jpn": "ゴールドヒロイン",
+      "eng": "Gold Heroine",
+      "zh": "黄金女主角",
+      "kor": "골드 히로인",
+      "rus": "Золотая героиня"
+    },
+    "heroine12_silver_heroine": {
+      "jpn": "シルバーヒロイン",
+      "eng": "Silver Heroine",
+      "zh": "白银女主角",
+      "kor": "실버 히로인",
+      "rus": "Серебряная героиня"
+    },
+    "heroine12_bronze_heroine": {
+      "jpn": "ブロンズヒロイン",
+      "eng": "Bronze Heroine",
+      "zh": "青铜女主角",
+      "kor": "브론즈 히로인",
+      "rus": "Бронзовая героиня"
+    },
+    "heroine12_black_heroine": {
+      "jpn": "ブラックヒロイン",
+      "eng": "Black Heroine",
+      "zh": "黑色女主角",
+      "kor": "블랙 히로인",
+      "rus": "Чёрная героиня"
+    },
+    "heroine12_shiny_dress": {
+      "jpn": "シャイニードレス",
+      "eng": "Shiny Dress",
+      "zh": "闪耀礼服",
+      "kor": "샤이니 드레스",
+      "rus": "Сияющее платье"
+    },
+    "heroine12_lunar_tv_12_palaces": {
+      "jpn": "月面テレビ十二宮",
+      "eng": "Twelve Palaces of Lunar TV",
+      "zh": "月面电视十二宫",
+      "kor": "월면 TV 십이궁",
+      "rus": "Двенадцать чертогов Лунного ТВ"
+    },
+    "heroine12_regular_star_system": {
+      "jpn": "レギュラースターシステム",
+      "eng": "Regular Star System",
+      "zh": "常驻明星制度",
+      "kor": "레귤러 스타 시스템",
+      "rus": "Система постоянных звёзд"
+    }
+  },
+  "ui_terms": {
+    "story_mode": {
+      "jpn": "STORY MODE",
+      "eng": "STORY MODE",
+      "zh": "故事模式",
+      "kor": "스토리 모드",
+      "rus": "СЮЖЕТНЫЙ РЕЖИМ"
+    },
+    "story_melty": {
+      "jpn": "MELTY BLOOD 本編",
+      "eng": "MELTY BLOOD STORY",
+      "zh": "本篇故事",
+      "kor": "MELTY BLOOD 본편",
+      "rus": "СЮЖЕТ MELTY BLOOD"
+    },
+    "story_react": {
+      "jpn": "Re-ACT アーケード",
+      "eng": "Re-ACT ARCADE",
+      "zh": "Re-ACT街机模式",
+      "kor": "Re-ACT 아케이드",
+      "rus": "АРКАДА Re-ACT"
+    },
+    "story_mbac": {
+      "jpn": "AC Ver.B アーケード",
+      "eng": "AC Ver.B ARCADE",
+      "zh": "AC Ver.B街机模式",
+      "kor": "AC Ver.B 아케이드",
+      "rus": "АРКАДА AC Ver.B"
+    },
+    "arcade_boss_rush": {
+      "jpn": "AA ボスラッシュ",
+      "eng": "AA BOSS RUSH",
+      "zh": "AA头目连战模式",
+      "kor": "AA 보스 러시",
+      "rus": "AA БОСС-РАШ"
+    },
+    "story_aacc": {
+      "jpn": "AACC アーケード",
+      "eng": "AACC ARCADE",
+      "zh": "AACC街机模式",
+      "kor": "AACC 아케이드",
+      "rus": "АРКАДА AACC"
+    },
+    "story_drama": {
+      "jpn": "ドラマCD・ラジオ",
+      "eng": "DRAMA CD & RADIO",
+      "zh": "广播剧与广播",
+      "kor": "드라마 CD·라디오",
+      "rus": "АУДИОДРАМА И РАДИО"
+    },
+    "story_heroine12": {
+      "jpn": "路地裏さつき ヒロイン十二宮編",
+      "eng": "BACK ALLEY SATSUKI: 12 PALACES",
+      "zh": "小巷子五月 十二宫篇",
+      "kor": "뒷골목 사츠키 히로인 십이궁편",
+      "rus": "САЦУКИ ИЗ ПОДВОРОТНИ: 12 ЧЕРТОГОВ"
+    },
+    "drama_pyramid": {
+      "jpn": "路地裏ピラミッドナイト",
+      "eng": "Back Alley Pyramid Night",
+      "zh": "小巷子金字塔之夜",
+      "kor": "뒷골목 피라미드 나이트",
+      "rus": "Ночь пирамиды в подворотне"
+    },
+    "drama_ladies": {
+      "jpn": "Ladies in the water",
+      "eng": "Ladies in the Water",
+      "zh": "水中的女士们",
+      "kor": "Ladies in the water",
+      "rus": "Дамы в воде"
+    },
+    "drama_radio": {
+      "jpn": "ろじうらじお",
+      "eng": "Back Alley Alliance Radio",
+      "zh": "小巷子广播",
+      "kor": "뒷골목 라디오",
+      "rus": "Радио Альянса Подворотни"
+    },
+    "versus": {
+      "jpn": "VERSUS",
+      "eng": "VERSUS",
+      "zh": "对战模式",
+      "kor": "대전 모드",
+      "rus": "ПРОТИВОСТОЯНИЕ"
+    },
+    "tag_battle": {
+      "jpn": "TAG BATTLE",
+      "eng": "TAG BATTLE",
+      "zh": "搭档对战",
+      "kor": "태그 배틀",
+      "rus": "ПАРНЫЙ БОЙ"
+    },
+    "team_battle": {
+      "jpn": "TEAM BATTLE",
+      "eng": "TEAM BATTLE",
+      "zh": "团队对战",
+      "kor": "팀 배틀",
+      "rus": "КОМАНДНЫЙ БОЙ"
+    },
+    "survival_mode": {
+      "jpn": "SURVIVAL MODE",
+      "eng": "SURVIVAL MODE",
+      "zh": "生存模式",
+      "kor": "서바이벌 모드",
+      "rus": "ВЫЖИВАНИЕ"
+    },
+    "start_survival": {
+      "jpn": "サバイバル開始",
+      "eng": "START SURVIVAL",
+      "zh": "开始生存模式",
+      "kor": "서바이벌 시작",
+      "rus": "НАЧАТЬ ВЫЖИВАНИЕ"
+    },
+    "ranking_records": {
+      "jpn": "ランキング",
+      "eng": "RANKING RECORDS",
+      "zh": "排行榜",
+      "kor": "랭킹 기록",
+      "rus": "ТАБЛИЦА РЕКОРДОВ"
+    },
+    "training": {
+      "jpn": "TRAINING",
+      "eng": "TRAINING",
+      "zh": "训练模式",
+      "kor": "트레이닝",
+      "rus": "ТРЕНИРОВКА"
+    },
+    "option": {
+      "jpn": "OPTION",
+      "eng": "OPTION",
+      "zh": "选项",
+      "kor": "옵션",
+      "rus": "НАСТРОЙКИ"
+    },
+    "replay": {
+      "jpn": "REPLAY",
+      "eng": "REPLAY",
+      "zh": "观看录像",
+      "kor": "리플레이",
+      "rus": "ПОВТОРЫ"
+    },
+    "network_mode": {
+      "jpn": "NETWORK MODE",
+      "eng": "NETWORK MODE",
+      "zh": "网络对战",
+      "kor": "네트워크 모드",
+      "rus": "СЕТЕВАЯ ИГРА"
+    },
+    "return_to_title": {
+      "jpn": "タイトルに戻る",
+      "eng": "RETURN TO TITLE",
+      "zh": "返回标题",
+      "kor": "타이틀로 돌아가기",
+      "rus": "НА ТИТУЛЬНЫЙ ЭКРАН"
+    },
+    "exit_game": {
+      "jpn": "ゲーム終了",
+      "eng": "EXIT GAME",
+      "zh": "退出游戏",
+      "kor": "게임 종료",
+      "rus": "ВЫХОД ИЗ ИГРЫ"
+    },
+    "select_language": {
+      "jpn": "SELECT LANGUAGE",
+      "eng": "SELECT LANGUAGE",
+      "zh": "选择语言",
+      "kor": "언어 선택",
+      "rus": "Выбор языка"
+    },
+    "lang_jpn": {
+      "autonym": "日本語",
+      "jpn": "日本語",
+      "eng": "Japanese",
+      "zh": "日语",
+      "kor": "일본어",
+      "rus": "Японский"
+    },
+    "lang_eng": {
+      "autonym": "ENGLISH",
+      "jpn": "英語",
+      "eng": "English",
+      "zh": "英语",
+      "kor": "영어",
+      "rus": "Английский"
+    },
+    "lang_zh": {
+      "autonym": "简体中文",
+      "jpn": "簡体字中国語",
+      "eng": "Simplified Chinese",
+      "zh": "简体中文",
+      "kor": "중국어(간체)",
+      "rus": "Китайский (упр.)"
+    },
+    "lang_kor": {
+      "autonym": "한국어",
+      "jpn": "韓国語",
+      "eng": "Korean",
+      "zh": "韩语",
+      "kor": "한국어",
+      "rus": "Корейский"
+    },
+    "lang_rus": {
+      "autonym": "Русский",
+      "jpn": "ロシア語",
+      "eng": "Russian",
+      "zh": "俄语",
+      "kor": "러시아어",
+      "rus": "Русский"
+    },
+    "borderless": {
+      "jpn": "BORDERLESS",
+      "eng": "BORDERLESS",
+      "zh": "无边框全屏",
+      "kor": "테두리 없는 창",
+      "rus": "Без рамок"
+    },
+    "fullscreen": {
+      "jpn": "FULL SCREEN",
+      "eng": "FULL SCREEN",
+      "zh": "全屏",
+      "kor": "전체 화면",
+      "rus": "Полный экран"
+    },
+    "windowed": {
+      "jpn": "WINDOW",
+      "eng": "WINDOW",
+      "zh": "窗口",
+      "kor": "창 모드",
+      "rus": "В окне"
+    },
+    "matchup": {
+      "jpn": "対戦形式",
+      "eng": "MATCHUP",
+      "zh": "对战形式",
+      "kor": "대전 형식",
+      "rus": "ФОРМАТ БОЯ"
+    },
+    "sudden_death": {
+      "jpn": "サドンデス",
+      "eng": "SUDDEN DEATH",
+      "zh": "先倒一人即负",
+      "kor": "서든 데스",
+      "rus": "ДО ПЕРВОГО НОКАУТА"
+    },
+    "ko_takeover": {
+      "jpn": "操作引き継ぎ",
+      "eng": "KO TAKEOVER",
+      "zh": "阵亡接管队友",
+      "kor": "조작 인계",
+      "rus": "ПЕРЕХВАТ НАПАРНИКА"
+    },
+    "team_outlines": {
+      "jpn": "チーム輪郭",
+      "eng": "TEAM OUTLINES",
+      "zh": "队伍描边",
+      "kor": "팀 윤곽선",
+      "rus": "КОНТУРЫ КОМАНД"
+    },
+    "tag_key_p1": {
+      "jpn": "1P 交代キー",
+      "eng": "P1 TAG KEY",
+      "zh": "1P 换人键",
+      "kor": "1P 교대 키",
+      "rus": "КЛАВИША СМЕНЫ 1P"
+    },
+    "tag_key_p2": {
+      "jpn": "2P 交代キー",
+      "eng": "P2 TAG KEY",
+      "zh": "2P 换人键",
+      "kor": "2P 교대 키",
+      "rus": "КЛАВИША СМЕНЫ 2P"
+    },
+    "press_key": {
+      "jpn": "入力待ち...",
+      "eng": "PRESS KEY...",
+      "zh": "请按键...",
+      "kor": "키 입력 대기...",
+      "rus": "НАЖМИТЕ КЛАВИШУ..."
+    },
+    "start_tag_battle": {
+      "jpn": "タッグバトル開始",
+      "eng": "START TAG BATTLE",
+      "zh": "开始搭档对战",
+      "kor": "태그 배틀 시작",
+      "rus": "НАЧАТЬ ПАРНЫЙ БОЙ"
+    },
+    "start_team_battle": {
+      "jpn": "チームバトル開始",
+      "eng": "START TEAM BATTLE",
+      "zh": "开始团队对战",
+      "kor": "팀 배틀 시작",
+      "rus": "НАЧАТЬ КОМАНДНЫЙ БОЙ"
+    },
+    "character_select": {
+      "jpn": "キャラクター選択",
+      "eng": "CHARACTER SELECT",
+      "zh": "角色选择",
+      "kor": "캐릭터 선택",
+      "rus": "ВЫБОР ПЕРСОНАЖА"
+    },
+    "command_list": {
+      "jpn": "コマンドリスト",
+      "eng": "COMMAND LIST",
+      "zh": "出招表",
+      "kor": "커맨드 리스트",
+      "rus": "СПИСОК ПРИЁМОВ"
+    },
+    "difficulty": {
+      "jpn": "難易度",
+      "eng": "DIFFICULTY",
+      "zh": "难度",
+      "kor": "난이도",
+      "rus": "СЛОЖНОСТЬ"
+    },
+    "damage_level": {
+      "jpn": "ダメージレベル",
+      "eng": "DAMAGE LEVEL",
+      "zh": "伤害倍率",
+      "kor": "대미지 레벨",
+      "rus": "УРОВЕНЬ УРОНА"
+    },
+    "win_count": {
+      "jpn": "勝利ラウンド数",
+      "eng": "WIN COUNT",
+      "zh": "获胜回合数",
+      "kor": "승리 라운드 수",
+      "rus": "РАУНДОВ ДО ПОБЕДЫ"
+    },
+    "timer_speed": {
+      "jpn": "タイマー速度",
+      "eng": "TIMER SPEED",
+      "zh": "计时速度",
+      "kor": "타이머 속도",
+      "rus": "СКОРОСТЬ ТАЙМЕРА"
+    },
+    "infinity": {
+      "jpn": "INFINITY",
+      "eng": "INFINITY",
+      "zh": "无限",
+      "kor": "무제한",
+      "rus": "Бесконечно"
+    },
+    "on": {
+      "jpn": "ON",
+      "eng": "ON",
+      "zh": "开启",
+      "kor": "켜기",
+      "rus": "Вкл."
+    },
+    "off": {
+      "jpn": "OFF",
+      "eng": "OFF",
+      "zh": "关闭",
+      "kor": "끄기",
+      "rus": "Выкл."
+    },
+    "auto": {
+      "jpn": "AUTO",
+      "eng": "AUTO",
+      "zh": "自动",
+      "kor": "자동",
+      "rus": "Авто"
+    },
+    "loading": {
+      "jpn": "読み込み中…",
+      "eng": "NOW LOADING...",
+      "zh": "正在载入……",
+      "kor": "불러오는 중...",
+      "rus": "ЗАГРУЗКА..."
+    },
+    "save": {
+      "jpn": "セーブ",
+      "eng": "Save",
+      "zh": "存档",
+      "kor": "저장",
+      "rus": "Сохранить"
+    },
+    "load": {
+      "jpn": "ロード",
+      "eng": "Load",
+      "zh": "读档",
+      "kor": "불러오기",
+      "rus": "Загрузить"
+    },
+    "backlog": {
+      "jpn": "バックログ",
+      "eng": "Backlog",
+      "zh": "对话记录",
+      "kor": "대화 기록",
+      "rus": "История"
+    },
+    "skip_read": {
+      "jpn": "既読スキップ",
+      "eng": "Skip Read",
+      "zh": "跳过已读",
+      "kor": "읽은 글 건너뛰기",
+      "rus": "Пропуск прочитанного"
+    },
+    "controls": {
+      "jpn": "操作説明",
+      "eng": "Controls",
+      "zh": "操作说明",
+      "kor": "조작 설명",
+      "rus": "Управление"
+    },
+    "pause": {
+      "jpn": "ポーズ",
+      "eng": "Pause",
+      "zh": "暂停",
+      "kor": "일시 정지",
+      "rus": "Пауза"
+    },
+    "resume": {
+      "jpn": "再開",
+      "eng": "Resume",
+      "zh": "继续",
+      "kor": "계속하기",
+      "rus": "Продолжить"
+    },
+    "confirm": {
+      "jpn": "決定",
+      "eng": "Confirm",
+      "zh": "确认",
+      "kor": "확인",
+      "rus": "Подтвердить"
+    },
+    "cancel": {
+      "jpn": "キャンセル",
+      "eng": "Cancel",
+      "zh": "取消",
+      "kor": "취소",
+      "rus": "Отмена"
+    },
+    "style_descriptions": {
+      "crescent": {
+        "jpn": [
+          "コンボ重視の",
+          "スピードタイプ",
+          "シールドの受付時間が長い",
+          "避け、リバースビートあり"
+        ],
+        "eng": [
+          "Combo-focused",
+          "Speed Type",
+          "Longer Shield window",
+          "Dodge & Reverse Beat"
+        ],
+        "zh": [
+          "重视连段的",
+          "速度型",
+          "盾防持续时间较长",
+          "可回避，可用反转节拍"
+        ],
+        "kor": [
+          "콤보 중시의",
+          "스피드 타입",
+          "실드 유지 시간이 길다",
+          "회피, 리버스 비트 가능"
+        ],
+        "rus": [
+          "Упор на комбо,",
+          "скоростной тип.",
+          "Долгое окно щита.",
+          "Уклонение и реверс-бит."
+        ]
+      },
+      "full": {
+        "jpn": [
+          "一撃重視の",
+          "パワータイプ",
+          "A+B+C押しっぱなしでゲージ溜め",
+          "シールドカウンターあり"
+        ],
+        "eng": [
+          "Single-hit",
+          "Power Type",
+          "Hold A+B+C to charge",
+          "Shield Counter"
+        ],
+        "zh": [
+          "重视单次攻击的",
+          "力量型",
+          "长按A+B+C蓄积魔力",
+          "可用盾防反击"
+        ],
+        "kor": [
+          "일격 중시의",
+          "파워 타입",
+          "A+B+C 길게 눌러 게이지 충전",
+          "실드 카운터 가능"
+        ],
+        "rus": [
+          "Упор на один удар,",
+          "силовой тип.",
+          "Зажмите A+B+C для заряда.",
+          "Контратака щитом."
+        ]
+      },
+      "half": {
+        "jpn": [
+          "操作が簡単な",
+          "バランスタイプ",
+          "オート解放、リバースビートあり",
+          "オートスパークあり"
+        ],
+        "eng": [
+          "Easy-to-play",
+          "Balance Type",
+          "Auto Heat & Reverse Beat",
+          "Auto Spark"
+        ],
+        "zh": [
+          "操作更简单的",
+          "均衡型",
+          "自动解放，可用反转节拍",
+          "可用自动回路爆发"
+        ],
+        "kor": [
+          "조작이 간편한",
+          "밸런스 타입",
+          "오토 해방, 리버스 비트 가능",
+          "오토 스파크 가능"
+        ],
+        "rus": [
+          "Простое управление,",
+          "сбалансированный тип.",
+          "Авто-HEAT и реверс-бит.",
+          "Авто-вспышка."
+        ]
+      },
+      "eclipse": {
+        "jpn": [
+          "ボス仕様のスタイル",
+          "避け、シールド持続",
+          "リバースビートあり",
+          "マジックサーキット自動回復"
+        ],
+        "eng": [
+          "Boss style",
+          "Dodge & Shield Hold",
+          "Reverse Beat",
+          "Magic Circuit regenerates"
+        ],
+        "zh": [
+          "头目风格",
+          "可回避，盾防可持续",
+          "可用反转节拍",
+          "魔术回路自动恢复"
+        ],
+        "kor": [
+          "보스형 스타일",
+          "회피, 실드 지속",
+          "리버스 비트 가능",
+          "매직 서킷 자동 회복"
+        ],
+        "rus": [
+          "Особый стиль босса",
+          "Уклонение и удержание щита",
+          "Реверс-бит",
+          "Авто-восстановление цепи"
+        ]
+      }
+    }
+  }
+}

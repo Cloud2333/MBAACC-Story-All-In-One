@@ -6,7 +6,7 @@ namespace i18n {
 inline bool parseLanguage(std::wstring_view value, AppLang& out) {
     while (!value.empty() && iswspace(value.front())) value.remove_prefix(1);
     while (!value.empty() && iswspace(value.back())) value.remove_suffix(1);
-    if (value.size() != 1 || value[0] < L'0' || value[0] > L'2') return false;
+    if (value.size() != 1 || value[0] < L'0' || value[0] > L'4') return false;
     out = static_cast<AppLang>(value[0] - L'0');
     return true;
 }
@@ -26,10 +26,10 @@ public:
         const DWORD count = GetPrivateProfileStringW(L"System", L"Language", L"\x1", value,
                                                      _countof(value), path);
         loaded = true;
-        if (count == 1 && value[0] == 1) return AppLang::Zh;
+        if (count == 1 && value[0] == 1) return AppLang::Jpn;
         if (count == _countof(value) - 1 || !parseLanguage(value, lastGood)) {
-            report("Invalid System/Language; using migration default");
-            return AppLang::Zh;
+            report("Invalid System/Language; using default Japanese");
+            return AppLang::Jpn;
         }
         return lastGood;
     }
@@ -86,7 +86,7 @@ public:
         if (!entered) return localeFailure("selection.optionsClosed");
         if (!onOptionsThread()) return localeFailure("selection.optionsThread");
         if (switching) return localeFailure("selection.reentrant");
-        if (value < 0 || value > 2) return localeFailure("selection.value");
+        if (value < 0 || value > 4) return localeFailure("selection.value");
         if (int(requested) != value) {
             lastLocaleGuard = nullptr;
             traceLocale("request", value);

@@ -32,14 +32,18 @@ from PIL import Image
 import local_opening as lo
 
 FIXTURES = ROOT / ".build/fixtures/vn-v1"
-# Four reviewed translations changed after the v1 package was frozen. Reconstruct
-# those original pages from the package and check the revised TSVs separately.
+# Replay the original package pages and verify revised TSVs separately.
 TSV_PINS = {
+    "vn_ingame/data/react_result_zh.tsv": "8c142e204f8d1d77acee404920bda37b7d77ad4fc3e5566a56e15c68e11dcdc6",
     "vn_ingame/data/react_route_11_zh.tsv": "e9e03fa8c1f0c4ddb2788d1399f624cd5e8ffb5680c9b8bfd4099b9bc89a3ed5",
     "vn_ingame/data/react_route_12_zh.tsv": "40510fa6834cf6518bbbf3e82bbd89a862f59061542091a0c29b25080ba7322c",
     "vn_ingame/data/react_route_c_zh.tsv": "37e547885e045cfa70c63cd014214006add32735770a7beeafaa19d003ae98d6",
 }
-TSV_EDITS = {"mb10_1_677", "mb11_1_1215", "mb11_1_1659", "mb12_1_1219"}
+TSV_EDITS = {
+    "mb02_1532", "mb03_258", "mb03_398", "mb03_676", "mb03_821", "mb03_854", "mb03_900",
+    "mb03_1233", "mb03_1278", "mb03_1300", "mb03_1392", "mb03_1397",
+    "mb10_1_677", "mb11_1_1215", "mb11_1_1659", "mb12_1_1219",
+}
 JP_REVIEWS = {
     "d183da9be8ff78d318bcebbda20cac2334addb085fb76ffcaf94fd092033fcfc",  # shipped Japanese reflow
     "d12dece87bdf12f1952742553737c9cd27b63fa176dcda9b02cade337b18ab51",  # revised Japanese reflow
@@ -111,11 +115,11 @@ OVERLAY = {
     "interrupt": ("3 中断", "3 Interrupt"),
 }
 SPEAKERS = {
-    "sion": ("シオン", "紫苑", "Sion"), "shiki": ("遠野志貴", "远野志贵", "Shiki Tohno"),
-    "akiha": ("遠野秋葉", "远野秋叶", "Akiha Tohno"), "ciel": ("シエル", "希耶尔", "Ciel"),
-    "arcueid": ("アルクェイド", "爱尔奎特", "Arcueid"), "miyako": ("有間都古", "有间都古", "Miyako Arima"),
+    "sion": ("シオン", "紫苑", "Sion"), "shiki": ("遠野志貴", "远野志贵", "Tohno Shiki"),
+    "akiha": ("遠野秋葉", "远野秋叶", "Tohno Akiha"), "ciel": ("シエル", "希耶尔", "Ciel"),
+    "arcueid": ("アルクェイド", "爱尔奎特", "Arcueid"), "miyako": ("有間都古", "有间都古", "Arima Miyako"),
     "hisui": ("翡翠", "翡翠", "Hisui"), "kohaku": ("琥珀", "琥珀", "Kohaku"),
-    "mech": ("メカ翡翠", "机械翡翠", "Mech-Hisui"), "g_akiha": ("Ｇ秋葉", "G 秋叶", "G-Akiha"),
+    "mech": ("メカ翡翠", "机械翡翠", "Mech-Hisui"), "g_akiha": ("Ｇ秋葉", "G秋叶", "G-Akiha"),
     "moon": ("朱い月", "朱月", "Crimson Moon"), "unknown": ("？？？", "？？？", "???"),
     "tatari": ("タタリ", "TATARI", "TATARI"),
 }
@@ -200,8 +204,16 @@ def require(ok, context):
     _require(ok, context)
 
 
-def read(path, hashes=None):
-    return read_unique_json(path, encoding="utf-8-sig", hashes=hashes)
+# vn_en_ui.json is now the reviewed UI subset of vn_en.json. The archive
+# keeps its original v1 output digest. V2 consumers pin the reviewed subset.
+EN_UI_SHA256 = "9eb72d58508012aca4184aebc115b9725ef4127bf0032e98d8be6d06f2917aa5"
+
+
+def read(path, hashes=None, *, historical=False):
+    data = read_unique_json(path, encoding="utf-8-sig", hashes=hashes)
+    if path == FILES[-1] and not historical:
+        return {**data, "outputs": {**data["outputs"], FILES[2].name: EN_UI_SHA256}}
+    return data
 
 
 def encode(value):
@@ -225,7 +237,8 @@ def ui_tables(add, events):
         add("ui", key, jp, zh, en)
     for key, triple in SPEAKERS.items():
         add("speakers", key, *triple)
-    require({r[3] for r in rows(events, "page") if r[3]} == {t[1] for t in SPEAKERS.values()}, "Speaker set")
+    legacy_zh_speakers = {("G 秋叶" if key == "g_akiha" else t[1]) for key, t in SPEAKERS.items()}
+    require({r[3] for r in rows(events, "page") if r[3]} == legacy_zh_speakers, "Speaker set")
     for _, key, zh in rows(events, "chapter-title"):
         chapter = key[2:].rsplit("_", 1)[0]
         jp, en = TITLES["15_3" if chapter == "15_3" else chapter.split("_")[0]]
@@ -395,7 +408,7 @@ def choice(key, args, native, options, actors, audit):
                                         reason="05.p only. No MB2002 choice target or actor event.")
     else:
         require(args[2:] == active, key)
-    translations = {"志贵": "Shiki", "远野志贵": "Shiki Tohno", "紫苑": "Sion", "秋叶": "Akiha",
+    translations = {"志贵": "Shiki", "远野志贵": "Tohno Shiki", "紫苑": "Sion", "秋叶": "Akiha",
                     "秋叶（认真模式）": "Akiha (Serious Mode)"}
     return "|".join(fields), "|".join(["Who will fight?", *(translations[r[3]] for r in options)])
 
@@ -421,7 +434,7 @@ def extract_pages(add, events, scripts, audit):
     for _, battle, _, _, retry, *_ in rows(events, "battle"):
         require(pending.pop(retry)[2:5] == [battle, "", RETRY[1]], retry)
         add("story", retry, *RETRY)
-    speaker_ids = {zh: key for key, (_, zh, _) in SPEAKERS.items()}
+    speaker_ids = {("G 秋叶" if key == "g_akiha" else zh): key for key, (_, zh, _) in SPEAKERS.items()}
     inventory = audit["pages"] = {}
     audit["control_differences"] = []
     require(len(pending) == len(translations) == 4888, "Active page count")
@@ -456,7 +469,10 @@ def extract_pages(add, events, scripts, audit):
                 require(key not in options, key)
                 clean = LS.join(part.strip() for part in zh.strip("|").split("|")).strip()
                 if clean != page[4].strip():
-                    require(key in TSV_EDITS and clean == reviewed[key].replace("|", LS), key)
+                    # The TSV corrected the institute name before the catalog rephrased this line.
+                    expected = (page[4].strip().replace("阿特拉斯学院", "阿特拉斯院") if key == "mb03_676"
+                                else reviewed[key].replace("|", LS))
+                    require(key in TSV_EDITS and clean == expected, key)
                     changed.add(key)
                     clean = page[4].strip()
                 # 14B_1_297 has two explicit leading pipes that the old compiler strips.
@@ -556,6 +572,15 @@ def build():
 
     ui_tables(add, events)
     extract_pages(add, events, scripts, audit)
+    # Reproduce only the frozen v1 fixture here. The live v2 speaker and
+    # choice tables use the family-first spellings from the reviewed catalog.
+    tables[1]["speakers"]["g_akiha"] = "G 秋叶"
+    legacy = tables[2]
+    for role in ("shiki", "akiha", "miyako"):
+        family, given = legacy["speakers"][role].split()
+        legacy["speakers"][role] = f"{given} {family}"
+    legacy["story"]["mb02_1840"] = legacy["story"]["mb02_1840"].replace(
+        SPEAKERS["shiki"][2], legacy["speakers"]["shiki"])
     validate(*tables, audit)
     audit["outputs"] = {f.name: digest(encode(t)) for f, t in zip(FILES[:3], tables)}
     return (*tables, audit)
@@ -595,6 +620,35 @@ def editorial_tables(jp, zh, seed, audit, hashes=None):
     return effective, en, checks
 
 
+# English paragraphs joined after reviewing the 27 px Segoe UI layout.
+# Keep every other authored break, including leading padding and MS fields.
+EN_JOIN_STORY = frozenset("""
+mb02_184 mb02_191 mb02_267 mb02_1072 mb02_1171 mb02_1481 mb03_130 mb03_361 mb03_1539 mb03_1578 mb03_1594
+mb03_1930 mb03_1962 mb03_2265 mb03_2323 mb04_396 mb04_429 mb04_1020 mb04_1082 mb04_1403 mb04_1417 mb05A_476
+mb05A_734 mb05A_1065 mb05A_1122 mb05A_1129 mb05A_1145 mb05A_1169 mb05B_793 mb05B_894 mb06_228 mb06_327
+mb06_762 mb06_G_65 mb07A_98 mb07A_121 mb07A_204 mb07A_313 mb07A_677 mb07A_1125 mb07A_1161 mb07B_193
+mb07B_302 mb07B_666 mb07B_1114 mb07B_1150 mb08A_1_496 mb08A_1_746 mb08A_1_795 mb08A_1_861 mb08A_1_1042
+mb08A_1_1053 mb08A_2_122 mb08A_2_164 mb08A_2_168 mb08A_3_122 mb08A_3_164 mb08A_3_168 mb08B_226 mb08B_269
+mb08B_507 mb09A_452 mb09A_547 mb09A_G_80 mb09B_87 mb09B_153 mb09B_433 mb09B_463 mb09B_500 mb09B_671
+mb09B_G_80 mb10_1_144 mb10_1_421 mb11_1_316 mb11_1_378 mb11_1_455 mb11_1_465 mb11_1_769 mb11_1_959
+mb11_1_1049 mb11_1_1053 mb11_1_1083 mb11_1_1179 mb11_1_1410 mb11_1_1428 mb11_1_1473 mb11_1_1605 mb11_1_1633
+mb11_1_1654 mb11_1_1739 mb11_1_2008 mb11_2_116 mb11_3_177 mb11_3_355 mb11_4_128 mb11_4_166 mb11_4_220
+mb11_4_245 mb11_4_361 mb11_4_374 mb11_4_443 mb11_4_629 mb11_4_691 mb11_4_698 mb11_4_739 mb11_4_786
+mb12_1_318 mb12_1_380 mb12_1_457 mb12_1_467 mb12_1_772 mb12_1_962 mb12_1_1052 mb12_1_1056 mb12_1_1087
+mb12_1_1183 mb12_1_1566 mb12_1_1799 mb12_1_1912 mb12_1_1919 mb12_1_1968 mb12_1_2050 mb12_1_2062 mb12_2_127
+mb12_2_212 mb12_2_224 mb12_2_244 mb12_2_332 mb13A_1_98 mb13A_1_113 mb13A_1_135 mb13A_1_165 mb13A_1_177
+mb13A_1_205 mb13A_1_285 mb13A_1_358 mb13A_1_371 mb13A_1_376 mb13A_1_391 mb13A_1_405 mb13A_1_638 mb13A_1_817
+mb13A_2_195 mb13A_2_256 mb13A_3_324 mb13A_3_359 mb13A_3_412 mb13B_1_223 mb13B_1_691 mb13B_1_710 mb13B_1_740
+mb13B_1_861 mb13B_1_900 mb13B_1_924 mb13B_2_62 mb13B_2_77 mb13B_2_131 mb13B_2_173 mb13B_2_179 mb13B_2_265
+mb14A_1_G_70 mb14A_2_176 mb14B_1_80 mb14B_1_168 mb14B_1_173 mb14B_1_213 mb14B_1_257 mb14B_1_271 mb14B_2_271
+mb14B_2_348 mb14B_2_365 mb14B_2_432 mb14B_2_450 mb15_1_146 mb15_1_451 mb15_1_G_63 mb15_2_110 mb15_2_177
+mb15_3_158 mb15_3_333 mb15_3_407 mb15_3_622 mb15_3_G_70 mb15_3_G_75 mb15_4_95 mb15_4_110
+""".split())
+EN_JOIN_OVERRIDES = frozenset("""
+mb02_267 mb02_417 mb02_426 mb02_1072 mb03_130 mb05B_81 mb06_G_65
+""".split())
+
+
 def merged_english(jp, zh, seed, audit, read_input=read):
     sections = {s: dict(seed[s]) for s in SECTIONS}
     for shard in audit["shards"]:
@@ -606,16 +660,18 @@ def merged_english(jp, zh, seed, audit, read_input=read):
             require(key not in sections[section], name)
             sections[section][key] = value
     en = {"meta": dict(seed["meta"], scope="complete")}
-    # The extraction seed is frozen. The reviewed full table owns every string,
-    # including menu labels and choices that are absent from the shards.
-    # Never rebuild an existing translation from an older partial import.
+    # The reviewed full table owns every string. Verify the shards and
+    # matching UI subset against it so imports cannot restore obsolete labels.
     source = sections
     if EN_PATH.exists():
         source = read_input(EN_PATH)
         require(set(source) == {"meta", *SECTIONS} and source["meta"] == en["meta"], EN_PATH)
+        for section in SECTIONS:
+            require(sections[section] == source[section], ("English subset drift", section))
     suspicious = re.compile(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2029-\u202e\u2060-\u206f\ud800-\udfff\ufffd\ufeff\ue000-\uf8ff]|锟斤拷|烫烫烫|<unk>|ï¿½|â€|Ã.|Â.")
     east_asian = re.compile(r"[\u2e80-\u2fff\u3001-\u9fff\uac00-\ud7af\uf900-\ufaff\uff66-\uff9f\U00020000-\U000323af]")
     breaks = Counter()
+    joined = Counter()
     for s in SECTIONS:
         require(jp[s].keys() == zh[s].keys() == sections[s].keys(), s)
         require(source[s].keys() == jp[s].keys(), ("editorial keys", s))
@@ -628,17 +684,33 @@ def merged_english(jp, zh, seed, audit, read_input=read):
             for lang, table in (("jpn", jp), ("zh", zh), ("eng", en)):
                 text = table[s][k]
                 require(text.strip() and not suspicious.search(text), ("encoding", lang, s, k))
-                require([bool(t.strip()) for t in parts[lang]] == reference, ("pipe", lang, s, k))
                 counts[lang] = [t.count(LS) for t in parts[lang]]
                 totals[lang] = sum(counts[lang])
                 breaks[lang] += totals[lang]
-            require(counts["eng"] == counts["zh"], ("LS", s, k))
+            expected = counts["zh"]
+            require([bool(t.strip()) for t in parts["jpn"]] == reference, ("pipe", "jpn", s, k))
+            if s == "story" and k in EN_JOIN_STORY:
+                require(audit["pages"][k]["op"] in ("MD", "MP") and all(reference), ("join", s, k))
+                # Two pages keep two paragraph breaks. Two others join three clauses.
+                keep = 2 if k in ("mb03_1962", "mb10_1_421") else 0
+                remove = 2 if k in ("mb11_2_116", "mb13B_1_223") else 1
+                require(len(reference) == 1 + keep + remove and not any(expected[1:]), ("join source", k))
+                reference = reference[:1 + keep]
+                expected = expected[:1 + keep]
+                joined["pipes"] += remove
+            elif s == "overrides" and k in EN_JOIN_OVERRIDES:
+                require(audit["pages"][k]["op"] in ("MD", "MP") and expected == [1], ("join source", k))
+                expected = [0]
+                joined["u2028"] += 1
+            require([bool(t.strip()) for t in parts["eng"]] == reference, ("pipe", "eng", s, k))
+            require(counts["eng"] == expected, ("LS", s, k))
             if totals["jpn"] != totals["zh"]:
                 breaks["jp_distinct_keys"] += 1
     total = sum(len(en[s]) for s in SECTIONS)
     require(total == 5315, total)
     checks = dict(keys=total, pipe_mismatches=0, en_zh_u2028_mismatches=0, en_cjk=0,
-                  suspicious_encoding_hits=0, authored_u2028=dict(breaks))
+                  suspicious_encoding_hits=0, authored_u2028=dict(breaks),
+                  reviewed_en_joins=dict(joined))
     return en, checks
 
 
@@ -650,7 +722,7 @@ def main():
     args = cli.parse_args()
     *tables, replay = build()
     hashes = {}
-    jp, zh, seed, audit = (read(path, hashes) for path in FILES)
+    jp, zh, seed, audit = (read(path, hashes, historical=True) for path in FILES)
     require(hashes[FILES[-1]] == AUDIT_SHA256, "Unexpected v1 audit revision")
     # Only the runtime header and the explicitly reviewed TSVs may differ.
     # ui_tables() separately verifies the header's literal inventory and order.
@@ -660,7 +732,7 @@ def main():
         replay["inputs"][path] = audit["inputs"][path]
     require(encode(replay) == encode(audit), "Extraction differs from v1 provenance")
     require(hashes[FILES[0]] in JP_REVIEWS, "Unexpected reviewed Japanese reflow")
-    require(hashes[FILES[2]] == audit["outputs"][FILES[2].name], "Unexpected English extraction seed")
+    require(hashes[FILES[2]] == EN_UI_SHA256, "Unexpected reviewed English UI subset")
     require(hashes[FILES[1]] == digest(encode(zh)), "Noncanonical Chinese catalog")
     _, merged, checks = editorial_tables(jp, zh, seed, audit, hashes)
     require(EN_PATH.read_bytes() == encode(merged), f"Stale English merge: {EN_PATH}")

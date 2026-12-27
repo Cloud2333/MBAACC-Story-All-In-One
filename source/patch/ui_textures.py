@@ -30,10 +30,10 @@ SELECT_STYLE = (
 )
 STYLE_DESCRIPTIONS = (
     ("重视连段的", "速度型", "盾防持续时间较长", "可回避，可用反转节拍"),
-    ("重视单次攻击的", "力量型", "可按A+B+C蓄积魔力", "可用盾防反击"),
-    ("操作更简单的", "均衡型", "自动解放，可用反转节拍", "可用自动火花"),
+    ("重视单次攻击的", "力量型", "长按A+B+C蓄积魔力", "可用盾防反击"),
+    ("操作更简单的", "均衡型", "自动解放，可用反转节拍", "可用自动回路爆发"),
 )
-BOSS_DESCRIPTION = ("头目专用模式", "可回避，盾防可持续", "可用反转节拍", "魔术回路自动恢复")
+BOSS_DESCRIPTION = ("头目风格", "可回避，盾防可持续", "可用反转节拍", "魔术回路自动恢复")
 STAGE_SELECT_ROWS = (
     ((1, 2, 3), (176, 320)), ((4, 5, 6), (95, 255)),
     ((7, 8, 9, 10), (191, 270, 400)), ((12, 13, 16, 17), (127, 320, 398)),
@@ -50,6 +50,16 @@ def fixed_font(path, size):
     return ImageFont.truetype(str(path), size)
 
 
+def next_name_overhang(index):
+    """Kana beyond the split, excluding the stock Roman subtitle."""
+    seam = NEXT_NAME_SPLIT[index]
+    if index in (1, 51):
+        return seam, 8, seam + 6, 15
+    if index == 11:
+        return seam, 16, seam + 1, 18
+    return None
+
+
 @lru_cache(maxsize=None)
 def face(weight, serif):
     path = CHINESE_FACE.with_name("NotoSerifSC-VF.ttf") if serif else CHINESE_FACE
@@ -59,7 +69,8 @@ def face(weight, serif):
 
 
 def reletter(image, box, label, *, align="center", weight=590, serif=False, slant=0.16,
-             edge=1.5, ink=(255, 255, 255), border=(0, 0, 0), fit_width=False, font=None):
+             edge=1.5, ink=(255, 255, 255), border=(0, 0, 0), fit_width=False, font=None,
+             fit_height=False):
     stock = np.array(image.crop(box))
     alpha = stock[:, :, 3]
     brightness = stock[:, :, :3].min(axis=2)
@@ -76,7 +87,20 @@ def reletter(image, box, label, *, align="center", weight=590, serif=False, slan
         width = min(width, right + padding)
     if fit_width:
         width = min(width, right - left + 2 * padding)
-    fill, stroke = glyph_masks(label, font or face(weight, serif), width, bottom - top, edge, slant)
+    font = font or face(weight, serif)
+    y = top - padding
+    for height in range(bottom - top, 0, -1):
+        fill, stroke = glyph_masks(label, font, width, height, edge, slant)
+        if not fit_height:
+            break
+        # Descenders can extend below the reference glyph. Keep the original
+        # scale if a shift alone fits the expanded ink between two guard rows.
+        _, first, _, end = stroke.getbbox()
+        if end - first <= stock.shape[0] - 2:
+            y = max(1 - first, min(y, stock.shape[0] - 1 - end))
+            break
+    else:
+        raise ValueError(f"stage outline does not fit in {box}: {label}")
     # The 2D atlases store fill and edge colors mixed, with coverage in the alpha channel.
     ratio = np.asarray(fill).astype(np.float32)[:, :, None] / 255
     rgb = np.rint(np.asarray(border) + ratio * (np.asarray(ink, dtype=int) - border)).astype(np.uint8)
@@ -90,7 +114,7 @@ def reletter(image, box, label, *, align="center", weight=590, serif=False, slan
     cleared = stock.copy()
     cleared[alpha > 0] = 0
     layer = Image.new("RGBA", (stock.shape[1], stock.shape[0]))
-    layer.paste(glyph, (x, top - padding))
+    layer.paste(glyph, (x, y))
     drawn = np.array(layer)
     coverage = drawn[:, :, 3] > 0
     cleared[coverage] = drawn[coverage]
@@ -130,6 +154,64 @@ def write_sprite(raw, original, image):
     return encoded(image, "PNG")
 
 
+def _style_descriptions(image):
+    # The engine samples one 144x64 cell per style and player at y=192/256/320.
+    # Measure stock horizontal centers first, then clear the full 64px UV tiles
+    # (including y=195 overhang and prior x=144..147 spill) and fit every
+    # expanded outline into 14px inside a 15px row slot with 2px UV gutters.
+    lines = ((196, 210, 224, 238, 253), (258, 273, 288, 302, 316), (323, 338, 352, 366, 381))
+    arr = np.asarray(image)
+    centers = {}
+    for side, (sx0, sx1) in enumerate(((0, 144), (144, 286))):
+        for block, heights in enumerate(lines):
+            for row, (top, bottom) in enumerate(zip(heights[:-1], heights[1:], strict=True)):
+                sub = arr[top:bottom, sx0:sx1]
+                core = (sub[:, :, 3] >= 80) & (sub[:, :, :3].min(axis=2) >= 155)
+                _, xs = np.where(core)
+                if not xs.size:
+                    raise ValueError(f"no original style description pixels in {(sx0, top, sx1, bottom)}")
+                centers[(side, block, row)] = (int(xs.min()), int(xs.max()) + 1)
+    image.paste((0, 0, 0, 0), (0, 192, 286, 384))
+    font = face(415, False)
+    for side, (left, right) in enumerate(((0, 144), (144, 286))):
+        width = right - left
+        for block, labels in enumerate(STYLE_DESCRIPTIONS):
+            cell = Image.new("RGBA", (width, 64))
+            for row, text in enumerate(labels):
+                for height in range(14, 8, -1):
+                    fill, stroke = glyph_masks(text, font, width - 4, height, 0.5)
+                    box = stroke.getbbox()
+                    if box and box[2] - box[0] <= width - 4 and box[3] - box[1] <= 14:
+                        break
+                else:
+                    raise ValueError(f"Style description line does not fit: {text}")
+                ink = fill.crop(box)
+                glyph = Image.merge("RGBA", (ink, ink, ink, stroke.crop(box)))
+                c_left, c_right = centers[(side, block, row)]
+                x = max(2, min((c_left + c_right - glyph.width) // 2, width - 2 - glyph.width))
+                cell.paste(glyph, (x, 2 + 15 * row))
+            image.paste(cell, (left, 192 + 64 * block))
+
+
+def _eclipse_description(image, y, right):
+    # The engine samples one 144x64 cell per player. Fit the *outline*
+    # before compositing, allowing two pixels of gutter on all four sides.
+    cell = Image.new("RGBA", (144, 64))
+    for row, text in enumerate(BOSS_DESCRIPTION):
+        for height in range(14, 9, -1):
+            fill, stroke = glyph_masks(text, face(415, False), 140, height, 0.5)
+            box = stroke.getbbox()
+            if box and box[3] - box[1] <= 15:
+                break
+        else:
+            raise ValueError(f"Eclipse line does not fit: {text}")
+        ink = fill.crop(box)
+        glyph = Image.merge("RGBA", (ink, ink, ink, stroke.crop(box)))
+        x = 142 - glyph.width if right else 2
+        cell.paste(glyph, (x, 2 + 15 * row + (15 - glyph.height) // 2))
+    image.paste(cell, (288, y))
+
+
 def select_images(pack):
     result = {}
     for side in (0, 1):
@@ -137,9 +219,12 @@ def select_images(pack):
         image = opening(pack.read(key))
         if image.size != (512, 512):
             raise ValueError(f"character selection grid changed: {key}")
+        # The stock right-aligned outline spills a few pixels beyond the
+        # last occupied column. Keep that gutter clear for slots 32+.
+        image.paste((0, 0, 0, 0), (336, 0, 340, 512))
         for slot, index in enumerate(SELECT_IDS):
-            x, y = slot // 16 * 170, slot % 16 * 32
-            reletter(image, (x, y, x + 170, y + 32), CHARACTERS[index],
+            x, y = slot // 16 * 168, slot % 16 * 32
+            reletter(image, (x, y, x + 168, y + 32), CHARACTERS[index],
                      align="right" if side else "left", weight=690, slant=0.22,
                      edge=2, border=(126, 0, 255))
         result[key] = encoded(image, "PNG")
@@ -147,15 +232,10 @@ def select_images(pack):
     image = opening(pack.read(key))
     for box, label in SELECT_STYLE:
         reletter(image, box, label, weight=660, edge=1.5, border=(0, 0, 250),
-                 ink=(250, 250, 250), slant=0.18, fit_width=True)
-    lines = ((196, 210, 224, 238, 253), (258, 273, 288, 302, 316), (323, 338, 352, 366, 381))
-    for (left, right) in ((0, 147), (148, 286)):
-        for heights, labels in zip(lines, STYLE_DESCRIPTIONS, strict=True):
-            for top, bottom, label in zip(heights[:-1], heights[1:], labels, strict=True):
-                reletter(image, (left, top, right, bottom), label, weight=415, edge=0.5, slant=0)
-    for heights in ((372, 386, 400, 414, 430), (435, 449, 463, 477, 493)):
-        for top, bottom, label in zip(heights[:-1], heights[1:], BOSS_DESCRIPTION, strict=True):
-            reletter(image, (290, top, 476, bottom), label, weight=415, edge=0.5, slant=0)
+                 ink=(250, 250, 250), slant=0.18, fit_width=True, fit_height=True)
+    _style_descriptions(image)
+    _eclipse_description(image, 368, right=False)
+    _eclipse_description(image, 432, right=True)
     result[key] = encoded(image, "PNG")
     key = "grp/c_sel_aa/_mapsel_n00.png"
     image = opening(pack.read(key))
@@ -234,12 +314,10 @@ def menu_images(pack):
         elif "/com_cname/" in key:
             options.update(weight=430, slant=0.22, edge=1.25)
         elif "/bg_name/" in key:
-            options.update(serif=True, weight=650, slant=0.12, edge=1.25)
+            options.update(serif=True, weight=650, slant=0.12, edge=1.25, fit_height=True)
         reletter(image, box, names[index], **options)
-        if "/c_name/jpn/" in key and index in (1, 51):
-            seam = NEXT_NAME_SPLIT[index]
-            # The top of the final kana extends over the first Roman letter.
-            image.paste((0, 0, 0, 0), (seam, 8, seam + 6, 15))
+        if "/c_name/jpn/" in key and (overhang := next_name_overhang(index)):
+            image.paste((0, 0, 0, 0), overhang)
         result[key] = write_sprite(raw, original, image)
     return result
 
