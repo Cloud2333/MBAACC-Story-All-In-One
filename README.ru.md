@@ -60,7 +60,7 @@
 
 ### Боевые режимы и Выживание
 
-#### 2v2 Tag Battle, 2v2 Team Battle и скрытый босс
+#### 2v2 Tag Battle, 2v2 Team Battle и экран VS
 ![](docs/images/modes_battle.jpg)
 
 #### Режим выживания (Survival Mode)

@@ -64,7 +64,7 @@ What started as a Chinese patch has grown far beyond its original folder name (`
 
 ### Battle & Survival Modes
 
-#### 2v2 Tag Battle, 2v2 Team Battle & Hidden Boss VS
+#### 2v2 Tag Battle, 2v2 Team Battle & VS Screen
 ![](docs/images/modes_battle.jpg)
 
 #### Survival Mode

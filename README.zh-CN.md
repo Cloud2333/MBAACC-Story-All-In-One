@@ -60,7 +60,7 @@
 
 ### 对战与生存模式
 
-#### 2v2 搭档战、2v2 团队战与隐藏头目对阵
+#### 2v2 搭档战、2v2 团队战与 VS 界面
 ![](docs/images/modes_battle.jpg)
 
 #### 生存模式（Survival Mode）
