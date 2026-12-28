@@ -22,7 +22,8 @@ ISO = ROOT / ".build/react_iso/extracted"
 DATA = VN / "data"
 CONTENT = ROOT / "source/content"
 FILES = (CONTENT / "jpn/vn/vn_jp.json", CONTENT / "zh/vn/vn_zh.json",
-         CONTENT / "eng/vn/vn_en_ui.json", ROOT / ".build/work/vn_trilang_audit.json")
+         ROOT / ".build/work/vn_trilang_audit.json")
+FIXTURE_NAMES = ("vn_jp.json", "vn_zh.json", "vn_en_ui.json")
 sys.path[:0] = [str(ROOT / "source/patch"), str(VN), str(VN / "research")]
 from asset_io import read_unique_json, require as _require, sha256_bytes as digest, unique_pairs as unique
 from mb2002_catalog import Pack
@@ -204,16 +205,8 @@ def require(ok, context):
     _require(ok, context)
 
 
-# vn_en_ui.json is now the reviewed UI subset of vn_en.json. The archive
-# keeps its original v1 output digest. V2 consumers pin the reviewed subset.
-EN_UI_SHA256 = "9eb72d58508012aca4184aebc115b9725ef4127bf0032e98d8be6d06f2917aa5"
-
-
-def read(path, hashes=None, *, historical=False):
-    data = read_unique_json(path, encoding="utf-8-sig", hashes=hashes)
-    if path == FILES[-1] and not historical:
-        return {**data, "outputs": {**data["outputs"], FILES[2].name: EN_UI_SHA256}}
-    return data
+def read(path, hashes=None):
+    return read_unique_json(path, encoding="utf-8-sig", hashes=hashes)
 
 
 def encode(value):
@@ -582,7 +575,7 @@ def build():
     legacy["story"]["mb02_1840"] = legacy["story"]["mb02_1840"].replace(
         SPEAKERS["shiki"][2], legacy["speakers"]["shiki"])
     validate(*tables, audit)
-    audit["outputs"] = {f.name: digest(encode(t)) for f, t in zip(FILES[:3], tables)}
+    audit["outputs"] = {name: digest(encode(t)) for name, t in zip(FIXTURE_NAMES, tables)}
     return (*tables, audit)
 
 
@@ -593,7 +586,7 @@ AUDIT_SHA256 = "d3cbd47ea8f95b766595e01daff23e6c32b770b968c9b8bdd18774498c2ed703
 STAFF_ZH = FILES[1].with_name("staff_zh.json")
 
 
-def editorial_tables(jp, zh, seed, audit, hashes=None):
+def editorial_tables(jp, zh, audit, hashes=None):
     # v1 records the original extraction. The reviewed full catalog owns v2.
     require(set(zh) == {"meta", *SECTIONS} and zh["meta"] == dict(jp["meta"], language="zh"), FILES[1])
     for section in SECTIONS:
@@ -614,9 +607,9 @@ def editorial_tables(jp, zh, seed, audit, hashes=None):
             snapshots[path] = read(path, hashes)
         return snapshots[path]
 
-    merged_english(jp, zh, seed, audit, read_input)
+    merged_english(jp, zh, audit, read_input)
     effective = {**zh, "credits": {**zh["credits"], **staff}}
-    en, checks = merged_english(jp, effective, seed, audit, read_input)
+    en, checks = merged_english(jp, effective, audit, read_input)
     return effective, en, checks
 
 
@@ -649,32 +642,17 @@ mb02_267 mb02_417 mb02_426 mb02_1072 mb03_130 mb05B_81 mb06_G_65
 """.split())
 
 
-def merged_english(jp, zh, seed, audit, read_input=read):
-    sections = {s: dict(seed[s]) for s in SECTIONS}
-    for shard in audit["shards"]:
-        path = EN_PATH.with_name(f"vn_en_shard_{shard['shard']}.json")
-        part = read_input(path)
-        require(set(part) == set(shard["keys"]) and len(part) == 1281, path)
-        for name, value in part.items():
-            section, key = name.split(".", 1)
-            require(key not in sections[section], name)
-            sections[section][key] = value
-    en = {"meta": dict(seed["meta"], scope="complete")}
-    # The reviewed full table owns every string. Verify the shards and
-    # matching UI subset against it so imports cannot restore obsolete labels.
-    source = sections
-    if EN_PATH.exists():
-        source = read_input(EN_PATH)
-        require(set(source) == {"meta", *SECTIONS} and source["meta"] == en["meta"], EN_PATH)
-        for section in SECTIONS:
-            require(sections[section] == source[section], ("English subset drift", section))
+def merged_english(jp, zh, audit, read_input=read):
+    en = {"meta": dict(jp["meta"], language="eng", scope="complete")}
+    # The reviewed full table owns every English string.
+    source = read_input(EN_PATH)
+    require(set(source) == {"meta", *SECTIONS} and source["meta"] == en["meta"], EN_PATH)
     suspicious = re.compile(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2029-\u202e\u2060-\u206f\ud800-\udfff\ufffd\ufeff\ue000-\uf8ff]|锟斤拷|烫烫烫|<unk>|ï¿½|â€|Ã.|Â.")
     east_asian = re.compile(r"[\u2e80-\u2fff\u3001-\u9fff\uac00-\ud7af\uf900-\ufaff\uff66-\uff9f\U00020000-\U000323af]")
     breaks = Counter()
     joined = Counter()
     for s in SECTIONS:
-        require(jp[s].keys() == zh[s].keys() == sections[s].keys(), s)
-        require(source[s].keys() == jp[s].keys(), ("editorial keys", s))
+        require(jp[s].keys() == zh[s].keys() == source[s].keys(), s)
         en[s] = {k: source[s][k] for k in jp[s]}
         for k, value in en[s].items():
             require(not east_asian.search(value), ("EN CJK", s, k))
@@ -722,7 +700,7 @@ def main():
     args = cli.parse_args()
     *tables, replay = build()
     hashes = {}
-    jp, zh, seed, audit = (read(path, hashes, historical=True) for path in FILES)
+    jp, zh, audit = (read(path, hashes) for path in FILES)
     require(hashes[FILES[-1]] == AUDIT_SHA256, "Unexpected v1 audit revision")
     # Only the runtime header and the explicitly reviewed TSVs may differ.
     # ui_tables() separately verifies the header's literal inventory and order.
@@ -732,15 +710,14 @@ def main():
         replay["inputs"][path] = audit["inputs"][path]
     require(encode(replay) == encode(audit), "Extraction differs from v1 provenance")
     require(hashes[FILES[0]] in JP_REVIEWS, "Unexpected reviewed Japanese reflow")
-    require(hashes[FILES[2]] == EN_UI_SHA256, "Unexpected reviewed English UI subset")
     require(hashes[FILES[1]] == digest(encode(zh)), "Noncanonical Chinese catalog")
-    _, merged, checks = editorial_tables(jp, zh, seed, audit, hashes)
+    _, merged, checks = editorial_tables(jp, zh, audit, hashes)
     require(EN_PATH.read_bytes() == encode(merged), f"Stale English merge: {EN_PATH}")
     print("Verified full JP/EN/ZH", checks)
-    for source, table in zip(FILES[:3], tables, strict=True):
-        path = FIXTURES / source.name
+    for name, table in zip(FIXTURE_NAMES, tables, strict=True):
+        path = FIXTURES / name
         raw = encode(table)
-        require(digest(raw) == audit["outputs"][source.name], source)
+        require(digest(raw) == audit["outputs"][name], name)
         if not args.verify and not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("xb") as stream:

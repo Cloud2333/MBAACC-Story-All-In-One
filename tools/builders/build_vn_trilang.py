@@ -177,12 +177,11 @@ def read_translation(lang, jp, artwork, hashes):
 def build(output, verify, locales=LANGS):
     require(locales and set(locales) <= set(LANGS) and len(set(locales)) == len(locales), locales)
     hashes = {}
-    jp, zh, seed, audit = (read(path, hashes) for path in FILES)
+    jp, zh, audit = (read(path, hashes) for path in FILES)
     require(hashes[FILES[-1]] == AUDIT_SHA256, "Unexpected v1 audit revision")
     require(hashes[FILES[0]] == "d12dece87bdf12f1952742553737c9cd27b63fa176dcda9b02cade337b18ab51",
             "Unexpected reviewed Japanese reflow")
-    require(hashes[FILES[2]] == audit["outputs"][FILES[2].name], FILES[2])
-    zh, en, checks = editorial_tables(jp, zh, seed, audit, hashes)
+    zh, en, checks = editorial_tables(jp, zh, audit, hashes)
     require(hashes.get(EN_PATH) == digest(encode(en)), f"Missing or stale English merge: {EN_PATH}")
     tables = {"jpn": jp, "eng": en, "zh": zh}
     extra = [lang for lang in locales if lang in EXTRA]
@@ -299,7 +298,7 @@ def build(output, verify, locales=LANGS):
                      else render_staff(lang, table["credits"]))
         put(base + "credits/staff.png", art[lang])
     put("review_credits_ui.png", contact(art, [int(k[-2:]) for k in zh["credits"]], logo))
-    inputs = [ROOT / "vn_ingame/background_text.py", *FILES, STAFF_ZH, EN_PATH, *sorted(EN_PATH.parent.glob("vn_en_shard_*.json")), PACKAGE / "manifest.json",
+    inputs = [ROOT / "vn_ingame/background_text.py", *FILES, STAFF_ZH, EN_PATH, PACKAGE / "manifest.json",
               ROOT / "vn_ingame/runtime/overlay.h", ROOT / "vn_ingame/runtime/story.h",
               Path(__file__).resolve(), Path(__file__).with_name("import_vn_trilang.py").resolve(),
               Path(prebattle.__file__).resolve()]

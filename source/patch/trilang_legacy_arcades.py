@@ -133,8 +133,6 @@ def adapt(stock, templates, sources=None):
             if mbac:
                 name = re.sub(r"(\d\d)\.txt$", lambda m: f"{int(m[1])+1:02}.txt", src.lower())
             else:
-                if src == "WINDOW01.EX3":
-                    continue  # window resource, not a route
                 actor, suffix = re.fullmatch(r"([A-Z_&]+?)(\d\d|_START|_TABLE)\.EX3", src).groups()
                 stem = legacy.REACT_CHARS[actor][0]
                 name = stem + (f"{int(suffix)+1:02}" if suffix.isdigit() else suffix.lower()) + ".txt"
@@ -1082,7 +1080,7 @@ def build(game, output):
                         (EXTRA / "arcade_stages/mbac/story/battle/mbac").glob("*_table.txt")),
                     stock_repairs={"eng/f_ciel_win.txt": 18, "eng/riesex_win.txt:WIN:36": 1},
                     stock_exclusions={"gakiha": "intentional-empty", "g_chaos": "wrong actor"},
-                    after_ed_test_only=tests, test_text_sha256=test_hashes, react_timebase_hz=60, excluded_templates=["WINDOW01.EX3"],
+                    after_ed_test_only=tests, test_text_sha256=test_hashes, react_timebase_hz=60, excluded_templates=[],
                     files={key: dict(sha256=digest(data), size=len(data)) for key, data in sorted(files.items())})
     files[MANIFEST] = dump(manifest)
     unexpected = [p for p in output.rglob("*") if p.is_file() and p.relative_to(output).as_posix() not in files

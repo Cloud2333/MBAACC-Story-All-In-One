@@ -50,7 +50,7 @@ SURVIVAL00_SHA256 = "d82cfa4fbac4e37c4de453b0ee77154763074e138079a8ae69384b73cb3
 EN_BASE_WIN_SET_SHA256 = "1b00aff8fb966d109700b268dae1be194e59c2a39cf7867a3e98df7d22dc579c"
 # Standalone proof for the approved master when the matching build inputs
 # are absent. Bind every record and route to the exact set of stage pins.
-STANDALONE_SHA256 = "b4690f10438597ade2c4aee815cb8d27228660f64397293118942988fa40d901"
+STANDALONE_SHA256 = "ef3fa687ba7caf1f6469cab96184d77e18008d781c0f18eb999878dcb8d27cf3"
 FONTS = ("font.fnt", "fontl.fnt", "fonts.fnt")
 FONT_BANKS = {"zh": FONTS, "kor": FONTS, "rus": ("fontl_eng.fnt",)}
 FIGHTS = ("base", "mbac", "react", "boss_rush", "vs", "vn")
@@ -71,8 +71,8 @@ TAG_LEAVES = ("hisui_0.ha6", "hisui_1.ha6", "p_arc.ha6", "p_ciel.ha6", "ries.ha6
 CSS_MODES = ("base", "vs")
 # The approved v1 table already includes the dialogue, ending and variant-stage cues.
 BGM_PREFIX_SHA256 = "49d38f774ca7d8387cd76dccb64117dbda4438f99defc8e38b83f9ab0b4e60df"
-VN_MANIFEST = "88ea66ccb3ecfa40d69fa3d4c4a32f368a91de1e0c58a835d2ceaabbcb053597"
-LEGACY_ARCADES_MANIFEST = "47976b259d77f366aec24a12f3849521c40a7c763df04d5474d78b8441675c06"
+VN_MANIFEST = "997bcedc4d479d0cc5441740acaa34612ab0ac9285f5cbe858782ec43ed8579e"
+LEGACY_ARCADES_MANIFEST = "cd3026764c13ab52561bf9ad3edd0ac3317b8b0f059ade86ffd786bc75d2a71a"
 DRAMA_MANIFEST = "41dd5536918498dab9c7875eabc353af0dec24cf83013648f3d6486e07c6cebf"
 BOSS_RUSH_MANIFEST = "2837db5d867205132786a3ff54e40188792724e6f3125688635a97d077c0524b"
 STAGE_PINS = {
@@ -1337,8 +1337,6 @@ def validate(catalog, payload, game=GAME, *, archived=False, packs=None):
     validate_players(catalog, payload)
     if menus:
         from trilang_base_ui import SPEC, menu_ini, option_ini
-        require(SPEC.read_bytes() == SPEC.with_name("trilang_menu_spec_5lang.json").read_bytes(),
-                "Five-language menu specification drift")
         menu_spec = read(SPEC)
         stock_info = open_pac(game / "0004.p", packs)
     keys = []

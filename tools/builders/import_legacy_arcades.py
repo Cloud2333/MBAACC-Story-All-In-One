@@ -79,8 +79,7 @@ def extract_scripts(group, templates, report):
     if group == 'react':
         pack = Pack(ARCHIVES / '05.p')
         names = {k for k in pack.entries if k.endswith('.EX3') and not k[0].isdigit()}
-        require(names == scripts.keys() | {'TEMP.EX3', 'WINDOW01_M.EX3'}, '05.p inventory')
-        scripts.pop('WINDOW01.EX3')
+        require(names == scripts.keys() | {'TEMP.EX3', 'WINDOW01.EX3', 'WINDOW01_M.EX3'}, '05.p inventory')
         excluded = {}
         for key in sorted(names):
             data = decode_llif(pack.read(pack.entries[key]))

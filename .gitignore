@@ -14,12 +14,10 @@ extra/
 packs/
 vn_ingame/packages/
 
-# User saves, logs & local editor artifacts
+# User saves & logs
 Saves/
 *.log
 *.sav
-tools/authoring/drama_editor.html
-tools/authoring/drama_editor_assets/
 
 # Python bytecode & caches
 __pycache__/

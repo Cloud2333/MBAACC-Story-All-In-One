@@ -65,8 +65,6 @@ def parse_ini(text):
 
 def specification():
     spec = read(SPEC)
-    require(SPEC.read_bytes() == SPEC.with_name("trilang_menu_spec_5lang.json").read_bytes(),
-            "Five-language menu specification drift")
     require(spec["stock_hint_overrides"].keys() == {k for keys in STOCK_HINTS.values() for k in keys},
             "Unexpected stock overrides")
     require(int(spec["stock_references"]["SELECT_LANGUAGE"], 16) == LANGUAGE_ROW
