@@ -1,0 +1,2848 @@
+{
+  "11": {
+    "id": "ch03_0011",
+    "append_r": false,
+    "text": "¡Ya lo veo! ¡El Tercer Palacio, el Zoológico!",
+    "cuts": []
+  },
+  "13": {
+    "id": "ch03_0015",
+    "append_r": false,
+    "text": "¿El Zoológico? Qué nombre tan común. No sé si le falta gracia o imaginación.",
+    "cuts": []
+  },
+  "15": {
+    "id": "ch03_0021",
+    "append_r": false,
+    "text": "¡Ah, ya entendí! Cada palacio debe llevar un nombre de lugar de tres kanji. La Puerta de Esto, el Salón de Aquello...",
+    "cuts": []
+  },
+  "18": {
+    "id": "ch03_0028",
+    "append_r": false,
+    "text": "Ya veo. Entonces la Heroína de oro de este palacio será una idol del tipo animal. Carnívora, además. Pero ¿animal...? ¿Animal?",
+    "cuts": []
+  },
+  "20": {
+    "id": "ch03_0034",
+    "append_r": false,
+    "text": "Una heroína del tipo animal entre las nuestras... ¿Makidera?",
+    "cuts": [
+      [
+        22,
+        51
+      ]
+    ]
+  },
+  "29": {
+    "id": "ch03_0045",
+    "append_r": false,
+    "text": "Ni en sueños. Ja, ja.",
+    "cuts": []
+  },
+  "38": {
+    "id": "ch03_0053",
+    "append_r": false,
+    "text": "¿Este es el Zoológico? Pero si más que un palacio parece...",
+    "cuts": []
+  },
+  "40": {
+    "id": "ch03_0057",
+    "append_r": false,
+    "text": "...un interior idéntico al ataque especial de cierto juego recién salido, de verdad. Por cierto, eso de «alta hechicería que se parece a una Esfera de Realidad sin serlo» no tiene sentido, ¡Kinoko!",
+    "cuts": [
+      [
+        42,
+        194
+      ]
+    ]
+  },
+  "44": {
+    "id": "ch03_0066",
+    "append_r": false,
+    "text": "¡Basta, Ejecutora! ¡Algo está subiendo desde debajo del escenario!",
+    "cuts": []
+  },
+  "50": {
+    "id": "ch03_0074",
+    "append_r": false,
+    "text": "¡Bienvenidos, amados ciudadanos de Roma!",
+    "cuts": []
+  },
+  "52": {
+    "id": "ch03_0076",
+    "append_r": false,
+    "text": "¿Eh? ¿Somos ciudadanas romanas?",
+    "cuts": []
+  },
+  "55": {
+    "id": "ch03_0079",
+    "append_r": false,
+    "text": "¡Lo logramos, Satsuki! ¡Por fin tendremos certificado de residencia!",
+    "cuts": []
+  },
+  "58": {
+    "id": "ch03_0082",
+    "append_r": false,
+    "text": "Ese no es el problema. Para empezar, su atuendo es demasiado absurdo. ¡Hagan algún comentario sobre eso!",
+    "cuts": [
+      [
+        60,
+        23
+      ]
+    ]
+  },
+  "62": {
+    "id": "ch03_0090",
+    "append_r": false,
+    "text": "¡Un sueño que solo durará esta noche! ¡Deléitense cuanto deseen con esta gran epopeya sobre mí, escrita por mí y para mí!",
+    "cuts": []
+  },
+  "64": {
+    "id": "ch03_0096",
+    "append_r": false,
+    "text": "¿Eh? Por cierto, ¿y el Rey Enmascarado X?",
+    "cuts": []
+  },
+  "66": {
+    "id": "ch03_0100",
+    "append_r": false,
+    "text": "¿La señorita X? Dijo que nos alcanzaría después de comprar palomitas en el puesto.",
+    "cuts": []
+  },
+  "68": {
+    "id": "ch03_0104",
+    "append_r": false,
+    "text": "¡Abran bien los oídos para mi primer número! ¡«Fantasía imperial»!",
+    "cuts": []
+  },
+  "77": {
+    "id": "ch03_0115",
+    "append_r": false,
+    "text": "¡Le apretééé el cueeello! ¡El cuellito al leoncitooo! (¡Buaaaa!)",
+    "cuts": []
+  },
+  "82": {
+    "id": "ch03_0122",
+    "append_r": false,
+    "text": "¡Esto es lo peor del mundo!",
+    "cuts": [
+      [
+        85,
+        6
+      ],
+      [
+        87,
+        9
+      ],
+      [
+        89,
+        12
+      ],
+      [
+        91,
+        17
+      ],
+      [
+        93,
+        21
+      ]
+    ]
+  },
+  "94": {
+    "id": "ch03_0139",
+    "append_r": false,
+    "text": "¡Canta peor que el grandulón de ese famoso anime del tanuki azul! ¡Sálvame, Ciel-emon!",
+    "cuts": []
+  },
+  "96": {
+    "id": "ch03_0145",
+    "append_r": false,
+    "text": "¿A quién llama Ciel-emon? ¿Solo porque voy de azul? ¡En fin!",
+    "cuts": []
+  },
+  "98": {
+    "id": "ch03_0149",
+    "append_r": false,
+    "text": "¡Creo que aquí rigen unas «leyes imperiales» que no conocemos!",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch03_0154",
+    "append_r": false,
+    "text": "Mmm, algo sé de música y esto es inaceptable. El Festival de Nero está amañado. Mejor vámonos a casa. No hay oído que aguante esta {melodía maldita|música infernal}.",
+    "cuts": []
+  },
+  "103": {
+    "id": "ch03_0168",
+    "append_r": false,
+    "text": "¡Imposible, la entrada está sellada! ¡Solo nos queda luchar!",
+    "cuts": []
+  },
+  "109": {
+    "id": "ch03_0176",
+    "append_r": false,
+    "text": "¡Clauuudiuuus! (¡Tan, tan, paaa!) ¡Ahora! (¡Paaaa!) ¡Abre las alas y vueeelaaa! (¡Buaaa!)",
+    "cuts": []
+  },
+  "115": {
+    "id": "ch03_0186",
+    "append_r": false,
+    "text": "...Uf. (Como nueva).",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch03_0188",
+    "append_r": true,
+    "text": "¿Y bien? ¿Tanto los conmoví que arden en deseos de alabarme?",
+    "cuts": []
+  },
+  "120": {
+    "id": "ch03_0194",
+    "append_r": false,
+    "text": "Tienen permiso para alabarme, ¿eh? ¿Mmm? ¿Mmm? (Ufana).",
+    "cuts": []
+  },
+  "122": {
+    "id": "ch03_0196",
+    "append_r": false,
+    "text": "Ah, ¿ya terminó? Q-Qué alivio... Parece que nos ahorraremos la pelea.",
+    "cuts": []
+  },
+  "125": {
+    "id": "ch03_0203",
+    "append_r": false,
+    "text": "¡Vamos con el segundo número! ¡«{El mito del superemperador|El sueño del César}»!",
+    "cuts": []
+  },
+  "127": {
+    "id": "ch03_0217",
+    "append_r": false,
+    "text": "¿Eh? ¿No habías terminado ya...?",
+    "cuts": []
+  },
+  "129": {
+    "id": "ch03_0219",
+    "append_r": false,
+    "text": "¡Qué adorables son mis ciudadanos...! ¡Lloran de pena porque termina la función!",
+    "cuts": []
+  },
+  "131": {
+    "id": "ch03_0225",
+    "append_r": false,
+    "text": "¡Pero no teman! ¡Mi repertorio de esta noche incluye 108 técnicas! ¡Y podemos negociar los bises!",
+    "cuts": []
+  },
+  "133": {
+    "id": "ch03_0231",
+    "append_r": false,
+    "text": "Bien, ¡a casa!",
+    "cuts": []
+  },
+  "141": {
+    "id": "ch03_0239",
+    "append_r": false,
+    "text": "¡Satsuki intenta huir!",
+    "cuts": []
+  },
+  "144": {
+    "id": "ch03_0242",
+    "append_r": false,
+    "text": "¡Pero Su Majestad le corta el paso!",
+    "cuts": []
+  },
+  "149": {
+    "id": "ch03_0247",
+    "append_r": false,
+    "text": "¡Es inútil, Satsuki! ¡Esa alta hechicería que se parece a una Esfera de Realidad sin serlo nos impide salir!",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch03_0253",
+    "append_r": false,
+    "text": "Ah... En eso sí respetan la obra original...",
+    "cuts": []
+  },
+  "154": {
+    "id": "ch03_0256",
+    "append_r": false,
+    "text": "Je, je, je... ¿No lo sabían? ¡Ante la emperatriz de Roma no hay E S C A P E posible!",
+    "cuts": [
+      [
+        157,
+        68
+      ],
+      [
+        159,
+        70
+      ],
+      [
+        161,
+        72
+      ],
+      [
+        163,
+        74
+      ],
+      [
+        165,
+        76
+      ],
+      [
+        167,
+        78
+      ]
+    ]
+  },
+  "171": {
+    "id": "ch03_0283",
+    "append_r": false,
+    "text": "Todas: «...»",
+    "cuts": []
+  },
+  "175": {
+    "id": "ch03_0287",
+    "append_r": false,
+    "text": "Todas: «¡Bien, habrá que matarla!» (Con la sonrisa más radiante del día).",
+    "cuts": []
+  },
+  "183": {
+    "id": "ch03_0297",
+    "append_r": false,
+    "text": "¡Un momento! ¡Ese daño no es normal! ¡Para nada! ¡No le hace ni cosquillas ninguno de nuestros ataques!",
+    "cuts": []
+  },
+  "185": {
+    "id": "ch03_0303",
+    "append_r": false,
+    "text": "Ajá. Ya entiendo. Es una de esas peleas que tienes que perder a la fuerza.",
+    "cuts": []
+  },
+  "187": {
+    "id": "ch03_0307",
+    "append_r": false,
+    "text": "¿Una derrota por exigencias del guion? ¿Ahora Satsuki caerá en la desesperación y luego recibirá un gran aumento de poder?",
+    "cuts": []
+  },
+  "189": {
+    "id": "ch03_0313",
+    "append_r": false,
+    "text": "¡Para nada! ¡Soy una Heroína de bronce! ¡Ni en el último episodio me toca la escena en que me cambian de robot!",
+    "cuts": []
+  },
+  "191": {
+    "id": "ch03_0319",
+    "append_r": true,
+    "text": "Yumizuka... (Una lagrimita).",
+    "cuts": []
+  },
+  "194": {
+    "id": "ch03_0323",
+    "append_r": false,
+    "text": "¿Entonces lo único que pasa es que esa tal Saber roja es absurdamente fuerte?",
+    "cuts": []
+  },
+  "196": {
+    "id": "ch03_0327",
+    "append_r": false,
+    "text": "¡Naturalmente! ¡CCC acaba de salir y estoy en pleno apogeo! ¡Cierta nini azul pasada de moda ni siquiera es rival para mí!",
+    "cuts": []
+  },
+  "198": {
+    "id": "ch03_0333",
+    "append_r": false,
+    "text": "¡Conozcan la abismal diferencia que me separa de la azul!",
+    "cuts": []
+  },
+  "200": {
+    "id": "ch03_0335",
+    "append_r": false,
+    "text": "¡Arriba el telón para el segundo acto!",
+    "cuts": []
+  },
+  "210": {
+    "id": "ch03_0345",
+    "append_r": false,
+    "text": "Uf... Pero mientras exista la azul, existirá la roja... Lo veo... Takeuchi se inventa otra Saber más... Veo... ese infierno... (Se desploma).",
+    "cuts": [
+      [
+        212,
+        57
+      ],
+      [
+        213,
+        129
+      ]
+    ]
+  },
+  "220": {
+    "id": "ch03_0360",
+    "append_r": false,
+    "text": "¡Ya basta de Sabers nuevas!",
+    "cuts": []
+  },
+  "254": {
+    "id": "ch03_0394",
+    "append_r": false,
+    "text": "Saber roja: «¡En guardia, bronces!\nEste es mi Teatro Dorado, Aestus Domus Aurea.\nEn otras palabras, ¡mi {reinado|turno} no acaba nunca!»",
+    "cuts": []
+  },
+  "257": {
+    "id": "ch03_0401",
+    "append_r": false,
+    "text": "¡Saber roja despliega su caprichoso Noble Phantasm!\n¡Su Majestad está eufórica!",
+    "cuts": []
+  },
+  "276": {
+    "id": "ch03_0422",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad resuena por doquier...\n¡Reina el caos en la sala!",
+    "cuts": []
+  },
+  "279": {
+    "id": "ch03_0427",
+    "append_r": false,
+    "text": "Satsuki: «Si es una competencia de karaoke, yo también...»",
+    "cuts": []
+  },
+  "282": {
+    "id": "ch03_0430",
+    "append_r": false,
+    "text": "¡Pero en este teatro nadie le presta atención!",
+    "cuts": []
+  },
+  "285": {
+    "id": "ch03_0433",
+    "append_r": false,
+    "text": "Satsuki: «¡¿Quééé?!»",
+    "cuts": []
+  },
+  "287": {
+    "id": "ch03_0435",
+    "append_r": false,
+    "text": "Saber roja: «¡Umu! ¡Entrena la voz y vuelve después!»",
+    "cuts": []
+  },
+  "293": {
+    "id": "ch03_0441",
+    "append_r": false,
+    "text": "Sion: «¡Esto es espantoso!»",
+    "cuts": []
+  },
+  "296": {
+    "id": "ch03_0444",
+    "append_r": false,
+    "text": "Saber roja: «¿Oh? ¿Otra forma de cortar la cinta?»",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch03_0448",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad sube y baja...\n¡La sala es un infierno en la tierra!",
+    "cuts": []
+  },
+  "303": {
+    "id": "ch03_0453",
+    "append_r": false,
+    "text": "Sion: «Partición del pensamiento...\nUnidades 1, 2 y 3 inactivas. Lo siento, me retiro».",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch03_0462",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "313": {
+    "id": "ch03_0467",
+    "append_r": false,
+    "text": "Ries: «¡Uaaaaah!»",
+    "cuts": []
+  },
+  "315": {
+    "id": "ch03_0469",
+    "append_r": false,
+    "text": "¡A esa velocidad, Ries no puede atacar primero!",
+    "cuts": []
+  },
+  "322": {
+    "id": "ch03_0476",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "325": {
+    "id": "ch03_0481",
+    "append_r": false,
+    "text": "Ciel: «¡Uf! ¡Tendré que darle la vuelta de un solo golpe!»",
+    "cuts": []
+  },
+  "328": {
+    "id": "ch03_0484",
+    "append_r": false,
+    "text": "¡Privilegio Imperial de Saber roja! ¡Daño reducido!",
+    "cuts": []
+  },
+  "331": {
+    "id": "ch03_0487",
+    "append_r": false,
+    "text": "Saber roja: «¡Ay! ¡Eso dolió!»",
+    "cuts": []
+  },
+  "333": {
+    "id": "ch03_0489",
+    "append_r": false,
+    "text": "Ciel: «Pero qué...»",
+    "cuts": []
+  },
+  "336": {
+    "id": "ch03_0492",
+    "append_r": false,
+    "text": "Saber roja: «¡Ahora sí que estoy inspirada! ¡Aún hay más!»",
+    "cuts": []
+  },
+  "338": {
+    "id": "ch03_0494",
+    "append_r": false,
+    "text": "¡Saber roja no suelta el micrófono!\n¡Todas reciben daño! Satsuki ha sido aniquilada.",
+    "cuts": []
+  },
+  "341": {
+    "id": "ch03_0499",
+    "append_r": false,
+    "text": "Ciel: «Pues yo todavía aguanto...»",
+    "cuts": []
+  },
+  "346": {
+    "id": "ch03_0504",
+    "append_r": false,
+    "text": "Ciel: «¡Me adelantaré con mi ataque más veloz!»",
+    "cuts": []
+  },
+  "349": {
+    "id": "ch03_0507",
+    "append_r": false,
+    "text": "¡Desenvaine Veloz de Ciel!",
+    "cuts": []
+  },
+  "352": {
+    "id": "ch03_0510",
+    "append_r": false,
+    "text": "Saber roja: «¡{Llave Negra|tecla negra}! Hermoso nombre.\n¡Yo también domino los solos de piano!»",
+    "cuts": []
+  },
+  "356": {
+    "id": "ch03_0516",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "363": {
+    "id": "ch03_0525",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "366": {
+    "id": "ch03_0530",
+    "append_r": false,
+    "text": "Ries: «¡Uaaaaah!»",
+    "cuts": []
+  },
+  "368": {
+    "id": "ch03_0532",
+    "append_r": false,
+    "text": "¡A esa velocidad, Ries no puede atacar primero!",
+    "cuts": []
+  },
+  "372": {
+    "id": "ch03_0536",
+    "append_r": false,
+    "text": "¡El canto de Saber roja arrasa la sala!",
+    "cuts": []
+  },
+  "374": {
+    "id": "ch03_0538",
+    "append_r": false,
+    "text": "¡Todas reciben daño!\nEl grupo de Satsuki ha sido aniquilado.",
+    "cuts": []
+  },
+  "380": {
+    "id": "ch03_0546",
+    "append_r": false,
+    "text": "Saber roja: «¿Un instrumento de cuerda? ¡Nada mal!»",
+    "cuts": []
+  },
+  "382": {
+    "id": "ch03_0548",
+    "append_r": false,
+    "text": "Ries: «¡De acompañarte, nada!»",
+    "cuts": []
+  },
+  "386": {
+    "id": "ch03_0552",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad sube y baja...\n¡La sala es un infierno en la tierra!",
+    "cuts": []
+  },
+  "389": {
+    "id": "ch03_0557",
+    "append_r": false,
+    "text": "Ries: «¡Toma esto, demonio!»",
+    "cuts": []
+  },
+  "392": {
+    "id": "ch03_0560",
+    "append_r": false,
+    "text": "Saber roja: «¡¿Al estómago?!»",
+    "cuts": []
+  },
+  "399": {
+    "id": "ch03_0567",
+    "append_r": false,
+    "text": "Sion: «¡Solo podemos detenerla por la fuerza!»",
+    "cuts": []
+  },
+  "403": {
+    "id": "ch03_0571",
+    "append_r": false,
+    "text": "Saber roja: «¡Oh, petardos! ¡Cómo animan la fiesta!»",
+    "cuts": []
+  },
+  "405": {
+    "id": "ch03_0573",
+    "append_r": false,
+    "text": "¡Sube el entusiasmo de Saber roja!",
+    "cuts": []
+  },
+  "407": {
+    "id": "ch03_0575",
+    "append_r": false,
+    "text": "Sion: «¿Qué...?»",
+    "cuts": []
+  },
+  "411": {
+    "id": "ch03_0579",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "414": {
+    "id": "ch03_0584",
+    "append_r": false,
+    "text": "Sion: «Es la peor rival que me podía tocar».",
+    "cuts": []
+  },
+  "421": {
+    "id": "ch03_0591",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "424": {
+    "id": "ch03_0596",
+    "append_r": false,
+    "text": "Ciel: «¡Uf! ¡Tendré que darle la vuelta de un solo golpe!»",
+    "cuts": []
+  },
+  "427": {
+    "id": "ch03_0599",
+    "append_r": false,
+    "text": "¡Privilegio Imperial de Saber roja! ¡Daño reducido!",
+    "cuts": []
+  },
+  "430": {
+    "id": "ch03_0602",
+    "append_r": false,
+    "text": "Saber roja: «¡Ay! ¡Eso dolió!»",
+    "cuts": []
+  },
+  "432": {
+    "id": "ch03_0604",
+    "append_r": false,
+    "text": "Ciel: «Pero qué...»",
+    "cuts": []
+  },
+  "435": {
+    "id": "ch03_0607",
+    "append_r": false,
+    "text": "Saber roja: «¡Ahora sí que estoy inspirada! ¡Aún hay más!»",
+    "cuts": []
+  },
+  "437": {
+    "id": "ch03_0609",
+    "append_r": false,
+    "text": "¡Saber roja no suelta el micrófono!\n¡Daño a todas! El grupo de Satsuki queda aniquilado.",
+    "cuts": []
+  },
+  "440": {
+    "id": "ch03_0614",
+    "append_r": false,
+    "text": "Ciel: «Pues yo todavía aguanto...»",
+    "cuts": []
+  },
+  "446": {
+    "id": "ch03_0620",
+    "append_r": false,
+    "text": "Ciel: «¡Me adelantaré con mi ataque más veloz!»",
+    "cuts": []
+  },
+  "449": {
+    "id": "ch03_0623",
+    "append_r": false,
+    "text": "¡Desenvaine Veloz de Ciel!",
+    "cuts": []
+  },
+  "452": {
+    "id": "ch03_0626",
+    "append_r": false,
+    "text": "Saber roja: «¡{Llave Negra|tecla negra}! Hermoso nombre.\n¡Yo también domino los solos de piano!»",
+    "cuts": []
+  },
+  "456": {
+    "id": "ch03_0632",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "462": {
+    "id": "ch03_0640",
+    "append_r": false,
+    "text": "Sion: «¡Inútil! ¡Hagamos lo que hagamos, es jaque mate!\nSi hubiéramos usado antes el Gamaliel de Ries...»",
+    "cuts": []
+  },
+  "464": {
+    "id": "ch03_0644",
+    "append_r": false,
+    "text": "Sion se arrepiente amargamente.",
+    "cuts": []
+  },
+  "468": {
+    "id": "ch03_0648",
+    "append_r": false,
+    "text": "Saber roja: «¡Una cinta inaugural luminosa! ¡Qué alegría!»",
+    "cuts": []
+  },
+  "470": {
+    "id": "ch03_0650",
+    "append_r": false,
+    "text": "¡Su Majestad está eufórica!",
+    "cuts": []
+  },
+  "474": {
+    "id": "ch03_0654",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "477": {
+    "id": "ch03_0659",
+    "append_r": false,
+    "text": "Sion: «Arma de destrucción acústica...\nLa culpable... Saber roja...»",
+    "cuts": []
+  },
+  "479": {
+    "id": "ch03_0661",
+    "append_r": false,
+    "text": "¡Sion deja un mensaje antes de morir!",
+    "cuts": []
+  },
+  "483": {
+    "id": "ch03_0665",
+    "append_r": false,
+    "text": "¡El canto de Saber roja arrasa la sala!",
+    "cuts": []
+  },
+  "485": {
+    "id": "ch03_0667",
+    "append_r": false,
+    "text": "¡Todas reciben daño!\nEl grupo de Satsuki ha sido aniquilado.",
+    "cuts": []
+  },
+  "491": {
+    "id": "ch03_0675",
+    "append_r": false,
+    "text": "Ciel: «Caray, qué mala suerte tiene Saber azul».",
+    "cuts": []
+  },
+  "493": {
+    "id": "ch03_0677",
+    "append_r": false,
+    "text": "Saber roja: «¿Eh? ¿Conoces a la azul?\n¡Umu! ¡En ese caso, serás mi admiradora!»",
+    "cuts": []
+  },
+  "497": {
+    "id": "ch03_0683",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad sube y baja...\n¡La sala es un infierno en la tierra!",
+    "cuts": []
+  },
+  "500": {
+    "id": "ch03_0688",
+    "append_r": false,
+    "text": "Ciel: «Bueno, la despacharé al estilo de la Iglesia».",
+    "cuts": []
+  },
+  "503": {
+    "id": "ch03_0691",
+    "append_r": false,
+    "text": "¡Pero las Llaves Negras no se clavan!",
+    "cuts": []
+  },
+  "506": {
+    "id": "ch03_0694",
+    "append_r": false,
+    "text": "Ciel: «¿Eh? ¿No será esto una Esfera de Realidad?»",
+    "cuts": []
+  },
+  "513": {
+    "id": "ch03_0701",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "516": {
+    "id": "ch03_0706",
+    "append_r": false,
+    "text": "Ries: «¡Uaaaaah!»",
+    "cuts": []
+  },
+  "518": {
+    "id": "ch03_0708",
+    "append_r": false,
+    "text": "¡A esa velocidad, Ries no puede atacar primero!",
+    "cuts": []
+  },
+  "524": {
+    "id": "ch03_0714",
+    "append_r": false,
+    "text": "Sion: «¡Inútil! ¡Hagamos lo que hagamos, es jaque mate!\nSi hubiéramos usado antes el Gamaliel de Ries...»",
+    "cuts": []
+  },
+  "526": {
+    "id": "ch03_0718",
+    "append_r": false,
+    "text": "Sion se arrepiente amargamente.",
+    "cuts": []
+  },
+  "530": {
+    "id": "ch03_0722",
+    "append_r": false,
+    "text": "Saber roja: «¡Una cinta inaugural luminosa! ¡Qué alegría!»",
+    "cuts": []
+  },
+  "532": {
+    "id": "ch03_0724",
+    "append_r": false,
+    "text": "¡Su Majestad está eufórica!",
+    "cuts": []
+  },
+  "536": {
+    "id": "ch03_0728",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "539": {
+    "id": "ch03_0733",
+    "append_r": false,
+    "text": "Sion: «Arma de destrucción acústica...\nLa culpable... Saber roja...»",
+    "cuts": []
+  },
+  "541": {
+    "id": "ch03_0735",
+    "append_r": false,
+    "text": "¡Sion deja un mensaje antes de morir!",
+    "cuts": []
+  },
+  "545": {
+    "id": "ch03_0739",
+    "append_r": false,
+    "text": "Saber roja: «¡Ahora sí que estoy inspirada! ¡Aún hay más!»",
+    "cuts": []
+  },
+  "547": {
+    "id": "ch03_0741",
+    "append_r": false,
+    "text": "¡Saber roja no suelta el micrófono!\n¡Daño a todas! El grupo de Satsuki queda aniquilado.",
+    "cuts": []
+  },
+  "553": {
+    "id": "ch03_0749",
+    "append_r": false,
+    "text": "Sion: «¡Solo podemos detenerla por la fuerza!»",
+    "cuts": []
+  },
+  "557": {
+    "id": "ch03_0753",
+    "append_r": false,
+    "text": "Saber roja: «¡Oh, petardos! ¡Cómo animan la fiesta!»",
+    "cuts": []
+  },
+  "559": {
+    "id": "ch03_0755",
+    "append_r": false,
+    "text": "¡Sube el entusiasmo de Saber roja!",
+    "cuts": []
+  },
+  "561": {
+    "id": "ch03_0757",
+    "append_r": false,
+    "text": "Sion: «¿Qué...?»",
+    "cuts": []
+  },
+  "565": {
+    "id": "ch03_0761",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "568": {
+    "id": "ch03_0766",
+    "append_r": false,
+    "text": "Sion: «Es la peor rival que me podía tocar».",
+    "cuts": []
+  },
+  "574": {
+    "id": "ch03_0772",
+    "append_r": false,
+    "text": "Ries: «...A ver, ¿así?»",
+    "cuts": []
+  },
+  "577": {
+    "id": "ch03_0775",
+    "append_r": false,
+    "text": "¡Ries se lanza a la desesperada!",
+    "cuts": []
+  },
+  "580": {
+    "id": "ch03_0778",
+    "append_r": false,
+    "text": "¡Satsuki recupera 200 PV!\n¡Ciel recupera 200 PV!\nNo surte efecto en Sion...",
+    "cuts": []
+  },
+  "583": {
+    "id": "ch03_0785",
+    "append_r": false,
+    "text": "Saber roja: «¡Ahora sí que estoy inspirada! ¡Aún hay más!»",
+    "cuts": []
+  },
+  "585": {
+    "id": "ch03_0787",
+    "append_r": false,
+    "text": "¡Saber roja no suelta el micrófono!",
+    "cuts": []
+  },
+  "589": {
+    "id": "ch03_0791",
+    "append_r": false,
+    "text": "Ries: «No puede ser... ¡¿Piensas destruir\nel mundo a fuerza de cantar?!»",
+    "cuts": []
+  },
+  "591": {
+    "id": "ch03_0793",
+    "append_r": false,
+    "text": "El lamento de Ries no llega al cielo.",
+    "cuts": []
+  },
+  "595": {
+    "id": "ch03_0797",
+    "append_r": false,
+    "text": "¡El canto de Saber roja arrasa la sala!",
+    "cuts": []
+  },
+  "597": {
+    "id": "ch03_0799",
+    "append_r": false,
+    "text": "¡Todas reciben daño!\nEl grupo de Satsuki ha sido aniquilado.",
+    "cuts": []
+  },
+  "603": {
+    "id": "ch03_0807",
+    "append_r": false,
+    "text": "Sion: «Cálculo completo. Ya lo tengo».",
+    "cuts": []
+  },
+  "605": {
+    "id": "ch03_0809",
+    "append_r": false,
+    "text": "Saber roja: «¡Qué segura te veo!\n¡Demuéstralo, hija del clan sin ropa interior!»",
+    "cuts": []
+  },
+  "608": {
+    "id": "ch03_0814",
+    "append_r": false,
+    "text": "Sion: «Rani y yo seremos del Instituto Atlas,\npero vivimos en mundos distintos...»",
+    "cuts": []
+  },
+  "612": {
+    "id": "ch03_0820",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad resuena por doquier...\n¡Reina el caos en la sala!",
+    "cuts": []
+  },
+  "615": {
+    "id": "ch03_0825",
+    "append_r": false,
+    "text": "Sion: «Uf... ¡Si solo es la primera fase,\nhasta yo puedo resistir!»",
+    "cuts": []
+  },
+  "619": {
+    "id": "ch03_0831",
+    "append_r": false,
+    "text": "Saber roja: «¡Umu, ya lo vi!»\n¡Saber roja decide bloquear agachada!\nSe rompe su guardia.",
+    "cuts": []
+  },
+  "625": {
+    "id": "ch03_0841",
+    "append_r": false,
+    "text": "Satsuki: «¡Es nuestra oportunidad! ¡Acabemos de una vez!»",
+    "cuts": []
+  },
+  "628": {
+    "id": "ch03_0844",
+    "append_r": false,
+    "text": "¡El daño es mínimo y sorprendentemente constante!",
+    "cuts": []
+  },
+  "631": {
+    "id": "ch03_0847",
+    "append_r": false,
+    "text": "Saber roja: «Umu, eso apenas duele».",
+    "cuts": []
+  },
+  "633": {
+    "id": "ch03_0849",
+    "append_r": false,
+    "text": "Satsuki: «¿Es que yo no sirvo?»",
+    "cuts": []
+  },
+  "637": {
+    "id": "ch03_0853",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad sube y baja...\n¡La sala es un infierno en la tierra!",
+    "cuts": []
+  },
+  "644": {
+    "id": "ch03_0862",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "647": {
+    "id": "ch03_0867",
+    "append_r": false,
+    "text": "Ries: «¡Uaaaaah!»",
+    "cuts": []
+  },
+  "649": {
+    "id": "ch03_0869",
+    "append_r": false,
+    "text": "¡A esa velocidad, Ries no puede atacar primero!",
+    "cuts": []
+  },
+  "656": {
+    "id": "ch03_0876",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "659": {
+    "id": "ch03_0881",
+    "append_r": false,
+    "text": "Ciel: «¡Uf! ¡Tendré que darle la vuelta de un solo golpe!»",
+    "cuts": []
+  },
+  "662": {
+    "id": "ch03_0884",
+    "append_r": false,
+    "text": "¡Privilegio Imperial de Saber roja! ¡Daño reducido!",
+    "cuts": []
+  },
+  "665": {
+    "id": "ch03_0887",
+    "append_r": false,
+    "text": "Saber roja: «¡Ay! ¡Eso dolió!»",
+    "cuts": []
+  },
+  "667": {
+    "id": "ch03_0889",
+    "append_r": false,
+    "text": "Ciel: «Pero qué...»",
+    "cuts": []
+  },
+  "671": {
+    "id": "ch03_0893",
+    "append_r": false,
+    "text": "Saber roja: «¡Ahora sí que estoy inspirada! ¡Aún hay más!»",
+    "cuts": []
+  },
+  "673": {
+    "id": "ch03_0895",
+    "append_r": false,
+    "text": "¡Saber roja no suelta el micrófono!\n¡Daño a todas! El grupo de Satsuki queda aniquilado.",
+    "cuts": []
+  },
+  "679": {
+    "id": "ch03_0903",
+    "append_r": false,
+    "text": "Ciel: «Lo de Yumizuka no tiene remedio».",
+    "cuts": []
+  },
+  "681": {
+    "id": "ch03_0905",
+    "append_r": false,
+    "text": "Ciel se queda sin palabras.",
+    "cuts": []
+  },
+  "685": {
+    "id": "ch03_0909",
+    "append_r": false,
+    "text": "Saber roja: «¡Umu, gracias por los aplausos!\n¡Pasemos al siguiente número!»",
+    "cuts": []
+  },
+  "687": {
+    "id": "ch03_0913",
+    "append_r": false,
+    "text": "Ciel: «Algo de hard rock, por favor».",
+    "cuts": []
+  },
+  "691": {
+    "id": "ch03_0917",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "697": {
+    "id": "ch03_0925",
+    "append_r": false,
+    "text": "Ries: «...A ver, ¿así?»",
+    "cuts": []
+  },
+  "700": {
+    "id": "ch03_0928",
+    "append_r": false,
+    "text": "¡Ries se lanza a la desesperada!",
+    "cuts": []
+  },
+  "703": {
+    "id": "ch03_0931",
+    "append_r": false,
+    "text": "¡Satsuki recupera 200 PV!\n¡Ciel recupera 200 PV!\nNo surte efecto en Sion...",
+    "cuts": []
+  },
+  "706": {
+    "id": "ch03_0938",
+    "append_r": false,
+    "text": "Saber roja: «¡Ahora sí que estoy inspirada! ¡Aún hay más!»",
+    "cuts": []
+  },
+  "708": {
+    "id": "ch03_0940",
+    "append_r": false,
+    "text": "¡Saber roja no suelta el micrófono!",
+    "cuts": []
+  },
+  "712": {
+    "id": "ch03_0944",
+    "append_r": false,
+    "text": "Ries: «No puede ser... ¡¿Piensas destruir\nel mundo a fuerza de cantar?!»",
+    "cuts": []
+  },
+  "714": {
+    "id": "ch03_0946",
+    "append_r": false,
+    "text": "El lamento de Ries no llega al cielo.",
+    "cuts": []
+  },
+  "718": {
+    "id": "ch03_0950",
+    "append_r": false,
+    "text": "¡El canto de Saber roja arrasa la sala!",
+    "cuts": []
+  },
+  "720": {
+    "id": "ch03_0952",
+    "append_r": false,
+    "text": "¡Todas reciben daño!\nEl grupo de Satsuki ha sido aniquilado.",
+    "cuts": []
+  },
+  "726": {
+    "id": "ch03_0960",
+    "append_r": false,
+    "text": "Saber roja no puede moverse.",
+    "cuts": []
+  },
+  "728": {
+    "id": "ch03_0962",
+    "append_r": false,
+    "text": "Ries: «¡Bien hecho, Sion!\n¡Toma esto, emperatriz demoníaca!»",
+    "cuts": []
+  },
+  "732": {
+    "id": "ch03_0968",
+    "append_r": false,
+    "text": "¡Ries lanza su Puño de Hierro con toda el alma!",
+    "cuts": []
+  },
+  "734": {
+    "id": "ch03_0970",
+    "append_r": false,
+    "text": "¡Un buen golpe en el estómago!",
+    "cuts": []
+  },
+  "737": {
+    "id": "ch03_0973",
+    "append_r": false,
+    "text": "Saber roja: «¡Guf!»",
+    "cuts": []
+  },
+  "739": {
+    "id": "ch03_0975",
+    "append_r": false,
+    "text": "¡A Saber roja le duele la pancita!",
+    "cuts": []
+  },
+  "745": {
+    "id": "ch03_0981",
+    "append_r": false,
+    "text": "Saber roja se frota el estómago.",
+    "cuts": []
+  },
+  "747": {
+    "id": "ch03_0983",
+    "append_r": false,
+    "text": "Satsuki: «¡Bien! ¡Entonces yo también...!»",
+    "cuts": []
+  },
+  "751": {
+    "id": "ch03_0987",
+    "append_r": false,
+    "text": "¡Saber roja se agacha y recibe varios golpes en la cabeza!\n¡Está a punto de llorar!",
+    "cuts": []
+  },
+  "757": {
+    "id": "ch03_0995",
+    "append_r": false,
+    "text": "Ciel: «Entonces la mantendré a raya con un golpecito».",
+    "cuts": []
+  },
+  "760": {
+    "id": "ch03_0998",
+    "append_r": false,
+    "text": "¡Ciel ataca sin piedad!",
+    "cuts": []
+  },
+  "763": {
+    "id": "ch03_1001",
+    "append_r": false,
+    "text": "Saber roja: «¡Uboaaa!»",
+    "cuts": []
+  },
+  "766": {
+    "id": "ch03_1004",
+    "append_r": false,
+    "text": "Saber roja sucumbe entre las llamas de la explosión.",
+    "cuts": []
+  },
+  "770": {
+    "id": "ch03_1008",
+    "append_r": false,
+    "text": "Saber roja: «...Je. ¿Eso creían?»",
+    "cuts": []
+  },
+  "772": {
+    "id": "ch03_1010",
+    "append_r": false,
+    "text": "¿Eh...? Algo le pasa a Saber roja...",
+    "cuts": []
+  },
+  "776": {
+    "id": "ch03_1016",
+    "append_r": false,
+    "text": "¡Se activa «Aunque el sol se ponga tres veces»!",
+    "cuts": []
+  },
+  "778": {
+    "id": "ch03_1018",
+    "append_r": false,
+    "text": "¡Saber roja resucita!",
+    "cuts": []
+  },
+  "781": {
+    "id": "ch03_1021",
+    "append_r": false,
+    "text": "Satsuki: «¡¿Quéééé?!»",
+    "cuts": []
+  },
+  "787": {
+    "id": "ch03_1027",
+    "append_r": false,
+    "text": "Ciel: «Una emperatriz que no sabe cantar es una pesada».",
+    "cuts": []
+  },
+  "790": {
+    "id": "ch03_1030",
+    "append_r": false,
+    "text": "¡Ciel insiste sin mucho empeño!",
+    "cuts": []
+  },
+  "793": {
+    "id": "ch03_1033",
+    "append_r": false,
+    "text": "Saber roja: «¡Uf! ¡El dolor me ha dado nuevos ánimos!»",
+    "cuts": []
+  },
+  "795": {
+    "id": "ch03_1035",
+    "append_r": false,
+    "text": "Ciel: «¡Ay, no! ¿Esta emperatriz disfruta de las dos cosas,\ndel sadismo Y del masoquismo?»",
+    "cuts": []
+  },
+  "799": {
+    "id": "ch03_1041",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "806": {
+    "id": "ch03_1050",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "809": {
+    "id": "ch03_1055",
+    "append_r": false,
+    "text": "Satsuki: «¡Ay, no! ¡Esto no es justo, Cieeel!»",
+    "cuts": []
+  },
+  "811": {
+    "id": "ch03_1057",
+    "append_r": false,
+    "text": "Saber roja: «¡Ja, ja, ja! ¡No pierdan la calma, chiquillas!»",
+    "cuts": []
+  },
+  "813": {
+    "id": "ch03_1059",
+    "append_r": false,
+    "text": "¡Satsuki sale despedida!",
+    "cuts": []
+  },
+  "817": {
+    "id": "ch03_1063",
+    "append_r": false,
+    "text": "¡Saber roja no suelta el micrófono!",
+    "cuts": []
+  },
+  "819": {
+    "id": "ch03_1065",
+    "append_r": false,
+    "text": "¡Todas reciben daño! El grupo de Sion ha sido aniquilado.",
+    "cuts": []
+  },
+  "825": {
+    "id": "ch03_1071",
+    "append_r": false,
+    "text": "¡Saber roja no puede moverse!",
+    "cuts": []
+  },
+  "827": {
+    "id": "ch03_1073",
+    "append_r": false,
+    "text": "Ciel: «Muy bien, ¡a incinerar la basura!»",
+    "cuts": []
+  },
+  "831": {
+    "id": "ch03_1077",
+    "append_r": false,
+    "text": "¡El arte es una explosión!",
+    "cuts": []
+  },
+  "834": {
+    "id": "ch03_1080",
+    "append_r": false,
+    "text": "¡Pero se activa el Privilegio Imperial!\n¡Saber roja sobrevive por un pelo!",
+    "cuts": []
+  },
+  "837": {
+    "id": "ch03_1085",
+    "append_r": false,
+    "text": "Saber roja: «¡Grrr...! ¡Cómo te atreves,\ntú, la que no tiene fans!»",
+    "cuts": []
+  },
+  "839": {
+    "id": "ch03_1089",
+    "append_r": false,
+    "text": "Ciel: «¡Qué emperatriz tan maleducada!»",
+    "cuts": []
+  },
+  "845": {
+    "id": "ch03_1095",
+    "append_r": false,
+    "text": "Satsuki: «¿Eh? ¿Yo?\n¿Solo falta un poquito para vencerla?\n¡T-Toma estooo!»",
+    "cuts": []
+  },
+  "848": {
+    "id": "ch03_1102",
+    "append_r": false,
+    "text": "Saber roja: «Lástima, soy más rápida».",
+    "cuts": []
+  },
+  "852": {
+    "id": "ch03_1106",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "855": {
+    "id": "ch03_1111",
+    "append_r": false,
+    "text": "Satsuki: «¡Claro que cantar es más rápido!»",
+    "cuts": []
+  },
+  "857": {
+    "id": "ch03_1113",
+    "append_r": false,
+    "text": "¡Satsuki sale volando!",
+    "cuts": []
+  },
+  "864": {
+    "id": "ch03_1120",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "867": {
+    "id": "ch03_1125",
+    "append_r": false,
+    "text": "Ries: «¡Uaaaaah!»",
+    "cuts": []
+  },
+  "869": {
+    "id": "ch03_1127",
+    "append_r": false,
+    "text": "¡A esa velocidad, Ries no puede atacar primero!",
+    "cuts": []
+  },
+  "873": {
+    "id": "ch03_1131",
+    "append_r": false,
+    "text": "¡El canto de Saber roja vuelve a arrasar la sala!",
+    "cuts": []
+  },
+  "875": {
+    "id": "ch03_1133",
+    "append_r": false,
+    "text": "¡Todas reciben daño!\nEl grupo de Satsuki ha sido aniquilado.",
+    "cuts": []
+  },
+  "881": {
+    "id": "ch03_1141",
+    "append_r": false,
+    "text": "Ries: «¡Aún podemos aprovecharlo!\nCon el Puño de Hierro llegaría tarde, pero con esto...»",
+    "cuts": []
+  },
+  "883": {
+    "id": "ch03_1145",
+    "append_r": false,
+    "text": "Saber roja: «¡¿Cómo?!»",
+    "cuts": []
+  },
+  "887": {
+    "id": "ch03_1149",
+    "append_r": false,
+    "text": "¡Sacramento del Himno del Apócrifo Oficial Gamaliel!",
+    "cuts": []
+  },
+  "889": {
+    "id": "ch03_1151",
+    "append_r": false,
+    "text": "¡Anula el canto durante este turno!",
+    "cuts": []
+  },
+  "895": {
+    "id": "ch03_1157",
+    "append_r": false,
+    "text": "Saber roja: «¡Imposible! ¡Imposible!",
+    "cuts": []
+  },
+  "897": {
+    "id": "ch03_1159",
+    "append_r": false,
+    "text": "¡A este paso voy a ser la villana!\nTú, plebeya, ¿eras la protagonista?»",
+    "cuts": []
+  },
+  "900": {
+    "id": "ch03_1164",
+    "append_r": false,
+    "text": "Satsuki: «¡Exacto! ¡Uoooooh!\n¡Prueba mi Puño Meteoro del Callejón!»",
+    "cuts": []
+  },
+  "905": {
+    "id": "ch03_1171",
+    "append_r": false,
+    "text": "Saber roja: «¡Guaaaah!»",
+    "cuts": []
+  },
+  "907": {
+    "id": "ch03_1173",
+    "append_r": false,
+    "text": "Satsuki: «¡Lo logré! ¡Vencí a una Heroína de oro\npor mis propios méritos!»",
+    "cuts": []
+  },
+  "910": {
+    "id": "ch03_1178",
+    "append_r": false,
+    "text": "Saber roja: «...Je. ¿Eso creían?»",
+    "cuts": []
+  },
+  "912": {
+    "id": "ch03_1180",
+    "append_r": false,
+    "text": "¿Eh...? Algo le pasa a Saber roja...",
+    "cuts": []
+  },
+  "916": {
+    "id": "ch03_1186",
+    "append_r": false,
+    "text": "¡Se activa «Aunque el sol se ponga tres veces»!",
+    "cuts": []
+  },
+  "918": {
+    "id": "ch03_1188",
+    "append_r": false,
+    "text": "¡Saber roja resucita!",
+    "cuts": []
+  },
+  "921": {
+    "id": "ch03_1191",
+    "append_r": false,
+    "text": "Satsuki: «¡¿Quéééé?!»",
+    "cuts": []
+  },
+  "928": {
+    "id": "ch03_1198",
+    "append_r": false,
+    "text": "Ries: «¡Me niego a llamar música a semejante ruido!",
+    "cuts": []
+  },
+  "930": {
+    "id": "ch03_1200",
+    "append_r": false,
+    "text": "¡Canta, Gamaliel!\n¡Ahoga toda impureza y toda desafinación!»",
+    "cuts": []
+  },
+  "935": {
+    "id": "ch03_1207",
+    "append_r": false,
+    "text": "¡Riesbyfe muestra su verdadero poder!",
+    "cuts": []
+  },
+  "937": {
+    "id": "ch03_1209",
+    "append_r": false,
+    "text": "¡Si Ries va al frente y defiende, actúa primero!",
+    "cuts": []
+  },
+  "940": {
+    "id": "ch03_1214",
+    "append_r": false,
+    "text": "Saber roja: «¡Grr! ¡No pienso perder!»",
+    "cuts": []
+  },
+  "943": {
+    "id": "ch03_1217",
+    "append_r": false,
+    "text": "¡Pero el daño se reduce drásticamente!",
+    "cuts": []
+  },
+  "949": {
+    "id": "ch03_1223",
+    "append_r": false,
+    "text": "Satsuki: «¡Ries, eres genial!\n¡Bien, allá voy yo también!»",
+    "cuts": []
+  },
+  "953": {
+    "id": "ch03_1229",
+    "append_r": false,
+    "text": "Saber roja: «¡Eh, no arrojen basura al escenario!»",
+    "cuts": []
+  },
+  "957": {
+    "id": "ch03_1233",
+    "append_r": false,
+    "text": "¡Gamaliel afina la bella voz de Su Majestad!",
+    "cuts": []
+  },
+  "963": {
+    "id": "ch03_1239",
+    "append_r": false,
+    "text": "Sion: «¡Esa es la Riesbyfe que conozco!»",
+    "cuts": []
+  },
+  "966": {
+    "id": "ch03_1242",
+    "append_r": false,
+    "text": "¡Sion está encantada!",
+    "cuts": []
+  },
+  "969": {
+    "id": "ch03_1245",
+    "append_r": false,
+    "text": "Saber roja: «Mmm, ¿acaso se proyecta mejor mi voz hoy?»",
+    "cuts": []
+  },
+  "972": {
+    "id": "ch03_1248",
+    "append_r": false,
+    "text": "¡Sion hasta recupera PV!",
+    "cuts": []
+  },
+  "978": {
+    "id": "ch03_1254",
+    "append_r": false,
+    "text": "Ciel: «¡Vaya, caballera! ¡Sí que es útil si se lo propone!»",
+    "cuts": []
+  },
+  "981": {
+    "id": "ch03_1257",
+    "append_r": false,
+    "text": "¡Ciel ataca mirando a otro lado!",
+    "cuts": []
+  },
+  "984": {
+    "id": "ch03_1260",
+    "append_r": false,
+    "text": "¡Una Llave Negra presiona un punto vital de Saber roja!",
+    "cuts": []
+  },
+  "987": {
+    "id": "ch03_1263",
+    "append_r": false,
+    "text": "Saber roja: «Ah. Ya me curé».",
+    "cuts": []
+  },
+  "989": {
+    "id": "ch03_1265",
+    "append_r": false,
+    "text": "Ciel: «¿Cómo dice?»",
+    "cuts": []
+  },
+  "992": {
+    "id": "ch03_1268",
+    "append_r": false,
+    "text": "¡La bella voz de Su Majestad se convierte\nen un Cañón de Degeneración!",
+    "cuts": []
+  },
+  "995": {
+    "id": "ch03_1271",
+    "append_r": false,
+    "text": "Ciel: «¡No puede seeer!»",
+    "cuts": []
+  },
+  "999": {
+    "id": "ch03_1275",
+    "append_r": false,
+    "text": "Saber roja: «¡Umu! ¡No sé por qué, pero me siento genial!»",
+    "cuts": []
+  },
+  "1001": {
+    "id": "ch03_1277",
+    "append_r": false,
+    "text": "Satsuki: «¡Ciel, tontaaaa!»",
+    "cuts": []
+  },
+  "1003": {
+    "id": "ch03_1279",
+    "append_r": false,
+    "text": "¡El combate vuelve al punto de partida!",
+    "cuts": []
+  },
+  "1010": {
+    "id": "ch03_1286",
+    "append_r": false,
+    "text": "Ciel: «Fulminar a un enemigo indefenso\ncon toda tu potencia de fuego...\n¡Eso es lo mejor de ser una verdadera heroína!»",
+    "cuts": []
+  },
+  "1013": {
+    "id": "ch03_1291",
+    "append_r": false,
+    "text": "Saber roja: «¡¿Cómo?!»",
+    "cuts": []
+  },
+  "1016": {
+    "id": "ch03_1294",
+    "append_r": false,
+    "text": "¡El estruendo arruina la afinación de Gamaliel!",
+    "cuts": []
+  },
+  "1019": {
+    "id": "ch03_1297",
+    "append_r": false,
+    "text": "Ciel: «¿Eh?»",
+    "cuts": []
+  },
+  "1021": {
+    "id": "ch03_1299",
+    "append_r": false,
+    "text": "Ries: «¡Ay, señorita Ciel! ¡Mire lo que ha hecho!»",
+    "cuts": []
+  },
+  "1023": {
+    "id": "ch03_1301",
+    "append_r": false,
+    "text": "Saber roja: «¡Umu! ¡No sé qué pasó, pero todo va bien!»",
+    "cuts": []
+  },
+  "1026": {
+    "id": "ch03_1304",
+    "append_r": false,
+    "text": "¡La bella voz de Su Majestad se convierte\nen un Cañón de Degeneración!",
+    "cuts": []
+  },
+  "1029": {
+    "id": "ch03_1307",
+    "append_r": false,
+    "text": "Ciel: «¡No puede seeer!»",
+    "cuts": []
+  },
+  "1033": {
+    "id": "ch03_1311",
+    "append_r": false,
+    "text": "Satsuki: «¡Ciel, tontaaaa!»",
+    "cuts": []
+  },
+  "1035": {
+    "id": "ch03_1313",
+    "append_r": false,
+    "text": "Sion: «¡Siempre lo empeora todo!»",
+    "cuts": []
+  },
+  "1037": {
+    "id": "ch03_1315",
+    "append_r": false,
+    "text": "¡El combate vuelve al punto de partida!",
+    "cuts": []
+  },
+  "1045": {
+    "id": "ch03_1323",
+    "append_r": false,
+    "text": "Sion: «(¡Ha vuelto mi gallarda Ries!)»",
+    "cuts": []
+  },
+  "1047": {
+    "id": "ch03_1325",
+    "append_r": false,
+    "text": "¡Sion rebosa vitalidad!",
+    "cuts": []
+  },
+  "1051": {
+    "id": "ch03_1329",
+    "append_r": false,
+    "text": "Saber roja: «¡Grrrr!»",
+    "cuts": []
+  },
+  "1053": {
+    "id": "ch03_1331",
+    "append_r": false,
+    "text": "¡El Privilegio Imperial de Saber roja no se activa!",
+    "cuts": []
+  },
+  "1059": {
+    "id": "ch03_1337",
+    "append_r": false,
+    "text": "Satsuki: «¡Ries, Sion, las dos son geniales!\n¡Bien, allá voy yo también!»",
+    "cuts": []
+  },
+  "1061": {
+    "id": "ch03_1341",
+    "append_r": false,
+    "text": "¡La sed de Satsuki brilla y ruge!",
+    "cuts": []
+  },
+  "1065": {
+    "id": "ch03_1345",
+    "append_r": false,
+    "text": "Saber roja: «¡Imposible! ¡¿Mi Teatro Dorado\nse ha convertido en el Teatro de los Grillos?!»",
+    "cuts": []
+  },
+  "1069": {
+    "id": "ch03_1351",
+    "append_r": false,
+    "text": "¡Gamaliel afina la bella voz de Su Majestad!",
+    "cuts": []
+  },
+  "1075": {
+    "id": "ch03_1357",
+    "append_r": false,
+    "text": "Ciel: «(...Mmm. No hay manera de entrar\nen ese círculo de amigas tan íntimas...)»",
+    "cuts": []
+  },
+  "1079": {
+    "id": "ch03_1363",
+    "append_r": false,
+    "text": "¡Ciel lanza una Llave Negra sin ganas!",
+    "cuts": []
+  },
+  "1082": {
+    "id": "ch03_1366",
+    "append_r": false,
+    "text": "Saber roja: «¡Guaj!»",
+    "cuts": []
+  },
+  "1085": {
+    "id": "ch03_1369",
+    "append_r": false,
+    "text": "¡Saber roja ha caído!",
+    "cuts": []
+  },
+  "1089": {
+    "id": "ch03_1373",
+    "append_r": false,
+    "text": "Saber roja: «Pero volví en mí».",
+    "cuts": []
+  },
+  "1092": {
+    "id": "ch03_1376",
+    "append_r": false,
+    "text": "¡Saber roja resucita!",
+    "cuts": []
+  },
+  "1095": {
+    "id": "ch03_1379",
+    "append_r": false,
+    "text": "Satsuki: «¡¿Quéééé?!»",
+    "cuts": []
+  },
+  "1101": {
+    "id": "ch03_1385",
+    "append_r": false,
+    "text": "Ciel: «Ya pasaron la alquimista y la caballera de la Iglesia.\nEl golpe de gracia me corresponde.",
+    "cuts": []
+  },
+  "1103": {
+    "id": "ch03_1389",
+    "append_r": false,
+    "text": "¡Acabemos con esto, Seven!»",
+    "cuts": []
+  },
+  "1106": {
+    "id": "ch03_1392",
+    "append_r": false,
+    "text": "¡Por una vez, Ciel tiene ganas!",
+    "cuts": []
+  },
+  "1109": {
+    "id": "ch03_1395",
+    "append_r": false,
+    "text": "¡Lanzacohetes de Ciel al estilo Desperado!",
+    "cuts": []
+  },
+  "1112": {
+    "id": "ch03_1398",
+    "append_r": false,
+    "text": "Saber roja: «¿Mmm?»",
+    "cuts": []
+  },
+  "1114": {
+    "id": "ch03_1400",
+    "append_r": false,
+    "text": "¡Pero el estruendo choca con la afinación de Gamaliel!\n¡Las dos ondas rebotan!",
+    "cuts": []
+  },
+  "1117": {
+    "id": "ch03_1405",
+    "append_r": false,
+    "text": "Ciel: «¿Eh?»",
+    "cuts": []
+  },
+  "1119": {
+    "id": "ch03_1407",
+    "append_r": false,
+    "text": "Ries: «¡Ay, señorita Ciel! ¡Mire lo que ha hecho!»",
+    "cuts": []
+  },
+  "1121": {
+    "id": "ch03_1409",
+    "append_r": false,
+    "text": "Saber roja: «¡Umu! ¡No sé qué pasó, pero todo va bien!»",
+    "cuts": []
+  },
+  "1124": {
+    "id": "ch03_1412",
+    "append_r": false,
+    "text": "¡La bella voz de Su Majestad se convierte\nen un Cañón de Degeneración!",
+    "cuts": []
+  },
+  "1127": {
+    "id": "ch03_1415",
+    "append_r": false,
+    "text": "Ciel: «¡No puede seeer!»",
+    "cuts": []
+  },
+  "1131": {
+    "id": "ch03_1419",
+    "append_r": false,
+    "text": "Satsuki: «¡Ciel, tontaaaa!»",
+    "cuts": []
+  },
+  "1133": {
+    "id": "ch03_1421",
+    "append_r": false,
+    "text": "Sion: «¡Siempre lo empeora todo!»",
+    "cuts": []
+  },
+  "1135": {
+    "id": "ch03_1423",
+    "append_r": false,
+    "text": "El grupo de Satsuki ha sido aniquilado.",
+    "cuts": []
+  },
+  "1144": {
+    "id": "ch03_1432",
+    "append_r": false,
+    "text": "Ciel: «¡De Escritura a Escritura,\nno puedes perder contra Gamaliel!",
+    "cuts": []
+  },
+  "1146": {
+    "id": "ch03_1436",
+    "append_r": false,
+    "text": "¡Vamos, Seven!»",
+    "cuts": []
+  },
+  "1149": {
+    "id": "ch03_1439",
+    "append_r": false,
+    "text": "¡Por una vez, Ciel tiene ganas!",
+    "cuts": []
+  },
+  "1152": {
+    "id": "ch03_1442",
+    "append_r": false,
+    "text": "¡Lanzacohetes de Ciel al estilo Desperado!",
+    "cuts": []
+  },
+  "1155": {
+    "id": "ch03_1445",
+    "append_r": false,
+    "text": "Saber roja: «¿Mmm?»",
+    "cuts": []
+  },
+  "1157": {
+    "id": "ch03_1447",
+    "append_r": false,
+    "text": "¡Pero el estruendo choca con la afinación de Gamaliel!\n¡Las dos ondas rebotan!",
+    "cuts": []
+  },
+  "1160": {
+    "id": "ch03_1452",
+    "append_r": false,
+    "text": "Ciel: «¿Eh?»",
+    "cuts": []
+  },
+  "1162": {
+    "id": "ch03_1454",
+    "append_r": false,
+    "text": "Ries: «¡Ay, señorita Ciel! ¡Mire lo que ha hecho!»",
+    "cuts": []
+  },
+  "1164": {
+    "id": "ch03_1456",
+    "append_r": false,
+    "text": "Saber roja: «¡Umu! ¡No sé qué pasó, pero todo va bien!»",
+    "cuts": []
+  },
+  "1167": {
+    "id": "ch03_1459",
+    "append_r": false,
+    "text": "¡La bella voz de Su Majestad se convierte\nen un Cañón de Degeneración!",
+    "cuts": []
+  },
+  "1170": {
+    "id": "ch03_1462",
+    "append_r": false,
+    "text": "Ciel: «¡No puede seeer!»",
+    "cuts": []
+  },
+  "1174": {
+    "id": "ch03_1466",
+    "append_r": false,
+    "text": "Satsuki: «¡Ciel, tontaaaa!»",
+    "cuts": []
+  },
+  "1176": {
+    "id": "ch03_1468",
+    "append_r": false,
+    "text": "Sion: «¡Siempre lo empeora todo!»",
+    "cuts": []
+  },
+  "1178": {
+    "id": "ch03_1470",
+    "append_r": false,
+    "text": "El grupo de Satsuki ha sido aniquilado.",
+    "cuts": []
+  },
+  "1193": {
+    "id": "ch03_1485",
+    "append_r": false,
+    "text": "Ciel: «Tengo un mal presentimiento...\nPrimero tantearé el terreno».",
+    "cuts": []
+  },
+  "1196": {
+    "id": "ch03_1488",
+    "append_r": false,
+    "text": "¡Ciel ataca con cautela!",
+    "cuts": []
+  },
+  "1199": {
+    "id": "ch03_1491",
+    "append_r": false,
+    "text": "Saber roja: «¡Gracias por el apoyo (físico)!\n¡Pero la próxima vez lancen espadas de oro!»",
+    "cuts": []
+  },
+  "1201": {
+    "id": "ch03_1495",
+    "append_r": false,
+    "text": "¡Saber roja no capta ni una indirecta!",
+    "cuts": []
+  },
+  "1205": {
+    "id": "ch03_1499",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad resuena por doquier...\n¡Reina el caos en la sala!",
+    "cuts": []
+  },
+  "1212": {
+    "id": "ch03_1508",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad sube y baja...\n¡La sala es un infierno en la tierra!",
+    "cuts": []
+  },
+  "1215": {
+    "id": "ch03_1513",
+    "append_r": false,
+    "text": "Satsuki: «¡Uaaaah, con solo oír su voz\nya me da vueltas la cabeza...!",
+    "cuts": []
+  },
+  "1217": {
+    "id": "ch03_1517",
+    "append_r": false,
+    "text": "Puede que Sion no lo resista...»",
+    "cuts": []
+  },
+  "1221": {
+    "id": "ch03_1521",
+    "append_r": false,
+    "text": "¡El truco de siempre de Satsuki!",
+    "cuts": []
+  },
+  "1223": {
+    "id": "ch03_1523",
+    "append_r": false,
+    "text": "Como era de esperar, no resuelve nada.",
+    "cuts": []
+  },
+  "1229": {
+    "id": "ch03_1529",
+    "append_r": false,
+    "text": "Saber roja: «¡Graoooooo!»",
+    "cuts": []
+  },
+  "1233": {
+    "id": "ch03_1533",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "1236": {
+    "id": "ch03_1538",
+    "append_r": false,
+    "text": "Ries: «¡Uaaaaah!»",
+    "cuts": []
+  },
+  "1238": {
+    "id": "ch03_1540",
+    "append_r": false,
+    "text": "¡A esa velocidad, Ries no puede atacar primero!",
+    "cuts": []
+  },
+  "1244": {
+    "id": "ch03_1546",
+    "append_r": false,
+    "text": "Sion: «¡Voy a coserle la boca con el Etherlite!»",
+    "cuts": []
+  },
+  "1246": {
+    "id": "ch03_1548",
+    "append_r": false,
+    "text": "¡Sion se juega el todo por el todo!",
+    "cuts": []
+  },
+  "1248": {
+    "id": "ch03_1550",
+    "append_r": false,
+    "text": "¡Pero nadie puede cerrarle la boca a Su Majestad!",
+    "cuts": []
+  },
+  "1252": {
+    "id": "ch03_1554",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "1255": {
+    "id": "ch03_1559",
+    "append_r": false,
+    "text": "Sion: «¡N-No puedooo mááás!»",
+    "cuts": []
+  },
+  "1257": {
+    "id": "ch03_1561",
+    "append_r": false,
+    "text": "¡El daño destroza el sentido común de Sion!",
+    "cuts": []
+  },
+  "1259": {
+    "id": "ch03_1563",
+    "append_r": false,
+    "text": "Sion se convierte en estrella.",
+    "cuts": []
+  },
+  "1266": {
+    "id": "ch03_1570",
+    "append_r": false,
+    "text": "Sion: «¡Solo queda dispararle en la boca!»",
+    "cuts": []
+  },
+  "1269": {
+    "id": "ch03_1573",
+    "append_r": false,
+    "text": "¡Pero Su Majestad está acostumbrada a comer plata!",
+    "cuts": []
+  },
+  "1272": {
+    "id": "ch03_1576",
+    "append_r": false,
+    "text": "Saber roja: «Umu. Duele un poco, pero es delicioso».",
+    "cuts": []
+  },
+  "1274": {
+    "id": "ch03_1578",
+    "append_r": false,
+    "text": "¡Sube el entusiasmo de Saber roja!",
+    "cuts": []
+  },
+  "1276": {
+    "id": "ch03_1580",
+    "append_r": false,
+    "text": "Sion: «¿Todas las de tipo Saber son así?»",
+    "cuts": []
+  },
+  "1280": {
+    "id": "ch03_1584",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "1283": {
+    "id": "ch03_1589",
+    "append_r": false,
+    "text": "Sion: «...Es la peor rival que me podía tocar...»",
+    "cuts": []
+  },
+  "1290": {
+    "id": "ch03_1596",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "1293": {
+    "id": "ch03_1601",
+    "append_r": false,
+    "text": "Ries: «¡Uaaaaah!»",
+    "cuts": []
+  },
+  "1295": {
+    "id": "ch03_1603",
+    "append_r": false,
+    "text": "¡A esa velocidad, Ries no puede atacar primero!",
+    "cuts": []
+  },
+  "1299": {
+    "id": "ch03_1607",
+    "append_r": false,
+    "text": "¡El canto de Saber roja vuelve a arrasar la sala!",
+    "cuts": []
+  },
+  "1301": {
+    "id": "ch03_1609",
+    "append_r": false,
+    "text": "¡Todas reciben daño!\nEl grupo de Satsuki ha sido aniquilado.",
+    "cuts": []
+  },
+  "1307": {
+    "id": "ch03_1617",
+    "append_r": false,
+    "text": "Sion: «¡Mírame cerrar esa bocaza desde arriba\ncon mi afilada patada giratoria descendente!»",
+    "cuts": []
+  },
+  "1309": {
+    "id": "ch03_1621",
+    "append_r": false,
+    "text": "¡Zero Divide de Sion!",
+    "cuts": []
+  },
+  "1312": {
+    "id": "ch03_1624",
+    "append_r": false,
+    "text": "Pero la voz de Su Majestad\nes aún más afilada y veloz.",
+    "cuts": []
+  },
+  "1316": {
+    "id": "ch03_1630",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad sube y baja...\n¡La sala es un infierno en la tierra!",
+    "cuts": []
+  },
+  "1319": {
+    "id": "ch03_1635",
+    "append_r": false,
+    "text": "Sion: «Aaay...»",
+    "cuts": []
+  },
+  "1326": {
+    "id": "ch03_1641",
+    "append_r": false,
+    "text": "Satsuki: «¡Mírame soltar el pesado cadáver de Sion\nsobre tu cabeza como un letrero que se cae!»",
+    "cuts": []
+  },
+  "1330": {
+    "id": "ch03_1645",
+    "append_r": false,
+    "text": "¡Zero Divide de Satsuki!",
+    "cuts": []
+  },
+  "1333": {
+    "id": "ch03_1648",
+    "append_r": false,
+    "text": "¡Pero la voz de Su Majestad es aún más pesada!",
+    "cuts": []
+  },
+  "1339": {
+    "id": "ch03_1652",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "1342": {
+    "id": "ch03_1657",
+    "append_r": false,
+    "text": "Satsuki: «Aaay...»",
+    "cuts": []
+  },
+  "1348": {
+    "id": "ch03_1663",
+    "append_r": false,
+    "text": "Ries: «Pobre de mí. Mi Puño de Hierro es tan lento\nque debo usar una cura para actuar primero».",
+    "cuts": []
+  },
+  "1350": {
+    "id": "ch03_1667",
+    "append_r": false,
+    "text": "¡Zero Divide de Ries!",
+    "cuts": []
+  },
+  "1354": {
+    "id": "ch03_1671",
+    "append_r": false,
+    "text": "No surte efecto en Sion.\nNo surte efecto en Satsuki.",
+    "cuts": []
+  },
+  "1357": {
+    "id": "ch03_1676",
+    "append_r": false,
+    "text": "¡Ciel recupera 100 PV!\nCiel: «Graciaaas».",
+    "cuts": []
+  },
+  "1359": {
+    "id": "ch03_1680",
+    "append_r": false,
+    "text": "Ries: «¡Eso me pasa por confiar en quien solo come curry!»",
+    "cuts": []
+  },
+  "1363": {
+    "id": "ch03_1684",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "1366": {
+    "id": "ch03_1689",
+    "append_r": false,
+    "text": "Ries: «Aaay...»",
+    "cuts": []
+  },
+  "1369": {
+    "id": "ch03_1692",
+    "append_r": false,
+    "text": "El grupo de Satsuki ha sido aniquilado.",
+    "cuts": []
+  },
+  "1375": {
+    "id": "ch03_1698",
+    "append_r": false,
+    "text": "Ries: «Pobre de mí. Mi Puño de Hierro es tan lento\nque debo usar una cura para actuar primero».",
+    "cuts": []
+  },
+  "1377": {
+    "id": "ch03_1702",
+    "append_r": false,
+    "text": "¡Zero Divide de Ries!",
+    "cuts": []
+  },
+  "1381": {
+    "id": "ch03_1706",
+    "append_r": false,
+    "text": "No surte efecto en Sion.",
+    "cuts": []
+  },
+  "1383": {
+    "id": "ch03_1708",
+    "append_r": false,
+    "text": "¡Satsuki y Ciel recuperan 100 PV!",
+    "cuts": []
+  },
+  "1386": {
+    "id": "ch03_1711",
+    "append_r": false,
+    "text": "Saber roja: «Umu. En ese caso, mueran».",
+    "cuts": []
+  },
+  "1390": {
+    "id": "ch03_1715",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "1393": {
+    "id": "ch03_1720",
+    "append_r": false,
+    "text": "Ries: «Perdóname... Satsuki...»",
+    "cuts": []
+  },
+  "1399": {
+    "id": "ch03_1726",
+    "append_r": false,
+    "text": "Satsuki: «¡¿En qué momento me quedé sola?!»",
+    "cuts": []
+  },
+  "1401": {
+    "id": "ch03_1728",
+    "append_r": false,
+    "text": "¡Muy bien! ¡Ciel no cuenta como compañera!",
+    "cuts": []
+  },
+  "1404": {
+    "id": "ch03_1733",
+    "append_r": false,
+    "text": "Satsuki: «En ese caso... ¡toma esto!»",
+    "cuts": []
+  },
+  "1407": {
+    "id": "ch03_1736",
+    "append_r": false,
+    "text": "Saber roja: «¡¿Cómo?!»",
+    "cuts": []
+  },
+  "1410": {
+    "id": "ch03_1739",
+    "append_r": false,
+    "text": "Satsuki: «¡Y ahora va la siguiente!»",
+    "cuts": []
+  },
+  "1414": {
+    "id": "ch03_1743",
+    "append_r": false,
+    "text": "¡Los profundos lazos de amistad del grupo de Satsuki!",
+    "cuts": []
+  },
+  "1416": {
+    "id": "ch03_1745",
+    "append_r": false,
+    "text": "¡Eso sí que duele!",
+    "cuts": []
+  },
+  "1419": {
+    "id": "ch03_1748",
+    "append_r": false,
+    "text": "Saber roja: «¡N-No lancen cadáveres al escenario!»",
+    "cuts": []
+  },
+  "1422": {
+    "id": "ch03_1751",
+    "append_r": false,
+    "text": "¡Saber roja ha caído!",
+    "cuts": []
+  },
+  "1425": {
+    "id": "ch03_1754",
+    "append_r": false,
+    "text": "Satsuki: «¡Sí! ¿Ya viste el poder de la Alianza del Callejón?»",
+    "cuts": []
+  },
+  "1427": {
+    "id": "ch03_1756",
+    "append_r": false,
+    "text": "Saber roja: «Umu, me queda claro.\nQué amistad tan despiadada. Pero volví en mí».",
+    "cuts": []
+  },
+  "1431": {
+    "id": "ch03_1762",
+    "append_r": false,
+    "text": "¡Saber roja resucita!",
+    "cuts": []
+  },
+  "1434": {
+    "id": "ch03_1765",
+    "append_r": false,
+    "text": "Satsuki: «¡No puede seeer!»",
+    "cuts": []
+  },
+  "1440": {
+    "id": "ch03_1771",
+    "append_r": false,
+    "text": "Saber roja: «¿Un instrumento de cuerda?\nBien, toca cuanto desees».",
+    "cuts": []
+  },
+  "1442": {
+    "id": "ch03_1773",
+    "append_r": false,
+    "text": "Ries: «¡Lo que te dedico es mi Puño de Hierro!»",
+    "cuts": []
+  },
+  "1446": {
+    "id": "ch03_1777",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad sube y baja...\n¡La sala es un infierno en la tierra!",
+    "cuts": []
+  },
+  "1450": {
+    "id": "ch03_1783",
+    "append_r": false,
+    "text": "¡El Puño de Hierro se hunde en el estómago imperial!",
+    "cuts": []
+  },
+  "1452": {
+    "id": "ch03_1785",
+    "append_r": false,
+    "text": "¡Pero no basta para silenciar el canto de Su Majestad!",
+    "cuts": []
+  },
+  "1458": {
+    "id": "ch03_1791",
+    "append_r": false,
+    "text": "Satsuki: «¡Puño Meteoro, por probar no se pierde nada!»",
+    "cuts": []
+  },
+  "1461": {
+    "id": "ch03_1794",
+    "append_r": false,
+    "text": "Y de verdad no sirvió de nada.",
+    "cuts": []
+  },
+  "1465": {
+    "id": "ch03_1798",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "1468": {
+    "id": "ch03_1803",
+    "append_r": false,
+    "text": "Satsuki: «¡Se me derrite el cerebro! (Llora)»",
+    "cuts": []
+  },
+  "1474": {
+    "id": "ch03_1809",
+    "append_r": false,
+    "text": "Sion: «¡Voy a coserle la boca con el Etherlite!»",
+    "cuts": []
+  },
+  "1476": {
+    "id": "ch03_1811",
+    "append_r": false,
+    "text": "¡Sion se juega el todo por el todo!",
+    "cuts": []
+  },
+  "1478": {
+    "id": "ch03_1813",
+    "append_r": false,
+    "text": "¡Pero nadie puede cerrarle la boca a Su Majestad!",
+    "cuts": []
+  },
+  "1482": {
+    "id": "ch03_1817",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad truena y ruge...\n¡El Armagedón se desata en la sala!",
+    "cuts": []
+  },
+  "1485": {
+    "id": "ch03_1822",
+    "append_r": false,
+    "text": "Sion: «¡N-No puedooo mááás!»",
+    "cuts": []
+  },
+  "1487": {
+    "id": "ch03_1824",
+    "append_r": false,
+    "text": "¡El daño destroza el sentido común de Sion!",
+    "cuts": []
+  },
+  "1489": {
+    "id": "ch03_1826",
+    "append_r": false,
+    "text": "Sion se convierte en estrella.",
+    "cuts": []
+  },
+  "1496": {
+    "id": "ch03_1833",
+    "append_r": false,
+    "text": "Sion: «¡Solo queda dispararle en la boca!»",
+    "cuts": []
+  },
+  "1499": {
+    "id": "ch03_1836",
+    "append_r": false,
+    "text": "¡Pero Su Majestad está acostumbrada a comer plata!",
+    "cuts": []
+  },
+  "1502": {
+    "id": "ch03_1839",
+    "append_r": false,
+    "text": "Saber roja: «Umu. Duele un poco, pero es delicioso».",
+    "cuts": []
+  },
+  "1504": {
+    "id": "ch03_1841",
+    "append_r": false,
+    "text": "¡Sube el entusiasmo de Saber roja!",
+    "cuts": []
+  },
+  "1506": {
+    "id": "ch03_1843",
+    "append_r": false,
+    "text": "Sion: «¿Todas las de tipo Saber son así?»",
+    "cuts": []
+  },
+  "1510": {
+    "id": "ch03_1847",
+    "append_r": false,
+    "text": "La bella voz de Su Majestad azota la sala...\n¡Se oyen alaridos de ultratumba!",
+    "cuts": []
+  },
+  "1513": {
+    "id": "ch03_1852",
+    "append_r": false,
+    "text": "Sion: «...Es la peor rival que me podía tocar...»",
+    "cuts": []
+  },
+  "1519": {
+    "id": "ch03_1858",
+    "append_r": false,
+    "text": "Satsuki: «¡Ay, ay...! ¡Ya no aguanto mááás!»",
+    "cuts": []
+  },
+  "1521": {
+    "id": "ch03_1860",
+    "append_r": false,
+    "text": "Saber roja: «¡Umu! ¡Desmayos de pura emoción!\n¡Así debe ser un concierto!»",
+    "cuts": []
+  },
+  "1525": {
+    "id": "ch03_1866",
+    "append_r": false,
+    "text": "¡La bella voz de Su Majestad resuena bajo la luna!\nLUNATIC TOKYO",
+    "cuts": []
+  },
+  "1528": {
+    "id": "ch03_1871",
+    "append_r": false,
+    "text": "Satsuki: «¡¿SUGIZO?!»",
+    "cuts": []
+  },
+  "1551": {
+    "id": "ch03_1894",
+    "append_r": false,
+    "text": "Saber roja: «¡Ven a dar tu último aliento en mis brazos!»",
+    "cuts": []
+  },
+  "1555": {
+    "id": "ch03_1898",
+    "append_r": false,
+    "text": "Heroína X: «¡¿A quién llama nini azul?!",
+    "cuts": []
+  },
+  "1557": {
+    "id": "ch03_1900",
+    "append_r": false,
+    "text": "¡Mientras yo comía udon en un puesto,\nusted hacía aquí lo que le daba la gana!»",
+    "cuts": []
+  },
+  "1560": {
+    "id": "ch03_1905",
+    "append_r": false,
+    "text": "Saber roja: «¡¿Qué?! ¡Tú eres...! Tú eres...\nTú eres... ¿Quién era usted?»",
+    "cuts": []
+  },
+  "1563": {
+    "id": "ch03_1910",
+    "append_r": false,
+    "text": "Heroína X: «¡Bien, ya no tengo por qué contenerme!\n¡Mueraaaaa! ¡X-CALIBUUUUR!»",
+    "cuts": []
+  },
+  "1566": {
+    "id": "ch03_1917",
+    "append_r": false,
+    "text": "Satsuki: «¡¿Acaba de gritar “Calibur” así, sin más?!»",
+    "cuts": []
+  },
+  "2239": {
+    "id": "ch03_2590",
+    "append_r": false,
+    "text": "¡Puño Meteoro del Callejón de Satsuki!",
+    "cuts": []
+  },
+  "2316": {
+    "id": "ch03_2667",
+    "append_r": false,
+    "text": "¡Puño Meteoro del Callejón de Satsuki!",
+    "cuts": []
+  },
+  "2400": {
+    "id": "ch03_2751",
+    "append_r": false,
+    "text": "¡Lanzamiento de Cadáveres de Satsuki!",
+    "cuts": []
+  },
+  "2422": {
+    "id": "ch03_2773",
+    "append_r": false,
+    "text": "¡Lanzamiento de Cadáveres de Satsuki!",
+    "cuts": []
+  },
+  "2453": {
+    "id": "ch03_2804",
+    "append_r": false,
+    "text": "¡Succión de Sangre de Satsuki!",
+    "cuts": []
+  },
+  "2512": {
+    "id": "ch03_2863",
+    "append_r": false,
+    "text": "¡Etherlite de Sion!",
+    "cuts": []
+  },
+  "2526": {
+    "id": "ch03_2877",
+    "append_r": false,
+    "text": "¡Golpe alto de Sion!",
+    "cuts": []
+  },
+  "2544": {
+    "id": "ch03_2895",
+    "append_r": false,
+    "text": "¡Sigma Riser de Sion!",
+    "cuts": []
+  },
+  "2565": {
+    "id": "ch03_2916",
+    "append_r": false,
+    "text": "¡Barrel Replica de Sion!",
+    "cuts": []
+  },
+  "2603": {
+    "id": "ch03_2954",
+    "append_r": false,
+    "text": "Hermes acumula energía.",
+    "cuts": []
+  },
+  "2627": {
+    "id": "ch03_2978",
+    "append_r": false,
+    "text": "¡El Polvo de Osiris usa Tri-Hermes Black Land!",
+    "cuts": []
+  },
+  "2728": {
+    "id": "ch03_3079",
+    "append_r": false,
+    "text": "¡Puño de Hierro de Ries!",
+    "cuts": []
+  },
+  "2746": {
+    "id": "ch03_3097",
+    "append_r": false,
+    "text": "¡Melodía Sanadora de Ries!",
+    "cuts": []
+  },
+  "2761": {
+    "id": "ch03_3111",
+    "append_r": false,
+    "text": "¡Melodía Protectora de Ries!",
+    "cuts": []
+  },
+  "2796": {
+    "id": "ch03_3146",
+    "append_r": false,
+    "text": "¡Llave Negra de Ciel!",
+    "cuts": []
+  },
+  "2811": {
+    "id": "ch03_3161",
+    "append_r": false,
+    "text": "¡Ráfaga de Llaves Negras de Ciel!",
+    "cuts": []
+  },
+  "2845": {
+    "id": "ch03_3195",
+    "append_r": false,
+    "text": "¡Séptima Escritura de Ciel!",
+    "cuts": []
+  },
+  "2891": {
+    "id": "ch03_3241",
+    "append_r": false,
+    "text": "¡Tajo Descendente de Heroína X!",
+    "cuts": []
+  },
+  "2905": {
+    "id": "ch03_3255",
+    "append_r": false,
+    "text": "¡Excalibur de Heroína X!",
+    "cuts": []
+  },
+  "2938": {
+    "id": "ch03_3288",
+    "append_r": true,
+    "text": "¡Excalibur de Heroína X!",
+    "cuts": [
+      [
+        2957,
+        26
+      ]
+    ]
+  },
+  "2959": {
+    "id": "ch03_3310",
+    "append_r": true,
+    "text": "¡Protocalibur de Ayaka!",
+    "cuts": [
+      [
+        2967,
+        24
+      ]
+    ]
+  },
+  "3014": {
+    "id": "ch03_3366",
+    "append_r": false,
+    "text": "¡Brujería de Ayaka!",
+    "cuts": []
+  },
+  "3050": {
+    "id": "ch03_3402",
+    "append_r": false,
+    "text": "¡Protocalibur de Ayaka!",
+    "cuts": []
+  },
+  "3094": {
+    "id": "ch03_3446",
+    "append_r": false,
+    "text": "¡Saber roja usa «Escuchen mi canto»!",
+    "cuts": []
+  },
+  "3116": {
+    "id": "ch03_3468",
+    "append_r": false,
+    "text": "¡Resurrección de Saber roja!",
+    "cuts": []
+  },
+  "3148": {
+    "id": "ch03_3499",
+    "append_r": false,
+    "text": "¡Sin Compás, Un Compás de Ryougi!",
+    "cuts": []
+  },
+  "3200": {
+    "id": "ch03_3551",
+    "append_r": false,
+    "text": "¡Golpe Mágico de Aoko!",
+    "cuts": []
+  },
+  "3216": {
+    "id": "ch03_3567",
+    "append_r": false,
+    "text": "¡Desvío de Aoko!",
+    "cuts": []
+  },
+  "3229": {
+    "id": "ch03_3580",
+    "append_r": false,
+    "text": "¡Disparo Deslizante de Aoko!",
+    "cuts": []
+  },
+  "3294": {
+    "id": "ch03_3645",
+    "append_r": false,
+    "text": "¡Disparo Deslizante de Aoko!",
+    "cuts": []
+  },
+  "3296": {
+    "id": "ch03_3647",
+    "append_r": false,
+    "text": "¡Ries despliega a Gamaliel al máximo!",
+    "cuts": []
+  },
+  "3389": {
+    "id": "ch03_3740",
+    "append_r": false,
+    "text": "¡Megamanotazo de Mega-Sakura!",
+    "cuts": []
+  },
+  "3405": {
+    "id": "ch03_3756",
+    "append_r": false,
+    "text": "¡Megabofetada de Mega-Sakura!",
+    "cuts": []
+  },
+  "3421": {
+    "id": "ch03_3772",
+    "append_r": false,
+    "text": "¡Doble Megabofetada de Mega-Sakura!",
+    "cuts": []
+  },
+  "3446": {
+    "id": "ch03_3797",
+    "append_r": false,
+    "text": "¡Megapinza de Mega-Sakura!",
+    "cuts": []
+  },
+  "3500": {
+    "id": "ch03_3851",
+    "append_r": false,
+    "text": "¡Sacchin la diosa irradia pesimismo!",
+    "cuts": []
+  },
+  "3531": {
+    "id": "ch03_3882",
+    "append_r": false,
+    "text": "¡Sacchin la diosa te pone por los suelos!",
+    "cuts": []
+  },
+  "3562": {
+    "id": "ch03_3913",
+    "append_r": false,
+    "text": "¡Sacchin la diosa te bloquea!",
+    "cuts": []
+  }
+}

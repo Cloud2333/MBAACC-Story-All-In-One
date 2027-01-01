@@ -1,9 +1,8 @@
 """Build or run an MBAACC VN profile using the local original archives."""
 from argparse import ArgumentParser
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from hashlib import sha256
 from io import BytesIO
-from functools import cached_property
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -18,7 +17,7 @@ from imageio_ffmpeg import get_ffmpeg_exe
 from PIL import Image
 
 from background_text import CHAPTER, localize as localize_background, regions as background_regions
-from research.mb2002_catalog import Pack, ROUTE_COUNT, ROUTE_TABLE
+from research.mb2002_catalog import Pack, ROUTE_COUNT, ROUTE_TABLE, decode_llif
 
 
 HERE = Path(__file__).resolve().parent
@@ -159,57 +158,25 @@ def dialogue_speaker(chapter, line, window, portrait_actor):
 
 
 def decode_image(payload):
-    if not payload.startswith(b"LLIF"):
-        return payload
-    size, = struct.unpack_from("<I", payload, 0x40)
-    cursor = 0x44
-    if not size:
-        size, = struct.unpack_from("<I", payload, cursor)
-        cursor += 4
-    output = bytearray()
-    while len(output) < size:
-        left = list(range(256))
-        right = [0] * 256
-        code = 0
-        while code < 256:
-            count = payload[cursor]
-            cursor += 1
-            if count > 127:
-                code += count - 127
-                count = 0
-            for _ in range(count + 1):
-                if code >= 256:
-                    break
-                left[code] = payload[cursor]
-                cursor += 1
-                if left[code] != code:
-                    right[code] = payload[cursor]
-                    cursor += 1
-                code += 1
-        count = int.from_bytes(payload[cursor:cursor + 2], "big")
-        cursor += 2
-        end = cursor + count
-        if not count or end > len(payload):
-            raise ValueError("Invalid compressed image block")
-        while cursor < end:
-            stack = [payload[cursor]]
-            cursor += 1
-            while stack:
-                code = stack.pop()
-                if code == left[code]:
-                    output.append(code)
-                    if len(output) > size:
-                        raise ValueError("Compressed image exceeds declared size")
-                else:
-                    stack.extend((right[code], left[code]))
-                    if len(stack) > 256:
-                        raise ValueError("Cyclic compressed image dictionary")
-    return bytes(output)
+    return decode_llif(payload) if payload.startswith(b"LLIF") else payload
+
+
+def _transcode_audio(path, payload, *, ogg):
+    codec = ["-c:a", "libvorbis", "-q:a", "6"] if ogg else ["-c:a", "pcm_s16le"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-nostdin",
+                    "-i", "pipe:0", *codec, str(path)],
+                   input=payload() if callable(payload) else payload, check=True)
 
 
 def packed_picture(pack, key):
     data = pack.read(pack.entries[f"{key}.EX3"])
     return Image.open(BytesIO(decode_image(data)))
+
+
+_WS_SPLIT_RE = re.compile(r"\s+", re.ASCII)
+_INT_PREFIX_RE = re.compile(r"[+-]?\d+", re.ASCII)
+_RUBY_RE = re.compile(r"<([^,<>]+),([^<>]+)>")
 
 
 def entries(pack, chapters):
@@ -221,10 +188,10 @@ def entries(pack, chapters):
             header = line.partition("//")[0].strip()
             if not header or header in ("\x1a", "\x00"):
                 continue
-            command, *fields = re.split(r"\s+", header, flags=re.ASCII)
+            command, *fields = _WS_SPLIT_RE.split(header)
             args = []
             for field in fields:
-                value = re.match(r"[+-]?\d+", field, re.ASCII)
+                value = _INT_PREFIX_RE.match(field)
                 if not value:
                     break
                 args.append(int(value[0]))
@@ -243,7 +210,8 @@ def entries(pack, chapters):
                     raise ValueError(f"{name}:{line_no}: unterminated text")
                 body = "\u2028".join(rows).replace("\t", "　") or "　"
                 # Present source ruby readings inline in the host text renderer.
-                body = re.sub(r"<([^,<>]+),([^<>]+)>", r"\1（\2）", body)
+                if "<" in body:
+                    body = _RUBY_RE.sub(r"\1（\2）", body)
             yield chapter, line_no, command, args, body
             if command == "ED":
                 break
@@ -350,11 +318,8 @@ class LocalMedia:
     def export_audio(self, folder, key, payload):
         music = folder == "bgm"
         path = self.path(folder, key, "ogg" if music else "wav")
-        codec = ["-c:a", "libvorbis", "-q:a", "6"] if music else ["-c:a", "pcm_s16le"]
         if not path.exists():
-            subprocess.run([get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-nostdin",
-                            "-i", "pipe:0", *codec, str(path)],
-                           input=payload() if callable(payload) else payload, check=True)
+            _transcode_audio(path, payload, ogg=music)
 
 
 def export_gakiha_voices(profile, react_folder):
@@ -449,7 +414,7 @@ class ReActMedia(LocalMedia):
 
     def masked_background_change(self, previous, target, frames, mask_id):
         mask = packed_picture(self.masks, f"EXFADE{mask_id:02}").convert("L")
-        outgoing, incoming = (self.picture(f"BG{number:02}") for number in (previous, target))
+        outgoing, incoming = (self.background_image(number, f"BG{number:02}") for number in (previous, target))
         if outgoing.size != mask.size or incoming.size != mask.size:
             raise ValueError(f"Invalid EXFADE{mask_id:02} dimensions")
         for index in range(1, frames):
@@ -527,10 +492,7 @@ class ReActMedia(LocalMedia):
         recording = music_pack.read(item)
         music = profile / "battle/bgm" / f"bgmme{cue:02}.ogg"
         if not music.is_file():
-            music.parent.mkdir(exist_ok=True)
-            subprocess.run([get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-nostdin",
-                            "-i", "pipe:0", "-c:a", "libvorbis", "-q:a", "6", str(music)],
-                           input=recording, check=True)
+            _transcode_audio(music, recording, ogg=True)
         return cue, stage_source, {"archive": music_pack.path.name, "entry": item.name,
                                    "source_sha256": sha256(recording).hexdigest(),
                                    "output": music.relative_to(profile).as_posix(), "loop_start_seconds": 0}
@@ -558,16 +520,12 @@ def write_page_turn(path):
 
 def write_original_title(source, ui):
     archive = Pack(source / "data01.p")
-
-    def read(name):
-        return Image.open(BytesIO(decode_image(archive.read(archive.entries[name]))))
-
     # The title artwork occupies the first 75 rows. Later rows are menu sprites.
     bounds = (0, 0, 512, 75)
-    wordmark = read("TITLE.EX3").crop(bounds).convert("RGB")
-    wordmark.putalpha(read("TITLE_M.EX3").crop(bounds).convert("L"))
+    wordmark = packed_picture(archive, "TITLE").crop(bounds).convert("RGB")
+    wordmark.putalpha(packed_picture(archive, "TITLE_M").crop(bounds).convert("L"))
     wordmark.save(ui / "title_logo.png")
-    read("TITLE_BG.EX3").convert("RGB").save(ui / "title_background.png")
+    packed_picture(archive, "TITLE_BG").convert("RGB").save(ui / "title_background.png")
     return {
         "archive": archive.path.name,
         "entries": {"logo": ["TITLE.EX3", "TITLE_M.EX3"], "background": "TITLE_BG.EX3"},
@@ -586,7 +544,8 @@ def write_story_font(path):
         # GDI+ can shape leading punctuation as Latin until the first Han
         # character. Use the face's centered ellipsis in all horizontal runs.
         gsub = font["GSUB"].table
-        ellipsis = font.getBestCmap()[0x2026]
+        glyphs = font.getBestCmap()
+        ellipsis = glyphs[0x2026]
         horizontal = {i for feature in gsub.FeatureList.FeatureRecord
                       if feature.FeatureTag in ("locl", "pwid", "aalt")
                       for i in feature.Feature.LookupListIndex}
@@ -597,8 +556,7 @@ def write_story_font(path):
                 getattr(table, "alternates", {}).pop(ellipsis, None)
         # GDI+ sometimes draws the repeated-dash ccmp ligatures as missing glyphs.
         # Keep the same individual glyph outlines and leave unrelated substitutions intact.
-        glyphs = font.getBestCmap()
-        for lookup in font["GSUB"].table.LookupList.Lookup:
+        for lookup in gsub.LookupList.Lookup:
             for subtable in lookup.SubTable:
                 subtable = getattr(subtable, "ExtSubTable", subtable)
                 ligatures = getattr(subtable, "ligatures", {})
@@ -783,7 +741,7 @@ def compile_timeline(media, chapters, chinese, *, opening):
                     timeline.write(chapter, line, duration=1)
                 elif mode == 3 and react:
                     mask = args[3] if len(args) > 3 else 0
-                    for frame, key in enumerate(media.masked_background_change(last_background, args[0], frames, mask), 1):
+                    for frame, key in enumerate(media.masked_background_change(last_background, index, frames, mask), 1):
                         timeline.background = key
                         timeline.write(chapter, line, duration=1, suffix=f"_fade{frame}")
                     timeline.background = background
@@ -953,7 +911,13 @@ def write_battle(path, battle, routes, encounters, game_over, credits):
     ]
     if routes:
         rows.insert(0, ("# Re-ACT story profile",))
-        rows.append(("save-namespace", REACT_SAVE_NAMESPACE))
+        rows.extend((
+            ("screen", "interrupted", "00000000"),
+            ("window", "interrupted", "lower", "replace", "default"),
+            ("visibility", "interrupted", "lower", "window", "show"),
+            ("visibility", "interrupted", "lower", "portrait", "hide"),
+            ("save-namespace", REACT_SAVE_NAMESPACE),
+        ))
     else:
         rows.extend((
             ("page", "chapter02", "-", "", "胜利，进入分支 02。", "", "", "", ""),
@@ -965,6 +929,7 @@ def write_battle(path, battle, routes, encounters, game_over, credits):
         rows.extend((
             ("battle", battle_id, win, loss, retry_id, *preset),
             ("page", retry_id, battle_id, "", "对局中断。确认后可重试。", "", "", "", ""),
+            ("screen", retry_id, "00000000"),
             ("window", retry_id, "lower", "replace", "default"),
             ("visibility", retry_id, "lower", "window", "show"),
             ("visibility", retry_id, "lower", "portrait", "hide"),

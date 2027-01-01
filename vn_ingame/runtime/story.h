@@ -1,27 +1,29 @@
 #pragma once
+// Visual novel story graph loader, dialogue presentation state, and save/history session.
 
+#include <io.h>
+#include <share.h>
 #include <algorithm>
 #include <array>
 #include <charconv>
+#include <cstdint>
 #include <cstdio>
-#include <io.h>
-#include <memory>
-#include <share.h>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
-#include <sstream>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
-#include <cstdint>
 #include "battle.h"
 #include "player_common.h"
 #include "../third_party/json.hpp"
 
 namespace vn_ingame {
+
+// --- Constants & Data Types ---
 
 constexpr unsigned SaveSlots = 20;
 enum class Checkpoint { Battle, Choice };
@@ -40,6 +42,23 @@ inline bool validKey(const std::string& key) {
 
 inline std::wstring decode(const std::string& raw) {
     return player_common::utf8ToWide(raw);
+}
+
+template<class T>
+inline bool parseExactInt(std::string_view field, T& out, int base = 10) {
+    const char* end = field.data() + field.size();
+    const auto result = std::from_chars(field.data(), end, out, base);
+    return result.ec == std::errc{} && result.ptr == end;
+}
+
+inline void fnvMixByte(unsigned long long& hash, unsigned char byte) {
+    hash = (hash ^ byte) * 1099511628211ULL;
+}
+
+inline void stripLineEndingAndBom(std::string& line, bool& first) {
+    if (first && line.compare(0, 3, "\xEF\xBB\xBF") == 0) line.erase(0, 3);
+    first = false;
+    if (!line.empty() && line.back() == '\r') line.pop_back();
 }
 
 struct Choice { std::string next; std::wstring label; };
@@ -92,6 +111,8 @@ struct Page {
     bool gameOver = false;
 };
 
+// --- Screen Shake & Speech Quote Analysis ---
+
 constexpr unsigned MaxSceneFrames = 3600;
 struct ShakeOffset { int x = 0, y = 0; };
 
@@ -127,7 +148,7 @@ struct Story {
     std::unordered_map<std::string, std::wstring> chapterTitles;
     std::vector<EndingTitle> endingTitles;
     std::string start;
-    std::unordered_map<std::string, std::wstring> ui, speakers, creditsText;
+    std::unordered_map<std::string, std::wstring> ui;
     bool stackedLayout = false;
     bool reactLayout = false;
     unsigned long long revision = 14695981039346656037ULL;
@@ -205,6 +226,8 @@ inline void markEnglishQuotes(Story& story) {
     }
 }
 
+// --- Story Loading & Prologue Attachment ---
+
 // Only a missing asset may fall back to a different path.
 inline bool probeStoryAsset(const std::filesystem::path& path, bool& probeError) {
     std::error_code ec;
@@ -223,11 +246,6 @@ inline std::filesystem::path audioAssetPath(const std::filesystem::path& folder,
     probeStoryAsset(path, probeError);
     if (probeError) return {};
     return path;
-}
-
-inline std::filesystem::path musicPath(const std::filesystem::path& folder, const std::string& cue,
-                                      bool& probeError) {
-    return audioAssetPath(folder, L"bgm", cue, probeError);
 }
 
 inline Story loadStory(const std::filesystem::path& folder, const std::filesystem::path& locale,
@@ -262,7 +280,7 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
         return cachedAudio(sounds, L"sounds", cue);
     };
     if (!localized && locale != folder) return {};
-    if (localized && code != "jpn" && code != "eng" && code != "zh" && code != "kor" && code != "rus") return {};
+    if (localized && !player_common::isSupportedLocale(code)) return {};
     Story story;
     if (localized && !prologue) {
         std::ifstream labels(locale / L"ui.json", std::ios::binary);
@@ -270,19 +288,21 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
         try {
             const auto data = nlohmann::json::parse(labels);
             if (data.at("meta").at("language") != code) return {};
-            const auto readLabels = [&](const char* key, auto& entries) {
+            const auto readLabels = [&](const char* key,
+                                        std::unordered_map<std::string, std::wstring>* entries = nullptr) {
                 const auto& section = data.at(key);
                 if (!section.is_object() || section.empty()) return false;
+                if (entries) entries->reserve(section.size());
                 for (auto it = section.begin(); it != section.end(); ++it) {
                     if (!it.value().is_string()) return false;
-                    auto value = decode(it.value().get<std::string>());
+                    auto value = decode(it.value().get_ref<const std::string&>());
                     if (value.empty()) return false;
-                    entries.emplace(it.key(), std::move(value));
+                    if (entries) entries->emplace(it.key(), std::move(value));
                 }
                 return true;
             };
-            if (!readLabels("ui", story.ui) || !readLabels("speakers", story.speakers) ||
-                !readLabels("credits", story.creditsText) || !story.ui.count("enter")) return {};
+            if (!readLabels("ui", &story.ui) || !readLabels("speakers") ||
+                !readLabels("credits") || !story.ui.count("enter")) return {};
         } catch (const nlohmann::json::exception&) { return {}; }
     }
     std::string line;
@@ -300,6 +320,7 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
             if (localized && data.at("language") != code) return {};
             data.at("instructions").get_to(instructions);
         } catch (const nlohmann::json::exception&) { return {}; }
+        story.pages.reserve(instructions.size() / 3);
     }
     std::ifstream file;
     if (!localized && !document.is_open()) file.open(folder / L"story.tsv", std::ios::binary);
@@ -310,15 +331,13 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
         if (document.is_open()) {
             fields = std::move(instructions[instruction++]);
             for (const auto& field : fields) {
-                for (unsigned char byte : field) story.revision = (story.revision ^ byte) * 1099511628211ULL;
-                story.revision = (story.revision ^ 0xff) * 1099511628211ULL;
+                for (unsigned char byte : field) fnvMixByte(story.revision, byte);
+                fnvMixByte(story.revision, 0xff);
             }
         } else {
-            for (unsigned char byte : line) story.revision = (story.revision ^ byte) * 1099511628211ULL;
-            story.revision = (story.revision ^ '\n') * 1099511628211ULL;
-            if (first && line.compare(0, 3, "\xEF\xBB\xBF") == 0) line.erase(0, 3);
-            first = false;
-            if (!line.empty() && line.back() == '\r') line.pop_back();
+            for (unsigned char byte : line) fnvMixByte(story.revision, byte);
+            fnvMixByte(story.revision, '\n');
+            stripLineEndingAndBom(line, first);
             if (line.empty() || line.front() == '#') continue;
             size_t offset = 0;
             for (size_t tab = line.find('\t'); tab != std::string::npos; tab = line.find('\t', offset)) {
@@ -341,10 +360,7 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
             Credits roll{};
             unsigned* timing[] = {&roll.frames, &roll.speedHundredths};
             for (size_t index = 0; index < std::size(timing); ++index) {
-                const auto& field = fields[index + 2];
-                const auto end = field.data() + field.size();
-                const auto value = std::from_chars(field.data(), end, *timing[index]);
-                if (value.ec != std::errc{} || value.ptr != end) return {};
+                if (!parseExactInt(fields[index + 2], *timing[index])) return {};
             }
             if (roll.frames <= 60 || roll.frames > 36000 || !roll.speedHundredths || roll.speedHundredths > 1000)
                 return {};
@@ -359,10 +375,7 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
             Credits credits{};
             unsigned* timing[] = {&credits.frames, &credits.speedHundredths, &credits.endAt};
             for (size_t index = 0; index < std::size(timing); ++index) {
-                const auto& field = fields[index + 2];
-                const auto end = field.data() + field.size();
-                const auto value = std::from_chars(field.data(), end, *timing[index]);
-                if (value.ec != std::errc{} || value.ptr != end || !*timing[index]) return {};
+                if (!parseExactInt(fields[index + 2], *timing[index]) || !*timing[index]) return {};
             }
             if (credits.frames <= 60 || credits.frames > 36000 || credits.endAt >= credits.frames ||
                 credits.speedHundredths > 1000) return {};
@@ -379,10 +392,7 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
             CreditsArt art{};
             unsigned* values[] = {&art.actor, &art.appear, &art.y};
             for (size_t index = 0; index < std::size(values); ++index) {
-                const auto& field = fields[index + 2];
-                const auto end = field.data() + field.size();
-                const auto value = std::from_chars(field.data(), end, *values[index]);
-                if (value.ec != std::errc{} || value.ptr != end) return {};
+                if (!parseExactInt(fields[index + 2], *values[index])) return {};
             }
             if (art.actor > 254 || art.appear >= credits.frames || art.y > 96 ||
                 std::any_of(credits.actors.begin(), credits.actors.end(), [&](const auto& variant) { return variant.actor == art.actor; }))
@@ -405,30 +415,21 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
             story.endingTitles.push_back({fields[1], std::move(title), std::move(subtitle)});
         } else if (fields[0] == "save-namespace" && fields.size() == 2 && !story.saveNamespace &&
                    (story.reactLayout || (localized && story.stackedLayout))) {
-            const auto& value = fields[1];
-            const auto end = value.data() + value.size();
-            const auto read = std::from_chars(value.data(), end, story.saveNamespace);
-            if (read.ec != std::errc{} || read.ptr != end || !story.saveNamespace) return {};
+            if (!parseExactInt(fields[1], story.saveNamespace) || !story.saveNamespace) return {};
         } else if (fields[0] == "layout" && fields.size() == 2 && !story.stackedLayout &&
                    (fields[1] == "stacked" || fields[1] == "react")) {
             story.stackedLayout = true;
             story.reactLayout = fields[1] == "react";
         } else if (fields[0] == "fade" && (fields.size() == 3 || fields.size() == 4)) {
             unsigned frames = 0;
-            const auto& field = fields[2];
-            const auto end = field.data() + field.size();
-            const auto value = std::from_chars(field.data(), end, frames);
-            if (value.ec != std::errc{} || value.ptr != end || !frames || frames > 3600) return {};
+            if (!parseExactInt(fields[2], frames) || !frames || frames > 3600) return {};
             const auto mode = fields.size() == 4 ? fields[3] : "0";
             if (mode.size() != 1 || mode.front() < '0' || mode.front() > '2') return {};
             fades.push_back({fields[1], frames, static_cast<unsigned>(mode.front() - '0')});
         } else if (fields[0] == "scene" && fields.size() == 6) {
             Page page;
             page.next = fields[2];
-            const auto& frames = fields[3];
-            const char* end = frames.data() + frames.size();
-            const auto read = std::from_chars(frames.data(), end, page.sceneFrames);
-            if (read.ec != std::errc{} || read.ptr != end || !page.sceneFrames ||
+            if (!parseExactInt(fields[3], page.sceneFrames) || !page.sceneFrames ||
                 page.sceneFrames > MaxSceneFrames || !validKey(page.next)) return {};
             if (!fields[4].empty()) {
                 if (!validKey(fields[4])) return {};
@@ -476,10 +477,7 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
                 unsigned* const parameters[] = {&preset.player, &preset.opponent, &preset.stage, &preset.music,
                     &preset.roundsToWin, &preset.permanentMax[0], &preset.permanentMax[1]};
                 for (size_t index = 5; index < fields.size(); ++index) {
-                    const auto& field = fields[index];
-                    const auto end = field.data() + field.size();
-                    const auto value = std::from_chars(field.data(), end, *parameters[index - 5]);
-                    if (value.ec != std::errc{} || value.ptr != end) return {};
+                    if (!parseExactInt(fields[index], *parameters[index - 5])) return {};
                 }
                 if (preset.player > 255 || preset.opponent > 255 || !preset.stage ||
                     preset.stage > 99 || preset.music > 127 || preset.roundsToWin > 9 ||
@@ -548,9 +546,7 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
         const auto& value = fields.back();
         if (fields[0] == "actor") {
             unsigned actor = 0;
-            const auto end = value.data() + value.size();
-            const auto read = std::from_chars(value.data(), end, actor);
-            if (read.ec != std::errc{} || read.ptr != end || actor >= 255 || page.playerActor ||
+            if (!parseExactInt(value, actor) || actor >= 255 || page.playerActor ||
                 !page.battleResults.empty()) return {};
             page.playerActor = actor;
             continue;
@@ -561,9 +557,7 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
             page.shakeMode = static_cast<unsigned>(value[0] - '0');
         } else if (fields[0] == "screen") {
             std::uint32_t color = 0;
-            const auto end = value.data() + value.size();
-            const auto read = std::from_chars(value.data(), end, color, 16);
-            if (value.size() != 8 || read.ec != std::errc{} || read.ptr != end || page.screenTint) return {};
+            if (value.size() != 8 || !parseExactInt(value, color, 16) || page.screenTint) return {};
             page.screenTint = color;
         } else if (fields[0] == "musicfade") {
             if (value != "stop" || page.stopMusicWithFade || !page.sceneFrames ||
@@ -590,7 +584,8 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
             *target = folder / directory / (value + ".png");
         }
     }
-    for (auto& [id, page] : story.pages) {
+    for (auto& entry : story.pages) {
+        auto& page = entry.second;
         if (page.window == Window::Main && !page.sceneFrames) {
             if (page.clearWindows || page.clearText) return {};
             for (size_t index = 0; index < page.windowVisible.size(); ++index)
@@ -620,9 +615,7 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
     std::unordered_set<std::string> assigned;
     bool firstCue = true;
     while (std::getline(cues, line)) {
-        if (firstCue && line.compare(0, 3, "\xEF\xBB\xBF") == 0) line.erase(0, 3);
-        firstCue = false;
-        if (!line.empty() && line.back() == '\r') line.pop_back();
+        stripLineEndingAndBom(line, firstCue);
         if (line.empty() || line.front() == '#') continue;
         const auto tab = line.find('\t');
         if (tab == std::string::npos) return {};
@@ -637,22 +630,25 @@ inline Story loadStory(const std::filesystem::path& folder, const std::filesyste
     // Text corrections are independent of the saved route and its revision.
     std::ifstream corrections(locale / L"text.json", std::ios::binary);
     if (localized && !prologue && (!corrections || !story.saveNamespace)) return {};
-    std::unordered_map<std::string, std::string> replacements;
+    nlohmann::json replacements;
     if (corrections) {
-        try { nlohmann::json::parse(corrections).get_to(replacements); }
+        try { replacements = nlohmann::json::parse(corrections); }
         catch (const nlohmann::json::exception&) { return {}; }
+        if (!replacements.is_object()) return {};
     }
     if (localized && !prologue && replacements.empty()) return {};
-    for (const auto& [id, replacement] : replacements) {
-        auto page = story.pages.find(id);
-        auto text = decode(replacement);
+    for (auto it = replacements.begin(); it != replacements.end(); ++it) {
+        if (!it.value().is_string()) return {};
+        auto page = story.pages.find(it.key());
+        auto text = decode(it.value().get_ref<const std::string&>());
         if (page == story.pages.end() || page->second.text.empty() || !page->second.battleResults.empty() ||
             text.empty()) return {};
         std::replace(text.begin(), text.end(), L'\u2028', L'\n');
         page->second.text = std::move(text);
     }
     if (corrections.bad()) return {};
-    if (code == "eng" || code == "rus" || code == "kor") markEnglishQuotes(story);
+    if (player_common::isWesternLocale(code) || code == "kor")
+        markEnglishQuotes(story);
     return story;
 }
 
@@ -670,7 +666,8 @@ inline bool hasStoryAssets(const Story& story, std::unordered_set<std::filesyste
         seen.erase(it);
         return false;
     };
-    for (const auto& [id, page] : story.pages) {
+    for (const auto& entry : story.pages) {
+        const auto& page = entry.second;
         for (const auto* asset : {&page.portrait, &page.background, &page.music, &page.voice,
              &page.panelPortraits[0], &page.panelPortraits[1], &page.panelPortraits[2], &page.layer, &page.sound}) {
             if (!asset->empty() && asset->stem() != L"-" && !exists(*asset)) return false;
@@ -694,9 +691,14 @@ inline bool attachPrologue(Story& story, const std::filesystem::path& folder,
                            const std::string& battleId, const std::filesystem::path& locale,
                            const std::string& code) {
     const auto prologueFolder = folder / L"prologue";
-    std::error_code error;
-    if (code.empty() && !std::filesystem::exists(prologueFolder / L"story.json", error) &&
-        !std::filesystem::exists(prologueFolder / L"story.tsv", error)) return !error;
+    if (code.empty()) {
+        std::error_code jsonError, tsvError;
+        const bool hasJson = std::filesystem::exists(prologueFolder / L"story.json", jsonError);
+        if (jsonError) return false;
+        const bool hasTsv = !hasJson && std::filesystem::exists(prologueFolder / L"story.tsv", tsvError);
+        if (tsvError) return false;
+        if (!hasJson && !hasTsv) return true;
+    }
     const auto battle = story.pages.find(battleId);
     if (battle == story.pages.end() || !battle->second.battlePreset) return false;
     auto prologue = loadStory(prologueFolder, locale / L"prologue", code, true);
@@ -723,15 +725,17 @@ inline bool attachPrologue(Story& story, const std::filesystem::path& folder,
     story.stackedLayout = story.stackedLayout || prologue.stackedLayout;
     story.reactLayout = story.reactLayout || prologue.reactLayout;
     for (unsigned shift = 0; shift < 64; shift += 8) {
-        story.revision = (story.revision ^ ((prologue.revision >> shift) & 0xff)) * 1099511628211ULL;
+        fnvMixByte(story.revision, static_cast<unsigned char>((prologue.revision >> shift) & 0xff));
     }
-    for (unsigned char byte : battleId) story.revision = (story.revision ^ byte) * 1099511628211ULL;
+    for (unsigned char byte : battleId) fnvMixByte(story.revision, byte);
     return true;
 }
 
 inline bool attachPrologue(Story& story, const std::filesystem::path& folder, const std::string& battleId) {
     return attachPrologue(story, folder, battleId, folder, {});
 }
+
+// --- Dialogue Presentation State ---
 
 struct DialoguePanel {
     std::wstring speaker, text;
@@ -750,7 +754,13 @@ struct Presentation {
 
     void apply(const Page& page) {
         if (page.window == Window::Main && !page.sceneFrames) {
-            if (layered && !page.battleResults.empty()) return;
+            if (layered && !page.battleResults.empty()) {
+                // Clear any pre-battle full-screen flash/tint (e.g. Tatari fight whiteout)
+                // so an interrupted/draw retry prompt stays visible; win/loss branches set
+                // their own explicit screen instructions.
+                screenTint = 0;
+                return;
+            }
             *this = {};
             background = page.background;
             music = page.music;
@@ -789,6 +799,8 @@ private:
         if (!next.empty()) current = next.stem() == L"-" ? std::filesystem::path{} : next;
     }
 };
+
+// --- Story Session & Save Persistence ---
 
 class Session {
 public:
@@ -910,14 +922,15 @@ public:
     }
     bool battleResult(BattleResult result) {
         const auto& current = page();
-        if (current.battleResults.empty()) return false;
+        const auto index = static_cast<size_t>(result);
+        if (index >= current.battleResults.size()) return false;
         if (result == BattleResult::Win && current.battleUnlock) {
             const auto& unlock = *current.battleUnlock;
             if (std::all_of(unlock.endings.begin(), unlock.endings.end(),
                             [this](const std::string& ending) { return endings_.count(ending) != 0; }))
                 return move(unlock.victory);
         }
-        return move(current.battleResults[static_cast<size_t>(result)]);
+        return move(current.battleResults[index]);
     }
     bool save(unsigned slot, const std::vector<char>& thumbnail = {}) const {
         return slot >= 1 && slot <= SaveSlots && saveAt(slotPath(slot), thumbnail);
@@ -1170,4 +1183,5 @@ private:
     std::unordered_set<std::string> endings_;
     mutable PendingHistory pendingRead_, pendingEndings_;
 };
-}
+
+} // namespace vn_ingame

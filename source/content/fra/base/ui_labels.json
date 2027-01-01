@@ -1,0 +1,544 @@
+{
+  "labels": {
+    "0x03620A": "Par défaut",
+    "0x0362B0": "Retour",
+    "0x03749A": "Par défaut",
+    "0x037540": "Retour",
+    "0x04CC62": "Créer un salon",
+    "0x04CD29": "Nom du salon",
+    "0x04CDF0": "Capacité",
+    "0x04D029": "Places réservées",
+    "0x04D2A5": "Manches à gagner",
+    "0x04D458": "Vitesse du chrono",
+    "0x04D64E": "Rotation",
+    "0x04D801": "Niveau de jeu",
+    "0x04D9F7": "Latence",
+    "0x04EA4C": "Rechercher",
+    "0x04EB09": "Manches à gagner",
+    "0x04ECE9": "Vitesse du chrono",
+    "0x04EF09": "Niveau de jeu",
+    "0x04F0E9": "Filtre de latence",
+    "0x055A2C": "Trouver un adversaire",
+    "0x055AE9": "Région",
+    "0x055C49": "Points de rang",
+    "0x055DE9": "Qualité de connexion",
+    "0x056009": "Matchs terminés (%)",
+    "0x056169": "S'entraîner en attendant",
+    "0x0838A1": "VERSUS",
+    "0x084215": "ARCADE",
+    "0x0842BB": "ENTRAÎNEMENT",
+    "0x084318": "OPTIONS",
+    "0x084375": "CLASSEMENT",
+    "0x0843D2": "JEU EN LIGNE",
+    "0x08448C": "RETOUR AU TITRE",
+    "0x0844E9": "QUITTER LE JEU",
+    "0x08459B": "J1 VS J2",
+    "0x0845FF": "J1 VS CPU",
+    "0x084663": "CPU VS CPU",
+    "0x0846C7": "Replays",
+    "0x08478F": "Retour",
+    "0x084F3C": "Menu principal",
+    "0x086D4E": "Difficulté",
+    "0x086DB8": "Très facile",
+    "0x086DF5": "Facile",
+    "0x086E32": "Normal",
+    "0x086E6F": "Difficile",
+    "0x086EAC": "Très difficile",
+    "0x086F08": "Niveau de dégâts",
+    "0x086F72": "Minimal",
+    "0x086FAF": "Faible",
+    "0x087029": "Élevé",
+    "0x087066": "Maximal",
+    "0x0870B9": "Manches à gagner (Arcade)",
+    "0x0871F0": "Manches à gagner (VS)",
+    "0x087327": "Vitesse du chrono",
+    "0x087391": "Infini",
+    "0x08753C": "Musique",
+    "0x0875A6": "Muet",
+    "0x0876FD": "Effets et voix",
+    "0x087767": "Muet",
+    "0x087AC9": "Décors animés",
+    "0x087D21": "Filtre des personnages",
+    "0x087F40": "Sauvegarde des replays",
+    "0x087FAA": "Manuelle",
+    "0x087FE7": "Auto",
+    "0x08803A": "Afficher les images/s",
+    "0x088134": "Images par seconde",
+    "0x088292": "Filtre d'image",
+    "0x08838C": "LANGUE",
+    "0x0883F6": "JAPANESE",
+    "0x088433": "ENGLISH",
+    "0x088486": "Clavier",
+    "0x0884E3": "Manette",
+    "0x0885A4": "Résolution",
+    "0x088715": "Mode d'affichage",
+    "0x0887BC": "FENÊTRÉ",
+    "0x08880F": "Synchronisation verticale",
+    "0x088909": "Appliquer",
+    "0x0889CA": "Par défaut",
+    "0x088A27": "Retour",
+    "0x0A33B0": "Reprendre",
+    "0x0A3474": "Liste des coups",
+    "0x0A34D1": "Masquer le menu",
+    "0x0A352E": "Clavier",
+    "0x0A358B": "Manette",
+    "0x0A366F": "Revoir la manche",
+    "0x0A36FE": "Manche suivante",
+    "0x0A3765": "Manche précédente",
+    "0x0A3826": "Liste des replays",
+    "0x0A38D6": "Choix du personnage",
+    "0x0A39C6": "Menu principal",
+    "0x0D3FAB": "Temps de lecture",
+    "0x0D4097": "Mode de lecture",
+    "0x0D41BD": "Case de lecture",
+    "0x0D4305": "Par défaut",
+    "0x0D43B6": "Retour",
+    "0x0D48FB": "Action de l'adversaire",
+    "0x0D4BDA": "Défense de l'adversaire",
+    "0x0D4DAD": "Moment de la défense",
+    "0x0D4F2D": "Rétablissement aérien",
+    "0x0D5100": "Rétablissement au sol",
+    "0x0D532E": "Déchope",
+    "0x0D5596": "Réduction des dégâts",
+    "0x0D5716": "Par défaut",
+    "0x0D57C5": "Retour",
+    "0x0D63F5": "Réglages du combat",
+    "0x0D64B9": "Comportement",
+    "0x0D66A7": "Adversaire",
+    "0x0D6768": "Mannequin",
+    "0x0D67CB": "Case d'enregistrement",
+    "0x0D6930": "Enregistrer",
+    "0x0D6A83": "Affichage",
+    "0x0D6BD6": "Liste des coups",
+    "0x0D6D29": "Clavier",
+    "0x0D6DCF": "Manette",
+    "0x0D6F22": "Masquer le menu",
+    "0x0D7075": "Choix du personnage",
+    "0x0D7165": "Menu principal",
+    "0x0D7230": "Menu en ligne",
+    "0x0D72A1": "Retour au salon",
+    "0x0D73D7": "Recommencer",
+    "0x0D747D": "Reprendre",
+    "0x0D91DB": "Vie",
+    "0x0D9377": "Circuit magique",
+    "0x0D9531": "Jauge de garde",
+    "0x0D96CA": "Solidité de la garde",
+    "0x0D98BE": "Contre",
+    "0x0D9ACB": "Coup critique",
+    "0x0D9C11": "Par défaut",
+    "0x0D9CC0": "Retour",
+    "0x0DA21B": "Données d'attaque",
+    "0x0DA309": "Commandes saisies",
+    "0x0DA44F": "Par défaut",
+    "0x0DA4FE": "Retour",
+    "0x0DB869": "Revanche",
+    "0x0DB906": "Choix du personnage",
+    "0x0DB964": "Sauvegarder le replay",
+    "0x0DB9F3": "Menu principal",
+    "0x12982C": "OUI",
+    "0x129881": "NON",
+    "0x12994F": "Valider"
+  },
+  "settings_values": {
+    "OPTION": "OPTIONS",
+    "OFF": "NON",
+    "ON": "OUI",
+    "NORMAL": "Normal",
+    "SLOW": "Lent",
+    "FAST": "Rapide",
+    "FASTEST": "Très rapide",
+    "1/2": "1/2",
+    "FULL SCREEN": "PLEIN ÉCRAN",
+    "BORDERLESS": "SANS BORDURE",
+    "EDGE": "Contours",
+    "FULL": "Intégral",
+    "LINEAR": "Linéaire",
+    "- None -": "- Aucune -",
+    "UP": "Haut",
+    "DOWN": "Bas",
+    "LEFT": "Gauche",
+    "RIGHT": "Droite",
+    "Space": "Espace",
+    "Num Enter": "Entrée du pavé",
+    "Left Ctrl": "Ctrl gauche",
+    "Left Shift": "Maj gauche",
+    "Left Alt": "Alt gauche",
+    "Right Ctrl": "Ctrl droit",
+    "Right Shift": "Maj droite",
+    "Right Alt": "Alt droit",
+    "Num 0": "Pavé 0",
+    "Num 1": "Pavé 1",
+    "Num 2": "Pavé 2",
+    "Num 3": "Pavé 3",
+    "Num 4": "Pavé 4",
+    "Num 5": "Pavé 5",
+    "Num 6": "Pavé 6",
+    "Num 7": "Pavé 7",
+    "Num 8": "Pavé 8",
+    "Num 9": "Pavé 9",
+    "Num *": "Pavé *",
+    "Num -": "Pavé -",
+    "Num +": "Pavé +",
+    "Num .": "Pavé .",
+    "Num /": "Pavé /",
+    "Button11": "Bouton 11",
+    "Button12": "Bouton 12",
+    "Button13": "Bouton 13",
+    "Button14": "Bouton 14",
+    "Button15": "Bouton 15",
+    "Button16": "Bouton 16",
+    "POV_0": "Croix haut",
+    "POV_90": "Croix droite",
+    "POV_180": "Croix bas",
+    "POV_270": "Croix gauche",
+    "Axis_X(+)": "Axe X+",
+    "Axis_X(-)": "Axe X-",
+    "Axis_Y(+)": "Axe Y+",
+    "Axis_Y(-)": "Axe Y-",
+    "Axis_Z(+)": "Axe Z+",
+    "Axis_Z(-)": "Axe Z-",
+    "Axis_RX(+)": "Axe RX+",
+    "Axis_RX(-)": "Axe RX-",
+    "Axis_RY(+)": "Axe RY+",
+    "Axis_RY(-)": "Axe RY-",
+    "Axis_RZ(+)": "Axe RZ+",
+    "Axis_RZ(-)": "Axe RZ-",
+    "Slider(+)": "Curseur +",
+    "Slider(-)": "Curseur -",
+    "1P KEYBOARD SETTING": "Clavier J1",
+    "1P CONTROLLER SETTING": "Manette J1",
+    "2P KEYBOARD SETTING": "Clavier J2",
+    "2P CONTROLLER SETTING": "Manette J2",
+    "3P KEYBOARD SETTING": "Clavier J3",
+    "3P CONTROLLER SETTING": "Manette J3",
+    "4P KEYBOARD SETTING": "Clavier J4",
+    "4P CONTROLLER SETTING": "Manette J4"
+  },
+  "binding_actions": {
+    "UP": "Haut",
+    "DOWN": "Bas",
+    "LEFT": "Gauche",
+    "RIGHT": "Droite",
+    "A": "A Attaque faible",
+    "B": "B Attaque moyenne",
+    "C": "C Attaque forte",
+    "D": "D Shield",
+    "QA": "Action rapide",
+    "FN1": "Fonction 1",
+    "FN2": "Fonction 2",
+    "A+B": "A+B simultanés"
+  },
+  "training_values": {
+    "TRAINING MENU": "Entraînement",
+    "BATTLE SETTING MENU": "Réglages du combat",
+    "ENEMY SETTING MENU": "Adversaire",
+    "TRAINING DISPLAY MENU": "Affichage",
+    "DUMMY SETTING MENU": "Mannequin",
+    "Check": "Valider",
+    "OFF": "NON",
+    "ON": "OUI",
+    "NORMAL": "Normal",
+    "RANDOM": "Aléatoire",
+    "STAND": "Debout",
+    "JUMP": "Saut",
+    "CROUCH": "Accroupi",
+    "CPU": "CPU",
+    "MANUAL": "Manuel",
+    "DUMMY": "Mannequin",
+    "ALL GUARD": "Garde totale",
+    "STATUS GUARD": "Garde selon la posture",
+    "ALL SHIELD": "Shield total",
+    "STATUS SHIELD": "Shield selon la posture",
+    "DODGE": "Esquive",
+    "COMBO": "Après combo",
+    "NEUTRAL": "Sur place",
+    "BACK": "Arrière",
+    "FORWARD": "Avant",
+    "RANDOM1": "Direction au hasard",
+    "RANDOM2": "Sens et délai aléatoires",
+    "ALL-FAST FRAME": "Immédiate",
+    "ALL-LATE FRAME": "Tardive",
+    "ALL-RANDOM FRAME": "Délai aléatoire",
+    "RANDOM-FAST FRAME": "Parfois immédiate",
+    "RANDOM-LATE FRAME": "Parfois tardive",
+    "RANDOM-RANDOM FRAME": "Déchope et délai au hasard",
+    "ALL": "Toujours",
+    "FIRST HIT": "Premier coup",
+    "LOW COUNTER": "Contre faible",
+    "HIGH COUNTER": "Contre fort",
+    "RANDOM LOW": "Faible au hasard",
+    "RANDOM HIGH": "Fort au hasard",
+    "NO RECOVER": "Sans récupération",
+    "MAX": "MAX",
+    "Immediately MAX": "Quasi-MAX",
+    "UNLIMITED": "MAX permanent",
+    "RECOVER": "Dès que possible",
+    "WAIT": "Touche FN2",
+    "SELECT SLOT": "Case choisie",
+    "ACTION A": "Action A",
+    "ACTION B": "Action B",
+    "ACTION C": "Action C",
+    "ACTION D": "Action D",
+    "RECOVER A": "Riposte A",
+    "RECOVER B": "Riposte B",
+    "RECOVER C": "Riposte C",
+    "RECOVER D": "Riposte D",
+    "RECOVER  25%": "Vie à 25 %",
+    "RECOVER  50%": "Vie à 50 %",
+    "RECOVER  75%": "Vie à 75 %",
+    "RECOVER 100%": "Vie à 100 %",
+    "(NO DATA)": "(Vide)",
+    "SLOT 01 ": "Case 01 ",
+    "SLOT 02 ": "Case 02 ",
+    "SLOT 03 ": "Case 03 ",
+    "SLOT 04 ": "Case 04 ",
+    "SLOT 05 ": "Case 05 ",
+    "SLOT 06 ": "Case 06 ",
+    "SLOT 07 ": "Case 07 ",
+    "SLOT 08 ": "Case 08 ",
+    "SLOT 09 ": "Case 09 ",
+    "SLOT 10 ": "Case 10 "
+  },
+  "text_sites": [
+    {
+      "operand": "0x005A45",
+      "fra": "%s\n\nContinuer ?"
+    },
+    {
+      "operand": "0x005A69",
+      "fra": "Erreur"
+    },
+    {
+      "operand": "0x05EF36",
+      "fra": "Recherche"
+    },
+    {
+      "operand": "0x05EF42",
+      "fra": "Recherche."
+    },
+    {
+      "operand": "0x05EF54",
+      "fra": "Recherche.."
+    },
+    {
+      "operand": "0x05EF66",
+      "fra": "Recherche..."
+    },
+    {
+      "operand": "0x07E9DD",
+      "fra": "Test de connexion avec l'adversaire. Patientez"
+    },
+    {
+      "operand": "0x07E9E9",
+      "fra": "Test de connexion avec l'adversaire. Patientez."
+    },
+    {
+      "operand": "0x07E9F8",
+      "fra": "Test de connexion avec l'adversaire. Patientez.."
+    },
+    {
+      "operand": "0x07EA0A",
+      "fra": "Test de connexion avec l'adversaire. Patientez..."
+    },
+    {
+      "operand": "0x085084",
+      "fra": "Quitter le jeu ?"
+    },
+    {
+      "operand": "0x0850A7",
+      "fra": "Revenir à l'écran titre ?"
+    },
+    {
+      "operand": "0x089B30",
+      "fra": "Relancer le jeu pour appliquer le réglage de synchronisation verticale ?"
+    },
+    {
+      "operand": "0x091499",
+      "fra": "Quitter le jeu ?"
+    },
+    {
+      "operand": "0x096962",
+      "fra": " [Dossier introuvable]"
+    },
+    {
+      "operand": "0x096970",
+      "fra": " [Replay introuvable]"
+    },
+    {
+      "operand": "0x096AFF",
+      "fra": "Sion"
+    },
+    {
+      "operand": "0x096B64",
+      "fra": "Arcueid"
+    },
+    {
+      "operand": "0x096BC6",
+      "fra": "Ciel"
+    },
+    {
+      "operand": "0x096C28",
+      "fra": "Tohno Akiha"
+    },
+    {
+      "operand": "0x096C8A",
+      "fra": "Hisui"
+    },
+    {
+      "operand": "0x096CEC",
+      "fra": "Kohaku"
+    },
+    {
+      "operand": "0x096D4E",
+      "fra": "Hisui et Kohaku"
+    },
+    {
+      "operand": "0x096DB0",
+      "fra": "Tohno Shiki"
+    },
+    {
+      "operand": "0x096E12",
+      "fra": "Arima Miyako"
+    },
+    {
+      "operand": "0x096E74",
+      "fra": "Nuit de Valachie"
+    },
+    {
+      "operand": "0x096ED6",
+      "fra": "Nrvnqsr Chaos"
+    },
+    {
+      "operand": "0x096F38",
+      "fra": "Sion vampire"
+    },
+    {
+      "operand": "0x096F9A",
+      "fra": "Arcueid rouge"
+    },
+    {
+      "operand": "0x096FFC",
+      "fra": "Akiha vermillon"
+    },
+    {
+      "operand": "0x09705E",
+      "fra": "Mech-Hisui"
+    },
+    {
+      "operand": "0x0970C0",
+      "fra": "Nanaya Shiki"
+    },
+    {
+      "operand": "0x097116",
+      "fra": "Yumizuka Satsuki"
+    },
+    {
+      "operand": "0x09713E",
+      "fra": "Len"
+    },
+    {
+      "operand": "0x097166",
+      "fra": "Ciel en armes"
+    },
+    {
+      "operand": "0x09718E",
+      "fra": "Neco-Arc"
+    },
+    {
+      "operand": "0x0971B6",
+      "fra": "Aozaki Aoko"
+    },
+    {
+      "operand": "0x0971DE",
+      "fra": "Len blanche"
+    },
+    {
+      "operand": "0x097206",
+      "fra": "Neco-Arc Chaos"
+    },
+    {
+      "operand": "0x09722E",
+      "fra": "Kishima Kouma"
+    },
+    {
+      "operand": "0x097256",
+      "fra": "Tohno Akiha (uniforme)"
+    },
+    {
+      "operand": "0x09727E",
+      "fra": "Riesbyfe"
+    },
+    {
+      "operand": "0x0972A6",
+      "fra": "Roa"
+    },
+    {
+      "operand": "0x0972CE",
+      "fra": "Neco et Mech-Hisui"
+    },
+    {
+      "operand": "0x0972F6",
+      "fra": "Kohaku et Mech-Hisui"
+    },
+    {
+      "operand": "0x09731E",
+      "fra": "Ryougi Shiki"
+    },
+    {
+      "operand": "0x097343",
+      "fra": "Archétype : Terre"
+    },
+    {
+      "operand": "0x097365",
+      "fra": "Personnage inconnu"
+    },
+    {
+      "operand": "0x097865",
+      "fra": "Personnage inconnu"
+    },
+    {
+      "operand": "0x097E13",
+      "fra": "Version du replay incompatible"
+    },
+    {
+      "operand": "0x097E3E",
+      "fra": "Dossier parent introuvable. Fermez d'abord le menu des fichiers."
+    },
+    {
+      "operand": "0x097E45",
+      "fra": "Dossier introuvable"
+    },
+    {
+      "operand": "0x097E52",
+      "fra": "Fichier absent ou non reconnu"
+    },
+    {
+      "operand": "0x098862",
+      "fra": "Remonter au dossier parent"
+    },
+    {
+      "operand": "0x09DE23",
+      "fra": "Fichier de replay trop volumineux"
+    },
+    {
+      "operand": "0x0F0A7D",
+      "fra": " Menu de démarrage"
+    },
+    {
+      "operand": "0x107786",
+      "fra": "Impossible de décompresser les données du décor. Elles sont peut-être obsolètes."
+    },
+    {
+      "operand": "0x10EAE6",
+      "fra": "Impossible de créer un objet Direct3D."
+    },
+    {
+      "operand": "0x10EC57",
+      "fra": "Impossible de lire les informations de la carte graphique."
+    },
+    {
+      "operand": "0x10ED1E",
+      "fra": "Direct3D n'est pas disponible sur ce système."
+    }
+  ]
+}

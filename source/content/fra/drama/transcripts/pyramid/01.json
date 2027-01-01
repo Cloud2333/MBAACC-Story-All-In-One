@@ -1,0 +1,366 @@
+{
+  "id": "pyramid/01",
+  "locale": "fra",
+  "cues": [
+    {
+      "start_ms": 675,
+      "end_ms": 6905,
+      "speaker": "sion",
+      "fra": "Je serai directe. À mon avis, notre mode de vie pose problème dans une société civilisée."
+    },
+    {
+      "start_ms": 6985,
+      "end_ms": 7285,
+      "speaker": "satsuki",
+      "fra": "Hm ?"
+    },
+    {
+      "start_ms": 7180,
+      "end_ms": 8650,
+      "speaker": "ries",
+      "fra": "Hum ?"
+    },
+    {
+      "start_ms": 8730,
+      "end_ms": 15865,
+      "speaker": "sion",
+      "fra": "(Ce soir-là, à ces mots, mes deux colocataires m'ont regardée fixement, l'air stupéfait.)"
+    },
+    {
+      "start_ms": 17450,
+      "end_ms": 20120,
+      "speaker": "sion",
+      "fra": "En bref, se vêtir, se nourrir, se loger."
+    },
+    {
+      "start_ms": 20515,
+      "end_ms": 25625,
+      "speaker": "sion",
+      "fra": "Pour la nourriture et les vêtements, nous verrons plus tard. Parlons du logement."
+    },
+    {
+      "start_ms": 26275,
+      "end_ms": 32870,
+      "speaker": "sion",
+      "fra": "J'aimerais votre avis à toutes deux. Quel logis nous permettrait de vivre à l'aise dans la ruelle ?"
+    },
+    {
+      "start_ms": 32950,
+      "end_ms": 35640,
+      "speaker": "satsuki",
+      "fra": "Qu'est-ce qui te prend, Sion ?"
+    },
+    {
+      "start_ms": 35720,
+      "end_ms": 42125,
+      "speaker": "satsuki",
+      "fra": "Bon, le toit fuit, c'est poussiéreux, l'été c'est un sauna et l'hiver un congélo, mais..."
+    },
+    {
+      "start_ms": 42205,
+      "end_ms": 48055,
+      "speaker": "ries",
+      "fra": "Améliorer notre logis, je veux bien. Seulement, avec quel argent ?"
+    },
+    {
+      "start_ms": 48135,
+      "end_ms": 56505,
+      "speaker": "sion",
+      "fra": "Rassurez-vous. Mon robot fait tout, de la synthèse des matériaux à la construction."
+    },
+    {
+      "start_ms": 56880,
+      "end_ms": 60440,
+      "speaker": "sion",
+      "fra": "Dès que j'aurai saisi vos souhaits, il se mettra à l'œuvre."
+    },
+    {
+      "start_ms": 60520,
+      "end_ms": 64005,
+      "speaker": "satsuki",
+      "fra": "C'est vrai ? Ça ne coûtera rien du tout ?"
+    },
+    {
+      "start_ms": 64085,
+      "end_ms": 65030,
+      "speaker": "sion",
+      "fra": "Exact."
+    },
+    {
+      "start_ms": 65110,
+      "end_ms": 70185,
+      "speaker": "sion",
+      "fra": "L'espace est limité, bien sûr. Impossible d'agrandir les lieux à l'infini."
+    },
+    {
+      "start_ms": 70265,
+      "end_ms": 71325,
+      "speaker": "ries",
+      "fra": "Voyons..."
+    },
+    {
+      "start_ms": 71405,
+      "end_ms": 75205,
+      "speaker": "ries",
+      "fra": "Dans ce cas, j'aimerais une salle de concert."
+    },
+    {
+      "start_ms": 75285,
+      "end_ms": 79730,
+      "speaker": "ries",
+      "fra": "Le chaud, le froid, j'ai l'habitude. Mais ici, quel vacarme !"
+    },
+    {
+      "start_ms": 79730,
+      "end_ms": 83000,
+      "speaker": "sion",
+      "fra": "Vous y allez fort, d'entrée de jeu."
+    },
+    {
+      "start_ms": 83675,
+      "end_ms": 87030,
+      "speaker": "sion",
+      "fra": "Je vous demandais de décrire votre logement idéal,"
+    },
+    {
+      "start_ms": 87110,
+      "end_ms": 90090,
+      "speaker": "sion",
+      "fra": "pas de me faire part de tous vos désirs."
+    },
+    {
+      "start_ms": 90170,
+      "end_ms": 94220,
+      "speaker": "ries",
+      "fra": "P-pas la peine de me fusiller du regard !"
+    },
+    {
+      "start_ms": 94300,
+      "end_ms": 96365,
+      "speaker": "ries",
+      "fra": "Une petite me suffirait."
+    },
+    {
+      "start_ms": 96445,
+      "end_ms": 100630,
+      "speaker": "ries",
+      "fra": "Même à l'Église, j'avais ma propre salle de répétition !"
+    },
+    {
+      "start_ms": 102270,
+      "end_ms": 104655,
+      "speaker": "sion",
+      "fra": "Difficile de vous donner tort."
+    },
+    {
+      "start_ms": 105420,
+      "end_ms": 106535,
+      "speaker": "sion",
+      "fra": "Très bien."
+    },
+    {
+      "start_ms": 106615,
+      "end_ms": 109050,
+      "speaker": "sion",
+      "fra": "Je songerai à un espace pour la musique."
+    },
+    {
+      "start_ms": 109380,
+      "end_ms": 110260,
+      "speaker": "sion",
+      "fra": "Satsuki ?"
+    },
+    {
+      "start_ms": 110340,
+      "end_ms": 114295,
+      "speaker": "satsuki",
+      "fra": "Moi... enfin, si c'est possible..."
+    },
+    {
+      "start_ms": 114475,
+      "end_ms": 118590,
+      "speaker": "satsuki",
+      "fra": "J'aimerais bien retrouver la chambre que j'avais avant de venir ici."
+    },
+    {
+      "start_ms": 118670,
+      "end_ms": 120010,
+      "speaker": "sion",
+      "fra": "Entendu."
+    },
+    {
+      "start_ms": 120090,
+      "end_ms": 123585,
+      "speaker": "sion",
+      "fra": "La mienne me convient. Je la transférerai telle quelle."
+    },
+    {
+      "start_ms": 123665,
+      "end_ms": 126260,
+      "speaker": "ries",
+      "fra": "Et il en a pour combien de temps ?"
+    },
+    {
+      "start_ms": 126340,
+      "end_ms": 130145,
+      "speaker": "ries",
+      "fra": "Si ça dure, il va falloir trouver où dormir."
+    },
+    {
+      "start_ms": 130225,
+      "end_ms": 132755,
+      "speaker": "sion",
+      "fra": "Ce ne sera pas nécessaire."
+    },
+    {
+      "start_ms": 132835,
+      "end_ms": 134475,
+      "speaker": "sion",
+      "fra": "Vingt heures environ."
+    },
+    {
+      "start_ms": 134345,
+      "end_ms": 138085,
+      "speaker": "satsuki",
+      "fra": "Hein ?! Tu peux tout refaire en si peu de temps ?!"
+    },
+    {
+      "start_ms": 138275,
+      "end_ms": 140255,
+      "speaker": "satsuki",
+      "fra": "Plus vite que des déménageurs !"
+    },
+    {
+      "start_ms": 140880,
+      "end_ms": 142415,
+      "speaker": "sion",
+      "fra": "Satsuki ?"
+    },
+    {
+      "start_ms": 142495,
+      "end_ms": 144985,
+      "speaker": "sion",
+      "fra": "On l'oublie ces temps-ci, mais"
+    },
+    {
+      "start_ms": 145250,
+      "end_ms": 146550,
+      "speaker": "sion",
+      "fra": "je suis, mine de rien,"
+    },
+    {
+      "start_ms": 146630,
+      "end_ms": 149240,
+      "speaker": "sion",
+      "fra": "une alchimiste d'élite de l'Institut Atlas."
+    },
+    {
+      "start_ms": 149355,
+      "end_ms": 151440,
+      "speaker": "sion",
+      "fra": "Vous doutez de ma parole ?"
+    },
+    {
+      "start_ms": 151490,
+      "end_ms": 152680,
+      "speaker": "ries",
+      "fra": "Exactement !"
+    },
+    {
+      "start_ms": 152760,
+      "end_ms": 155510,
+      "speaker": "ries",
+      "fra": "Sion ignore ce qu'elle vaut."
+    },
+    {
+      "start_ms": 155590,
+      "end_ms": 157260,
+      "speaker": "ries",
+      "fra": "À fond, elle est formidable !"
+    },
+    {
+      "start_ms": 157340,
+      "end_ms": 158665,
+      "speaker": "sion",
+      "fra": "Évidemment."
+    },
+    {
+      "start_ms": 158745,
+      "end_ms": 160165,
+      "speaker": "sion",
+      "fra": "Si je m'y mets,"
+    },
+    {
+      "start_ms": 160245,
+      "end_ms": 162510,
+      "speaker": "sion",
+      "fra": "aucun déménageur n'ira plus vite."
+    },
+    {
+      "start_ms": 162590,
+      "end_ms": 164720,
+      "speaker": "ries",
+      "fra": "Ah, oui... Bah, laissons tomber."
+    },
+    {
+      "start_ms": 165480,
+      "end_ms": 167070,
+      "speaker": "ries",
+      "fra": "Pour une vingtaine d'heures,"
+    },
+    {
+      "start_ms": 167150,
+      "end_ms": 169865,
+      "speaker": "ries",
+      "fra": "j'irai tuer le temps à mon petit boulot."
+    },
+    {
+      "start_ms": 169945,
+      "end_ms": 173560,
+      "speaker": "satsuki",
+      "fra": "Et moi, qu'est-ce que je vais faire ?"
+    },
+    {
+      "start_ms": 173640,
+      "end_ms": 177240,
+      "speaker": "sion",
+      "fra": "Et le labo qu'on me prête au sous-sol du Manoir des Tohno ?"
+    },
+    {
+      "start_ms": 177400,
+      "end_ms": 179530,
+      "speaker": "sion",
+      "fra": "Le soleil n'y pénètre pas."
+    },
+    {
+      "start_ms": 179610,
+      "end_ms": 181875,
+      "speaker": "sion",
+      "fra": "Et l'endroit est assez sûr."
+    },
+    {
+      "start_ms": 181955,
+      "end_ms": 182855,
+      "speaker": "satsuki",
+      "fra": "Bonne idée !"
+    },
+    {
+      "start_ms": 182935,
+      "end_ms": 184975,
+      "speaker": "satsuki",
+      "fra": "Alors je m'invite !"
+    },
+    {
+      "start_ms": 185060,
+      "end_ms": 187550,
+      "speaker": "sion",
+      "fra": "Je vais programmer le robot."
+    },
+    {
+      "start_ms": 187630,
+      "end_ms": 189380,
+      "speaker": "sion",
+      "fra": "Attendez-moi dehors."
+    }
+  ]
+}

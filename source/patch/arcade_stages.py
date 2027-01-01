@@ -22,7 +22,11 @@ def battle_stage(edition, actor, stage):
     if edition == "react":
         # mbr.exe 0x401144 passes the selected stage to the filename formatter.
         return stage
+    if edition != "mbac":
+        raise ValueError(f"Unsupported edition {edition!r}")
     logical_stage = stage or MBAC_DEFAULT_STAGES[actor]
+    if not 0 <= logical_stage < len(MBAC_STAGE_FILES):
+        raise ValueError(f"Unsupported AC route stage {logical_stage} for actor {actor}")
     physical_stage = MBAC_STAGE_FILES[logical_stage]
     if physical_stage in (0, 255):
         raise ValueError(f"Unsupported AC route stage {logical_stage} for actor {actor}")

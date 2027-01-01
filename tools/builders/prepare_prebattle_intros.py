@@ -14,7 +14,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from contextlib import ExitStack
-from hashlib import sha256
+from functools import lru_cache
 from io import BytesIO
 import json
 import math
@@ -34,23 +34,29 @@ sys.path[:0] = [str(ROOT / p) for p in ("source/patch", "vn_ingame/research")]
 import imageio_ffmpeg
 import numpy as np
 import pefile
+from PIL import Image
 import pyloudnorm
 from scipy.signal import correlate, resample_poly
 import soundfile as sf
 
-from asset_io import default_game_dir, require, sha256_file, STOCK_EXE
+from asset_io import (
+    STOCK_EXE, default_game_dir, relative_files, require, sha256_bytes as digest, sha256_file,
+)
 from catalog import ActivePointer, Catalog, LOCALES, MODES, atomic_write, normalize_path, resolve
 from filepac import FilePac
-from mb2002_catalog import COUNT_AND_SIZE_MASK, iso_files, Pack
+from ac_pack import AcPack
+from mb2002_catalog import iso_files, Pack
 from story_audio import read
 import tag_ha6 as ha
 from unpack_mb2002 import DAT_HEADER, DAT_KEYS, DAT_MAGIC, mix
+
+# --- Constants & Slot Tables ---
 
 WORK = ROOT / ".build/work"
 OUTPUT = WORK / "prebattle_v2"
 STAGE = ROOT / ".build/stage/v2_release"
 MANIFEST = "prebattle_v2_manifest.json"
-CACHE_SHA = "9d14e03c08d1f93e7c1f60ebde7df189f5d34a2d4f36ce09b8b9ab7c56c3a250"
+CACHE_SHA = "92b43b35213e82aecd4702c9ea2fae2528e93269a433c9bafcd79626bdcf36fa"
 PREFIX = "common/base/prebattle/"
 SE = "se/battle_se/"
 VN_BATTLE = "common/vn/battle/" + SE
@@ -107,9 +113,7 @@ CANDIDATES = ("akiha52 akaakiha36 akaakiha101 kohaku61 shiki05 shiki06 shiki48 s
               "neco01 wlen01 nanaya27 nanaya28 nanaya01 nanaya02 nanaya03 nanaya04 nanaya05").split()
 
 
-def digest(raw):
-    return sha256(raw).hexdigest()
-
+# --- Legacy Disc Extraction & PAT Evidence Audit ---
 
 def serialize(obj):
     return (json.dumps(obj, sort_keys=True, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode()
@@ -158,24 +162,19 @@ def extract(raw, name, wanted, ac):
         require(not any("SELIST" in k for k in pack.entries), name)
         return {k: pack.read(pack.entries[k]) for k in wanted if k in pack.entries}
     require(raw.startswith(b"PKFileInfo\0"), name)
-    count = struct.unpack_from("<I", raw, 20)[0] ^ COUNT_AND_SIZE_MASK
-    pos = 24 + 72 * count
+    pack = AcPack(raw)
+    count, pos = pack.count, pack.body
     require(count in (190, 2174) and pos < len(raw), name)
     found, seen = {}, set()
     for i in range(count):
-        row = raw[24 + i * 72:96 + i * 72]
-        leaf = bytes(v ^ ((0x4e + 3 * i * j) & 255) for j, v in enumerate(row[:63])).split(b"\0", 1)[0]
-        key = leaf.decode("cp932").upper()
-        offset, size = struct.unpack_from("<II", row, 64)
-        size ^= COUNT_AND_SIZE_MASK
-        require(key and key not in seen and "SELIST" not in key and offset == pos
-                and size and offset + size <= len(raw), (name, i, key))
+        record = pack.record(i)
+        key = record.leaf.decode("cp932").upper()
+        require(key and key not in seen and "SELIST" not in key
+                and record.offset == pos and record.size, (name, i, key))
         seen.add(key)
-        pos += size
+        pos += record.size
         if key in wanted:
-            data = raw[offset:pos]
-            found[key] = bytes(v ^ ((leaf[j % len(leaf)] + j + 3) & 255)
-                               for j, v in enumerate(data[:0x7b9])) + data[0x7b9:]
+            found[key] = record.payload(raw)
     require(pos == len(raw), f"{name}: trailing data")
     return found
 
@@ -327,6 +326,10 @@ def legacy_sources(edition, path):
                 if old:
                     head = mix(data[:DAT_HEADER], keys[0])
                     require(head.startswith(DAT_MAGIC), stem)
+                    if stem == "miyako":
+                        start, size = struct.unpack_from("<II", head, 28)
+                        sprites = mix(data[start:start + size], keys[2])
+                        require(sprites[0x3278:0x32e8] == SATSUKI_COLORS, "MB2002 cameo palette")
                     data = head + mix(data[DAT_HEADER:ha._word(head, 20)], keys[1])
                 else:
                     require(data.startswith(b"Hantei4\0"), stem)
@@ -341,12 +344,24 @@ def legacy_sources(edition, path):
                        format_va=hex(addr), pat=audit)
 
 
+# --- Audio Measurement & Calibration ---
+
+@lru_cache(maxsize=8)
+def _meter(rate):
+    return pyloudnorm.Meter(rate)
+
+
+@lru_cache(maxsize=1)
+def _ffmpeg_exe():
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def loudness(y, rate):
     # Retain high-frequency content at the original sample rate. Only short
     # cues need zero padding to one BS.1770 integration block.
     if len(y) < int(rate * .4):
         y = np.pad(y, ((0, int(rate * .4) - len(y)), (0, 0)))
-    return pyloudnorm.Meter(rate).integrated_loudness(y)
+    return _meter(rate).integrated_loudness(y)
 
 
 def measure(samples, rate):
@@ -370,7 +385,7 @@ def similarity(x, y):
 
 
 def ffmpeg(data, *args):
-    return subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-nostdin", "-hide_banner", "-nostats",
+    return subprocess.run([_ffmpeg_exe(), "-nostdin", "-hide_banner", "-nostats",
                            "-xerror", *args], input=data, capture_output=True, check=True)
 
 
@@ -421,17 +436,18 @@ def source_build(paths, stock, release):
         files[ed], inputs[ed] = legacy_sources(ed, path)
     require(digest(files["react"]["gakiha95"]) == VN_SOURCE_HASH, "VN95 is not the RA take")
     clips, comparisons = {}, {}
-    for key in CANDIDATES:
-        data = {ed: voices[key] for ed, voices in files.items() if key in voices}
-        waves = {ed: signal(b) for ed, b in data.items()}
-        if SE + key + ".wav" in stock.entries:
-            waves["steam"] = signal(stock.read(SE + key + ".wav"))
-        row = {ed: dict(sha256=digest(b), seconds=round(sf.info(BytesIO(b)).duration, 5))
-               for ed, b in data.items()}
-        for a, b in (("mb2002", "react"), ("react", "mbac"), ("react", "steam"), ("mbac", "steam")):
-            if a in waves and b in waves:
-                row[f"rho_{a}_{b}"] = similarity(waves[a], waves[b])
-        comparisons[key] = row
+    with stock.batch_reader() as read_stock:
+        for key in CANDIDATES:
+            data = {ed: voices[key] for ed, voices in files.items() if key in voices}
+            waves = {ed: signal(b) for ed, b in data.items()}
+            if SE + key + ".wav" in stock.entries:
+                waves["steam"] = signal(read_stock(SE + key + ".wav"))
+            row = {ed: dict(sha256=digest(b), seconds=round(sf.info(BytesIO(b)).duration, 5))
+                   for ed, b in data.items()}
+            for a, b in (("mb2002", "react"), ("react", "mbac"), ("react", "steam"), ("mbac", "steam")):
+                if a in waves and b in waves:
+                    row[f"rho_{a}_{b}"] = similarity(waves[a], waves[b])
+            comparisons[key] = row
     for key in "akiha52 kohaku61 hisui46 shiki05 shiki06 arc05 miyako41 m_hisui45 m_hisui46 ciel48".split():
         require(comparisons[key]["rho_react_mbac"] > .98, key)
     for key in ("akiha52", "kohaku61", "ciel48"):
@@ -525,6 +541,12 @@ def formats_and_levels(stock, release, vn_root, binding_keys):
     return result
 
 
+# --- Steam SeList & HA6/CG/PAL Builders ---
+
+_SELIST_ROW_RE = re.compile(r"(\d+)\s*=\s*([A-Za-z0-9_]+)")
+_SELIST_VAL_RE = re.compile(r"(?m)^\s*\d+\s*=\s*(\w+)")
+
+
 def verify_loader(game):
     """Pinned x86 call chain for SeList -> name without extension -> OGG then WAV."""
     require(sha256_file(game / "MBAA.exe") == STOCK_EXE, "Unsupported Steam build")
@@ -551,7 +573,7 @@ def selist(raw):
         if text.startswith("["):
             section = text
             continue
-        m = re.fullmatch(r"(\d+)\s*=\s*([A-Za-z0-9_]+)", text)
+        m = _SELIST_ROW_RE.fullmatch(text)
         require(section == "[SeList]" and m, text)
         slot = int(m[1])
         require(0 <= slot < 250 and slot not in slots, text)
@@ -597,8 +619,9 @@ def commands(row, kind=b"EF"):
 
 def steam_references(battle, stem):
     users = defaultdict(list)
+    ha6_re = re.compile(rf"data/{stem}(?:_[0-9])?(?:_r)?[.]ha6")
     for key in battle.entries:
-        if not re.fullmatch(f"data/{stem}(?:_[0-9])?(?:_r)?[.]ha6", key):
+        if not ha6_re.fullmatch(key):
             continue
         for pid, body in ha._split_ha6(battle.read(key))[2]:
             if stem in ("m_hisui", "miyako") and pid in (992, 993):
@@ -616,32 +639,34 @@ def steam_references(battle, stem):
 def make_bindings(battle, stock, assets):
     bindings, audit = [], {}
     known = {("akiha", 52): ["data/akiha.ha6:50.17"], ("miyako", 41): ["data/miyako.ha6:82.13"]}
-    for stem, slots in SLOTS.items():
-        path = f"data/{stem}_selist.txt"
-        before = battle.read(path)
-        active = selist(before)
-        refs = steam_references(battle, stem)
-        added = {}
-        for key, index in slots.items():
-            private = key in TAKES or key == "pb_gakiha95"
-            file = key + (".ogg" if private else ".wav")
-            if not private:
-                require(SE + file in stock.entries, file)
-            if index in active:
-                require(active[index] == key, f"{stem} V{index} already active: {active[index]}")
-            else:
-                require(0 <= index < 250 and index not in added and key not in active.values(), key)
-                require(refs[index] == known.get((stem, index), []), (stem, index, refs[index]))
-                added[index] = key
-            bindings.append(dict(char_stem=stem, logical_voice_key=key, slot_index=index,
-                                 audio_file_name=file, selist_key=key, new_binding=index in added,
-                                 source="legacy" if key in TAKES else "vn_alias" if key == "pb_gakiha95" else "0005.p"))
-        if added:
-            after = before + b"\r\n" + b"".join(f"{i:03d} = {key}\r\n".encode("ascii")
-                                                for i, key in sorted(added.items()))
-            require(after.startswith(before) and selist(after) == active | added, path)
-            assets[path] = after
-        audit[stem] = dict(stock_slots=len(active), added_slots=sorted(added), stock_sha256=digest(before))
+    with battle.batch() as battle_batch:
+        for stem, slots in SLOTS.items():
+            path = f"data/{stem}_selist.txt"
+            before = battle_batch.read(path)
+            active = selist(before)
+            active_values = set(active.values())
+            refs = steam_references(battle_batch, stem)
+            added = {}
+            for key, index in slots.items():
+                private = key in TAKES or key == "pb_gakiha95"
+                file = key + (".ogg" if private else ".wav")
+                if not private:
+                    require(SE + file in stock.entries, file)
+                if index in active:
+                    require(active[index] == key, f"{stem} V{index} already active: {active[index]}")
+                else:
+                    require(0 <= index < 250 and index not in added and key not in active_values, key)
+                    require(refs[index] == known.get((stem, index), []), (stem, index, refs[index]))
+                    added[index] = key
+                bindings.append(dict(char_stem=stem, logical_voice_key=key, slot_index=index,
+                                     audio_file_name=file, selist_key=key, new_binding=index in added,
+                                     source="legacy" if key in TAKES else "vn_alias" if key == "pb_gakiha95" else "0005.p"))
+            if added:
+                after = before + b"\r\n" + b"".join(f"{i:03d} = {key}\r\n".encode("ascii")
+                                                    for i, key in sorted(added.items()))
+                require(after.startswith(before) and selist(after) == active | added, path)
+                assets[path] = after
+            audit[stem] = dict(stock_slots=len(active), added_slots=sorted(added), stock_sha256=digest(before))
     return bindings, audit
 
 
@@ -670,6 +695,160 @@ def check_sprites(battle, stem, pats, ids):
         first, n = struct.unpack_from("<2I", cg, table[sprite] + 64)
         require(n and table[-1] + (first + n) * 24 <= len(cg), (stem, sprite, first, n))
     return dict(patterns=ids, unique_sprites=len(sprites), cg_images=count, highest_sprite=max(sprites))
+
+
+# --- Cross-Counter & Miyako Cameo Animations ---
+
+CROSS_PNG = "grp/arc_ciel_cross.png"
+CROSS_RAW = "525374c35c4c149811dfa484195828f1667994104e2da668d8f8a93b4e612939"
+
+
+def cross_picture(paths):
+    if paths:
+        pack = Pack(paths["react"] / "01.p")
+        dat = pack.read(pack.entries["CIEL.DAT"])
+        image_start, length = struct.unpack_from("<II", dat, 20)
+        section = dat[image_start:image_start + length]
+        require(digest(section) == "c7679802a286a64d7d1603255e117a4c95fffb1d6e05f74d88b1d47dca2673dd" and
+                section[56996:].startswith("アルクVSシエル.bmp".encode("cp932")+b"\0"), "Re-ACT CIEL PAni")
+        pixels = section[68608:]
+        require(digest(pixels) == CROSS_RAW, "Wrong Re-ACT cut-in pixels")
+        buf = BytesIO()
+        Image.frombytes("RGBA", (512, 512), pixels, "raw", "BGRA").save(buf, "PNG")
+        raw = buf.getvalue()
+    else:
+        raw = (OUTPUT / PREFIX / CROSS_PNG).read_bytes()
+    with Image.open(BytesIO(raw)) as picture:
+        require(picture.format == "PNG" and picture.size == (512, 512) and picture.mode == "RGBA" and
+                digest(picture.tobytes("raw", "BGRA")) == CROSS_RAW, "Lossy or incorrect PAni image")
+    return raw
+
+
+def cross_patterns(battle, stock, emit):
+    """Bake facing-local offsets and art only. Never inherit the attack scripts."""
+    tables = {s: stock(s) for s in ("arc", "ciel")}
+    for s, pats in tables.items():
+        for suffix in ("", "_0", "_1", "_2", "_r", "_0_r", "_1_r", "_2_r"):
+            require((stock(s + suffix) if suffix else pats).get(992) == b"", s + suffix + " PAT 992")
+
+    def poses(s, pat, indices, limit=3):
+        rows = ha._parse_pattern_frames(tables[s][pat])
+        require(1 <= limit <= 3 and all(rows[i]["group"] == 0 and rows[i]["dur"] > 0 for i in indices),
+                (s, pat))
+        # Keep stock 1/2/3-tick poses. Cancel long holds, never extend a move.
+        return [rows[i]["sprite"] for i in indices
+                for _ in range(rows[i]["dur"] if pat == 0 else min(limit, rows[i]["dur"]))]
+
+    def arc(*args):
+        return poses("arc", *args)
+
+    def ciel(*args):
+        return poses("ciel", *args)
+
+    timeline = []
+    def phase(left, right, offsets, heights=None):
+        require(len(left) == len(right) == len(offsets), ("Unsynchronized cross counter", len(timeline)))
+        timeline.extend(zip(left, right, offsets, heights or [0]*len(left), strict=True))
+
+    # 0..19: a breath, then both dash. SE028 and SE050 follow 46.2 and 45.3.
+    phase(arc(0, [0,1])[:7], ciel(0, [0,1]), [0]*7)
+    phase(arc(46, range(6)), ciel(45, [0,1,2,3,4,14]), [0,0,1,2,4,7,10,14,18,21,23,25,26])
+
+    # 20..43: Ciel 5A -> 5AA. Arc takes the jab on guard and parries the follow-up.
+    phase(arc(17, [0,1])[1:] + arc(320, [0]) + arc(17, [3]), ciel(1, range(5)),
+          [28,30,32,34,33,32,31,31,31])
+    phase(arc(18, [0,1]) + arc(73, [1], 2) + arc(73, range(2,5)), ciel(55, range(9)),
+          [31]*6 + [29,28,28,28,28,29,30,31,31])
+
+    # 44..91: Arc 5A -> uncharged 5B -> 5C. Match Ciel's guard, shield and
+    # guard recovery to the different reach of each swing. Cancel on recovery.
+    phase(arc(1, range(7))[:11], ciel(17, [0,1]) + ciel(320, [0]) + ciel(323, [0,1]),
+          [31,32,33,34,37,36,35,34,33,32,31])
+    phase(arc(2, [0,1,*range(19,26)])[:12], ciel(72, [5,1,2,3]),
+          [31,31,30,29,28,28,29,28,27,27,27,27])
+    phase(arc(3, [*range(18,24),7,*range(11,17)]),
+          ciel(72, [4,5], 2) + ciel(17, [0,1])[1:] + ciel(320, [0]) + ciel(17, [3,4]) + ciel(0, range(3))[:9],
+          [27]*9 + [28,27,26,25,24] + [23]*11)
+
+    # 92..103: finish Ciel's idle pose as Arc starts her one-tick-longer wind-up.
+    phase(arc(101, range(8)), ciel(0, [2])[:1] + ciel(56, range(5)),
+          [23,22,21,21,21,21,21,21,22,24,29,36])
+
+    # 104..154: the only extended hold. Four clean contact ticks, then the PAni.
+    phase(arc(101, [13], 1)*51, ciel(56, [20], 1)*51, [48]*51)
+    phase(arc(101, [14]), ciel(56, [21,22])[1:], [48]*3)
+
+    # 158..183: a single 26-tick flight. Keep the grounded art for the landing SE.
+    flight = 26
+    phase(arc(101, range(15,27)),
+          ciel(56, range(23,27), 2) + ciel(56, range(27,31)) + ciel(56, range(31,34), 2),
+          [round(48*(1-t/flight)) for t in range(1,flight+1)],
+          [round(-4*46*t*(flight-t)/flight**2) for t in range(1,flight+1)])
+
+    # 184..215: native landing, idle loop tails, one handoff tick on PAT 0's first sprite.
+    phase(arc(101, range(27,35)) + arc(0, range(19,24))[-15:] + arc(0, [0])[:1],
+          ciel(56, range(34,41)) + ciel(0, [12,13]) + ciel(0, [0])[:1], [0]*32)
+    require(len(timeline) == 216 and timeline[104:155] == [(598,45,48,0)]*51 and
+            timeline[184] == (402,360,0,0), "Cross counter contact or landing")
+    last = len(timeline) - 1
+    stats = {}
+    for index, stem in enumerate(tables):
+        expected = [(row[index], row[2], row[3]+8+2*index) for row in timeline]
+        rows = [ha._build_frame(cg, 1, ox, oy, as_vx=True, ani_type=int(j < last),
+                                effects=[(6,254,[])] if j == last else None)
+                for j, (cg, ox, oy) in enumerate(expected)]
+        body = ha._build_pattern_body(b"PB cross counter", rows)
+        stats[stem] = emit(stem, {992: body})
+        stats[stem]["checked_tables"] = 8
+        stats[stem]["cg"] = check_sprites(battle, stem, {992: body}, [992])
+        for j, (f, meta) in enumerate(zip(frames(body), ha._parse_pattern_frames(body), strict=True)):
+            require((meta["sprite"], meta["ox"], meta["oy"]) == expected[j] and
+                    (meta["group"], meta["dur"]) == (0, 1) and
+                    not any(tag in f for tag in (b"ATST", b"HRNS", b"HRAS", b"HRNM", b"HRAT", b"IFST",
+                                                 b"AFJP", b"AFJC", b"ASV0", b"ASMV", b"ASAA", b"AFRT", b"ASSM")) and
+                    (b"AFF1" in f) == (j < last) and commands(f) == ([[6,254]] if j == last else []),
+                    (stem, "unsafe PAT 992", j))
+    return stats
+
+
+# MB2002 MIYAKO.DAT, second graphics section, palette indices 225..252.
+# Verify against the donor on a full build. Cache-only builds need no legacy disc.
+SATSUKI_COLORS = bytes.fromhex(
+    "f8e0d001f8c0a001c8887001985848012d46d901162fa20100156201"
+    "f5f5ff01c4ceff018596cd01576caf017738180154260c0131140001"
+    "b9000001964d0001723800014f1f0001f8c01e01cd84000196500001"
+    "ee637e0198284901ffffff0192b3e1010a0a0a01ff00000185000001")
+
+
+def miyako_cameo(battle, assets):
+    """Recover the original 13 cameo sprites without recoloring any other animation."""
+    cg = bytearray(battle.read("data/miyako.cg"))
+    pal = bytearray(battle.read("data/miyako.pal"))
+    require(digest(cg) == "6c7e61caff3283359e617e10aadc6c1b42ce1a641cd854a3723f6b151d949030"
+            and digest(pal) == "0f99d5c8faddfe3e85269fbb210c309a742da25cb57816ed78b2b6f7ae597c5b",
+            "Changed Miyako atlas or palette")
+    # MIY3102 (PAT 67) also uses 228. Only recolor the cameo's own tile data,
+    # moving that shade to the unused 247. Shared tiles reference these same bytes.
+    offsets = struct.unpack_from("<14I", cg, 0x2044 + 754 * 4)
+    changed = 0
+    for i, (start, end) in enumerate(zip(offsets, offsets[1:])):
+        require(cg[start:start + 12] == f"miy95{i:02}.bmp\0".encode() and
+                struct.unpack_from("<4I", cg, start + 32) == (0, 256, 256, 8), "Miyako cameo record")
+        pixels = cg[start + 72:end]
+        changed += pixels.count(228)
+        cg[start + 72:end] = pixels.replace(b"\xe4", b"\xf7")
+    require(changed == 720, "Miyako cameo tile count")
+    slots = (*range(225, 246), *range(248, 253))
+    for row in range(64):
+        for src in slots:
+            dst = 247 if src == 228 else src
+            p = 4 + row * 1024 + dst * 4
+            color = (src - 225) * 4
+            require(pal[p:p + 4] == b"\0\0\0\1", "Occupied Miyako color")
+            pal[p:p + 4] = SATSUKI_COLORS[color:color + 4]
+    assets["data/miyako.cg"] = bytes(cg)
+    assets["data/miyako.pal"] = bytes(pal)
+    return dict(images=[754, 766], palettes=64, restored_colors=len(slots), remapped_pixels=changed)
 
 
 def animations(battle, release, assets):
@@ -708,7 +887,8 @@ def animations(battle, release, assets):
     rare = pattern("PB Miyako", [spawn, *intro[1:17]])
     require([6, 254] in commands(frames(rare)[16]), "Miyako completion")
     mi = emit("miyako", {992: rare})
-    mi.update(entry=992, spawn="992.0 -> 80/81/82, IF14 -> 1, 999 tick fallback", end="992.16",
+    mi.update(entry=992, cameo=miyako_cameo(battle, assets),
+              spawn="992.0 -> 80/81/82, IF14 -> 1, 999 tick fallback", end="992.16",
               voice="82.13 V41", stock="50.17 Neco / 50.26 Shiki",
               sprites=check_sprites(battle, "miyako", miyako | {992: rare}, [992, 80, 81, 82]))
 
@@ -752,13 +932,15 @@ def animations(battle, release, assets):
         original = stock(stem)
         tag = dict(ha._split_ha6((release / f"common/base/tag/data/{stem}.ha6").read_bytes())[2])
         require(original.keys() == tag.keys() and {i for i in tag if tag[i] != original[i]} == allowed, stem)
-    return dict(miyako=mi, m_hisui=me, kohaku="Use 50.1 -> 49.1 voice remap, retain 50.2 wait and 50.11 end",
+    return dict(miyako=mi, m_hisui=me, cross=cross_patterns(battle, stock, emit), kohaku="Use 50.1 -> 49.1 voice remap, retain 50.2 wait and 50.11 end",
                 p_arc=check_sprites(battle, "p_arc", princess, [48, 49, 50, 55, 111]),
                 b_arc_9=check_sprites(battle, "b_arc", old, [50, 70, 75, 76]),
                 mirror="Use p_arc 55.1 V0 or 55.12 counter 4 = 1 -> 55.13/14 V152/153. "
                        "VS needs explicit selection. Do not transplant b_arc_9.",
                 tag="No conflicting HA6. p_arc/g_akiha differ at 990/991, hisui_0/1 at 241 only.")
 
+
+# --- Release Inputs, Route Verification & CLI ---
 
 def release_inputs(game):
     pointer = ActivePointer.from_dict(json.loads((STAGE / "active.json").read_bytes()))
@@ -796,7 +978,7 @@ def release_inputs(game):
 
 
 def verify_routes(game, assets, stock_hashes):
-    from build_v2_release import Assembler
+    from release_assembler import Assembler
     rows = []
     assembly = Assembler(game, retain_payloads=False)
     for local, data in sorted(assets.items()):
@@ -854,8 +1036,9 @@ def build(paths):
         return standalone_cache(game)
     release, vn_root, stock_hashes, staged = release_inputs(game)
     battle, stock = FilePac(game / "0002.p"), FilePac(game / "0005.p")
-    used = {SE + s.lower() + ".wav" for k in battle.entries if k.endswith("_selist.txt")
-            for s in re.findall(r"(?m)^\s*\d+\s*=\s*(\w+)", battle.read(k).decode("cp932"))}
+    with battle.batch_reader() as read_battle:
+        used = {SE + s.lower() + ".wav" for k in battle.entries if k.endswith("_selist.txt")
+                for s in _SELIST_VAL_RE.findall(read_battle(k).decode("cp932"))}
     assets = {}
     bindings, slots = make_bindings(battle, stock, assets)
     patterns = animations(battle, release, assets)
@@ -865,6 +1048,8 @@ def build(paths):
     clips, proof, audio = audio_assets(paths, stock, release)
     for key, data in clips.items():
         assets[SE + key + ".ogg"] = data
+    assets[CROSS_PNG] = cross_picture(paths)
+    patterns["cross"]["bgra_sha256"] = CROSS_RAW
     rows, checks = verify_routes(game, assets, stock_hashes)
     vn_raw = (vn_root / VN95).read_bytes()
     require(digest(vn_raw) == staged[VN95], VN95)
@@ -903,10 +1088,11 @@ def build(paths):
 
 
 def publish(outputs, check_only):
-    unexpected = {p.relative_to(OUTPUT).as_posix() for p in OUTPUT.rglob("*") if p.is_file()} - outputs.keys()
+    unexpected = relative_files(OUTPUT) - outputs.keys()
     require(not unexpected, f"Unmanaged cache entries: {sorted(unexpected)}")
-    require(OUTPUT.resolve() == ROOT.resolve() / ".build/work/prebattle_v2" and
-            all((OUTPUT / k).resolve().is_relative_to(OUTPUT.resolve()) for k in outputs), "Unsafe cache path")
+    out_root = OUTPUT.resolve()
+    require(out_root == ROOT.resolve() / ".build/work/prebattle_v2" and
+            all((OUTPUT / k).resolve().is_relative_to(out_root) for k in outputs), "Unsafe cache path")
     for rel, raw in outputs.items():  # manifest is committed last
         dest = OUTPUT / rel
         if not check_only:
@@ -933,7 +1119,7 @@ def main():
             if value:
                 paths[name] = Path(value)
     if paths:
-        paths.setdefault("react", WORK / "react_iso/extracted")
+        paths.setdefault("react", ROOT / ".build/react_iso/extracted")
         for name in SOURCES:
             require(name in paths and paths[name].exists(), f"Supply --{name} or MBAACC_{name.upper()}_SOURCE")
     else:

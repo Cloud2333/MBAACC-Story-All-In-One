@@ -1,7 +1,10 @@
 #pragma once
+// Transactional OptionInfo.ini replacement for live Options-page language switches,
+// with GPU-fence-gated retirement of superseded native info objects.
 #include "overlay.h"
 
 namespace i18n {
+// --- Native OptionInfo host thunks ---
 inline void* nativeInfo() {
     auto* storage = allocate(0x104);
     return storage ? host<void*(__thiscall*)(void*)>(0x11DFF0)(storage) : nullptr;
@@ -26,6 +29,7 @@ struct InfoHost {
 };
 inline constexpr DWORD optionsPage = 0x41E970;
 
+// --- Transactional OptionsInfo manager ---
 class OptionsInfo {
     InfoHost fn;
     void* page = nullptr;
@@ -46,7 +50,8 @@ class OptionsInfo {
         if (!data || strnlen_s(data, n+1) != n) return false;
         void* dst = static_cast<BYTE*>(prepared) + offset;
         fn.copy(dst, data, n);
-        return field<size_t>(dst, 0x10) == n && memcmp(stringData(dst), data, n) == 0;
+        const auto* dstData = stringData(dst);
+        return field<size_t>(dst, 0x10) == n && dstData && (!n || memcmp(dstData, data, n) == 0);
     }
 public:
     explicit OptionsInfo(InfoHost hostFunctions) : fn(hostFunctions) {}
@@ -119,6 +124,7 @@ public:
     bool hasRetired() const noexcept { return !retired.empty(); }
     // Feed completed GPU fence values after Present, never a frame countdown.
     void retireThrough(uint64_t completed) noexcept {
+        if (retired.empty()) return;
         retired.erase(std::remove_if(retired.begin(), retired.end(), [&](const Retired& object) {
             if (object.fence > completed) return false;
             fn.destroy(object.info);

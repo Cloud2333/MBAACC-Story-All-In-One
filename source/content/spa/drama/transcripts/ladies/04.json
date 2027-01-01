@@ -1,0 +1,1482 @@
+{
+  "source_sha256": "49375f4a1dea2ae01dc30c6638e63c928b7d74a08649a1459129ad92aea13cb0",
+  "duration_ms": 865253,
+  "cues": [
+    {
+      "start_ms": 1330,
+      "end_ms": 2930,
+      "speaker": "sion",
+      "spa": "Llegamos."
+    },
+    {
+      "start_ms": 3120,
+      "end_ms": 8170,
+      "speaker": "satsuki",
+      "spa": "E-eh... ¿Sion? ¿Segura de que es aquí?"
+    },
+    {
+      "start_ms": 8330,
+      "end_ms": 12310,
+      "speaker": "sion",
+      "spa": "Entiendo tus dudas, Satsuki, pero sí, es aquí."
+    },
+    {
+      "start_ms": 12460,
+      "end_ms": 15580,
+      "speaker": "sion",
+      "spa": "Esas luces de neón tan cursis y fuera de lugar,"
+    },
+    {
+      "start_ms": 15660,
+      "end_ms": 18650,
+      "speaker": "sion",
+      "spa": "la brujita montada en su escoba en el letrero..."
+    },
+    {
+      "start_ms": 19035,
+      "end_ms": 20525,
+      "speaker": "sion",
+      "spa": "No hay duda."
+    },
+    {
+      "start_ms": 20605,
+      "end_ms": 23925,
+      "speaker": "ries",
+      "spa": "Yo sé qué es esto. Aquí se come cangrejo."
+    },
+    {
+      "start_ms": 24005,
+      "end_ms": 26970,
+      "speaker": "satsuki",
+      "spa": "¡Ese es otro letrero, Ries! ¡El de Kani Doraku!"
+    },
+    {
+      "start_ms": 27180,
+      "end_ms": 31160,
+      "speaker": "satsuki",
+      "spa": "Aunque, bueno, esto también es «doraku»... Un pasatiempo caro."
+    },
+    {
+      "start_ms": 31270,
+      "end_ms": 33230,
+      "speaker": "satsuki",
+      "spa": "A ver, ¿qué dice?"
+    },
+    {
+      "start_ms": 33400,
+      "end_ms": 45430,
+      "speaker": "satsuki",
+      "spa": "«Ámbarground. Magia, química y más. Abrimos al salir la Srta. Akiha y cerramos a su regreso»."
+    },
+    {
+      "start_ms": 45560,
+      "end_ms": 50935,
+      "speaker": "satsuki",
+      "spa": "«Cerrado los días en que la señorita Akiha no sale de la mansión»."
+    },
+    {
+      "start_ms": 51435,
+      "end_ms": 55010,
+      "speaker": "satsuki",
+      "spa": "Empiezo a tener un mal presentimiento..."
+    },
+    {
+      "start_ms": 55090,
+      "end_ms": 61480,
+      "speaker": "ries",
+      "spa": "¿Estará abierto? No sé cuándo sale ni cuándo vuelve esa tal señorita Akiha."
+    },
+    {
+      "start_ms": 61560,
+      "end_ms": 66615,
+      "speaker": "arc",
+      "spa": "Mmm... La hermanita tiene una rutina de lo más predecible."
+    },
+    {
+      "start_ms": 66695,
+      "end_ms": 69560,
+      "speaker": "arc",
+      "spa": "A esta hora seguro que está abierto, ¿no?"
+    },
+    {
+      "start_ms": 72945,
+      "end_ms": 74105,
+      "speaker": "arc",
+      "spa": "¿Ven?"
+    },
+    {
+      "start_ms": 74185,
+      "end_ms": 78135,
+      "speaker": "arc",
+      "spa": "Bueno, yo las espero aquí. ¡Tómense su tiempo!"
+    },
+    {
+      "start_ms": 84095,
+      "end_ms": 85530,
+      "speaker": "kohaku",
+      "spa": "¡Bienvenidas!"
+    },
+    {
+      "start_ms": 85835,
+      "end_ms": 91060,
+      "speaker": "kohaku",
+      "spa": "¡Vaya, vaya, vinieron todas juntas! ¿Van a comer aquí?"
+    },
+    {
+      "start_ms": 91140,
+      "end_ms": 92230,
+      "speaker": "satsuki",
+      "spa": "Ah, ¿eh?"
+    },
+    {
+      "start_ms": 92430,
+      "end_ms": 96735,
+      "speaker": "satsuki",
+      "spa": "Kohaku... Ah, no, eh... Hoy no venimos a comer."
+    },
+    {
+      "start_ms": 96815,
+      "end_ms": 100685,
+      "speaker": "kohaku",
+      "spa": "En ese caso, ¿lo que buscan es... esto?"
+    },
+    {
+      "start_ms": 100765,
+      "end_ms": 102925,
+      "speaker": "amber",
+      "spa": "¡Pum!"
+    },
+    {
+      "start_ms": 103225,
+      "end_ms": 105615,
+      "speaker": "ries",
+      "spa": "¿Qué clase de tienda es esta?"
+    },
+    {
+      "start_ms": 105930,
+      "end_ms": 107605,
+      "speaker": "sion",
+      "spa": "Lo que dice el letrero."
+    },
+    {
+      "start_ms": 107685,
+      "end_ms": 110120,
+      "speaker": "sion",
+      "spa": "Ni yo sé todo lo que se vende aquí."
+    },
+    {
+      "start_ms": 110200,
+      "end_ms": 113195,
+      "speaker": "sion",
+      "spa": "Lo único seguro es que, en cuanto la descubran,"
+    },
+    {
+      "start_ms": 113275,
+      "end_ms": 116835,
+      "speaker": "sion",
+      "spa": "irrumpirán las fuerzas especiales armadas hasta los dientes."
+    },
+    {
+      "start_ms": 116915,
+      "end_ms": 118640,
+      "speaker": "sion",
+      "spa": "Eso es todo lo que sé."
+    },
+    {
+      "start_ms": 118720,
+      "end_ms": 119640,
+      "speaker": "ries",
+      "spa": "Ajá."
+    },
+    {
+      "start_ms": 119720,
+      "end_ms": 122425,
+      "speaker": "ries",
+      "spa": "Si siguiera en activo, haría lo mismo."
+    },
+    {
+      "start_ms": 122630,
+      "end_ms": 126040,
+      "speaker": "ries",
+      "spa": "Aunque, con lo escondida que está, dudo que la encuentren."
+    },
+    {
+      "start_ms": 127190,
+      "end_ms": 129310,
+      "speaker": "amber",
+      "spa": "¡Todos me dicen lo mismo!"
+    },
+    {
+      "start_ms": 129390,
+      "end_ms": 132245,
+      "speaker": "amber",
+      "spa": "Por cierto, ¿qué andan buscando hoy?"
+    },
+    {
+      "start_ms": 132325,
+      "end_ms": 135350,
+      "speaker": "sion",
+      "spa": "Verá, Satsuki quiere ir a la piscina..."
+    },
+    {
+      "start_ms": 135430,
+      "end_ms": 136950,
+      "speaker": "satsuki",
+      "spa": "¡Eso es!"
+    },
+    {
+      "start_ms": 137030,
+      "end_ms": 139295,
+      "speaker": "satsuki",
+      "spa": "De día, si es posible."
+    },
+    {
+      "start_ms": 139375,
+      "end_ms": 141840,
+      "speaker": "satsuki",
+      "spa": "Pero ya sabe que no tolero el sol, ¿verdad?"
+    },
+    {
+      "start_ms": 141920,
+      "end_ms": 143965,
+      "speaker": "satsuki",
+      "spa": "¿Se le ocurre algún remedio?"
+    },
+    {
+      "start_ms": 144285,
+      "end_ms": 147525,
+      "speaker": "amber",
+      "spa": "¡Pues ha venido al lugar indicado!"
+    },
+    {
+      "start_ms": 147605,
+      "end_ms": 152470,
+      "speaker": "amber",
+      "spa": "Acabamos de lanzar un protector solar de última generación."
+    },
+    {
+      "start_ms": 153250,
+      "end_ms": 156685,
+      "speaker": "satsuki",
+      "spa": "Eh... Si el líquido es verde,"
+    },
+    {
+      "start_ms": 156765,
+      "end_ms": 160300,
+      "speaker": "satsuki",
+      "spa": "¿por qué brilla con los colores del arcoíris? ¿Qué es?"
+    },
+    {
+      "start_ms": 160380,
+      "end_ms": 162140,
+      "speaker": "ries",
+      "spa": "Yo conozco ese color."
+    },
+    {
+      "start_ms": 162220,
+      "end_ms": 167000,
+      "speaker": "ries",
+      "spa": "Es el del arroz que dejas olvidado en la arrocera unos tres años."
+    },
+    {
+      "start_ms": 167515,
+      "end_ms": 170595,
+      "speaker": "ries",
+      "spa": "Por cierto, Sion, ¿ya le puedo pegar?"
+    },
+    {
+      "start_ms": 170675,
+      "end_ms": 174430,
+      "speaker": "amber",
+      "spa": "¡U-usted es la del otro día en el aeropuerto!"
+    },
+    {
+      "start_ms": 174510,
+      "end_ms": 177265,
+      "speaker": "amber",
+      "spa": "¡Aaaah! ¡Haga el favor de irse!"
+    },
+    {
+      "start_ms": 177345,
+      "end_ms": 179300,
+      "speaker": "amber",
+      "spa": "S-si vuelve a atacar, pulsaré el botón"
+    },
+    {
+      "start_ms": 179660,
+      "end_ms": 181530,
+      "speaker": "amber",
+      "spa": "para volar la Ciudad de Misaki."
+    },
+    {
+      "start_ms": 181710,
+      "end_ms": 183690,
+      "speaker": "amber",
+      "spa": "¡Defensa propia al estilo Kohaku!"
+    },
+    {
+      "start_ms": 183690,
+      "end_ms": 185440,
+      "speaker": "sion",
+      "spa": "Ries, atrás."
+    },
+    {
+      "start_ms": 185780,
+      "end_ms": 187415,
+      "speaker": "sion",
+      "spa": "Tranquila, doctora."
+    },
+    {
+      "start_ms": 187495,
+      "end_ms": 189645,
+      "speaker": "sion",
+      "spa": "Venimos a hacer negocios."
+    },
+    {
+      "start_ms": 189820,
+      "end_ms": 193110,
+      "speaker": "sion",
+      "spa": "Las dos vendimos el alma por el bien de la humanidad."
+    },
+    {
+      "start_ms": 193435,
+      "end_ms": 194945,
+      "speaker": "sion",
+      "spa": "No le haré daño."
+    },
+    {
+      "start_ms": 195025,
+      "end_ms": 198890,
+      "speaker": "amber",
+      "spa": "¿D-de verdad? ¿Me lo asegura?"
+    },
+    {
+      "start_ms": 198985,
+      "end_ms": 201685,
+      "speaker": "amber",
+      "spa": "¡Nada de mentiras, eh!"
+    },
+    {
+      "start_ms": 201765,
+      "end_ms": 203255,
+      "speaker": "sion",
+      "spa": "Por supuesto."
+    },
+    {
+      "start_ms": 203335,
+      "end_ms": 205945,
+      "speaker": "sion",
+      "spa": "Ya sabe cuánto detesto la mentira."
+    },
+    {
+      "start_ms": 206275,
+      "end_ms": 209100,
+      "speaker": "sion",
+      "spa": "Y bien, ¿de verdad funciona ese gel?"
+    },
+    {
+      "start_ms": 209180,
+      "end_ms": 210380,
+      "speaker": "amber",
+      "spa": "¡Ah, sí!"
+    },
+    {
+      "start_ms": 210495,
+      "end_ms": 212380,
+      "speaker": "amber",
+      "spa": "A la vista y al tacto es algo..."
+    },
+    {
+      "start_ms": 212730,
+      "end_ms": 215800,
+      "speaker": "amber",
+      "spa": "¡pero le garantizo los resultados!"
+    },
+    {
+      "start_ms": 215880,
+      "end_ms": 217720,
+      "speaker": "amber",
+      "spa": "Con una sola aplicación,"
+    },
+    {
+      "start_ms": 217800,
+      "end_ms": 220270,
+      "speaker": "amber",
+      "spa": "hasta el señor bronceado de «Ai no Memory»"
+    },
+    {
+      "start_ms": 220675,
+      "end_ms": 223530,
+      "speaker": "amber",
+      "spa": "¡se vuelve un niño paliducho en un instante!"
+    },
+    {
+      "start_ms": 223610,
+      "end_ms": 228005,
+      "speaker": "ries",
+      "spa": "¿Eh? ¿Un protector solar que te cambia el color de piel?"
+    },
+    {
+      "start_ms": 228085,
+      "end_ms": 230975,
+      "speaker": "amber",
+      "spa": "B-bien está lo que bien acaba, ¿no?"
+    },
+    {
+      "start_ms": 231055,
+      "end_ms": 232920,
+      "speaker": "amber",
+      "spa": "¡Vamos, vamos, pruébelo!"
+    },
+    {
+      "start_ms": 233000,
+      "end_ms": 239160,
+      "speaker": "satsuki",
+      "spa": "Ah, bueno. A ver... Un par de gotitas en el dorso de la mano..."
+    },
+    {
+      "start_ms": 240275,
+      "end_ms": 243085,
+      "speaker": "satsuki",
+      "spa": "¡Ah! Se siente muy fresco."
+    },
+    {
+      "start_ms": 243165,
+      "end_ms": 243845,
+      "speaker": "amber",
+      "spa": "Sí."
+    },
+    {
+      "start_ms": 243925,
+      "end_ms": 246915,
+      "speaker": "amber",
+      "spa": "Sabor a carne cruda con menta. Porque sí."
+    },
+    {
+      "start_ms": 246995,
+      "end_ms": 250970,
+      "speaker": "ries",
+      "spa": "¿Carne cruda...? Un momento, ¿una pomada con sabor?"
+    },
+    {
+      "start_ms": 251255,
+      "end_ms": 253950,
+      "speaker": "sion",
+      "spa": "Una fórmula tan original como siempre."
+    },
+    {
+      "start_ms": 254030,
+      "end_ms": 256760,
+      "speaker": "satsuki",
+      "spa": "¿De verdad basta con ponerme esto?"
+    },
+    {
+      "start_ms": 256840,
+      "end_ms": 259105,
+      "speaker": "amber",
+      "spa": "¿Quiere comprobarlo?"
+    },
+    {
+      "start_ms": 259185,
+      "end_ms": 263045,
+      "speaker": "amber",
+      "spa": "Justo ahí entra un rayo de sol por el tragaluz."
+    },
+    {
+      "start_ms": 263125,
+      "end_ms": 265990,
+      "speaker": "amber",
+      "spa": "Intente poner la punta de un dedo al sol."
+    },
+    {
+      "start_ms": 266070,
+      "end_ms": 268800,
+      "speaker": "satsuki",
+      "spa": "B-bueno... Solo un poquito, que me da miedo..."
+    },
+    {
+      "start_ms": 269965,
+      "end_ms": 272600,
+      "speaker": "satsuki",
+      "spa": "¡Increíble! ¡No me pasa nada, Sion!"
+    },
+    {
+      "start_ms": 272700,
+      "end_ms": 276100,
+      "speaker": "amber",
+      "spa": "¡Sí! ¡Lo logré! ¡El experimento fue un éxito!"
+    },
+    {
+      "start_ms": 276495,
+      "end_ms": 277285,
+      "speaker": "satsuki",
+      "spa": "¡¿Experimento?!"
+    },
+    {
+      "start_ms": 277350,
+      "end_ms": 280710,
+      "speaker": "ries",
+      "spa": "Bien, empecemos con un puñetazo de una tonelada."
+    },
+    {
+      "start_ms": 280790,
+      "end_ms": 282565,
+      "speaker": "amber",
+      "spa": "¡E-era broma!"
+    },
+    {
+      "start_ms": 282645,
+      "end_ms": 285900,
+      "speaker": "amber",
+      "spa": "¡Vamos, si esa frase es de rigor!"
+    },
+    {
+      "start_ms": 286155,
+      "end_ms": 290270,
+      "speaker": "amber",
+      "spa": "Vaya, el jovencito del escudo no sabe leer el ambiente, ¿eh?"
+    },
+    {
+      "start_ms": 290350,
+      "end_ms": 293025,
+      "speaker": "ries",
+      "spa": "Pero si soy una chica..."
+    },
+    {
+      "start_ms": 293105,
+      "end_ms": 295860,
+      "speaker": "amber",
+      "spa": "Ah, ¿dijeron que lo iban a usar al aire libre?"
+    },
+    {
+      "start_ms": 296080,
+      "end_ms": 297590,
+      "speaker": "satsuki",
+      "spa": "¡Sí, en la piscina!"
+    },
+    {
+      "start_ms": 297670,
+      "end_ms": 299325,
+      "speaker": "amber",
+      "spa": "Ay, conque era eso..."
+    },
+    {
+      "start_ms": 299825,
+      "end_ms": 301205,
+      "speaker": "amber",
+      "spa": "Cuánto lo siento."
+    },
+    {
+      "start_ms": 301285,
+      "end_ms": 304855,
+      "speaker": "amber",
+      "spa": "En ese caso, van a necesitar unos accesorios opcionales."
+    },
+    {
+      "start_ms": 305305,
+      "end_ms": 307700,
+      "speaker": "amber",
+      "spa": "Si salen solo con la piel protegida"
+    },
+    {
+      "start_ms": 308145,
+      "end_ms": 310760,
+      "speaker": "amber",
+      "spa": "y, por ejemplo, el sol se refleja en el agua"
+    },
+    {
+      "start_ms": 311080,
+      "end_ms": 313180,
+      "speaker": "amber",
+      "spa": "y les entra por la boca o la nariz,"
+    },
+    {
+      "start_ms": 313260,
+      "end_ms": 315770,
+      "speaker": "amber",
+      "spa": "empezarán a quemarse por dentro."
+    },
+    {
+      "start_ms": 316085,
+      "end_ms": 317280,
+      "speaker": "sion",
+      "spa": "Entiendo."
+    },
+    {
+      "start_ms": 317360,
+      "end_ms": 319755,
+      "speaker": "sion",
+      "spa": "Entonces también se nos quemarán los ojos."
+    },
+    {
+      "start_ms": 319835,
+      "end_ms": 324625,
+      "speaker": "sion",
+      "spa": "Se licuarán, así, como los de un ahogado tras seis meses bajo el agua."
+    },
+    {
+      "start_ms": 324705,
+      "end_ms": 326000,
+      "speaker": "satsuki",
+      "spa": "¡Aaaaah...!"
+    },
+    {
+      "start_ms": 326065,
+      "end_ms": 330180,
+      "speaker": "ries",
+      "spa": "P-por favor, ahórrame esas historias de terror."
+    },
+    {
+      "start_ms": 330260,
+      "end_ms": 335035,
+      "speaker": "satsuki",
+      "spa": "P-pero si tiene accesorios es porque hay una solución, ¿verdad?"
+    },
+    {
+      "start_ms": 335115,
+      "end_ms": 336760,
+      "speaker": "amber",
+      "spa": "¡Por supuesto!"
+    },
+    {
+      "start_ms": 336840,
+      "end_ms": 337780,
+      "speaker": "amber",
+      "spa": "Plan A."
+    },
+    {
+      "start_ms": 337860,
+      "end_ms": 340540,
+      "speaker": "amber",
+      "spa": "Con esta máscara de pelota de goma"
+    },
+    {
+      "start_ms": 340620,
+      "end_ms": 343735,
+      "speaker": "amber",
+      "spa": "solo tendrán que untarse el cuerpo. ¡Así de fácil!"
+    },
+    {
+      "start_ms": 345650,
+      "end_ms": 372595,
+      "speaker": "mask_voice",
+      "spa": "¡Soy yo, mamá! ¡Soy yo, mamá! (Se repite una y otra vez)"
+    },
+    {
+      "start_ms": 348535,
+      "end_ms": 350470,
+      "speaker": "satsuki",
+      "spa": "¡Aaaaaah!"
+    },
+    {
+      "start_ms": 350550,
+      "end_ms": 353870,
+      "speaker": "satsuki",
+      "spa": "¡¿P-por qué se parece tanto a la máscara de Scream?!"
+    },
+    {
+      "start_ms": 353935,
+      "end_ms": 356935,
+      "speaker": "amber",
+      "spa": "¿Eeeh? ¡Pero si la nuestra salió antes!"
+    },
+    {
+      "start_ms": 357015,
+      "end_ms": 359030,
+      "speaker": "amber",
+      "spa": "El modelo fue un veterano italiano,"
+    },
+    {
+      "start_ms": 359225,
+      "end_ms": 361165,
+      "speaker": "amber",
+      "spa": "¡el señor Sukecchio!"
+    },
+    {
+      "start_ms": 361465,
+      "end_ms": 365510,
+      "speaker": "ries",
+      "spa": "Pues... preferiría no tener que nadar con eso puesto."
+    },
+    {
+      "start_ms": 365695,
+      "end_ms": 367225,
+      "speaker": "sion",
+      "spa": "De acuerdo."
+    },
+    {
+      "start_ms": 367305,
+      "end_ms": 368035,
+      "speaker": "sion",
+      "spa": "Doctora,"
+    },
+    {
+      "start_ms": 368115,
+      "end_ms": 369650,
+      "speaker": "sion",
+      "spa": "si ese es el plan A,"
+    },
+    {
+      "start_ms": 369730,
+      "end_ms": 371365,
+      "speaker": "sion",
+      "spa": "¿significa que hay un plan B?"
+    },
+    {
+      "start_ms": 371820,
+      "end_ms": 376795,
+      "speaker": "amber",
+      "spa": "Je, je. ¡Qué lista es, Sion! Me facilita el trabajo."
+    },
+    {
+      "start_ms": 376875,
+      "end_ms": 381680,
+      "speaker": "amber",
+      "spa": "A ver, a ver... ¿Qué les parece este balde de diseño especial?"
+    },
+    {
+      "start_ms": 382375,
+      "end_ms": 388575,
+      "speaker": "ries",
+      "spa": "¿Un balde... en la cabeza? Bueno, conozco a unos cuantos que se visten así."
+    },
+    {
+      "start_ms": 388655,
+      "end_ms": 391920,
+      "speaker": "amber",
+      "spa": "También pueden usarlo para eso."
+    },
+    {
+      "start_ms": 392000,
+      "end_ms": 398170,
+      "speaker": "amber",
+      "spa": "¡Hasta resiste el talonazo de la señorita Akiha, siempre que no les rompa el cuello!"
+    },
+    {
+      "start_ms": 398380,
+      "end_ms": 403445,
+      "speaker": "amber",
+      "spa": "En fin, creo que será más fácil de entender si lo prueba usted misma."
+    },
+    {
+      "start_ms": 403525,
+      "end_ms": 412820,
+      "speaker": "amber",
+      "spa": "Srta. Yumizuka, ponga agua hasta la línea y disuelva despacio una tapa de superprotector solar."
+    },
+    {
+      "start_ms": 412900,
+      "end_ms": 414100,
+      "speaker": "satsuki",
+      "spa": "Ah, sí."
+    },
+    {
+      "start_ms": 414200,
+      "end_ms": 417300,
+      "speaker": "amber",
+      "spa": "Muy, pero que muy despacio, ¿entendido?"
+    },
+    {
+      "start_ms": 417380,
+      "end_ms": 419130,
+      "speaker": "satsuki",
+      "spa": "Mmm... Sí."
+    },
+    {
+      "start_ms": 422640,
+      "end_ms": 423900,
+      "speaker": "satsuki",
+      "spa": "¿Así está bien?"
+    },
+    {
+      "start_ms": 424035,
+      "end_ms": 430560,
+      "speaker": "amber",
+      "spa": "Perfecto. Ahora sumerja la cara en el balde y siga mis instrucciones."
+    },
+    {
+      "start_ms": 430640,
+      "end_ms": 433240,
+      "speaker": "satsuki",
+      "spa": "¡Sí! Mmm..."
+    },
+    {
+      "start_ms": 433895,
+      "end_ms": 439735,
+      "speaker": "amber",
+      "spa": "Primero, abra los ojos todo lo que pueda y hágalos girar, girar y girar."
+    },
+    {
+      "start_ms": 439840,
+      "end_ms": 442110,
+      "speaker": "amber",
+      "spa": "Levante la mano cuando termine."
+    },
+    {
+      "start_ms": 442190,
+      "end_ms": 443295,
+      "speaker": "satsuki",
+      "spa": "¡Sííí!"
+    },
+    {
+      "start_ms": 443375,
+      "end_ms": 444865,
+      "speaker": "amber",
+      "spa": "Muy bien."
+    },
+    {
+      "start_ms": 444945,
+      "end_ms": 448730,
+      "speaker": "amber",
+      "spa": "Ahora, sin sacar la cara del agua, repita después de mí."
+    },
+    {
+      "start_ms": 449045,
+      "end_ms": 452285,
+      "speaker": "amber",
+      "spa": "A, e, i, u, e, o, a, o."
+    },
+    {
+      "start_ms": 452580,
+      "end_ms": 456335,
+      "speaker": "satsuki",
+      "spa": "Blu, blu, blu, blu..."
+    },
+    {
+      "start_ms": 456430,
+      "end_ms": 457450,
+      "speaker": "amber",
+      "spa": "¡Otra vez!"
+    },
+    {
+      "start_ms": 457500,
+      "end_ms": 459160,
+      "speaker": "ries",
+      "spa": "¡Espera, está bajo el agua!"
+    },
+    {
+      "start_ms": 459475,
+      "end_ms": 460585,
+      "speaker": "amber",
+      "spa": "¡Claro que sí!"
+    },
+    {
+      "start_ms": 460665,
+      "end_ms": 465280,
+      "speaker": "satsuki",
+      "spa": "Blu, blu, blu, blu..."
+    },
+    {
+      "start_ms": 465360,
+      "end_ms": 471180,
+      "speaker": "amber",
+      "spa": "¡Muy bien! Y para terminar, ¿podría respirar hondo sin moverse de ahí?"
+    },
+    {
+      "start_ms": 471260,
+      "end_ms": 477210,
+      "speaker": "amber",
+      "spa": "Tragará un poco de agua, pero así quedará recubierta hasta por dentro."
+    },
+    {
+      "start_ms": 478695,
+      "end_ms": 481320,
+      "speaker": "ries",
+      "spa": "¿Segura de que se usa así?"
+    },
+    {
+      "start_ms": 481400,
+      "end_ms": 488560,
+      "speaker": "amber",
+      "spa": "Sí. Es para clientes no humanos, así que el modo de empleo es algo especial."
+    },
+    {
+      "start_ms": 488640,
+      "end_ms": 491825,
+      "speaker": "satsuki",
+      "spa": "Glub, glub, glub..."
+    },
+    {
+      "start_ms": 491905,
+      "end_ms": 494615,
+      "speaker": "ries",
+      "spa": "No le hará daño a Satsuki, ¿verdad?"
+    },
+    {
+      "start_ms": 495795,
+      "end_ms": 504235,
+      "speaker": "amber",
+      "spa": "Mmm... Yo no lo tocaría sin guantes. Hasta diluirlo sin este balde es peligroso."
+    },
+    {
+      "start_ms": 504315,
+      "end_ms": 504975,
+      "speaker": "satsuki",
+      "spa": "¡¿Qué?!"
+    },
+    {
+      "start_ms": 505055,
+      "end_ms": 509020,
+      "speaker": "amber",
+      "spa": "¡Aaaah! ¡Una sola gota y estoy perdida! ¡Dispositivo Kohaku!"
+    },
+    {
+      "start_ms": 509100,
+      "end_ms": 513570,
+      "speaker": "ries",
+      "spa": "¡Qué rapidez! Un momento, ¡no vendas algo que tú misma esquivas a toda costa!"
+    },
+    {
+      "start_ms": 513710,
+      "end_ms": 519000,
+      "speaker": "sion",
+      "spa": "¡Espera, Ries! Verifiquemos los hechos antes de hacer justicia a puñetazos."
+    },
+    {
+      "start_ms": 519880,
+      "end_ms": 524860,
+      "speaker": "sion",
+      "spa": "Doctora, si es soluble en agua, ¿no se irá al entrar a la piscina?"
+    },
+    {
+      "start_ms": 524940,
+      "end_ms": 529850,
+      "speaker": "amber",
+      "spa": "¡Vaya, Sion! ¡Sabía que usted daría en el clavo!"
+    },
+    {
+      "start_ms": 530035,
+      "end_ms": 534120,
+      "speaker": "amber",
+      "spa": "¡Ahí es donde entra en juego este sellador impermeable!"
+    },
+    {
+      "start_ms": 534200,
+      "end_ms": 539530,
+      "speaker": "amber",
+      "spa": "Con una capa más, aunque se pongan bajo las cataratas del Niágara,"
+    },
+    {
+      "start_ms": 539610,
+      "end_ms": 541595,
+      "speaker": "amber",
+      "spa": "¡no se irá ni una gota!"
+    },
+    {
+      "start_ms": 541675,
+      "end_ms": 542550,
+      "speaker": "amber",
+      "spa": "¡Suzanne!"
+    },
+    {
+      "start_ms": 542630,
+      "end_ms": 543830,
+      "speaker": "amber",
+      "spa": "¡Guau!"
+    },
+    {
+      "start_ms": 544530,
+      "end_ms": 548825,
+      "speaker": "ries",
+      "spa": "Primero dijo que bastaba una aplicación y ahora, un producto tras otro..."
+    },
+    {
+      "start_ms": 548955,
+      "end_ms": 551150,
+      "speaker": "ries",
+      "spa": "Esta mujer... sabe vender."
+    },
+    {
+      "start_ms": 552090,
+      "end_ms": 553560,
+      "speaker": "amber",
+      "spa": "Es usted muy amable."
+    },
+    {
+      "start_ms": 553640,
+      "end_ms": 555495,
+      "speaker": "amber",
+      "spa": "¡Vamos, Sion, le toca!"
+    },
+    {
+      "start_ms": 555575,
+      "end_ms": 557880,
+      "speaker": "amber",
+      "spa": "A, e, i, u, e, o, a, o."
+    },
+    {
+      "start_ms": 557960,
+      "end_ms": 559780,
+      "speaker": "amber",
+      "spa": "¡Y con ganas!"
+    },
+    {
+      "start_ms": 559860,
+      "end_ms": 563630,
+      "speaker": "satsuki",
+      "spa": "Disculpe... ¿Esto también es... veneno?"
+    },
+    {
+      "start_ms": 563710,
+      "end_ms": 568130,
+      "speaker": "amber",
+      "spa": "Ah, por nada del mundo vayan a abrirlo dentro de la tienda."
+    },
+    {
+      "start_ms": 568210,
+      "end_ms": 570890,
+      "speaker": "amber",
+      "spa": "Úsenlo siempre al aire libre"
+    },
+    {
+      "start_ms": 570970,
+      "end_ms": 574355,
+      "speaker": "amber",
+      "spa": "y comprueben antes que no haya gente normal cerca."
+    },
+    {
+      "start_ms": 574505,
+      "end_ms": 576950,
+      "speaker": "ries",
+      "spa": "Eso se llama bioterrorismo."
+    },
+    {
+      "start_ms": 577030,
+      "end_ms": 578480,
+      "speaker": "ries",
+      "spa": "¡¿Sion, tú también?!"
+    },
+    {
+      "start_ms": 578575,
+      "end_ms": 583865,
+      "speaker": "sion",
+      "spa": "Blu, blu, blu, blu..."
+    },
+    {
+      "start_ms": 585690,
+      "end_ms": 589335,
+      "speaker": "sion",
+      "spa": "Uf... Hasta el veneno tiene sus usos, Ries."
+    },
+    {
+      "start_ms": 589665,
+      "end_ms": 590595,
+      "speaker": "sion",
+      "spa": "Además,"
+    },
+    {
+      "start_ms": 590675,
+      "end_ms": 594200,
+      "speaker": "sion",
+      "spa": "ya dicen que hay una fina línea entre la genialidad y... eso."
+    },
+    {
+      "start_ms": 594410,
+      "end_ms": 596095,
+      "speaker": "sion",
+      "spa": "Es una mujer problemática,"
+    },
+    {
+      "start_ms": 596175,
+      "end_ms": 598020,
+      "speaker": "sion",
+      "spa": "pero confío en sus remedios."
+    },
+    {
+      "start_ms": 598165,
+      "end_ms": 600830,
+      "speaker": "amber",
+      "spa": "¡Ay, no, que me sonrojo!"
+    },
+    {
+      "start_ms": 601330,
+      "end_ms": 602830,
+      "speaker": "amber",
+      "spa": "¡Mire quién habla, Sion!"
+    },
+    {
+      "start_ms": 603085,
+      "end_ms": 604810,
+      "speaker": "amber",
+      "spa": "¡El callejón hecho pirámide!"
+    },
+    {
+      "start_ms": 605150,
+      "end_ms": 607955,
+      "speaker": "amber",
+      "spa": "¡Usted sí que no sabe leer el ambiente!"
+    },
+    {
+      "start_ms": 608035,
+      "end_ms": 612065,
+      "speaker": "satsuki",
+      "spa": "Bueno, entonces, ¿nos da el juego completo?"
+    },
+    {
+      "start_ms": 612145,
+      "end_ms": 615780,
+      "speaker": "satsuki",
+      "spa": "Eh... Ries, quería pedirte un favor..."
+    },
+    {
+      "start_ms": 618040,
+      "end_ms": 620430,
+      "speaker": "ries",
+      "spa": "En fin, qué remedio."
+    },
+    {
+      "start_ms": 620520,
+      "end_ms": 621645,
+      "speaker": "ries",
+      "spa": "Oye, tendera."
+    },
+    {
+      "start_ms": 621725,
+      "end_ms": 623055,
+      "speaker": "ries",
+      "spa": "¿Cuánto para dos?"
+    },
+    {
+      "start_ms": 623135,
+      "end_ms": 625415,
+      "speaker": "amber",
+      "spa": "¡Muchas gracias por su compra!"
+    },
+    {
+      "start_ms": 625495,
+      "end_ms": 626630,
+      "speaker": "amber",
+      "spa": "El sol de verano"
+    },
+    {
+      "start_ms": 626710,
+      "end_ms": 629900,
+      "speaker": "amber",
+      "spa": "es el peor enemigo de la piel de una doncella."
+    },
+    {
+      "start_ms": 630095,
+      "end_ms": 640760,
+      "speaker": "amber",
+      "spa": "Por el lanzamiento del superprotector solar, ¡les haré un descuentazo! El total es... ¡esto!"
+    },
+    {
+      "start_ms": 640855,
+      "end_ms": 646510,
+      "speaker": "ries",
+      "spa": "¡¿Qué?! M-mi sueldo de toda una semana..."
+    },
+    {
+      "start_ms": 646590,
+      "end_ms": 652800,
+      "speaker": "sion",
+      "spa": "Por la calidad de los ingredientes y el costo de conseguirlos, el precio es justo."
+    },
+    {
+      "start_ms": 652880,
+      "end_ms": 655430,
+      "speaker": "satsuki",
+      "spa": "Eh... Ries..."
+    },
+    {
+      "start_ms": 657830,
+      "end_ms": 663590,
+      "speaker": "ries",
+      "spa": "Tranquila, Satsuki, yo me encargo. Por ustedes dos, eso no es nada."
+    },
+    {
+      "start_ms": 663670,
+      "end_ms": 667290,
+      "speaker": "ries",
+      "spa": "¡Maldita sea! ¡Toma el dinero, criada sospechosa!"
+    },
+    {
+      "start_ms": 668300,
+      "end_ms": 669840,
+      "speaker": "amber",
+      "spa": "¡Pago recibido!"
+    },
+    {
+      "start_ms": 669920,
+      "end_ms": 675095,
+      "speaker": "amber",
+      "spa": "Les regalo el removedor para quitarse el sellador impermeable de la piel."
+    },
+    {
+      "start_ms": 675365,
+      "end_ms": 681335,
+      "speaker": "amber",
+      "spa": "Las instrucciones están en el envase. Léanlas con cuidado antes de usarlo."
+    },
+    {
+      "start_ms": 681450,
+      "end_ms": 683355,
+      "speaker": "ries",
+      "spa": "¿Esto también es veneno?"
+    },
+    {
+      "start_ms": 683435,
+      "end_ms": 686585,
+      "speaker": "amber",
+      "spa": "No, no. Hasta puede lamerlo sin problema."
+    },
+    {
+      "start_ms": 686710,
+      "end_ms": 693920,
+      "speaker": "amber",
+      "spa": "Eso sí, podría explotar si recibe un golpe, así que trátenlo con mucho cuidado."
+    },
+    {
+      "start_ms": 694000,
+      "end_ms": 699545,
+      "speaker": "ries",
+      "spa": "Uf... Nunca había oído hablar de un desmaquillante explosivo..."
+    },
+    {
+      "start_ms": 703190,
+      "end_ms": 707485,
+      "speaker": "amber",
+      "spa": "¡Muchas gracias por su compra! ¡Vuelvan pronto!"
+    },
+    {
+      "start_ms": 712990,
+      "end_ms": 716840,
+      "speaker": "ries",
+      "spa": "Uf... Me apesta la boca a carne cruda con menta..."
+    },
+    {
+      "start_ms": 716920,
+      "end_ms": 718160,
+      "speaker": "sion",
+      "spa": "De verdad..."
+    },
+    {
+      "start_ms": 718240,
+      "end_ms": 720920,
+      "speaker": "sion",
+      "spa": "Si tú ni siquiera necesitabas protector solar."
+    },
+    {
+      "start_ms": 721125,
+      "end_ms": 725785,
+      "speaker": "ries",
+      "spa": "Es que me daba pena ser la única que se quedara fuera."
+    },
+    {
+      "start_ms": 726855,
+      "end_ms": 728100,
+      "speaker": "arc",
+      "spa": "¡Ya volvieron!"
+    },
+    {
+      "start_ms": 728680,
+      "end_ms": 732215,
+      "speaker": "arc",
+      "spa": "Veamos... Están las tres. ¡Pues en marcha!"
+    },
+    {
+      "start_ms": 732510,
+      "end_ms": 736190,
+      "speaker": "ries",
+      "spa": "Me inquieta que hayas tenido que contarnos."
+    },
+    {
+      "start_ms": 736705,
+      "end_ms": 741110,
+      "speaker": "ries",
+      "spa": "¿Y si hacemos algo con esa tienda antes de que haya víctimas?"
+    },
+    {
+      "start_ms": 741265,
+      "end_ms": 745110,
+      "speaker": "arc",
+      "spa": "Ah, por ahí no se vuelve. ¡Por aquí, por aquí!"
+    },
+    {
+      "start_ms": 755600,
+      "end_ms": 758975,
+      "speaker": "satsuki",
+      "spa": "¿Eh? ¿Este es el patio trasero de la casa de Tohno?"
+    },
+    {
+      "start_ms": 759240,
+      "end_ms": 761100,
+      "speaker": "arc",
+      "spa": "Sí, ese mismo."
+    },
+    {
+      "start_ms": 761200,
+      "end_ms": 764790,
+      "speaker": "ries",
+      "spa": "¡Pero si por la superficie habríamos llegado enseguida!"
+    },
+    {
+      "start_ms": 764870,
+      "end_ms": 770095,
+      "speaker": "arc",
+      "spa": "¿De qué hablas? ¡Vinimos porque Sion y Sacchin no pueden salir de día!"
+    },
+    {
+      "start_ms": 770175,
+      "end_ms": 773690,
+      "speaker": "ries",
+      "spa": "Ah, cierto... Lo olvidé."
+    },
+    {
+      "start_ms": 773855,
+      "end_ms": 778845,
+      "speaker": "arc",
+      "spa": "De veras, no sé si eres de lo más responsable o una despistada."
+    },
+    {
+      "start_ms": 779610,
+      "end_ms": 783695,
+      "speaker": "satsuki",
+      "spa": "Ries es muy responsable, pero también tiene sus despistes."
+    },
+    {
+      "start_ms": 783775,
+      "end_ms": 788140,
+      "speaker": "ries",
+      "spa": "Ah, ¿sí? No me había dado cuenta de ninguna de las dos cosas."
+    },
+    {
+      "start_ms": 788220,
+      "end_ms": 791075,
+      "speaker": "ries",
+      "spa": "Pero con lo responsable que es Sion,"
+    },
+    {
+      "start_ms": 791155,
+      "end_ms": 794260,
+      "speaker": "ries",
+      "spa": "bien puedo permitirme algún que otro despiste, ¿no?"
+    },
+    {
+      "start_ms": 794590,
+      "end_ms": 798680,
+      "speaker": "sion",
+      "spa": "Ay... No te vendría mal tener algo más de sentido del peligro..."
+    },
+    {
+      "start_ms": 799555,
+      "end_ms": 801805,
+      "speaker": "sion",
+      "spa": "Ah, ya veo."
+    },
+    {
+      "start_ms": 801940,
+      "end_ms": 805050,
+      "speaker": "sion",
+      "spa": "No tengo la menor idea de qué contiene,"
+    },
+    {
+      "start_ms": 805440,
+      "end_ms": 808120,
+      "speaker": "sion",
+      "spa": "pero sí, puedo estar al sol sin problemas."
+    },
+    {
+      "start_ms": 808215,
+      "end_ms": 812880,
+      "speaker": "ries",
+      "spa": "Vaya, ¿ni una experta en alquimia como tú lo sabe?"
+    },
+    {
+      "start_ms": 813745,
+      "end_ms": 815840,
+      "speaker": "ries",
+      "spa": "¿Quién es esa criada?"
+    },
+    {
+      "start_ms": 815920,
+      "end_ms": 818390,
+      "speaker": "ries",
+      "spa": "¿Uno de esos yokai que solo hay en Japón?"
+    },
+    {
+      "start_ms": 818470,
+      "end_ms": 822495,
+      "speaker": "arc",
+      "spa": "Mmm... No creo que sea un espíritu shojo ni nada de eso."
+    },
+    {
+      "start_ms": 822575,
+      "end_ms": 825975,
+      "speaker": "arc",
+      "spa": "En fin, aquí solo trabaja de criada."
+    },
+    {
+      "start_ms": 826055,
+      "end_ms": 829575,
+      "speaker": "ries",
+      "spa": "Mmm... Primero, ese túnel subterráneo..."
+    },
+    {
+      "start_ms": 829655,
+      "end_ms": 833505,
+      "speaker": "ries",
+      "spa": "Y ahora resulta que tienen de criada a una mujer tan peligrosa..."
+    },
+    {
+      "start_ms": 833585,
+      "end_ms": 835830,
+      "speaker": "ries",
+      "spa": "Esta mansión es un antro de demonios."
+    },
+    {
+      "start_ms": 835910,
+      "end_ms": 839020,
+      "speaker": "arc",
+      "spa": "¿Tú crees? Aquí se vive muy bien."
+    },
+    {
+      "start_ms": 839100,
+      "end_ms": 840710,
+      "speaker": "arc",
+      "spa": "La hermanita es divertida"
+    },
+    {
+      "start_ms": 840790,
+      "end_ms": 842960,
+      "speaker": "arc",
+      "spa": "y el bosque de atrás nunca me aburre."
+    },
+    {
+      "start_ms": 843405,
+      "end_ms": 845835,
+      "speaker": "arc",
+      "spa": "Pero hablando de qué hacer ahora..."
+    },
+    {
+      "start_ms": 845915,
+      "end_ms": 847600,
+      "speaker": "arc",
+      "spa": "¡Ya que estamos, vamos al mar!"
+    },
+    {
+      "start_ms": 847800,
+      "end_ms": 849870,
+      "speaker": "satsuki",
+      "spa": "¡Bien pensado, Arcueid!"
+    },
+    {
+      "start_ms": 849950,
+      "end_ms": 852770,
+      "speaker": "satsuki",
+      "spa": "¡Sííí! ¡Yo me apunto!"
+    },
+    {
+      "start_ms": 852850,
+      "end_ms": 856775,
+      "speaker": "sion",
+      "spa": "Eh... Satsuki... Me cuesta mucho decirte esto, pero..."
+    },
+    {
+      "start_ms": 856855,
+      "end_ms": 857905,
+      "speaker": "satsuki",
+      "spa": "¿Mmm?"
+    }
+  ]
+}

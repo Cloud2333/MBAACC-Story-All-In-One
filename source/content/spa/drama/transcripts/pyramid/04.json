@@ -1,0 +1,1278 @@
+{
+  "id": "pyramid/04",
+  "locale": "spa",
+  "cues": [
+    {
+      "start_ms": 5240,
+      "end_ms": 6890,
+      "speaker": "ries",
+      "spa": "Hay una puerta."
+    },
+    {
+      "start_ms": 6995,
+      "end_ms": 11130,
+      "speaker": "akiha",
+      "spa": "No había ni una bifurcación... ¿Será este el único cuarto?"
+    },
+    {
+      "start_ms": 11245,
+      "end_ms": 13775,
+      "speaker": "sion",
+      "spa": "Tal vez sea un punto intermedio."
+    },
+    {
+      "start_ms": 13870,
+      "end_ms": 16200,
+      "speaker": "sion",
+      "spa": "No hay trampas. Abrámosla."
+    },
+    {
+      "start_ms": 16200,
+      "end_ms": 20600,
+      "speaker": "satsuki",
+      "spa": "¿Eh...? Esta puerta me resulta familiar..."
+    },
+    {
+      "start_ms": 23300,
+      "end_ms": 25085,
+      "speaker": "ries",
+      "spa": "¿Qué lugar es este?"
+    },
+    {
+      "start_ms": 25165,
+      "end_ms": 29125,
+      "speaker": "sion",
+      "spa": "Por lo que se ve, parece la habitación de una chica."
+    },
+    {
+      "start_ms": 29205,
+      "end_ms": 30995,
+      "speaker": "akiha",
+      "spa": "¿La habitación de una chica?"
+    },
+    {
+      "start_ms": 31075,
+      "end_ms": 33780,
+      "speaker": "sion",
+      "spa": "Ahora que lo recuerdo, Satsuki pidió una así."
+    },
+    {
+      "start_ms": 31955,
+      "end_ms": 35235,
+      "speaker": "satsuki",
+      "spa": "¡A-aaah! ¡No, no! ¡No miren!"
+    },
+    {
+      "start_ms": 35270,
+      "end_ms": 36260,
+      "speaker": "ries",
+      "spa": "¿Qué pasa, Satsuki?"
+    },
+    {
+      "start_ms": 36260,
+      "end_ms": 39430,
+      "speaker": "satsuki",
+      "spa": "¡E-esta es mi habitación!"
+    },
+    {
+      "start_ms": 40120,
+      "end_ms": 42935,
+      "speaker": "ries",
+      "spa": "Mmm, al menos sí cumplió con lo que pediste."
+    },
+    {
+      "start_ms": 43235,
+      "end_ms": 46135,
+      "speaker": "ries",
+      "spa": "Aunque la distribución es una locura."
+    },
+    {
+      "start_ms": 46405,
+      "end_ms": 47805,
+      "speaker": "sion",
+      "spa": "En efecto."
+    },
+    {
+      "start_ms": 47885,
+      "end_ms": 52640,
+      "speaker": "sion",
+      "spa": "Cruzar siempre el cuarto de Satsuki para subir quizá resulte algo incómodo."
+    },
+    {
+      "start_ms": 52640,
+      "end_ms": 53620,
+      "speaker": "satsuki",
+      "spa": "¡¿Algo?!"
+    },
+    {
+      "start_ms": 53650,
+      "end_ms": 55310,
+      "speaker": "satsuki",
+      "spa": "¡Es tremendamente incómodo!"
+    },
+    {
+      "start_ms": 56840,
+      "end_ms": 59385,
+      "speaker": "akiha",
+      "spa": "Basta de charlar."
+    },
+    {
+      "start_ms": 59860,
+      "end_ms": 61035,
+      "speaker": "akiha",
+      "spa": "En guardia."
+    },
+    {
+      "start_ms": 61115,
+      "end_ms": 63415,
+      "speaker": "akiha",
+      "spa": "No nos dejarán pasar tan fácilmente."
+    },
+    {
+      "start_ms": 63495,
+      "end_ms": 65095,
+      "speaker": "satsuki",
+      "spa": "¿Eh?"
+    },
+    {
+      "start_ms": 65380,
+      "end_ms": 66780,
+      "speaker": "ries",
+      "spa": "Algo está bajando."
+    },
+    {
+      "start_ms": 66860,
+      "end_ms": 68940,
+      "speaker": "satsuki",
+      "spa": "¡Esto es una construcción ilegal!"
+    },
+    {
+      "start_ms": 69020,
+      "end_ms": 72825,
+      "speaker": "satsuki",
+      "spa": "¡En mi cuarto no había una góndola escondida en el techo!"
+    },
+    {
+      "start_ms": 72875,
+      "end_ms": 75895,
+      "speaker": "neco",
+      "spa": "No te pongas así, miau, señorita Sin Futuro."
+    },
+    {
+      "start_ms": 76000,
+      "end_ms": 77760,
+      "speaker": "neco",
+      "spa": "Una o dos casas defectuosas"
+    },
+    {
+      "start_ms": 78170,
+      "end_ms": 82330,
+      "speaker": "neco",
+      "spa": "ya ni se consideran un problema social, miau."
+    },
+    {
+      "start_ms": 83565,
+      "end_ms": 86280,
+      "speaker": "sion",
+      "spa": "¡¿Q-qué es?! ¡Parece un mochi Yukimi a medio derretir!"
+    },
+    {
+      "start_ms": 86475,
+      "end_ms": 88175,
+      "speaker": "neco",
+      "spa": "Je, je, je."
+    },
+    {
+      "start_ms": 88255,
+      "end_ms": 91045,
+      "speaker": "neco",
+      "spa": "Qué honor recibir semejante presentación."
+    },
+    {
+      "start_ms": 91125,
+      "end_ms": 92175,
+      "speaker": "neco",
+      "spa": "¡Así es!"
+    },
+    {
+      "start_ms": 92270,
+      "end_ms": 94670,
+      "speaker": "neco",
+      "spa": "¡Mi nombre es Neco-Arc!"
+    },
+    {
+      "start_ms": 94910,
+      "end_ms": 97190,
+      "speaker": "neco",
+      "spa": "¡Soberana de este cuarto de señorita!"
+    },
+    {
+      "start_ms": 97585,
+      "end_ms": 101530,
+      "speaker": "neco",
+      "spa": "¡La pobre belleza que carga sola con la maldición de la mala animación!"
+    },
+    {
+      "start_ms": 101610,
+      "end_ms": 102535,
+      "speaker": "neco",
+      "spa": "¿La entrada?"
+    },
+    {
+      "start_ms": 102615,
+      "end_ms": 104890,
+      "speaker": "neco",
+      "spa": "¡Tres sardinas secas, muchas gracias!"
+    },
+    {
+      "start_ms": 105170,
+      "end_ms": 109195,
+      "speaker": "satsuki",
+      "spa": "¡Oye, sal de aquí! ¡Esta es mi habitación!"
+    },
+    {
+      "start_ms": 109430,
+      "end_ms": 113315,
+      "speaker": "neco",
+      "spa": "¿Ah, sí? Yo esperaba en el techo conteniendo el aliento."
+    },
+    {
+      "start_ms": 113395,
+      "end_ms": 115865,
+      "speaker": "neco",
+      "spa": "¿No irrumpieron ustedes después?"
+    },
+    {
+      "start_ms": 115945,
+      "end_ms": 122170,
+      "speaker": "neco",
+      "spa": "¡¿Son de la mafia?! ¡Llegan después que yo y ya quieren echar a patadas a la gata de la casa!"
+    },
+    {
+      "start_ms": 122560,
+      "end_ms": 125655,
+      "speaker": "neco",
+      "spa": "¡Llamaré a la policía aunque me arresten a mí!"
+    },
+    {
+      "start_ms": 125975,
+      "end_ms": 126835,
+      "speaker": "ries",
+      "spa": "Bien."
+    },
+    {
+      "start_ms": 126915,
+      "end_ms": 127820,
+      "speaker": "ries",
+      "spa": "Un gato."
+    },
+    {
+      "start_ms": 127900,
+      "end_ms": 130940,
+      "speaker": "ries",
+      "spa": "¡Ven aquí! ¡Ven aquí, minino!"
+    },
+    {
+      "start_ms": 131020,
+      "end_ms": 134720,
+      "speaker": "satsuki",
+      "spa": "¡A-ay, espera, Ries! ¡No es momento de jugar con el gato...!"
+    },
+    {
+      "start_ms": 134760,
+      "end_ms": 138100,
+      "speaker": "neco",
+      "spa": "E-espera, no, basta... ¡das miedo de verdad!"
+    },
+    {
+      "start_ms": 138400,
+      "end_ms": 139370,
+      "speaker": "neco",
+      "spa": "¡Miauxilio!"
+    },
+    {
+      "start_ms": 139450,
+      "end_ms": 142860,
+      "speaker": "neco",
+      "spa": "¡Sujeten a esa Mega Miau! ¡Da cariño a puñetazos!"
+    },
+    {
+      "start_ms": 142940,
+      "end_ms": 144600,
+      "speaker": "sion",
+      "spa": "¡Ries, cálmate!"
+    },
+    {
+      "start_ms": 144680,
+      "end_ms": 147480,
+      "speaker": "sion",
+      "spa": "¡Tus deseos personales pueden esperar!"
+    },
+    {
+      "start_ms": 147865,
+      "end_ms": 150030,
+      "speaker": "ries",
+      "spa": "Vaya, me dejé llevar..."
+    },
+    {
+      "start_ms": 150110,
+      "end_ms": 151780,
+      "speaker": "ries",
+      "spa": "Perdonen, chicas."
+    },
+    {
+      "start_ms": 151860,
+      "end_ms": 153830,
+      "speaker": "ries",
+      "spa": "Era un gato tan grotesco y adorable"
+    },
+    {
+      "start_ms": 154150,
+      "end_ms": 156025,
+      "speaker": "ries",
+      "spa": "que perdí la compostura."
+    },
+    {
+      "start_ms": 156105,
+      "end_ms": 158665,
+      "speaker": "akiha",
+      "spa": "Entendería que te desmayaras al verlo,"
+    },
+    {
+      "start_ms": 158825,
+      "end_ms": 161295,
+      "speaker": "akiha",
+      "spa": "pero hay gustos para todo en este mundo."
+    },
+    {
+      "start_ms": 163335,
+      "end_ms": 165350,
+      "speaker": "neco",
+      "spa": "Qué barbaridad..."
+    },
+    {
+      "start_ms": 165430,
+      "end_ms": 167895,
+      "speaker": "neco",
+      "spa": "¿Llamar a un gato a puñetazos?"
+    },
+    {
+      "start_ms": 168115,
+      "end_ms": 169900,
+      "speaker": "neco",
+      "spa": "Ni invocar tormentas"
+    },
+    {
+      "start_ms": 169900,
+      "end_ms": 172345,
+      "speaker": "neco",
+      "spa": "con un tambor fue tan original, ¡miau!"
+    },
+    {
+      "start_ms": 174025,
+      "end_ms": 176295,
+      "speaker": "neco",
+      "spa": "Se rompió el motor de la góndola."
+    },
+    {
+      "start_ms": 176375,
+      "end_ms": 177805,
+      "speaker": "sion",
+      "spa": "Mejor así."
+    },
+    {
+      "start_ms": 177885,
+      "end_ms": 181550,
+      "speaker": "sion",
+      "spa": "Por cierto, ¿ha visto por aquí un robot constructor?"
+    },
+    {
+      "start_ms": 181630,
+      "end_ms": 183490,
+      "speaker": "neco",
+      "spa": "¿Mmm? ¿Yo?"
+    },
+    {
+      "start_ms": 183520,
+      "end_ms": 186610,
+      "speaker": "neco",
+      "spa": "Me pasé todo el rato esperando en el techo. Ni idea, miau."
+    },
+    {
+      "start_ms": 186610,
+      "end_ms": 189110,
+      "speaker": "akiha",
+      "spa": "¡Cuánto tiempo libre tiene este bicho!"
+    },
+    {
+      "start_ms": 189255,
+      "end_ms": 193520,
+      "speaker": "satsuki",
+      "spa": "Eh... tenemos que seguir avanzando."
+    },
+    {
+      "start_ms": 193600,
+      "end_ms": 195360,
+      "speaker": "satsuki",
+      "spa": "¿Nos podrías dejar pasar?"
+    },
+    {
+      "start_ms": 195440,
+      "end_ms": 197120,
+      "speaker": "neco",
+      "spa": "¿Gratis?"
+    },
+    {
+      "start_ms": 197200,
+      "end_ms": 197955,
+      "speaker": "satsuki",
+      "spa": "Sí."
+    },
+    {
+      "start_ms": 198035,
+      "end_ms": 202220,
+      "speaker": "neco",
+      "spa": "¡Miau, miau, miaaau! Si dejara pasar gratis a todo el que me lo pide,"
+    },
+    {
+      "start_ms": 202500,
+      "end_ms": 204795,
+      "speaker": "neco",
+      "spa": "la trama iría sobre ruedas, así que..."
+    },
+    {
+      "start_ms": 204905,
+      "end_ms": 205500,
+      "speaker": "neco",
+      "spa": "¡No, miau!"
+    },
+    {
+      "start_ms": 205500,
+      "end_ms": 207545,
+      "speaker": "satsuki",
+      "spa": "¡Vamos, haz una excepción!"
+    },
+    {
+      "start_ms": 207625,
+      "end_ms": 211160,
+      "speaker": "satsuki",
+      "spa": "¡Si no, voy a soltar a Ries!"
+    },
+    {
+      "start_ms": 214025,
+      "end_ms": 215925,
+      "speaker": "ries",
+      "spa": "Ah, se me ocurrió un haiku."
+    },
+    {
+      "start_ms": 216040,
+      "end_ms": 219995,
+      "speaker": "ries",
+      "spa": "Si te golpeo / o si no te golpeo / ¡gato, das asco!"
+    },
+    {
+      "start_ms": 220085,
+      "end_ms": 222530,
+      "speaker": "ries",
+      "spa": "Es irresistible."
+    },
+    {
+      "start_ms": 223255,
+      "end_ms": 227220,
+      "speaker": "neco",
+      "spa": "¡Nooo! ¡¿Cómo se puede tolerar semejante atropello, miau?!"
+    },
+    {
+      "start_ms": 227645,
+      "end_ms": 229265,
+      "speaker": "neco",
+      "spa": "¡No, de ninguna manera!"
+    },
+    {
+      "start_ms": 229345,
+      "end_ms": 230890,
+      "speaker": "neco",
+      "spa": "Así que la regla aquí"
+    },
+    {
+      "start_ms": 231290,
+      "end_ms": 233490,
+      "speaker": "neco",
+      "spa": "será... ¡nada de violencia!"
+    },
+    {
+      "start_ms": 233490,
+      "end_ms": 236160,
+      "speaker": "neco",
+      "spa": "¡Miaaau, miaaau, miaaau!"
+    },
+    {
+      "start_ms": 236160,
+      "end_ms": 237990,
+      "speaker": "akiha",
+      "spa": "¿Y la violencia conceptual?"
+    },
+    {
+      "start_ms": 238020,
+      "end_ms": 239760,
+      "speaker": "neco",
+      "spa": "¡Cállate!"
+    },
+    {
+      "start_ms": 240020,
+      "end_ms": 244795,
+      "speaker": "neco",
+      "spa": "¡En fin, si quieren seguir adelante, tendrán que vencerme primero!"
+    },
+    {
+      "start_ms": 244875,
+      "end_ms": 247520,
+      "speaker": "neco",
+      "spa": "El ganador se queda y el perdedor se larga."
+    },
+    {
+      "start_ms": 247600,
+      "end_ms": 248650,
+      "speaker": "neco",
+      "spa": "¿Queda claro?"
+    },
+    {
+      "start_ms": 248815,
+      "end_ms": 250135,
+      "speaker": "neco",
+      "spa": "Ah, ya veo."
+    },
+    {
+      "start_ms": 250215,
+      "end_ms": 255545,
+      "speaker": "akiha",
+      "spa": "De acuerdo. En tu caso, así resultará más rápido exterminarte."
+    },
+    {
+      "start_ms": 255990,
+      "end_ms": 258420,
+      "speaker": "akiha",
+      "spa": "Y bien, ¿cuáles son las reglas del duelo?"
+    },
+    {
+      "start_ms": 258500,
+      "end_ms": 260950,
+      "speaker": "neco",
+      "spa": "Mmm... a ver, miau..."
+    },
+    {
+      "start_ms": 261380,
+      "end_ms": 263830,
+      "speaker": "neco",
+      "spa": "¡Ya sé! En este cuarto,"
+    },
+    {
+      "start_ms": 263910,
+      "end_ms": 266035,
+      "speaker": "neco",
+      "spa": "si haces que tu rival sienta dolor físico"
+    },
+    {
+      "start_ms": 266115,
+      "end_ms": 267880,
+      "speaker": "neco",
+      "spa": "y piense «¡Ay, miau!», pierdes."
+    },
+    {
+      "start_ms": 267960,
+      "end_ms": 270135,
+      "speaker": "neco",
+      "spa": "Si huyes llorando, también pierdes."
+    },
+    {
+      "start_ms": 270215,
+      "end_ms": 273480,
+      "speaker": "neco",
+      "spa": "Y si mueres, pierdes, por supuesto. ¿Todo claro?"
+    },
+    {
+      "start_ms": 273560,
+      "end_ms": 276315,
+      "speaker": "satsuki",
+      "spa": "Mmm... ¡entendido!"
+    },
+    {
+      "start_ms": 276395,
+      "end_ms": 278905,
+      "speaker": "neco",
+      "spa": "¡Entonces empieza mi turno!"
+    },
+    {
+      "start_ms": 279385,
+      "end_ms": 280925,
+      "speaker": "neco",
+      "spa": "¡Técnica secreta!"
+    },
+    {
+      "start_ms": 281005,
+      "end_ms": 285850,
+      "speaker": "neco",
+      "spa": "¡Lectura pública del diario que encontré en este cuarto!"
+    },
+    {
+      "start_ms": 285930,
+      "end_ms": 288985,
+      "speaker": "satsuki",
+      "spa": "¿Eh? ¡A-aaah, nooo!"
+    },
+    {
+      "start_ms": 289030,
+      "end_ms": 291140,
+      "speaker": "sion",
+      "spa": "¡Satsuki, si le pegas, perdemos!"
+    },
+    {
+      "start_ms": 291065,
+      "end_ms": 293550,
+      "speaker": "satsuki",
+      "spa": "¡P-p-pero no puede leer eso en voz alta!"
+    },
+    {
+      "start_ms": 293630,
+      "end_ms": 295280,
+      "speaker": "neco",
+      "spa": "Vaya, vaya..."
+    },
+    {
+      "start_ms": 295360,
+      "end_ms": 297580,
+      "speaker": "neco",
+      "spa": "¿Ya tiras la toalla, miau?"
+    },
+    {
+      "start_ms": 297660,
+      "end_ms": 299170,
+      "speaker": "neco",
+      "spa": "La princesa del «Bad End»"
+    },
+    {
+      "start_ms": 299455,
+      "end_ms": 301880,
+      "speaker": "neco",
+      "spa": "no aguanta ni un poquito, miau."
+    },
+    {
+      "start_ms": 301960,
+      "end_ms": 302295,
+      "speaker": "sion",
+      "spa": "¡Alto!"
+    },
+    {
+      "start_ms": 302295,
+      "end_ms": 306510,
+      "speaker": "neco",
+      "spa": "¡¿Quééé, miau?! ¡Se acaban de inventar una regla!"
+    },
+    {
+      "start_ms": 306665,
+      "end_ms": 308640,
+      "speaker": "neco",
+      "spa": "Yo no tengo con quién consultar,"
+    },
+    {
+      "start_ms": 308640,
+      "end_ms": 311100,
+      "speaker": "neco",
+      "spa": "así que estoy en desventaja, pero..."
+    },
+    {
+      "start_ms": 311180,
+      "end_ms": 312880,
+      "speaker": "neco",
+      "spa": "¡Bueno, lo permito!"
+    },
+    {
+      "start_ms": 313290,
+      "end_ms": 315105,
+      "speaker": "neco",
+      "spa": "Iré añadiendo reglas poco a poco,"
+    },
+    {
+      "start_ms": 315390,
+      "end_ms": 317050,
+      "speaker": "neco",
+      "spa": "luego sacaré un suplemento"
+    },
+    {
+      "start_ms": 317050,
+      "end_ms": 319235,
+      "speaker": "neco",
+      "spa": "¡y me haré de oro, miau!"
+    },
+    {
+      "start_ms": 319315,
+      "end_ms": 321125,
+      "speaker": "ries",
+      "spa": "Por suerte, el gato es tonto."
+    },
+    {
+      "start_ms": 321205,
+      "end_ms": 322950,
+      "speaker": "sion",
+      "spa": "Satsuki, cálmate."
+    },
+    {
+      "start_ms": 323030,
+      "end_ms": 324645,
+      "speaker": "sion",
+      "spa": "El daño psicológico,"
+    },
+    {
+      "start_ms": 324725,
+      "end_ms": 326660,
+      "speaker": "sion",
+      "spa": "frente a volvernos vampiras,"
+    },
+    {
+      "start_ms": 326730,
+      "end_ms": 328845,
+      "speaker": "sion",
+      "spa": "es una nimiedad."
+    },
+    {
+      "start_ms": 329360,
+      "end_ms": 333070,
+      "speaker": "satsuki",
+      "spa": "¡Eso dices tú! ¡Que te duela el corazón es otra cosa!"
+    },
+    {
+      "start_ms": 333150,
+      "end_ms": 341305,
+      "speaker": "satsuki",
+      "spa": "¿Y si leyeran esa libreta de armas secretas que escribes a escondidas? Eso que decía..."
+    },
+    {
+      "start_ms": 341720,
+      "end_ms": 347780,
+      "speaker": "satsuki",
+      "spa": "«Mi superarma: Cañón Observador de 16 Dimensiones. Si apuntas, el rival muere»... ¡o algo así!"
+    },
+    {
+      "start_ms": 347780,
+      "end_ms": 351480,
+      "speaker": "sion",
+      "spa": "¡N-no escribí eso! ¡Yo jamás escribí semejante cosa!"
+    },
+    {
+      "start_ms": 351560,
+      "end_ms": 353430,
+      "speaker": "sion",
+      "spa": "¡No digas mentiras, Satsuki!"
+    },
+    {
+      "start_ms": 353840,
+      "end_ms": 359885,
+      "speaker": "neco",
+      "spa": "¡Uf! ¡La libreta ni es mía y con solo oír eso ya me duele el alma, miau!"
+    },
+    {
+      "start_ms": 359965,
+      "end_ms": 363320,
+      "speaker": "sion",
+      "spa": "Satsuki, la mente en blanco. ¡Sin pensar, sin pensar!"
+    },
+    {
+      "start_ms": 363400,
+      "end_ms": 366680,
+      "speaker": "sion",
+      "spa": "Y de paso, borra todo recuerdo de esa libreta."
+    },
+    {
+      "start_ms": 367800,
+      "end_ms": 370030,
+      "speaker": "akiha",
+      "spa": "Sion tampoco se queda atrás."
+    },
+    {
+      "start_ms": 370190,
+      "end_ms": 373875,
+      "speaker": "akiha",
+      "spa": "Por cierto, señorita Ries, lo de las escaleras..."
+    },
+    {
+      "start_ms": 373955,
+      "end_ms": 376375,
+      "speaker": "akiha",
+      "spa": "¿Podríamos probarlo con ese bicho?"
+    },
+    {
+      "start_ms": 376780,
+      "end_ms": 379575,
+      "speaker": "ries",
+      "spa": "¿Ver si las escaleras tienen trampa?"
+    },
+    {
+      "start_ms": 379705,
+      "end_ms": 384025,
+      "speaker": "ries",
+      "spa": "Mmm... ya veo. Es el sujeto ideal para la prueba."
+    },
+    {
+      "start_ms": 384515,
+      "end_ms": 388485,
+      "speaker": "ries",
+      "spa": "Me encanta esa carita. Hagas lo que hagas, no se desgasta."
+    },
+    {
+      "start_ms": 388565,
+      "end_ms": 389915,
+      "speaker": "ries",
+      "spa": "Por ahora, lo cedo."
+    },
+    {
+      "start_ms": 390005,
+      "end_ms": 394060,
+      "speaker": "satsuki",
+      "spa": "¿Pero de verdad saldrá de la habitación sin resistirse?"
+    },
+    {
+      "start_ms": 394140,
+      "end_ms": 396760,
+      "speaker": "sion",
+      "spa": "Para eso tengo un plan."
+    },
+    {
+      "start_ms": 397285,
+      "end_ms": 401530,
+      "speaker": "sion",
+      "spa": "Eso sí, Satsuki, tendrás que aguantar el primer ataque."
+    },
+    {
+      "start_ms": 401810,
+      "end_ms": 404065,
+      "speaker": "satsuki",
+      "spa": "¡P-pero si va a leer mi diario!"
+    },
+    {
+      "start_ms": 404330,
+      "end_ms": 406810,
+      "speaker": "akiha",
+      "spa": "Por esta vez, fingiré que no oí nada."
+    },
+    {
+      "start_ms": 406810,
+      "end_ms": 408350,
+      "speaker": "satsuki",
+      "spa": "¡¿Solo va a fingir?!"
+    },
+    {
+      "start_ms": 408430,
+      "end_ms": 413615,
+      "speaker": "satsuki",
+      "spa": "Ay... y que lo oiga la señorita Akiha me da miedo por otro motivo..."
+    },
+    {
+      "start_ms": 413695,
+      "end_ms": 415855,
+      "speaker": "sion",
+      "spa": "Es el mal menor."
+    },
+    {
+      "start_ms": 415965,
+      "end_ms": 417900,
+      "speaker": "sion",
+      "spa": "Resiste, Satsuki."
+    },
+    {
+      "start_ms": 418350,
+      "end_ms": 419735,
+      "speaker": "neco",
+      "spa": "¿Mmm?"
+    },
+    {
+      "start_ms": 419815,
+      "end_ms": 422870,
+      "speaker": "neco",
+      "spa": "¿Me vas a detener por la fuerza, miau?"
+    },
+    {
+      "start_ms": 423020,
+      "end_ms": 424665,
+      "speaker": "neco",
+      "spa": "Adelante."
+    },
+    {
+      "start_ms": 424745,
+      "end_ms": 427085,
+      "speaker": "neco",
+      "spa": "Por esta vez, pégame cuanto quieras."
+    },
+    {
+      "start_ms": 427165,
+      "end_ms": 429100,
+      "speaker": "neco",
+      "spa": "Vamos, atrévete."
+    },
+    {
+      "start_ms": 429530,
+      "end_ms": 434170,
+      "speaker": "satsuki",
+      "spa": "¡Aaah, está bien! ¡Me aguanto!"
+    },
+    {
+      "start_ms": 434330,
+      "end_ms": 437850,
+      "speaker": "satsuki",
+      "spa": "¡Pero solo puedes leer la entrada de un día!"
+    },
+    {
+      "start_ms": 437970,
+      "end_ms": 440450,
+      "speaker": "neco",
+      "spa": "Bien, trato hecho."
+    },
+    {
+      "start_ms": 440530,
+      "end_ms": 442080,
+      "speaker": "neco",
+      "spa": "Tampoco soy un monstruo."
+    },
+    {
+      "start_ms": 442160,
+      "end_ms": 444505,
+      "speaker": "neco",
+      "spa": "Hasta los gatos tenemos corazón."
+    },
+    {
+      "start_ms": 444585,
+      "end_ms": 447990,
+      "speaker": "neco",
+      "spa": "Aguanta una sola entrada y detendré el ataque."
+    },
+    {
+      "start_ms": 451435,
+      "end_ms": 453280,
+      "speaker": "neco",
+      "spa": "Tal día de tal mes."
+    },
+    {
+      "start_ms": 453360,
+      "end_ms": 457105,
+      "speaker": "neco",
+      "spa": "Parece que hoy tampoco le dieron a Tohno dinero para sus gastos,"
+    },
+    {
+      "start_ms": 457185,
+      "end_ms": 460500,
+      "speaker": "neco",
+      "spa": "y Ciel compartió parte de su almuerzo con él."
+    },
+    {
+      "start_ms": 460580,
+      "end_ms": 462475,
+      "speaker": "satsuki",
+      "spa": "Aaaaaah..."
+    },
+    {
+      "start_ms": 462555,
+      "end_ms": 464365,
+      "speaker": "sion",
+      "spa": "¡Ánimo, Satsuki!"
+    },
+    {
+      "start_ms": 464905,
+      "end_ms": 469430,
+      "speaker": "neco",
+      "spa": "¿Debería prepararle yo también un almuerzo y llevárselo?"
+    },
+    {
+      "start_ms": 469780,
+      "end_ms": 473945,
+      "speaker": "neco",
+      "spa": "¿Pero qué le gustará comer a Tohno?"
+    },
+    {
+      "start_ms": 474155,
+      "end_ms": 478615,
+      "speaker": "neco",
+      "spa": "¿Le gustarían unos sándwiches de fruta?"
+    },
+    {
+      "start_ms": 478745,
+      "end_ms": 482465,
+      "speaker": "akiha",
+      "spa": "Vaya, qué diario más entretenido."
+    },
+    {
+      "start_ms": 482545,
+      "end_ms": 484300,
+      "speaker": "akiha",
+      "spa": "¿Verdad, señorita Yumizuka?"
+    },
+    {
+      "start_ms": 484380,
+      "end_ms": 488920,
+      "speaker": "ries",
+      "spa": "Mmm... así que la raíz de todos los males es aquel chico."
+    },
+    {
+      "start_ms": 490105,
+      "end_ms": 492030,
+      "speaker": "neco",
+      "spa": "Pero si no le gustan..."
+    },
+    {
+      "start_ms": 492110,
+      "end_ms": 494840,
+      "speaker": "neco",
+      "spa": "le daré problemas, lo pondré en un aprieto."
+    },
+    {
+      "start_ms": 494840,
+      "end_ms": 500820,
+      "speaker": "neco",
+      "spa": "¡Pero, pero...! Con solo prepararlos no molesto a nadie,"
+    },
+    {
+      "start_ms": 500900,
+      "end_ms": 503575,
+      "speaker": "neco",
+      "spa": "y en el amor los tropiezos son inevitables."
+    },
+    {
+      "start_ms": 504040,
+      "end_ms": 507600,
+      "speaker": "neco",
+      "spa": "¡Decidido, me daré el lujo de comprar un melón!"
+    },
+    {
+      "start_ms": 507680,
+      "end_ms": 513925,
+      "speaker": "neco",
+      "spa": "¡Porque en el amor, como en la fruta, cuanto más dulce, más fuerte!"
+    },
+    {
+      "start_ms": 515030,
+      "end_ms": 518905,
+      "speaker": "neco",
+      "spa": "Fin de la lectura. Omití las caritas y los corazones."
+    },
+    {
+      "start_ms": 520605,
+      "end_ms": 523900,
+      "speaker": "ries",
+      "spa": "Buen trabajo, Satsuki."
+    },
+    {
+      "start_ms": 525280,
+      "end_ms": 527915,
+      "speaker": "satsuki",
+      "spa": "Ahora es mi turno, ¿verdad?"
+    },
+    {
+      "start_ms": 527995,
+      "end_ms": 531060,
+      "speaker": "neco",
+      "spa": "Oye, tienes una mirada un poco rara, pero..."
+    },
+    {
+      "start_ms": 531060,
+      "end_ms": 532975,
+      "speaker": "neco",
+      "spa": "¡Ven con todo!"
+    },
+    {
+      "start_ms": 533550,
+      "end_ms": 536080,
+      "speaker": "satsuki",
+      "spa": "Esta es mi habitación."
+    },
+    {
+      "start_ms": 536200,
+      "end_ms": 539610,
+      "speaker": "satsuki",
+      "spa": "Porque en la puerta de este cuarto"
+    },
+    {
+      "start_ms": 539885,
+      "end_ms": 543560,
+      "speaker": "satsuki",
+      "spa": "hay una placa que dice bien claro «Habitación de Satsuki»."
+    },
+    {
+      "start_ms": 543560,
+      "end_ms": 544820,
+      "speaker": "neco",
+      "spa": "¡¿Qué miaaau?!"
+    },
+    {
+      "start_ms": 544900,
+      "end_ms": 547715,
+      "speaker": "neco",
+      "spa": "¡Rayos! ¡Se me olvidó cambiar la placa!"
+    },
+    {
+      "start_ms": 547930,
+      "end_ms": 551310,
+      "speaker": "neco",
+      "spa": "Digo, ¡eso no puede ser, miau!"
+    },
+    {
+      "start_ms": 551390,
+      "end_ms": 557655,
+      "speaker": "neco",
+      "spa": "¡Debería estar mi placa de oro absurdamente solemne del «Salón de los Grandes Gatos»!"
+    },
+    {
+      "start_ms": 558210,
+      "end_ms": 561520,
+      "speaker": "satsuki",
+      "spa": "Ja... si crees eso, ¿por qué no vas a comprobarlo?"
+    },
+    {
+      "start_ms": 561600,
+      "end_ms": 563940,
+      "speaker": "neco",
+      "spa": "(¡Ja, ja, ja, ingenua!)"
+    },
+    {
+      "start_ms": 564020,
+      "end_ms": 566030,
+      "speaker": "neco",
+      "spa": "(¡Esta gata es más astuta!)"
+    },
+    {
+      "start_ms": 566110,
+      "end_ms": 569238,
+      "speaker": "neco",
+      "spa": "(¡Fingiré que la reviso y cambiaré la placa!)"
+    },
+    {
+      "start_ms": 569410,
+      "end_ms": 570280,
+      "speaker": "neco",
+      "spa": "¿Eeeh?"
+    },
+    {
+      "start_ms": 570360,
+      "end_ms": 573210,
+      "speaker": "neco",
+      "spa": "¿No habrás visto mal, miau?"
+    },
+    {
+      "start_ms": 574205,
+      "end_ms": 576790,
+      "speaker": "neco",
+      "spa": "¡Si aquí no hay miau de nada!"
+    },
+    {
+      "start_ms": 576925,
+      "end_ms": 578940,
+      "speaker": "satsuki",
+      "spa": "Ahí ya estás fuera del cuarto,"
+    },
+    {
+      "start_ms": 579020,
+      "end_ms": 581975,
+      "speaker": "satsuki",
+      "spa": "así que ya se puede pegar, ¿no?"
+    },
+    {
+      "start_ms": 582500,
+      "end_ms": 584400,
+      "speaker": "satsuki",
+      "spa": "Con más fuerza que nunca..."
+    },
+    {
+      "start_ms": 584530,
+      "end_ms": 588125,
+      "speaker": "satsuki",
+      "spa": "¡Con toda mi furia... Puño Sacchin!"
+    },
+    {
+      "start_ms": 588195,
+      "end_ms": 589945,
+      "speaker": "neco",
+      "spa": "¡Guaaaaaah!"
+    },
+    {
+      "start_ms": 590215,
+      "end_ms": 591895,
+      "speaker": "neco",
+      "spa": "Uy."
+    },
+    {
+      "start_ms": 591975,
+      "end_ms": 593875,
+      "speaker": "ries",
+      "spa": "¡Oh, el gato se enciende y se apaga!"
+    },
+    {
+      "start_ms": 593955,
+      "end_ms": 594915,
+      "speaker": "sion",
+      "spa": "¿Desapareció?"
+    },
+    {
+      "start_ms": 594995,
+      "end_ms": 596750,
+      "speaker": "akiha",
+      "spa": "Ya reapareció."
+    },
+    {
+      "start_ms": 598665,
+      "end_ms": 602655,
+      "speaker": "neco",
+      "spa": "Sentí como un píxel entero de éxtasis..."
+    },
+    {
+      "start_ms": 602735,
+      "end_ms": 605730,
+      "speaker": "neco",
+      "spa": "Parece que perdí una vida, miau."
+    },
+    {
+      "start_ms": 605810,
+      "end_ms": 606830,
+      "speaker": "neco",
+      "spa": "Me siento..."
+    },
+    {
+      "start_ms": 606910,
+      "end_ms": 610615,
+      "speaker": "neco",
+      "spa": "tan miaulditamente decepcionada..."
+    },
+    {
+      "start_ms": 610750,
+      "end_ms": 614025,
+      "speaker": "sion",
+      "spa": "¿Eso... cuenta como morir?"
+    },
+    {
+      "start_ms": 614105,
+      "end_ms": 618615,
+      "speaker": "akiha",
+      "spa": "Eso parece. Este lugar da bastante miedo, en el fondo."
+    },
+    {
+      "start_ms": 618710,
+      "end_ms": 619820,
+      "speaker": "ries",
+      "spa": "Bueno, ¿seguimos?"
+    },
+    {
+      "start_ms": 619900,
+      "end_ms": 623930,
+      "speaker": "neco",
+      "spa": "¡¿Eeeh?! Oigan, ¿y nuestro duelo...?"
+    },
+    {
+      "start_ms": 624115,
+      "end_ms": 627190,
+      "speaker": "satsuki",
+      "spa": "Como moriste, pierdes tú."
+    },
+    {
+      "start_ms": 629395,
+      "end_ms": 632250,
+      "speaker": "neco",
+      "spa": "Sacchin... da miedo..."
+    }
+  ]
+}

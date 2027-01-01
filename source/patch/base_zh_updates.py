@@ -7,13 +7,12 @@ from types import MappingProxyType
 from typing import Mapping
 
 from asset_io import DATA, load_translations, read_json, read_unique_json
-from build_react_ending_subtitles import installed_encoding, session_value
 from catalog import require
 from command_textures import build_apm_cards
-from preview_text import build_preview_cards
+from encoding_session import installed_encoding, session_packs, session_value
 import extra_text
-from filepac import FilePac
 from latin_text import DialogueLatin, narrow_latin
+from preview_text import build_preview_cards
 import story
 import story_lore
 import textures
@@ -21,6 +20,10 @@ import ui_textures
 
 MENU_LINE = re.compile(rb"^([ \t]*[^=/\r\n]+?[ \t]*=[ \t]*)(.*)$")
 PLACEHOLDER = re.compile(rb"%(?:[0-9.\-+]*[diufgs]|%)|\\@[A-Z]+@<[^>]*>")
+_INFO_OVERRIDE_KEYS = frozenset((
+    "information/jpn/training.ini",
+    "information/jpn/steamnetworkinfo.ini",
+))
 
 
 def lock_menu_text(raw, values, section=None, extra_keys=()):
@@ -72,17 +75,8 @@ def _latin(codec):
     return latin
 
 
-def _open_pac(path: Path, packs=None) -> FilePac:
-    key = Path(path).resolve()
-    if packs is not None:
-        if key not in packs:
-            packs[key] = FilePac(key)
-        return packs[key]
-    return session_value(("filepac", key), lambda: FilePac(key))
-
-
-def _compile_zh_story(game: Path, codec, latin, packs=None) -> dict[str, bytes]:
-    scripts = _open_pac(game / "0007.p", packs)
+def _compile_zh_story(game: Path, codec, latin, packs) -> dict[str, bytes]:
+    scripts = packs.open(game / "0007.p")
     translations = load_translations([DATA / "story_generated.jsonl", DATA / "story_reviewed.jsonl"])
     corrections = read_unique_json(DATA / "story_corrections.json")
     translations.update({k: {"zh": v} for k, v in corrections.items()})
@@ -104,11 +98,12 @@ def _compile_zh_story(game: Path, codec, latin, packs=None) -> dict[str, bytes]:
 def build_zh_story_overrides(game: Path, *, packs=None) -> Mapping[str, bytes]:
     """Recompile all ZH MBAACC story/win scripts from source JSONs using the frozen FONT_SET."""
     game = Path(game).resolve()
-    codec = installed_encoding(game)
+    packs = session_packs(packs)
+    codec = installed_encoding(game, packs=packs)
     return _story_snapshot(game, codec, packs=packs)
 
 
-def _story_snapshot(game, codec, latin=None, packs=None):
+def _story_snapshot(game, codec, latin=None, *, packs):
     return session_value((_compile_zh_story, game, codec),
                          lambda: MappingProxyType(_compile_zh_story(game, codec, latin or _latin(codec), packs=packs)))
 
@@ -116,11 +111,12 @@ def _story_snapshot(game, codec, latin=None, packs=None):
 def build_zh_base_overrides(game: Path, *, packs=None) -> dict[str, bytes]:
     """Return updated ZH base overrides (story scripts, training.ini, move lists & APM cards) keyed by virtual path."""
     game = Path(game).resolve()
-    codec = installed_encoding(game)
+    packs = session_packs(packs)
+    codec = installed_encoding(game, packs=packs)
     latin = _latin(codec)
     overrides = dict(_story_snapshot(game, codec, latin, packs=packs))
 
-    graphics = _open_pac(game / "0003.p", packs)
+    graphics = packs.open(game / "0003.p")
     extra_rows = load_translations([DATA / "menu_generated.jsonl"])
     move_changes, _ = extra_text.localize(graphics, extra_rows, codec)
     for entry, raw in move_changes.items():
@@ -133,7 +129,7 @@ def build_zh_base_overrides(game: Path, *, packs=None) -> dict[str, bytes]:
         read_unique_json(DATA / "training_panel_zh.json"),
     )
 
-    info = _open_pac(game / "0004.p", packs)
+    info = packs.open(game / "0004.p")
     game_text = read_unique_json(DATA / "gametext_zh.json")
     overrides["gametext.ini"] = lock_menu_text(
         info.read("gametext.ini"),
@@ -141,22 +137,21 @@ def build_zh_base_overrides(game: Path, *, packs=None) -> dict[str, bytes]:
         section=b"[Japanese]",
     )
     info_changes, _ = extra_text.localize(
-        info, extra_rows, codec, path_filter=lambda p: p in {
-            "information/jpn/training.ini", "information/jpn/steamnetworkinfo.ini",
-        }
+        info, extra_rows, codec, path_filter=_INFO_OVERRIDE_KEYS.__contains__
     )
     overrides.update(info_changes)
 
-    apm = _open_pac(game / "0008.p", packs)
+    apm = packs.open(game / "0008.p")
     preview_moves = read_json(DATA / "preview_moves.json")
     overrides.update(build_apm_cards(apm, extra_rows, preview_moves, characters={0, 9, 11, 12, 18, 28, 34}))
     overrides.update(build_preview_cards(graphics, extra_rows, preview_moves))
-    menu_imgs = ui_textures.menu_images(graphics)
-    for key in (
+    menu_keys = (
         "grp/c_sel_aa/csel_name00_0.png",
         "grp/c_sel_aa/csel_style00.png",
         "grp/nextstage_aa/bg_name/map_bg0021.dds",
         "grp/nextstage_aa/c_name/jpn/map_cn11.dds",
-    ):
+    )
+    menu_imgs = ui_textures.menu_images(graphics, keys=menu_keys)
+    for key in menu_keys:
         overrides[key] = menu_imgs[key]
     return overrides

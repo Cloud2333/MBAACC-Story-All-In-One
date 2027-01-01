@@ -1,0 +1,444 @@
+{
+  "names": {
+    "16": "G-Akiha",
+    "27": "G666 noir",
+    "32": "Poussière d'Osiris"
+  },
+  "g_akiha_win_quotes": {
+    "Boss_S2AA091": "Cette plaisanterie va trop loin ?!",
+    "Boss_S2AA102": "Hé... Hé hé... Hi hi hi hi...\nTrès bien. Moi aussi, je suis prête à tout.\nJ'en ai assez de ton éternel refrain...",
+    "Boss_S2AA104": "Je vais te donner une bonne leçon.\nUne gifle te remettra les idées en place,\nespèce de tête de bois... !"
+  },
+  "cmd_sub": {
+    "Air": "En l'air",
+    "EXEdge": "EX Edge",
+    "150%": "150%",
+    "AD": "AD"
+  },
+  "boss_commands": {
+    "16": {
+      "moves": [
+        {
+          "numbers": [
+            7
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Rayon à courte portée"
+        },
+        {
+          "numbers": [
+            6
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Rayon à longue portée"
+        },
+        {
+          "numbers": [
+            5
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Courroux"
+        },
+        {
+          "numbers": [
+            11
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Rayon de la matriarche"
+        },
+        {
+          "numbers": [
+            10
+          ],
+          "type": 1,
+          "flags": [
+            "EXEdge"
+          ],
+          "name": "Rayon de la matriarche"
+        },
+        {
+          "numbers": [
+            51
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Saisie"
+        },
+        {
+          "numbers": [
+            50
+          ],
+          "type": 1,
+          "flags": [],
+          "name": "Saisie EX"
+        },
+        {
+          "numbers": [
+            103,
+            102,
+            101
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Colonne de feu"
+        },
+        {
+          "numbers": [
+            300
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Pichenette sur le front"
+        }
+      ],
+      "quick": [
+        {
+          "numbers": [
+            7,
+            6
+          ],
+          "name": "Rayon court / long"
+        },
+        {
+          "numbers": [
+            11,
+            10
+          ],
+          "name": "Rayon de la matriarche"
+        },
+        {
+          "numbers": [
+            51,
+            50
+          ],
+          "name": "Saisie"
+        },
+        {
+          "numbers": [
+            103,
+            102,
+            101
+          ],
+          "name": "Colonne de feu"
+        }
+      ]
+    },
+    "27": {
+      "moves": [
+        {
+          "numbers": [
+            30,
+            31
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Poing-fusée"
+        },
+        {
+          "numbers": [
+            32,
+            33
+          ],
+          "type": 1,
+          "flags": [
+            "EXEdge"
+          ],
+          "name": "Poing-fusée"
+        },
+        {
+          "numbers": [
+            50,
+            51
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Souffle"
+        },
+        {
+          "numbers": [
+            52,
+            53
+          ],
+          "type": 1,
+          "flags": [
+            "EXEdge"
+          ],
+          "name": "Souffle"
+        },
+        {
+          "numbers": [
+            60,
+            61
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Foreuse"
+        },
+        {
+          "numbers": [
+            62,
+            63
+          ],
+          "type": 1,
+          "flags": [
+            "EXEdge"
+          ],
+          "name": "Foreuse"
+        },
+        {
+          "numbers": [
+            40,
+            41
+          ],
+          "type": 0,
+          "flags": [
+            "Air"
+          ],
+          "name": "Bond latéral"
+        },
+        {
+          "numbers": [
+            42,
+            43
+          ],
+          "type": 1,
+          "flags": [
+            "Air",
+            "EXEdge"
+          ],
+          "name": "Bond latéral"
+        },
+        {
+          "numbers": [
+            5
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Spécial à 3 barres"
+        },
+        {
+          "numbers": [
+            69
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Coup directionnel B"
+        },
+        {
+          "numbers": [
+            70
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Coup directionnel C"
+        },
+        {
+          "numbers": [
+            71
+          ],
+          "type": 0,
+          "flags": [
+            "Air"
+          ],
+          "name": "Talon plongeant"
+        },
+        {
+          "numbers": [
+            12
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Esquive"
+        },
+        {
+          "numbers": [
+            90
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Ruée en avant"
+        },
+        {
+          "numbers": [
+            91
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Ruée en arrière"
+        },
+        {
+          "numbers": [
+            85
+          ],
+          "type": 0,
+          "flags": [
+            "Air"
+          ],
+          "name": "Ruée en avant"
+        },
+        {
+          "numbers": [
+            86
+          ],
+          "type": 0,
+          "flags": [
+            "Air"
+          ],
+          "name": "Ruée en arrière"
+        },
+        {
+          "numbers": [
+            130
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Petit saut"
+        }
+      ],
+      "quick": [
+        {
+          "numbers": [
+            30,
+            31,
+            32
+          ],
+          "name": "Poing-fusée"
+        },
+        {
+          "numbers": [
+            50,
+            51,
+            52
+          ],
+          "name": "Souffle"
+        },
+        {
+          "numbers": [
+            60,
+            61,
+            62
+          ],
+          "name": "Foreuse"
+        },
+        {
+          "numbers": [
+            40,
+            41,
+            42
+          ],
+          "name": "Bond latéral aérien"
+        }
+      ]
+    },
+    "32": {
+      "moves": [
+        {
+          "numbers": [
+            30
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Coup de pied en salto"
+        },
+        {
+          "numbers": [
+            31
+          ],
+          "type": 1,
+          "flags": [
+            "150%"
+          ],
+          "name": "Etherlite hexaéthyle"
+        },
+        {
+          "numbers": [
+            33
+          ],
+          "type": 10,
+          "flags": [
+            "AD"
+          ],
+          "name": "Tri-Hermès : Terre Noire"
+        },
+        {
+          "numbers": [
+            10
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Griffure"
+        },
+        {
+          "numbers": [
+            11
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Écrasement"
+        },
+        {
+          "numbers": [
+            12
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Jet de sable"
+        },
+        {
+          "numbers": [
+            90
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Ruée en avant"
+        },
+        {
+          "numbers": [
+            91
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Ruée en arrière"
+        }
+      ],
+      "quick": [
+        {
+          "numbers": [
+            30
+          ],
+          "name": "Coup de pied en salto"
+        },
+        {
+          "numbers": [
+            31
+          ],
+          "name": "Etherlite hexaéthyle"
+        },
+        {
+          "numbers": [
+            33
+          ],
+          "name": "Tri-Hermès : Terre Noire"
+        },
+        {
+          "numbers": [
+            10,
+            11,
+            12
+          ],
+          "name": "Griffe / Écrasement / Sable"
+        }
+      ]
+    }
+  },
+  "eclipse_description": [
+    "Style de boss",
+    "Esquive, Shield maintenu",
+    "Reverse Beat",
+    "Recharge auto du Circuit"
+  ]
+}

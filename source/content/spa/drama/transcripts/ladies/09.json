@@ -1,0 +1,174 @@
+{
+  "source_sha256": "05c8263df32d6b59f843f22f0efc4e8ce5ff680f9687ec6fa3b1c8c1280b0cc1",
+  "duration_ms": 108293,
+  "cues": [
+    {
+      "start_ms": 5890,
+      "end_ms": 6920,
+      "speaker": "kohaku",
+      "spa": "Mmm..."
+    },
+    {
+      "start_ms": 7000,
+      "end_ms": 12255,
+      "speaker": "kohaku",
+      "spa": "¡Mega-Hisui pisó una mina contra robots gigantes al primer paso! Qué mal karma..."
+    },
+    {
+      "start_ms": 12335,
+      "end_ms": 18000,
+      "speaker": "kohaku",
+      "spa": "A las piernas también les faltó un poco de resistencia estructural y térmica."
+    },
+    {
+      "start_ms": 18080,
+      "end_ms": 22270,
+      "speaker": "kohaku",
+      "spa": "Pero el dispositivo de autodestrucción dio en el blanco tal como estaba previsto"
+    },
+    {
+      "start_ms": 22350,
+      "end_ms": 27130,
+      "speaker": "kohaku",
+      "spa": "¡y causó estragos entre mis archienemigos, el ejército de gatos demoníacos!"
+    },
+    {
+      "start_ms": 27360,
+      "end_ms": 32630,
+      "speaker": "kohaku",
+      "spa": "¡Declaro un éxito la operación «Hisui de Troya»!"
+    },
+    {
+      "start_ms": 32790,
+      "end_ms": 38200,
+      "speaker": "kohaku",
+      "spa": "Además, ¡hacer que un robot gigante camine sobre dos piernas es un paso enorme!"
+    },
+    {
+      "start_ms": 38830,
+      "end_ms": 44730,
+      "speaker": "kohaku",
+      "spa": "¡Y con eso estoy un pasito más cerca de cumplir mi gran ambición!"
+    },
+    {
+      "start_ms": 44870,
+      "end_ms": 48835,
+      "speaker": "kohaku",
+      "spa": "Je, je, je... ¡Ja, ja, ja, ja, ja!"
+    },
+    {
+      "start_ms": 50170,
+      "end_ms": 51500,
+      "speaker": "akiha",
+      "spa": "¡Vaya!"
+    },
+    {
+      "start_ms": 51580,
+      "end_ms": 54720,
+      "speaker": "akiha",
+      "spa": "Estaba de paseo cuando vi una puerta muy peculiar."
+    },
+    {
+      "start_ms": 54800,
+      "end_ms": 57785,
+      "speaker": "akiha",
+      "spa": "Probé con un simple «adelante + C»"
+    },
+    {
+      "start_ms": 58415,
+      "end_ms": 60680,
+      "speaker": "akiha",
+      "spa": "y mira a qué lugar tan curioso llegué."
+    },
+    {
+      "start_ms": 60915,
+      "end_ms": 61770,
+      "speaker": "kohaku",
+      "spa": "¡¿Q-qué?!"
+    },
+    {
+      "start_ms": 61850,
+      "end_ms": 63990,
+      "speaker": "kohaku",
+      "spa": "Ni una fila de elefantes bailando rompe"
+    },
+    {
+      "start_ms": 64300,
+      "end_ms": 66775,
+      "speaker": "kohaku",
+      "spa": "esa puerta antibombas, ¡y usted, de una patada!"
+    },
+    {
+      "start_ms": 67415,
+      "end_ms": 71395,
+      "speaker": "kohaku",
+      "spa": "Por desgracia, sé perfectamente de quién se trata, pero..."
+    },
+    {
+      "start_ms": 71475,
+      "end_ms": 73785,
+      "speaker": "kohaku",
+      "spa": "¿Quién es usted, si me permite?"
+    },
+    {
+      "start_ms": 73865,
+      "end_ms": 75615,
+      "speaker": "akiha",
+      "spa": "¿Quién sabe?"
+    },
+    {
+      "start_ms": 76580,
+      "end_ms": 79065,
+      "speaker": "akiha",
+      "spa": "Para quien abandona sus tareas en la mansión"
+    },
+    {
+      "start_ms": 79200,
+      "end_ms": 81945,
+      "speaker": "akiha",
+      "spa": "y viene aquí a perder el tiempo,"
+    },
+    {
+      "start_ms": 82240,
+      "end_ms": 85590,
+      "speaker": "akiha",
+      "spa": "no tengo nombre que dar ni cortesía que ofrecer."
+    },
+    {
+      "start_ms": 85890,
+      "end_ms": 88540,
+      "speaker": "kohaku",
+      "spa": "¡Ay! ¡¿Cómo descubrió este lugar?!"
+    },
+    {
+      "start_ms": 88620,
+      "end_ms": 91680,
+      "speaker": "kohaku",
+      "spa": "¡Así que me vendió, Sion!"
+    },
+    {
+      "start_ms": 91760,
+      "end_ms": 94390,
+      "speaker": "akiha",
+      "spa": "Bien, ¿estás preparada?"
+    },
+    {
+      "start_ms": 95010,
+      "end_ms": 96535,
+      "speaker": "akiha",
+      "spa": "Como últimas palabras,"
+    },
+    {
+      "start_ms": 96615,
+      "end_ms": 99190,
+      "speaker": "akiha",
+      "spa": "espero que me des una excusa espléndida."
+    },
+    {
+      "start_ms": 103005,
+      "end_ms": 105625,
+      "speaker": "kohaku",
+      "spa": "¡Socorroooo!"
+    }
+  ]
+}

@@ -1,14 +1,14 @@
-"""Build Korean and Russian bitmap fonts, menus and stock UI overrides offline.
+"""Build Korean, Russian, French and Spanish bitmap fonts, menus and stock UI overrides offline.
 
 Run with python -B. Only main() writes files, under the fixed work directory.
 build_kor_fonts returns a filename -> bytes mapping with .codes, .latin_runs
-and .encode(text). build_rus_font returns bytes. render_menu_atlas returns an
+and .encode(text). build_rus_font and build_latin_font return bytes. render_menu_atlas returns an
 RGBA page and fills the input rows' placement fields as in trilang_base_ui.
 
 Optional base_ui.json, moves.json and eboss.json can live in each locale's
 source/content/<lang>/base, or be passed as --base-ui/--moves/--eboss with a
-{lang} placeholder or a top-level kor/rus object. The stock JP extraction's
-keys are accepted, with _zh replaced by _kor, _rus or omitted. Only text is
+{lang} placeholder or a top-level object keyed by locale. The stock JP extraction's
+keys are accepted, with _zh omitted or replaced by a locale suffix. Only text is
 imported. Sprite geometry always comes from the corresponding native slot.
 """
 from __future__ import annotations
@@ -16,8 +16,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from functools import lru_cache
-from hashlib import sha256
-from io import BytesIO
+import itertools
 import json
 from math import ceil
 import os
@@ -26,6 +25,8 @@ import re
 import struct
 import sys
 import unicodedata
+
+sys.dont_write_bytecode = True
 
 import cv2
 import numpy as np
@@ -39,7 +40,9 @@ PATCH = ROOT / "source/patch"
 if str(PATCH) not in sys.path:
     sys.path.insert(0, str(PATCH))
 
-from asset_io import DATA, STOCK_EXE, default_game_dir, digest, read_unique_json, require
+from asset_io import (
+    DATA, STOCK_EXE, default_game_dir, digest, read_unique_json, require, sha256_bytes,
+)
 from command_textures import open_bmp, save_bmp
 from filepac import FilePac
 from font_cn import (BITMAPS, MISSING, TABLE_WORDS, UNIFIED_PUNCT, BitmapFont,
@@ -49,13 +52,15 @@ from textures import MENU_FACE, MENU_LINE_HEIGHT, MENU_TEXTURE_SCALE, encoded, o
 import trilang_base_ui as menu
 from ui_textures import NEXT_NAME_SPLIT, SELECT_IDS, STAGE_SELECT_ROWS, next_name_overhang, save_stock_dds
 
+# --- Constants & stock tables ---
+
 FONTS = Path(os.getenv("WINDIR", "C:/Windows")) / "Fonts"
 K_REG, K_BOLD = FONTS / "malgun.ttf", FONTS / "malgunbd.ttf"
 R_REG, R_BOLD = FONTS / "segoeui.ttf", FONTS / "segoeuib.ttf"
-BOLD = {"kor": K_BOLD, "rus": R_BOLD}
-REGULAR = {"kor": K_REG, "rus": R_REG}
-SLOTS = {"kor": 0, "rus": 1}
-NATIVE = {"kor": "jpn", "rus": "eng"}
+BOLD = {"kor": K_BOLD, "rus": R_BOLD, "fra": R_BOLD, "spa": R_BOLD}
+REGULAR = {"kor": K_REG, "rus": R_REG, "fra": R_REG, "spa": R_REG}
+SLOTS = {"kor": 0, "rus": 1, "fra": 1, "spa": 1}
+NATIVE = {"kor": "jpn", "rus": "eng", "fra": "eng", "spa": "eng"}
 STOCK = {
     "MBAA.exe": STOCK_EXE,
     "0003.p": "848fc09e2a5839f2a37256e025ade49161c564b59b0f5e013d6e841623fcb31e",
@@ -71,6 +76,17 @@ CYR += CYR.lower()
 RUS_PUNCT = "«»—…№“”’–„‘−×~"
 RUS_CODES = {c: b"\x84\x92" if c == "Ы" else c.encode("cp932") for c in CYR}
 RUS_CODES.update({c: bytes((0xF1, 0x40+i)) for i, c in enumerate(RUS_PUNCT)})
+# Unified FR/ES extended Latin carrier table in safe private range 0xF140..0xF1FC.
+LATIN_LETTERS = "ÀÁÂÆÇÈÉÊËÍÎÏÑÓÔŒÙÚÛÜŸàáâæçèéêëíîïñóôœùûüÿªº"
+LATIN_PUNCT = "¡¿«»—…’“”‘„–−×~°€·№"
+LATIN_CP1252_EXTRA = "".join(
+    ch for b in range(0x80, 0x100)
+    if b not in (0x81, 0x8D, 0x8F, 0x90, 0x9D, 0xA0, 0xAD)
+    for ch in (bytes((b,)).decode("cp1252"),)
+    if ch not in LATIN_LETTERS and ch not in LATIN_PUNCT
+)
+_LATIN_SLOTS = [bytes((0xF1, b)) for b in range(0x40, 0xFD) if b not in (0x5C, 0x7F)]
+LATIN_CODES = {c: _LATIN_SLOTS[i] for i, c in enumerate(LATIN_LETTERS + LATIN_PUNCT + LATIN_CP1252_EXTRA)}
 # 0050DC00 expands ASCII through 0058B018 before 0050D520 does its first-match
 # search at 00572EA0. Use FA56 for apostrophe to hit the 5px English glyph.
 ASCII_WORDS = (0x8140, 0x8149, 0x8168, 0x8194, 0x8190, 0x8193, 0x8195, 0x8166,
@@ -80,7 +96,34 @@ ASCII_WORDS = (0x8140, 0x8149, 0x8168, 0x8194, 0x8190, 0x8193, 0x8195, 0x8166,
                0x814F, 0x8151, 0x8165, *range(0x8281, 0x829B), 0x816F, 0x8162,
                0x8170, 0x8197)
 REMAP_WORDS = (*ASCII_WORDS[:7], 0xFA56, *ASCII_WORDS[8:], 0x8197, 0x8140)
-REMAP = {v: 0xF040 + REMAP_WORDS.index(v) for v in REMAP_WORDS}
+REMAP = {}
+for _remap_idx, _remap_val in enumerate(REMAP_WORDS):
+    REMAP.setdefault(_remap_val, 0xF040 + _remap_idx)
+
+_RUS_TRANS = str.maketrans("　\xa0‑‐", "  --")
+_KOR_TRANS = {
+    ord("　"): " ",
+    160: " ",
+    ord("♥"): "∂",
+    **{i: chr(i - 0xFEE0) for i in range(0xFF01, 0xFF5F)},
+}
+_KOR_DESIGN_ALIAS = {"・": "·", "‐": "-", "−": "−", "≦": "≤", "≧": "≥", "ー": "―"}
+_KOR_SMALL_MARKS = {
+    "…": "0000005400000000", "‥": "0000002400000000", "·": "0000001000000000",
+    "—": "0000007e00000000", "―": "000000007e000000",
+    "‘": "0810100000000000", "’": "1010200000000000",
+    "“": "1224240000000000", "”": "2424480000000000",
+}
+_LATIN_RUN_SIMPLE_RE = re.compile(r"[A-Za-z0-9.+/ %_&@#:'-]+")
+_NONPORTABLE_PATH_RE = re.compile(rb"(?i)[a-z]:[\\/]|\\\\users\\\\")
+_KOR_ALPHA_LUT = [0] * 9 + list(range(9, 256))
+_ALPHA_GT30_LUT = [0] * 31 + [255] * 225
+_SUFFIX_BMP_RE = re.compile(r"(\d\d)\.bmp")
+_SUFFIX_DDS_RE = re.compile(r"(\d\d)\.dds")
+_SUFFIX_STORY_RE = re.compile(r"(\d\d)\.(dds|png)")
+
+
+# --- Native executable & FNT verification ---
 
 
 def check_native(game):
@@ -101,7 +144,7 @@ def check_native(game):
             b = bytes.fromhex(data)
             require(pe.get_data(va-0x400000, len(b)) == b, f"Native font code {va:X}")
         return {lang: [read(addr+8*i, "<4h") for i in (*range(7), *range(9, 16), *range(19, 30))]
-                for lang, addr in (("kor", 0x588248), ("rus", 0x588148))}
+                for lang, addr in (("kor", 0x588248), ("rus", 0x588148), ("fra", 0x588148), ("spa", 0x588148))}
 
 
 @lru_cache(maxsize=16)
@@ -117,7 +160,8 @@ def face(path, px):
 
 def raw_mask(text, path, px, stroke=0):
     """Return the complete high-resolution ink and its offset from the baseline."""
-    require(text.strip() and all(ord(c) in cmap(path) for c in text),
+    glyph_cmap = cmap(path)
+    require(text.strip() and all(ord(c) in glyph_cmap for c in text),
             f"Missing glyph in {path.name} for {text!r}")
     f = face(path, px)
     left, top, right, bottom = f.getbbox(text, anchor="ls", stroke_width=stroke)
@@ -130,7 +174,7 @@ def raw_mask(text, path, px, stroke=0):
 
 def safe(code):
     return (len(code) == 2 and (0x81 <= code[0] <= 0x9F or 0xE0 <= code[0] <= 0xFC)
-            and 0x40 <= code[1] <= 0xFC and code[1] not in (0x5C, 0x7F, 0x3C, 0x3E))
+            and 0x40 <= code[1] <= 0xFC and code[1] not in (0x5C, 0x7F))
 
 
 def check_font(raw, size, extended=False):
@@ -186,43 +230,61 @@ def serialize(f, tiles, replacements=None, advance=None):
     return raw
 
 
-def encode_rus_bitmap(text):
+# --- Russian & extended Latin bitmap fonts ---
+
+
+def _encode_extended_bitmap(text, codes, label):
     """Encode visible text as two-byte words. Preserve native break and speaker controls."""
     result = bytearray()
-    for c in unicodedata.normalize("NFC", text):
+    for c in text:
         if c in "\r\n":
             result.extend(c.encode("ascii"))
             continue
         if c in MARKERS + "∂♥":
             code = b"\x81\xdd" if c == "♥" else c.encode("cp932")
         else:
-            c = {"　": " ", "\u00a0": " ", "‑": "-", "‐": "-"}.get(c, c)
-            if "！" <= c <= "～":
-                c = chr(ord(c)-0xFEE0)
-            if c in RUS_CODES:
-                code = RUS_CODES[c]
+            if c in codes:
+                code = codes[c]
             elif " " <= c <= "~":
                 code = REMAP_WORDS[ord(c)-32].to_bytes(2, "big")
             else:
-                raise ValueError(f"Unsupported bitmap-rus U+{ord(c):04X} {c!r}")
-        require(safe(code), f"Unsafe bitmap-rus word {code.hex()}")
+                raise ValueError(f"Unsupported {label} U+{ord(c):04X} {c!r}")
+        require(safe(code), f"Unsafe {label} word {code.hex()}")
         result.extend(code)
     return bytes(result)
+
+
+def encode_rus_bitmap(text):
+    """Encode visible Russian text as two-byte words. Preserve native break and speaker controls."""
+    text = unicodedata.normalize("NFC", text).translate(_RUS_TRANS)
+    text = "".join(chr(ord(c)-0xFEE0) if "！" <= c <= "～" else c for c in text)
+    return _encode_extended_bitmap(text, RUS_CODES, "bitmap-rus")
+
+
+def encode_latin_bitmap(text):
+    """Encode visible French/Spanish text as two-byte words. Preserve native break and speaker controls."""
+    return _encode_extended_bitmap(text, LATIN_CODES, "bitmap-latin")
 
 
 def rus_slot(code):
     v = int.from_bytes(code, "big")
     if len(code) == 1:
+        require(32 <= v <= 126, f"Invalid ASCII byte 0x{v:02X}")
         v = ASCII_WORDS[v-32]
     return (REMAP.get(v, v) + 0x7F00) & 0xFFFF
 
 
-def rus_tile(c):
+@lru_cache(maxsize=1)
+def _extended_scale_y():
+    return 16 / (-face(R_REG, 180).getbbox("H", anchor="ls")[1])
+
+
+def extended_tile(c):
     # The stock H occupies rows 4..20, x-height starts at 9. Apply a single
     # face scale to both cases, compressing only the part below the baseline.
     path, size = R_REG, 180
     glyph, top = raw_mask(c, path, size, 1)
-    sy = 16 / (-face(path, size).getbbox("H", anchor="ls")[1])
+    sy = _extended_scale_y()
     sx = .945 * sy
     w = min(22, max(1, round(glyph.width*sx)))
     y = max(1, round(21 + sy*top))
@@ -232,47 +294,59 @@ def rus_tile(c):
     natural = round(face(path, size).getlength(c)*sx)
     advance = min(24, max(w+2, natural))
     x = (advance-w)//2
-    if body < glyph.height and bottom > 21:
+    if 0 < body < glyph.height and y < 21 < bottom:
         scaled.paste(glyph.crop((0, 0, glyph.width, body)).resize((w, 21-y), LANCZOS), (x, y))
         scaled.paste(glyph.crop((0, body, glyph.width, glyph.height)).resize((w, bottom-21), LANCZOS), (x, 21))
     else:
+        y = min(y, 22)
         scaled.paste(glyph.resize((w, max(1, bottom-y)), LANCZOS), (x, y))
     return pack_pixels(scaled.tobytes(), 2), advance
 
 
-def build_rus_font(stock_0004_pac):
+def _build_extended_font(stock_0004_pac, codes, encoder):
     stock = stock_0004_pac.read("fontl_eng.fnt")
     f = check_font(stock, 24, True)
-    require(f.count == 768 and len(CYR) == 66 and len(set(RUS_CODES.values())) == len(RUS_CODES), "EN stock")
+    require(f.count == 768 and len(set(codes.values())) == len(codes), "EN stock or carrier alias")
     advance = bytearray(f.advance)
     tiles = {}
-    for c, code in RUS_CODES.items():
+    for c, code in codes.items():
         slot = rus_slot(code)
         require(safe(code) and slot == index(code) and not advance[slot] and f.table[slot] == MISSING,
                 f"Carrier conflict {c}")
-        tiles[code], advance[slot] = rus_tile(c)
+        tiles[code], advance[slot] = extended_tile(c)
     raw = serialize(f, tiles, advance=advance)
     r = check_font(raw, 24, True)
-    require(r.table[index(b"\x84\x5c")] == MISSING and encode_rus_bitmap("Ы") == b"\x84\x92",
-            "Unsafe uppercase Yery")
-    for code in RUS_CODES.values():
+    for c, code in codes.items():
         slot = rus_slot(code)
         box = read_glyph(r, slot).getbbox()
-        require(box and min(*box[:2], r.advance[slot]-box[2], 24-box[3]) >= 1, code.hex())
+        require(box and min(*box[:2], r.advance[slot]-box[2], 24-box[3]) >= 1,
+                f"Clipped glyph {c!r} {code.hex()} {box} adv={r.advance[slot]}")
     for i, gid in enumerate(f.table):
         if gid != MISSING:
             require(r.table[i] == gid and r.advance[i] == f.advance[i], "Changed stock advance")
     require(raw[BITMAPS:len(f.raw)] == f.raw[BITMAPS:], "Stock bitmaps changed")
     for c in map(chr, range(32, 127)):
-        slot = rus_slot(encode_rus_bitmap(c))
+        slot = rus_slot(encoder(c))
         require(r.table[slot] != MISSING and r.advance[slot], f"Missing ASCII {c!r}")
+    return raw, r
+
+
+def build_rus_font(stock_0004_pac):
+    require(len(CYR) == 66 and encode_rus_bitmap("Ы") == b"\x84\x92", "Russian alphabet")
+    raw, font = _build_extended_font(stock_0004_pac, RUS_CODES, encode_rus_bitmap)
+    require(font.table[index(b"\x84\x5c")] == MISSING, "Unsafe uppercase Yery")
     return raw
 
 
-def rus_steps(f, text, mode):
+def build_latin_font(stock_0004_pac):
+    raw, _ = _build_extended_font(stock_0004_pac, LATIN_CODES, encode_latin_bitmap)
+    return raw
+
+
+def extended_steps(f, text, mode, encoder=encode_rus_bitmap):
     """Yield (slot, left, right) for each scaled native quad, relative to the line origin."""
     require(mode in ("MD", "XM", "WIN") and text, mode)
-    raw = encode_rus_bitmap(text)
+    raw = encoder(text)
     require(not any(c in text for c in "■\r\n") and not any(c in text[1:] for c in MARKERS), text)
     total = 0
     for p in range(2 if text[:1] in MARKERS else 0, len(raw), 2):
@@ -289,10 +363,16 @@ def rus_steps(f, text, mode):
             yield slot, x, x + ceil(float(np.float32(step)*np.float32(.85)))
 
 
+def rus_steps(f, text, mode):
+    return extended_steps(f, text, mode, encode_rus_bitmap)
+
+
+# --- Korean bitmap fonts ---
+
+
 def normalize_korean(text):
     # One spelling per encoded word. The script's U+2202 is the heart event.
-    return unicodedata.normalize("NFC", text).translate(
-        {ord("　"): " ", 160: " ", ord("♥"): "∂", **{i: chr(i-0xFEE0) for i in range(0xFF01, 0xFF5F)}})
+    return unicodedata.normalize("NFC", text).translate(_KOR_TRANS)
 
 
 class KoreanFonts(dict):
@@ -300,15 +380,20 @@ class KoreanFonts(dict):
         super().__init__(files)
         self.codes, self.latin_runs = codes, runs
         self.remaining, self.unified = free, unified
+        runs_by_first = {}
+        for s in sorted(runs, key=lambda s: (-len(s), s)):
+            runs_by_first.setdefault(s[0], []).append(s)
+        self._runs_by_first = runs_by_first
 
     def encode(self, text):
         text = normalize_korean(text)
         out = bytearray()
-        runs = sorted(self.latin_runs, key=lambda s: (-len(s), s))
+        runs_by_first = self._runs_by_first
         p = 0
         while p < len(text):
             c = text[p]
-            run = next((s for s in runs if text.startswith(s, p)), None) if c.isascii() else None
+            candidates = runs_by_first.get(c) if runs_by_first else None
+            run = next((s for s in candidates if text.startswith(s, p)), None) if candidates else None
             if run:
                 out.extend(self.latin_runs[run])
                 p += len(run)
@@ -352,8 +437,7 @@ def korean_advance(c):
 def korean_design(c, *, small=False):
     # Match Malgun's baseline in all three files. Symbols absent from the
     # Korean face retain the stock outlines unless explicitly requested.
-    alias = {"・": "·", "‐": "-", "−": "−", "≦": "≤", "≧": "≥", "ー": "―"}
-    c = alias.get(c, c)
+    c = _KOR_DESIGN_ALIAS.get(c, c)
     if "！" <= c <= "～":
         c = chr(ord(c)-0xFEE0)
     dest = Image.new("L", (192, 192))
@@ -447,33 +531,29 @@ def korean_tiles(c, used):
     if c == " ":
         return bytes(24*24//2), bytes(8)
     large = korean_design(c).resize((24, 24), Image.Resampling.BOX)
-    large = large.point(lambda p: p if p >= 9 else 0)
+    large = large.point(_KOR_ALPHA_LUT)
     if "가" <= c <= "힣":
         return pack_pixels(large.tobytes(), 2), small_hangul(c, used)
     if c.isascii():
         return pack_pixels(large.tobytes(), 2), bytes.fromhex("00" + ASCII_8X8[c] + "00")
-    # Use local contrast for the remaining symbols.
-    tiny = np.asarray(korean_design(c, small=True).resize((8, 8), Image.Resampling.BOX), dtype=np.float32)
-    local = cv2.blur(tiny, (3, 3))
-    bits = np.packbits(tiny >= np.clip(local*.5 + 49, 72, 116)).tobytes()
-    if not any(bits):
-        bits = np.packbits(tiny >= tiny.max()*.75).tobytes()
     # Hand-hint punctuation at 1bpp. Thresholding can merge the ellipsis,
     # erase a comma's tail or collapse both directional quotes into one.
-    mark = {
-        "…": "0000005400000000", "‥": "0000002400000000", "·": "0000001000000000",
-        "—": "0000007e00000000", "―": "000000007e000000",
-        "‘": "0810100000000000", "’": "1010200000000000",
-        "“": "1224240000000000", "”": "2424480000000000",
-    }.get(c)
+    mark = _KOR_SMALL_MARKS.get(c)
     if mark:
         bits = bytes.fromhex(mark)
+    else:
+        # Use local contrast for the remaining symbols.
+        tiny = np.asarray(korean_design(c, small=True).resize((8, 8), Image.Resampling.BOX), dtype=np.float32)
+        local = cv2.blur(tiny, (3, 3))
+        bits = np.packbits(tiny >= np.clip(local*.5 + 49, 72, 116)).tobytes()
+        if not any(bits):
+            bits = np.packbits(tiny >= tiny.max()*.75).tobytes()
     require(large.getbbox() and any(bits), f"Empty Korean glyph {c}")
     return pack_pixels(large.tobytes(), 2), bits
 
 
 def latin_strip(run, count, small):
-    if small and re.fullmatch(r"[A-Za-z0-9.+/ %_&@#:'-]+", run):
+    if small and _LATIN_RUN_SIMPLE_RE.fullmatch(run):
         strip = small_run(run, count*8)
     else:
         mask, top = raw_mask(run, K_BOLD, 168)
@@ -497,7 +577,8 @@ def build_kor_fonts(stock_0004_pac, chars_needed, latin_runs=None):
     src = {name: check_font(stock_0004_pac.read(name), 8 if name == "fonts.fnt" else 24)
            for name in NAMES}
     free = list(available_carriers(src.values()))
-    require(len(free) == len(set(free)) == 3538 and all(safe(code) for code in free),
+    free_set = set(free)
+    require(len(free) == len(free_set) == 3538 and all(safe(code) for code in free),
             "Unexpected stock carrier intersection")
     if isinstance(chars_needed, str):
         chars_needed = [chars_needed]
@@ -526,7 +607,7 @@ def build_kor_fonts(stock_0004_pac, chars_needed, latin_runs=None):
             require(isinstance(raw, bytes) and raw and not len(raw)%2, f"Invalid run codes {run!r}")
             for p in range(0, len(raw), 2):
                 code = raw[p:p+2]
-                require(code in free and code not in reserved, f"Reserved Latin carrier {code.hex()}")
+                require(code in free_set and code not in reserved, f"Reserved Latin carrier {code.hex()}")
                 reserved.add(code)
             chosen[run] = raw
     remaining = [code for code in free if code not in reserved]
@@ -542,10 +623,11 @@ def build_kor_fonts(stock_0004_pac, chars_needed, latin_runs=None):
         chosen[run] = b"".join(next(it) for _ in range(size))
 
     replace = {}
+    k_bold_cmap = cmap(K_BOLD)
     for c in sorted(UNIFIED_PUNCT | {chr(i) for i in range(0xFF01, 0xFF5F)}):
         code = stock_code(c)
         if len(code) == 2 and all(f.table[index(code)] != MISSING for f in src.values()):
-            if ord(c) in cmap(K_BOLD) or c in "・ー‐≦≧":
+            if ord(c) in k_bold_cmap or c in "・ー‐≦≧":
                 replace[index(code)] = c
     for c in "、。…“”‘’・─" + "".join(map(chr, range(32, 127))):
         code = stock_code(c)
@@ -559,19 +641,27 @@ def build_kor_fonts(stock_0004_pac, chars_needed, latin_runs=None):
                                           for tile in ascii_tiles), "Invalid small ASCII glyphs")
     for size in (0, 1):
         require(len({pairs[c][size] for c in syllables}) == len(syllables), "Korean glyph collision")
+    run_strips = {}
+    if chosen:
+        sorted_chosen = sorted(chosen.items())
+        for tiny in (0, 1):
+            run_strips[tiny] = [(raw, latin_strip(run, len(raw)//2, tiny)) for run, raw in sorted_chosen]
     result = {}
     for name, f in src.items():
         tiny = int(f.group == 8)
         replacements = {slot: pairs[c][tiny] for slot, c in replace.items()}
         added = {codes[c]: pairs[c][tiny] for c in extra}
-        for run, raw in sorted(chosen.items()):
-            for i, bmp in enumerate(latin_strip(run, len(raw)//2, tiny)):
+        for raw, bmps in run_strips.get(tiny, ()):
+            for i, bmp in enumerate(bmps):
                 added[raw[2*i:2*i+2]] = bmp
         result[name] = serialize(f, added, replacements)
         built = check_font(result[name], f.height)
         require(all(built.table[index(code)] < built.count for code in codes.values()), "Korean coverage")
         require(all(g == MISSING or g == built.table[i] for i, g in enumerate(f.table)), "Stock table changed")
     return KoreanFonts(result, codes, chosen, len(remaining)-count, len(replace))
+
+
+# --- Menu & localized UI copy ---
 
 
 def pick(value, lang, default=None):
@@ -622,6 +712,18 @@ STAGE_TEXT = {
         "Винтовая библиотека Тоно|Лес безумного короля|Заброшенное место|Бессонная суета|Следы суеверий|Они и святилище|Песнь о погибшем царстве|Трагедия в киногородке Джорджа|Театр конца света|Осадок слепой веры|Господь на небесах|Порт, озаряющий небо|"
         "Полуночная встреча|Полуночная встреча|Тёмный ход обратной спирали|Вишни в полном цвету|Пустынные улицы|Пещера гиганта|Пещера гиганта|Тишина на рассвете|Новая заря|Лунный свет|Перекрёсток в полдень|Подземное царство Тоно|Освобождение|Пылающий кошачий лес|"
         "Порт, озаряющий небо|Дом на миг|Одна из развязок|Исследование убийства / Вне цикла|64-й этаж храма подношений|Стол G (1)|Стол G (2)|Внутреннее море звезды|???"),
+    "fra": (
+        "Aléatoire|Tour du Sanctuaire|Hall des Tohno - Nuit|Hall des Tohno - Anomalie|Cauchemar d'ombres|Portail des Tohno|Sanctuaire - Lune bleue|Sanctuaire - Lune Pourpre|Parc sans ombres|Royaume souterrain des Tohno|Carrefour aveugle|"
+        "Après le repas|Château Millénaire Brunestud|Neige en plein été|Carrefour sous les étoiles|La nuit de la sorcière|Flocons d'été|Colline des origines|Seigneur, guide-moi et sauve-moi|Usine secrète des Tohno|L'étrange royaume des chats|Jardin des Tohno|"
+        "Bibliothèque en spirale|Forêt du roi fou|Espace à l'abandon|Nuit blanche en ville|Vestiges des superstitions|L'oni et l'oratoire|Chant d'un royaume déchu|Tragédie aux studios George|Théâtre de l'Apocalypse|La lie du fanatisme|Le Seigneur est aux cieux|Le port qui éclaire le ciel|"
+        "Rendez-vous de minuit|Rendez-vous de minuit|Spirale inversée des ténèbres|Cerisiers en fleurs|Rues désertes|Antre du géant|Antre du géant|Silence de l'aube|Une aube nouvelle|Clair de lune|Carrefour à midi|Royaume souterrain des Tohno|Libération|Forêt des chats en flammes|"
+        "Le port qui éclaire le ciel|Un chez-soi éphémère|Une fin parmi d'autres|Étude du meurtre / Hors-série|Temple des offrandes, 64e étage|À la table de G (1)|À la table de G (2)|Mer intérieure de la Planète|???"),
+    "spa": (
+        "Al azar|Torre del Santuario|Salón Tohno - Noche|Salón Tohno - Anomalía|Pesadilla de sombras|Portón de los Tohno|Santuario - Luna azul|Santuario - Luna Carmesí|Parque sin sombras|Reino subterráneo Tohno|Cruce ciego|"
+        "Sobremesa|Castillo Milenario Brunestud|Nieve en pleno verano|Cruce bajo las estrellas|La noche de la bruja|Nevada de verano|Colina del origen|Señor, guíame y sálvame|Fábrica secreta de los Tohno|El inquietante reino felino|Jardín de los Tohno|"
+        "Biblioteca en espiral|Bosque del rey loco|Espacio abandonado|Ciudad en vela|Rastros de superstición|El oni y la ermita|Canto a un reino caído|Tragedia en los estudios George|Teatro del fin del mundo|El poso del fanatismo|El Señor está en los cielos|El puerto que ilumina el cielo|"
+        "Cita a medianoche|Cita a medianoche|Espiral inversa de tinieblas|Cerezos en flor|Calles desiertas|Guarida del gigante|Guarida del gigante|Silencio del alba|Un nuevo amanecer|Claro de luna|Cruce a mediodía|Reino subterráneo Tohno|Liberación|Bosque felino en llamas|"
+        "El puerto que ilumina el cielo|Un hogar fugaz|Un final entre tantos|Estudio del asesinato / Extra|Templo de ofrendas, piso 64|La mesa de G (1)|La mesa de G (2)|Mar interior del Planeta|???"),
 }
 SHORT_STAGE = {
     "kor": {0: "무작위", 1: "고층 슈라인", 2: "저택 홀 · 밤", 3: "저택 홀 · 이변", 4: "그림자 악몽",
@@ -641,6 +743,28 @@ SHORT_STAGE = {
             41: "Вихрь сакуры", 42: "Безлюдье", 43: "Подземелье Великана", 44: "Подземелье Великана", 45: "Рассвет",
             48: "Перекрёсток", 49: "Подземелье Тоно", 50: "Высвобождение", 51: "Горящий лес", 52: "Порт",
             53: "Мимолётный дом", 54: "Некий финал", 55: "Об убийстве", 56: "64-й ярус", 58: "Трапеза G"},
+    "fra": {1: "Sanctuaire", 2: "Hall (Nuit)", 3: "Hall (Anomalie)", 4: "Ombres",
+            5: "Portail Tohno", 6: "Lune bleue", 7: "Lune Pourpre", 8: "Sans ombres", 9: "Sous-sol Tohno",
+            10: "Carrefour", 12: "Après le repas", 13: "Brunestud", 16: "Neige d'été", 17: "Sous les étoiles",
+            18: "Nuit de la sorcière", 19: "Flocons d'été", 20: "Colline", 21: "Sauve-moi", 22: "Usine Tohno",
+            23: "Royaume des chats", 24: "Jardin Tohno", 25: "Archives", 26: "Forêt du roi fou", 27: "Abandon",
+            28: "Nuit blanche", 29: "Superstitions", 30: "Oni et oratoire", 31: "Royaume déchu", 32: "Studios George",
+            34: "Apocalypse", 35: "Fanatisme", 36: "Aux cieux", 37: "Port", 38: "Minuit", 39: "Minuit",
+            40: "Spirale", 41: "Cerisiers", 42: "Rues désertes", 43: "Antre du géant", 44: "Antre du géant",
+            45: "Aube", 46: "Aube nouvelle", 47: "Clair de lune", 48: "Carrefour à midi", 49: "Sous-sol Tohno",
+            50: "Libération", 51: "Forêt en flammes", 52: "Port", 53: "Chez-soi éphémère", 54: "Une fin",
+            55: "Étude du meurtre", 56: "64e étage", 58: "Table de G"},
+    "spa": {1: "Santuario", 2: "Salón (Noche)", 3: "Salón (Anomalía)", 4: "Sombras",
+            5: "Portón Tohno", 6: "Luna azul", 7: "Luna Carmesí", 8: "Sin sombras", 9: "Sótano Tohno",
+            10: "Cruce ciego", 12: "Sobremesa", 13: "Brunestud", 16: "Nieve estival", 17: "Bajo las estrellas",
+            18: "Noche de la bruja", 19: "Nevada de verano", 20: "Colina", 21: "Señor, sálvame", 22: "Fábrica Tohno",
+            23: "Reino felino", 24: "Jardín Tohno", 25: "Archivo", 26: "Bosque del rey loco", 27: "Abandono",
+            28: "En vela", 29: "Superstición", 30: "Oni y ermita", 31: "Reino caído", 32: "Estudios George",
+            34: "Fin del mundo", 35: "Fanatismo", 36: "En los cielos", 37: "Puerto", 38: "Medianoche", 39: "Medianoche",
+            40: "Espiral", 41: "Cerezos", 42: "Calles desiertas", 43: "Guarida del gigante", 44: "Guarida del gigante",
+            45: "Alba", 46: "Nuevo amanecer", 47: "Claro de luna", 48: "Cruce a mediodía", 49: "Sótano Tohno",
+            50: "Liberación", 51: "Bosque en llamas", 52: "Puerto", 53: "Hogar fugaz", 54: "Un final",
+            55: "Estudio del crimen", 56: "Piso 64", 58: "Mesa de G"},
 }
 EN_STAGE_ROWS = (
     ((1, 2, 3), (118, 332)), ((4, 5, 6), (168, 367)), ((7, 8, 9, 10), (66, 180, 355)),
@@ -675,7 +799,8 @@ def locale_copy(lang, glossary, ui, moves, eboss):
         if isinstance(short_row, dict) and isinstance(short_row.get(lang), str):
             lore[key] = short_row[lang]
     stages[13] = lore.get("millennium_castle", stages[13]) if not any(
-        "13" in d.get(key, {}) for d in (ui, glossary, eboss) for key in ("stages", "stage_names")) else stages[13]
+        isinstance(d.get(key), dict) and "13" in d[key]
+        for d in (ui, glossary, eboss) for key in ("stages", "stage_names")) else stages[13]
     for key in ("eclipse_description", "boss_description"):
         if key in eboss:
             ui["boss_description"] = eboss[key]
@@ -704,6 +829,14 @@ def lines_from(source, key, lang, defaults, *, grouped=False):
             out.append(pick(row, lang))
     require(len(defaults) == len(out) and all(out), f"Invalid {lang} {key} text count")
     return out
+
+
+# --- Sprite rendering & DDS/BMP serialization ---
+
+
+@lru_cache(maxsize=32)
+def _ellipse_kernel(radius):
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (radius*2+1,)*2)
 
 
 def label_sprite(lang, text, dims, height, edge, slant, ink, border, bold):
@@ -747,8 +880,7 @@ def label_sprite(lang, text, dims, height, edge, slant, ink, border, bold):
     canvas.paste(mask.resize((w*6, height*6), Image.Resampling.BICUBIC), (pad*6, pad*6))
     dilated = canvas
     if radius:
-        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (radius*2+1,)*2)
-        dilated = Image.fromarray(cv2.dilate(np.asarray(canvas), kernel))
+        dilated = Image.fromarray(cv2.dilate(np.asarray(canvas), _ellipse_kernel(radius)))
     # Area coverage has no sidelobes for BC2/BC3 to amplify into detached ink.
     alpha = np.array(dilated.resize(size, Image.Resampling.BOX))
     peak = max(alpha[0].max(), alpha[-1].max(), alpha[:, 0].max(), alpha[:, -1].max())
@@ -896,7 +1028,10 @@ class Sprite:
                     f"Decoded edge {self.key} {box} {text!r}")
             require(a.getextrema()[1] >= 90, f"Alpha lost {self.key} {text}")
         return data, result, dict(format=fmt, size=list(result.size), labels=self.regions,
-                                  stock_sha256=sha256(self.raw).hexdigest())
+                                  stock_sha256=sha256_bytes(self.raw))
+
+
+# --- Grouped & single texture builders ---
 
 
 def style_atlas(sprite, lore, ui):
@@ -923,16 +1058,27 @@ def style_atlas(sprite, lore, ui):
             box = (272, y, 384, y_end)
         # Preserve the original small Roman legend on the Japanese plate.
         sprite.label(box, label, 15 if ko else 16, 1.4, border=(0, 0, 243))
-    default = (["콤보 중심의", "스피드 타입", "실드 지속 시간 증가", "회피와 리버스 비트 가능",
+    default = {
+        "kor": ["콤보 중심의", "스피드 타입", "실드 지속 시간 증가", "회피와 리버스 비트 가능",
                 "한 방을 중시하는", "파워 타입", "A+B+C 길게 눌러 충전", "실드 카운터 가능",
-                "조작이 간편한", "밸런스 타입", "자동 개방과 리버스 비트", "자동 스파크 가능"] if ko else
-               ["Упор на комбо", "Высокая скорость", "Щит держится дольше", "Уворот, обратный ритм",
+                "조작이 간편한", "밸런스 타입", "자동 개방과 리버스 비트", "자동 스파크 가능"],
+        "rus": ["Упор на комбо", "Высокая скорость", "Щит держится дольше", "Уворот, обратный ритм",
                 "Упор на силу", "Мощные удары", "Заряд цепи на A+B+C", "Контратака щитом",
-                "Легко освоить", "Баланс сил", "Автоактивация и ритм", "Автовспышка"])
+                "Легко освоить", "Баланс сил", "Автоактивация и ритм", "Автовспышка"],
+        "fra": ["Priorité aux combos", "Type rapide", "Shield prolongé", "Esquive + Reverse Beat",
+                "Chaque coup compte", "Type puissant", "Charge : maintenir A+B+C", "Shield Counter",
+                "Prise en main facile", "Type équilibré", "HEAT auto, Reverse Beat", "Auto Spark"],
+        "spa": ["Énfasis en combos", "Estilo veloz", "Shield prolongado", "Esquiva + Reverse Beat",
+                "Cada golpe cuenta", "Estilo potente", "Carga: mantén A+B+C", "Shield Counter",
+                "Fácil de usar", "Estilo equilibrado", "HEAT auto, Reverse Beat", "Auto Spark"],
+    }[sprite.lang]
     descriptions = lines_from(ui, "style_descriptions", sprite.lang, default, grouped=True)
-    boss = lines_from(ui, "boss_description", sprite.lang,
-                      ["보스 전용 스타일", "회피와 실드 유지 가능", "리버스 비트 가능", "매직 서킷 자동 회복"] if ko else
-                      ["Стиль босса", "Уворот и долгий щит", "Обратный ритм", "Цепь сама восполняется"])
+    boss = lines_from(ui, "boss_description", sprite.lang, {
+        "kor": ["보스 전용 스타일", "회피와 실드 유지 가능", "리버스 비트 가능", "매직 서킷 자동 회복"],
+        "rus": ["Стиль босса", "Уворот и долгий щит", "Обратный ритм", "Цепь сама восполняется"],
+        "fra": ["Style de boss", "Esquive, Shield maintenu", "Reverse Beat", "Recharge auto du Circuit"],
+        "spa": ["Estilo de jefe", "Esquiva, Shield mantenido", "Reverse Beat", "Circuito: carga automática"],
+    }[sprite.lang])
     for i in range(4):
         for side in range(2):
             x, y = (288, 368+side*64) if i == 3 else (side*144, 192+i*64)
@@ -943,8 +1089,12 @@ def style_atlas(sprite, lore, ui):
                 right = x + (143 if (x, t) == (144, 368) else 144)
                 sprite.label((x, t, right, t+16), text, 12, .66, 0,
                              "right" if side else "left", bold=False)
-    static = (["핸디캡", "약", "중", "강", "게이지 없음", "무제한", "스테이지 선택"] if ko else
-              ["Фора", "Слабо", "Норма", "Сильно", "Без шкалы", "Без лимита", "Выбор арены"])
+    static = {
+        "kor": ["핸디캡", "약", "중", "강", "게이지 없음", "무제한", "스테이지 선택"],
+        "rus": ["Фора", "Слабо", "Норма", "Сильно", "Без шкалы", "Без лимита", "Выбор арены"],
+        "fra": ["Handicap", "Faible", "Moyen", "Fort", "Sans jauge", "Illimité", "Choix du terrain"],
+        "spa": ["Hándicap", "Débil", "Medio", "Fuerte", "Sin barra", "Ilimitado", "Elegir escenario"],
+    }[sprite.lang]
     sprite.label((288, 160, 361, 176), static[0], 12, .9, border=(0, 118, 251))
     for y in (176, 192):
         for i, (l, r) in enumerate(((288, 336), (336, 400), (400, 456))):
@@ -963,10 +1113,15 @@ def style_atlas(sprite, lore, ui):
 def command_atlas(sprite, rules, page, moves, lore):
     ko = sprite.lang == "kor"
     if page == 0:
-        small = lines_from(moves, "small_conditions", sprite.lang,
-                           ["명중 시", "잡기 중", "설치 후", "착지 시", "BE 최대 시", "가드 중", "백스텝 중"] if ko else
-                           ["Попадание", "При броске", "После установки", "При посадке",
-                            "На макс. BE", "При блоке", "При отскоке назад"], grouped=True)
+        small = lines_from(moves, "small_conditions", sprite.lang, {
+            "kor": ["명중 시", "잡기 중", "설치 후", "착지 시", "BE 최대 시", "가드 중", "백스텝 중"],
+            "rus": ["Попадание", "При броске", "После установки", "При посадке",
+                    "На макс. BE", "При блоке", "При отскоке назад"],
+            "fra": ["À l'impact", "En prise", "Une fois posé", "À l'atterrissage",
+                    "BE au max", "En garde", "Dash arrière"],
+            "spa": ["Al impactar", "En agarre", "Tras colocar", "Al aterrizar",
+                    "BE al máx.", "En guardia", "Paso atrás"],
+        }[sprite.lang], grouped=True)
         for i, (x, y, w, h) in enumerate(rules[:7]):
             if not ko and i == 2:
                 # 004A58A7 reads [220,352) and [248,372) at the same Y.
@@ -975,7 +1130,8 @@ def command_atlas(sprite, rules, page, moves, lore):
                 guard_x, guard_y, guard_w, _ = rules[5]
                 require(guard_y == y and (x, guard_x, x+w, guard_x+guard_w) == (220, 248, 352, 372),
                         "English shared command UV")
-                compact = lines_from(moves, "small_conditions_shared", "rus", ["Уст.", "Блок"])
+                shared_defaults = {"rus": ["Уст.", "Блок"], "fra": ["Pos.", "Bloc"], "spa": ["Col.", "Bloq"]}
+                compact = lines_from(moves, "small_conditions_shared", sprite.lang, shared_defaults[sprite.lang])
                 sprite.clear((x, y, guard_x+guard_w, y+h), (33, 34, 49))
                 sprite.label((x, y, guard_x, y+h), compact[0], 10, .5, .06, border=(33, 34, 49))
                 sprite.label((x+w, y, guard_x+guard_w, y+h), compact[1], 9, .5, 0, border=(33, 34, 49))
@@ -986,19 +1142,31 @@ def command_atlas(sprite, rules, page, moves, lore):
         for i, key in enumerate(("crescent_moon", "full_moon", "half_moon")):
             y = 168 + 24*i
             sprite.label((32, y, 240, y+24), lore[key], 15, 1.6, .16, "right")
-        for x, right, label in ((244, 332, "1P"), (336, 428, "2P"), (440, 504, "도움말" if ko else "Справка")):
+        help_label = {"kor": "도움말", "rus": "Справка", "fra": "Aide", "spa": "Ayuda"}[sprite.lang]
+        p1, p2 = ("J1", "J2") if sprite.lang in ("fra", "spa") else ("1P", "2P")
+        for x, right, label in ((244, 332, p1), (336, 428, p2), (440, 504, help_label)):
             sprite.label((x, 168, right, 192), label, 15, 1.45)
         return
-    defaults = (["공중 가능", "홀드 가능", "추가 입력", "MC 100% 소모", "MC 150% 소모", "A로 이행", "B로 이행",
-                 "공중", "가드 중", "백스텝 중", "근접 시", "공중 근접 시", "MAX 또는", "HEAT 시", "BLOOD HEAT 시",
-                 "MAX, HEAT 또는 BLOOD HEAT 시", "BLOOD HEAT 중 지상 EX 실드 성공", "BLOOD HEAT 중 공중 EX 실드 성공",
-                 "나이프 근처", "공중 낙법 가능 시"] if ko else
-                ["В воздухе", "Удержать", "Доп. ввод", "100% цепи", "150% цепи", "Вариант A", "Вариант B",
-                 "В воздухе", "При блоке", "При отскоке", "Вблизи", "Вблизи в воздухе", "MAX или", "HEAT",
-                 "В BLOOD HEAT", "В MAX, HEAT или BLOOD HEAT", "Успешный EX-щит на земле в BLOOD HEAT",
-                 "Успешный EX-щит в воздухе в BLOOD HEAT", "У ножа", "При выходе в воздухе"])
+    defaults = {
+        "kor": ["공중 가능", "홀드 가능", "추가 입력", "MC 100% 소모", "MC 150% 소모", "A로 이행", "B로 이행",
+                "공중", "가드 중", "백스텝 중", "근접 시", "공중 근접 시", "MAX 또는", "HEAT 시", "BLOOD HEAT 시",
+                "MAX, HEAT 또는 BLOOD HEAT 시", "BLOOD HEAT 중 지상 EX 실드 성공", "BLOOD HEAT 중 공중 EX 실드 성공",
+                "나이프 근처", "공중 낙법 가능 시"],
+        "rus": ["В воздухе", "Удержать", "Доп. ввод", "100% цепи", "150% цепи", "Вариант A", "Вариант B",
+                "В воздухе", "При блоке", "При отскоке", "Вблизи", "Вблизи в воздухе", "MAX или", "HEAT",
+                "В BLOOD HEAT", "В MAX, HEAT или BLOOD HEAT", "Успешный EX-щит на земле в BLOOD HEAT",
+                "Успешный EX-щит в воздухе в BLOOD HEAT", "У ножа", "При выходе в воздухе"],
+        "fra": ["En l'air", "Maintenir", "Suite", "100% Circuit", "150% Circuit", "Vers A", "Vers B",
+                "En l'air", "En garde", "Dash arrière", "Au contact", "Au contact (air)", "En MAX ou", "HEAT",
+                "En BLOOD HEAT", "En MAX, HEAT ou BLOOD HEAT", "EX Shield réussi au sol en BLOOD HEAT",
+                "EX Shield réussi en l'air en BLOOD HEAT", "Près du couteau", "Rétablissement aérien possible"],
+        "spa": ["En el aire", "Mantener", "Adicional", "100% Circuito", "150% Circuito", "Hacia A", "Hacia B",
+                "En el aire", "En guardia", "Paso atrás", "De cerca", "De cerca (aire)", "En MAX o", "HEAT",
+                "En BLOOD HEAT", "En MAX, HEAT o BLOOD HEAT", "EX Shield en suelo durante BLOOD HEAT",
+                "EX Shield en aire durante BLOOD HEAT", "Cerca del cuchillo", "Recuperación aérea posible"],
+    }[sprite.lang]
     badges = lines_from(moves, "badges", sprite.lang, defaults, grouped=True)
-    for i, (x, y, w, h) in enumerate(rules[7:14]):
+    for i, (x, y, w, _) in enumerate(rules[7:14]):
         l, r = x+3, x+w-3
         matte = sprite.original.getpixel((x+1, y+2))[:3]
         sprite.label((l, y+4, r, y+19), badges[i], 11, 0, .12, border=matte)
@@ -1057,8 +1225,12 @@ def grouped_art(pack, lang, rules, names, stages, short, lore, ui, moves):
     ko = lang == "kor"
     suffix = "" if ko else "_eng"
     tags = Sprite(pack, f"grp/fontex00{suffix}.dds", lang)
-    labels = lines_from(ui, "speaker_tags", lang,
-                        [names[14], "네코", "리즈"] if ko else ["М. Хисуи", "Неко", "Риз"])
+    labels = lines_from(ui, "speaker_tags", lang, {
+        "kor": [names[14], "네코", "리즈"],
+        "rus": ["М. Хисуи", "Неко", "Риз"],
+        "fra": ["M-Hisui", "Neco", "Ries"],
+        "spa": ["M-Hisui", "Neco", "Ries"],
+    }[lang])
     for i, tag in enumerate(lines_from(ui, "speaker_left", lang, [names[5], names[6]])):
         y = 8+i*32
         tags.label((10, y+1, 55, y+15), tag, 10, .6, 0, ink=(249, 249, 249))
@@ -1067,7 +1239,7 @@ def grouped_art(pack, lang, rules, names, stages, short, lore, ui, moves):
         tags.label((74, y+1, 119, y+15), tag, 10, .6, 0, ink=(249, 249, 249))
     yield "speaker", tags
     # Name00 is drawn even in native slot 1. Also supply the specifically
-    # requested Russian name01 alternative for installations swapping that layer.
+    # requested name01 alternative for installations swapping that layer.
     for bank, side in ([(0, 0), (0, 1)] if ko else [(0, 0), (0, 1), (1, 0), (1, 1)]):
         s = Sprite(pack, f"grp/c_sel_aa/csel_name0{bank}_{side}.png", lang)
         rows, step = (16, 32) if not bank else (21, 24)
@@ -1081,6 +1253,7 @@ def grouped_art(pack, lang, rules, names, stages, short, lore, ui, moves):
     style_atlas(s, lore, ui)
     yield "style", s
     s = Sprite(pack, f"grp/c_sel_aa/_mapsel_n00{suffix}.png", lang)
+    orig_alpha = s.original.getchannel("A")
     for row, (ids, cuts) in enumerate(STAGE_SELECT_ROWS if ko else EN_STAGE_ROWS):
         edges = (0, *cuts, s.image.width)
         y = row*32
@@ -1088,7 +1261,7 @@ def grouped_art(pack, lang, rules, names, stages, short, lore, ui, moves):
             # The native UV can be narrower than the gap between two words.
             # Constrain the new lettering to the original occupied span.
             cell = (l, y, r, y+32)
-            a = s.original.crop(cell).getchannel("A").point(lambda p: 255 if p > 30 else 0).getbbox()
+            a = orig_alpha.crop(cell).point(_ALPHA_GT30_LUT).getbbox()
             require(a and a[2]-a[0] > 12, f"Stage UV {lang} {cid}")
             s.clear(cell)
             s.label((l+a[0], y, l+a[2], y+32), short.get(cid, stages[cid]), 18, 1.4,
@@ -1099,11 +1272,21 @@ def grouped_art(pack, lang, rules, names, stages, short, lore, ui, moves):
         command_atlas(s, rules, page, moves, lore)
         yield "command", s
     s = Sprite(pack, f"grp/option/loading00{suffix}.png", lang)
-    lines = lines_from(ui, "loading_bubble" if "loading_bubble" in ui else "options_loading", lang, ["느긋하게", "기다리라냥!"] if ko else ["Расслабься,", "мяу!"])
+    lines = lines_from(ui, "loading_bubble" if "loading_bubble" in ui else "options_loading", lang, {
+        "kor": ["느긋하게", "기다리라냥!"],
+        "rus": ["Расслабься,", "мяу!"],
+        "fra": ["Patience,", "nya !"],
+        "spa": ["¡Calma,", "nya!"],
+    }[lang])
     bubble(s, lines)
     yield "option_loading", s
     s = Sprite(pack, "grp/system/loading_00.png", lang)
-    text = pick(ui.get("loading", ui.get("system_loading")), lang, "불러오는 중…" if ko else "Загрузка…")
+    text = pick(ui.get("loading", ui.get("system_loading")), lang, {
+        "kor": "불러오는 중…",
+        "rus": "Загрузка…",
+        "fra": "Chargement…",
+        "spa": "Cargando…",
+    }[lang])
     s.label((6, 0, 266, 48), text, 35, 1.7, .21, border=(67, 25, 174))
     yield "loading", s
 
@@ -1112,18 +1295,21 @@ def single_art(pack, story, lang, names, stages):
     native = NATIVE[lang]
     ko = lang == "kor"
     groups = {
-        "command_names": (pack, f"grp/command/com_cname/{native}/com_cname", r"(\d\d)\.bmp"),
+        "command_names": (pack, f"grp/command/com_cname/{native}/com_cname", _SUFFIX_BMP_RE),
         # The English bank is the scrolling list in every language.
-        "stage": (pack, "grp/bgselect/stsel_jp/chr_stsel_jp", r"(\d\d)\.dds"),
-        "bg_name": (pack, "grp/nextstage_aa/bg_name/map_bg00", r"(\d\d)\.dds"),
-        "c_name": (pack, f"grp/nextstage_aa/c_name/{native}/map_cn", r"(\d\d)\.dds"),
-        "p_name": (pack, "grp/nextstage_aa/p_name/map_pn00", r"(\d\d)\.dds"),
-        "story": (story, f"story/st_name/{native}/st_name00_", r"(\d\d)\.(dds|png)"),
+        "stage": (pack, "grp/bgselect/stsel_jp/chr_stsel_jp", _SUFFIX_DDS_RE),
+        "bg_name": (pack, "grp/nextstage_aa/bg_name/map_bg00", _SUFFIX_DDS_RE),
+        "c_name": (pack, f"grp/nextstage_aa/c_name/{native}/map_cn", _SUFFIX_DDS_RE),
+        "p_name": (pack, "grp/nextstage_aa/p_name/map_pn00", _SUFFIX_DDS_RE),
+        "story": (story, f"story/st_name/{native}/st_name00_", _SUFFIX_STORY_RE),
     }
-    for category, (source, prefix, suffix) in groups.items():
-        m = re.compile(re.escape(prefix)+suffix)
-        for key in sorted(source.entries):
-            match = m.fullmatch(key)
+    sorted_entries = {id(pack): sorted(pack.entries), id(story): sorted(story.entries)}
+    for category, (source, prefix, suffix_re) in groups.items():
+        prefix_len = len(prefix)
+        for key in sorted_entries[id(source)]:
+            if not key.startswith(prefix):
+                continue
+            match = suffix_re.fullmatch(key, prefix_len)
             if not match:
                 continue
             idx = int(match[1])
@@ -1155,6 +1341,8 @@ def single_art(pack, story, lang, names, stages):
                         1.55, .12, border=border)
             yield category, s
 
+
+# --- Proof contact sheets ---
 
 # Proof sheets use only decoded file bytes for the examples.
 NAVY, PANEL, WHITE, MUTED, MINT = "#0c1423", "#16233a", "#f1f5ff", "#91a6c7", "#72edc4"
@@ -1223,34 +1411,29 @@ def kor_proof(fonts):
     return im
 
 
-def rus_proof(f):
-    im = canvas(1320, 848, "RUS    /    Proportional dialogue",
-                f"Segoe UI     •     66 Cyrillic letters     •     {len(RUS_PUNCT)} punctuation marks     •     {f.count} tiles     •     {len(f.advance):,} advance bytes")
-    for r, line in enumerate((CYR[:17], CYR[17:33], CYR[33:50], CYR[50:], RUS_PUNCT)):
+def _render_proportional_proof(f, title, subtitle, tile_rows, encoder, ref_label, ref_text, examples,
+                               *, highlight_char=None):
+    im = canvas(1320, 848, title, subtitle)
+    draw = ImageDraw.Draw(im)
+    for r, line in enumerate(tile_rows):
         for i, c in enumerate(line):
-            code = encode_rus_bitmap(c)
+            code = encoder(c)
             slot = rus_slot(code)
             x, y = 24+i*75, 85+r*78
-            ImageDraw.Draw(im).rectangle((x, y, x+69, y+72), fill=PANEL if c != "Ы" else "#22525b")
+            draw.rectangle((x, y, x+69, y+72), fill="#22525b" if c == highlight_char else PANEL)
             paste(im, read_glyph(f, slot), x+(70-2*f.advance[slot])//2, y+2, 2)
             put(im, (x+7, y+53), code.hex().upper(), 11, MUTED)
             put(im, (x+43, y+52), str(f.advance[slot]), 12, MINT, True)
-    panel(im, (20, 480, 1300, 570), "Latin reference    /    stock Latin and new Cyrillic at the same scale")
-    for i, c in enumerate("AА BВ EЕ KК MМ HН OО PР CС TТ XХ yу aа eе"):
-        slot = rus_slot(encode_rus_bitmap(c))
-        tile = read_glyph(f, slot)
-        if i == 0:
-            pen = 42
-        paste(im, tile, pen, 512, 2)
+    panel(im, (20, 480, 1300, 570), ref_label)
+    pen = 42
+    for c in ref_text:
+        slot = rus_slot(encoder(c))
+        paste(im, read_glyph(f, slot), pen, 512, 2)
         pen += 2*f.advance[slot]+2
-    examples = [("MD", "«Ты всё ещё здесь, Сики?» — тихо спросила Арквейд."),
-                ("XM", "Ёж, щука и рысь… Акиха, где ключ от комнаты № 12?"),
-                ("WIN", "Мы победили! Ещё один бой, Сион?"),
-                ("WIN", "МЕХА-ХИСУИ И НЕКО-АРК — СИЛЬНЫЙ ДУЭТ!")]
     panel(im, (20, 583, 1300, 831), "Advance accumulation    /    native pixel limits, 1× display size")
     records = []
     for i, (mode, line) in enumerate(examples):
-        steps = list(rus_steps(f, line, mode))
+        steps = list(extended_steps(f, line, mode, encoder))
         limit, factor = (516, .8) if mode == "WIN" else (608, .85)
         y = 634+i*47
         source_px = sum(f.advance[slot] for slot, _, _ in steps)
@@ -1260,9 +1443,8 @@ def rus_proof(f):
         require(width <= limit and (mode == "WIN" or width <= 580), f"Proof overflow {line}")
         put(im, (39, y+4), mode, 16, MINT, True)
         put(im, (98, y+4), f"{width:.2f} / {limit} px", 15)
-        d = ImageDraw.Draw(im)
-        d.rectangle((264, y-4, 264+limit, y+26), fill="#213555")
-        d.line((264+limit, y-4, 264+limit, y+26), fill="#ed998b")
+        draw.rectangle((264, y-4, 264+limit, y+26), fill="#213555")
+        draw.line((264+limit, y-4, 264+limit, y+26), fill="#ed998b")
         for slot, start, end in steps:
             glyph = read_glyph(f, slot)
             if not glyph.getbbox():
@@ -1271,15 +1453,65 @@ def rus_proof(f):
             require(glyph.getbbox()[2] <= w+1, "Unexpected overhang")
             dest = glyph.crop((0, 0, w, 24)).resize((round(end)-round(start), round(24*factor)), LANCZOS)
             paste(im, dest, 264+start, y+1)
-        put(im, (919, y+4), "sum(floor(0.80 × advance))" if mode == "WIN" else "ceil(0.85f × prefix) + ceil(0.85f × width)", 15, MUTED)
-        records.append(dict(mode=mode, text=line, encoded=encode_rus_bitmap(line).hex(),
-                            limit_px=limit, width_px=width, next_pen_px=pen_px, source_px=source_px, advances=[f.advance[x[0]] for x in steps]))
+        put(im, (919, y+4),
+            "sum(floor(0.80 × advance))" if mode == "WIN" else "ceil(0.85f × prefix) + ceil(0.85f × width)",
+            15, MUTED)
+        records.append(dict(mode=mode, text=line, encoded=encoder(line).hex(),
+                            limit_px=limit, width_px=width, next_pen_px=pen_px, source_px=source_px,
+                            advances=[f.advance[x[0]] for x in steps]))
     return im, records
+
+
+def rus_proof(f):
+    examples = [
+        ("MD", "«Ты всё ещё здесь, Сики?» — тихо спросила Арквейд."),
+        ("XM", "Ёж, щука и рысь… Акиха, где ключ от комнаты № 12?"),
+        ("WIN", "Мы победили! Ещё один бой, Сион?"),
+        ("WIN", "МЕХА-ХИСУИ И НЕКО-АРК — СИЛЬНЫЙ ДУЭТ!"),
+    ]
+    return _render_proportional_proof(
+        f,
+        "RUS    /    Proportional dialogue",
+        f"Segoe UI     •     66 Cyrillic letters     •     {len(RUS_PUNCT)} punctuation marks     •     {f.count} tiles     •     {len(f.advance):,} advance bytes",
+        (CYR[:17], CYR[17:33], CYR[33:50], CYR[50:], RUS_PUNCT),
+        encode_rus_bitmap,
+        "Latin reference    /    stock Latin and new Cyrillic at the same scale",
+        "AА BВ EЕ KК MМ HН OО PР CС TТ XХ yу aа eе",
+        examples,
+        highlight_char="Ы",
+    )
+
+
+def latin_proof(f, lang):
+    examples = {
+        "fra": [
+            ("MD", "« Tu es encore là, Shiki ? » demanda doucement Arcueid."),
+            ("XM", "Œil Mystique… Akiha, où est la clé de la chambre n° 12 ?"),
+            ("WIN", "Victoire ! Encore un combat, Sion ?"),
+            ("WIN", "MECH-HISUI ET NECO-ARC — UN DUO REDOUTABLE !"),
+        ],
+        "spa": [
+            ("MD", "«¿Sigues aquí, Shiki?», preguntó Arcueid en voz baja."),
+            ("XM", "¡Ojos Místicos…! Akiha, ¿dónde está la llave n.º 12?"),
+            ("WIN", "¡Ganamos! ¿Otro combate, Sion?"),
+            ("WIN", "¡MECH-HISUI Y NECO-ARC: UN DÚO IMPARABLE!"),
+        ],
+    }[lang]
+    return _render_proportional_proof(
+        f,
+        f"{lang.upper()}    /    Proportional dialogue",
+        f"Segoe UI     •     {len(LATIN_LETTERS)} accented letters     •     {len(LATIN_PUNCT)} punctuation marks     •     {f.count} tiles     •     {len(f.advance):,} advance bytes",
+        (LATIN_LETTERS[:17], LATIN_LETTERS[17:34], LATIN_LETTERS[34:], LATIN_PUNCT[:17], LATIN_PUNCT[17:]),
+        encode_latin_bitmap,
+        "Latin reference    /    stock ASCII and extended accented glyphs at the same scale",
+        "AÀ EÉ CÇ NÑ OŒ UÜ aà eé cç nñ oœ uü ¡¿ «»",
+        examples,
+    )
 
 
 def ui_proof(lang, tiles, page, rows, letters):
     im = canvas(1640, 1640, f"{lang.upper()}    /    Interface textures",
-                f"Native slot {SLOTS[lang]}     •     {sum(map(len, tiles.values()))} stock textures     •     354 menu routes     •     Decoded sprites at 1× unless noted")
+                f"Native slot {SLOTS[lang]}     •     {sum(map(len, tiles.values()))} stock textures     •     {len(rows)} menu routes     •     Decoded sprites at 1× unless noted")
     panel(im, (20, 84, 729, 654), "01    Character select     /     P1 and P2")
     for side in (0, 1):
         image = tiles["select_names"][side].crop((0, 0, 340, 512))
@@ -1287,7 +1519,7 @@ def ui_proof(lang, tiles, page, rows, letters):
     panel(im, (741, 84, 1270, 654), "02    Style selection")
     paste(im, tiles["style"][0], 750, 125)
     panel(im, (1282, 84, 1620, 654), "03    Menu labels    /    1×")
-    for i, row_id in enumerate([24, 25, 26, 27, 28, 29, 30, 31, 37, 65, 66, 67, 138, 352, 353, 293, 300, 325, 338]):
+    for i, row_id in enumerate([24, 25, 26, 27, 28, 29, 30, 31, 37, 65, 66, 67, 138, 352, 353, 380, 381, 293, 300, 325, 338]):
         row = rows[row_id]
         if row["sprite"]:
             _, x, y, w, h, _, advance = row["placement"]
@@ -1296,7 +1528,7 @@ def ui_proof(lang, tiles, page, rows, letters):
             mask = menu.stock_label(row["label"], letters)
             tile = Image.new("RGBA", mask.size, (254, 254, 254))
             tile.putalpha(mask)
-        paste(im, tile, 1296, 122+i*27+(24-tile.height)//2)
+        paste(im, tile, 1296, 122+i*25+(24-tile.height)//2)
     panel(im, (20, 667, 553, 1235), "04    Stage selection    /    legacy cells")
     paste(im, tiles["select_map"][0], 31, 706)
     panel(im, (565, 667, 1098, 1235), "05    Move list and conditions")
@@ -1314,6 +1546,9 @@ def ui_proof(lang, tiles, page, rows, letters):
         for x, group in ((35, "bg_name"), (556, "stage"), (824, "c_name"), (1095, "p_name"), (1360, "story")):
             paste(im, tiles[group][idx], x, y)
     return im
+
+
+# --- Build pipeline & CLI ---
 
 
 def merge(target, additions):
@@ -1336,6 +1571,13 @@ def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf8")
 
 
+def _read_hashed_json(path, inputs, key):
+    hashes = {}
+    data = read_unique_json(path, hashes=hashes)
+    inputs[key] = hashes[path]
+    return data
+
+
 def local_inputs(args, lang, inputs):
     folder = ROOT/"source/content"/lang/"base"
     result = {}
@@ -1345,24 +1587,25 @@ def local_inputs(args, lang, inputs):
         if key == "base_ui":
             library = folder.parent/"drama/library.json"
             if library.is_file():
-                obj["drama_library"] = read_unique_json(library)
-                inputs[library.relative_to(ROOT).as_posix()] = digest(library)
+                obj["drama_library"] = _read_hashed_json(library, inputs, library.relative_to(ROOT).as_posix())
             paths = [folder/k for k in ("menu.json", "ui_labels.json", "ui_textures.json", "base_ui.json")]
         if key == "eboss":
             paths.insert(0, folder.parent/"eboss/eboss.json")
         template = getattr(args, key)
         for path in paths:
             if path.is_file():
-                merge(obj, read_unique_json(path))
-                inputs[path.relative_to(ROOT).as_posix()] = digest(path)
+                merge(obj, _read_hashed_json(path, inputs, path.relative_to(ROOT).as_posix()))
         if template:
             path = Path(template.replace("{lang}", lang))
-            data = read_unique_json(path)
+            data = _read_hashed_json(path, inputs, f"override/{lang}/{key}")
             if any(i in data for i in SLOTS):
                 data = data.get(lang, {})
             merge(obj, data)
-            inputs[f"override/{lang}/{key}"] = digest(path)
     return result["base_ui"], result["moves"], result["eboss"]
+
+
+def _is_hangul(c):
+    return "가" <= c <= "힣" or "ㄱ" <= c <= "ㅣ"
 
 
 def korean_inventory(glossary, content, args, inputs):
@@ -1373,9 +1616,9 @@ def korean_inventory(glossary, content, args, inputs):
     for group in ("characters", "lore_terms", "stages", "ui_terms", "extra_cast"):
         for row in glossary.get(group, {}).values():
             if isinstance(row.get("kor"), str):
-                need.update(c for c in row["kor"] if "가" <= c <= "힣" or "ㄱ" <= c <= "ㅣ")
+                need.update(c for c in row["kor"] if _is_hangul(c))
     for s in strings(content):
-        need.update(c for c in s if "가" <= c <= "힣" or "ㄱ" <= c <= "ㅣ")
+        need.update(c for c in s if _is_hangul(c))
     for s in strings(content[1].get("com_moves", {})):
         need.update(s)
     for s in strings(content[2].get("g_akiha_win_quotes", {})):
@@ -1386,25 +1629,25 @@ def korean_inventory(glossary, content, args, inputs):
                 "boss_rush/boss_rush_ko.json"):
         path = ROOT/"source/content/kor"/src
         if path.is_file():
-            inputs["source/content/kor/"+src] = digest(path)
+            data = _read_hashed_json(path, inputs, "source/content/kor/"+src)
             gdi_only = src == "base/team_names.json"
-            for s in strings(read_unique_json(path)):
+            for s in strings(data):
                 if gdi_only:
-                    need.update(c for c in s if "가" <= c <= "힣" or "ㄱ" <= c <= "ㅣ")
+                    need.update(c for c in s if _is_hangul(c))
                 else:
                     need.update(c for c in s if c.isprintable() and not c.isascii())
     if args.kor_chars:
-        need.update(args.kor_chars.read_text("utf-8-sig"))
-        inputs["override/kor/chars"] = digest(args.kor_chars)
+        raw = args.kor_chars.read_bytes()
+        inputs["override/kor/chars"] = sha256_bytes(raw)
+        need.update(raw.decode("utf-8-sig"))
     runs = []
     if args.latin_runs:
-        runs = read_unique_json(args.latin_runs)
-        inputs["override/kor/latin_runs"] = digest(args.latin_runs)
+        runs = _read_hashed_json(args.latin_runs, inputs, "override/kor/latin_runs")
     # Atomic repertoire selection avoids partial runs and recycled slots.
     return need, standard, runs
 
 
-def check_menu(page, data, rows):
+def check_menu(page, data, rows, lang):
     require(page.width == 2048 and page.height <= 2048 and len(data) == 128+4*page.width*page.height and
             struct.unpack_from("<5I", data, 88) == (32, 0xff0000, 0xff00, 0xff, 0xff000000),
             "Menu DDS layout")
@@ -1412,12 +1655,13 @@ def check_menu(page, data, rows):
     require(page.tobytes() == decoded.tobytes(), "Menu atlas pixel mismatch")
     covered = Image.new("L", page.size)
     cells = set()
-    require([r["id"] for r in rows] == list(range(354)), "Menu IDs")
+    require([r["id"] for r in rows] == list(range(menu.MENU_COUNT)), "Menu IDs")
     require([r["id"] for r in rows if not r["sprite"]] == [66, 67], "Native language labels")
+    expected_h = 40 if lang in ("rus", "fra", "spa") else MENU_LINE_HEIGHT * MENU_TEXTURE_SCALE
     sprites = [r for r in rows if r["sprite"]]
     for row in sprites:
         bank, x, y, w, h, offset, adv = row["placement"]
-        require((bank, h, offset) == (0, MENU_LINE_HEIGHT*MENU_TEXTURE_SCALE, 0) and 1 <= adv <= 320 and
+        require((bank, h, offset) == (0, expected_h, 0) and 1 <= adv <= 320 and
                 min(x, y, page.width-x-w, page.height-y-h) >= 2, row["label"])
         box = (x, y, x+w, y+h)
         if box in cells:
@@ -1444,160 +1688,192 @@ def font_metrics(f):
 def verify_moves(lang, source, font):
     mapping = source.get("com_moves", {})
     maximum = max_bytes = 0
+    encoder = encode_rus_bitmap if lang == "rus" else encode_latin_bitmap
     for text in mapping.values():
         line = pick(text, lang)
         if lang == "kor":
             raw = font.encode(line)
+            require(0 < len(raw) <= 254 and len(raw)%2 == 0, line)
             extent = 24*(len(raw)//2)
         else:
-            raw = encode_rus_bitmap(line)
+            raw = encoder(line)
+            require(0 < len(raw) <= 254 and len(raw)%2 == 0, line)
             slots = [rus_slot(raw[i:i+2]) for i in range(0, len(raw), 2)]
             require(all(font.table[s] < font.count and font.advance[s] for s in slots), line)
             extent = sum(font.advance[s] for s in slots)
             require(extent-font.advance[slots[-1]]+24 <= 1024, line)
-        require(0 < len(raw) <= 254 and len(raw)%2 == 0 and extent <= 1024, line)
+        require(extent <= 1024, line)
         maximum, max_bytes = max(maximum, extent), max(max_bytes, len(raw))
     return dict(checked=len(mapping), max_source_width=maximum, max_encoded_bytes=max_bytes)
 
 
 def build(args):
-    import itertools
-    require(sys.dont_write_bytecode, "Use python -B")
     rules = check_native(args.game)
-    pack, base, story = (FilePac(args.game/k) for k in ("0003.p", "0004.p", "0007.p"))
+    pack_pac, base_pac, story_pac = (FilePac(args.game/k) for k in ("0003.p", "0004.p", "0007.p"))
     inputs = {}
     glossary = {}
     for name in ("glossary_5lang_seed.json", "glossary_5lang.json"):
         path = DATA/name
         if path.is_file():
-            data = read_unique_json(path)
+            data = _read_hashed_json(path, inputs, "source/data/"+name)
             characters = data.get("characters", {})
             if "roster" in characters:
                 data["extra_cast"] = characters.get("extra_cast", {})
                 data["characters"] = characters["roster"]
             merge(glossary, data)
-            inputs["source/data/"+name] = digest(path)
     require(glossary, "Missing glossary")
     for key in ("source/content/jpn/base/base_ui_jp.json", "source/content/common/base/trilang_menu_spec.json",
                 "source/patch/trilang_base_ui.py"):
         inputs[key] = digest(ROOT/key)
+    out_root = OUT.resolve()
     files, meta = {}, {}
     def register(key, data, category, **info):
-        require(key not in files and data and (OUT/key).resolve().is_relative_to(OUT.resolve()), f"Output {key}")
+        require(key not in files and data and (OUT/key).resolve().is_relative_to(out_root), f"Output {key}")
         files[key] = data
-        meta[key] = dict(category=category, bytes=len(data), sha256=sha256(data).hexdigest(), **info)
+        meta[key] = dict(category=category, bytes=len(data), sha256=sha256_bytes(data), **info)
     summary = {}
-    for lang in SLOTS:
-        root = f"{lang}/base/"
-        ui, moves, eboss = local_inputs(args, lang, inputs)
-        names, stages, short, lore = locale_copy(lang, glossary, ui, moves, eboss)
-        summary[lang] = record = dict(nativeSlot=SLOTS[lang], encoding="bitmap-"+lang)
-        if lang == "kor":
-            need, standard, runs = korean_inventory(glossary, (ui, moves, eboss), args, inputs)
-            try:
-                fonts = build_kor_fonts(base, need | standard, runs)
-            except ValueError as e:
-                if not str(e).startswith("bitmap-kor needs "):
-                    raise
-                fonts = build_kor_fonts(base, need, runs)
-            for name, data in fonts.items():
-                register(root+name, data, "font", **font_metrics(check_font(data, 8 if name == "fonts.fnt" else 24)))
-            review = kor_proof(fonts)
-            register("review_kor_fonts.png", encoded(review, "PNG"), "review", size=review.size)
-            syllables = sorted(c for c in fonts.codes if "가" <= c <= "힣")
-            codes = {c: v.hex() for c, v in fonts.codes.items()}
-            require(len(set(codes.values())) == len(codes), "Korean code alias")
-            large = check_font(fonts["fontl.fnt"], 24)
-            bounds = {c: read_glyph(large, index(code)).getbbox() for c, code in fonts.codes.items()}
-            # getbbox returns the exclusive integer right edge after 4bpp packing.
-            # Retain both the measured fit and the runtime's fixed type classes.
-            measured = {c: min(22, max(9, box[2]+2)) if box else 9 for c, box in bounds.items()}
-            advances = {c: korean_advance(c) for c in codes}
-            for c, box in bounds.items():
-                if c not in MARKERS and c != " ":
-                    require(box and box[0] >= 2 and box[2] <= advances[c], f"Korean ink outside step: {c} {box}")
-            info = dict(codes=codes, reverse={v: c for c, v in codes.items()},
-                        advances=advances, measured_advances=measured, ink_bounds_24=bounds,
-                        latin_runs={s: v.hex() for s, v in fonts.latin_runs.items()},
-                        reserved_markers=MARKERS+"∂", schema="bitmap-kor")
-            register("bitmap-kor.json", json_bytes(info), "encoding")
-            record.update(carriers=3538, used=3538-fonts.remaining, remaining=fonts.remaining,
-                          syllables=len(syllables), unique_8x8=len(syllables), unique_24x24=len(syllables),
-                          unified_stock_slots=fonts.unified, ksx1001_syllables=len(standard.intersection(syllables)),
-                          moves=verify_moves(lang, moves, fonts))
-            print("KOR font", record, flush=True)
-        else:
-            raw = build_rus_font(base)
-            f = check_font(raw, 24, True)
-            register(root+"fontl_eng.fnt", raw, "font", **font_metrics(f))
-            review, samples = rus_proof(f)
-            register("review_rus_fontl_eng.png", encoded(review, "PNG"), "review", size=review.size)
-            alphabet = CYR + RUS_PUNCT + "".join(chr(i) for i in range(32, 126))
-            mapping = {c: encode_rus_bitmap(c) for c in alphabet}
-            require(len(set(mapping.values())) == len(mapping), "Russian code alias")
-            require(len({read_glyph(f, rus_slot(mapping[c])).tobytes() for c in CYR}) == 66, "Cyrillic collision")
-            info = dict(codes={c: v.hex() for c, v in mapping.items()}, reverse={v.hex(): c for c, v in mapping.items()},
-                        advances={c: f.advance[rus_slot(v)] for c, v in mapping.items()}, samples=samples,
-                        reserved_markers=MARKERS+"∂", schema="bitmap-rus")
-            register("bitmap-rus.json", json_bytes(info), "encoding")
-            record.update(cyrillic=66, punctuation=RUS_PUNCT, uppercase_yery="8492", forbidden="845c",
-                          advance_bytes=len(f.advance), moves=verify_moves(lang, moves, f))
-            print("RUS font", record, flush=True)
-        rows, aliases = menu_rows(lang, glossary, ui)
-        page = render_menu_atlas(lang, rows)
-        stem = root + "menu_atlas_" + lang
-        data = encoded(page, "DDS")
-        record["menu"] = check_menu(page, data, rows)
-        register(stem+".dds", data, "atlas", format="DDS_BGRA32", size=page.size)
-        register(stem+".json", json_bytes(dict(locale=lang, size=page.size, aliases=aliases, rows=rows)), "placements")
-        tiles = {}
-        for group, sprite in itertools.chain(grouped_art(pack, lang, rules[lang], names, stages, short, lore, ui, moves),
-                                             single_art(pack, story, lang, names, stages)):
-            data, image, details = sprite.finish()
-            if group == "speaker":
-                box = (0, 64, 32, 96)
-                require(image.crop(box).tobytes() == sprite.original.crop(box).tobytes(), "FontEx heart")
-            if group == "command" and sprite.key.endswith("00_eng.bmp"):
-                require(not image.crop((248, 32, 352, 48)).getbbox(), "Command overlap")
-            if group == "command" and "sys_com02" in sprite.key:
-                x, y, w, h = rules[lang][18]
-                require(image.crop((x, y, x+w, y+h)).getbbox(), "Empty HEAT suffix")
-            if details["format"] in ("DXT2", "DXT4"):
-                image = unpremultiply(image)
-            tiles.setdefault(group, []).append(image)
-            register(root+sprite.key, data, group, **details)
-        record["groups"] = counts = {k: len(v) for k, v in tiles.items()}
-        record["textures"] = sum(counts.values())
-        required = dict(command_names=32, stage=53, bg_name=55, c_name=33, p_name=32, story=40, speaker=1,
-                        select_names=2, style=1, select_map=1, command=2, option_loading=1, loading=1)
-        if lang == "rus":
-            required["select_names_alt"] = 2
-        require(counts == required, counts)
-        review = ui_proof(lang, tiles, page, rows, menu.stock_font(args.game, base, pack))
-        register(f"review_base_ui_{lang}.png", encoded(review, "PNG"), "review", size=review.size)
-        print(lang, counts, record["menu"], flush=True)
+    with pack_pac.batch() as pack, base_pac.batch() as base, story_pac.batch() as story:
+        stock_letters = menu.stock_font(args.game, base, pack)
+        latin_font_cache = None
+        for lang in SLOTS:
+            root = f"{lang}/base/"
+            ui, moves, eboss = local_inputs(args, lang, inputs)
+            names, stages, short, lore = locale_copy(lang, glossary, ui, moves, eboss)
+            summary[lang] = record = dict(nativeSlot=SLOTS[lang], encoding="bitmap-"+lang)
+            if lang == "kor":
+                need, standard, runs = korean_inventory(glossary, (ui, moves, eboss), args, inputs)
+                try:
+                    fonts = build_kor_fonts(base, need | standard, runs)
+                except ValueError as e:
+                    if not str(e).startswith("bitmap-kor needs "):
+                        raise
+                    fonts = build_kor_fonts(base, need, runs)
+                for name, data in fonts.items():
+                    register(root+name, data, "font", **font_metrics(check_font(data, 8 if name == "fonts.fnt" else 24)))
+                review = kor_proof(fonts)
+                register("review_kor_fonts.png", encoded(review, "PNG"), "review", size=review.size)
+                syllables = sorted(c for c in fonts.codes if "가" <= c <= "힣")
+                codes = {c: v.hex() for c, v in fonts.codes.items()}
+                require(len(set(codes.values())) == len(codes), "Korean code alias")
+                large = check_font(fonts["fontl.fnt"], 24)
+                bounds = {c: read_glyph(large, index(code)).getbbox() for c, code in fonts.codes.items()}
+                # getbbox returns the exclusive integer right edge after 4bpp packing.
+                # Retain both the measured fit and the runtime's fixed type classes.
+                measured = {c: min(22, max(9, box[2]+2)) if box else 9 for c, box in bounds.items()}
+                advances = {c: korean_advance(c) for c in codes}
+                for c, box in bounds.items():
+                    if c not in MARKERS and c != " ":
+                        require(box and box[0] >= 2 and box[2] <= advances[c], f"Korean ink outside step: {c} {box}")
+                info = dict(codes=codes, reverse={v: c for c, v in codes.items()},
+                            advances=advances, measured_advances=measured, ink_bounds_24=bounds,
+                            latin_runs={s: v.hex() for s, v in fonts.latin_runs.items()},
+                            reserved_markers=MARKERS+"∂", schema="bitmap-kor")
+                register("bitmap-kor.json", json_bytes(info), "encoding")
+                record.update(carriers=3538, used=3538-fonts.remaining, remaining=fonts.remaining,
+                              syllables=len(syllables), unique_8x8=len(syllables), unique_24x24=len(syllables),
+                              unified_stock_slots=fonts.unified, ksx1001_syllables=len(standard.intersection(syllables)),
+                              moves=verify_moves(lang, moves, fonts))
+                print("KOR font", record, flush=True)
+            elif lang == "rus":
+                raw = build_rus_font(base)
+                f = check_font(raw, 24, True)
+                register(root+"fontl_eng.fnt", raw, "font", **font_metrics(f))
+                review, samples = rus_proof(f)
+                register("review_rus_fontl_eng.png", encoded(review, "PNG"), "review", size=review.size)
+                alphabet = CYR + RUS_PUNCT + "".join(chr(i) for i in range(32, 126))
+                mapping = {c: encode_rus_bitmap(c) for c in alphabet}
+                require(len(set(mapping.values())) == len(mapping), "Russian code alias")
+                require(len({read_glyph(f, rus_slot(mapping[c])).tobytes() for c in CYR}) == 66, "Cyrillic collision")
+                info = dict(codes={c: v.hex() for c, v in mapping.items()}, reverse={v.hex(): c for c, v in mapping.items()},
+                            advances={c: f.advance[rus_slot(v)] for c, v in mapping.items()}, samples=samples,
+                            reserved_markers=MARKERS+"∂", schema="bitmap-rus")
+                register("bitmap-rus.json", json_bytes(info), "encoding")
+                record.update(cyrillic=66, punctuation=RUS_PUNCT, uppercase_yery="8492", forbidden="845c",
+                              advance_bytes=len(f.advance), moves=verify_moves(lang, moves, f))
+                print("RUS font", record, flush=True)
+            else:
+                if latin_font_cache is None:
+                    raw = build_latin_font(base)
+                    f = check_font(raw, 24, True)
+                    alphabet = "".join(LATIN_CODES) + "".join(chr(i) for i in range(32, 126))
+                    mapping = {c: encode_latin_bitmap(c) for c in alphabet}
+                    require(len(set(mapping.values())) == len(mapping), f"{lang} code alias")
+                    require(len({read_glyph(f, rus_slot(mapping[c])).tobytes() for c in LATIN_LETTERS}) == len(LATIN_LETTERS),
+                            f"{lang} Latin collision")
+                    latin_font_cache = (raw, f, mapping)
+                else:
+                    raw, f, mapping = latin_font_cache
+                register(root+"fontl_eng.fnt", raw, "font", **font_metrics(f))
+                review, samples = latin_proof(f, lang)
+                register(f"review_{lang}_fontl_eng.png", encoded(review, "PNG"), "review", size=review.size)
+                info = dict(codes={c: v.hex() for c, v in mapping.items()}, reverse={v.hex(): c for c, v in mapping.items()},
+                            advances={c: f.advance[rus_slot(v)] for c, v in mapping.items()}, samples=samples,
+                            reserved_markers=MARKERS+"∂", schema="bitmap-"+lang)
+                register(f"bitmap-{lang}.json", json_bytes(info), "encoding")
+                record.update(latin_letters=len(LATIN_LETTERS), punctuation=LATIN_PUNCT,
+                              cp1252_extra=len(LATIN_CP1252_EXTRA), advance_bytes=len(f.advance),
+                              moves=verify_moves(lang, moves, f))
+                print(lang.upper(), "font", record, flush=True)
+            rows, aliases = menu_rows(lang, glossary, ui)
+            page = render_menu_atlas(lang, rows)
+            stem = root + "menu_atlas_" + lang
+            data = encoded(page, "DDS")
+            record["menu"] = check_menu(page, data, rows, lang)
+            register(stem+".dds", data, "atlas", format="DDS_BGRA32", size=page.size)
+            register(stem+".json", json_bytes(dict(locale=lang, size=page.size, aliases=aliases, rows=rows)), "placements")
+            tiles = {}
+            for group, sprite in itertools.chain(grouped_art(pack, lang, rules[lang], names, stages, short, lore, ui, moves),
+                                                 single_art(pack, story, lang, names, stages)):
+                data, image, details = sprite.finish()
+                if group == "speaker":
+                    box = (0, 64, 32, 96)
+                    require(image.crop(box).tobytes() == sprite.original.crop(box).tobytes(), "FontEx heart")
+                if group == "command" and sprite.key.endswith("00_eng.bmp"):
+                    require(not image.crop((248, 32, 352, 48)).getbbox(), "Command overlap")
+                if group == "command" and "sys_com02" in sprite.key:
+                    x, y, w, h = rules[lang][18]
+                    require(image.crop((x, y, x+w, y+h)).getbbox(), "Empty HEAT suffix")
+                if details["format"] in ("DXT2", "DXT4"):
+                    image = unpremultiply(image)
+                tiles.setdefault(group, []).append(image)
+                register(root+sprite.key, data, group, **details)
+            record["groups"] = counts = {k: len(v) for k, v in tiles.items()}
+            record["textures"] = sum(counts.values())
+            required = dict(command_names=32, stage=53, bg_name=55, c_name=33, p_name=32, story=40, speaker=1,
+                            select_names=2, style=1, select_map=1, command=2, option_loading=1, loading=1)
+            if lang != "kor":
+                required["select_names_alt"] = 2
+            require(counts == required, counts)
+            review = ui_proof(lang, tiles, page, rows, stock_letters)
+            register(f"review_base_ui_{lang}.png", encoded(review, "PNG"), "review", size=review.size)
+            print(lang, counts, record["menu"], flush=True)
 
     manifest = dict(schema=1, builder_sha256=digest(Path(__file__)), stock=STOCK, inputs=inputs,
                     font_sha256={p.name: digest(p) for p in (K_REG, K_BOLD, R_REG, R_BOLD, MENU_FACE)},
                     locales=summary, files=meta, files_excluding_manifest=len(files),
                     groups=Counter(row["category"] for row in meta.values()),
                     routing=[
-                        "Use the 00 character-select primary pair in both languages. Russian 01 sheets are an alternative. Keep the stock Roman 01 companion for the dual-layer draw.",
-                        "Both languages use BG00 and PN00 with the stock Roman 01/02 companions. Stage 55 and 58 allow the later MBAC overlay.",
+                        "Use the 00 character-select primary pair in all locales. Slot 1 also has alternative 01 sheets. Keep the stock Roman 01 companion for the dual-layer draw.",
+                        "All locales use BG00 and PN00 with the stock Roman 01/02 companions. Stage 55 and 58 allow the later MBAC overlay.",
                         "The map-select and loading families are compatibility candidates. File-open behavior was not tested.",
                         "Command IDs 3 and 6 have overlapping stock English UVs. Their intersection is blank. Short forms occupy exclusive strips.",
                         "Only finalized source dictionaries listed in inputs are included. Unmerged story shards do not form the final script inventory.",
                     ])
     data = json_bytes(manifest)
-    require(not re.search(rb"(?i)[a-z]:[\\/]|\\\\users\\\\", data), "Nonportable manifest path")
+    require(not _NONPORTABLE_PATH_RE.search(data), "Nonportable manifest path")
     files["manifest.json"] = data
     for key, content in files.items():
         path = OUT/key
         path.parent.mkdir(exist_ok=True, parents=True)
         if not path.exists() or path.read_bytes() != content:
-            path.write_bytes(content)
-        require(digest(path) == sha256(content).hexdigest(), f"Disk readback {key}")
-    print("Outputs", len(files), "manifest SHA-256", sha256(data).hexdigest(), flush=True)
+            tmp = path.with_suffix(path.suffix + ".tmp")
+            try:
+                tmp.write_bytes(content)
+                tmp.replace(path)
+            except BaseException:
+                tmp.unlink(missing_ok=True)
+                raise
+    print("Outputs", len(files), "manifest SHA-256", sha256_bytes(data), flush=True)
     return manifest
 
 
@@ -1623,4 +1899,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

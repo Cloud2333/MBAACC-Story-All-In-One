@@ -1,0 +1,179 @@
+{
+  "locale": "fra",
+  "ui": {
+    "pause": "PAUSE",
+    "resume": "Reprendre",
+    "return_title": "Menu principal",
+    "confirm_return": "Revenir au menu principal ?",
+    "yes": "Oui",
+    "no": "Non",
+    "chapter": "Ch. {}",
+    "radio": "Radio Ruelle",
+    "menu": "FICTIONS ET RADIO",
+    "select": "Écoutez les fictions audio et regardez les émissions radio sous-titrées en français.",
+    "playback": "Pause : menu. Haut/Bas : choisir, Gauche : reprendre du début.",
+    "disc_hint": "Choisissez un chapitre de fiction audio sous-titré en français.",
+    "radio_hint": "Choisissez une émission radio sous-titrée en français."
+  },
+  "speakers": {
+    "sion": {
+      "name": "Sion"
+    },
+    "satsuki": {
+      "name": "Yumizuka Satsuki"
+    },
+    "ries": {
+      "name": "Riesbyfe"
+    },
+    "akiha": {
+      "name": "Tohno Akiha"
+    },
+    "kohaku": {
+      "name": "Kohaku"
+    },
+    "arc": {
+      "name": "Arcueid"
+    },
+    "neco": {
+      "name": "Neco-Arc"
+    },
+    "nechaos": {
+      "name": "Neco-Arc Chaos"
+    },
+    "hisui": {
+      "name": "Hisui"
+    },
+    "osiris": {
+      "name": "Osiris Mk. II"
+    },
+    "mask_voice": {
+      "name": "Voix du masque"
+    },
+    "amber": {
+      "name": "Dr Ambre"
+    }
+  },
+  "albums": [
+    {
+      "id": "pyramid",
+      "title": "Nuit à la pyramide de la Ruelle",
+      "description": "Nuit à la pyramide de la Ruelle\\nUn robot bâtit une maison dans la ruelle et fait surgir une pyramide géante.",
+      "chapters": [
+        {
+          "id": "01",
+          "title": "Un foyer dans la ruelle",
+          "description": "Sion veut confier la rénovation du repaire à un robot et consulte Satsuki et Riesbyfe."
+        },
+        {
+          "id": "02",
+          "title": "Apparition d'une pyramide",
+          "description": "Une pyramide géante surgit en pleine ville. Akiha et Kohaku accourent prêter main-forte."
+        },
+        {
+          "id": "03",
+          "title": "L'escalier en colimaçon",
+          "description": "Le groupe gravit l'escalier sombre au son d'une étrange mélodie. Akiha renvoie Kohaku."
+        },
+        {
+          "id": "04",
+          "title": "La chambre de Satsuki",
+          "description": "Dans une réplique de la chambre de Satsuki, Neco-Arc impose un défi avec son journal."
+        },
+        {
+          "id": "05",
+          "title": "La salle de concert",
+          "description": "Dans la salle de concert rêvée par Riesbyfe, le Dr Ambre impose une partie de mah-jong."
+        },
+        {
+          "id": "06",
+          "title": "Osiris Mk. II",
+          "description": "Sion révèle l'origine du robot de chantier Osiris Mk. II. Akiha questionne Kohaku."
+        },
+        {
+          "id": "07",
+          "title": "Vers le dernier étage",
+          "description": "Au sommet, le groupe affronte Osiris Mk. II, encore en plein chantier dans la chambre funéraire."
+        },
+        {
+          "id": "08",
+          "title": "Règles réécrites",
+          "description": "Osiris Mk. II dicte les règles du combat. Le groupe cherche comment couper son courant."
+        },
+        {
+          "id": "09",
+          "title": "Coupez les câbles !",
+          "description": "Satsuki et Riesbyfe brisent le sol conducteur pendant qu'Akiha porte le coup décisif."
+        },
+        {
+          "id": "10",
+          "title": "Épilogue",
+          "description": "La crise de la pyramide s'achève. Le trio regagne sa ruelle et envisage l'avenir."
+        }
+      ]
+    },
+    {
+      "id": "ladies",
+      "title": "Ces dames dans l'eau",
+      "description": "Ces dames dans l'eau\\nEn pleine canicule, nos vampires bravent le soleil pour aller se baigner.",
+      "chapters": [
+        {
+          "id": "01",
+          "title": "Envie de nager",
+          "description": "Accablée par la chaleur, Satsuki veut nager en plein jour. Le trio consulte une experte."
+        },
+        {
+          "id": "02",
+          "title": "Appel à l'experte",
+          "description": "Arcueid débarque pleine d'enthousiasme et veut emmener tout le monde à la piscine."
+        },
+        {
+          "id": "03",
+          "title": "Le tunnel souterrain",
+          "description": "Pour éviter le soleil, le groupe emprunte un tunnel vers le manoir des Tohno."
+        },
+        {
+          "id": "04",
+          "title": "Le labo souterrain",
+          "description": "Arcueid reste dehors tandis que le Dr Ambre présente sa crème solaire expérimentale."
+        },
+        {
+          "id": "05",
+          "title": "Départ en plein jour",
+          "description": "Enduites de crème solaire, les quatre filles prennent enfin la route de la plage."
+        },
+        {
+          "id": "06",
+          "title": "Barrage et raz-de-marée",
+          "description": "Neco-Arc barre la route, puis Méga-Hisui chute dans l'océan et lève une vague géante."
+        },
+        {
+          "id": "07",
+          "title": "Remous sur la plage",
+          "description": "L'eau est trouble et le dissolvant menace d'exploser. Il faut vite rattraper Arcueid."
+        },
+        {
+          "id": "08",
+          "title": "La piscine de nuit",
+          "description": "Akiha privatise une piscine de nuit. Satsuki soulève Riesbyfe, gênée en maillot de bain."
+        },
+        {
+          "id": "09",
+          "title": "Hors de la piscine",
+          "description": "Kohaku fait le bilan de la mission du robot géant quand Akiha enfonce la porte antidéflagrante."
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "radio/01",
+      "title": "Radio Ruelle - Épisode 1",
+      "description": "Sion et Satsuki lancent la première émission, visitent la cabane en carton et reçoivent un invité."
+    },
+    {
+      "id": "radio/02",
+      "title": "Radio Ruelle - Épisode 2",
+      "description": "Sion joue un tour à Satsuki et diffuse en direct ses murmures ensommeillés."
+    }
+  ]
+}

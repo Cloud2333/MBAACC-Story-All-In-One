@@ -1,0 +1,1014 @@
+{
+  "source_sha256": "d5f650cc3572fcd90e10295a3c6828e28c2730030a40e5af249d7f39f4c829dc",
+  "duration_ms": 512013,
+  "cues": [
+    {
+      "start_ms": 11330,
+      "end_ms": 13385,
+      "speaker": "neco",
+      "fra": "Comment chat va, nya ?"
+    },
+    {
+      "start_ms": 13465,
+      "end_ms": 16560,
+      "speaker": "neco",
+      "fra": "Mesdemoiselles, quelle haleine « fraîche » et déjantée !"
+    },
+    {
+      "start_ms": 17220,
+      "end_ms": 20265,
+      "speaker": "neco",
+      "fra": "Festin de viande crue au p'tit déj, nya ?"
+    },
+    {
+      "start_ms": 20350,
+      "end_ms": 22370,
+      "speaker": "ries",
+      "fra": "Ah, ça sent si fort que ça ?"
+    },
+    {
+      "start_ms": 22450,
+      "end_ms": 25255,
+      "speaker": "neco",
+      "fra": "Perso, je déteste pas l'odeur, nya."
+    },
+    {
+      "start_ms": 25335,
+      "end_ms": 26985,
+      "speaker": "neco",
+      "fra": "Enfin bref,"
+    },
+    {
+      "start_ms": 27065,
+      "end_ms": 29240,
+      "speaker": "neco",
+      "fra": "désolée de gâcher votre balade, nya,"
+    },
+    {
+      "start_ms": 29870,
+      "end_ms": 33630,
+      "speaker": "neco",
+      "fra": "mais la route est barrée ! On tourne sur la plage, plus loin."
+    },
+    {
+      "start_ms": 34045,
+      "end_ms": 36520,
+      "speaker": "arc",
+      "fra": "Hein ? Il y avait un panneau ?"
+    },
+    {
+      "start_ms": 36600,
+      "end_ms": 40920,
+      "speaker": "neco",
+      "fra": "Un copain était posté à la bifurcation. Vous l'avez pas vu, nya ?"
+    },
+    {
+      "start_ms": 41320,
+      "end_ms": 43860,
+      "speaker": "neco",
+      "fra": "Ah, ch'est ça... Hmm, alors..."
+    },
+    {
+      "start_ms": 43940,
+      "end_ms": 45660,
+      "speaker": "neco",
+      "fra": "Le permis, s'il vous plaît ?"
+    },
+    {
+      "start_ms": 45940,
+      "end_ms": 49660,
+      "speaker": "arc",
+      "fra": "Un chat au radar ? Tu joues au chat et à la souris ?"
+    },
+    {
+      "start_ms": 49740,
+      "end_ms": 51110,
+      "speaker": "neco",
+      "fra": "Nyaaa ?!"
+    },
+    {
+      "start_ms": 51190,
+      "end_ms": 54620,
+      "speaker": "neco",
+      "fra": "Non, pas du tout ! Jamais de la vie, nya !"
+    },
+    {
+      "start_ms": 54700,
+      "end_ms": 57260,
+      "speaker": "sion",
+      "fra": "Dès qu'une personne ordinaire voit un chat,"
+    },
+    {
+      "start_ms": 57650,
+      "end_ms": 59400,
+      "speaker": "sion",
+      "fra": "elle sent le danger à son insu"
+    },
+    {
+      "start_ms": 59480,
+      "end_ms": 62905,
+      "speaker": "sion",
+      "fra": "et évite cette route dès la bifurcation."
+    },
+    {
+      "start_ms": 63140,
+      "end_ms": 65690,
+      "speaker": "ries",
+      "fra": "Une barrière subliminale... moche à croquer."
+    },
+    {
+      "start_ms": 66175,
+      "end_ms": 70200,
+      "speaker": "ries",
+      "fra": "Quel dommage de ne même pas voir une créature aussi mignonne !"
+    },
+    {
+      "start_ms": 70310,
+      "end_ms": 73620,
+      "speaker": "satsuki",
+      "fra": "Euh... Quand vous parlez de tournage, c'est un film ?"
+    },
+    {
+      "start_ms": 74050,
+      "end_ms": 76050,
+      "speaker": "neco",
+      "fra": "Exaaactement !"
+    },
+    {
+      "start_ms": 76130,
+      "end_ms": 79690,
+      "speaker": "neco",
+      "fra": "Du moé, du sentai, des robots géants, du « catfight » au sens propre,"
+    },
+    {
+      "start_ms": 79690,
+      "end_ms": 83155,
+      "speaker": "neco",
+      "fra": "en vrac ! Une épopée sur l'impermanence des choses !"
+    },
+    {
+      "start_ms": 83235,
+      "end_ms": 86765,
+      "speaker": "neco",
+      "fra": "« Le robot gratte-ciel Neco-Arc contre Méga-Hisui » !"
+    },
+    {
+      "start_ms": 86845,
+      "end_ms": 89510,
+      "speaker": "neco",
+      "fra": "Dès le Nouvel An, toute l'Amérique va pleurer !"
+    },
+    {
+      "start_ms": 89705,
+      "end_ms": 90475,
+      "speaker": "neco",
+      "fra": "À voir !"
+    },
+    {
+      "start_ms": 90555,
+      "end_ms": 91680,
+      "speaker": "arc",
+      "fra": "Un film du Nouvel An ?"
+    },
+    {
+      "start_ms": 92275,
+      "end_ms": 96435,
+      "speaker": "neco",
+      "fra": "Et c'est déjà décidé : sortie mondiale... directement en DVD !"
+    },
+    {
+      "start_ms": 96515,
+      "end_ms": 99425,
+      "speaker": "ries",
+      "fra": "Rien que d'y penser, mon cœur s'emballe."
+    },
+    {
+      "start_ms": 99505,
+      "end_ms": 102170,
+      "speaker": "ries",
+      "fra": "Côté ventes, quel culot de se lancer à l'aveugle !"
+    },
+    {
+      "start_ms": 102610,
+      "end_ms": 104265,
+      "speaker": "ries",
+      "fra": "Mais rassure-toi."
+    },
+    {
+      "start_ms": 104345,
+      "end_ms": 107420,
+      "speaker": "ries",
+      "fra": "Si jamais il sort, je l'achète, c'est promis."
+    },
+    {
+      "start_ms": 107465,
+      "end_ms": 108820,
+      "speaker": "neco",
+      "fra": "Sérieux ?!"
+    },
+    {
+      "start_ms": 108900,
+      "end_ms": 111120,
+      "speaker": "neco",
+      "fra": "Si tous les clients étaient comme toi,"
+    },
+    {
+      "start_ms": 111515,
+      "end_ms": 113740,
+      "speaker": "neco",
+      "fra": "le pôle transmédia de Great Cats Village"
+    },
+    {
+      "start_ms": 113740,
+      "end_ms": 116580,
+      "speaker": "neco",
+      "fra": "aurait de beaux jours devant lui, nya !"
+    },
+    {
+      "start_ms": 116660,
+      "end_ms": 118640,
+      "speaker": "neco",
+      "fra": "Ouais, tu me plais bien !"
+    },
+    {
+      "start_ms": 118720,
+      "end_ms": 121100,
+      "speaker": "neco",
+      "fra": "Je vous fais grâce du permis."
+    },
+    {
+      "start_ms": 121300,
+      "end_ms": 123080,
+      "speaker": "neco",
+      "fra": "Vous, je vous vois bien"
+    },
+    {
+      "start_ms": 123220,
+      "end_ms": 125805,
+      "speaker": "neco",
+      "fra": "sortir un permis de tuer l'air de rien"
+    },
+    {
+      "start_ms": 125805,
+      "end_ms": 127570,
+      "speaker": "neco",
+      "fra": "et me liquider sur place."
+    },
+    {
+      "start_ms": 127650,
+      "end_ms": 128720,
+      "speaker": "neco",
+      "fra": "Allez, filez !"
+    },
+    {
+      "start_ms": 128800,
+      "end_ms": 131785,
+      "speaker": "satsuki",
+      "fra": "Hein ?! Vous ne nous arrêtez pas ?"
+    },
+    {
+      "start_ms": 131865,
+      "end_ms": 134720,
+      "speaker": "neco",
+      "fra": "J'aimerais bien, si je pouvais, nya !"
+    },
+    {
+      "start_ms": 134800,
+      "end_ms": 137000,
+      "speaker": "neco",
+      "fra": "Dernière au tableau des match-ups,"
+    },
+    {
+      "start_ms": 137165,
+      "end_ms": 139370,
+      "speaker": "neco",
+      "fra": "comment je pourrais vous arrêter ?"
+    },
+    {
+      "start_ms": 139450,
+      "end_ms": 141470,
+      "speaker": "neco",
+      "fra": "Surtout l'Égyptienne aux bas mi-cuisse,"
+    },
+    {
+      "start_ms": 142015,
+      "end_ms": 145500,
+      "speaker": "neco",
+      "fra": "en vampire, elle est si forte qu'on en crève de rage, nya !"
+    },
+    {
+      "start_ms": 145580,
+      "end_ms": 147620,
+      "speaker": "neco",
+      "fra": "À peine son combo infini supprimé,"
+    },
+    {
+      "start_ms": 148020,
+      "end_ms": 150420,
+      "speaker": "neco",
+      "fra": "elle a un combo facile à 5 000 dégâts ?"
+    },
+    {
+      "start_ms": 150500,
+      "end_ms": 152520,
+      "speaker": "neco",
+      "fra": "Arrête de jouer les héroïnes, toi !"
+    },
+    {
+      "start_ms": 152715,
+      "end_ms": 154685,
+      "speaker": "satsuki",
+      "fra": "Wahaha, génial, génial !"
+    },
+    {
+      "start_ms": 154765,
+      "end_ms": 160340,
+      "speaker": "satsuki",
+      "fra": "La plage en été, avec un cadeau en prime ! On va voir le tournage, les filles ?"
+    },
+    {
+      "start_ms": 160420,
+      "end_ms": 162430,
+      "speaker": "ries",
+      "fra": "Oui, je suis pour."
+    },
+    {
+      "start_ms": 162510,
+      "end_ms": 164020,
+      "speaker": "ries",
+      "fra": "Ça a l'air amusant."
+    },
+    {
+      "start_ms": 164100,
+      "end_ms": 165920,
+      "speaker": "ries",
+      "fra": "Dis donc, ma beauté..."
+    },
+    {
+      "start_ms": 166000,
+      "end_ms": 167275,
+      "speaker": "ries",
+      "fra": "Sur le plateau,"
+    },
+    {
+      "start_ms": 167355,
+      "end_ms": 169815,
+      "speaker": "ries",
+      "fra": "il y en a plein, des horreurs comme toi ?"
+    },
+    {
+      "start_ms": 169895,
+      "end_ms": 170660,
+      "speaker": "neco",
+      "fra": "Ouais."
+    },
+    {
+      "start_ms": 170740,
+      "end_ms": 173850,
+      "speaker": "neco",
+      "fra": "Tellement que même moi j'en ai marre de les voir."
+    },
+    {
+      "start_ms": 174035,
+      "end_ms": 177780,
+      "speaker": "ries",
+      "fra": "Hmm... Une plage couverte de chats..."
+    },
+    {
+      "start_ms": 179820,
+      "end_ms": 183050,
+      "speaker": "ries",
+      "fra": "Je venais pour la plage et je tombe sur le paradis..."
+    },
+    {
+      "start_ms": 183585,
+      "end_ms": 187595,
+      "speaker": "ries",
+      "fra": "Le paradis sur le sable... le « paradisable »..."
+    },
+    {
+      "start_ms": 188445,
+      "end_ms": 192120,
+      "speaker": "arc",
+      "fra": "Hmm, moi, ça m'est égal."
+    },
+    {
+      "start_ms": 192200,
+      "end_ms": 193250,
+      "speaker": "arc",
+      "fra": "Et toi, Sion ?"
+    },
+    {
+      "start_ms": 193355,
+      "end_ms": 196135,
+      "speaker": "sion",
+      "fra": "Si personne ne s'y oppose, cela me convient."
+    },
+    {
+      "start_ms": 196215,
+      "end_ms": 197650,
+      "speaker": "neco",
+      "fra": "Oh ho ?"
+    },
+    {
+      "start_ms": 197730,
+      "end_ms": 201770,
+      "speaker": "neco",
+      "fra": "Si vous tenez tant à visiter, allez-y donc."
+    },
+    {
+      "start_ms": 201850,
+      "end_ms": 206135,
+      "speaker": "neco",
+      "fra": "Mais je ne garantis pas votre survie, les folles du volant, nya !"
+    },
+    {
+      "start_ms": 206135,
+      "end_ms": 207370,
+      "speaker": "arc",
+      "fra": "Pourquoi ?"
+    },
+    {
+      "start_ms": 207450,
+      "end_ms": 210290,
+      "speaker": "arc",
+      "fra": "On va nager à côté, pas tourner le film !"
+    },
+    {
+      "start_ms": 210645,
+      "end_ms": 211430,
+      "speaker": "arc",
+      "fra": "Ça ira, non ?"
+    },
+    {
+      "start_ms": 211510,
+      "end_ms": 213260,
+      "speaker": "neco",
+      "fra": "Eh bien voilà, nya..."
+    },
+    {
+      "start_ms": 213360,
+      "end_ms": 216985,
+      "speaker": "neco",
+      "fra": "On a enterré du nyapalm partout sur la plage pour les explosions,"
+    },
+    {
+      "start_ms": 217405,
+      "end_ms": 221140,
+      "speaker": "neco",
+      "fra": "et on sait plus où on l'a enterré, nya !"
+    },
+    {
+      "start_ms": 221220,
+      "end_ms": 221835,
+      "speaker": "satsuki",
+      "fra": "Quoi ?!"
+    },
+    {
+      "start_ms": 221285,
+      "end_ms": 222885,
+      "speaker": "arc",
+      "fra": "Quoi ?!"
+    },
+    {
+      "start_ms": 223040,
+      "end_ms": 224760,
+      "speaker": "sion",
+      "fra": "Juste pour confirmer,"
+    },
+    {
+      "start_ms": 224840,
+      "end_ms": 227835,
+      "speaker": "sion",
+      "fra": "vous parlez du napalm qui produit d'immenses flammes ?"
+    },
+    {
+      "start_ms": 227915,
+      "end_ms": 232905,
+      "speaker": "neco",
+      "fra": "Oui ! Les super boules de feu géantes, là !"
+    },
+    {
+      "start_ms": 232985,
+      "end_ms": 238810,
+      "speaker": "neco",
+      "fra": "Un baril entier par charge ! C'est une vraie arme, sans exagérer !"
+    },
+    {
+      "start_ms": 238890,
+      "end_ms": 241165,
+      "speaker": "neco",
+      "fra": "Un pas dessus et hop, en cendres !"
+    },
+    {
+      "start_ms": 241580,
+      "end_ms": 245065,
+      "speaker": "neco",
+      "fra": "Et le Z peint sur les barils, c'est le Z de « Z » !"
+    },
+    {
+      "start_ms": 245145,
+      "end_ms": 248615,
+      "speaker": "ries",
+      "fra": "Quelle folie ! Pourquoi ne pas avoir marqué les emplacements ?!"
+    },
+    {
+      "start_ms": 248695,
+      "end_ms": 252980,
+      "speaker": "neco",
+      "fra": "Si tu sais où sont les charges, tu vas les éviter sans y penser !"
+    },
+    {
+      "start_ms": 253060,
+      "end_ms": 256440,
+      "speaker": "neco",
+      "fra": "Dès qu'on fait mine de les éviter, notre réalisateur s'énerve !"
+    },
+    {
+      "start_ms": 256830,
+      "end_ms": 259205,
+      "speaker": "neco",
+      "fra": "Il veut du naturel à tout prix !"
+    },
+    {
+      "start_ms": 259000,
+      "end_ms": 262260,
+      "speaker": "satsuki",
+      "fra": "Virez-le, cet artiste de pacotille !"
+    },
+    {
+      "start_ms": 262340,
+      "end_ms": 266615,
+      "speaker": "neco",
+      "fra": "Finir en cendres, la belle affaire ! Vous êtes des vampires, nya."
+    },
+    {
+      "start_ms": 266825,
+      "end_ms": 270890,
+      "speaker": "neco",
+      "fra": "Ah, et on tourne bientôt la scène de baston entre robots géants."
+    },
+    {
+      "start_ms": 270970,
+      "end_ms": 272055,
+      "speaker": "neco",
+      "fra": "Gare à vous, nya !"
+    },
+    {
+      "start_ms": 272135,
+      "end_ms": 274600,
+      "speaker": "sion",
+      "fra": "Ce film m'intrigue au plus haut point,"
+    },
+    {
+      "start_ms": 274680,
+      "end_ms": 276685,
+      "speaker": "sion",
+      "fra": "mais mettons ça de côté."
+    },
+    {
+      "start_ms": 277050,
+      "end_ms": 279895,
+      "speaker": "sion",
+      "fra": "Géants ou pas, ce ne sont que des effets spéciaux, non ?"
+    },
+    {
+      "start_ms": 279975,
+      "end_ms": 282150,
+      "speaker": "neco",
+      "fra": "Hé hé, justement..."
+    },
+    {
+      "start_ms": 282230,
+      "end_ms": 284435,
+      "speaker": "neco",
+      "fra": "Pas de budget pour les images de synthèse,"
+    },
+    {
+      "start_ms": 284700,
+      "end_ms": 287535,
+      "speaker": "neco",
+      "fra": "alors les robots géants, c'est des vrais !"
+    },
+    {
+      "start_ms": 287615,
+      "end_ms": 289880,
+      "speaker": "neco",
+      "fra": "Rien qu'une jambe fait bien dix mètres,"
+    },
+    {
+      "start_ms": 290170,
+      "end_ms": 291950,
+      "speaker": "neco",
+      "fra": "et c'est tout en métal !"
+    },
+    {
+      "start_ms": 292095,
+      "end_ms": 296180,
+      "speaker": "neco",
+      "fra": "Alors, s'ils te marchent dessus, même un tout petit peu, ça fait super mal !"
+    },
+    {
+      "start_ms": 296260,
+      "end_ms": 297510,
+      "speaker": "neco",
+      "fra": "Bref, t'en crèves."
+    },
+    {
+      "start_ms": 297590,
+      "end_ms": 300120,
+      "speaker": "neco",
+      "fra": "Tenez, on le voit même d'ici, non ?"
+    },
+    {
+      "start_ms": 302035,
+      "end_ms": 303370,
+      "speaker": "arc",
+      "fra": "Oh ! C'est vrai !"
+    },
+    {
+      "start_ms": 303605,
+      "end_ms": 308085,
+      "speaker": "satsuki",
+      "fra": "Une servante géante nous regarde de derrière la montagne !"
+    },
+    {
+      "start_ms": 308165,
+      "end_ms": 312630,
+      "speaker": "ries",
+      "fra": "C'est l'automate de l'autre fois... Quelle œuvre d'art..."
+    },
+    {
+      "start_ms": 313670,
+      "end_ms": 317750,
+      "speaker": "sion",
+      "fra": "Ériger une structure géante aussi complexe sur du sable..."
+    },
+    {
+      "start_ms": 318335,
+      "end_ms": 321085,
+      "speaker": "sion",
+      "fra": "Une prouesse digne des pyramides."
+    },
+    {
+      "start_ms": 321510,
+      "end_ms": 325565,
+      "speaker": "ries",
+      "fra": "Mais à côté de la construction d'un tel engin,"
+    },
+    {
+      "start_ms": 325645,
+      "end_ms": 328395,
+      "speaker": "ries",
+      "fra": "les images de synthèse coûteraient moins cher, non ?"
+    },
+    {
+      "start_ms": 328570,
+      "end_ms": 332450,
+      "speaker": "neco",
+      "fra": "En fait, c'est un cadeau ! On n'a pas payé un centime, nya !"
+    },
+    {
+      "start_ms": 332530,
+      "end_ms": 333730,
+      "speaker": "satsuki",
+      "fra": "Un cadeau ?!"
+    },
+    {
+      "start_ms": 334100,
+      "end_ms": 337240,
+      "speaker": "sion",
+      "fra": "Faire cadeau d'un robot de cette envergure..."
+    },
+    {
+      "start_ms": 337800,
+      "end_ms": 339600,
+      "speaker": "sion",
+      "fra": "Quelle grosse organisation fait ça ?"
+    },
+    {
+      "start_ms": 339650,
+      "end_ms": 345015,
+      "speaker": "neco",
+      "fra": "Hmm... Motus, c'est top secret, nya. Je dirai juste qu'une yandere"
+    },
+    {
+      "start_ms": 345180,
+      "end_ms": 346745,
+      "speaker": "neco",
+      "fra": "que j'aime et déteste à la fois"
+    },
+    {
+      "start_ms": 346770,
+      "end_ms": 349550,
+      "speaker": "neco",
+      "fra": "m'offre, à moi son ennemie, du sel un peu sucré, nya !"
+    },
+    {
+      "start_ms": 349680,
+      "end_ms": 352140,
+      "speaker": "neco",
+      "fra": "Ça me met sur un petit nuage !"
+    },
+    {
+      "start_ms": 356370,
+      "end_ms": 357570,
+      "speaker": "arc",
+      "fra": "C'est quoi, ce son ?"
+    },
+    {
+      "start_ms": 357765,
+      "end_ms": 358715,
+      "speaker": "neco",
+      "fra": "Oh ?"
+    },
+    {
+      "start_ms": 358795,
+      "end_ms": 361500,
+      "speaker": "neco",
+      "fra": "Quel doux son ! Le code « J'ai marché sur le chat »,"
+    },
+    {
+      "start_ms": 361500,
+      "end_ms": 364345,
+      "speaker": "neco",
+      "fra": "langage compressé des SOS ultrasecrets !"
+    },
+    {
+      "start_ms": 365185,
+      "end_ms": 366680,
+      "speaker": "ries",
+      "fra": "Ces sons d'un autre monde..."
+    },
+    {
+      "start_ms": 366680,
+      "end_ms": 368200,
+      "speaker": "ries",
+      "fra": "si faux, si discordants..."
+    },
+    {
+      "start_ms": 368510,
+      "end_ms": 370100,
+      "speaker": "ries",
+      "fra": "Il s'y mêle un charme addictif"
+    },
+    {
+      "start_ms": 370145,
+      "end_ms": 372520,
+      "speaker": "ries",
+      "fra": "qui éveillerait presque mon sixième sens..."
+    },
+    {
+      "start_ms": 372600,
+      "end_ms": 374120,
+      "speaker": "neco",
+      "fra": "Message du plateau, nya."
+    },
+    {
+      "start_ms": 374200,
+      "end_ms": 376080,
+      "speaker": "neco",
+      "fra": "Hmm, qu'est-ce qu'il y a, nya ?"
+    },
+    {
+      "start_ms": 376340,
+      "end_ms": 381300,
+      "speaker": "neco",
+      "fra": "« Méga-Hisui a marché sur du nyapalm. Gros dégâts. Chute prévue dans 60 secondes. »"
+    },
+    {
+      "start_ms": 381380,
+      "end_ms": 385945,
+      "speaker": "neco",
+      "fra": "« Évacuation générale. Le réalisateur coule avec le navire. »"
+    },
+    {
+      "start_ms": 386420,
+      "end_ms": 387845,
+      "speaker": "neco",
+      "fra": "C'est ce qu'ils disent !"
+    },
+    {
+      "start_ms": 387925,
+      "end_ms": 389150,
+      "speaker": "neco",
+      "fra": "Nyaha !"
+    },
+    {
+      "start_ms": 388160,
+      "end_ms": 389685,
+      "speaker": "satsuki",
+      "fra": "QUOI ?!"
+    },
+    {
+      "start_ms": 389765,
+      "end_ms": 391400,
+      "speaker": "ries",
+      "fra": "Attends, elle penche déjà !"
+    },
+    {
+      "start_ms": 391455,
+      "end_ms": 392795,
+      "speaker": "sion",
+      "fra": "Calme-toi, Ries."
+    },
+    {
+      "start_ms": 392875,
+      "end_ms": 398630,
+      "speaker": "sion",
+      "fra": "Vu l'angle, elle tombera en mer. Risque de nous écraser : 0,01 % tout au plus."
+    },
+    {
+      "start_ms": 398710,
+      "end_ms": 400470,
+      "speaker": "satsuki",
+      "fra": "Mais une vague va arriver, non ?!"
+    },
+    {
+      "start_ms": 400970,
+      "end_ms": 405975,
+      "speaker": "sion",
+      "fra": "Certes. Mais si imposante soit-elle, cette maquette de cinéma est creuse."
+    },
+    {
+      "start_ms": 406080,
+      "end_ms": 408435,
+      "speaker": "sion",
+      "fra": "La vague ne devrait pas être si grande."
+    },
+    {
+      "start_ms": 408515,
+      "end_ms": 411695,
+      "speaker": "neco",
+      "fra": "Ah non, c'est bourré à ras bord là-dedans !"
+    },
+    {
+      "start_ms": 411775,
+      "end_ms": 413710,
+      "speaker": "neco",
+      "fra": "Surtout de trucs qui font boum."
+    },
+    {
+      "start_ms": 414305,
+      "end_ms": 416490,
+      "speaker": "neco",
+      "fra": "Pleine à craquer... pleine de vie, quoi !"
+    },
+    {
+      "start_ms": 416695,
+      "end_ms": 420350,
+      "speaker": "arc",
+      "fra": "Oups ! Même moi, je peux pas encaisser une vague pareille !"
+    },
+    {
+      "start_ms": 420430,
+      "end_ms": 423435,
+      "speaker": "arc",
+      "fra": "Accrochez-vous, les filles ! J'appuie à fond !"
+    },
+    {
+      "start_ms": 424635,
+      "end_ms": 425600,
+      "speaker": "neco",
+      "fra": "Nyaaa !"
+    },
+    {
+      "start_ms": 425680,
+      "end_ms": 427655,
+      "speaker": "neco",
+      "fra": "Halte ! Si vous fuyez, je tire !"
+    },
+    {
+      "start_ms": 427735,
+      "end_ms": 431420,
+      "speaker": "neco",
+      "fra": "Aaaah ! Où est passé le Poing-fusée ?!"
+    },
+    {
+      "start_ms": 433875,
+      "end_ms": 436915,
+      "speaker": "satsuki",
+      "fra": "Ah ! La domestique géante s'effondre dans la mer !"
+    },
+    {
+      "start_ms": 436995,
+      "end_ms": 439220,
+      "speaker": "arc",
+      "fra": "Sacchin, première vague ! Ferme ta vitre !"
+    },
+    {
+      "start_ms": 439575,
+      "end_ms": 440775,
+      "speaker": "arc",
+      "fra": "Et prie !"
+    },
+    {
+      "start_ms": 440925,
+      "end_ms": 442800,
+      "speaker": "satsuki",
+      "fra": "O-oui !"
+    },
+    {
+      "start_ms": 457190,
+      "end_ms": 459850,
+      "speaker": "satsuki",
+      "fra": "Un mur ! Un mur d'eau fonce sur nous, Sion !"
+    },
+    {
+      "start_ms": 460325,
+      "end_ms": 464520,
+      "speaker": "satsuki",
+      "fra": "Aaaah ! Comment ont-ils pu soulever une vague aussi haute ?!"
+    },
+    {
+      "start_ms": 464625,
+      "end_ms": 466540,
+      "speaker": "ries",
+      "fra": "Au moins 50 mètres de haut !"
+    },
+    {
+      "start_ms": 466620,
+      "end_ms": 468580,
+      "speaker": "ries",
+      "fra": "Sion, tu n'as pas un plan ?!"
+    },
+    {
+      "start_ms": 468660,
+      "end_ms": 471875,
+      "speaker": "sion",
+      "fra": "Bien sûr. Une des attaques spéciales de Poussière d'Osiris,"
+    },
+    {
+      "start_ms": 471955,
+      "end_ms": 475190,
+      "speaker": "sion",
+      "fra": "le « Générique de fin », soulève une vague de sable rouge."
+    },
+    {
+      "start_ms": 475355,
+      "end_ms": 477425,
+      "speaker": "sion",
+      "fra": "Le plus sûr reste de se mettre en garde."
+    },
+    {
+      "start_ms": 477505,
+      "end_ms": 479240,
+      "speaker": "sion",
+      "fra": "Chaque nom entre parenthèses"
+    },
+    {
+      "start_ms": 479320,
+      "end_ms": 481615,
+      "speaker": "sion",
+      "fra": "évoque un mode d'observation des astres..."
+    },
+    {
+      "start_ms": 481695,
+      "end_ms": 483800,
+      "speaker": "ries",
+      "fra": "Mince ! Elle a planté !"
+    },
+    {
+      "start_ms": 483880,
+      "end_ms": 486100,
+      "speaker": "ries",
+      "fra": "Tu fais toujours ça quand ça tourne mal !"
+    },
+    {
+      "start_ms": 486240,
+      "end_ms": 488690,
+      "speaker": "arc",
+      "fra": "Aaaah, c'est mort !"
+    },
+    {
+      "start_ms": 488770,
+      "end_ms": 491930,
+      "speaker": "arc",
+      "fra": "Tenez bon, tout le monde ! Préparez-vous à l'impact !"
+    },
+    {
+      "start_ms": 493545,
+      "end_ms": 495815,
+      "speaker": "arc",
+      "fra": "À bientôt... avec un peu de chance !"
+    },
+    {
+      "start_ms": 495895,
+      "end_ms": 497100,
+      "speaker": "arc",
+      "fra": "Je file !"
+    },
+    {
+      "start_ms": 498650,
+      "end_ms": 502885,
+      "speaker": "satsuki",
+      "fra": "Quoi ?! Elle vient de défoncer la portière et de s'enfuir toute seule !"
+    },
+    {
+      "start_ms": 502965,
+      "end_ms": 504960,
+      "speaker": "satsuki",
+      "fra": "Aaaaaah !"
+    }
+  ]
+}

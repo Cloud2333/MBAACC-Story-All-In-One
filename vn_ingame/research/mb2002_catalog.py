@@ -1,6 +1,7 @@
 """Audit the local 2002 MB release without exporting any asset payload."""
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 import argparse
@@ -20,6 +21,10 @@ ROUTE_TABLE = 0x6D148
 ROUTE_COUNT = 59
 COMMAND = re.compile(rb"^[ \t]*([A-Z]{2})(?:[ \t]+(.*))?$")
 NUMBERS = re.compile(rb"[+-]?\d+(?:\.\d+)?(?:[ \t,]+[+-]?\d+(?:\.\d+)?)*")
+_ARG_SPLIT_RE = re.compile(rb"[ \t,]+")
+_MP3_NAME_RE = re.compile(r"\d+\.MP3")
+_STAGE_INFO_RE = re.compile(r"BG\d{2}INFO\.TXT")
+_EVENT_OPCODES = frozenset({"BT", "BP", "BS", "SE", "BI", "ED", "RT", "NS"})
 
 
 @dataclass(frozen=True)
@@ -71,6 +76,76 @@ class Pack:
         head = bytes(value ^ ((name[i % len(name)] + i + 3) & 0xFF)
                      for i, value in enumerate(raw[:PAYLOAD_WINDOW]))
         return head + raw[PAYLOAD_WINDOW:]
+
+
+def decode_llif(data):
+    """Decompress an MB2002 EX3 LLIF byte-pair-encoded payload."""
+    if not data.startswith(b"LLIF"):
+        raise ValueError("EX3 LLIF signature mismatch")
+    if len(data) < 0x44:
+        raise ValueError("Truncated LLIF header")
+    size, = struct.unpack_from("<I", data, 0x40)
+    cursor = 0x44
+    if not size:
+        if len(data) < 0x48:
+            raise ValueError("Truncated LLIF header")
+        size, = struct.unpack_from("<I", data, cursor)
+        cursor += 4
+    output = bytearray()
+    while len(output) < size:
+        left = list(range(256))
+        right = [0] * 256
+        index = 0
+        while index < 256:
+            if cursor >= len(data):
+                raise ValueError("Truncated LLIF dictionary")
+            count = data[cursor]
+            cursor += 1
+            if count > 127:
+                index += count - 127
+                count = 0
+            for _ in range(count + 1):
+                if index >= 256:
+                    break
+                if cursor >= len(data):
+                    raise ValueError("Truncated LLIF dictionary")
+                left[index] = data[cursor]
+                cursor += 1
+                if left[index] != index:
+                    if cursor >= len(data):
+                        raise ValueError("Truncated LLIF dictionary")
+                    right[index] = data[cursor]
+                    cursor += 1
+                index += 1
+        if cursor + 2 > len(data):
+            raise ValueError("Truncated LLIF block length")
+        length, = struct.unpack_from(">H", data, cursor)
+        cursor += 2
+        end = cursor + length
+        if not length or end > len(data):
+            raise ValueError("LLIF compressed block outside entry")
+        active = set()
+
+        @lru_cache(maxsize=256)
+        def expand(symbol):
+            if left[symbol] == symbol:
+                return bytes((symbol,))
+            if symbol in active:
+                raise ValueError("LLIF dictionary cycle")
+            active.add(symbol)
+            value = expand(left[symbol]) + expand(right[symbol])
+            active.remove(symbol)
+            if len(value) > size:
+                raise ValueError("LLIF expansion exceeds declared size")
+            return value
+
+        encoded = data[cursor:end]
+        symbols = {symbol: expand(symbol) for symbol in set(encoded)}
+        output.extend(b"".join(map(symbols.__getitem__, encoded)))
+        if len(output) > size:
+            raise ValueError("LLIF output exceeds declared size")
+        cursor = end
+    return bytes(output)
 
 
 def iso_files(image):
@@ -139,11 +214,11 @@ def script_metadata(pack, entry, has_music, stages):
         opcode = command.group(1).decode("ascii")
         commands[opcode] += 1
         arg = command.group(2) or b""
-        if opcode not in {"BT", "BP", "BS", "SE", "BI", "ED", "RT", "NS"}:
+        if opcode not in _EVENT_OPCODES:
             continue
         row = {"line": number, "opcode": opcode}
         if NUMBERS.fullmatch(arg):
-            tokens = re.split(rb"[ \t,]+", arg)
+            tokens = _ARG_SPLIT_RE.split(arg)
             row["args"] = [float(token) if b"." in token else int(token) for token in tokens]
         if opcode == "BT":
             player, cpu, stage, music = row["args"]
@@ -179,12 +254,12 @@ def audit(root):
         inputs.append({"file": path.name, "bytes": size, "sha256": checksum,
                        "iso_path": inner_path, "iso_offset": offset})
 
-    track_files = {int(name[:-4]): name for name in packs[0].entries if re.fullmatch(r"\d+\.MP3", name)}
+    track_files = {int(name[:-4]): name for name in packs[0].entries if _MP3_NAME_RE.fullmatch(name)}
     for name in track_files.values():
         header = packs[0].read(packs[0].entries[name], 3)
-        if not (header.startswith(b"ID3") or header[0] == 0xFF and header[1] & 0xE0 == 0xE0):
+        if not (header.startswith(b"ID3") or len(header) >= 2 and header[0] == 0xFF and header[1] & 0xE0 == 0xE0):
             raise ValueError(f"{name}: MPEG header mismatch")
-    stages = {int(name[2:4]): name for name in packs[1].entries if re.fullmatch(r"BG\d{2}INFO\.TXT", name)}
+    stages = {int(name[2:4]): name for name in packs[1].entries if _STAGE_INFO_RE.fullmatch(name)}
     for pack in packs[1:]:
         for entry in pack.entries.values():
             if entry.extension == ".wav":

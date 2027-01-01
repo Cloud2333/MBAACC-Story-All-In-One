@@ -8,13 +8,17 @@ Giants use their own movement poses and finite, silent retreat cycles.
 """
 from __future__ import annotations
 
-from hashlib import sha256
+from collections import Counter
+from contextlib import nullcontext
 import struct
 import sys
-from collections import Counter
-from pathlib import Path
+
+from asset_io import MOD, sha256_bytes
 
 sys.dont_write_bytecode = True
+
+
+# --- Strict Hantei6 Validator ---
 
 _VAL_ARITY: dict[bytes, int] = {}
 for _vn, _vtags in [
@@ -105,8 +109,7 @@ def validate(b: bytes) -> dict[str, int]:
                     continue
                 if tag in (b"HRNM", b"HRAT"):
                     slot(b"HR" if tag == b"HRNM" else b"HA")
-                    for _ in range(4):
-                        v = struct.unpack("<i", take(4))[0]
+                    for v in struct.unpack("<4i", take(16)):
                         expect(-32768 <= v <= 32767, "box coordinate")
                     seen_patterns[b"HR"] += 1
                     continue
@@ -135,8 +138,12 @@ def validate(b: bytes) -> dict[str, int]:
     expect(p == len(b), "trailing bytes")
     return dict(totals)
 
+# --- Hantei6 Binary Parser & Reassembler ---
+
 TAG_IN_PID = 990
 TAG_OUT_PID = 991
+_TITLE_TAG_IN = "交代登場".encode("cp932")
+_TITLE_TAG_OUT = "交代退避".encode("cp932")
 # Both stock overlays carry this same 30-frame, four-attack PAT 241.
 _HISUI_241_SHA256 = "9a02fa989fb319c3fadf2a4bfa93acb227f72950d0a84a241fbce54e780ccb6b"
 
@@ -195,12 +202,16 @@ def _word(raw: bytes, p: int) -> int:
 
 def _pattern_field_end(raw: bytes, p: int, tag: bytes) -> int:
     if tag in (b"PLVL", b"PSTS", b"PFLG", b"PDST"):
-        return p + 4  # Legacy PDST carries only the frame count.
-    if tag == b"PTIT":
-        return p + 32
-    if tag in (b"PTCN", b"PTT2", b"PDS2"):
-        return p + 4 + _word(raw, p)
-    raise ValueError(f"Unknown pattern tag {tag!r} at {p - 4:#x}")
+        end = p + 4  # Legacy PDST carries only the frame count.
+    elif tag == b"PTIT":
+        end = p + 32
+    elif tag in (b"PTCN", b"PTT2", b"PDS2"):
+        end = p + 4 + _word(raw, p)
+    else:
+        raise ValueError(f"Unknown pattern tag {tag!r} at {p - 4:#x}")
+    if end > len(raw):
+        raise ValueError(f"Truncated {tag!r} at {p - 4:#x}")
+    return end
 
 
 def _split_ha6(raw: bytes) -> tuple[bytes, int, list[tuple[int, bytes]]]:
@@ -262,16 +273,20 @@ def _walk_pattern(raw: bytes, p: int, frames: list[dict] | None = None) -> int:
             "sprite": 0, "group": 0, "dur": 0, "ox": 0, "oy": 0, "hurt": [],
         }
         while True:
+            if p + 4 > len(raw):
+                raise ValueError(f"Truncated frame at {p:#x}")
             ft = raw[p:p + 4]
             p += 4
             if ft == b"FEND":
                 break
             if ft in _CAPS:
+                if p + 4 > len(raw):
+                    raise ValueError(f"Truncated {ft!r} at {p - 4:#x}")
                 p += 4
             elif ft in (b"HRNM", b"HRAT"):
+                if p + 20 > len(raw):
+                    raise ValueError(f"Truncated {ft!r} at {p - 4:#x}")
                 if fr is not None:
-                    if p + 20 > len(raw):
-                        raise ValueError(f"Truncated {ft!r} at {p - 4:#x}")
                     # Both allocate from one pool (0x31B25 / 0x31C9F).
                     box = struct.unpack_from("<4i", raw, p + 4)
                     box_pool.append(box)
@@ -279,6 +294,8 @@ def _walk_pattern(raw: bytes, p: int, frames: list[dict] | None = None) -> int:
                         fr["hurt"].append((_word(raw, p), box))
                 p += 20
             elif ft in (b"HRNS", b"HRAS"):
+                if p + 8 > len(raw):
+                    raise ValueError(f"Truncated {ft!r} at {p - 4:#x}")
                 if fr is not None and ft == b"HRNS":
                     pool_idx = _word(raw, p + 4)
                     if pool_idx >= len(box_pool):
@@ -287,6 +304,8 @@ def _walk_pattern(raw: bytes, p: int, frames: list[dict] | None = None) -> int:
                 p += 8
             elif ft in _STREAMS:
                 if ft in (b"IFST", b"EFST"):
+                    if p + 4 > len(raw):
+                        raise ValueError(f"Truncated {ft!r} at {p - 4:#x}")
                     p += 4
                 p = _walk_stream(raw, p, _STREAMS[ft], fr)
             else:
@@ -300,12 +319,17 @@ def _walk_pattern(raw: bytes, p: int, frames: list[dict] | None = None) -> int:
 
 def _walk_stream(raw: bytes, p: int, end_tag: bytes, fr: dict | None) -> int:
     while True:
+        if p + 4 > len(raw):
+            raise ValueError(f"Truncated stream before {end_tag!r} at {p:#x}")
         tag = raw[p:p + 4]
         p += 4
         if tag == end_tag:
             return p
         if tag in _VAR:
-            p += 4 + 4 * _word(raw, p)
+            end = p + 4 + 4 * _word(raw, p)
+            if end > len(raw):
+                raise ValueError(f"Truncated {tag!r} at {p - 4:#x}")
+            p = end
             continue
         if tag not in _ARITY:
             raise ValueError(f"Unknown stream tag {tag!r} at {p - 4:#x}")
@@ -330,6 +354,9 @@ def _parse_pattern_frames(body: bytes) -> list[dict]:
     frames: list[dict] = []
     _walk_pattern(body, 0, frames)
     return frames
+
+
+# --- Frame & Pattern Synthesizers ---
 
 
 def _build_frame(
@@ -497,7 +524,7 @@ def _synthesize_newcomer_patterns(name: str, pat_map: dict[int, bytes]) -> tuple
             as_vx=(not is_first) and (idx >= len(brk_slice) - 2),
             effects=[(9, 0, [29])] if is_first else None,
         ))
-    tag_in_body = _build_pattern_body("交代登場".encode("cp932"), in_built)
+    tag_in_body = _build_pattern_body(_TITLE_TAG_IN, in_built)
 
     # ---- PAT 991: 交代退避 (Tag-Out: PAT 262 windup + PAT 37 Back-Jump vx=-5000, vy=-2000) ----
     out_built: list[tuple[bytes, Counter]] = []
@@ -529,13 +556,16 @@ def _synthesize_newcomer_patterns(name: str, pat_map: dict[int, bytes]) -> tuple
             ani_type=0 if is_last else 1,
             as_vx=True,
         ))
-    tag_out_body = _build_pattern_body("交代退避".encode("cp932"), out_built)
+    tag_out_body = _build_pattern_body(_TITLE_TAG_OUT, out_built)
     return tag_in_body, tag_out_body
 
 
 def _validate_synth_patterns(header: bytes, size: int, pats: list[tuple[int, bytes]]) -> None:
     """Validate synthesized patterns strictly through validate()."""
     validate(_reassemble_ha6(header, size, pats))
+
+
+# --- Giant Boss Repair & TAG Override Builder ---
 
 
 # Pin the sources used to choose the movement slices, including the repaired
@@ -603,8 +633,8 @@ def _synthesize_giant_patterns(name: str, pats: dict[int, bytes]) -> tuple[bytes
         ))
     for i, pose in enumerate((retreat[-2], stand)):
         leaving.append(_build_frame(**dict(pose, hurt=None, dur=3), as_vx=True, ani_type=1-i))
-    return (_build_pattern_body("交代登場".encode("cp932"), entering),
-            _build_pattern_body("交代退避".encode("cp932"), leaving))
+    return (_build_pattern_body(_TITLE_TAG_IN, entering),
+            _build_pattern_body(_TITLE_TAG_OUT, leaving))
 
 
 def _replace_patterns(leaf, header, size, patterns, replacements):
@@ -622,34 +652,36 @@ def _replace_patterns(leaf, header, size, patterns, replacements):
 def build_tag_ha6_overrides(pack_0002, g_chaos: bytes | None = None) -> dict[str, bytes]:
     """Return {leaf: bytes}. Optional G666 input lets the offline builder use staged MBAC."""
     out: dict[str, bytes] = {}
+    reader_ctx = pack_0002.batch_reader() if hasattr(pack_0002, "batch_reader") else nullcontext(pack_0002.read)
+    with reader_ctx as read_0002:
+        # 1. Clear the 4-hitbox clobber on PAT 241 in hisui_0.ha6 & hisui_1.ha6
+        for leaf in ("hisui_0.ha6", "hisui_1.ha6"):
+            raw = read_0002(f"data/{leaf}")
+            header, size, patterns = _split_ha6(raw)
+            body_241 = next((body for pid, body in patterns if pid == 241), None)
+            if not body_241 or sha256_bytes(body_241) != _HISUI_241_SHA256:
+                raise ValueError(f"Expected PAT 241 clobber in stock data/{leaf}")
+            out[leaf] = _replace_patterns(leaf, header, size, patterns, {241: b""})
 
-    # 1. Clear the 4-hitbox clobber on PAT 241 in hisui_0.ha6 & hisui_1.ha6
-    for leaf in ("hisui_0.ha6", "hisui_1.ha6"):
-        raw = pack_0002.read(f"data/{leaf}")
-        header, size, patterns = _split_ha6(raw)
-        body_241 = next((body for pid, body in patterns if pid == 241), None)
-        if not body_241 or sha256(body_241).hexdigest() != _HISUI_241_SHA256:
-            raise ValueError(f"Expected PAT 241 clobber in stock data/{leaf}")
-        out[leaf] = _replace_patterns(leaf, header, size, patterns, {241: b""})
-
-    # 2. Synthesize PAT 990/991 for the six newcomers and three giant bosses.
-    if g_chaos is None:
-        g_chaos = (ROOT / "extra/data/g_chaos.ha6").read_bytes()
-    for name in (*_NEWCOMER_SPECS, *_GIANTS):
-        leaf = f"{name}.ha6"
-        raw = fixed_g_chaos(g_chaos) if name == "g_chaos" else pack_0002.read(f"data/{leaf}")
-        if name in _GIANTS and sha256(raw).hexdigest() != _GIANTS[name][0]:
-            raise ValueError(f"Unexpected giant HA6 source: {leaf}")
-        header, size, patterns = _split_ha6(raw)
-        pat_map = dict(patterns)
-        for free_pid in (TAG_IN_PID, TAG_OUT_PID):
-            if free_pid in pat_map and pat_map[free_pid]:
-                raise ValueError(f"Unexpected non-empty PAT {free_pid} in stock data/{leaf}")
-        synth = _synthesize_giant_patterns if name in _GIANTS else _synthesize_newcomer_patterns
-        incoming, outgoing = synth(name, pat_map)
-        out[leaf] = _replace_patterns(leaf, header, size, patterns,
-                                      {TAG_IN_PID: incoming, TAG_OUT_PID: outgoing})
-        if name == "g_chaos" and fixed_g_chaos(out[leaf]) != out[leaf]:
-            raise ValueError("TAG assembly lost the repaired G666 KO spread")
+        # 2. Synthesize PAT 990/991 for the six newcomers and three giant bosses.
+        if g_chaos is None:
+            g_chaos = (MOD / "extra/data/g_chaos.ha6").read_bytes()
+        for name in (*_NEWCOMER_SPECS, *_GIANTS):
+            leaf = f"{name}.ha6"
+            is_giant = name in _GIANTS
+            raw = fixed_g_chaos(g_chaos) if name == "g_chaos" else read_0002(f"data/{leaf}")
+            if is_giant and sha256_bytes(raw) != _GIANTS[name][0]:
+                raise ValueError(f"Unexpected giant HA6 source: {leaf}")
+            header, size, patterns = _split_ha6(raw)
+            pat_map = dict(patterns)
+            for free_pid in (TAG_IN_PID, TAG_OUT_PID):
+                if free_pid in pat_map and pat_map[free_pid]:
+                    raise ValueError(f"Unexpected non-empty PAT {free_pid} in stock data/{leaf}")
+            synth = _synthesize_giant_patterns if is_giant else _synthesize_newcomer_patterns
+            incoming, outgoing = synth(name, pat_map)
+            out[leaf] = _replace_patterns(leaf, header, size, patterns,
+                                          {TAG_IN_PID: incoming, TAG_OUT_PID: outgoing})
+            if name == "g_chaos" and fixed_g_chaos(out[leaf]) != out[leaf]:
+                raise ValueError("TAG assembly lost the repaired G666 KO spread")
 
     return out

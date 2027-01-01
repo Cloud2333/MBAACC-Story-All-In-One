@@ -2,16 +2,18 @@
 
 import argparse
 from collections import defaultdict
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
 
+from asset_io import sha256_bytes
 from filepac import FilePac
 from latin_text import MOVE, narrow_latin
-from textures import MENU_FACE_NAME
 from story import replace_spans, to_fullwidth_dialogue
+from textures import MENU_FACE_NAME
 
+
+# --- Constants & Patterns ---
 
 EXTRA_MENU = (
     "information/jpn/netvskillinfoword.ini",
@@ -24,6 +26,8 @@ QUOTED = re.compile(rb'^\s*"(.+)"\s*$')
 CONTROL = re.compile(r"(\\@[A-Z]+@<[^>]+>|\\n|\\[A-Z]+\\|゜\[[^\]]+\]|%(?:[0-9+.-]*[a-zA-Z]|%))")
 CJK = re.compile(r"[\u3041-\u309f\u30a1-\u30ff\u3400-\u9fff]")
 
+
+# --- Move Name Glossary ---
 
 MOVES = {
     "鳥を落とす": "落鸟", "虚空舞う鳥を落とす": "击落虚空之鸟", "赫訳・紅葉": "赫译·红叶",
@@ -570,6 +574,10 @@ MOVES = {
     "ピルエット・ワーズ": "单足旋转之词",
     "ディヤモンド・ランベルゼ": "钻石反身转",
 }
+
+
+# --- Menu & Network String Glossary ---
+
 FIXED_MENU = {
     "＞": "＞",
     "OK！": "OK！",
@@ -938,8 +946,11 @@ FULL_MENU = {
 }
 
 
+# --- Extraction & Localization Pipeline ---
+
+
 def keyed(prefix, source):
-    checksum = sha256(source.encode()).hexdigest()
+    checksum = sha256_bytes(source.encode())
     return f"{prefix}:{checksum[:24]}", checksum
 
 
@@ -973,16 +984,19 @@ def spans(value, moves):
 
 def jobs(pack):
     rows = {}
-    for _, _, _, value, moves in pieces(*source_files(pack)):
+    files, is_moves = source_files(pack)
+    kind = "move" if is_moves else "menu"
+    dictionary = MOVES if is_moves else FIXED_MENU
+    for _, _, _, value, moves in pieces(files, is_moves):
         if not moves and value in FULL_MENU:
             continue
         for index, item in enumerate(spans(value, moves)):
             if index % 2 or not CJK.search(item):
                 continue
             item = item.strip()
-            if item in (MOVES if moves else FIXED_MENU):
+            if item in dictionary:
                 continue
-            key, checksum = keyed("move" if moves else "menu", item)
+            key, checksum = keyed(kind, item)
             rows[key] = {"key": key, "source_hash": checksum, "ja": item}
     return rows
 
@@ -991,6 +1005,7 @@ def localize(pack, translations, font, path_filter=None):
     replacements = defaultdict(list)
     count = 0
     files, is_moves = source_files(pack, path_filter)
+    kind = "move" if is_moves else "menu"
     dictionary = MOVES if is_moves else FIXED_MENU
     for name, begin, end, value, moves in pieces(files, is_moves):
         if not moves and value in FULL_MENU:
@@ -1013,7 +1028,7 @@ def localize(pack, translations, font, path_filter=None):
             stripped = item.strip()
             text = dictionary.get(item) or dictionary.get(stripped)
             if not text:
-                key, checksum = keyed("move" if moves else "menu", stripped)
+                key, checksum = keyed(kind, stripped)
                 draft = translations.get(key)
                 if not draft or draft["source_hash"] != checksum:
                     if moves:
@@ -1037,10 +1052,11 @@ def localize(pack, translations, font, path_filter=None):
             count += 1
 
     changes = {}
+    face_bytes = b"Name = " + MENU_FACE_NAME.encode("ascii")
     for name, rows in replacements.items():
         raw = replace_spans(files[name], rows)
         if name.endswith(".ini"):
-            raw = raw.replace(b"Name = MS UI Gothic", b"Name = " + MENU_FACE_NAME.encode("ascii"))
+            raw = raw.replace(b"Name = MS UI Gothic", face_bytes)
         changes[name] = raw
     return changes, count
 
@@ -1052,6 +1068,7 @@ def main():
     p.add_argument("output", type=Path)
     args = p.parse_args()
     items = {**jobs(FilePac(args.information)), **jobs(FilePac(args.graphics))}
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8") as fp:
         for row in items.values():
             print(json.dumps(row, ensure_ascii=False), file=fp)

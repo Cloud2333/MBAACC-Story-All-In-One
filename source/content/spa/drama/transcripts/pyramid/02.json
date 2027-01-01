@@ -1,0 +1,702 @@
+{
+  "id": "pyramid/02",
+  "locale": "spa",
+  "cues": [
+    {
+      "start_ms": 3915,
+      "end_ms": 5355,
+      "speaker": "sion",
+      "spa": "Gracias por esperar."
+    },
+    {
+      "start_ms": 5435,
+      "end_ms": 7185,
+      "speaker": "sion",
+      "spa": "Bien, vámonos."
+    },
+    {
+      "start_ms": 7505,
+      "end_ms": 9800,
+      "speaker": "satsuki",
+      "spa": "¡Je, je, qué emoción!"
+    },
+    {
+      "start_ms": 9970,
+      "end_ms": 13050,
+      "speaker": "ries",
+      "spa": "Sí. No pido un estudio profesional,"
+    },
+    {
+      "start_ms": 13130,
+      "end_ms": 15945,
+      "speaker": "ries",
+      "spa": "pero sí el aislamiento de una sala de karaoke."
+    },
+    {
+      "start_ms": 16025,
+      "end_ms": 17610,
+      "speaker": "sion",
+      "spa": "No hay problema."
+    },
+    {
+      "start_ms": 17690,
+      "end_ms": 20410,
+      "speaker": "sion",
+      "spa": "El concepto de ese robot es muy sencillo."
+    },
+    {
+      "start_ms": 20650,
+      "end_ms": 23705,
+      "speaker": "sion",
+      "spa": "Es un modelo tipo SimHouse, no SimCity;"
+    },
+    {
+      "start_ms": 23990,
+      "end_ms": 25870,
+      "speaker": "sion",
+      "spa": "hallará fácilmente el valor óptimo."
+    },
+    {
+      "start_ms": 26135,
+      "end_ms": 27090,
+      "speaker": "satsuki",
+      "spa": "¡Ah, ya veo!"
+    },
+    {
+      "start_ms": 27170,
+      "end_ms": 30325,
+      "speaker": "satsuki",
+      "spa": "Si tú lo aseguras, Sion, me quedo tranquila."
+    },
+    {
+      "start_ms": 30405,
+      "end_ms": 35495,
+      "speaker": "satsuki",
+      "spa": "¡Sí! ¡Mañana tendré la casa de mis sueños! ¡De una planta y hasta con techo!"
+    },
+    {
+      "start_ms": 35580,
+      "end_ms": 37125,
+      "speaker": "ries",
+      "spa": "Je, je, je..."
+    },
+    {
+      "start_ms": 37205,
+      "end_ms": 39340,
+      "speaker": "ries",
+      "spa": "¡Con qué poco te conformas, Satsuki!"
+    },
+    {
+      "start_ms": 39420,
+      "end_ms": 43960,
+      "speaker": "ries",
+      "spa": "Ya que estamos, ¿por qué no soñar al menos con una casa propia con jardín?"
+    },
+    {
+      "start_ms": 48850,
+      "end_ms": 52090,
+      "speaker": "sion",
+      "spa": "(A mi juicio, Ries tampoco pide mucho.)"
+    },
+    {
+      "start_ms": 52475,
+      "end_ms": 55450,
+      "speaker": "sion",
+      "spa": "(El callejón es un laberinto en forma de telaraña.)"
+    },
+    {
+      "start_ms": 55740,
+      "end_ms": 58135,
+      "speaker": "sion",
+      "spa": "(Aunque no cabe esperar un gran espacio,)"
+    },
+    {
+      "start_ms": 58215,
+      "end_ms": 61945,
+      "speaker": "sion",
+      "spa": "(podrá tener tantos usos como un pequeño laboratorio.)"
+    },
+    {
+      "start_ms": 63760,
+      "end_ms": 68015,
+      "speaker": "sion",
+      "spa": "(Y así, cada una con sus ilusiones,)"
+    },
+    {
+      "start_ms": 68095,
+      "end_ms": 71610,
+      "speaker": "sion",
+      "spa": "(nos despedimos entre risas del callejón de siempre.)"
+    },
+    {
+      "start_ms": 73565,
+      "end_ms": 78840,
+      "speaker": "sion",
+      "spa": "(Sin embargo, a la noche siguiente, al reunirnos de nuevo en el callejón,)"
+    },
+    {
+      "start_ms": 79025,
+      "end_ms": 82550,
+      "speaker": "sion",
+      "spa": "(presenciaríamos una escena completamente inesperada.)"
+    },
+    {
+      "start_ms": 85365,
+      "end_ms": 87895,
+      "speaker": "sion",
+      "spa": "Audiodrama en CD de MELTY BLOOD"
+    },
+    {
+      "start_ms": 88365,
+      "end_ms": 90320,
+      "speaker": "sion",
+      "spa": "Noche en la pirámide del Callejón"
+    },
+    {
+      "start_ms": 106005,
+      "end_ms": 108170,
+      "speaker": "satsuki",
+      "spa": "Oye... ¿Sion?"
+    },
+    {
+      "start_ms": 108230,
+      "end_ms": 110905,
+      "speaker": "sion",
+      "spa": "No, tiene que haber algún error."
+    },
+    {
+      "start_ms": 111130,
+      "end_ms": 113160,
+      "speaker": "sion",
+      "spa": "Intuyo un complot a escala nacional."
+    },
+    {
+      "start_ms": 113240,
+      "end_ms": 115465,
+      "speaker": "sion",
+      "spa": "Sí, sí, claro que sí."
+    },
+    {
+      "start_ms": 115545,
+      "end_ms": 118550,
+      "speaker": "sion",
+      "spa": "Fracaso y responsabilidad no van conmigo, o sea..."
+    },
+    {
+      "start_ms": 118600,
+      "end_ms": 120235,
+      "speaker": "sion",
+      "spa": "¡La verdad, superinesperado!"
+    },
+    {
+      "start_ms": 120315,
+      "end_ms": 122800,
+      "speaker": "satsuki",
+      "spa": "¡Eeeh, vuelve a la realidad!"
+    },
+    {
+      "start_ms": 123080,
+      "end_ms": 126460,
+      "speaker": "satsuki",
+      "spa": "Lo mires por donde lo mires, esto es una pirámide."
+    },
+    {
+      "start_ms": 126540,
+      "end_ms": 127970,
+      "speaker": "ries",
+      "spa": "Ja, ja, ja, ja."
+    },
+    {
+      "start_ms": 128050,
+      "end_ms": 131015,
+      "speaker": "ries",
+      "spa": "Un diseño de lo más atrevido."
+    },
+    {
+      "start_ms": 131095,
+      "end_ms": 135040,
+      "speaker": "ries",
+      "spa": "Siempre lo he pensado, Sion. No tienes el menor sentido artístico."
+    },
+    {
+      "start_ms": 135040,
+      "end_ms": 137845,
+      "speaker": "sion",
+      "spa": "¡Que ya dije que no es culpa mía!"
+    },
+    {
+      "start_ms": 137925,
+      "end_ms": 143855,
+      "speaker": "sion",
+      "spa": "Le pedí que remodelara solo el interior y cambiara lo menos posible el exterior."
+    },
+    {
+      "start_ms": 143935,
+      "end_ms": 148695,
+      "speaker": "sion",
+      "spa": "Y solo podía ampliar bajo tierra. Jamás le permití construir hacia arriba..."
+    },
+    {
+      "start_ms": 149710,
+      "end_ms": 151460,
+      "speaker": "sion",
+      "spa": "Ah, viene alguien."
+    },
+    {
+      "start_ms": 152095,
+      "end_ms": 155735,
+      "speaker": "kohaku",
+      "spa": "¡Por aquí, señorita Akiha, mire!"
+    },
+    {
+      "start_ms": 159065,
+      "end_ms": 164675,
+      "speaker": "akiha",
+      "spa": "Vaya sorpresa. Creí que era otra de tus bromas de mal gusto."
+    },
+    {
+      "start_ms": 164755,
+      "end_ms": 167545,
+      "speaker": "kohaku",
+      "spa": "¿Qué le parece, señorita Akiha?"
+    },
+    {
+      "start_ms": 167655,
+      "end_ms": 172750,
+      "speaker": "kohaku",
+      "spa": "¡Esto promete ser muy divertido! ¿No le emociona?"
+    },
+    {
+      "start_ms": 172910,
+      "end_ms": 177305,
+      "speaker": "akiha",
+      "spa": "Si te alegras tanto, significa que la situación es bastante grave."
+    },
+    {
+      "start_ms": 177385,
+      "end_ms": 182230,
+      "speaker": "kohaku",
+      "spa": "¡¿Cómo?! ¡¿En cuanto me alegro, ya es una emergencia?!"
+    },
+    {
+      "start_ms": 182400,
+      "end_ms": 185555,
+      "speaker": "kohaku",
+      "spa": "Qué triste que me use de barómetro de desastres..."
+    },
+    {
+      "start_ms": 185635,
+      "end_ms": 188740,
+      "speaker": "sion",
+      "spa": "Esas voces... ¿la doctora y Akiha?"
+    },
+    {
+      "start_ms": 188820,
+      "end_ms": 191480,
+      "speaker": "kohaku",
+      "spa": "¡Ay, no diga eso, señorita Sion!"
+    },
+    {
+      "start_ms": 191560,
+      "end_ms": 195775,
+      "speaker": "kohaku",
+      "spa": "Cuando no llevo la capucha puesta, llámeme Kohaku, por favor."
+    },
+    {
+      "start_ms": 195855,
+      "end_ms": 198545,
+      "speaker": "sion",
+      "spa": "Mis disculpas. Son Kohaku y Akiha."
+    },
+    {
+      "start_ms": 198625,
+      "end_ms": 200180,
+      "speaker": "akiha",
+      "spa": "¿Sion?"
+    },
+    {
+      "start_ms": 200260,
+      "end_ms": 202260,
+      "speaker": "akiha",
+      "spa": "¿Por casualidad esto es obra tuya?"
+    },
+    {
+      "start_ms": 202340,
+      "end_ms": 204250,
+      "speaker": "sion",
+      "spa": "Eh, ah, no, bueno..."
+    },
+    {
+      "start_ms": 204330,
+      "end_ms": 205480,
+      "speaker": "satsuki",
+      "spa": "Sí, fue Sion."
+    },
+    {
+      "start_ms": 205560,
+      "end_ms": 207980,
+      "speaker": "ries",
+      "spa": "En efecto, es responsabilidad de Sion."
+    },
+    {
+      "start_ms": 209325,
+      "end_ms": 213495,
+      "speaker": "sion",
+      "spa": "Me cuesta admitirlo, pero los testimonios apuntan en esa dirección."
+    },
+    {
+      "start_ms": 213925,
+      "end_ms": 217270,
+      "speaker": "sion",
+      "spa": "Aunque esto no se parece en nada a mis planos."
+    },
+    {
+      "start_ms": 217455,
+      "end_ms": 219055,
+      "speaker": "akiha",
+      "spa": "Ya veo."
+    },
+    {
+      "start_ms": 219385,
+      "end_ms": 225265,
+      "speaker": "akiha",
+      "spa": "Entonces, ¿ya sabes que la base de esta pirámide está carcomiendo la ciudad?"
+    },
+    {
+      "start_ms": 225345,
+      "end_ms": 228070,
+      "speaker": "sion",
+      "spa": "¿Qué...? ¡¿Ya ha llegado hasta ese punto?!"
+    },
+    {
+      "start_ms": 228150,
+      "end_ms": 236600,
+      "speaker": "kohaku",
+      "spa": "Sí. Al irse usted y la señorita Yumizuka, en el sótano de la mansión se desató el caos."
+    },
+    {
+      "start_ms": 236700,
+      "end_ms": 239790,
+      "speaker": "kohaku",
+      "spa": "Parecía que estaban excavando el metro."
+    },
+    {
+      "start_ms": 239870,
+      "end_ms": 242460,
+      "speaker": "akiha",
+      "spa": "Sí. Habría preferido hacer oídos sordos,"
+    },
+    {
+      "start_ms": 242540,
+      "end_ms": 244880,
+      "speaker": "akiha",
+      "spa": "pero tampoco podía dejarlo pasar."
+    },
+    {
+      "start_ms": 245315,
+      "end_ms": 248250,
+      "speaker": "akiha",
+      "spa": "Vine a investigar para resolverlo cuanto antes,"
+    },
+    {
+      "start_ms": 248955,
+      "end_ms": 251180,
+      "speaker": "akiha",
+      "spa": "pero parece que ya es demasiado tarde."
+    },
+    {
+      "start_ms": 251375,
+      "end_ms": 252760,
+      "speaker": "akiha",
+      "spa": "De verdad..."
+    },
+    {
+      "start_ms": 252840,
+      "end_ms": 257495,
+      "speaker": "akiha",
+      "spa": "Hace apenas diez minutos esta pirámide ni llegaba a los cuarenta metros,"
+    },
+    {
+      "start_ms": 257575,
+      "end_ms": 260280,
+      "speaker": "akiha",
+      "spa": "y ahora ya ronda los sesenta."
+    },
+    {
+      "start_ms": 260360,
+      "end_ms": 263895,
+      "speaker": "ries",
+      "spa": "Sí, se multiplica como un moho mucilaginoso."
+    },
+    {
+      "start_ms": 264130,
+      "end_ms": 266900,
+      "speaker": "ries",
+      "spa": "Mira, Sion. El distrito de oficinas vecino..."
+    },
+    {
+      "start_ms": 266980,
+      "end_ms": 270455,
+      "speaker": "ries",
+      "spa": "la pirámide se lo está tragando como si nada."
+    },
+    {
+      "start_ms": 271170,
+      "end_ms": 274810,
+      "speaker": "satsuki",
+      "spa": "¿E-estará bien la gente que está adentro...?"
+    },
+    {
+      "start_ms": 275365,
+      "end_ms": 277880,
+      "speaker": "sion",
+      "spa": "N-no debería pasarles nada grave."
+    },
+    {
+      "start_ms": 278120,
+      "end_ms": 281360,
+      "speaker": "sion",
+      "spa": "Le ordené dar prioridad a la vida humana en la obra."
+    },
+    {
+      "start_ms": 281440,
+      "end_ms": 285390,
+      "speaker": "kohaku",
+      "spa": "Vaya, vaya, priorizar la vida humana está muy bien,"
+    },
+    {
+      "start_ms": 285470,
+      "end_ms": 288280,
+      "speaker": "kohaku",
+      "spa": "pero ¿también respeta los derechos humanos?"
+    },
+    {
+      "start_ms": 288360,
+      "end_ms": 289935,
+      "speaker": "kohaku",
+      "spa": "Ji, ji, ji."
+    },
+    {
+      "start_ms": 290015,
+      "end_ms": 294945,
+      "speaker": "sion",
+      "spa": "B-bueno... el respeto a los derechos humanos se juzga con criterios bastante subjetivos..."
+    },
+    {
+      "start_ms": 295025,
+      "end_ms": 297960,
+      "speaker": "sion",
+      "spa": "Eh... mientras sus signos vitales se mantengan"
+    },
+    {
+      "start_ms": 298040,
+      "end_ms": 301625,
+      "speaker": "sion",
+      "spa": "y no sientan dolor, sus derechos estarán garantizados... creo."
+    },
+    {
+      "start_ms": 301705,
+      "end_ms": 304345,
+      "speaker": "akiha",
+      "spa": "Siempre igual con los científicos..."
+    },
+    {
+      "start_ms": 304975,
+      "end_ms": 306025,
+      "speaker": "akiha",
+      "spa": "¿Kohaku?"
+    },
+    {
+      "start_ms": 306110,
+      "end_ms": 309070,
+      "speaker": "akiha",
+      "spa": "Luego rescataremos a los que quedaron atrapados."
+    },
+    {
+      "start_ms": 309150,
+      "end_ms": 311900,
+      "speaker": "akiha",
+      "spa": "Haz que evacuen el barrio de inmediato."
+    },
+    {
+      "start_ms": 311980,
+      "end_ms": 313920,
+      "speaker": "kohaku",
+      "spa": "¡A la orden!"
+    },
+    {
+      "start_ms": 314300,
+      "end_ms": 316855,
+      "speaker": "akiha",
+      "spa": "No te relajes todavía, Sion."
+    },
+    {
+      "start_ms": 317240,
+      "end_ms": 319695,
+      "speaker": "akiha",
+      "spa": "Ya te lo advertí antes, ¿recuerdas?"
+    },
+    {
+      "start_ms": 320025,
+      "end_ms": 321930,
+      "speaker": "akiha",
+      "spa": "Investiga lo que quieras,"
+    },
+    {
+      "start_ms": 322010,
+      "end_ms": 325910,
+      "speaker": "akiha",
+      "spa": "pero si algo sale mal, es tu responsabilidad arreglarlo."
+    },
+    {
+      "start_ms": 325995,
+      "end_ms": 327395,
+      "speaker": "akiha",
+      "spa": "Si no puedes ni eso..."
+    },
+    {
+      "start_ms": 327485,
+      "end_ms": 329050,
+      "speaker": "sion",
+      "spa": "¡Lo sé!"
+    },
+    {
+      "start_ms": 329130,
+      "end_ms": 331895,
+      "speaker": "sion",
+      "spa": "¡Yo también tengo mi orgullo como creadora!"
+    },
+    {
+      "start_ms": 332180,
+      "end_ms": 335930,
+      "speaker": "sion",
+      "spa": "Aunque me pese, entraré y detendré al robot constructor."
+    },
+    {
+      "start_ms": 336020,
+      "end_ms": 337880,
+      "speaker": "sion",
+      "spa": "Me van a ayudar, ¿verdad?"
+    },
+    {
+      "start_ms": 337960,
+      "end_ms": 339150,
+      "speaker": "sion",
+      "spa": "¿Satsuki? ¿Ries?"
+    },
+    {
+      "start_ms": 339230,
+      "end_ms": 341390,
+      "speaker": "satsuki",
+      "spa": "¡¿Eh, nosotras?!"
+    },
+    {
+      "start_ms": 341930,
+      "end_ms": 346920,
+      "speaker": "satsuki",
+      "spa": "Pero esto ya supera con creces lo que pueden resolver una o dos personas..."
+    },
+    {
+      "start_ms": 346920,
+      "end_ms": 349360,
+      "speaker": "sion",
+      "spa": "Me ayudarán, ¿no es cierto?"
+    },
+    {
+      "start_ms": 349680,
+      "end_ms": 352035,
+      "speaker": "satsuki",
+      "spa": "Sí... cuenta conmigo."
+    },
+    {
+      "start_ms": 352115,
+      "end_ms": 354515,
+      "speaker": "ries",
+      "spa": "Si van las dos, yo también voy."
+    },
+    {
+      "start_ms": 354595,
+      "end_ms": 357880,
+      "speaker": "ries",
+      "spa": "Al fin y al cabo, para eso estoy aquí."
+    },
+    {
+      "start_ms": 358160,
+      "end_ms": 362520,
+      "speaker": "ries",
+      "spa": "Y ustedes dos no habrán venido solo a darle un sermón a Sion, ¿verdad?"
+    },
+    {
+      "start_ms": 362950,
+      "end_ms": 366830,
+      "speaker": "akiha",
+      "spa": "Cierto. Solo vinimos a inspeccionar el lugar,"
+    },
+    {
+      "start_ms": 366910,
+      "end_ms": 369625,
+      "speaker": "akiha",
+      "spa": "pero sabiendo quién fue, todo se simplifica."
+    },
+    {
+      "start_ms": 370075,
+      "end_ms": 372790,
+      "speaker": "akiha",
+      "spa": "Nosotras también las acompañaremos."
+    },
+    {
+      "start_ms": 373555,
+      "end_ms": 376605,
+      "speaker": "akiha",
+      "spa": "Por el camino me explicarás con detalle qué pasó,"
+    },
+    {
+      "start_ms": 376685,
+      "end_ms": 378800,
+      "speaker": "akiha",
+      "spa": "así que ve preparándote."
+    },
+    {
+      "start_ms": 379300,
+      "end_ms": 384220,
+      "speaker": "sion",
+      "spa": "E-eso me tranquiliza mucho. Cuento con ustedes, Akiha, Kohaku."
+    },
+    {
+      "start_ms": 384300,
+      "end_ms": 388375,
+      "speaker": "satsuki",
+      "spa": "¡Ah, ja, ja, qué alivio contar con usted, señorita Akiha!"
+    },
+    {
+      "start_ms": 388455,
+      "end_ms": 391545,
+      "speaker": "akiha",
+      "spa": "No hace falta tanta cortesía, señorita Yumizuka."
+    },
+    {
+      "start_ms": 391970,
+      "end_ms": 393850,
+      "speaker": "akiha",
+      "spa": "El tiempo apremia."
+    },
+    {
+      "start_ms": 393930,
+      "end_ms": 395860,
+      "speaker": "akiha",
+      "spa": "Sion, ¿dónde está la entrada?"
+    },
+    {
+      "start_ms": 395940,
+      "end_ms": 397900,
+      "speaker": "sion",
+      "spa": "Enseguida, yo las guío."
+    },
+    {
+      "start_ms": 398060,
+      "end_ms": 400665,
+      "speaker": "sion",
+      "spa": "Según mi diseño, la entrada debe estar allá."
+    }
+  ]
+}

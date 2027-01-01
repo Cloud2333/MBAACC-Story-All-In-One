@@ -4,16 +4,24 @@ Run with python -B tools/builders/heroine12_en_art_ui.py to export the standalon
 comparison set. render_part1 accepts the directory that will contain hub/ and
 image/. All coordinates refer to the original, unscaled game textures.
 """
-from io import BytesIO
 from functools import lru_cache
-from pathlib import Path
-import hashlib
+from io import BytesIO
 import json
 import math
+from pathlib import Path
+import sys
 
 import cv2
 import numpy as np
 from PIL import Image, ImageColor, ImageDraw, ImageFilter, ImageFont
+
+PATCH = str(Path(__file__).resolve().parents[2] / "source/patch")
+if PATCH not in sys.path:
+    sys.path.insert(0, PATCH)
+from asset_io import sha256_bytes
+
+
+# --- UI Catalog & Image Primitives ---
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / ".build/tmfools2013/site"
@@ -36,13 +44,28 @@ ORDER = HUB + FIGHTERS + BUTTONS + CLOCKS + SKY + ILLUSTRATED + SPECIAL
 PART1_PATHS = frozenset(ROWS[i]["path"] for i in ORDER)
 
 
+def source_path(i, root=JP):
+    row = ROWS[i]
+    if root == JP:
+        cand = SITE / row["original"]
+        if cand.is_file():
+            return cand
+    elif root == ZH:
+        cand = ROOT / "extra/heroine12" / row["path"]
+        if cand.is_file():
+            return cand
+    return root / row["path"]
+
+
 @lru_cache(None)
 def source(i, root=JP):
     row = ROWS[i]
-    path = root / row["path"]
+    path = source_path(i, root)
     data = path.read_bytes()
-    if root == JP and hashlib.sha256(data).hexdigest() != row["jp_sha256"]:
+    if root == JP and sha256_bytes(data) != row["jp_sha256"]:
         raise ValueError(f"Unexpected JP plate for row {i}: {path}")
+    if root == ZH and row.get("zh_sha256") and sha256_bytes(data) != row["zh_sha256"]:
+        raise ValueError(f"Unexpected ZH plate for row {i}: {path}")
     with Image.open(BytesIO(data)) as im:
         return im.copy()
 
@@ -70,9 +93,27 @@ def blur(a, radius):
     return cv2.GaussianBlur(a, (0, 0), radius)
 
 
-def dilate(a, radius):
+@lru_cache(maxsize=64)
+def _ellipse_kernel(radius):
     w = radius * 2 + 1
-    return cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (w, w)))
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (w, w))
+
+
+@lru_cache(maxsize=64)
+def _opacity_lut(opacity):
+    return [min(255, n * opacity) for n in range(256)]
+
+
+@lru_cache(maxsize=1)
+def _grid_600x800():
+    y, x = np.mgrid[:600, :800]
+    y.setflags(write=False)
+    x.setflags(write=False)
+    return y, x
+
+
+def dilate(a, radius):
+    return cv2.dilate(a, _ellipse_kernel(radius))
 
 
 def poly(shape, points):
@@ -138,7 +179,7 @@ def ink(text, face, height, limit, *, tracking=0, stretch=False, bold=0):
 def paint(canvas, mask, color, opacity=1, offset=(0, 0)):
     layer = (color.copy() if isinstance(color, Image.Image)
              else Image.new("RGB", mask.size, rgb(color)))
-    layer.putalpha(mask if opacity == 1 else mask.point(lambda n: min(255, n * opacity)))
+    layer.putalpha(mask if opacity == 1 else mask.point(_opacity_lut(opacity)))
     canvas.alpha_composite(layer, offset)
 
 
@@ -154,6 +195,8 @@ def apply(im, layer, pos):
     else:
         im.paste(layer, pos, layer)
 
+
+# --- Lettering & Episode Cards ---
 
 def lettering(im, text, face, center, height, limit, *, fill="#ffffff", edge=(),
               glow=(), shade=None, tracking=0, stretch=False, left=False,
@@ -219,7 +262,7 @@ def wheel(n=0):
 
 
 def flame_mask(i, p):
-    y, x = np.mgrid[:600, :800]
+    y, x = _grid_600x800()
     # Only white ink within the type bands. Suppress false detections on
     # the cold, self-illuminated stone of the selected hour.
     upper = (y >= 184) & (y < 258) & (x > 265) & (x < 536)
@@ -241,7 +284,7 @@ def flame_mask(i, p):
 def flame_donors():
     # Accumulate undamaged exposures of the same flame. Do not mix lit and
     # extinguished animals. The eighth card has an unlettered lower arc.
-    y, x = np.mgrid[:600, :800]
+    y, x = _grid_600x800()
     total = np.zeros((600, 800, 3), np.float32)
     counts = np.zeros(total.shape[:2], np.float32)
     for i in (67, 9, 109, 115, 45, 81, 106, 58):
@@ -261,7 +304,7 @@ def flame_donors():
 def stone_card(i):
     n = int(ROWS[i]["eng"].splitlines()[0].split()[1])
     raw = array(i)
-    y, x = np.mgrid[:600, :800]
+    y, x = _grid_600x800()
     if n == 13:
         mask = ((abs(y-222)<41) & (abs(x-400)<145)) | ((abs(y-326)<57) & (abs(x-400)<201))
         return Image.fromarray(blend(raw, wheel(13), blur(mask.astype("f"), 2)))
@@ -382,7 +425,7 @@ def desolate():
     # Original monochrome grading is halfway between red and blue, within
     # about one level of JPEG error. Preserve the rest of the JP exposure.
     gray = u8(base[:, :, [0, 2]].mean(axis=2))
-    y, x = np.mgrid[:600, :800]
+    y, x = _grid_600x800()
     zones = (((abs(x-400) < 114) & (abs(y-240) < 46)) |
              ((abs(x-401) < 165) & (abs(y-311) < 49)) |
              ((abs(x-453) < 211) & (abs(y-495) < 25)))
@@ -415,6 +458,8 @@ def illustrated(i):
         typeset(im, line, "sylfaen", (400, 334 + j*49), 43, 716, **style)
     return im
 
+
+# --- Character Bios & Palace Story Map ---
 
 def paper_clean(i):
     """Lift lettering only. Clone parchment vertically in its own grain band."""
@@ -527,7 +572,7 @@ def restore_palace(raw, number, x, y):
     # Trace dark contours bordering white ink, separately for each baseline.
     baseline = (0, 1, 1, 0, 0, -1, -2, 0, -1, -1, -1, -1)[number-1]
     mask = np.zeros_like(gray)
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    kernel = _ellipse_kernel(2)
     for center, half in ((baseline, 45 if number >= 11 else 36), (baseline+18, 27)):
         strip = (abs(yy-center) <= 8) & (abs(xx) <= half) & neutral
         # Keep the lighter outline of 第 against the gold foot connected.
@@ -609,6 +654,8 @@ def story():
                       edge=[(1.7, "#160d18")], shade=(0, 1, .75, "#221518", .8))
     return im
 
+
+# --- Logo Crest, Cover & Hub Prologue ---
 
 # Stops sampled from the JP and ZH e111be splash (notably x=275 y=45..200)
 # and the darker foiled counter area on the right. Keep the central white
@@ -766,7 +813,7 @@ def place_logo(im, box, k=1):
     halo = Image.new("L", (w + 2*pad, h + 2*pad))
     halo.paste(mark.getchannel("A"), (pad, pad))
     back = Image.new("RGBA", halo.size, "#ffd182")
-    back.putalpha(halo.filter(ImageFilter.GaussianBlur(4)).point(lambda x: x * .52 * k))
+    back.putalpha(halo.filter(ImageFilter.GaussianBlur(4)).point(_opacity_lut(.52 * k)))
     apply(im, back, (l-pad, t-pad))
     apply(im, mark, (l, t))
 
@@ -856,6 +903,8 @@ def prologue():
     return im
 
 
+# --- Gem Buttons, Battle Controls & Special Overlays ---
+
 # A map of the repeated facets running behind the inscription. Coordinates are
 # on the ruby's 170 x 177 grid. Each facet uses one of the pairs of sampled
 # reflection/shadow colours and a linear change of luminance across its cut.
@@ -883,6 +932,19 @@ GEMS = {
 }
 
 
+@lru_cache(maxsize=1)
+def _facet_geometry():
+    sy, sx = np.mgrid[:177 * AA, :170 * AA].astype("f") / AA
+    layers = []
+    for lo, hi, points in FACETS:
+        p = np.float32(points)
+        factor = ((sy - p[:, 1].min()) / np.ptp(p[:, 1]) * .69 +
+                  (sx - p[:, 0].min()) / np.ptp(p[:, 0]) * .31)
+        cut = poly(sx.shape, p * AA) > 0
+        layers.append((lo, hi, cut, factor[cut, None]))
+    return sx.shape, layers
+
+
 def jewel(i):
     base = i if i % 2 else i - 1
     colors, stroke, width, height = GEMS[base]
@@ -908,22 +970,16 @@ def jewel(i):
         # The identically sized Story frame has no type across the outer rim.
         other = array(i + 2)
         sample = blend(sample, other[:, :, :3], np.clip(r - 51, 0, 1))
-    sy, sx = np.mgrid[:177 * AA, :170 * AA].astype("f") / AA
-    facets = np.full(sx.shape + (3,), colors[2], "f")
-    for lo, hi, points in FACETS:
-        p = np.float32(points)
-        factor = ((sy - p[:, 1].min()) / np.ptp(p[:, 1]) * .69 +
-                  (sx - p[:, 0].min()) / np.ptp(p[:, 0]) * .31)
-        cut = poly(sx.shape, p * AA) > 0
-        facets[cut] = colors[lo] + factor[cut, None] * (colors[hi] - colors[lo])
+    facet_shape, facet_layers = _facet_geometry()
+    facets = np.full(facet_shape + (3,), colors[2], "f")
+    for lo, hi, cut, weights in facet_layers:
+        facets[cut] = colors[lo] + weights * (colors[hi] - colors[lo])
     facets = cv2.remap(blur(facets, AA * .62),
                        (85 + (xx - x0) * 57.3 / radius) * AA,
                        (92 + (yy - y0) * 57.3 / radius) * AA, cv2.INTER_LINEAR)
     mask = np.clip((radius + 1 - r) / 1.7, 0, 1)
     repair = blend(sample, facets, mask)
-    edge = {121: 10, 131: 61, 133: 60, 135: 52}[base]
-    if base == 121:
-        edge = 22
+    edge = {121: 22, 131: 61, 133: 60, 135: 52}[base]
     fade = {121: 14, 131: 22, 133: 17, 135: 16}[base]
     loss = np.minimum(np.clip((fade - abs(yy - y0)) / 4, 0, 1),
                       np.clip((edge - abs(xx - x0)) / 2.5, 0, 1))
@@ -950,20 +1006,23 @@ def button_plate():
     # label. Carry the clean column profiles inwards from both ends and add
     # the horizontal falloff measured from the two unprinted scanlines.
     b = array(73)
+    x0, x1 = 115, 307
+    ys, xs = np.mgrid[16:61, x0:x1]
+    t = ((xs - x0) / (x1 - x0))[..., None]
+    f = np.clip((ys - 16) / 8, 0, 1)[..., None]
+    g = np.clip((60 - ys) / 8, 0, 1)[..., None]
+    fg = f * g
+    one_m_f = 1 - f
+    one_m_g = 1 - g
     for state in range(3):
         panel = b[:, 423 * state:423 * (state + 1), :3]
-        x0, x1 = 115, 307
         p = panel.astype(np.float32)
-        ys, xs = np.mgrid[16:61, x0:x1]
-        t = ((xs - x0) / (x1 - x0))[..., None]
         lateral = p[ys, x0] * (1 - t) + p[ys, x1] * t
-        def curvature(y):
-            return p[y, xs] - (p[y, x0] * (1 - t) + p[y, x1] * t)
-        mid = (curvature(16) + curvature(60)) * .5
+        c16 = p[16, xs] - (p[16, x0] * (1 - t) + p[16, x1] * t)
+        c60 = p[60, xs] - (p[60, x0] * (1 - t) + p[60, x1] * t)
+        mid = (c16 + c60) * .5
         # The bright edge roll-off is stronger in the two hot states.
-        f = np.clip((ys - 16) / 8, 0, 1)[..., None]
-        g = np.clip((60 - ys) / 8, 0, 1)[..., None]
-        panel[ys, xs] = u8(lateral + mid * f * g + curvature(16) * (1-f) + curvature(60) * (1-g))
+        panel[ys, xs] = u8(lateral + mid * fg + c16 * one_m_f + c60 * one_m_g)
     return Image.fromarray(b)
 
 
@@ -993,7 +1052,7 @@ def button(i):
 def game_over():
     # Preserve the hand-lettered GAME OVER and the entire fallen cast.
     raw = array(51)
-    y, x = np.mgrid[:600, :800]
+    y, x = _grid_600x800()
     region = (y > 275) & (y < 319) & (x > 312) & (x < 504)
     mask = dilate(((raw.min(axis=2) < 108) & region).astype("uint8")*255, 3)
     left, right = raw[:, 289:305].mean(axis=1), raw[:, 516:537].mean(axis=1)
@@ -1013,7 +1072,7 @@ def next_episode():
     stars = warp(plate("img/bg_body02.jpg"), [[.362, 0, 50.2], [0, .3618, -1.17]])
     nebula = warp(plate("image/cfa519ec7846f104a321b8b0907dffb4.jpg"),
                   [[.90797, -.09295, 56.7], [.09347, .90773, 145.85]])
-    y, x = np.mgrid[:600, :800]
+    y, x = _grid_600x800()
     fade = np.clip((y-160)/173, 0, 1)
     fade *= .5 - .5*np.cos(np.pi*fade)
     target = blend(stars.astype("f") * (.22 + y/770)[..., None],
@@ -1068,6 +1127,8 @@ def sacchin():
     im.putalpha(source(113).getchannel("A"))
     return im
 
+
+# --- Render Dispatch, Export & Comparison Sheets ---
 
 def render(i):
     if i in GEMS or i-1 in GEMS:
@@ -1143,14 +1204,16 @@ def comparison(out, ids, width, *, detail=False):
         d.text((12 + j*(width+10), 7), title, font=font("segoeuib", 21),
                fill=("#fff3bf" if j == 2 else "#e6e7f3"))
     for i, size, top in blocks:
-        d.text((11, top), f'{i:03d}    {ROWS[i]["path"]}     {source(i).width} x {source(i).height}',
+        src_im = source(i)
+        d.text((11, top), f'{i:03d}    {ROWS[i]["path"]}     {src_im.width} x {src_im.height}',
                font=font("seguisb", 14), fill="#b2c3d3")
-        if source(i).mode == "RGBA":
+        if src_im.mode == "RGBA":
             yy, xx = np.mgrid[:size[1], :size[0]]
             shade = ((xx//16 + yy//16) % 2) * 15
             check = Image.fromarray((shade[..., None]+np.array([54, 57, 74])).astype(np.uint8))
         for j, root in enumerate((JP, ZH, out)):
-            with Image.open(root / ROWS[i]["path"]) as img:
+            plate_path = source_path(i, root) if j < 2 else (root / ROWS[i]["path"])
+            with Image.open(plate_path) as img:
                 t = img.resize(size, Image.Resampling.LANCZOS)
                 if t.mode == "RGBA":
                     base = check.copy()

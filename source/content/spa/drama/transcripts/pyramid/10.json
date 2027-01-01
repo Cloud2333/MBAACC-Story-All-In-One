@@ -1,0 +1,276 @@
+{
+  "id": "pyramid/10",
+  "locale": "spa",
+  "cues": [
+    {
+      "start_ms": 2110,
+      "end_ms": 5750,
+      "speaker": "sion",
+      "spa": "(Así acabó el inexplicable descontrol de Osiris Mk. II.)"
+    },
+    {
+      "start_ms": 6650,
+      "end_ms": 9295,
+      "speaker": "sion",
+      "spa": "(Con su programa corregido, Osiris Mk. II,)"
+    },
+    {
+      "start_ms": 9375,
+      "end_ms": 11080,
+      "speaker": "sion",
+      "spa": "(igual que al construirla,)"
+    },
+    {
+      "start_ms": 11160,
+      "end_ms": 14735,
+      "speaker": "sion",
+      "spa": "(hizo desaparecer la enorme pirámide en una noche sin dejar rastro)"
+    },
+    {
+      "start_ms": 14815,
+      "end_ms": 16815,
+      "speaker": "sion",
+      "spa": "(y dejó la ciudad tal como estaba.)"
+    },
+    {
+      "start_ms": 17720,
+      "end_ms": 22295,
+      "speaker": "ries",
+      "spa": "Ay, qué magnífica era aquella sala de conciertos."
+    },
+    {
+      "start_ms": 22710,
+      "end_ms": 23980,
+      "speaker": "ries",
+      "spa": "No, espera."
+    },
+    {
+      "start_ms": 24060,
+      "end_ms": 26230,
+      "speaker": "ries",
+      "spa": "En la Mansión de los Tohno sobra terreno."
+    },
+    {
+      "start_ms": 26230,
+      "end_ms": 29430,
+      "speaker": "ries",
+      "spa": "Podría pedirle a Akiha que me preste una parte que no use."
+    },
+    {
+      "start_ms": 29540,
+      "end_ms": 32535,
+      "speaker": "ries",
+      "spa": "Osiris, ¿podrías construir otra igual allí?"
+    },
+    {
+      "start_ms": 32795,
+      "end_ms": 35945,
+      "speaker": "osiris",
+      "spa": "Es posible. Pero no trabajo gratis."
+    },
+    {
+      "start_ms": 36025,
+      "end_ms": 38095,
+      "speaker": "ries",
+      "spa": "¿Eh? ¿Me vas a cobrar?"
+    },
+    {
+      "start_ms": 38175,
+      "end_ms": 43935,
+      "speaker": "osiris",
+      "spa": "Soy un robot alquimista, no un robot mago que crea algo de la nada."
+    },
+    {
+      "start_ms": 44015,
+      "end_ms": 44570,
+      "speaker": "sion",
+      "spa": "Ries."
+    },
+    {
+      "start_ms": 44650,
+      "end_ms": 45100,
+      "speaker": "ries",
+      "spa": "¿Sí?"
+    },
+    {
+      "start_ms": 45180,
+      "end_ms": 48515,
+      "speaker": "sion",
+      "spa": "Si le pides eso a Akiha, me enojaré de verdad."
+    },
+    {
+      "start_ms": 48595,
+      "end_ms": 54105,
+      "speaker": "ries",
+      "spa": "¡N-no, qué dices! Era una broma, solo una broma."
+    },
+    {
+      "start_ms": 55835,
+      "end_ms": 60300,
+      "speaker": "osiris",
+      "spa": "Satsuki, ¿segura de que no quieres que reconstruya tu habitación?"
+    },
+    {
+      "start_ms": 60475,
+      "end_ms": 67390,
+      "speaker": "satsuki",
+      "spa": "Mmm... Guardo tantos recuerdos de ese cuarto... En el fondo, quería volver a vivir allí."
+    },
+    {
+      "start_ms": 67470,
+      "end_ms": 68485,
+      "speaker": "satsuki",
+      "spa": "Pero..."
+    },
+    {
+      "start_ms": 68565,
+      "end_ms": 69800,
+      "speaker": "osiris",
+      "spa": "¿Pero?"
+    },
+    {
+      "start_ms": 69880,
+      "end_ms": 76445,
+      "speaker": "satsuki",
+      "spa": "¡Se me ocurrió que aquí, juntas, podemos crear muchos más recuerdos y aún más bonitos!"
+    },
+    {
+      "start_ms": 76945,
+      "end_ms": 79960,
+      "speaker": "osiris",
+      "spa": "Satsuki, eso no se puede calcular."
+    },
+    {
+      "start_ms": 80250,
+      "end_ms": 82215,
+      "speaker": "ries",
+      "spa": "No pasa nada, no hace falta."
+    },
+    {
+      "start_ms": 82295,
+      "end_ms": 85080,
+      "speaker": "satsuki",
+      "spa": "¡Vamos, prueba a calcularlo!"
+    },
+    {
+      "start_ms": 85460,
+      "end_ms": 87485,
+      "speaker": "osiris",
+      "spa": "Cálculo hecho. La respuesta es 42."
+    },
+    {
+      "start_ms": 87565,
+      "end_ms": 90190,
+      "speaker": "satsuki",
+      "spa": "¡Otra vez sales con el 42!"
+    },
+    {
+      "start_ms": 90270,
+      "end_ms": 93370,
+      "speaker": "osiris",
+      "spa": "Sin segundas intenciones. Es el chiste de rigor."
+    },
+    {
+      "start_ms": 94455,
+      "end_ms": 97655,
+      "speaker": "ries",
+      "spa": "Creo que aún está un poco averiada, ¿no?"
+    },
+    {
+      "start_ms": 104360,
+      "end_ms": 107270,
+      "speaker": "sion",
+      "spa": "(Hay algo que les he ocultado a las demás.)"
+    },
+    {
+      "start_ms": 107650,
+      "end_ms": 110175,
+      "speaker": "sion",
+      "spa": "(Si el callejón nos quedaba pequeño,)"
+    },
+    {
+      "start_ms": 110255,
+      "end_ms": 113475,
+      "speaker": "sion",
+      "spa": "(podía darnos un lugar más amplio y tranquilo.)"
+    },
+    {
+      "start_ms": 113555,
+      "end_ms": 116120,
+      "speaker": "sion",
+      "spa": "(Eso me propuso Akiha más tarde.)"
+    },
+    {
+      "start_ms": 116895,
+      "end_ms": 120345,
+      "speaker": "sion",
+      "spa": "(La oferta era tentadora, pero mi respuesta es obvia.)"
+    },
+    {
+      "start_ms": 120835,
+      "end_ms": 125430,
+      "speaker": "sion",
+      "spa": "(Porque las palabras de Satsuki acaban de mostrarnos un futuro mejor.)"
+    },
+    {
+      "start_ms": 125970,
+      "end_ms": 127400,
+      "speaker": "sion",
+      "spa": "(Y además...)"
+    },
+    {
+      "start_ms": 127480,
+      "end_ms": 130105,
+      "speaker": "sion",
+      "spa": "(si le hablara ahora a Ries de esa oferta,)"
+    },
+    {
+      "start_ms": 130515,
+      "end_ms": 133785,
+      "speaker": "sion",
+      "spa": "(sería capaz de pedir su propio teatro de ópera.)"
+    },
+    {
+      "start_ms": 134405,
+      "end_ms": 137050,
+      "speaker": "sion",
+      "spa": "(No se mima a una caballera holgazana.)"
+    },
+    {
+      "start_ms": 137490,
+      "end_ms": 139920,
+      "speaker": "sion",
+      "spa": "(También se quiere con mano firme.)"
+    },
+    {
+      "start_ms": 140865,
+      "end_ms": 144150,
+      "speaker": "sion",
+      "spa": "(En fin, el incidente se resolvió por el momento.)"
+    },
+    {
+      "start_ms": 144625,
+      "end_ms": 145905,
+      "speaker": "sion",
+      "spa": "(Reliquia del pasado.)"
+    },
+    {
+      "start_ms": 145985,
+      "end_ms": 149930,
+      "speaker": "sion",
+      "spa": "(Satsuki dijo que no debemos aferrarnos a una tumba suntuosa.)"
+    },
+    {
+      "start_ms": 150490,
+      "end_ms": 152975,
+      "speaker": "sion",
+      "spa": "(Sin olvidar esas palabras de mi amiga,)"
+    },
+    {
+      "start_ms": 153235,
+      "end_ms": 157750,
+      "speaker": "sion",
+      "spa": "(yo también disfrutaré de todas las esperanzas que me aguardan.)"
+    }
+  ]
+}

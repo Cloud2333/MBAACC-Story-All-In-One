@@ -1,0 +1,916 @@
+{
+  "11": {
+    "id": "ch04_0011",
+    "append_r": false,
+    "text": "Mmm, vamos muy bien. Al principio tenía miedo, ¡pero esto ya parece un paseo!",
+    "cuts": []
+  },
+  "14": {
+    "id": "ch04_0018",
+    "append_r": false,
+    "text": "Sí, si nos sobrara tiempo, pararía a tomar el té. Por cierto, ¿es de día o de noche?",
+    "cuts": []
+  },
+  "16": {
+    "id": "ch04_0022",
+    "append_r": false,
+    "text": "Dado que hemos podido salir a la calle, lo lógico sería que fuera de noche...",
+    "cuts": [
+      [
+        18,
+        40
+      ]
+    ]
+  },
+  "20": {
+    "id": "ch04_0028",
+    "append_r": false,
+    "text": "Sí, pero hay mucha luz, ¿no?",
+    "cuts": []
+  },
+  "22": {
+    "id": "ch04_0030",
+    "append_r": false,
+    "text": "Son alrededor de las ocho de la mañana.",
+    "cuts": []
+  },
+  "24": {
+    "id": "ch04_0032",
+    "append_r": false,
+    "text": "¿Ah, sí? ¿Cómo lo sabe?",
+    "cuts": []
+  },
+  "27": {
+    "id": "ch04_0035",
+    "append_r": false,
+    "text": "Por mi reloj estomacal. Esa hambre de primera hora de la mañana, esas ganas irresistibles de comer tostadas con mantequilla... No hay duda.",
+    "cuts": []
+  },
+  "29": {
+    "id": "ch04_0041",
+    "append_r": false,
+    "text": "Qué precisión...",
+    "cuts": []
+  },
+  "37": {
+    "id": "ch04_0049",
+    "append_r": false,
+    "text": "Mmm, parece que el siguiente es este... A ver... ¿El Ca... dalso?",
+    "cuts": []
+  },
+  "39": {
+    "id": "ch04_0053",
+    "append_r": false,
+    "text": "El Cadalso... Ese aire de campo de batalla, tan familiar y tan odioso. Y eso que fue hace bien poco.",
+    "cuts": [
+      [
+        41,
+        71
+      ]
+    ]
+  },
+  "43": {
+    "id": "ch04_0061",
+    "append_r": false,
+    "text": "\nEl estrés me abre el apetito.",
+    "cuts": []
+  },
+  "46": {
+    "id": "ch04_0064",
+    "append_r": false,
+    "text": "Ay, qué miedo da este sitio... Oigan, ¿y si mejor nos vamos a casa?",
+    "cuts": [
+      [
+        48,
+        32
+      ]
+    ]
+  },
+  "49": {
+    "id": "ch04_0069",
+    "append_r": false,
+    "text": "¿Otra vez con esas, Yumizuka? Si aspira al oro, tendrá que saber adaptarse al ambiente y convertirse en un demonio si hace falta.",
+    "cuts": []
+  },
+  "52": {
+    "id": "ch04_0076",
+    "append_r": false,
+    "text": "¡¿U-Un demonio...?! B-Bueno, soy medio vampira —un demonio chupasangre—, pero eso ya es un poco...",
+    "cuts": []
+  },
+  "56": {
+    "id": "ch04_0084",
+    "append_r": false,
+    "text": "Mmm. Algo se mueve en la bolsa de Ayaka.",
+    "cuts": []
+  },
+  "59": {
+    "id": "ch04_0089",
+    "append_r": false,
+    "text": "¡No abra eso, Rey de los Caballeros!",
+    "cuts": []
+  },
+  "61": {
+    "id": "ch04_0091",
+    "append_r": false,
+    "text": "¿Eh?",
+    "cuts": []
+  },
+  "63": {
+    "id": "ch04_0093",
+    "append_r": false,
+    "text": "Si la abre ahora, seguro que saldrá algo... tan espantoso y tan triste que ni siquiera podemos imaginarlo.",
+    "cuts": []
+  },
+  "66": {
+    "id": "ch04_0098",
+    "append_r": false,
+    "text": "...Mmm. Como tampoco parece comida, será mejor dejarlo en paz.",
+    "cuts": [
+      [
+        68,
+        8
+      ]
+    ]
+  },
+  "71": {
+    "id": "ch04_0107",
+    "append_r": false,
+    "text": "Oigan, las escandalosas de ahí. ¿Hasta cuándo va a durar la farsa? Si van a venir, dense prisa.",
+    "cuts": []
+  },
+  "74": {
+    "id": "ch04_0114",
+    "append_r": false,
+    "text": "¡Ay! ¿Nos llama ella en persona? ¡P-Perdón, ya vamos!",
+    "cuts": []
+  },
+  "83": {
+    "id": "ch04_0125",
+    "append_r": false,
+    "text": "Cuánto tiempo libre tienen todas. ¿Hoy es el día de eso o qué?",
+    "cuts": []
+  },
+  "86": {
+    "id": "ch04_0130",
+    "append_r": false,
+    "text": "¡U-Un momento! ¡Una auténtica heroína de la gran pantalla! ¡Esto va en serio, chicas! ¡Va MUY en serio!",
+    "cuts": []
+  },
+  "88": {
+    "id": "ch04_0136",
+    "append_r": false,
+    "text": "Pero, Ryougi Shiki... No esperaba encontrarla tan pronto.",
+    "cuts": []
+  },
+  "90": {
+    "id": "ch04_0146",
+    "append_r": false,
+    "text": "No digas eso, que a mí también me deprime. Touko no paraba de insistir en que viniera a un acto público y de paso promocionara la película.",
+    "cuts": [
+      [
+        92,
+        14
+      ]
+    ]
+  },
+  "93": {
+    "id": "ch04_0154",
+    "append_r": false,
+    "text": "Vamos, en guardia. Tengo planes después de esto. Rápido.",
+    "cuts": []
+  },
+  "95": {
+    "id": "ch04_0158",
+    "append_r": false,
+    "text": "¿Una película? ¿La versión de acción real de Kara no...?",
+    "cuts": []
+  },
+  "97": {
+    "id": "ch04_0160",
+    "append_r": false,
+    "text": "No hay versión de acción real.",
+    "cuts": []
+  },
+  "99": {
+    "id": "ch04_0162",
+    "append_r": false,
+    "text": "Eh... Si vino a hacer promoción, ¿dónde está el público?",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch04_0166",
+    "append_r": false,
+    "text": "Había, ya no. Hace un rato apareció una manada de criaturas felinas muy alborotadas y las eché.",
+    "cuts": []
+  },
+  "103": {
+    "id": "ch04_0172",
+    "append_r": false,
+    "text": "¡¿Toda una manada de felinos alborotados?!",
+    "cuts": []
+  },
+  "105": {
+    "id": "ch04_0174",
+    "append_r": false,
+    "text": "Serán espectros. Pobres bichos. Rondar a las heroínas populares y revolcarse a sus pies es su pasatiempo, su instinto y su destino.",
+    "cuts": []
+  },
+  "107": {
+    "id": "ch04_0180",
+    "append_r": false,
+    "text": "¡Oh, qué lástima haberlos echado!",
+    "cuts": []
+  },
+  "109": {
+    "id": "ch04_0182",
+    "append_r": false,
+    "text": "Pero ¿cómo hizo para echarlos?",
+    "cuts": []
+  },
+  "111": {
+    "id": "ch04_0184",
+    "append_r": false,
+    "text": "¿Crees que voy a mostrarle mis cartas a alguien a quien voy a matar?",
+    "cuts": []
+  },
+  "113": {
+    "id": "ch04_0186",
+    "append_r": false,
+    "text": "Vaya, qué pena. Esperaba que se le escapara algo por la boca.",
+    "cuts": []
+  },
+  "115": {
+    "id": "ch04_0190",
+    "append_r": false,
+    "text": "Si se me escapa algo por la boca, será por la {boca de la vaina|boca de carpa}. Usen las armas que quieran. Pueden venir todas a la vez.",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch04_0200",
+    "append_r": false,
+    "text": "¿Y usted?",
+    "cuts": []
+  },
+  "119": {
+    "id": "ch04_0202",
+    "append_r": false,
+    "text": "Yo usaré esta katana. Es nueva y tenía ganas de hacer pedazos a cualquie... Ejem. En fin, vengan todas juntas.",
+    "cuts": []
+  },
+  "121": {
+    "id": "ch04_0208",
+    "append_r": false,
+    "text": "Van a aprender en carne propia lo insensato que es desafiar a alguien de una categoría superior.",
+    "cuts": []
+  },
+  "123": {
+    "id": "ch04_0214",
+    "append_r": false,
+    "text": "¡Ay, se me echa encima su sed de sangre, y en 3D...! Aun así, tengo que luchar... ¡Ninguna heroína está por encima de otra!",
+    "cuts": []
+  },
+  "126": {
+    "id": "ch04_0221",
+    "append_r": false,
+    "text": "¡Bien dicho, Satsuki! Nos enfrentamos a una de las más fuertes... ¡Esta será la gran batalla de los primeros palacios!",
+    "cuts": []
+  },
+  "136": {
+    "id": "ch04_0235",
+    "append_r": false,
+    "text": "...¿Eh? ¿E-Estamos... vivas?",
+    "cuts": []
+  },
+  "138": {
+    "id": "ch04_0239",
+    "append_r": false,
+    "text": "Sí, estamos vivas. Aunque morimos.",
+    "cuts": []
+  },
+  "140": {
+    "id": "ch04_0243",
+    "append_r": false,
+    "text": "Ah, conque eso de ver pasar mi vida ante mis ojos en 3D iba en serio.",
+    "cuts": []
+  },
+  "142": {
+    "id": "ch04_0247",
+    "append_r": false,
+    "text": "El sabor de la derrota... es delicioso...",
+    "cuts": []
+  },
+  "145": {
+    "id": "ch04_0250",
+    "append_r": false,
+    "text": "¡Corten! Buen trabajo. ¿Ya saben lo que es el miedo? Eso se llama golpear con el lomo de la espada.",
+    "cuts": []
+  },
+  "148": {
+    "id": "ch04_0257",
+    "append_r": false,
+    "text": "¡Eso no fue el lomo! ¡Me dolió! ¡Nos hizo pedazos! ¡No fue una ilusión!",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch04_0264",
+    "append_r": false,
+    "text": "Claro. Solo me desahogo si corto de verdad.",
+    "cuts": []
+  },
+  "153": {
+    "id": "ch04_0268",
+    "append_r": false,
+    "text": "Pero si una estrella dice que usó el lomo, usó el lomo. Aunque fuera con la Zantetsuken o con los Ojos Místicos de Percepción de la Muerte.",
+    "cuts": []
+  },
+  "155": {
+    "id": "ch04_0272",
+    "append_r": false,
+    "text": "«Este escándalo nunca ocurrió». Cualquier idol sabe eso, ¿no?",
+    "cuts": []
+  },
+  "158": {
+    "id": "ch04_0277",
+    "append_r": false,
+    "text": "Ja, ja... ¿Se suponía que tenía que reírme?",
+    "cuts": []
+  },
+  "160": {
+    "id": "ch04_0281",
+    "append_r": false,
+    "text": "Pues claro. Para dedicarse a la comedia, tienen muy poco instinto.",
+    "cuts": []
+  },
+  "162": {
+    "id": "ch04_0285",
+    "append_r": false,
+    "text": "¿Ahora saca ese tema? ¡Pero si ella ni siquiera participó en Carnival Phantasm!",
+    "cuts": []
+  },
+  "166": {
+    "id": "ch04_0291",
+    "append_r": false,
+    "text": "Y aun así lo vio todo... ¡Qué miedo dan los Ojos Místicos de Percepción de la Muerte!",
+    "cuts": []
+  },
+  "170": {
+    "id": "ch04_0297",
+    "append_r": false,
+    "text": "Le dan igual los universos, las cronologías y los intereses de los de arriba... No hay Heroína de oro más temible como enemiga...",
+    "cuts": []
+  },
+  "173": {
+    "id": "ch04_0304",
+    "append_r": false,
+    "text": "Pues, por desgracia, ya es nuestra enemiga...",
+    "cuts": []
+  },
+  "176": {
+    "id": "ch04_0307",
+    "append_r": false,
+    "text": "Aunque tienen talento. Da gusto cortarlas.",
+    "cuts": []
+  },
+  "179": {
+    "id": "ch04_0312",
+    "append_r": false,
+    "text": "Vaya, qué alegría...",
+    "cuts": []
+  },
+  "182": {
+    "id": "ch04_0315",
+    "append_r": false,
+    "text": "¿De verdad? ¡Bien, Satsuki! ¡Ahora también nos darán trabajo de extras en dramas de época! ¡De las que mueren a sablazos!",
+    "cuts": []
+  },
+  "184": {
+    "id": "ch04_0321",
+    "append_r": false,
+    "text": "Bien, terminamos.",
+    "cuts": []
+  },
+  "186": {
+    "id": "ch04_0323",
+    "append_r": false,
+    "text": "¿Eh...? Pero si no tuvimos ni la más mínima oportunidad... ¿Ya se va?",
+    "cuts": []
+  },
+  "188": {
+    "id": "ch04_0329",
+    "append_r": false,
+    "text": "Te dije que tenía planes. Además, si se trata de competir como heroína, por nuestra parte le toca a Kokutou.",
+    "cuts": []
+  },
+  "190": {
+    "id": "ch04_0335",
+    "append_r": false,
+    "text": "¡Tiene razón! ¡Gracias por su trabajo! ¡Chicas, a despedirla!",
+    "cuts": []
+  },
+  "193": {
+    "id": "ch04_0340",
+    "append_r": false,
+    "text": "Todas: «¡Gracias por su trabajo!»",
+    "cuts": []
+  },
+  "204": {
+    "id": "ch04_0351",
+    "append_r": false,
+    "text": "Sí que se fue...",
+    "cuts": []
+  },
+  "206": {
+    "id": "ch04_0353",
+    "append_r": false,
+    "text": "¿Y cómo se decide quién ganó?",
+    "cuts": []
+  },
+  "208": {
+    "id": "ch04_0355",
+    "append_r": false,
+    "text": "¡Seguimos en pie y eso significa que la VICTORIA TOTAL Y ABSOLUTA es nuestra!",
+    "cuts": [
+      [
+        211,
+        49
+      ],
+      [
+        213,
+        55
+      ],
+      [
+        215,
+        57
+      ],
+      [
+        217,
+        66
+      ],
+      [
+        219,
+        77
+      ]
+    ]
+  },
+  "221": {
+    "id": "ch04_0373",
+    "append_r": false,
+    "text": "¿A-Ah, sí?",
+    "cuts": []
+  },
+  "223": {
+    "id": "ch04_0375",
+    "append_r": false,
+    "text": "Escuche bien, Yumizuka. Hoy quiero que se lleve a casa una lección muy importante.",
+    "cuts": []
+  },
+  "225": {
+    "id": "ch04_0381",
+    "append_r": false,
+    "text": "¡S-Sí!",
+    "cuts": []
+  },
+  "227": {
+    "id": "ch04_0383",
+    "append_r": false,
+    "text": "¡Ni la victoria ni el dinero tienen color!",
+    "cuts": []
+  },
+  "229": {
+    "id": "ch04_0385",
+    "append_r": false,
+    "text": "Bueno, nosotras somos heroínas de diez yenes. Color bronce.",
+    "cuts": []
+  },
+  "232": {
+    "id": "ch04_0388",
+    "append_r": false,
+    "text": "Prometamos no volver a mencionar eso.",
+    "cuts": []
+  },
+  "257": {
+    "id": "ch04_0413",
+    "append_r": false,
+    "text": "Ryougi: «No voy a contenerme.\nSi vienen, vengan dispuestas a morir».",
+    "cuts": []
+  },
+  "274": {
+    "id": "ch04_0432",
+    "append_r": false,
+    "text": "Ryougi ve las Líneas de la Muerte.",
+    "cuts": []
+  },
+  "278": {
+    "id": "ch04_0436",
+    "append_r": false,
+    "text": "Satsuki: «¡Para empezar, lo de siempre!»",
+    "cuts": []
+  },
+  "280": {
+    "id": "ch04_0438",
+    "append_r": false,
+    "text": "¡Puño Meteoro del Callejón de Satsuki!",
+    "cuts": []
+  },
+  "282": {
+    "id": "ch04_0440",
+    "append_r": false,
+    "text": "Pero Ryougi es más rápida.",
+    "cuts": []
+  },
+  "286": {
+    "id": "ch04_0444",
+    "append_r": false,
+    "text": "Satsuki: «¡Salió volando!»",
+    "cuts": []
+  },
+  "288": {
+    "id": "ch04_0446",
+    "append_r": false,
+    "text": "La cabeza de Satsuki sale volando.",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch04_0458",
+    "append_r": false,
+    "text": "Ryougi ve las Líneas de la Muerte.",
+    "cuts": []
+  },
+  "304": {
+    "id": "ch04_0462",
+    "append_r": false,
+    "text": "Sion: «¡Un tiro en el entrecejo y caerá!»",
+    "cuts": []
+  },
+  "306": {
+    "id": "ch04_0464",
+    "append_r": false,
+    "text": "¡Sigma Riser de Sion!",
+    "cuts": []
+  },
+  "308": {
+    "id": "ch04_0466",
+    "append_r": false,
+    "text": "Pero Ryougi es más rápida.",
+    "cuts": []
+  },
+  "312": {
+    "id": "ch04_0470",
+    "append_r": false,
+    "text": "Sion: «¡¿Trampas?!»",
+    "cuts": []
+  },
+  "314": {
+    "id": "ch04_0472",
+    "append_r": false,
+    "text": "La cabeza de Sion sale volando.",
+    "cuts": []
+  },
+  "326": {
+    "id": "ch04_0484",
+    "append_r": false,
+    "text": "Ryougi ve las Líneas de la Muerte.",
+    "cuts": []
+  },
+  "329": {
+    "id": "ch04_0487",
+    "append_r": false,
+    "text": "Ries: «¿Y-Y qué tal esto?»",
+    "cuts": []
+  },
+  "332": {
+    "id": "ch04_0490",
+    "append_r": false,
+    "text": "Ryougi: «La defensa física no sirve de nada».",
+    "cuts": []
+  },
+  "336": {
+    "id": "ch04_0494",
+    "append_r": false,
+    "text": "Ries: «¡Muchas gracias por las orejitas de conejo!»",
+    "cuts": []
+  },
+  "338": {
+    "id": "ch04_0496",
+    "append_r": false,
+    "text": "La cabeza de Ries sale volando\ncon Melodía Protectora y todo.",
+    "cuts": []
+  },
+  "350": {
+    "id": "ch04_0508",
+    "append_r": false,
+    "text": "Ryougi ve las Líneas de la Muerte.",
+    "cuts": []
+  },
+  "354": {
+    "id": "ch04_0512",
+    "append_r": false,
+    "text": "Ciel: «¡Hasta Ryougi caerá si le doy!»",
+    "cuts": []
+  },
+  "356": {
+    "id": "ch04_0514",
+    "append_r": false,
+    "text": "¡Ráfaga de Llaves Negras de Ciel!",
+    "cuts": []
+  },
+  "358": {
+    "id": "ch04_0516",
+    "append_r": false,
+    "text": "Pero Ryougi es más rápida.",
+    "cuts": []
+  },
+  "362": {
+    "id": "ch04_0520",
+    "append_r": false,
+    "text": "Ciel: «¡¿Fatality?!»",
+    "cuts": []
+  },
+  "364": {
+    "id": "ch04_0522",
+    "append_r": false,
+    "text": "La cabeza de Ciel sale volando.",
+    "cuts": []
+  },
+  "373": {
+    "id": "ch04_0531",
+    "append_r": false,
+    "text": "Pero Ciel revive gracias a la regeneración automática.",
+    "cuts": []
+  },
+  "375": {
+    "id": "ch04_0533",
+    "append_r": false,
+    "text": "Ryougi: «Así es Ciel. Ni un rasguño». (Sonríe con malicia).",
+    "cuts": []
+  },
+  "377": {
+    "id": "ch04_0535",
+    "append_r": false,
+    "text": "Ciel se queda estupefacta.",
+    "cuts": []
+  },
+  "380": {
+    "id": "ch04_0538",
+    "append_r": false,
+    "text": "Ciel: «... (Mmm. No tenemos nada que hacer\nsin una heroína que resista la muerte instantánea...\nAlguien como Arcueid)».",
+    "cuts": []
+  },
+  "388": {
+    "id": "ch04_0550",
+    "append_r": false,
+    "text": "Ryougi ve las Líneas de la Muerte.",
+    "cuts": []
+  },
+  "390": {
+    "id": "ch04_0552",
+    "append_r": false,
+    "text": "X: «Preferiría evitar esta pelea...»",
+    "cuts": []
+  },
+  "395": {
+    "id": "ch04_0557",
+    "append_r": false,
+    "text": "¡Pero Heroína X sale ilesa!\n¡Estaba atrincherada en Á-va-lon!",
+    "cuts": []
+  },
+  "1055": {
+    "id": "ch04_1219",
+    "append_r": false,
+    "text": "¡Puño Meteoro del Callejón de Satsuki!",
+    "cuts": []
+  },
+  "1132": {
+    "id": "ch04_1296",
+    "append_r": false,
+    "text": "¡Puño Meteoro del Callejón de Satsuki!",
+    "cuts": []
+  },
+  "1216": {
+    "id": "ch04_1380",
+    "append_r": false,
+    "text": "¡Lanzamiento de Cadáveres de Satsuki!",
+    "cuts": []
+  },
+  "1238": {
+    "id": "ch04_1402",
+    "append_r": false,
+    "text": "¡Lanzamiento de Cadáveres de Satsuki!",
+    "cuts": []
+  },
+  "1269": {
+    "id": "ch04_1433",
+    "append_r": false,
+    "text": "¡Succión de Sangre de Satsuki!",
+    "cuts": []
+  },
+  "1328": {
+    "id": "ch04_1492",
+    "append_r": false,
+    "text": "¡Etherlite de Sion!",
+    "cuts": []
+  },
+  "1342": {
+    "id": "ch04_1506",
+    "append_r": false,
+    "text": "¡Golpe alto de Sion!",
+    "cuts": []
+  },
+  "1360": {
+    "id": "ch04_1524",
+    "append_r": false,
+    "text": "¡Sigma Riser de Sion!",
+    "cuts": []
+  },
+  "1381": {
+    "id": "ch04_1545",
+    "append_r": false,
+    "text": "¡Barrel Replica de Sion!",
+    "cuts": []
+  },
+  "1419": {
+    "id": "ch04_1583",
+    "append_r": false,
+    "text": "Hermes acumula energía.",
+    "cuts": []
+  },
+  "1443": {
+    "id": "ch04_1607",
+    "append_r": false,
+    "text": "¡El Polvo de Osiris usa Tri-Hermes Black Land!",
+    "cuts": []
+  },
+  "1544": {
+    "id": "ch04_1708",
+    "append_r": false,
+    "text": "¡Puño de Hierro de Ries!",
+    "cuts": []
+  },
+  "1562": {
+    "id": "ch04_1726",
+    "append_r": false,
+    "text": "¡Melodía Sanadora de Ries!",
+    "cuts": []
+  },
+  "1576": {
+    "id": "ch04_1740",
+    "append_r": false,
+    "text": "¡Melodía Protectora de Ries!",
+    "cuts": []
+  },
+  "1611": {
+    "id": "ch04_1775",
+    "append_r": false,
+    "text": "¡Llave Negra de Ciel!",
+    "cuts": []
+  },
+  "1626": {
+    "id": "ch04_1790",
+    "append_r": false,
+    "text": "¡Ráfaga de Llaves Negras de Ciel!",
+    "cuts": []
+  },
+  "1660": {
+    "id": "ch04_1824",
+    "append_r": false,
+    "text": "¡Séptima Escritura de Ciel!",
+    "cuts": []
+  },
+  "1706": {
+    "id": "ch04_1870",
+    "append_r": false,
+    "text": "¡Tajo Descendente de Heroína X!",
+    "cuts": []
+  },
+  "1720": {
+    "id": "ch04_1884",
+    "append_r": false,
+    "text": "¡Excalibur de Heroína X!",
+    "cuts": []
+  },
+  "1753": {
+    "id": "ch04_1917",
+    "append_r": true,
+    "text": "¡Excalibur de Heroína X!",
+    "cuts": [
+      [
+        1772,
+        26
+      ]
+    ]
+  },
+  "1774": {
+    "id": "ch04_1939",
+    "append_r": true,
+    "text": "¡Protocalibur de Ayaka!",
+    "cuts": [
+      [
+        1782,
+        24
+      ]
+    ]
+  },
+  "1829": {
+    "id": "ch04_1995",
+    "append_r": false,
+    "text": "¡Brujería de Ayaka!",
+    "cuts": []
+  },
+  "1865": {
+    "id": "ch04_2031",
+    "append_r": false,
+    "text": "¡Protocalibur de Ayaka!",
+    "cuts": []
+  },
+  "1909": {
+    "id": "ch04_2075",
+    "append_r": false,
+    "text": "¡Saber roja usa «Escuchen mi canto»!",
+    "cuts": []
+  },
+  "1931": {
+    "id": "ch04_2097",
+    "append_r": false,
+    "text": "¡Resurrección de Saber roja!",
+    "cuts": []
+  },
+  "1962": {
+    "id": "ch04_2128",
+    "append_r": false,
+    "text": "¡Sin Compás, Un Compás de Ryougi!",
+    "cuts": []
+  },
+  "2014": {
+    "id": "ch04_2180",
+    "append_r": false,
+    "text": "¡Golpe Mágico de Aoko!",
+    "cuts": []
+  },
+  "2030": {
+    "id": "ch04_2196",
+    "append_r": false,
+    "text": "¡Desvío de Aoko!",
+    "cuts": []
+  },
+  "2043": {
+    "id": "ch04_2209",
+    "append_r": false,
+    "text": "¡Disparo Deslizante de Aoko!",
+    "cuts": []
+  },
+  "2108": {
+    "id": "ch04_2274",
+    "append_r": false,
+    "text": "¡Disparo Deslizante de Aoko!",
+    "cuts": []
+  },
+  "2110": {
+    "id": "ch04_2276",
+    "append_r": false,
+    "text": "¡Ries despliega a Gamaliel al máximo!",
+    "cuts": []
+  },
+  "2203": {
+    "id": "ch04_2369",
+    "append_r": false,
+    "text": "¡Megamanotazo de Mega-Sakura!",
+    "cuts": []
+  },
+  "2219": {
+    "id": "ch04_2385",
+    "append_r": false,
+    "text": "¡Megabofetada de Mega-Sakura!",
+    "cuts": []
+  },
+  "2235": {
+    "id": "ch04_2401",
+    "append_r": false,
+    "text": "¡Doble Megabofetada de Mega-Sakura!",
+    "cuts": []
+  },
+  "2260": {
+    "id": "ch04_2426",
+    "append_r": false,
+    "text": "¡Megapinza de Mega-Sakura!",
+    "cuts": []
+  },
+  "2314": {
+    "id": "ch04_2480",
+    "append_r": false,
+    "text": "¡Sacchin la diosa irradia pesimismo!",
+    "cuts": []
+  },
+  "2345": {
+    "id": "ch04_2511",
+    "append_r": false,
+    "text": "¡Sacchin la diosa te pone por los suelos!",
+    "cuts": []
+  },
+  "2376": {
+    "id": "ch04_2542",
+    "append_r": false,
+    "text": "¡Sacchin la diosa te bloquea!",
+    "cuts": []
+  }
+}

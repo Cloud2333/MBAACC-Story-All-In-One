@@ -1,4 +1,4 @@
-"""Build isolated Korean and Russian MBAACC command and legacy artwork.
+"""Build isolated localized MBAACC command and legacy artwork.
 
 Run with python -B tools/builders/i18n_art/art_apm_vs_eboss_legacy.py
 --moves-dir accepts a content root, a single locale or its base directory.
@@ -10,13 +10,13 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from functools import lru_cache
-from hashlib import sha256
 import json
 import math
 import os
 from pathlib import Path
 import re
 import sys
+from types import SimpleNamespace
 import unicodedata
 
 sys.dont_write_bytecode = True
@@ -31,7 +31,7 @@ from fontTools.ttLib import TTFont
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from asset_io import default_game_dir, require, unique_pairs
+from asset_io import default_game_dir, require, sha256_bytes as digest, sha256_file, unique_pairs
 from build_jpn_extra_art import STAGES_JP, MBAC_MAP_CN_JP
 import command_textures as ct
 import ex_cutscene_texture as ex
@@ -42,94 +42,115 @@ from preview_text import ALIASES
 from textures import encoded, opening
 import ui_textures as ui
 
-HOST = {"kor": "jpn", "rus": "eng"}
+HOST = {"kor": "jpn", "rus": "eng", "fra": "eng", "spa": "eng"}
 FONTS = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
-BOLD = {"kor": "malgunbd", "rus": "arialbd"}
-PREVIEW = {"kor": "malgunbd", "rus": "calibrib"}
+BOLD = {"kor": "malgunbd", "rus": "arialbd", "fra": "arialbd", "spa": "arialbd"}
+PREVIEW = {"kor": "malgunbd", "rus": "calibrib", "fra": "calibrib", "spa": "calibrib"}
 VS = "grp/vsdemo_aa/vs_command/"
 CSS = "grp/c_sel_aa/"
 MAP = "grp/nextstage_aa/c_name/"
 STORY = "story/st_name/"
 CNAME = "grp/command/com_cname/"
+
+# --- Static localization tables ---
+
 STAGES = {
-    11: ("전파 이상 공간", "Зона радиопомех"),
-    14: ("전파 이상 공간 이면 (G 아키하)", "Изнанка зоны помех (G-Акиха)"),
-    15: ("토오노 저택 로비의 폐허", "Руины холла особняка Тоно"),
-    33: ("G의 식탁 (MBAC)", "Стол G (MBAC)"),
-    55: ("살인고찰 / 외전", "Исследование убийства / Вне цикла"),
-    57: ("G의 식탁 (1)", "Стол G (1)"),
-    58: ("G의 식탁 (2)", "Стол G (2)"),
-    68: ("토오노 저택 로비의 폐허 (코하쿠)", "Руины холла Тоно (Кохаку)"),
-    69: ("불야의 활기 (MBAC)", "Бессонная суета (MBAC)"),
-    70: ("토오노 저택 로비의 밤 (구판)", "Холл Тоно ночью (классика)"),
-    71: ("토오노 저택 로비의 이변 (구판)", "Аномалия в холле Тоно (классика)"),
-    72: ("토오노 저택 정문 (구판)", "Ворота особняка Тоно (классика)"),
-    73: ("토오노 가문의 지하 제국 (구판)", "Подземная империя Тоно (классика)"),
-    74: ("한여름의 눈 (MBAC)", "Снег в разгар лета (MBAC)"),
-    75: ("별밤의 교차로 (구판)", "Перекрёсток под звёздами (классика)"),
-    76: ("광왕의 숲 (MBAC)", "Лес безумного короля (MBAC)"),
-    77: ("고층 빌딩의 신전 (Re-ACT)", "Храм на небоскрёбе (Re-ACT)"),
-    78: ("신전 최상층의 붉은 달 (Re-ACT)", "Вершина храма — алая луна (Re-ACT)"),
-    79: ("식후의 한때 (Re-ACT)", "Отдых после обеда (Re-ACT)"),
-    80: ("한여름의 눈 (Re-ACT)", "Снег в разгар лета (Re-ACT)"),
-    81: ("마법사의 밤 (Re-ACT)", "Ночь ведьм (Re-ACT)"),
-    82: ("전파 이상 공간 (정지)", "Зона радиопомех (статика)"),
-    83: ("토오노 저택 로비의 폐허 (정지)", "Руины холла Тоно (статика)"),
-    84: ("G의 식탁 (정지)", "Стол G (статика)"),
+    11: {"kor": "전파 이상 공간", "rus": "Зона радиопомех", "fra": "Ondes brouillées", "spa": "Interferencias"},
+    14: {"kor": "전파 이상 공간 이면 (G 아키하)", "rus": "Изнанка зоны помех (G-Акиха)", "fra": "Signal perdu (G-Akiha)", "spa": "Sin señal (G-Akiha)"},
+    15: {"kor": "토오노 저택 로비의 폐허", "rus": "Руины холла особняка Тоно", "fra": "Hall des Tohno en ruines", "spa": "Salón Tohno en ruinas"},
+    33: {"kor": "G의 식탁 (MBAC)", "rus": "Стол G (MBAC)", "fra": "À la table de G (MBAC)", "spa": "La mesa de G (MBAC)"},
+    55: {"kor": "살인고찰 / 외전", "rus": "Исследование убийства / Вне цикла", "fra": "Étude du meurtre / Hors-série", "spa": "Estudio del asesinato / Extra"},
+    57: {"kor": "G의 식탁 (1)", "rus": "Стол G (1)", "fra": "À la table de G (1)", "spa": "La mesa de G (1)"},
+    58: {"kor": "G의 식탁 (2)", "rus": "Стол G (2)", "fra": "À la table de G (2)", "spa": "La mesa de G (2)"},
+    68: {"kor": "토오노 저택 로비의 폐허 (코하쿠)", "rus": "Руины холла Тоно (Кохаку)", "fra": "Hall des Tohno en ruines (Kohaku)", "spa": "Salón Tohno en ruinas (Kohaku)"},
+    69: {"kor": "불야의 활기 (MBAC)", "rus": "Бессонная суета (MBAC)", "fra": "Nuit blanche en ville (MBAC)", "spa": "Ciudad en vela (MBAC)"},
+    70: {"kor": "토오노 저택 로비의 밤 (구판)", "rus": "Холл Тоно ночью (классика)", "fra": "Hall des Tohno - Nuit (orig.)", "spa": "Salón Tohno - Noche (original)"},
+    71: {"kor": "토오노 저택 로비의 이변 (구판)", "rus": "Аномалия в холле Тоно (классика)", "fra": "Hall des Tohno - Anomalie (orig.)", "spa": "Salón Tohno - Anomalía (original)"},
+    72: {"kor": "토오노 저택 정문 (구판)", "rus": "Ворота особняка Тоно (классика)", "fra": "Portail des Tohno (orig.)", "spa": "Portón de los Tohno (original)"},
+    73: {"kor": "토오노 가문의 지하 제국 (구판)", "rus": "Подземная империя Тоно (классика)", "fra": "Royaume souterrain des Tohno (orig.)", "spa": "Reino subterráneo Tohno (original)"},
+    74: {"kor": "한여름의 눈 (MBAC)", "rus": "Снег в разгар лета (MBAC)", "fra": "Neige en plein été (MBAC)", "spa": "Nieve en pleno verano (MBAC)"},
+    75: {"kor": "별밤의 교차로 (구판)", "rus": "Перекрёсток под звёздами (классика)", "fra": "Carrefour sous les étoiles (orig.)", "spa": "Cruce bajo las estrellas (original)"},
+    76: {"kor": "광왕의 숲 (MBAC)", "rus": "Лес безумного короля (MBAC)", "fra": "Forêt du roi fou (MBAC)", "spa": "Bosque del rey loco (MBAC)"},
+    77: {"kor": "고층 빌딩의 신전 (Re-ACT)", "rus": "Храм на небоскрёбе (Re-ACT)", "fra": "Tour du Sanctuaire (Re-ACT)", "spa": "Torre del Santuario (Re-ACT)"},
+    78: {"kor": "신전 최상층의 붉은 달 (Re-ACT)", "rus": "Вершина храма — алая луна (Re-ACT)", "fra": "Sanctuaire - Lune Pourpre (Re-ACT)", "spa": "Santuario - Luna Carmesí (Re-ACT)"},
+    79: {"kor": "식후의 한때 (Re-ACT)", "rus": "Отдых после обеда (Re-ACT)", "fra": "Après le repas (Re-ACT)", "spa": "Sobremesa (Re-ACT)"},
+    80: {"kor": "한여름의 눈 (Re-ACT)", "rus": "Снег в разгар лета (Re-ACT)", "fra": "Neige en plein été (Re-ACT)", "spa": "Nieve en pleno verano (Re-ACT)"},
+    81: {"kor": "마법사의 밤 (Re-ACT)", "rus": "Ночь ведьм (Re-ACT)", "fra": "La nuit de la sorcière (Re-ACT)", "spa": "La noche de la bruja (Re-ACT)"},
+    82: {"kor": "전파 이상 공간 (정지)", "rus": "Зона радиопомех (статика)", "fra": "Ondes brouillées (fixe)", "spa": "Interferencias (estático)"},
+    83: {"kor": "토오노 저택 로비의 폐허 (정지)", "rus": "Руины холла Тоно (статика)", "fra": "Hall des Tohno en ruines (fixe)", "spa": "Salón Tohno en ruinas (estático)"},
+    84: {"kor": "G의 식탁 (정지)", "rus": "Стол G (статика)", "fra": "À la table de G (fixe)", "spa": "La mesa de G (estático)"},
 }
 # Native command numbers and the arrow/button source rectangles are owned by
 # prepare_eboss_assets. The four strings in each row follow its QUICK order.
 QUICK = {
-    16: (("근·원거리 빔", "당주 빔", "잡기", "불기둥"),
-         ("Ближний/дальний луч", "Луч главы рода", "Захват", "Столп пламени")),
-    27: (("로켓 펀치", "브레스", "드릴", "공중 옆뛰기"),
-         ("Ракетный кулак", "Дыхание", "Бур", "Прыжок вбок в воздухе")),
-    32: (("서머솔트", "헥사에틸 에테라이트", "트라이헤르메스 블랙랜드", "할퀴기 / 내려치기 / 모래"),
-         ("Сальто", "Гексаэтиловый эфирлайт", "Тригермес: Чёрная земля", "Когти / Удар / Песок")),
+    16: {
+        "kor": ("근·원거리 빔", "당주 빔", "잡기", "불기둥"),
+        "rus": ("Ближний/дальний луч", "Луч главы рода", "Захват", "Столп пламени"),
+        "fra": ("Rayon court / long", "Rayon de la chef", "Prise", "Colonne de feu"),
+        "spa": ("Rayo corto / largo", "Rayo de la jefa", "Agarre", "Columna de fuego"),
+    },
+    27: {
+        "kor": ("로켓 펀치", "브레스", "드릴", "공중 옆뛰기"),
+        "rus": ("Ракетный кулак", "Дыхание", "Бур", "Прыжок вбок в воздухе"),
+        "fra": ("Poing-fusée", "Souffle", "Foreuse", "Saut latéral aérien"),
+        "spa": ("Puño cohete", "Aliento", "Taladro", "Salto lateral aéreo"),
+    },
+    32: {
+        "kor": ("서머솔트", "헥사에틸 에테라이트", "트라이헤르메스 블랙랜드", "할퀴기 / 내려치기 / 모래"),
+        "rus": ("Сальто", "Гексаэтиловый эфирлайт", "Тригермес: Чёрная земля", "Когти / Удар / Песок"),
+        "fra": ("Salto", "Etherlite hexaéthyle", "Tri-Hermès : Terre noire", "Griffe / Frappe / Sable"),
+        "spa": ("Salto mortal", "Etherlite hexaetilo", "Tri-Hermes: Tierra negra", "Garra / Golpe / Arena"),
+    },
 }
 
-# The fallback has complete, reviewable pairs for seven real cards. It is
+# The fallback has complete, reviewable entries for seven real cards. It is
 # intentionally too small to accidentally stand in for a release move bank.
 SAMPLES = ((0, 0), (4, 1), (9, 0), (29, 2), (33, 0), (35, 0), (51, 1))
+SAMPLE_SET = frozenset(SAMPLES)
+_CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
+_JP_KEY_RE = re.compile(r"[ぁ-ヿ一-鿿]")
+_BALANCED_SPLIT_RE = re.compile(r"\s+|(?<=-)(?=\w)|(?<=\w)(?=\()")
 SAMPLE_MOVES = {
-    "威嚇射撃": ("위협 사격", "Предупредительный выстрел"),
-    "エーテライト・エア": ("에테라이트 에어", "Эфирлайт: воздух"),
-    "エーテライト・グランド": ("에테라이트 그라운드", "Эфирлайт: земля"),
-    "カッティング・シンク": ("커팅 싱크", "Режущий синхрон"),
-    "バレルレプリカ": ("배럴 레플리카", "Копия ствола"),
-    "姉妹の絆・予告編": ("자매의 유대 - 예고편", "Узы сестёр: анонс"),
-    "姉妹の絆・基本編": ("자매의 유대 - 기본편", "Узы сестёр: основы"),
-    "姉妹の絆・風雲編": ("자매의 유대 - 풍운편", "Узы сестёр: буря"),
-    "姉妹の絆・誕生編": ("자매의 유대 - 탄생편", "Узы сестёр: рождение"),
-    "暗黒翡翠拳": ("암흑 히스이권", "Тёмный кулак Хисуи"),
-    "開打靠靭琥珀脚": ("개타고인 코하쿠각", "Сокрушительный удар Кохаку"),
-    "バッドニュース（ライ）": ("배드 뉴스 (거짓)", "Дурные вести (ложь)"),
-    "バッドニュース（マリス）": ("배드 뉴스 (악의)", "Дурные вести (злоба)"),
-    "レプリカント・コーディネイター（イド）": ("레플리컨트 코디네이터 (이드)", "Координатор репликантов (Ид)"),
-    "クリーチャーチャンネル（エス）": ("크리처 채널 (에스)", "Канал существ (Эс)"),
-    "ナイトオン　ザ　ブラッドライアー（アンザニティ）": ("피의 거짓말쟁이의 밤 (광기)", "Ночь кровавого лжеца (безумие)"),
-    "鳥を潰撒く": ("새를 흩뿌린다", "Развеять птицу"),
-    "月に画く": ("달에 그리다", "Рисунок на луне"),
-    "獣を焦がす": ("짐승을 태우다", "Опалить зверя"),
-    "月を焦がす": ("달을 태우다", "Опалить луну"),
-    "獣を描く": ("짐승을 꺾다", "Сломить зверя"),
-    "赤主・檻髪": ("적주 - 함발", "Алая владычица: оковы волос"),
-    "双ね鐘楼": ("겹종루", "Двойная колокольня"),
-    "虎落笛": ("모가리부에", "Свист ветра"),
-    "無明の月": ("무명의 달", "Луна невежества"),
-    "隠しナイフ": ("숨긴 나이프", "Скрытый нож"),
-    "直死の魔眼　五景崩落": ("직사의 마안 - 오경붕락", "Глаза смерти: крах пяти миров"),
-    "抜刀・秘密の業物": ("발도 - 비장의 명검", "Иай: тайный клинок"),
-    "姉妹の絆・鋼鉄編": ("자매의 유대 - 강철편", "Узы сестёр: сталь"),
-    "電磁ネットワイヤー・ＴＹＰＥシー": ("전자 그물 와이어 TYPE C", "Электромагнитная сеть типа C"),
-    "マルチウェポンサービス": ("멀티 웨폰 서비스", "Оружейный сервис"),
-    "なみ": ("파도", "Волна"), "とり": ("새", "Птица"),
-    "すいせい": ("혜성", "Комета"), "そら": ("하늘", "Небо"), "きおく": ("기억", "Память"),
+    "威嚇射撃": {"kor": "위협 사격", "rus": "Предупредительный выстрел", "fra": "Tir de sommation", "spa": "Disparo de advertencia"},
+    "エーテライト・エア": {"kor": "에테라이트 에어", "rus": "Эфирлайт: воздух", "fra": "Etherlite aérien", "spa": "Etherlite: Aire"},
+    "エーテライト・グランド": {"kor": "에테라이트 그라운드", "rus": "Эфирлайт: земля", "fra": "Etherlite au sol", "spa": "Etherlite: Tierra"},
+    "カッティング・シンク": {"kor": "커팅 싱크", "rus": "Режущий синхрон", "fra": "Coupe synchronisée", "spa": "Sincronía cortante"},
+    "バレルレプリカ": {"kor": "배럴 레플리카", "rus": "Копия ствола", "fra": "Barrel Replica", "spa": "Barrel Replica"},
+    "姉妹の絆・予告編": {"kor": "자매의 유대 - 예고편", "rus": "Узы сестёр: анонс", "fra": "Liens de sœurs : La bande-annonce", "spa": "Lazo de hermanas: Avance"},
+    "姉妹の絆・基本編": {"kor": "자매의 유대 - 기본편", "rus": "Узы сестёр: основы", "fra": "Liens de sœurs : Les bases", "spa": "Lazo de hermanas: Fundamentos"},
+    "姉妹の絆・風雲編": {"kor": "자매의 유대 - 풍운편", "rus": "Узы сестёр: буря", "fra": "Liens de sœurs : La tourmente", "spa": "Lazo de hermanas: Viento y nubes"},
+    "姉妹の絆・誕生編": {"kor": "자매의 유대 - 탄생편", "rus": "Узы сестёр: рождение", "fra": "Liens de sœurs : La naissance", "spa": "Lazo de hermanas: Origen"},
+    "暗黒翡翠拳": {"kor": "암흑 히스이권", "rus": "Тёмный кулак Хисуи", "fra": "Poing obscur d'Hisui", "spa": "Puño Oscuro de Hisui"},
+    "開打靠靭琥珀脚": {"kor": "개타고인 코하쿠각", "rus": "Сокрушительный удар Кохаку", "fra": "Pied de Kohaku", "spa": "Patada de Kohaku"},
+    "バッドニュース（ライ）": {"kor": "배드 뉴스 (거짓)", "rus": "Дурные вести (ложь)", "fra": "Mauvaise nouvelle (Mensonge)", "spa": "Malas noticias (Mentira)"},
+    "バッドニュース（マリス）": {"kor": "배드 뉴스 (악의)", "rus": "Дурные вести (злоба)", "fra": "Mauvaise nouvelle (Malveillance)", "spa": "Malas noticias (Malicia)"},
+    "レプリカント・コーディネイター（イド）": {"kor": "레플리컨트 코디네이터 (이드)", "rus": "Координатор репликантов (Ид)", "fra": "Réplicants (Id)", "spa": "Coordinador (Id)"},
+    "クリーチャーチャンネル（エス）": {"kor": "크리처 채널 (에스)", "rus": "Канал существ (Эс)", "fra": "Chaîne des créatures (Es)", "spa": "Canal de criaturas (Es)"},
+    "ナイトオン　ザ　ブラッドライアー（アンザニティ）": {"kor": "피의 거짓말쟁이의 밤 (광기)", "rus": "Ночь кровавого лжеца (безумие)", "fra": "Blood Liar (Unzanity)", "spa": "Mentiroso Sangriento"},
+    "鳥を潰撒く": {"kor": "새를 흩뿌린다", "rus": "Развеять птицу", "fra": "Disperser l'oiseau en tourbillon", "spa": "Arremolinar a las aves"},
+    "月に画く": {"kor": "달에 그리다", "rus": "Рисунок на луне", "fra": "Peindre sur la lune", "spa": "Trazar sobre la luna"},
+    "獣を焦がす": {"kor": "짐승을 태우다", "rus": "Опалить зверя", "fra": "Brûler la bête", "spa": "Calcinar a la bestia"},
+    "月を焦がす": {"kor": "달을 태우다", "rus": "Опалить луну", "fra": "Brûler la lune", "spa": "Calcinar la luna"},
+    "獣を描く": {"kor": "짐승을 꺾다", "rus": "Сломить зверя", "fra": "Briser la bête", "spa": "Quebrantar a la bestia"},
+    "赤主・檻髪": {"kor": "적주 - 함발", "rus": "Алая владычица: оковы волос", "fra": "Prison de Cheveux", "spa": "Prisión de Cabellos"},
+    "双ね鐘楼": {"kor": "겹종루", "rus": "Двойная колокольня", "fra": "Clochers jumeaux", "spa": "Campanario doble"},
+    "虎落笛": {"kor": "모가리부에", "rus": "Свист ветра", "fra": "Sifflement du vent d'hiver", "spa": "Silbido del viento invernal"},
+    "無明の月": {"kor": "무명의 달", "rus": "Луна невежества", "fra": "Lune sans lumière", "spa": "Luna sin luz"},
+    "隠しナイフ": {"kor": "숨긴 나이프", "rus": "Скрытый нож", "fra": "Couteau dissimulé", "spa": "Cuchillo oculto"},
+    "直死の魔眼　五景崩落": {"kor": "직사의 마안 - 오경붕락", "rus": "Глаза смерти: крах пяти миров", "fra": "Œil de Mort : 5 mondes", "spa": "Ojos Místicos: 5 escenas"},
+    "抜刀・秘密の業物": {"kor": "발도 - 비장의 명검", "rus": "Иай: тайный клинок", "fra": "Dégainé : Lame secrète", "spa": "Desenvaine: Hoja secreta"},
+    "姉妹の絆・鋼鉄編": {"kor": "자매의 유대 - 강철편", "rus": "Узы сестёр: сталь", "fra": "Liens de sœurs : Acier", "spa": "Lazo de hermanas: Capítulo de acero"},
+    "電磁ネットワイヤー・ＴＹＰＥシー": {"kor": "전자 그물 와이어 TYPE C", "rus": "Электромагнитная сеть типа C", "fra": "Filet EM type C", "spa": "Red EM: Tipo C"},
+    "マルチウェポンサービス": {"kor": "멀티 웨폰 서비스", "rus": "Оружейный сервис", "fra": "Service multiarmes", "spa": "Servicio multiarmas"},
+    "なみ": {"kor": "파도", "rus": "Волна", "fra": "Vague", "spa": "Ola"},
+    "とり": {"kor": "새", "rus": "Птица", "fra": "Oiseau", "spa": "Ave"},
+    "すいせい": {"kor": "혜성", "rus": "Комета", "fra": "Comète", "spa": "Cometa"},
+    "そら": {"kor": "하늘", "rus": "Небо", "fra": "Ciel", "spa": "Cielo"},
+    "きおく": {"kor": "기억", "rus": "Память", "fra": "Souvenir", "spa": "Memoria"},
 }
 
 
-def digest(data):
-    return sha256(data).hexdigest()
+# --- Locale & text lookup ---
 
 
 def clean(value):
@@ -147,7 +168,7 @@ def translated(row, lang):
     if not isinstance(row, str):
         return ""
     text = clean(row)
-    if re.search(r"[\u3040-\u30ff\u3400-\u9fff]", text) or text in ("TODO", "TBD", "..."):
+    if _CJK_RE.search(text) or text in ("TODO", "TBD", "..."):
         return ""
     return text
 
@@ -177,14 +198,15 @@ class Locale:
     def __init__(self, lang, moves_dir, rows):
         self.lang = lang
         self.slot = HOST[lang]
-        self.index = int(lang == "rus")
+        self.slot_index = 0 if lang == "kor" else 1
         self.inputs = {}
         self.chars, self.terms, self.moves = {}, {}, {}
         self.finishes = {}
 
         def read(path, key):
-            self.inputs[key] = digest(path.read_bytes())
-            return read_json(path)
+            raw = path.read_bytes()
+            self.inputs[key] = digest(raw)
+            return json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_pairs)
 
         for leaf in ("glossary_5lang_seed.json", "glossary_5lang.json"):
             file = SOURCE / "data" / leaf
@@ -199,6 +221,13 @@ class Locale:
                         self.terms[key] = name
                         if row.get("jpn"):
                             self.moves[row["jpn"]] = name
+                for src, dst in (("crescent_moon_style", "crescent_moon"),
+                                 ("full_moon_style", "full_moon"),
+                                 ("half_moon_style", "half_moon"),
+                                 ("eclipse_style", "eclipse_moon")):
+                    row = glossary.get("lore_terms", {}).get(src, {})
+                    if short := translated(row.get("short", {}), lang):
+                        self.terms[dst] = short
         require(set(ui.SELECT_IDS).union((16, 26, 27, 70, 71, 72, 73)) <= self.chars.keys(),
                 "Incomplete character glossary")
         base_manifest = OUTPUT.parent / "base_fonts_ui/manifest.json"
@@ -225,13 +254,13 @@ class Locale:
                     if val := translated(row, lang):
                         self.moves[key] = val
         for key, row in self.bank.items():
-            if re.search(r"[ぁ-ヿ一-鿿]", key) and (val := translated(row, lang)):
+            if _JP_KEY_RE.search(key) and (val := translated(row, lang)):
                 self.moves[key] = val
         for key, row in self.bank.get("apm_finishers", {}).items():
             if key.isdigit() and int(key) in ct.APM_FINISHERS and (val := translated(row, lang)):
                 self.finishes[int(key)] = val
                 self.moves.setdefault(ct.APM_FINISHERS[int(key)], val)
-        required = set(k for row in rows.values() for k in row)
+        required = {k for row in rows.values() for k in row}
         required.update(i for c in ct.APM_FINISHERS for m in range(3) for i in apm_sources(c, m, rows))
         self.missing = sorted(k for k in required if not self.lookup(k))
         self.ready = bool(path) and not self.missing
@@ -245,7 +274,7 @@ class Locale:
                  or translated(short.get(ALIASES.get(jp)), self.lang)
                  or self.finishes.get(finisher) or self.lookup(jp))
         if not value and not self.ready:
-            value = SAMPLE_MOVES[jp][self.index]
+            value = SAMPLE_MOVES[jp][self.lang]
         require(value, (self.lang, jp))
         return value
 
@@ -260,6 +289,23 @@ class Locale:
                     if val := translated(raw, self.lang):
                         return val
         return default
+
+
+# --- Glyph rasterization & DDS/BMP I/O ---
+
+
+@lru_cache(maxsize=32)
+def _ellipse_kernel(radius):
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*radius+1,)*2)
+
+
+_ZERO_ALPHA_LUT = [255, *([0] * 255)]
+_ALPHA_GT32_LUT = [0] * 33 + [255] * 223
+
+
+@lru_cache(maxsize=16)
+def _tint_lut(offset):
+    return [round(offset + (255 - offset) * x / 255) for x in range(256)]
 
 
 @lru_cache(maxsize=32)
@@ -301,16 +347,14 @@ def outlined(fill, scale, edge, border=(0, 0, 0)):
     """Reduce both the ink and its expanded outline by pixel area."""
     target = tuple(n//scale for n in fill.size)
     radius = round(edge * scale)
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*radius+1,)*2)
-    outline = cv2.dilate(np.asarray(fill), kernel)
+    outline = cv2.dilate(np.asarray(fill), _ellipse_kernel(radius))
     if border == (126, 0, 255):
         outline = cv2.GaussianBlur(outline, (7, 7), 1.6)
     alpha = Image.fromarray(outline).resize(target, Image.Resampling.BOX)
     gray = fill.resize(target, Image.Resampling.BOX)
-    rgb = [gray if offset == 0 else gray.point(lambda x: round(offset+(255-offset)*x/255))
-           for offset in border]
+    rgb = [gray if offset == 0 else gray.point(_tint_lut(offset)) for offset in border]
     layer = Image.merge("RGBA", (*rgb, alpha))
-    layer.paste((0, 0, 0, 0), mask=alpha.point(lambda a: 255 if not a else 0))
+    layer.paste((0, 0, 0, 0), mask=alpha.point(_ZERO_ALPHA_LUT))
     return layer
 
 
@@ -437,22 +481,39 @@ class Output:
         self.reviews[key] = data
 
     def write(self):
-        real = [r for _, r in sorted(self.records.items()) if not r["sample"]]
-        samples = [r for _, r in sorted(self.records.items()) if r["sample"]]
-        counts = {lang: dict(Counter(r["group"] for r in real if r["rel_path"].startswith(lang + "/")))
-                  for lang in HOST}
+        real, samples = [], []
+        lang_counts = {lang: Counter() for lang in HOST}
+        for _, r in sorted(self.records.items()):
+            if r["sample"]:
+                samples.append(r)
+            else:
+                real.append(r)
+                lang = r["rel_path"].partition("/")[0]
+                if lang in lang_counts:
+                    lang_counts[lang][r["group"]] += 1
+        counts = {lang: dict(counter) for lang, counter in lang_counts.items()}
         manifest = dict(schema=2, asset_count=len(real), counts=counts, files=real, samples=samples,
                         verification=self.audit, reviews={k: digest(v) for k, v in self.reviews.items()})
         content = (json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode()
+        out_root = OUTPUT.resolve()
         for rel, data in [*self.files.items(), *self.reviews.items(), ("manifest.json", content)]:
             path = OUTPUT / rel
-            require(path.resolve().is_relative_to(OUTPUT.resolve()), rel)
+            require(path.resolve().is_relative_to(out_root), rel)
             path.parent.mkdir(parents=True, exist_ok=True)
             if not path.exists() or path.read_bytes() != data:
-                path.write_bytes(data)
+                tmp = path.with_suffix(path.suffix + ".tmp")
+                try:
+                    tmp.write_bytes(data)
+                    tmp.replace(path)
+                except BaseException:
+                    tmp.unlink(missing_ok=True)
+                    raise
             require(path.read_bytes() == data, rel)
         print(json.dumps(counts), "samples", len(samples), "reviews", len(self.reviews))
         print("manifest.json", digest(content))
+
+
+# --- Legacy MBAC & Boss Rush art ---
 
 
 def ex_page(original, loc):
@@ -464,13 +525,19 @@ def ex_page(original, loc):
         boxes = ((76, 45, 490, 157), (30, 176, 477, 291), (88, 309, 486, 464))
     else:
         face = SOURCE / "fonts/ComforterBrush-Regular.ttf"
-        lines = ("ДАЖЕ", "НЕКО ХАОС", "ВЕРИТ В", "MELTY BLOOD!!")
-        boxes = ((156, 33, 394, 129), (27, 144, 490, 242), (85, 261, 445, 349),
-                 (66, 365, 496, 477))
+        defaults = {
+            "rus": (("ДАЖЕ", "НЕКО ХАОС", "ВЕРИТ В", "MELTY BLOOD!!"),
+                    ((156, 33, 394, 129), (27, 144, 490, 242), (85, 261, 445, 349), (66, 365, 496, 477))),
+            "fra": (("Même Neco-Chaos", "croit en", "Melty Blood !!"),
+                    ((30, 35, 489, 161), (93, 169, 468, 308), (66, 319, 496, 470))),
+            "spa": (("¡Hasta Chaos", "cree en", "Melty Blood!"),
+                    ((30, 35, 489, 161), (93, 169, 468, 308), (66, 319, 496, 470))),
+        }
+        lines, boxes = defaults[loc.lang]
     if "g_chaos_pat" in loc.art:
         lines = [translated(s, loc.lang) for s in loc.art["g_chaos_pat"]]
         require(len(lines) == 3 and all(lines), (loc.lang, "g_chaos_pat"))
-        if loc.lang == "rus":
+        if loc.lang != "kor":
             boxes = ((30, 35, 489, 161), (93, 169, 468, 308), (66, 319, 496, 470))
     scale = ex.SCALE
     fill = Image.new("L", tuple(n*scale for n in ex.PAGE_SIZE))
@@ -504,7 +571,7 @@ def original_pat():
     return raw
 
 
-def build_legacy(out, loc, graphics, stories, pat):
+def build_legacy(out, loc, graphics, stories, pat, fixes=None):
     lang, slot = loc.lang, loc.slot
     ko = lang == "kor"
     mbac = f"{lang}/mbac/art/"
@@ -513,10 +580,10 @@ def build_legacy(out, loc, graphics, stories, pat):
     require(STAGES.keys() == STAGES_JP.keys(), "Stage slots changed")
     for i, pair in STAGES.items():
         shared = loc.shared.get(f"grp/nextstage_aa/bg_name/map_bg00{i:02}.dds", [])
-        default = shared[0][1] if len(shared) == 1 and i in (55, 57, 58) else pair[loc.index]
+        default = shared[0][1] if len(shared) == 1 and i in (55, 57, 58) else pair[lang]
         text = loc.field(("stages", "stage_names", "stage_titles"), i, default)
         sel = f"grp/bgselect/stsel_jp/chr_stsel_jp{i:02}.dds"
-        bg = f"grp/nextstage_aa/bg_name/map_bg0{loc.index}{i:02}.dds"
+        bg = f"grp/nextstage_aa/bg_name/map_bg0{loc.slot_index}{i:02}.dds"
         for key in (sel, bg):
             # Stage Select always uses the Japanese title bank. Next Stage
             # still uses the native banner for the locale's font slot.
@@ -564,8 +631,9 @@ def build_legacy(out, loc, graphics, stories, pat):
 
     for i in (26, 27, 70, 71, 72, 73):
         default = loc.chars[i]
-        if i == 27:
-            default = ("네코 카오스 " if ko else "Неко Хаос ") + default
+        if i == 27 and not default.startswith(("Neco-Chaos", "네코", "Неко")):
+            prefix = {"kor": "네코 카오스 ", "rus": "Неко Хаос ", "fra": "Neco-Chaos ", "spa": "Neco-Chaos "}[lang]
+            default = prefix + default
         # The 128px story gutter uses Black G666's short speaker form.
         st = loc.field(("story", "story_names", "st_names", "st_name"), i, loc.chars[i])
         plate(mbac, i, 25, st, True, "mbac_story")
@@ -573,7 +641,8 @@ def build_legacy(out, loc, graphics, stories, pat):
             name = loc.field(("map_cn", "map_names", "c_name"), i, default)
             plate(mbac, i, 3, name, False, "mbac_map", MBAC_MAP_CN_JP[i][1])
 
-    fixes = read_json(SOURCE / "data/boss_rush_fixes.json")["nameplates"]
+    if fixes is None:
+        fixes = read_json(SOURCE / "data/boss_rush_fixes.json")["nameplates"]
     for actor, base in fixes["map"].items():
         plate(rush, int(actor), base, loc.chars[base], False, "boss_rush")
     plate(rush, 16, 3, loc.chars[16], False, "boss_rush", fixes["map_cn16.dds"]["jpn"][-1])
@@ -582,6 +651,9 @@ def build_legacy(out, loc, graphics, stories, pat):
     data, lines = ex_page(pat, loc)
     out.add(f"{lang}/mbac/data/g_chaos.pat", data, "mbac_pat", keys=["data/g_chaos.pat"],
             labels=lines, size=ex.PAGE_SIZE)
+
+
+# --- Eclipse boss CSS & command cards ---
 
 
 def css_source(loc, key, graphics):
@@ -615,7 +687,7 @@ def build_css(out, loc, graphics):
                     glyph = fit(text, "arialbd", 160, 12, edge=1, aspect=.78, border=(126, 0, 255))
                 else:
                     glyph = fit(text, BOLD[lang], 162, 21, edge=2, slant=.20 if lang == "kor" else .05,
-                                aspect=.92 if lang == "rus" else 1, border=(126, 0, 255))
+                                aspect=.92 if lang != "kor" else 1, border=(126, 0, 255))
                 put(cell, (3, 1, 165, cell.height-1), glyph, align)
                 a, b, c, d = internal(cell, (key, slot))
                 image.paste(cell, (x, y))
@@ -648,9 +720,12 @@ def build_css(out, loc, graphics):
         # Use the very same 16px rows, normal weight and stroke as base mode.
         # With a localized sheet only the two Eclipse cells may change.
         path = CONTENT / lang / "base/menu.json"
-        menu = read_json(path) if path.is_file() else {}
         if path.is_file():
-            loc.inputs["base/menu.json"] = digest(path.read_bytes())
+            raw_menu = path.read_bytes()
+            loc.inputs["base/menu.json"] = digest(raw_menu)
+            menu = json.loads(raw_menu.decode("utf-8-sig"), object_pairs_hook=unique_pairs)
+        else:
+            menu = {}
         if labels:
             menu["boss_description"] = labels
         sheet = base_ui.Sprite(graphics, key, lang)
@@ -665,13 +740,14 @@ def build_css(out, loc, graphics):
     # guard. Translate that *entire line* left without losing a pixel.
     adjacent = (144, 368, 288, 384)
     line = image.crop(adjacent)
-    right = line.getbbox()[2]
-    shift = max(0, right-142)
+    bbox = line.getbbox()
+    require(bbox, "Blank adjacent half-moon row")
+    shift = max(0, bbox[2]-142)
     if shift:
-        require(line.getbbox()[0] > shift, "Adjacent half-moon row cannot move left")
+        require(bbox[0] > shift, "Adjacent half-moon row cannot move left")
         moved = Image.new("RGBA", line.size)
         moved.paste(line.crop((shift, 0, line.width, line.height)), (0, 0))
-        require(line.crop(line.getbbox()).tobytes() == moved.crop(moved.getbbox()).tobytes(), "Half-moon trim")
+        require(line.crop(bbox).tobytes() == moved.crop(moved.getbbox()).tobytes(), "Half-moon trim")
         image.paste(moved, adjacent)
     audit["adjacent_half_moon_row_left_shift"] = shift
     bounds = []
@@ -688,15 +764,15 @@ def build_css(out, loc, graphics):
 
 
 def boss_commands(game):
-    battle = FilePac(game / "0002.p")
     commands = {}
-    for cid, (stem, moons) in bosses.BOSSES.items():
-        if cid == 27:
-            raw = (ROOT / "extra/data/g_chaos_0_c.txt").read_bytes()
-        else:
-            raw = battle.read(f"data/{stem}_{moons[0]}_c.txt")
-            raw = bosses.sanitize(raw, bosses.DEMOS[cid])
-        commands[cid] = bosses.parse_commands(raw)
+    with FilePac(game / "0002.p").batch() as battle:
+        for cid, (stem, moons) in bosses.BOSSES.items():
+            if cid == 27:
+                raw = (ROOT / "extra/data/g_chaos_0_c.txt").read_bytes()
+            else:
+                raw = battle.read(f"data/{stem}_{moons[0]}_c.txt")
+                raw = bosses.sanitize(raw, bosses.DEMOS[cid])
+            commands[cid] = bosses.parse_commands(raw)
     return commands
 
 
@@ -722,16 +798,17 @@ def build_boss_cards(out, loc, graphics, commands):
         key = f"com_cname{cid}.bmp"
         out.add(prefix+CNAME+key, data, "eboss_badge", keys=aliases(CNAME, key), labels=[name])
 
-    from types import SimpleNamespace
+    quick_ctx = SimpleNamespace(graphics=graphics)
     for cid, moves in bosses.QUICK.items():
         # Reuse exactly the original engine-oriented icon compositor. It
         # handles C/E aliases, half-circles, air variants and grouped buttons.
-        tpl = bosses.quick_card(SimpleNamespace(graphics=graphics), loc.slot, cid, commands[cid])
-        card = opening(tpl)
+        tpl = bosses.quick_card(quick_ctx, loc.slot, cid, commands[cid])
+        tpl_img = opening(tpl)
+        card = tpl_img.copy()
         card.paste((0, 0, 0, 0), (0, 0, col, 80))
         labels = []
         for i, (numbers, jp, *_refs) in enumerate(moves):
-            label = loc.lookup(jp) or QUICK[cid][loc.index][i]
+            label = loc.lookup(jp) or QUICK[cid][lang][i]
             for section in ("quick", "quick_moves", "moves", "com_moves"):
                 bank = loc.eboss.get(section, {})
                 if not isinstance(bank, dict):
@@ -739,8 +816,8 @@ def build_boss_cards(out, loc, graphics, commands):
                 bank = bank.get(str(cid), bank)
                 value = (bank.get(jp) if isinstance(bank, dict) else
                          bank[i] if isinstance(bank, list) and len(bank) == 4 else None)
-                if translated(value, lang):
-                    label = translated(value, lang)
+                if val := translated(value, lang):
+                    label = val
                     break
             if "boss_commands" in loc.eboss:
                 rows = loc.eboss["boss_commands"][str(cid)]["quick"]
@@ -754,7 +831,7 @@ def build_boss_cards(out, loc, graphics, commands):
             require(card.crop((col, i*20, col+126, i*20+20)).getbbox(), (cid, numbers))
         data = dds(tpl, card)
         require(opening(data).tobytes() == card.tobytes() and
-                card.crop((col, 0, 512, 80)).tobytes() == opening(tpl).crop((col, 0, 512, 80)).tobytes(),
+                card.crop((col, 0, 512, 80)).tobytes() == tpl_img.crop((col, 0, 512, 80)).tobytes(),
                 "Boss command icon mismatch")
         # 16 and 27 need all four guest requests. Hermes keeps the two
         # native C/E routes used in prepare_eboss_assets.commands_ui.
@@ -762,6 +839,9 @@ def build_boss_cards(out, loc, graphics, commands):
             key = f"vs_com{cid:02}_{style}.dds"
             out.add(prefix+VS+key, data, "eboss_quick" if cid != 32 else "hermes_quick",
                     keys=aliases(VS, key), labels=labels, size=(512, 80))
+
+
+# --- APM & VS command cards ---
 
 
 def set_preview_name(card, loc, index, label, col):
@@ -794,7 +874,7 @@ def inventory(graphics, cards, rows):
         for name, words in rows.items():
             image = opening(graphics.read(prefix+name))
             require(image.size == (512, 80), name)
-            alpha = image.getchannel("A").point(lambda v: 255 if v > 32 else 0)
+            alpha = image.getchannel("A").point(_ALPHA_GT32_LUT)
             for i in range(4):
                 region = alpha.crop((0, i*20, col, i*20+20))
                 require(bool(region.getbbox()) == (i < len(words)), (slot, name, i))
@@ -807,14 +887,14 @@ def inventory(graphics, cards, rows):
 def build_preview_cards(out, lang, graphics, rows, *, moves_dir=CONTENT):
     """Localize the native name column only. Preserve all input icons, even transparent RGB."""
     loc = lang if isinstance(lang, Locale) else Locale(lang, Path(moves_dir), rows)
+    col = 158 if loc.lang == "kor" else 254
     for name, originals in rows.items():
         cid, moon = int(name[6:8]), int(name[9])
-        if not loc.ready and (cid, moon) not in SAMPLES:
+        if not loc.ready and (cid, moon) not in SAMPLE_SET:
             continue
         key = f"{VS}{loc.slot}/{name}"
         before = opening(graphics.read(key))
         image = before.copy()
-        col = 158 if loc.lang == "kor" else 254
         labels = [loc.move(src) for src in originals]
         for i, label in enumerate(labels):
             set_preview_name(image, loc, i, label, col)
@@ -922,7 +1002,7 @@ def apm_rows(original, path):
 
 def balanced_lines(label, face):
     choices = []
-    for m in re.finditer(r"\s+|(?<=-)(?=\w)|(?<=\w)(?=\()", label):
+    for m in _BALANCED_SPLIT_RE.finditer(label):
         left, right = label[:m.start()].rstrip(), label[m.end():].lstrip()
         if not left or not right or right.startswith(("-", ":", "/")) or left.endswith("("):
             continue
@@ -974,7 +1054,8 @@ def duo_conditions(image, loc, moon, bars):
             lines = (name, translated(duo.get("操作时"), loc.lang) or "조작 시")
             box = (7, y+2, 39, y+32)
         else:
-            lines = (translated(duo.get("操作时"), loc.lang) or "За", name)
+            fallback = {"rus": "За", "fra": "Avec", "spa": "Con"}[loc.lang]
+            lines = (translated(duo.get("操作时"), loc.lang) or fallback, name)
             box = (7, y+1, 70 if row >= 3 else 54, y+28)
         clear_stock_type(image, box)
         left, top, end, bottom = box
@@ -1004,10 +1085,17 @@ def build_apm_cards(out, lang, pack, rows, *, moves_dir=CONTENT):
             def key(slot, m):
                 return f"apm_com/{slot}/apm_com_{cid:02}_{player}p_{m}.bmp"
 
-            phases = [m for m in range(3) if loc.ready or (cid, m) in SAMPLES]
+            phases = [m for m in range(3) if loc.ready or (cid, m) in SAMPLE_SET]
             if not phases:
                 continue
             jp, en = [[card(key(slot, m))[1] for m in range(3)] for slot in ("jpn", "eng")]
+            en_bars_cache = {}
+
+            def get_en_bars(m):
+                if m not in en_bars_cache:
+                    en_bars_cache[m] = list(apm_rows(en[m], key("eng", m)))
+                return en_bars_cache[m]
+
             for moon in phases:
                 path = key(loc.slot, moon)
                 raw, before, offset = card(path)
@@ -1023,9 +1111,8 @@ def build_apm_cards(out, lang, pack, rows, *, moves_dir=CONTENT):
                 min_gap = min(gap, min_gap)
                 changes = [ct.APM_NAME_BOX]
                 moves = apm_sources(cid, moon, rows)
-                bars = list(apm_rows(before, path))
-                if loc.lang == "rus" and any(list(apm_rows(d, key(loc.slot, m))) != bars
-                                             for m, d in enumerate(en) if m != moon):
+                bars = get_en_bars(moon) if loc.slot == "eng" else list(apm_rows(before, path))
+                if loc.slot == "eng" and any(get_en_bars(m) != bars for m in range(3) if m != moon):
                     donors = []
                 layout.add(tuple(b[3] for b in bars))
                 require(len(moves) == len(bars), (path, moves, bars))
@@ -1060,6 +1147,9 @@ def build_apm_cards(out, lang, pack, rows, *, moves_dir=CONTENT):
                                min_cap_gap=min_gap, detected_label_residue_pixels=0)
 
 
+# --- Contact sheets & build ---
+
+
 class Sheet:
     def __init__(self, width, height, title, detail):
         self.image = Image.new("RGBA", (width, height), "#111a2b")
@@ -1092,13 +1182,13 @@ def legacy_review(out, loc):
               "24 extended stages     /     8 extra nameplates     /     8 Boss Rush plates     /     Black G666 lettering")
     s.text(24, 83, "ID")
     s.text(71, 83, "STAGE SELECT")
-    s.text(345, 83, f"NEXT STAGE    /    MAP_BG0{loc.index}")
+    s.text(345, 83, f"NEXT STAGE    /    MAP_BG0{loc.slot_index}")
     for row, i in enumerate(STAGES):
         y = 112+row*44
         s.panel(20, y, 318+w, 40, row)
         s.text(31, y+14, f"{i:02}")
         s.place(out.picture(mbac+f"grp/bgselect/chr_stsel{i:02}.dds"), 68, y+4)
-        s.place(out.picture(mbac+f"grp/nextstage_aa/bg_name/map_bg0{loc.index}{i:02}.dds"), 338, y+4)
+        s.place(out.picture(mbac+f"grp/nextstage_aa/bg_name/map_bg0{loc.slot_index}{i:02}.dds"), 338, y+4)
     for col, header in enumerate(("MBAC", "BOSS RUSH")):
         x = right+col*297
         s.text(x, 83, header)
@@ -1118,7 +1208,7 @@ def legacy_review(out, loc):
 
 
 def boss_review(out, locales):
-    s = Sheet(1300, 1120, "ECLIPSE   /   GIANT BOSSES",
+    s = Sheet(24 + 638 * len(locales), 1120, "ECLIPSE   /   GIANT BOSSES",
               "Slots 32 and 33     /     primary and romanized names     /     P1 and P2     /     pause and quick commands")
     for idx, loc in enumerate(locales):
         x = 24+idx*638
@@ -1154,11 +1244,11 @@ def boss_review(out, locales):
             s.text(x, y, f"VS   /   {cid}       SLOTS     {slots}")
             s.panel(x, y+26, 612, 108, j)
             s.place(out.picture(base+VS+f"vs_com{cid}_0.dds"), x+20, y+40)
-    out.review("review_eboss_kor_rus.png", s.image)
+    out.review("review_eboss_4lang.png", s.image)
 
 
 def command_review(out, locales):
-    s = Sheet(1730, 1490, "APM   /   VS COMMANDS",
+    s = Sheet(1730, 106 + 692 * len(locales), "APM   /   VS COMMANDS",
               "Native-size BMP crops    /    alternating 1P and 2P    /    opposite-side nameplates below    /    native VS input column")
     for idx, loc in enumerate(locales):
         top = 92+692*idx
@@ -1182,7 +1272,7 @@ def command_review(out, locales):
 
 
 def build(game, moves_dir, strict=False):
-    graphics, stories, cards = (FilePac(game/f"000{i}.p") for i in (3, 7, 8))
+    graphics_pac, stories_pac, cards_pac = (FilePac(game/f"000{i}.p") for i in (3, 7, 8))
     rows = read_json(SOURCE / "data/preview_moves.json")
     jp = read_json(CONTENT / "jpn/base/moves_jp.json")
     require({int(k): v for k, v in jp["apm_finishers"].items()} == ct.APM_FINISHERS,
@@ -1192,24 +1282,27 @@ def build(game, moves_dir, strict=False):
         for loc in locales:
             require(loc.ready, (loc.lang, "Missing move entries", loc.missing))
     out = Output()
-    out.audit["stock"] = inventory(graphics, cards, rows)
-    out.audit["builder_sha256"] = digest(Path(__file__).read_bytes())
-    out.audit["preview_manifest_sha256"] = digest((SOURCE / "data/preview_moves.json").read_bytes())
+    fixes = read_json(SOURCE / "data/boss_rush_fixes.json")["nameplates"]
+    out.audit["builder_sha256"] = sha256_file(Path(__file__))
+    out.audit["preview_manifest_sha256"] = sha256_file(SOURCE / "data/preview_moves.json")
     pat, commands = original_pat(), boss_commands(game)
-    for loc in locales:
-        print(loc.lang, "full" if loc.ready else "samples", "missing", len(loc.missing), flush=True)
-        out.audit[loc.lang] = dict(native_slot=loc.slot, inputs=loc.inputs, missing_moves=loc.missing,
-                                   command_status="complete" if loc.ready else "samples_only",
-                                   pat_page=ex.lettering_page(pat), pat_original=digest(pat))
-        build_legacy(out, loc, graphics, stories, pat)
-        build_css(out, loc, graphics)
-        build_boss_cards(out, loc, graphics, commands)
-        build_apm_cards(out, loc, cards, rows)
-        build_preview_cards(out, loc, graphics, rows)
-        legacy_review(out, loc)
-        require(sum(1 for row in out.records.values() if row["group"] == "vs_command"
-                    and row["rel_path"].startswith(card_path(loc, VS))) == (95 if loc.ready else len(SAMPLES)),
-                "Preview card inventory")
+    with graphics_pac.batch() as graphics, stories_pac.batch() as stories, cards_pac.batch() as cards:
+        out.audit["stock"] = inventory(graphics, cards, rows)
+        for loc in locales:
+            print(loc.lang, "full" if loc.ready else "samples", "missing", len(loc.missing), flush=True)
+            out.audit[loc.lang] = dict(native_slot=loc.slot, inputs=loc.inputs, missing_moves=loc.missing,
+                                       command_status="complete" if loc.ready else "samples_only",
+                                       pat_page=ex.lettering_page(pat), pat_original=digest(pat))
+            build_legacy(out, loc, graphics, stories, pat, fixes=fixes)
+            build_css(out, loc, graphics)
+            build_boss_cards(out, loc, graphics, commands)
+            build_apm_cards(out, loc, cards, rows)
+            build_preview_cards(out, loc, graphics, rows)
+            legacy_review(out, loc)
+            vs_prefix = card_path(loc, VS)
+            require(sum(1 for row in out.records.values() if row["group"] == "vs_command"
+                        and row["rel_path"].startswith(vs_prefix)) == (95 if loc.ready else len(SAMPLES)),
+                    "Preview card inventory")
     boss_review(out, locales)
     command_review(out, locales)
     out.write()
@@ -1219,8 +1312,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path, default=default_game_dir(), help="Read-only Steam installation")
     parser.add_argument("--moves-dir", type=Path, default=CONTENT,
-                        help="Root containing kor/base/moves.json and rus/base/moves.json")
+                        help="Root containing <lang>/base/moves.json for kor/rus/fra/spa")
     parser.add_argument("--require-moves", action="store_true", help="Fail before output if a move bank is incomplete")
     options = parser.parse_args()
     build(options.game, options.moves_dir.resolve(), options.require_moves)
-

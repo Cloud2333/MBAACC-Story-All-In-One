@@ -2,7 +2,6 @@
 
 import argparse
 from collections import Counter
-from functools import lru_cache
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -16,7 +15,7 @@ import numpy as np
 from pefile import PE
 from PIL import Image
 
-from mb2002_catalog import BASE, ENTRY_BYTES, Pack, audit, digest
+from mb2002_catalog import BASE, ENTRY_BYTES, Pack, audit, decode_llif, digest
 
 
 DAT_HEADER = 0x444
@@ -53,63 +52,6 @@ def original_keys(executable):
 
 def words(data, offset, count):
     return struct.unpack_from(f"<{count}I", data, offset)
-
-
-def decode_llif(data):
-    if not data.startswith(b"LLIF"):
-        raise ValueError("EX3 LLIF signature mismatch")
-    size, = words(data, 0x40, 1)
-    cursor = 0x44
-    if not size:
-        size, = words(data, cursor, 1)
-        cursor += 4
-    output = bytearray()
-    while len(output) < size:
-        left = list(range(256))
-        right = [0] * 256
-        index = 0
-        while index < 256:
-            count = data[cursor]
-            cursor += 1
-            if count > 127:
-                index += count - 127
-                count = 0
-            for _ in range(count + 1):
-                if index >= 256:
-                    break
-                left[index] = data[cursor]
-                cursor += 1
-                if left[index] != index:
-                    right[index] = data[cursor]
-                    cursor += 1
-                index += 1
-        length, = struct.unpack_from(">H", data, cursor)
-        cursor += 2
-        end = cursor + length
-        if not length or end > len(data):
-            raise ValueError("LLIF compressed block outside entry")
-        active = set()
-
-        @lru_cache(maxsize=256)
-        def expand(symbol):
-            if left[symbol] == symbol:
-                return bytes((symbol,))
-            if symbol in active:
-                raise ValueError("LLIF dictionary cycle")
-            active.add(symbol)
-            value = expand(left[symbol]) + expand(right[symbol])
-            active.remove(symbol)
-            if len(value) > size:
-                raise ValueError("LLIF expansion exceeds declared size")
-            return value
-
-        encoded = data[cursor:end]
-        symbols = {symbol: expand(symbol) for symbol in set(encoded)}
-        output.extend(b"".join(map(symbols.__getitem__, encoded)))
-        if len(output) > size:
-            raise ValueError("LLIF output exceeds declared size")
-        cursor = end
-    return bytes(output)
 
 
 def dat_tables(section, ordinal):
@@ -310,6 +252,8 @@ def inspect_fixed(data, name, destination, charsel_key):
                 "status": "parsed" if full and count <= observed else "partial"}
     if extension == ".fnt":
         count, width, height, packing, shades = struct.unpack_from("<3H2B", data)
+        if not packing:
+            raise ValueError("FNT invalid packing")
         bitmap_offset = 8 + 2 * 0x7EFF
         stride, remainder = divmod(width * height, packing)
         if remainder or len(data) != bitmap_offset + count * stride:
@@ -340,9 +284,14 @@ def decode_entry(name, data, target, keys):
         else:
             metadata = {"format": "llif_other", "signature": decoded[:8].hex(), "status": "partial"}
             destination = destination.with_suffix(".bin")
-        destination.write_bytes(decoded)
+        written = decoded
+        destination.write_bytes(written)
+    elif name == "CHARSEL.CT":
+        metadata = inspect_fixed(data, name, destination, keys[-1])
+        written = destination.read_bytes()
     else:
-        destination.write_bytes(data)
+        written = data
+        destination.write_bytes(written)
         if extension == ".wav":
             metadata = inspect_wave(data)
         elif extension == ".mp3":
@@ -353,7 +302,7 @@ def decode_entry(name, data, target, keys):
         else:
             metadata = inspect_fixed(data, name, destination, keys[-1])
     metadata["output"] = destination.name
-    metadata["output_sha256"] = checksum(destination.read_bytes())
+    metadata["output_sha256"] = checksum(written)
     return metadata
 
 

@@ -1,0 +1,45 @@
+{
+  "st_name": {
+    "26": "Ejército de Damien",
+    "27": "G666 negro",
+    "70": "Neco-Arc Black",
+    "71": "Neco-Arc Noir",
+    "72": "Neco-Arc Schwarz",
+    "73": "Neco-Arc Nero"
+  },
+  "map_cn": {
+    "26": "Ejército de Damien",
+    "27": "Neco-Chaos G666 negro"
+  },
+  "stages": {
+    "11": "Interferencias",
+    "14": "Sin señal (G-Akiha)",
+    "15": "Salón Tohno en ruinas",
+    "33": "La mesa de G (MBAC)",
+    "55": "Estudio del asesinato / Extra",
+    "57": "La mesa de G (1)",
+    "58": "La mesa de G (2)",
+    "68": "Salón Tohno en ruinas (Kohaku)",
+    "69": "Ciudad en vela (MBAC)",
+    "70": "Salón Tohno - Noche (original)",
+    "71": "Salón Tohno - Anomalía (original)",
+    "72": "Portón de los Tohno (original)",
+    "73": "Reino subterráneo Tohno (original)",
+    "74": "Nieve en pleno verano (MBAC)",
+    "75": "Cruce bajo las estrellas (original)",
+    "76": "Bosque del rey loco (MBAC)",
+    "77": "Torre del Santuario (Re-ACT)",
+    "78": "Santuario - Luna Carmesí (Re-ACT)",
+    "79": "Sobremesa (Re-ACT)",
+    "80": "Nieve en pleno verano (Re-ACT)",
+    "81": "La noche de la bruja (Re-ACT)",
+    "82": "Interferencias (estático)",
+    "83": "Salón Tohno en ruinas (estático)",
+    "84": "La mesa de G (estático)"
+  },
+  "g_chaos_pat": [
+    "¡Hasta Neco-Chaos",
+    "cree en",
+    "Melty Blood!"
+  ]
+}

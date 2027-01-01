@@ -1,4 +1,5 @@
 #pragma once
+// Arcade battle handoff parameters and match-outcome observer for VN encounters.
 
 #include <cstdint>
 #include <optional>
@@ -8,12 +9,13 @@ namespace vn_ingame {
 enum class BattleResult { Win, Loss, Interrupted };
 
 struct BattlePreset {
-    unsigned player, opponent;
-    unsigned stage, music;
+    unsigned player = 0, opponent = 0;
+    unsigned stage = 0, music = 0;
     unsigned roundsToWin = 0;
     unsigned permanentMax[2]{};
 
     unsigned permanentMaxPorts(unsigned playerPort) const {
+        if (playerPort > 1) return 0;
         return (permanentMax[0] << playerPort) | (permanentMax[1] << (1 - playerPort));
     }
 };
@@ -77,4 +79,4 @@ private:
     BattleResult outcome_ = BattleResult::Interrupted;
 };
 
-}
+} // namespace vn_ingame

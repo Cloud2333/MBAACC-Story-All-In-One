@@ -4,7 +4,6 @@ Ending captions are editorial transcriptions, never regenerated from Chinese.
 """
 import argparse
 from collections import Counter
-from hashlib import sha256
 import io
 import json
 from pathlib import Path
@@ -15,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / p) for p in ('source/patch', 'vn_ingame/research')]
-from asset_io import read_unique_json, require as _require
+from asset_io import read_unique_json, require, sha256_bytes
 from catalog import canonical
 from story import scan
 from mb2002_catalog import Pack
@@ -38,7 +37,13 @@ JP_PINS = {
 ARCHIVES = ROOT / '.build/react_iso/extracted'
 SIZES = {'mbac': 1020, 'react': 624, 'react_wins': 302, 'react_ending': 164}
 ACTORS = 'sion arc ciel akiha hisui_and_kohaku hisui kohaku shiki miyako warakia nero v_sion warc akaakiha m_hisui nanaya - satsuki - - - - aoko wlen'.split()
+ACTOR_INDEX = {a: i for i, a in enumerate(ACTORS) if a != '-'}
 ALIASES = {'F_CIEL': 'p_ciel', 'HISUI&KOHAKU': 'hisui_and_kohaku'}
+_BLANK_GUARD_SCRIPTS = frozenset({'AOKO04.TXT', 'KISHIMA04.TXT', 'SION03.EX3'})
+_MD_PAGE_RE = re.compile(r'(?m)^MD [12]\r\n(?:[^\r\n\\]*\r\n)*?[^\r\n\\]*\\')
+_SPEAKER_RE = re.compile(r'[①-⑤]')
+_NON_ASCII_RE = re.compile(r'[^ -~\n]')
+_ENGINE_TOKEN_RE = re.compile(r'[\\<>#]')
 
 
 # Steam 0004.p/fontl_eng.fnt, FNT MAKE EX + 24, indexed by the fullwidth
@@ -53,10 +58,6 @@ EN_ADVANCES = (
     12, 13, 14, 13, 14, 13, 7, 14, 15, 6, 6, 14, 6, 22, 15, 14,
     14, 14, 9, 13, 8, 15, 12, 18, 12, 12, 12, 12, 24, 12, 24,
 )
-
-
-def require(condition, context):
-    _require(condition, context)
 
 
 def read(path):
@@ -100,9 +101,10 @@ def extract_scripts(group, templates, report):
         # spacing in the three affected scripts, then restore it verbatim.
         marker = '@@BLANK@@'
         require(marker not in raw, name)
-        guarded = re.sub(r'(?m)^MD [12]\r\n(?:[^\r\n\\]*\r\n)*?[^\r\n\\]*\\',
-                         lambda m: m[0].replace('\r\n\r\n', '\r\n'+marker+'\r\n')
-                         if name in {'AOKO04.TXT','KISHIMA04.TXT','SION03.EX3'} else m[0], raw)
+        guarded = (
+            _MD_PAGE_RE.sub(lambda m: m[0].replace('\r\n\r\n', '\r\n' + marker + '\r\n'), raw)
+            if name in _BLANK_GUARD_SCRIPTS else raw
+        )
         rows = list(scan(name.lower(), guarded.encode('cp932')))
         inventory[name] = len(rows)
         for row in rows:
@@ -133,7 +135,7 @@ def extract_wins(report):
         if mapped:
             require(n == len(zh[actor]), actor)
             wins[actor] = []
-        cue_id = ACTORS.index(actor) if mapped and actor not in ('p_ciel', 'len') else None
+        cue_id = ACTOR_INDEX[actor] if mapped and actor not in ('p_ciel', 'len') else None
         for i in range(n):
             off = 4 + 262 * i
             header = data[off:off+6]
@@ -182,7 +184,7 @@ def audio_inventory(report):
             require(end <= start < stop <= min(duration * 60,7141) and text.strip(), (k,start,stop))
             end = stop
         tracks[k] = dict(seconds=round(duration,3), slices=len(rows), last_tick=end,
-                         sha256=sha256(blob).hexdigest())
+                         sha256=sha256_bytes(blob))
     report['10.p'] = dict(entries=len(pack.entries), mp3=sum(k.endswith('.MP3') for k in pack.entries),
                           ticks_per_second=60, tracks=tracks,
                           provenance=('Offline faster-whisper large-v3-turbo on center_voice mix '
@@ -213,7 +215,7 @@ def verify_japanese(group, source, curated):
                     edits[f'{key}:{i}'] = [old[4], new[4]]
         elif before != after:
             edits[key] = [before, after]
-    require(sha256(canonical(edits)).hexdigest() == JP_PINS[group][1], group + ' unapproved Japanese edits')
+    require(sha256_bytes(canonical(edits)) == JP_PINS[group][1], group + ' unapproved Japanese edits')
     return len(edits)
 
 
@@ -229,19 +231,19 @@ def validate(report, original):
     _win_font = WinFont(_GAME) if (_GAME / '0004.p').is_file() else None
     def check(label, value, *, win=False, ending=False):
         lines = value.split('\n')
-        plain = re.sub(r'[①-⑤]', '', value) if win else value
+        plain = _SPEAKER_RE.sub('', value) if win else value
         if not all(line.strip() for line in lines):
             errors.append([label,'empty'])
-        if re.search(r'[^ -~\n]',plain):
+        if _NON_ASCII_RE.search(plain):
             errors.append([label,'non_ascii'])
-        if re.search(r'[\\<>#]',plain):
+        if _ENGINE_TOKEN_RE.search(plain):
             errors.append([label,'engine_token'])
-        if _win_font is not None:
-            advances = [_win_font.width(_en_fullwidth(re.sub(r'[①-⑤]', '', line) if win else line))
-                        for line in lines]
+        plain_lines = plain.split('\n')
+        if _win_font is not None and not _NON_ASCII_RE.search(plain):
+            advances = [_win_font.width(_en_fullwidth(line)) for line in plain_lines]
         else:
             advances = [sum(EN_ADVANCES[ord(c)-32] if ' ' <= c <= '~' else 24
-                            for c in (re.sub(r'[①-⑤]', '', line) if win else line)) for line in lines]
+                            for c in line) for line in plain_lines]
         max_rows = 4 if win else 3
         if ending:
             # Pre-wrapped ending captions must fit within the XM_WIDTH/MD_LAST (0.85x) box.
@@ -264,12 +266,16 @@ def validate(report, original):
         if group in original:
             report.setdefault('approved_edits', {})[group] = verify_japanese(group, original[group], jp)
         require(zh.keys()==jp.keys()==en.keys(), group+' key mismatch')
-        measures = []
+        unit_count = max_lines = max_cols = max_adv = 0
         for key in zh:
             require(key.isascii(), key)
             if group in ('mbac','react'):
                 require(jp[key].strip() and zh[key].strip(), key)
-                measures.append(check(key,en[key], win=':WIN:' in key))
+                nl, nc, na = check(key, en[key], win=':WIN:' in key)
+                unit_count += 1
+                if nl > max_lines: max_lines = nl
+                if nc > max_cols: max_cols = nc
+                if na > max_adv: max_adv = na
             else:
                 for i,(z,j,e) in enumerate(zip(zh[key],jp[key],en[key],strict=True),1):
                     # JSON booleans and integral floats compare equal to
@@ -278,14 +284,18 @@ def validate(report, original):
                             and all(type(a) is type(b) is type(c) and a == b == c
                                     for a, b, c in zip(z[:4], j[:4], e[:4])) and
                             z[4].strip() and j[4].strip(), (group,key,i))
-                    measures.append(check(f'{group}/{key}/{i}',e[4],
-                                          win=(group == 'react_wins'),
-                                          ending=(group == 'react_ending')))
-        require(len(measures)==size, group)
-        maxima[group] = max(m[2] for m in measures)
-        stats[group]=dict(keys=len(zh), units=size, max_lines=max(m[0] for m in measures),
-                          max_columns=max(m[1] for m in measures),
-                          sha256={p.name: hashes[p] for p in paths})
+                    nl, nc, na = check(f'{group}/{key}/{i}', e[4],
+                                       win=(group == 'react_wins'),
+                                       ending=(group == 'react_ending'))
+                    unit_count += 1
+                    if nl > max_lines: max_lines = nl
+                    if nc > max_cols: max_cols = nc
+                    if na > max_adv: max_adv = na
+        require(unit_count == size, group)
+        maxima[group] = max_adv
+        stats[group] = dict(keys=len(zh), units=size, max_lines=max_lines,
+                            max_columns=max_cols,
+                            sha256={p.name: hashes[p] for p in paths})
     # Record cross-title overlap separately from the 21 selectable actors.
     def compact(japanese):
         return ''.join(japanese.replace('■', '').split())
@@ -319,7 +329,7 @@ def main():
         original = originals(report)
         for group, data in original.items():
             raw = canonical(data)
-            require(sha256(raw).hexdigest() == JP_PINS[group][0], group + ' extraction drift')
+            require(sha256_bytes(raw) == JP_PINS[group][0], group + ' extraction drift')
             fixture = FIXTURES / location(group, 'jp').name
             if args.extract and not fixture.exists():
                 fixture.parent.mkdir(parents=True, exist_ok=True)
@@ -348,4 +358,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-

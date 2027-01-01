@@ -1,0 +1,348 @@
+{
+  "id": "pyramid/06",
+  "locale": "spa",
+  "cues": [
+    {
+      "start_ms": 6720,
+      "end_ms": 13290,
+      "speaker": "akiha",
+      "spa": "Esto sigue y sigue. Sé que pregunto tarde, pero ¿qué clase de robot fabricaste?"
+    },
+    {
+      "start_ms": 13370,
+      "end_ms": 15810,
+      "speaker": "satsuki",
+      "spa": "¡Ah, yo también quiero saberlo!"
+    },
+    {
+      "start_ms": 15890,
+      "end_ms": 20890,
+      "speaker": "satsuki",
+      "spa": "Sion, ¿qué clase de robot está construyendo todo esto?"
+    },
+    {
+      "start_ms": 21550,
+      "end_ms": 26885,
+      "speaker": "sion",
+      "spa": "Me cuesta admitirlo, pero lo construí tomando como modelo al Polvo de Osiris."
+    },
+    {
+      "start_ms": 26965,
+      "end_ms": 27375,
+      "speaker": "satsuki",
+      "spa": "¿Eh?"
+    },
+    {
+      "start_ms": 27455,
+      "end_ms": 28025,
+      "speaker": "kohaku",
+      "spa": "¿Cómo?"
+    },
+    {
+      "start_ms": 28105,
+      "end_ms": 29905,
+      "speaker": "ries",
+      "spa": "¿Dijiste Osiris...?"
+    },
+    {
+      "start_ms": 30525,
+      "end_ms": 35500,
+      "speaker": "satsuki",
+      "spa": "¡¿O-Osiris?! ¡¿La que provocó el fenómeno TATARI?!"
+    },
+    {
+      "start_ms": 35765,
+      "end_ms": 42550,
+      "speaker": "sion",
+      "spa": "Sí. Para diseñar la IA de construcción, era más eficiente usar un modelo existente..."
+    },
+    {
+      "start_ms": 42930,
+      "end_ms": 47095,
+      "speaker": "akiha",
+      "spa": "¡¿R-reciclaste a semejante monstruo solo por comodidad?!"
+    },
+    {
+      "start_ms": 47305,
+      "end_ms": 52310,
+      "speaker": "akiha",
+      "spa": "¡No habrás olvidado todos los problemas que nos causó el Polvo de Osiris!"
+    },
+    {
+      "start_ms": 52390,
+      "end_ms": 55275,
+      "speaker": "kohaku",
+      "spa": "¡Oiga, usted, que no entiende de qué hablamos!"
+    },
+    {
+      "start_ms": 55355,
+      "end_ms": 61410,
+      "speaker": "kohaku",
+      "spa": "¡Para más detalles, juegue MELTY BLOOD Actress Again para PS2!"
+    },
+    {
+      "start_ms": 61490,
+      "end_ms": 65420,
+      "speaker": "sion",
+      "spa": "¡S-solo la tomé como referencia!"
+    },
+    {
+      "start_ms": 65500,
+      "end_ms": 70280,
+      "speaker": "sion",
+      "spa": "Limité sus funciones a la construcción y el parecido solo debía ser externo..."
+    },
+    {
+      "start_ms": 70360,
+      "end_ms": 74255,
+      "speaker": "satsuki",
+      "spa": "Pero ¿por qué iba ese robot a construir algo así...?"
+    },
+    {
+      "start_ms": 74335,
+      "end_ms": 75985,
+      "speaker": "sion",
+      "spa": "Veamos..."
+    },
+    {
+      "start_ms": 76145,
+      "end_ms": 84185,
+      "speaker": "sion",
+      "spa": "¿Cómo salvar a la humanidad de la extinción? Si es inevitable, que al menos quede un legado valioso."
+    },
+    {
+      "start_ms": 84265,
+      "end_ms": 86840,
+      "speaker": "sion",
+      "spa": "Ese fue el enfoque que adoptó Osiris."
+    },
+    {
+      "start_ms": 87820,
+      "end_ms": 94680,
+      "speaker": "sion",
+      "spa": "En pocas palabras, era un homenaje a las pirámides, un monumento funerario a la humanidad."
+    },
+    {
+      "start_ms": 95720,
+      "end_ms": 100200,
+      "speaker": "sion",
+      "spa": "Osiris Mk. II es la IA que diseñé a partir de esa premisa."
+    },
+    {
+      "start_ms": 100280,
+      "end_ms": 103890,
+      "speaker": "ries",
+      "spa": "Lo dijo. Acaba de decir «Osiris Mk. II» bien claro."
+    },
+    {
+      "start_ms": 103970,
+      "end_ms": 107870,
+      "speaker": "satsuki",
+      "spa": "¡Con ese nombre era obvio que se iba a rebelar!"
+    },
+    {
+      "start_ms": 109785,
+      "end_ms": 113495,
+      "speaker": "sion",
+      "spa": "Por eso esta pirámide es un gigantesco depósito."
+    },
+    {
+      "start_ms": 113795,
+      "end_ms": 118860,
+      "speaker": "sion",
+      "spa": "Reproduce y conserva sin distinción toda la historia humana, pasada y presente."
+    },
+    {
+      "start_ms": 118940,
+      "end_ms": 123895,
+      "speaker": "sion",
+      "spa": "De ahí, quizá, la inquietante precisión con que recreó el cuarto de Satsuki."
+    },
+    {
+      "start_ms": 125130,
+      "end_ms": 131130,
+      "speaker": "akiha",
+      "spa": "Me dejas sin palabras... Con razón aquí todo es tan anticuado y la muerte está en oferta."
+    },
+    {
+      "start_ms": 131285,
+      "end_ms": 137080,
+      "speaker": "satsuki",
+      "spa": "Eh... ¡¿no irá a convertir todo el planeta en algo así?!"
+    },
+    {
+      "start_ms": 137410,
+      "end_ms": 140695,
+      "speaker": "sion",
+      "spa": "Por desgracia, no puedo descartarlo."
+    },
+    {
+      "start_ms": 141465,
+      "end_ms": 147130,
+      "speaker": "sion",
+      "spa": "Osiris Mk. II quiere crear un diorama que reproduzca con exactitud nuestra civilización."
+    },
+    {
+      "start_ms": 147540,
+      "end_ms": 151895,
+      "speaker": "sion",
+      "spa": "Así pues, tendrá que ser tan grande como la civilización actual."
+    },
+    {
+      "start_ms": 153815,
+      "end_ms": 159610,
+      "speaker": "akiha",
+      "spa": "Igual que la última vez... Todo cobra proporciones desmesuradas cuando intervienes, Sion."
+    },
+    {
+      "start_ms": 160615,
+      "end_ms": 165460,
+      "speaker": "akiha",
+      "spa": "Y tú, Kohaku, ¿dónde conociste a esa cosa?"
+    },
+    {
+      "start_ms": 165540,
+      "end_ms": 167310,
+      "speaker": "kohaku",
+      "spa": "¿A qué se refiere?"
+    },
+    {
+      "start_ms": 167390,
+      "end_ms": 169605,
+      "speaker": "akiha",
+      "spa": "Sin la ayuda del robot constructor,"
+    },
+    {
+      "start_ms": 169685,
+      "end_ms": 173805,
+      "speaker": "akiha",
+      "spa": "¿cómo habrías tomado un atajo desde la entrada hasta aquí?"
+    },
+    {
+      "start_ms": 173885,
+      "end_ms": 178080,
+      "speaker": "kohaku",
+      "spa": "¡Ah, eso! ¡Somos amigas por correspondencia desde hace diez años!"
+    },
+    {
+      "start_ms": 178160,
+      "end_ms": 183225,
+      "speaker": "akiha",
+      "spa": "¡¿Cómo puedes llevar diez años carteándote con un robot que Sion acaba de fabricar?!"
+    },
+    {
+      "start_ms": 183305,
+      "end_ms": 185000,
+      "speaker": "kohaku",
+      "spa": "Todo un misterio, ¿verdad?"
+    },
+    {
+      "start_ms": 185080,
+      "end_ms": 188840,
+      "speaker": "kohaku",
+      "spa": "Una amistad que trasciende los límites entre humanos y máquinas"
+    },
+    {
+      "start_ms": 188920,
+      "end_ms": 193940,
+      "speaker": "kohaku",
+      "spa": "¡seguro que también trasciende el espacio, el tiempo y la coherencia del guion!"
+    },
+    {
+      "start_ms": 194020,
+      "end_ms": 196440,
+      "speaker": "akiha",
+      "spa": "¡Si sigues bromeando, me enojaré de verdad!"
+    },
+    {
+      "start_ms": 196505,
+      "end_ms": 197335,
+      "speaker": "kohaku",
+      "spa": "¡Pinza umeboshi!"
+    },
+    {
+      "start_ms": 197415,
+      "end_ms": 199600,
+      "speaker": "kohaku",
+      "spa": "¡Ay, ay, ay, ay, ay!"
+    },
+    {
+      "start_ms": 199680,
+      "end_ms": 202520,
+      "speaker": "kohaku",
+      "spa": "¡Las manos de la señorita Akiha son una prensa!"
+    },
+    {
+      "start_ms": 202940,
+      "end_ms": 206255,
+      "speaker": "kohaku",
+      "spa": "¡Me están aplastando la cabeza!"
+    },
+    {
+      "start_ms": 206335,
+      "end_ms": 208130,
+      "speaker": "satsuki",
+      "spa": "Es muy propio de Kohaku."
+    },
+    {
+      "start_ms": 208210,
+      "end_ms": 211650,
+      "speaker": "satsuki",
+      "spa": "Por absurda que sea su excusa, no da su brazo a torcer..."
+    },
+    {
+      "start_ms": 211730,
+      "end_ms": 213365,
+      "speaker": "ries",
+      "spa": "No seguiría su ejemplo,"
+    },
+    {
+      "start_ms": 213770,
+      "end_ms": 215350,
+      "speaker": "ries",
+      "spa": "pero tiene convicciones."
+    },
+    {
+      "start_ms": 215430,
+      "end_ms": 218240,
+      "speaker": "kohaku",
+      "spa": "¡Ay, no me halaguen así!"
+    },
+    {
+      "start_ms": 218510,
+      "end_ms": 219950,
+      "speaker": "kohaku",
+      "spa": "¡Ay, ay, ay, ay!"
+    },
+    {
+      "start_ms": 220030,
+      "end_ms": 226635,
+      "speaker": "kohaku",
+      "spa": "¡Señorita Akiha, me rindo, me rindo! ¡Si sigue así de brusca, el Sr. Shiki la evitará aún más!"
+    },
+    {
+      "start_ms": 226715,
+      "end_ms": 227650,
+      "speaker": "akiha",
+      "spa": "Je, je, je..."
+    },
+    {
+      "start_ms": 227730,
+      "end_ms": 229685,
+      "speaker": "akiha",
+      "spa": "Descuida."
+    },
+    {
+      "start_ms": 229765,
+      "end_ms": 234760,
+      "speaker": "akiha",
+      "spa": "Si mueres aquí, no quedará nadie para ir con el cuento a mi hermano."
+    },
+    {
+      "start_ms": 234840,
+      "end_ms": 242785,
+      "speaker": "kohaku",
+      "spa": "¡Un infierno! ¡En casa de los Tohno, el lema es «Los muertos no hablan»! ¡Un infierno!"
+    }
+  ]
+}

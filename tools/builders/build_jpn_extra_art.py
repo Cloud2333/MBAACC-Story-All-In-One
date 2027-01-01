@@ -12,8 +12,8 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "source/patch"))
 
-from asset_io import default_game_dir
-from filepac import FilePac
+from asset_io import default_game_dir, require
+from filepac import PackPool
 from textures import opening
 from ui_textures import reletter, write_sprite
 
@@ -70,29 +70,32 @@ def save_dds_dxt5(path: Path, image: Image.Image) -> None:
     image.save(buf, "DDS", pixel_format="DXT5")
     data = buf.getvalue()
     restored = opening(data)
-    assert restored.size == image.size and restored.getbbox(), f"Bad DDS output: {path}"
+    require(restored.size == image.size and restored.getbbox(), f"Bad DDS output: {path}")
     path.write_bytes(data)
 
 
-def build(game: Path, out_root: Path) -> None:
-    p3 = FilePac(game / "0003.p")
-    p7 = FilePac(game / "0007.p")
+def build(game: Path, out_root: Path, *, packs=None) -> None:
+    packs = PackPool.coerce(packs)
+    p3 = packs.open(game / "0003.p")
+    p7 = packs.open(game / "0007.p")
     jp_font = ImageFont.truetype(str(JP_FONT_PATH), 72)
     italic = ImageFont.truetype(str(ITALIC_FONT_PATH), 72)
 
     st_tpl = p7.read("story/st_name/jpn/st_name00_25.dds")
-    cn_tpl = p3.read("grp/nextstage_aa/c_name/jpn/map_cn03.dds")
-    cn_orig = opening(cn_tpl)
-    sel_tpl = p3.read("grp/bgselect/stsel_jp/chr_stsel_jp48.dds")
-    bg_tpl = p3.read("grp/nextstage_aa/bg_name/map_bg0048.dds")
+    st_orig = opening(st_tpl)
+    with p3.batch_reader() as get:
+        cn_tpl = get("grp/nextstage_aa/c_name/jpn/map_cn03.dds")
+        cn_orig = opening(cn_tpl)
+        sel_orig = opening(get("grp/bgselect/stsel_jp/chr_stsel_jp48.dds"))
+        bg_orig = opening(get("grp/nextstage_aa/bg_name/map_bg0048.dds"))
 
     # 1. 6 MBAC story nameplates (Japanese)
     preview_items = []
     for cid, label in sorted(MBAC_ST_NAMES_JP.items()):
         # Use stock template and reletter with Yu Gothic Bold
-        img = opening(st_tpl)
+        img = st_orig.copy()
         reletter(img, (0, 0, *img.size), label, align="center", font=jp_font, slant=0.14, edge=1.4)
-        data = write_sprite(st_tpl, opening(st_tpl), img)
+        data = write_sprite(st_tpl, st_orig, img)
         dst = out_root / f"jpn/mbac/art/story/st_name/st_name00_{cid:02}.dds"
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(data)
@@ -111,12 +114,12 @@ def build(game: Path, out_root: Path) -> None:
 
     # 3. 24 extended stage selection + 24 nextstage bg_name plates (Japanese)
     for stage, jp_text in sorted(STAGES_JP.items()):
-        sel = opening(sel_tpl)
+        sel = sel_orig.copy()
         reletter(sel, (0, 0, *sel.size), jp_text, align="right", font=jp_font, slant=0.18, edge=1.0)
         dst_sel = out_root / f"jpn/mbac/art/grp/bgselect/chr_stsel{stage:02}.dds"
         save_dds_dxt5(dst_sel, sel)
 
-        card = opening(bg_tpl)
+        card = bg_orig.copy()
         reletter(card, (0, 0, *card.size), jp_text, align="right", font=jp_font, slant=0.12,
                  edge=1.25, fit_height=True)
         dst_bg = out_root / f"jpn/mbac/art/grp/nextstage_aa/bg_name/map_bg00{stage:02}.dds"

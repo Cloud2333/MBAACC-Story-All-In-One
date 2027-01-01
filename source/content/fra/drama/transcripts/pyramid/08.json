@@ -1,0 +1,294 @@
+{
+  "id": "pyramid/08",
+  "locale": "fra",
+  "cues": [
+    {
+      "start_ms": 1730,
+      "end_ms": 8295,
+      "speaker": "ries",
+      "fra": "Elle n'est pas si méchante ! C'est mon âme sœur ! Voyez le travail dans cette salle de concert !"
+    },
+    {
+      "start_ms": 8490,
+      "end_ms": 11675,
+      "speaker": "ries",
+      "fra": "Du grand art de musicien... Vivons heureuses ensemble..."
+    },
+    {
+      "start_ms": 8675,
+      "end_ms": 10655,
+      "speaker": "sion",
+      "fra": "Ries, un moment en mode sans échec."
+    },
+    {
+      "start_ms": 11750,
+      "end_ms": 12800,
+      "speaker": "ries",
+      "fra": "Hein, quoi ?"
+    },
+    {
+      "start_ms": 12880,
+      "end_ms": 15165,
+      "speaker": "satsuki",
+      "fra": "Bouh... Si elle lit ma lettre,"
+    },
+    {
+      "start_ms": 15245,
+      "end_ms": 17800,
+      "speaker": "satsuki",
+      "fra": "je vais mourir de honte !"
+    },
+    {
+      "start_ms": 18650,
+      "end_ms": 26905,
+      "speaker": "sion",
+      "fra": "Osiris Mk. II sait à peine se battre. Dans ce caveau, elle semble fixer les règles à sa guise..."
+    },
+    {
+      "start_ms": 27295,
+      "end_ms": 28760,
+      "speaker": "akiha",
+      "fra": "Dites, Sion ?"
+    },
+    {
+      "start_ms": 28840,
+      "end_ms": 30925,
+      "speaker": "sion",
+      "fra": "Oui, Akiha ?"
+    },
+    {
+      "start_ms": 31005,
+      "end_ms": 38390,
+      "speaker": "akiha",
+      "fra": "Où installeriez-vous une pièce destinée à améliorer les performances d'Osiris Mk. II ?"
+    },
+    {
+      "start_ms": 38475,
+      "end_ms": 41350,
+      "speaker": "sion",
+      "fra": "Une pièce pour améliorer ses performances ?"
+    },
+    {
+      "start_ms": 41430,
+      "end_ms": 42655,
+      "speaker": "akiha",
+      "fra": "Oui..."
+    },
+    {
+      "start_ms": 42735,
+      "end_ms": 44430,
+      "speaker": "akiha",
+      "fra": "Les multiplier par 300..."
+    },
+    {
+      "start_ms": 44510,
+      "end_ms": 48025,
+      "speaker": "sion",
+      "fra": "Quelles performances faudrait-il multiplier par 300 ?"
+    },
+    {
+      "start_ms": 48105,
+      "end_ms": 51165,
+      "speaker": "sion",
+      "fra": "Impossible. Il n'y a aucun port où la brancher."
+    },
+    {
+      "start_ms": 51245,
+      "end_ms": 52610,
+      "speaker": "akiha",
+      "fra": "Quoi ? Mais..."
+    },
+    {
+      "start_ms": 52690,
+      "end_ms": 56100,
+      "speaker": "sion",
+      "fra": "Pour tenir des délais aussi déraisonnables,"
+    },
+    {
+      "start_ms": 56180,
+      "end_ms": 58350,
+      "speaker": "sion",
+      "fra": "elle a dû se modifier elle-même."
+    },
+    {
+      "start_ms": 58515,
+      "end_ms": 59945,
+      "speaker": "sion",
+      "fra": "Toutes mes excuses."
+    },
+    {
+      "start_ms": 60025,
+      "end_ms": 61905,
+      "speaker": "sion",
+      "fra": "J'ai mal évalué les risques,"
+    },
+    {
+      "start_ms": 61980,
+      "end_ms": 63925,
+      "speaker": "sion",
+      "fra": "et vous ai causé tant d'ennuis..."
+    },
+    {
+      "start_ms": 63300,
+      "end_ms": 65450,
+      "speaker": "akiha",
+      "fra": "Oh, ce n'est pas tout à fait..."
+    },
+    {
+      "start_ms": 65480,
+      "end_ms": 67125,
+      "speaker": "ries",
+      "fra": "J'ai un peu de mal à suivre,"
+    },
+    {
+      "start_ms": 67205,
+      "end_ms": 69430,
+      "speaker": "ries",
+      "fra": "mais couper le câble secteur suffirait ?"
+    },
+    {
+      "start_ms": 69510,
+      "end_ms": 72760,
+      "speaker": "sion",
+      "fra": "Non, ce n'est pas si simple."
+    },
+    {
+      "start_ms": 72855,
+      "end_ms": 75240,
+      "speaker": "sion",
+      "fra": "J'aurais prévu une alimentation de secours,"
+    },
+    {
+      "start_ms": 75320,
+      "end_ms": 77485,
+      "speaker": "sion",
+      "fra": "puis doublé les deux alimentations."
+    },
+    {
+      "start_ms": 77640,
+      "end_ms": 78695,
+      "speaker": "sion",
+      "fra": "Osiris Mk. II"
+    },
+    {
+      "start_ms": 78775,
+      "end_ms": 80500,
+      "speaker": "sion",
+      "fra": "a dû prendre ses précautions,"
+    },
+    {
+      "start_ms": 80685,
+      "end_ms": 82105,
+      "speaker": "sion",
+      "fra": "j'en suis certaine."
+    },
+    {
+      "start_ms": 82185,
+      "end_ms": 83915,
+      "speaker": "ries",
+      "fra": "Tu cherches trop loin, non ?"
+    },
+    {
+      "start_ms": 83995,
+      "end_ms": 86055,
+      "speaker": "satsuki",
+      "fra": "Vu que c'est le robot de Sion,"
+    },
+    {
+      "start_ms": 86350,
+      "end_ms": 88785,
+      "speaker": "satsuki",
+      "fra": "je parie qu'elle a raison."
+    },
+    {
+      "start_ms": 88865,
+      "end_ms": 90925,
+      "speaker": "sion",
+      "fra": "Si on coupe tous les câbles secteur"
+    },
+    {
+      "start_ms": 91005,
+      "end_ms": 92610,
+      "speaker": "sion",
+      "fra": "et qu'on retire la batterie,"
+    },
+    {
+      "start_ms": 92690,
+      "end_ms": 95385,
+      "speaker": "sion",
+      "fra": "on peut la mettre hors service temporairement."
+    },
+    {
+      "start_ms": 95465,
+      "end_ms": 96595,
+      "speaker": "ries",
+      "fra": "Où est la batterie ?"
+    },
+    {
+      "start_ms": 96675,
+      "end_ms": 97600,
+      "speaker": "sion",
+      "fra": "Sur sa tête."
+    },
+    {
+      "start_ms": 97680,
+      "end_ms": 100685,
+      "speaker": "satsuki",
+      "fra": "Ah, son grand chapeau, c'est une batterie !"
+    },
+    {
+      "start_ms": 100765,
+      "end_ms": 101595,
+      "speaker": "sion",
+      "fra": "Exact."
+    },
+    {
+      "start_ms": 101675,
+      "end_ms": 102345,
+      "speaker": "sion",
+      "fra": "Akiha."
+    },
+    {
+      "start_ms": 102425,
+      "end_ms": 104400,
+      "speaker": "akiha",
+      "fra": "O-oui, Sion ?"
+    },
+    {
+      "start_ms": 104480,
+      "end_ms": 106800,
+      "speaker": "sion",
+      "fra": "Votre question m'a rappelé un détail."
+    },
+    {
+      "start_ms": 107085,
+      "end_ms": 109995,
+      "speaker": "sion",
+      "fra": "En détournant le fil du témoin de charge, on pourrait"
+    },
+    {
+      "start_ms": 110075,
+      "end_ms": 112270,
+      "speaker": "sion",
+      "fra": "en théorie étendre ses fonctions."
+    },
+    {
+      "start_ms": 112450,
+      "end_ms": 116615,
+      "speaker": "sion",
+      "fra": "Mais qui saurait prendre le contrôle d'Osiris Mk. II ?"
+    },
+    {
+      "start_ms": 116695,
+      "end_ms": 119190,
+      "speaker": "sion",
+      "fra": "Moi seule, en principe."
+    },
+    {
+      "start_ms": 119885,
+      "end_ms": 122050,
+      "speaker": "akiha",
+      "fra": "La batterie... Je vois..."
+    }
+  ]
+}

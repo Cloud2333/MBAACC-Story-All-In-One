@@ -4,17 +4,31 @@ All art comes from the local archive. Coordinates and masks use the 800x600
 Japanese layout, with a few smaller sprite canvases in the comic sequences.
 """
 from bisect import bisect_left
-from io import BytesIO
-from functools import lru_cache
 from contextlib import nullcontext
+from functools import lru_cache
 import hashlib
+from io import BytesIO
 import json
 import math
 from pathlib import Path
+import sys
 
 import cv2
 import numpy as np
 from PIL import Image, ImageColor, ImageDraw, ImageFilter, ImageFont
+
+if __package__:
+    from .art_geometry import book_alpha
+else:
+    from art_geometry import book_alpha
+
+PATCH = str(Path(__file__).resolve().parents[2] / "source/patch")
+if PATCH not in sys.path:
+    sys.path.insert(0, PATCH)
+from asset_io import sha256_bytes
+
+
+# --- Scene Catalog & Source Helpers ---
 
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / ".build/work/heroine12_v2"
@@ -34,6 +48,13 @@ COMICS = (6, 43, 60, 63, 68, 79, 87, 101, 102)
 CREDITS = tuple(i for i, r in enumerate(ROWS) if r["eng"].startswith(("Music &", "Series &")))
 SCENES = BOSSES + PREVIEWS + COMICS + PODIUMS + BOARDS + SIGNS + CREDITS
 PART2_PATHS = frozenset(ROWS[i]["path"] for i in SCENES)
+_BOSSES_SET = frozenset(BOSSES)
+_PREVIEWS_SET = frozenset(PREVIEWS)
+_BOARDS_SET = frozenset(BOARDS)
+_PODIUMS_SET = frozenset(PODIUMS)
+_SIGNS_SET = frozenset(SIGNS)
+_COMICS_SET = frozenset(COMICS)
+_CREDITS_SET = frozenset(CREDITS)
 
 
 def matching_titles(boss_id, preview_id):
@@ -102,12 +123,23 @@ def gradient(size, stops, pad=0, direction=1):
     return Image.fromarray(a[:, None] if direction else a[None]).resize(size)
 
 
+# --- Lettering, Healing & Boss Logos ---
+
+@lru_cache(maxsize=64)
+def _ellipse_kernel(n):
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*n+1, 2*n+1))
+
+
+@lru_cache(maxsize=32)
+def _scale_lut(alpha):
+    return [round(v*alpha) for v in range(256)]
+
+
 def inflated(a, n):
     n = round(n)
     if n < 1:
         return a
-    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*n+1, 2*n+1))
-    return cv2.dilate(a, k)
+    return cv2.dilate(a, _ellipse_kernel(n))
 
 
 def letter(im, box, text, face="seguibl", fill="white", edges=(), shadow=None,
@@ -140,7 +172,7 @@ def letter(im, box, text, face="seguibl", fill="white", edges=(), shadow=None,
 
     if shadow:
         m = Image.fromarray(outer).filter(ImageFilter.GaussianBlur(blur*SS))
-        coat(m.point(lambda v: round(v*alpha)), shade, (round(dx*SS), round(dy*SS)))
+        coat(m.point(_scale_lut(alpha)), shade, (round(dx*SS), round(dy*SS)))
     if depth:
         n = round(depth*SS)
         wall = cv2.dilate(outer, np.ones((n+1, 1), np.uint8), anchor=(0, n))
@@ -293,9 +325,10 @@ def logo(im, i, box, mini=False):
         ink(.13, 0, .87, .23, "Fluffy Idol", "comicbd", "white", [(4, "#77451d")], angle=1.8)
         # Alternate the two original yolk colours on individual letters.
         advances = (61, 52, 62, 53, 53, 65, 62, 52, 28, 66)
+        total = sum(advances)
         start = 0
         for j, (ch, advance) in enumerate(zip("FLUFFCUEID", advances)):
-            end = start + advance/sum(advances)
+            end = start + advance/total
             # Leave room for both rotated contours. Area sampling confines
             # the antialiasing to the painted pixels on the miniature too.
             ink(start, .37-(j%3)*.026, end - (.031 if mini else .023), .97+(j%2)*.03, ch, "comicbd",
@@ -331,6 +364,8 @@ def blackboard(im):
     for y, text in ((140, "Month"), (168, "Day"), (206, "On"), (218, "Duty")):
         letter(im, (774, y, 794, y+9), text, HAND, "#f5f6ef", angle=2, texture=.53, fit=True)
 
+
+# --- Boss Introductions & Next-Episode Previews ---
 
 def ray_repair(im, bg, mask, center, r0, r1):
     """Continue rays underneath missing ink along their original vanishing point."""
@@ -410,7 +445,6 @@ def boss(i, im):
         fix([(712, 422, 722, 438)], lambda r,g,b: g>25, 1)
         box = (20, 420, 781, 538)
     elif i == 10:
-        bg = im.copy()
         # The small type below the original CCC48 square crosses both stockings.
         mask = area(im, (297, 465, 504, 515))
         a = np.array(im)
@@ -453,7 +487,8 @@ def boss(i, im):
         lower = 344.5 + .65*(x-549)
         upper = 312.5 + .85*(x-561)
         leg = (y<lower)&(y>upper)&(x>=546)&(x<638)
-        skin = np.asarray(source(i))[417:427, 497:503].mean((0, 1))
+        raw = source(i)
+        skin = np.asarray(raw)[417:427, 497:503].mean((0, 1))
         tint = np.clip(.67+.38*t-.12*np.exp(-abs(lower-y)/3.), .59, 1)
         a[leg] = tint[leg, None]*skin
         for v in (lower, upper):
@@ -462,16 +497,16 @@ def boss(i, im):
         m = area(im, (548, 291, 626, 291, 626, 406, 548, 406))
         heal(im, m, 0, donor=a, feather=1.2)
         # Reinsert the original untouched cuff and the toe side of the shin.
-        raw = source(i)
         heal(im, area(im, (619, 359, 651, 377, 657, 411, 620, 393)), 0, donor=raw, feather=3.5)
         box = (151, 178, 620, 387)
     elif i == 39:
-        bg = donor_image(source(108), 88, (188.67, 16.7, 1.128, 0), [
+        s108 = source(108)
+        bg = donor_image(s108.copy(), 88, (188.67, 16.7, 1.128, 0), [
             (278, 195, 467, 210, 454, 255, 441, 272, 423, 281, 422, 318, 457, 319, 471, 365,
              466, 380, 502, 406, 492, 418, 453, 406, 409, 434, 296, 429, 266, 382, 265, 344,
              240, 326, 236, 303, 247, 286, 273, 269, 249, 266, 253, 250, 260, 242, 244, 216)])
         heal(bg, area(im, (253, 316, 266, 289, 298, 276, 317, 300, 302, 309, 267, 330)),
-             0, donor=source(108))
+             0, donor=s108)
         fix([(214, 224, 577, 301), (104, 296, 698, 409)],
             lambda r,g,b: ((r>230)&(g>135)&(g<205)&(b>153))|
                           ((r>145)&(r>g+31)&(b<105)) | ((r>242)&(g>236)&(b>236)), 4, bg, .7)
@@ -718,14 +753,21 @@ def clear_bunny_crest(im):
     im.paste(pen, (10, 0), Image.fromarray(mask))
 
 
+@lru_cache(maxsize=1)
+def _emblem_template():
+    original = source(130)
+    size = (185, 83)
+    alpha = original.getchannel("A").resize(size, Image.Resampling.LANCZOS)
+    return original.size, (np.asarray(alpha) > 10).astype(np.uint8) * 255
+
+
 def emblem(im, x, y, logo_img, *, shiki=False):
     # The JP template registers at 185 x 83 on all twelve cards and the curtain.
     # Remove its ink and JPEG fringe, preserving the art in the transparent gaps.
     size = (185, 83)
-    original = source(130)
+    orig_size, mask_patch = _emblem_template()
     mask = np.zeros((im.height, im.width), np.uint8)
-    alpha = original.getchannel("A").resize(size, Image.Resampling.LANCZOS)
-    mask[y:y+83, x:x+185] = (np.asarray(alpha) > 10).astype(np.uint8) * 255
+    mask[y:y+83, x:x+185] = mask_patch
     heal(im, mask, 2, 5)
     if shiki:
         clear_bunny_crest(im)
@@ -736,7 +778,7 @@ def emblem(im, x, y, logo_img, *, shiki=False):
         else:
             import heroine12_en_art_ui as ui
         logo_img = ui.render(130)
-    if logo_img.mode != "RGBA" or logo_img.size != original.size:
+    if logo_img.mode != "RGBA" or logo_img.size != orig_size:
         raise ValueError("Expected the RGBA hub/img_logo03.png master")
     mark = logo_img.convert("RGBa").resize(size, Image.Resampling.LANCZOS).convert("RGBA")
     im.paste(mark, (x, y), mark)
@@ -805,6 +847,8 @@ def preview(i, im, logo_img=None):
         letter(im, (x, y, X, y+20), line, POP, "#e74894", [(2.6, "white")],
                (0, 0, 2, "white", .74), fit=True, align="left" if not dx else "center")
 
+
+# --- Podiums, Plaques, Comics & Credits ---
 
 def podium_hair_mask(orig16):
     """Extract the exact foreground hair lock hanging in front of podium frame 16."""
@@ -913,27 +957,7 @@ def comic(i, im):
         if letter.__name__ == "letter":
             def warp_book(lines, face_name, quad, pad_ratio=0.14):
                 f = font(face_name, 140)
-                glyphs = []
-                for ln in lines:
-                    gm = f.getmask(ln, mode="L")
-                    mi = Image.frombytes("L", gm.size, bytes(gm))
-                    glyphs.append(mi.crop(mi.getbbox()))
-                gap = round(max(g.height for g in glyphs) * 0.24)
-                tw = max(g.width for g in glyphs)
-                th = sum(g.height for g in glyphs) + gap * (len(glyphs) - 1)
-                mx, my = round(tw * pad_ratio), round(th * pad_ratio)
-                src = np.zeros((th + 2 * my, tw + 2 * mx), np.uint8)
-                cy = my
-                for g in glyphs:
-                    cx = mx + (tw - g.width) // 2
-                    src[cy:cy + g.height, cx:cx + g.width] = np.asarray(g)
-                    cy += g.height + gap
-                sh, sw = src.shape
-                ss = 4
-                dst = np.float32(quad) * ss
-                M = cv2.getPerspectiveTransform(np.float32([(0, 0), (sw, 0), (sw, sh), (0, sh)]), dst)
-                warped = cv2.warpPerspective(src, M, (im.width * ss, im.height * ss), flags=cv2.INTER_CUBIC)
-                alpha = Image.fromarray(warped).resize(im.size, Image.Resampling.LANCZOS)
+                alpha = book_alpha(f, lines, quad, im.size, pad_x=pad_ratio, pad_y=pad_ratio)
                 im.paste("#100d13", (0, 0), alpha)
             warp_book(["Serves", "you right!"], "comicbd", [(124, 73), (176, 114), (151, 153), (99, 113)])
             warp_book(["LOL"], "comicz", [(193, 126), (255, 136), (241, 166), (180, 156)])
@@ -995,15 +1019,30 @@ def md5_name(tag):
     return hashlib.md5(tag.encode("ascii")).hexdigest()
 
 
+_CREDIT_BG_MAP = {
+    md5_name(f"credit-{ep}_0{side}"): (
+        md5_name(f"credit-{({2: 1, 3: 1, 5: 4, 6: 4, 9: 8}.get(ep, ep) if side == 1 else ep)}_0{side}bg"),
+        side,
+    )
+    for ep in range(1, 14)
+    for side in (1, 2)
+}
+
+
 def credit_background(i):
-    for ep in range(1, 14):
-        for side in (1, 2):
-            if md5_name(f"credit-{ep}_0{side}") != Path(ROWS[i]["path"]).stem:
-                continue
-            if side == 1:
-                ep = {2:1, 3:1, 5:4, 6:4, 9:8}.get(ep, ep)
-            return plate(md5_name(f"credit-{ep}_0{side}bg")), side
-    raise ValueError(ROWS[i]["path"])
+    stem = Path(ROWS[i]["path"]).stem
+    match = _CREDIT_BG_MAP.get(stem)
+    if match is None:
+        raise ValueError(ROWS[i]["path"])
+    bg_hash, side = match
+    return plate(bg_hash), side
+
+
+@lru_cache(maxsize=1)
+def _type_moon_monogram():
+    a = np.asarray(source(75).crop((515, 519, 589, 580)))
+    alpha = Image.fromarray(np.clip((a[..., 0].astype(float) - 50) * 1.32, 0, 255).astype("uint8"))
+    return Image.fromarray(a), alpha, alpha.filter(ImageFilter.MaxFilter(5))
 
 
 def credits(i):
@@ -1076,12 +1115,10 @@ def credits(i):
                 raise ValueError("Unexpected production credit")
             run(x, y, 166, label, 14, True)
             # Preserve the original TYPE-MOON wordmark and monogram together.
-            a = np.asarray(source(75).crop((515, 519, 589, 580)))
-            alpha = Image.fromarray(np.clip((a[..., 0].astype(float)-50)*1.32, 0, 255).astype("uint8"))
+            monogram, alpha, dilated_alpha = _type_moon_monogram()
             if light:
-                im.paste(outline, (logo_x, logo_y, logo_x+74, logo_y+61),
-                         alpha.filter(ImageFilter.MaxFilter(5)))
-            im.paste(Image.fromarray(a), (logo_x, logo_y), alpha)
+                im.paste(outline, (logo_x, logo_y, logo_x+74, logo_y+61), dilated_alpha)
+            im.paste(monogram, (logo_x, logo_y), alpha)
 
         if i == 47:
             # Keep all copy above the characters on the final spring plate.
@@ -1101,21 +1138,23 @@ def credits(i):
     return im
 
 
+# --- Scene Dispatch, Export & Comparison Sheets ---
+
 def render_scene(i, logo_img=None, original=None):
-    if i in CREDITS:
+    if i in _CREDITS_SET:
         return credits(i)
     im = source(i) if original is None else original.copy()
-    if i in BOSSES:
+    if i in _BOSSES_SET:
         boss(i, im)
-    elif i in PREVIEWS:
+    elif i in _PREVIEWS_SET:
         preview(i, im, logo_img)
-    elif i in BOARDS:
+    elif i in _BOARDS_SET:
         blackboard(im)
-    elif i in PODIUMS:
+    elif i in _PODIUMS_SET:
         podium(i, im)
-    elif i in SIGNS:
+    elif i in _SIGNS_SET:
         complaint(im)
-    elif i in COMICS:
+    elif i in _COMICS_SET:
         comic(i, im)
     else:
         raise ValueError(i)
@@ -1129,7 +1168,7 @@ def render_part2(out_dir, logo_img=None):
         row = ROWS[i]
         reference = reference_path(i)
         data = reference.read_bytes()
-        if hashlib.sha256(data).hexdigest() != row["jp_sha256"]:
+        if sha256_bytes(data) != row["jp_sha256"]:
             raise ValueError(row["path"])
         # Rendering uses the verified JP plate. File format and alpha come from the site.
         site = SITE / row["original"]

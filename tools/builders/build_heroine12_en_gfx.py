@@ -4,11 +4,16 @@ build_v2 consumes eng_gfx_cache. Use --art-only to refresh just the English
 image/ and hub/ layers and their two review sheets during text review.
 """
 import argparse
-import hashlib
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageChops, ImageDraw
+
+PATCH = str(Path(__file__).resolve().parents[2] / "source/patch")
+if PATCH not in sys.path:
+    sys.path.insert(0, PATCH)
+from asset_io import relative_files, sha256_bytes, sha256_file
 
 if __package__:
     from . import heroine12_en_art_scenes as scenes, heroine12_en_art_ui as ui
@@ -26,7 +31,7 @@ HILL = 63
 def check_catalog():
     paths = [r["path"] for r in ROWS]
     if (ui.ROWS != ROWS or len(paths) != 138 or
-            hashlib.sha256("".join(paths).encode()).hexdigest() != ORDER_HASH):
+            sha256_bytes("".join(paths).encode()) != ORDER_HASH):
         raise ValueError("Reconcile image layouts with the new catalog first")
     first, second = ui.PART1_PATHS, scenes.PART2_PATHS
     if (len(first) != 64 or len(second) != 74 or first & second or
@@ -35,23 +40,13 @@ def check_catalog():
     for i, row in enumerate(ROWS):
         for language, key in (("jpn", "jp_sha256"), ("zh", "zh_sha256")):
             path = scenes.reference_path(i, language)
-            if hashlib.sha256(path.read_bytes()).hexdigest() != row[key]:
+            if sha256_file(path) != row[key]:
                 raise ValueError(f"Unexpected artwork reference: {path}")
     return paths
 
 
 def render_art(stage):
-    # The standalone UI renderer normally reads the staged layers directly.
-    # On a first build the same verified files still live in the two archives.
-    source = ui.source
-    try:
-        if any(not (root / row["path"]).is_file() for root in (ui.JP, ui.ZH) for row in ROWS):
-            def archive_source(i, root=ui.JP):
-                return scenes.source(i, "jpn" if root == ui.JP else "zh")
-            ui.source = archive_source
-        first = ui.render_part1(stage)
-    finally:
-        ui.source = source
+    first = ui.render_part1(stage)
     if first != ui.PART1_PATHS:
         raise ValueError("Incomplete Heroine12 UI pass")
     with Image.open(stage / LOGO) as logo:
@@ -132,31 +127,33 @@ def showcase(art, dest):
 
 
 def build_gfx(out, verify=False, *, art_only=False):
-    out = Path(out)
+    out = Path(out).resolve()
     art = out / ("eng/heroine12" if art_only else "eng_gfx_cache")
     paths = check_catalog()
     expected = set(paths)
-    existing = {p.relative_to(art).as_posix() for sub in ("image", "hub")
-                for p in (art / sub).rglob("*") if p.is_file()}
+    existing = relative_files(art, "image", "hub")
     if existing - expected:
         raise ValueError(f"Unexpected English artwork: {sorted(existing - expected)}")
+    if not verify:
+        out.mkdir(parents=True, exist_ok=True)
 
     # A failed render must not partially replace the previous set. Verification
     # also regenerates the two passes, but never writes into the destination.
-    with TemporaryDirectory(prefix="heroine12-art-") as folder:
+    with TemporaryDirectory(prefix="heroine12-art-", dir=None if verify else out) as folder:
         stage = Path(folder)
         render_art(stage)
-        actual = {p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()}
+        actual = relative_files(stage)
         if actual != expected:
             raise ValueError(f"Incorrect English output set: {sorted(actual ^ expected)}")
         for i, rel in enumerate(paths):
             check_art(stage / rel, i)
         for rel in paths:
+            src = stage / rel
             dest = art / rel
-            data = (stage / rel).read_bytes()
+            data = src.read_bytes()
             if not verify:
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(data)
+                src.replace(dest)
             if not dest.is_file() or dest.read_bytes() != data:
                 raise ValueError(f"Stale English artwork: {dest}")
 

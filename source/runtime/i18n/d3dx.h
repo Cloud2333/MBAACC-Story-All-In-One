@@ -1,9 +1,12 @@
 #pragma once
+// ID3DXFont COM proxy and D3DXCreateFontA redirect: maps ANSI draw/preload calls
+// through the active locale code page and preferred wide font family.
 #include "gdi.h"
 #include <unknwn.h>
 #include <new>
 
 namespace i18n::d3dx {
+// --- ID3DXFont ABI proxy ---
 // ABI-only ID3DXFont declaration. The SDK's opaque sprite, texture, device
 // and font descriptor pointers are forwarded unchanged.
 struct Font : IUnknown {
@@ -23,20 +26,13 @@ struct Font : IUnknown {
     virtual HRESULT STDMETHODCALLTYPE OnLostDevice() = 0;
     virtual HRESULT STDMETHODCALLTYPE OnResetDevice() = 0;
 };
-using Observer = void(*)(Font*, unsigned slot, DWORD caller, const void* text, int count,
-                         const RECT*, DWORD format, DWORD color) noexcept;
-inline Observer observe = nullptr;
-
 class FontProxy final : public Font {
     Font* real;
     std::atomic<ULONG> refs{1};
-    void trace(unsigned slot, const void* ret, const void* text, INT count,
-               const RECT* rect, DWORD flags, DWORD color) noexcept {
-        if (observe) observe(this, slot, DWORD(reinterpret_cast<uintptr_t>(ret) -
-                         reinterpret_cast<uintptr_t>(image)), text, count, rect, flags, color);
-    }
 public:
     explicit FontProxy(Font* f) : real(f) {}
+    FontProxy(const FontProxy&) = delete;
+    FontProxy& operator=(const FontProxy&) = delete;
     HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** out) override {
         if (!out) return E_POINTER;
         *out = nullptr;
@@ -70,38 +66,52 @@ public:
     }
     HRESULT STDMETHODCALLTYPE PreloadCharacters(UINT a, UINT b) override { return real->PreloadCharacters(a, b); }
     HRESULT STDMETHODCALLTYPE PreloadGlyphs(UINT a, UINT b) override { return real->PreloadGlyphs(a, b); }
-    static bool convertA(LPCSTR s, INT count, std::wstring& out) {
-        out = wideText(s, count, codePage(currentLang()));
-        return !(out.empty() && count && (count > 0 || *s));
+    template <class Fn>
+    static auto withWideA(LPCSTR s, INT count, Fn&& fn) {
+        if (count == 0) return fn(L"", 0);
+        if (count < 0 && !*s) return fn(L"", -1);
+        const UINT cp = codePage(currentLang());
+        wchar_t stackBuf[256];
+        const int cap = count < 0 ? static_cast<int>(std::size(stackBuf))
+                                  : static_cast<int>(std::size(stackBuf) - 1);
+        const int n = MultiByteToWideChar(cp, MB_ERR_INVALID_CHARS, s, count, stackBuf, cap);
+        if (n > 0) {
+            if (count > 0) stackBuf[n] = L'\0';
+            return fn(stackBuf, count < 0 ? -1 : n);
+        }
+        if (GetLastError() == ERROR_INSUFFICIENT_BUFFER) {
+            const std::wstring w = wideText(s, count, cp);
+            if (!w.empty()) return fn(w.c_str(), count < 0 ? -1 : static_cast<int>(w.size()));
+        }
+        return fn(nullptr, 0);
     }
     HRESULT STDMETHODCALLTYPE PreloadTextA(LPCSTR s, INT count) override {
         if (!s || count < -1) return E_INVALIDARG;
         try {
-            std::wstring w;
-            if (!convertA(s, count, w)) return E_INVALIDARG;
-            return real->PreloadTextW(w.c_str(), count < 0 ? -1 : int(w.size()));
+            return withWideA(s, count, [&](LPCWSTR w, INT n) {
+                return w ? real->PreloadTextW(w, n) : E_INVALIDARG;
+            });
         } catch (...) { return E_OUTOFMEMORY; }
     }
     HRESULT STDMETHODCALLTYPE PreloadTextW(LPCWSTR s, INT n) override { return real->PreloadTextW(s, n); }
     INT STDMETHODCALLTYPE DrawTextA(void* sprite, LPCSTR s, INT count, RECT* box,
                                     DWORD flags, DWORD color) override {
-        trace(14, _ReturnAddress(), s, count, box, flags, color);
         if (!s || count < -1) return 0;
         try {
-            std::wstring w;
-            if (!convertA(s, count, w)) return 0;
-            return real->DrawTextW(sprite, w.c_str(), count < 0 ? -1 : int(w.size()), box, flags, color);
+            return withWideA(s, count, [&](LPCWSTR w, INT n) {
+                return w ? real->DrawTextW(sprite, w, n, box, flags, color) : 0;
+            });
         } catch (...) { return 0; }
     }
     INT STDMETHODCALLTYPE DrawTextW(void* sprite, LPCWSTR s, INT count, RECT* box,
                                     DWORD flags, DWORD color) override {
-        trace(15, _ReturnAddress(), s, count, box, flags, color);
         return real->DrawTextW(sprite, s, count, box, flags, color);
     }
     HRESULT STDMETHODCALLTYPE OnLostDevice() override { return real->OnLostDevice(); }
     HRESULT STDMETHODCALLTYPE OnResetDevice() override { return real->OnResetDevice(); }
 };
 
+// --- D3DXCreateFontA redirect ---
 using CreateW = HRESULT(WINAPI*)(void*, INT, UINT, UINT, UINT, BOOL, DWORD, DWORD, DWORD,
                                  DWORD, LPCWSTR, Font**);
 inline CreateW siblingFactory() {

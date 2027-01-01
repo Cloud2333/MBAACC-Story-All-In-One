@@ -1,0 +1,654 @@
+{
+  "source_sha256": "71ec4adae3c34d591f0064022e0413bb21d8769ed54cbb8e40d3609d7be0e468",
+  "duration_ms": 412853,
+  "cues": [
+    {
+      "start_ms": 3625,
+      "end_ms": 9480,
+      "speaker": "ries",
+      "fra": "(Début août. Trafic routier : environ cent voitures par heure.)"
+    },
+    {
+      "start_ms": 9560,
+      "end_ms": 13910,
+      "speaker": "ries",
+      "fra": "(Chemins de fer nationaux : au bas mot, des centaines de voyageurs par jour.)"
+    },
+    {
+      "start_ms": 14100,
+      "end_ms": 17430,
+      "speaker": "ries",
+      "fra": "(Température : probablement au-dessus de 36 degrés.)"
+    },
+    {
+      "start_ms": 18565,
+      "end_ms": 22300,
+      "speaker": "ries",
+      "fra": "(Cet été-là, la chaleur nous coupait le souffle.)"
+    },
+    {
+      "start_ms": 22380,
+      "end_ms": 28250,
+      "speaker": "ries",
+      "fra": "(« On suffoque comme un poisson hors de l'eau », a dit quelqu'un... ou peut-être pas.)"
+    },
+    {
+      "start_ms": 29735,
+      "end_ms": 32285,
+      "speaker": "ries",
+      "fra": "(Ainsi débuta mon été.)"
+    },
+    {
+      "start_ms": 32365,
+      "end_ms": 34830,
+      "speaker": "ries",
+      "fra": "(L'été de Riesbyfe Stridberg.)"
+    },
+    {
+      "start_ms": 35415,
+      "end_ms": 39875,
+      "speaker": "ries",
+      "fra": "(Après l'affaire TATARI, pour diverses raisons, j'ai quitté les chevaliers de l'Église.)"
+    },
+    {
+      "start_ms": 40260,
+      "end_ms": 44770,
+      "speaker": "ries",
+      "fra": "(De ma ruelle, je contemple la grand-rue, brûlante comme une poêle.)"
+    },
+    {
+      "start_ms": 45790,
+      "end_ms": 48505,
+      "speaker": "ries",
+      "fra": "(L'été japonais est plus torride qu'on ne le dit.)"
+    },
+    {
+      "start_ms": 48585,
+      "end_ms": 51320,
+      "speaker": "ries",
+      "fra": "(Chaleur, humidité... Rien à voir avec la Suède.)"
+    },
+    {
+      "start_ms": 51890,
+      "end_ms": 55640,
+      "speaker": "ries",
+      "fra": "(Je commence à saisir la vision japonaise de la religion.)"
+    },
+    {
+      "start_ms": 56425,
+      "end_ms": 59535,
+      "speaker": "ries",
+      "fra": "(Pratiquer l'ascèse sous un tel climat...)"
+    },
+    {
+      "start_ms": 59615,
+      "end_ms": 60765,
+      "speaker": "ries",
+      "fra": "(Je vois.)"
+    },
+    {
+      "start_ms": 60845,
+      "end_ms": 63415,
+      "speaker": "ries",
+      "fra": "(D'où l'étrange complexité du zen.)"
+    },
+    {
+      "start_ms": 68255,
+      "end_ms": 72470,
+      "speaker": "sion",
+      "fra": "Hmm... Voilà un divertissement tout à fait remarquable."
+    },
+    {
+      "start_ms": 72815,
+      "end_ms": 74785,
+      "speaker": "sion",
+      "fra": "L'industrie otaku aboutit donc"
+    },
+    {
+      "start_ms": 74865,
+      "end_ms": 78650,
+      "speaker": "sion",
+      "fra": "à des œuvres de fans qui en inspirent d'autres à l'infini ?"
+    },
+    {
+      "start_ms": 79570,
+      "end_ms": 81900,
+      "speaker": "sion",
+      "fra": "De quoi épater même Frank Tipler."
+    },
+    {
+      "start_ms": 82715,
+      "end_ms": 85590,
+      "speaker": "ries",
+      "fra": "(À l'ombre, Sion lit un vieux magazine.)"
+    },
+    {
+      "start_ms": 85885,
+      "end_ms": 89430,
+      "speaker": "ries",
+      "fra": "(La sueur qui perle à son front me trouble un peu.)"
+    },
+    {
+      "start_ms": 90580,
+      "end_ms": 94200,
+      "speaker": "ries",
+      "fra": "(C'est une brillante alchimiste, et mon amie.)"
+    },
+    {
+      "start_ms": 94800,
+      "end_ms": 98850,
+      "speaker": "ries",
+      "fra": "(Si elle rentrait à l'Institut Atlas, elle en serait la prochaine directrice.)"
+    },
+    {
+      "start_ms": 98930,
+      "end_ms": 101620,
+      "speaker": "ries",
+      "fra": "(Curieusement, elle adore vivre dans la rue.)"
+    },
+    {
+      "start_ms": 102710,
+      "end_ms": 107480,
+      "speaker": "ries",
+      "fra": "(À demi vampire, elle a encore le luxe de sentir la chaleur.)"
+    },
+    {
+      "start_ms": 109685,
+      "end_ms": 113395,
+      "speaker": "satsuki",
+      "fra": "Ouuuh... J'ai trop faim..."
+    },
+    {
+      "start_ms": 113475,
+      "end_ms": 115790,
+      "speaker": "satsuki",
+      "fra": "Et j'ai soif..."
+    },
+    {
+      "start_ms": 115885,
+      "end_ms": 119355,
+      "speaker": "satsuki",
+      "fra": "Hein ? Ries, qu'est-ce que tu fais là en plein midi ?"
+    },
+    {
+      "start_ms": 119565,
+      "end_ms": 121620,
+      "speaker": "satsuki",
+      "fra": "Tu ne joues pas du violon aujourd'hui ?"
+    },
+    {
+      "start_ms": 121700,
+      "end_ms": 124620,
+      "speaker": "ries",
+      "fra": "On est en congé pour la fête d'Obon, paraît-il."
+    },
+    {
+      "start_ms": 124700,
+      "end_ms": 127150,
+      "speaker": "ries",
+      "fra": "L'établissement ferme deux jours environ."
+    },
+    {
+      "start_ms": 127275,
+      "end_ms": 130650,
+      "speaker": "ries",
+      "fra": "On m'a prévenue trop tard pour organiser autre chose,"
+    },
+    {
+      "start_ms": 130865,
+      "end_ms": 132820,
+      "speaker": "ries",
+      "fra": "alors je suis là à tourner en rond."
+    },
+    {
+      "start_ms": 132900,
+      "end_ms": 135955,
+      "speaker": "satsuki",
+      "fra": "Ah, c'est pour ça que tu es encore en costume !"
+    },
+    {
+      "start_ms": 136035,
+      "end_ms": 137860,
+      "speaker": "satsuki",
+      "fra": "Mais c'est fou, ça !"
+    },
+    {
+      "start_ms": 137940,
+      "end_ms": 140405,
+      "speaker": "satsuki",
+      "fra": "Pas une goutte de sueur, Ries !"
+    },
+    {
+      "start_ms": 140485,
+      "end_ms": 146170,
+      "speaker": "ries",
+      "fra": "Oh, eh bien... le chaud et le froid ne me dérangent pas vraiment."
+    },
+    {
+      "start_ms": 147510,
+      "end_ms": 150135,
+      "speaker": "ries",
+      "fra": "(Dans l'ombre, Satsuki s'éveille.)"
+    },
+    {
+      "start_ms": 150590,
+      "end_ms": 152390,
+      "speaker": "ries",
+      "fra": "(Six mois avant mon arrivée,)"
+    },
+    {
+      "start_ms": 152725,
+      "end_ms": 155705,
+      "speaker": "ries",
+      "fra": "(cette lycéenne s'est installée avec Sion.)"
+    },
+    {
+      "start_ms": 156070,
+      "end_ms": 159670,
+      "speaker": "ries",
+      "fra": "(Ou plutôt, cette ancienne lycéenne.)"
+    },
+    {
+      "start_ms": 160460,
+      "end_ms": 162785,
+      "speaker": "ries",
+      "fra": "(Un Apôtre Mort a bu son sang.)"
+    },
+    {
+      "start_ms": 162865,
+      "end_ms": 167160,
+      "speaker": "ries",
+      "fra": "(Son don d'adaptation l'a sauvée par miracle. La voilà vampire.)"
+    },
+    {
+      "start_ms": 168480,
+      "end_ms": 171580,
+      "speaker": "ries",
+      "fra": "(Tout comme Sion, elle transpire.)"
+    },
+    {
+      "start_ms": 172560,
+      "end_ms": 174425,
+      "speaker": "ries",
+      "fra": "(Je retire ce que j'ai dit.)"
+    },
+    {
+      "start_ms": 174505,
+      "end_ms": 177210,
+      "speaker": "ries",
+      "fra": "(Même les vampires ont chaud, semble-t-il.)"
+    },
+    {
+      "start_ms": 177585,
+      "end_ms": 182010,
+      "speaker": "ries",
+      "fra": "(Sion parvient à bloquer sa transformation et reste à demi vampire,)"
+    },
+    {
+      "start_ms": 182165,
+      "end_ms": 185930,
+      "speaker": "ries",
+      "fra": "(mais Satsuki a déjà un corps entièrement vampirique.)"
+    },
+    {
+      "start_ms": 186810,
+      "end_ms": 191670,
+      "speaker": "ries",
+      "fra": "(La chaleur et le soleil d'été doivent être un supplice pour elle.)"
+    },
+    {
+      "start_ms": 191990,
+      "end_ms": 195430,
+      "speaker": "ries",
+      "fra": "(Pourtant, son sourire radieux me donne encore le vertige.)"
+    },
+    {
+      "start_ms": 196715,
+      "end_ms": 199560,
+      "speaker": "ries",
+      "fra": "(Quant à moi, contrairement à elles,)"
+    },
+    {
+      "start_ms": 199660,
+      "end_ms": 202060,
+      "speaker": "ries",
+      "fra": "(j'ai un corps à peu près ordinaire.)"
+    },
+    {
+      "start_ms": 202665,
+      "end_ms": 205465,
+      "speaker": "ries",
+      "fra": "(J'étais chargée de chasser les vampires.)"
+    },
+    {
+      "start_ms": 205780,
+      "end_ms": 208115,
+      "speaker": "ries",
+      "fra": "(Me voilà leur garde du corps...)"
+    },
+    {
+      "start_ms": 208195,
+      "end_ms": 209945,
+      "speaker": "ries",
+      "fra": "(et leur amie.)"
+    },
+    {
+      "start_ms": 210305,
+      "end_ms": 216600,
+      "speaker": "ries",
+      "fra": "(Pour l'Exécuteur, je ne saurais tomber plus bas. Peu m'importe.)"
+    },
+    {
+      "start_ms": 216980,
+      "end_ms": 219960,
+      "speaker": "ries",
+      "fra": "(La vie est tellement plus gaie de ce côté !)"
+    },
+    {
+      "start_ms": 220545,
+      "end_ms": 225335,
+      "speaker": "ries",
+      "fra": "(Même en changeant de camp, aucun doute tant que je peux servir de bouclier à quelqu'un.)"
+    },
+    {
+      "start_ms": 228925,
+      "end_ms": 232855,
+      "speaker": "ries",
+      "fra": "(Quoi qu'il en soit, cette journée s'annonce paisible.)"
+    },
+    {
+      "start_ms": 233255,
+      "end_ms": 235600,
+      "speaker": "ries",
+      "fra": "(Une journée de repos, ça faisait longtemps.)"
+    },
+    {
+      "start_ms": 236100,
+      "end_ms": 240600,
+      "speaker": "ries",
+      "fra": "(Si elle se passait sans incident, je ne demanderais rien de plus...)"
+    },
+    {
+      "start_ms": 246730,
+      "end_ms": 251375,
+      "speaker": "ries",
+      "fra": "MELTY BLOOD - Fiction audio : Ces dames dans l'eau"
+    },
+    {
+      "start_ms": 260305,
+      "end_ms": 263230,
+      "speaker": "satsuki",
+      "fra": "Haaah... Il fait encore une chaleur écrasante..."
+    },
+    {
+      "start_ms": 263645,
+      "end_ms": 266810,
+      "speaker": "sion",
+      "fra": "En effet. Très exactement 36,3 degrés."
+    },
+    {
+      "start_ms": 267100,
+      "end_ms": 269945,
+      "speaker": "sion",
+      "fra": "Soit environ un demi-degré de moins qu'hier."
+    },
+    {
+      "start_ms": 270110,
+      "end_ms": 272150,
+      "speaker": "satsuki",
+      "fra": "C'est vraiment l'été !"
+    },
+    {
+      "start_ms": 272230,
+      "end_ms": 277250,
+      "speaker": "sion",
+      "fra": "Oui. Thermomètre et calendrier s'accordent : c'est bel et bien l'été."
+    },
+    {
+      "start_ms": 279410,
+      "end_ms": 281050,
+      "speaker": "sion",
+      "fra": "Tu ne tiens pas en place."
+    },
+    {
+      "start_ms": 281130,
+      "end_ms": 283185,
+      "speaker": "sion",
+      "fra": "Un souci, Satsuki ?"
+    },
+    {
+      "start_ms": 283265,
+      "end_ms": 287505,
+      "speaker": "satsuki",
+      "fra": "Euh... Dis, j'aimerais bien aller à la piscine..."
+    },
+    {
+      "start_ms": 288360,
+      "end_ms": 290940,
+      "speaker": "sion",
+      "fra": "Il y a une piscine à Misaki, non ?"
+    },
+    {
+      "start_ms": 291020,
+      "end_ms": 292665,
+      "speaker": "sion",
+      "fra": "Tout près, d'ailleurs."
+    },
+    {
+      "start_ms": 292745,
+      "end_ms": 294945,
+      "speaker": "sion",
+      "fra": "À quinze secondes en ligne droite."
+    },
+    {
+      "start_ms": 295025,
+      "end_ms": 297800,
+      "speaker": "satsuki",
+      "fra": "C'est dans ma tête que c'est loin !"
+    },
+    {
+      "start_ms": 298170,
+      "end_ms": 299370,
+      "speaker": "sion",
+      "fra": "Dans ta tête... ?"
+    },
+    {
+      "start_ms": 299860,
+      "end_ms": 302585,
+      "speaker": "sion",
+      "fra": "Ah, c'est une question d'argent ?"
+    },
+    {
+      "start_ms": 302765,
+      "end_ms": 304610,
+      "speaker": "sion",
+      "fra": "Dans ce cas, vas-y la nuit."
+    },
+    {
+      "start_ms": 304690,
+      "end_ms": 305910,
+      "speaker": "sion",
+      "fra": "Ce sera gratuit."
+    },
+    {
+      "start_ms": 305990,
+      "end_ms": 311145,
+      "speaker": "satsuki",
+      "fra": "Gratuit, c'est bien, mais à cette heure-là, les toboggans ne marchent plus,"
+    },
+    {
+      "start_ms": 311225,
+      "end_ms": 313365,
+      "speaker": "satsuki",
+      "fra": "et la rivière n'a plus de courant !"
+    },
+    {
+      "start_ms": 313445,
+      "end_ms": 315600,
+      "speaker": "sion",
+      "fra": "Fais donc ce petit sacrifice."
+    },
+    {
+      "start_ms": 315770,
+      "end_ms": 319800,
+      "speaker": "sion",
+      "fra": "Parmi nous, Ries est la seule à gagner de l'argent."
+    },
+    {
+      "start_ms": 320095,
+      "end_ms": 322710,
+      "speaker": "sion",
+      "fra": "Gaspiller nos économies en loisirs..."
+    },
+    {
+      "start_ms": 322790,
+      "end_ms": 326620,
+      "speaker": "ries",
+      "fra": "Ça ne me gêne pas. Je peux payer les entrées à la piscine."
+    },
+    {
+      "start_ms": 326620,
+      "end_ms": 328705,
+      "speaker": "sion",
+      "fra": "Ries, tais-toi, je te prie."
+    },
+    {
+      "start_ms": 328785,
+      "end_ms": 331180,
+      "speaker": "sion",
+      "fra": "Ne gâte pas trop Satsuki."
+    },
+    {
+      "start_ms": 331475,
+      "end_ms": 334070,
+      "speaker": "sion",
+      "fra": "Et toi, pense un peu à ta condition."
+    },
+    {
+      "start_ms": 334190,
+      "end_ms": 336140,
+      "speaker": "sion",
+      "fra": "De jour, c'est trop. Il y a le soleil,"
+    },
+    {
+      "start_ms": 336360,
+      "end_ms": 338730,
+      "speaker": "sion",
+      "fra": "il y a les regards, il y a le prix..."
+    },
+    {
+      "start_ms": 338810,
+      "end_ms": 341395,
+      "speaker": "sion",
+      "fra": "Il y a de quoi dire non, tout de même !"
+    },
+    {
+      "start_ms": 341475,
+      "end_ms": 345305,
+      "speaker": "satsuki",
+      "fra": "Ouuuh... Je savais bien que tu dirais non, Sion..."
+    },
+    {
+      "start_ms": 346635,
+      "end_ms": 348995,
+      "speaker": "satsuki",
+      "fra": "Tant pis, je m'en passerai."
+    },
+    {
+      "start_ms": 349075,
+      "end_ms": 351175,
+      "speaker": "ries",
+      "fra": "Pourquoi abandonner, Satsuki ?"
+    },
+    {
+      "start_ms": 351255,
+      "end_ms": 354795,
+      "speaker": "ries",
+      "fra": "On n'a qu'à y aller la nuit ! Si tu veux, je t'accompagne."
+    },
+    {
+      "start_ms": 354875,
+      "end_ms": 359920,
+      "speaker": "satsuki",
+      "fra": "Ah, non... C'est gentil, mais laisse tomber, finalement."
+    },
+    {
+      "start_ms": 360000,
+      "end_ms": 366240,
+      "speaker": "satsuki",
+      "fra": "Je voulais juste aller m'amuser avec toi et Sion, comme n'importe quelle fille..."
+    },
+    {
+      "start_ms": 366320,
+      "end_ms": 367445,
+      "speaker": "sion",
+      "fra": "Satsuki..."
+    },
+    {
+      "start_ms": 367525,
+      "end_ms": 371160,
+      "speaker": "ries",
+      "fra": "C'était donc ça... Pardonne-moi, Satsuki."
+    },
+    {
+      "start_ms": 371255,
+      "end_ms": 375890,
+      "speaker": "ries",
+      "fra": "Ce n'est pas à moi de le dire, mais Sion n'a jamais su s'amuser."
+    },
+    {
+      "start_ms": 375970,
+      "end_ms": 381370,
+      "speaker": "ries",
+      "fra": "Elle est juste maladroite, n'y fais pas attention. Allons-y tout de suite, toutes les deux."
+    },
+    {
+      "start_ms": 381505,
+      "end_ms": 384820,
+      "speaker": "ries",
+      "fra": "Ne t'en fais pas, je compenserai l'absence de Sion."
+    },
+    {
+      "start_ms": 384900,
+      "end_ms": 387055,
+      "speaker": "sion",
+      "fra": "Toi, là ! Cesse de la gâter !"
+    },
+    {
+      "start_ms": 387215,
+      "end_ms": 389200,
+      "speaker": "sion",
+      "fra": "Qui a dit que je ne venais pas ?"
+    },
+    {
+      "start_ms": 389280,
+      "end_ms": 392850,
+      "speaker": "sion",
+      "fra": "Pour nager en plein jour, les solutions ne manquent pas."
+    },
+    {
+      "start_ms": 392850,
+      "end_ms": 394430,
+      "speaker": "satsuki",
+      "fra": "Tu viens à la piscine aussi ?!"
+    },
+    {
+      "start_ms": 394755,
+      "end_ms": 399640,
+      "speaker": "sion",
+      "fra": "Oui. Inutile de m'y opposer, Ries t'y emmènera de toute façon."
+    },
+    {
+      "start_ms": 399920,
+      "end_ms": 402350,
+      "speaker": "sion",
+      "fra": "Cependant, j'ai une condition."
+    },
+    {
+      "start_ms": 402550,
+      "end_ms": 406425,
+      "speaker": "sion",
+      "fra": "Pour sortir en plein jour, faisons d'abord venir une experte."
+    }
+  ]
+}

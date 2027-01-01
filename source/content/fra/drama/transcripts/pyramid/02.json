@@ -1,0 +1,702 @@
+{
+  "id": "pyramid/02",
+  "locale": "fra",
+  "cues": [
+    {
+      "start_ms": 3915,
+      "end_ms": 5355,
+      "speaker": "sion",
+      "fra": "Merci d'avoir attendu."
+    },
+    {
+      "start_ms": 5435,
+      "end_ms": 7185,
+      "speaker": "sion",
+      "fra": "En route."
+    },
+    {
+      "start_ms": 7505,
+      "end_ms": 9800,
+      "speaker": "satsuki",
+      "fra": "Hi hi ! J'ai trop hâte !"
+    },
+    {
+      "start_ms": 9970,
+      "end_ms": 13050,
+      "speaker": "ries",
+      "fra": "Je ne demande pas un studio d'enregistrement,"
+    },
+    {
+      "start_ms": 13130,
+      "end_ms": 15945,
+      "speaker": "ries",
+      "fra": "mais au moins l'isolation d'un box de karaoké."
+    },
+    {
+      "start_ms": 16025,
+      "end_ms": 17610,
+      "speaker": "sion",
+      "fra": "Aucun problème."
+    },
+    {
+      "start_ms": 17690,
+      "end_ms": 20410,
+      "speaker": "sion",
+      "fra": "Le principe de ce robot est simple."
+    },
+    {
+      "start_ms": 20650,
+      "end_ms": 23705,
+      "speaker": "sion",
+      "fra": "Un simple modèle SimHouse, pas SimCity..."
+    },
+    {
+      "start_ms": 23990,
+      "end_ms": 25870,
+      "speaker": "sion",
+      "fra": "Il trouvera aisément l'optimum."
+    },
+    {
+      "start_ms": 26135,
+      "end_ms": 27090,
+      "speaker": "satsuki",
+      "fra": "Ah, d'accord !"
+    },
+    {
+      "start_ms": 27170,
+      "end_ms": 30325,
+      "speaker": "satsuki",
+      "fra": "Si tu le dis, Sion, je suis rassurée !"
+    },
+    {
+      "start_ms": 30405,
+      "end_ms": 35495,
+      "speaker": "satsuki",
+      "fra": "Youpi ! Demain, j'aurai enfin ma maison de plain-pied avec un toit, comme dans mes rêves !"
+    },
+    {
+      "start_ms": 35580,
+      "end_ms": 37125,
+      "speaker": "ries",
+      "fra": "Hé hé hé..."
+    },
+    {
+      "start_ms": 37205,
+      "end_ms": 39340,
+      "speaker": "ries",
+      "fra": "Tu es peu exigeante, Satsuki."
+    },
+    {
+      "start_ms": 39420,
+      "end_ms": 43960,
+      "speaker": "ries",
+      "fra": "Tant qu'à faire, tu pourrais au moins rêver d'un pavillon avec jardin."
+    },
+    {
+      "start_ms": 48850,
+      "end_ms": 52090,
+      "speaker": "sion",
+      "fra": "(À mon sens, Ries n'est guère plus exigeante.)"
+    },
+    {
+      "start_ms": 52475,
+      "end_ms": 55450,
+      "speaker": "sion",
+      "fra": "(Nos ruelles forment un dédale en toile d'araignée.)"
+    },
+    {
+      "start_ms": 55740,
+      "end_ms": 58135,
+      "speaker": "sion",
+      "fra": "(Certes, l'espace est restreint,)"
+    },
+    {
+      "start_ms": 58215,
+      "end_ms": 61945,
+      "speaker": "sion",
+      "fra": "(mais il devrait être aussi polyvalent qu'un petit labo.)"
+    },
+    {
+      "start_ms": 63760,
+      "end_ms": 68015,
+      "speaker": "sion",
+      "fra": "(Ainsi, toutes trois, chacune avec ses propres attentes,)"
+    },
+    {
+      "start_ms": 68095,
+      "end_ms": 71610,
+      "speaker": "sion",
+      "fra": "(nous avons quitté notre chère ruelle en bavardant gaiement.)"
+    },
+    {
+      "start_ms": 73565,
+      "end_ms": 78840,
+      "speaker": "sion",
+      "fra": "(Mais quand nous nous sommes retrouvées dans la ruelle le lendemain soir,)"
+    },
+    {
+      "start_ms": 79025,
+      "end_ms": 82550,
+      "speaker": "sion",
+      "fra": "(ce qui nous attendait défiait toutes nos prévisions.)"
+    },
+    {
+      "start_ms": 85365,
+      "end_ms": 87895,
+      "speaker": "sion",
+      "fra": "MELTY BLOOD - Fiction audio"
+    },
+    {
+      "start_ms": 88365,
+      "end_ms": 90320,
+      "speaker": "sion",
+      "fra": "Nuit à la pyramide de la Ruelle"
+    },
+    {
+      "start_ms": 106005,
+      "end_ms": 108170,
+      "speaker": "satsuki",
+      "fra": "Dis... Sion ?"
+    },
+    {
+      "start_ms": 108230,
+      "end_ms": 110905,
+      "speaker": "sion",
+      "fra": "Non. Il y a forcément une erreur."
+    },
+    {
+      "start_ms": 111130,
+      "end_ms": 113160,
+      "speaker": "sion",
+      "fra": "Je soupçonne un complot d'État."
+    },
+    {
+      "start_ms": 113240,
+      "end_ms": 115465,
+      "speaker": "sion",
+      "fra": "Oui, oui. C'est bien ça."
+    },
+    {
+      "start_ms": 115545,
+      "end_ms": 118550,
+      "speaker": "sion",
+      "fra": "Échec ? Responsabilité ? Ça ne me regarde pas, enfin..."
+    },
+    {
+      "start_ms": 118600,
+      "end_ms": 120235,
+      "speaker": "sion",
+      "fra": "Ça, je l'avais pas vu venir !"
+    },
+    {
+      "start_ms": 120315,
+      "end_ms": 122800,
+      "speaker": "satsuki",
+      "fra": "Hé, Sion... Reviens parmi nous !"
+    },
+    {
+      "start_ms": 123080,
+      "end_ms": 126460,
+      "speaker": "satsuki",
+      "fra": "C'est bien une pyramide, là, on est d'accord ?"
+    },
+    {
+      "start_ms": 126540,
+      "end_ms": 127970,
+      "speaker": "ries",
+      "fra": "Ha ha ha ha !"
+    },
+    {
+      "start_ms": 128050,
+      "end_ms": 131015,
+      "speaker": "ries",
+      "fra": "Un parti pris architectural audacieux."
+    },
+    {
+      "start_ms": 131095,
+      "end_ms": 135040,
+      "speaker": "ries",
+      "fra": "Ça fait longtemps que je le pense, Sion. Tu n'as aucun sens artistique."
+    },
+    {
+      "start_ms": 135040,
+      "end_ms": 137845,
+      "speaker": "sion",
+      "fra": "Je vous dis que ce n'est pas ma faute !"
+    },
+    {
+      "start_ms": 137925,
+      "end_ms": 143855,
+      "speaker": "sion",
+      "fra": "J'ai bien précisé de ne rénover que l'intérieur et de préserver au mieux l'aspect extérieur."
+    },
+    {
+      "start_ms": 143935,
+      "end_ms": 148695,
+      "speaker": "sion",
+      "fra": "On ne devait agrandir qu'en sous-sol. Je n'ai rien autorisé en surfa..."
+    },
+    {
+      "start_ms": 149710,
+      "end_ms": 151460,
+      "speaker": "sion",
+      "fra": "Ah, quelqu'un vient."
+    },
+    {
+      "start_ms": 152095,
+      "end_ms": 155735,
+      "speaker": "kohaku",
+      "fra": "Par ici, mademoiselle Akiha ! Suivez-moi !"
+    },
+    {
+      "start_ms": 159065,
+      "end_ms": 164675,
+      "speaker": "akiha",
+      "fra": "Quelle surprise ! Moi qui croyais encore à une de tes farces de mauvais goût !"
+    },
+    {
+      "start_ms": 164755,
+      "end_ms": 167545,
+      "speaker": "kohaku",
+      "fra": "Qu'en dites-vous, mademoiselle Akiha ?"
+    },
+    {
+      "start_ms": 167655,
+      "end_ms": 172750,
+      "speaker": "kohaku",
+      "fra": "On voit bien qu'on va s'amuser ! Vous n'avez pas hâte ?"
+    },
+    {
+      "start_ms": 172910,
+      "end_ms": 177305,
+      "speaker": "akiha",
+      "fra": "À voir ton ravissement, la situation doit être fort grave."
+    },
+    {
+      "start_ms": 177385,
+      "end_ms": 182230,
+      "speaker": "kohaku",
+      "fra": "Quoi ?! Dès que je me réjouis, vous décrétez l'état d'urgence ?!"
+    },
+    {
+      "start_ms": 182400,
+      "end_ms": 185555,
+      "speaker": "kohaku",
+      "fra": "Que ma joie vous serve de critère, ça me peine !"
+    },
+    {
+      "start_ms": 185635,
+      "end_ms": 188740,
+      "speaker": "sion",
+      "fra": "Ces voix... Docteur ? Akiha ?"
+    },
+    {
+      "start_ms": 188820,
+      "end_ms": 191480,
+      "speaker": "kohaku",
+      "fra": "Oh, voyons, mademoiselle Sion !"
+    },
+    {
+      "start_ms": 191560,
+      "end_ms": 195775,
+      "speaker": "kohaku",
+      "fra": "Quand je ne porte pas ma capuche, appelez-moi Kohaku, je vous prie."
+    },
+    {
+      "start_ms": 195855,
+      "end_ms": 198545,
+      "speaker": "sion",
+      "fra": "Pardon. Kohaku et Akiha, donc."
+    },
+    {
+      "start_ms": 198625,
+      "end_ms": 200180,
+      "speaker": "akiha",
+      "fra": "Sion ?"
+    },
+    {
+      "start_ms": 200260,
+      "end_ms": 202260,
+      "speaker": "akiha",
+      "fra": "Ce serait votre œuvre ?"
+    },
+    {
+      "start_ms": 202340,
+      "end_ms": 204250,
+      "speaker": "sion",
+      "fra": "Hein ? Euh, non, je..."
+    },
+    {
+      "start_ms": 204330,
+      "end_ms": 205480,
+      "speaker": "satsuki",
+      "fra": "Oui, c'est Sion !"
+    },
+    {
+      "start_ms": 205560,
+      "end_ms": 207980,
+      "speaker": "ries",
+      "fra": "Sion en porte la responsabilité."
+    },
+    {
+      "start_ms": 209325,
+      "end_ms": 213495,
+      "speaker": "sion",
+      "fra": "Dur à admettre, mais d'après les témoins, c'est bien ma faute."
+    },
+    {
+      "start_ms": 213925,
+      "end_ms": 217270,
+      "speaker": "sion",
+      "fra": "Pourtant, ça ne ressemble en rien à mes plans."
+    },
+    {
+      "start_ms": 217455,
+      "end_ms": 219055,
+      "speaker": "akiha",
+      "fra": "Je vois."
+    },
+    {
+      "start_ms": 219385,
+      "end_ms": 225265,
+      "speaker": "akiha",
+      "fra": "Savez-vous déjà que les fondations de cette pyramide grignotent la ville ?"
+    },
+    {
+      "start_ms": 225345,
+      "end_ms": 228070,
+      "speaker": "sion",
+      "fra": "Quoi... On en est déjà là ?!"
+    },
+    {
+      "start_ms": 228150,
+      "end_ms": 236600,
+      "speaker": "kohaku",
+      "fra": "Oui. Vers l'heure de votre départ avec Mlle Yumizuka, au sous-sol du manoir, ça a été... la folie !"
+    },
+    {
+      "start_ms": 236700,
+      "end_ms": 239790,
+      "speaker": "kohaku",
+      "fra": "À croire qu'on y creusait le métro."
+    },
+    {
+      "start_ms": 239870,
+      "end_ms": 242460,
+      "speaker": "akiha",
+      "fra": "Oui. J'aurais aimé faire la sourde oreille,"
+    },
+    {
+      "start_ms": 242540,
+      "end_ms": 244880,
+      "speaker": "akiha",
+      "fra": "mais je ne pouvais laisser faire."
+    },
+    {
+      "start_ms": 245315,
+      "end_ms": 248250,
+      "speaker": "akiha",
+      "fra": "Je suis venue enquêter pour régler ça au plus vite,"
+    },
+    {
+      "start_ms": 248955,
+      "end_ms": 251180,
+      "speaker": "akiha",
+      "fra": "mais il est bien trop tard, semble-t-il."
+    },
+    {
+      "start_ms": 251375,
+      "end_ms": 252760,
+      "speaker": "akiha",
+      "fra": "Vraiment..."
+    },
+    {
+      "start_ms": 252840,
+      "end_ms": 257495,
+      "speaker": "akiha",
+      "fra": "Il y a dix minutes à peine, cette pyramide ne faisait même pas quarante mètres."
+    },
+    {
+      "start_ms": 257575,
+      "end_ms": 260280,
+      "speaker": "akiha",
+      "fra": "Et la voilà qui en fait déjà soixante !"
+    },
+    {
+      "start_ms": 260360,
+      "end_ms": 263895,
+      "speaker": "ries",
+      "fra": "On dirait un myxomycète en pleine prolifération."
+    },
+    {
+      "start_ms": 264130,
+      "end_ms": 266900,
+      "speaker": "ries",
+      "fra": "Regarde, Sion. Le quartier d'affaires voisin..."
+    },
+    {
+      "start_ms": 266980,
+      "end_ms": 270455,
+      "speaker": "ries",
+      "fra": "La pyramide l'engloutit, l'air de rien."
+    },
+    {
+      "start_ms": 271170,
+      "end_ms": 274810,
+      "speaker": "satsuki",
+      "fra": "Et... les gens à l'intérieur, ils vont bien ?"
+    },
+    {
+      "start_ms": 275365,
+      "end_ms": 277880,
+      "speaker": "sion",
+      "fra": "Ç-ça devrait aller."
+    },
+    {
+      "start_ms": 278120,
+      "end_ms": 281360,
+      "speaker": "sion",
+      "fra": "Le robot a pour consigne de privilégier la vie humaine."
+    },
+    {
+      "start_ms": 281440,
+      "end_ms": 285390,
+      "speaker": "kohaku",
+      "fra": "Oh, c'est très bien de faire passer la vie humaine avant tout..."
+    },
+    {
+      "start_ms": 285470,
+      "end_ms": 288280,
+      "speaker": "kohaku",
+      "fra": "Et les droits de l'homme, il les protège aussi ?"
+    },
+    {
+      "start_ms": 288360,
+      "end_ms": 289935,
+      "speaker": "kohaku",
+      "fra": "Hi hi hi !"
+    },
+    {
+      "start_ms": 290015,
+      "end_ms": 294945,
+      "speaker": "sion",
+      "fra": "Eh bien... La notion de droits de l'homme est assez subjective..."
+    },
+    {
+      "start_ms": 295025,
+      "end_ms": 297960,
+      "speaker": "sion",
+      "fra": "Disons que si leurs fonctions vitales sont assurées"
+    },
+    {
+      "start_ms": 298040,
+      "end_ms": 301625,
+      "speaker": "sion",
+      "fra": "et s'ils ne souffrent pas, leurs droits semblent respectés..."
+    },
+    {
+      "start_ms": 301705,
+      "end_ms": 304345,
+      "speaker": "akiha",
+      "fra": "Ah, ces scientifiques..."
+    },
+    {
+      "start_ms": 304975,
+      "end_ms": 306025,
+      "speaker": "akiha",
+      "fra": "Kohaku ?"
+    },
+    {
+      "start_ms": 306110,
+      "end_ms": 309070,
+      "speaker": "akiha",
+      "fra": "Nous secourrons plus tard ceux qui sont piégés."
+    },
+    {
+      "start_ms": 309150,
+      "end_ms": 311900,
+      "speaker": "akiha",
+      "fra": "Fais évacuer le quartier sur-le-champ."
+    },
+    {
+      "start_ms": 311980,
+      "end_ms": 313920,
+      "speaker": "kohaku",
+      "fra": "À vos ordres !"
+    },
+    {
+      "start_ms": 314300,
+      "end_ms": 316855,
+      "speaker": "akiha",
+      "fra": "Ne vous croyez pas déjà tirée d'affaire, Sion."
+    },
+    {
+      "start_ms": 317240,
+      "end_ms": 319695,
+      "speaker": "akiha",
+      "fra": "Je vous l'ai déjà dit."
+    },
+    {
+      "start_ms": 320025,
+      "end_ms": 321930,
+      "speaker": "akiha",
+      "fra": "Menez vos recherches à votre gré,"
+    },
+    {
+      "start_ms": 322010,
+      "end_ms": 325910,
+      "speaker": "akiha",
+      "fra": "mais au moindre incident, c'est à vous de réparer les dégâts."
+    },
+    {
+      "start_ms": 325995,
+      "end_ms": 327395,
+      "speaker": "akiha",
+      "fra": "Si cela vous dépasse..."
+    },
+    {
+      "start_ms": 327485,
+      "end_ms": 329050,
+      "speaker": "sion",
+      "fra": "Je sais !"
+    },
+    {
+      "start_ms": 329130,
+      "end_ms": 331895,
+      "speaker": "sion",
+      "fra": "J'ai ma fierté de créatrice, moi aussi !"
+    },
+    {
+      "start_ms": 332180,
+      "end_ms": 335930,
+      "speaker": "sion",
+      "fra": "Bon gré mal gré, je vais entrer et arrêter ce robot de chantier."
+    },
+    {
+      "start_ms": 336020,
+      "end_ms": 337880,
+      "speaker": "sion",
+      "fra": "Vous m'aiderez, bien sûr ?"
+    },
+    {
+      "start_ms": 337960,
+      "end_ms": 339150,
+      "speaker": "sion",
+      "fra": "Satsuki, Ries ?"
+    },
+    {
+      "start_ms": 339230,
+      "end_ms": 341390,
+      "speaker": "satsuki",
+      "fra": "Hein ? Nous ?!"
+    },
+    {
+      "start_ms": 341930,
+      "end_ms": 346920,
+      "speaker": "satsuki",
+      "fra": "Mais là, c'est plus le genre de problème qu'on peut régler à une ou deux..."
+    },
+    {
+      "start_ms": 346920,
+      "end_ms": 349360,
+      "speaker": "sion",
+      "fra": "Vous m'aiderez, n'est-ce pas ?"
+    },
+    {
+      "start_ms": 349680,
+      "end_ms": 352035,
+      "speaker": "satsuki",
+      "fra": "Oui... Je viens avec toi."
+    },
+    {
+      "start_ms": 352115,
+      "end_ms": 354515,
+      "speaker": "ries",
+      "fra": "Si vous y allez, j'y vais aussi."
+    },
+    {
+      "start_ms": 354595,
+      "end_ms": 357880,
+      "speaker": "ries",
+      "fra": "C'est bien pour ce genre de cas que je suis là."
+    },
+    {
+      "start_ms": 358160,
+      "end_ms": 362520,
+      "speaker": "ries",
+      "fra": "Et vous deux, vous n'êtes pas venues juste pour passer un savon à Sion ?"
+    },
+    {
+      "start_ms": 362950,
+      "end_ms": 366830,
+      "speaker": "akiha",
+      "fra": "À vrai dire, nous venions simplement inspecter les lieux."
+    },
+    {
+      "start_ms": 366910,
+      "end_ms": 369625,
+      "speaker": "akiha",
+      "fra": "Puisqu'on connaît la coupable, tout ira plus vite."
+    },
+    {
+      "start_ms": 370075,
+      "end_ms": 372790,
+      "speaker": "akiha",
+      "fra": "Permettez-nous de vous accompagner."
+    },
+    {
+      "start_ms": 373555,
+      "end_ms": 376605,
+      "speaker": "akiha",
+      "fra": "En chemin, vous m'expliquerez tout en détail."
+    },
+    {
+      "start_ms": 376685,
+      "end_ms": 378800,
+      "speaker": "akiha",
+      "fra": "Vous voilà prévenue."
+    },
+    {
+      "start_ms": 379300,
+      "end_ms": 384220,
+      "speaker": "sion",
+      "fra": "V-voilà qui me rassure. Je compte sur vous, Akiha, Kohaku."
+    },
+    {
+      "start_ms": 384300,
+      "end_ms": 388375,
+      "speaker": "satsuki",
+      "fra": "Ah ha ha ! Avec vous, mademoiselle Akiha, je me sens rassurée !"
+    },
+    {
+      "start_ms": 388455,
+      "end_ms": 391545,
+      "speaker": "akiha",
+      "fra": "Inutile de faire des politesses, mademoiselle Yumizuka."
+    },
+    {
+      "start_ms": 391970,
+      "end_ms": 393850,
+      "speaker": "akiha",
+      "fra": "Le temps presse."
+    },
+    {
+      "start_ms": 393930,
+      "end_ms": 395860,
+      "speaker": "akiha",
+      "fra": "Sion, où est l'entrée ?"
+    },
+    {
+      "start_ms": 395940,
+      "end_ms": 397900,
+      "speaker": "sion",
+      "fra": "Je vous y conduis."
+    },
+    {
+      "start_ms": 398060,
+      "end_ms": 400665,
+      "speaker": "sion",
+      "fra": "J'avais prévu la porte d'entrée par là."
+    }
+  ]
+}

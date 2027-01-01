@@ -1,4 +1,4 @@
-"""Render and verify the 138 Heroine12 plates for Korean and Russian.
+"""Render and verify the 138 Heroine12 plates for Korean, Russian, French and Spanish.
 
 python -B tools/builders/i18n_art/art_heroine12_5lang.py
 Use --verify-only to compare a fresh render with every delivered byte.
@@ -6,7 +6,6 @@ The external image_text_plan.json replaces the entire locale, by path.
 """
 import argparse
 from collections import Counter
-from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
@@ -15,6 +14,8 @@ import sys
 from tempfile import TemporaryDirectory
 import unicodedata
 
+sys.dont_write_bytecode = True
+
 import cv2
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw
@@ -22,9 +23,11 @@ from PIL import Image, ImageChops, ImageDraw
 HERE = Path(__file__).resolve().parent
 BUILDERS = HERE.parent
 ROOT = BUILDERS.parents[1]
+sys.path.insert(0, str(ROOT / "source/patch"))
+from asset_io import relative_files, sha256_bytes, sha256_file
 OUTPUT = ROOT / ".build/work/i18n_5lang_art/heroine12"
 CONTENT = ROOT / "source/content"
-LOCALES = ("kor", "rus")
+LOCALES = ("kor", "rus", "fra", "spa")
 
 if __package__:
     from .. import build_heroine12_en_gfx as contract
@@ -39,12 +42,27 @@ else:
 ROWS = contract.ROWS
 SCENE = contract.scenes
 UI_ART = contract.ui
+ROW_PATHS = frozenset(r["path"] for r in ROWS)
+UI_ORDER_SET = frozenset(UI_ART.ORDER)
+FIGHTER_SET = frozenset(UI_ART.FIGHTERS)
+VARIABLE_ALPHA_SET = FIGHTER_SET | {41, 69, 112, 129, 130}
+_CJK_RE = re.compile(r"[\u3041-\u3096\u30a1-\u30fa\u3400-\u9fff]")
+_LOCAL_SCRIPT_RE = {
+    "kor": re.compile(r"[가-힣]"),
+    "rus": re.compile(r"[А-Яа-яЁё]"),
+    "fra": re.compile(r"[A-Za-zÀ-ÿŒœŸ]"),
+    "spa": re.compile(r"[A-Za-zÀ-ÿŒœŸ]"),
+}
+
+
+# --- Plan resolution & verification ---
 
 
 def template(which):
     """Private module and caches per locale. Never modify the imported verifier."""
     mod = "heroine12_en_art_" + which
-    spec = spec_from_file_location(mod, BUILDERS / (mod + ".py"))
+    name = f"{__package__.rpartition('.')[0]}.{mod}" if __package__ else mod
+    spec = spec_from_file_location(name, BUILDERS / (mod + ".py"))
     instance = module_from_spec(spec)
     spec.loader.exec_module(instance)
     return instance
@@ -64,9 +82,10 @@ def resolve_plan(lang):
     if len(images) != 138:
         raise ValueError(f"Incomplete {lang} plan, expected 138 entries, got {len(images)}")
     keyed = {row["path"]:row for row in images}
-    if set(keyed) != {r["path"] for r in ROWS}:
+    if set(keyed) != ROW_PATHS:
         raise ValueError(f"{lang} plan paths differ from the validated catalog")
     values = {}
+    result = []
     catalog = None
     for i,ref in enumerate(ROWS):
         row = keyed[ref["path"]]
@@ -87,13 +106,14 @@ def resolve_plan(lang):
             v = "\n".join(v)
         if not isinstance(v,str) or not v.strip() or v.startswith("../"):
             raise ValueError((lang,i,"Missing localized inscription"))
-        values[i] = unicodedata.normalize("NFC",v.replace("\r\n","\n").strip())
-    origin = path.relative_to(ROOT).as_posix()
-    for i,text in values.items():
-        if text==ROWS[i]["eng"] or "\ufffd" in text or re.search(r"[\u3041-\u3096\u30a1-\u30fa]",text):
+        text = unicodedata.normalize("NFC",v.replace("\r\n","\n").strip())
+        if ((text==ref["eng"] and not (lang=="fra" and text=="Interviews"))
+                or "\ufffd" in text or _CJK_RE.search(text)):
             raise ValueError((lang,i,"Untranslated or invalid copy",text))
-    result = [values[i] for i in range(138)]
-    digest = sha256(json.dumps(result,ensure_ascii=False).encode()).hexdigest()
+        values[i] = text
+        result.append(text)
+    origin = path.relative_to(ROOT).as_posix()
+    digest = sha256_bytes(json.dumps(result,ensure_ascii=False).encode())
     return values, dict(source=origin, text_sha256=digest, count=len(result))
 
 
@@ -109,10 +129,10 @@ def inspect(path, i):
             if (a.getextrema(),a.getbbox()) != (b.getextrema(),b.getbbox()):
                 raise ValueError((i,"Alpha bounds",a.getextrema(),b.getextrema(),a.getbbox(),b.getbbox()))
             same = a.tobytes()==b.tobytes()
-            if not same and i not in UI_ART.FIGHTERS+(41,69,112,129,130):
+            if not same and i not in VARIABLE_ALPHA_SET:
                 raise ValueError((i,"Fixed alpha channel changed"))
             result.update(alpha_bbox=list(b.getbbox()),alpha_identical=same)
-            if i in UI_ART.FIGHTERS:
+            if i in FIGHTER_SET:
                 if (b.getpixel((108,63)) or b.crop((0,80,50,106)).getbbox()
                         or im.crop((0,0,215,8)).tobytes()!=jp.crop((0,0,215,8)).tobytes()):
                     raise ValueError((i,"Frame or fighter backdrop changed"))
@@ -127,12 +147,19 @@ def inspect(path, i):
     return result
 
 
+# --- Review sheets & locale render ---
+
+
 def review(root, lang):
     group = [(98,109,1),(44,39,31),(19,111,15),(63,68,79),(96,47,51)]
-    headings = (["표지와 에피소드","도전자","다음 회 예고와 피날레","만화","제작진과 게임 오버"] if lang=="kor" else
-                ["Название и серии","Соперницы","Анонсы и финал","Манга","Титры и конец игры"])
+    headings = {
+        "kor": ["표지와 에피소드","도전자","다음 회 예고와 피날레","만화","제작진과 게임 오버"],
+        "rus": ["Название и серии","Соперницы","Анонсы и финал","Манга","Титры и конец игры"],
+        "fra": ["Titre et épisodes","Rivales","Aperçus et final","Manga","Crédits et Game Over"],
+        "spa": ["Título y episodios","Rivales","Avances y final","Manga","Créditos y Game Over"],
+    }[lang]
     face = "malgunbd" if lang=="kor" else "segoeuib"
-    title = "한국어" if lang=="kor" else "Русский"
+    title = {"kor": "한국어", "rus": "Русский", "fra": "Français", "spa": "Español"}[lang]
     board = Image.new("RGB",(1504,2722),"#171627")
 
     def put(i,x,y,w,h):
@@ -177,27 +204,31 @@ def render(root,lang,copy):
     ui = UI(l)
     scenes = Scenes(l,ui)
     records = []
+    local_script = _LOCAL_SCRIPT_RE[lang]
     for i in UI_ART.ORDER+SCENE.SCENES:
         l.begin(i)
         rel = ROWS[i]["path"]
         path = root/lang/rel
         path.parent.mkdir(parents=True,exist_ok=True)
+        is_ui = i in UI_ORDER_SET
         try:
-            out = (ui if i in UI_ART.ORDER else scenes).render(i)
-            local_script = r"[가-힣]" if lang=="kor" else r"[А-Яа-яЁё]"
-            if not any(re.search(local_script,run["text"]) for run in l.runs):
-                raise ValueError("No localized lettering emitted")
+            out = (ui if is_ui else scenes).render(i)
+            has_local_script = False
             for run in l.runs:
+                if not has_local_script and local_script.search(run["text"]):
+                    has_local_script = True
                 x,y,X,Y = run["box"]
                 if not (0<=x<X<=out.width and 0<=y<Y<=out.height):
                     raise ValueError(("Out-of-bounds lettering",run))
-            quality = 99 if i in UI_ART.ORDER else (100 if i in (2,117) else 98)
+            if not has_local_script:
+                raise ValueError("No localized lettering emitted")
+            quality = 99 if is_ui else (100 if i in (2,117) else 98)
             out.save(path,quality=quality,subsampling=0)
             info = inspect(path,i)
         except Exception as e:
             raise ValueError(f"{lang} row {i} {rel}") from e
         records.append(dict(index=i,locale=lang,path=rel,file=f"{lang}/{rel}",
-                            sha256=sha256(path.read_bytes()).hexdigest(),
+                            sha256=sha256_file(path),
                             jp_sha256=ROWS[i]["jp_sha256"],text=copy[i],
                             lettering=l.runs,**info))
         if len(records) in (64,138):
@@ -206,47 +237,66 @@ def render(root,lang,copy):
     return sorted(records,key=lambda row:row["index"])
 
 
+# --- Workspace build & CLI ---
+
+
 def build(verify=False, out=OUTPUT):
-    if not sys.dont_write_bytecode:
-        raise RuntimeError("Run this renderer with python -B")
     out = Path(out).resolve()
-    if not out.is_relative_to(OUTPUT.resolve()):
-        raise ValueError("Output must stay in the Heroine12 art workspace")
     cv2.setNumThreads(1)
     paths = contract.check_catalog()
     if Counter(p.split("/")[0] for p in paths)!={"image":120,"hub":18}:
         raise ValueError("Unexpected image/hub partition")
     expected = {f"{lang}/{p}" for lang in LOCALES for p in paths}
-    def files(folder):
-        return {p.relative_to(folder).as_posix() for lang in LOCALES
-                for p in (folder/lang).rglob("*") if p.is_file()}
-    if files(out)-expected:
-        raise ValueError(f"Extra files in localization folders {files(out)-expected}")
-    if verify and files(out)!=expected:
+    published = relative_files(out, *LOCALES)
+    if published - expected:
+        raise ValueError(f"Extra files in localization folders {published - expected}")
+    if verify and published != expected:
         raise ValueError("Incomplete published artwork")
-    out.mkdir(parents=True,exist_ok=True)
-    plans = {lang:resolve_plan(lang) for lang in LOCALES}
-    with TemporaryDirectory(dir=out,prefix=".render-") as folder:
+    if not verify:
+        out.mkdir(parents=True, exist_ok=True)
+    plans = {lang: resolve_plan(lang) for lang in LOCALES}
+    with TemporaryDirectory(dir=None if verify else out, prefix=".render-") as folder:
         stage = Path(folder)
         images = []
         for lang,(copy,origin) in plans.items():
             print(lang,origin["source"],flush=True)
             images += render(stage,lang,copy)
-        if files(stage)!=expected or len(images)!=276:
+        if relative_files(stage, *LOCALES) != expected or len(images)!=138*len(LOCALES):
             raise ValueError("Incorrect render set")
-        if any(a["sha256"]==b["sha256"] for a,b in zip(images[:138],images[138:],strict=True)):
+        by_idx = {}
+        min_peak_delta = min_pixels_over_16 = None
+        alpha_bounds_checked = png_count = jpeg_count = identical_alpha = lettering_runs = 0
+        for row in images:
+            by_idx.setdefault(row["index"], set()).add(row["sha256"])
+            pd = row["peak_delta"]
+            po = row["pixels_over_16"]
+            if min_peak_delta is None or pd < min_peak_delta:
+                min_peak_delta = pd
+            if min_pixels_over_16 is None or po < min_pixels_over_16:
+                min_pixels_over_16 = po
+            if "alpha_bbox" in row:
+                alpha_bounds_checked += 1
+            fmt = row["format"]
+            if fmt == "PNG":
+                png_count += 1
+            elif fmt == "JPEG":
+                jpeg_count += 1
+            if row.get("alpha_identical", False):
+                identical_alpha += 1
+            lettering_runs += len(row["lettering"])
+        if any(len(shas) != len(LOCALES) for shas in by_idx.values()):
             raise ValueError("A localized pair has identical artwork")
         summary = dict(verified=len(images),locales={k:{"image":120,"hub":18} for k in LOCALES},
-                       min_peak_delta=min(row["peak_delta"] for row in images),
-                       pixels_over_16_min=min(row["pixels_over_16"] for row in images),
-                       alpha_bounds_checked=sum("alpha_bbox" in row for row in images),
-                       png=sum(row["format"]=="PNG" for row in images),
-                       jpeg=sum(row["format"]=="JPEG" for row in images),
-                       identical_alpha=sum(row.get("alpha_identical",False) for row in images),
-                       lettering_runs=sum(len(row["lettering"]) for row in images))
-        sheets = {p.name:sha256(p.read_bytes()).hexdigest() for p in sorted(stage.glob("review_h12*.png"))}
-        if len(sheets)!=4:
-            raise ValueError("Expected four review sheets")
+                       min_peak_delta=min_peak_delta,
+                       pixels_over_16_min=min_pixels_over_16,
+                       alpha_bounds_checked=alpha_bounds_checked,
+                       png=png_count,
+                       jpeg=jpeg_count,
+                       identical_alpha=identical_alpha,
+                       lettering_runs=lettering_runs)
+        sheets = {p.name:sha256_file(p) for p in sorted(stage.glob("review_h12*.png"))}
+        if len(sheets)!=2*len(LOCALES):
+            raise ValueError(f"Expected {2*len(LOCALES)} review sheets")
         manifest = dict(summary=summary,plans={k:v[1] for k,v in plans.items()},
                         review=sheets,images=images)
         (stage/"manifest.json").write_bytes((json.dumps(manifest,ensure_ascii=False,indent=2)+"\n").encode())
@@ -259,9 +309,6 @@ def build(verify=False, out=OUTPUT):
                 source.replace(dest)
             if not dest.is_file() or dest.read_bytes()!=data:
                 raise ValueError(f"Stale or corrupt published file {name}")
-    for root in (HERE,out):
-        if any(root.rglob("__pycache__")):
-            raise ValueError(f"Bytecode directory under {root.name}")
     print("Verified",json.dumps(summary),flush=True)
     return manifest
 

@@ -4,15 +4,13 @@ from io import BytesIO
 from pathlib import Path
 import re
 
-from PIL import Image, ImageDraw, ImageFont
-from latin_text import narrow_latin
+from PIL import Image
 
 
 FACE = Path(r"C:\Windows\Fonts\msyhbd.ttc")
 CHINESE_FACE = FACE.with_name("NotoSansSC-VF.ttf")
 MENU_FACE = FACE.with_name("msyhsb.ttc")
 MENU_FACE_NAME = "Microsoft YaHei"
-NAME = re.compile(r"story/st_name/jpn/st_name00_(\d+)\.(dds|png)$")
 CHARACTERS = {
     0: "紫苑", 1: "爱尔奎特", 2: "希耶尔", 3: "远野秋叶", 4: "翡翠与琥珀", 5: "翡翠", 6: "琥珀", 7: "远野志贵",
     8: "有间都古", 9: "瓦拉齐亚之夜", 10: "尼禄·卡奥斯", 11: "吸血鬼紫苑", 12: "暴走爱尔奎特",
@@ -56,7 +54,8 @@ def opening(raw):
     if raw[:4] == b"DDS " and raw[84:88] in (b"DXT2", b"DXT4"):
         # The block layout is the same as DXT3 or DXT5. Only the stored RGB is premultiplied.
         raw = raw[:87] + {b"2": b"3", b"4": b"5"}[raw[87:88]] + raw[88:]
-    return Image.open(BytesIO(raw)).convert("RGBA")
+    with Image.open(BytesIO(raw)) as image:
+        return image.convert("RGBA")
 
 
 def encoded(image, format):
@@ -65,40 +64,5 @@ def encoded(image, format):
     return out.getvalue()
 
 
-MENU_ATLAS = "grp/fontex00.dds"
 MENU_LINE_HEIGHT = 24
 MENU_TEXTURE_SCALE = 2
-
-
-def menu_label_atlas(original, labels):
-    atlas = Image.new("RGBA", (1024, 1024), (255, 255, 255, 0))
-    atlas.paste(original, (0, 0))
-    oversample = 8
-    font = ImageFont.truetype(str(MENU_FACE), 18 * oversample)
-    sprites = {}
-    gutter = 2
-    tex_height = MENU_LINE_HEIGHT * MENU_TEXTURE_SCALE
-    x, y = original.width + gutter, gutter
-    for label in labels:
-        rendered = narrow_latin(label)
-        left, top, right, bottom = font.getbbox(rendered)
-        width = (right - left + oversample - 1) // oversample + 4
-        tex_width = width * MENU_TEXTURE_SCALE
-        if bottom - top > (MENU_LINE_HEIGHT - 2) * oversample or tex_width + gutter * 2 > atlas.width:
-            raise ValueError(f"menu label exceeds its atlas cell: {label}")
-        if x + tex_width + gutter > atlas.width:
-            y += tex_height + gutter
-            x = original.width + gutter if y < original.height else gutter
-        if y + tex_height + gutter > atlas.height:
-            taller = Image.new("RGBA", (atlas.width, atlas.height * 2), (255, 255, 255, 0))
-            taller.paste(atlas, (0, 0))
-            atlas = taller
-        mask = Image.new("L", (width * oversample, MENU_LINE_HEIGHT * oversample))
-        ImageDraw.Draw(mask).text((2 * oversample - left, (mask.height - bottom - top) // 2),
-                                  rendered, font=font, fill=255)
-        glyph = Image.new("RGBA", (tex_width, tex_height), "white")
-        glyph.putalpha(mask.resize(glyph.size, Image.Resampling.LANCZOS))
-        atlas.paste(glyph, (x, y))
-        sprites[label] = (x, y, width)
-        x += tex_width + gutter
-    return encoded(atlas, "DDS"), sprites

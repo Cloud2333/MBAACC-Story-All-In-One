@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "start_ms": 292333,
+      "end_ms": 296000,
+      "y": 14,
+      "spa": "¡Sí las estoy viendo! ¡Ánimo, Satsuki!"
+    },
+    {
+      "start_ms": 321967,
+      "end_ms": 325667,
+      "y": 14,
+      "spa": "¡Aquel día sí que brillamos! ¡Nosotras!"
+    },
+    {
+      "start_ms": 495600,
+      "end_ms": 499700,
+      "y": 15,
+      "spa": "¡Yo sí quiero oírte! ¡Satsuki, canta algo!"
+    },
+    {
+      "start_ms": 511000,
+      "end_ms": 514867,
+      "y": 14,
+      "spa": "¡Bien, al volver compro una consola! ¡Espérame, Satsuki!"
+    },
+    {
+      "start_ms": 520633,
+      "end_ms": 523867,
+      "y": 53,
+      "spa": "No se coló nada de eso."
+    },
+    {
+      "start_ms": 562633,
+      "end_ms": 567667,
+      "y": 14,
+      "spa": "¡Rojiura (callejón) + radio = Rojiuradio! ¡Te luciste, Satsuki!"
+    },
+    {
+      "start_ms": 583400,
+      "end_ms": 586633,
+      "y": 14,
+      "spa": "¡Y-yo jamás haría eso!"
+    },
+    {
+      "start_ms": 645900,
+      "end_ms": 649067,
+      "y": 14,
+      "spa": "Esto falla por todos lados."
+    },
+    {
+      "start_ms": 723533,
+      "end_ms": 726733,
+      "y": 68,
+      "spa": "¿Eh? ¿Ya se acabó?"
+    }
+  ],
+  "sign": {
+    "start_ms": 717567,
+    "end_ms": 760000,
+    "y": 101,
+    "spa": "¡Próxima emisión: cuando amanezca... y vuelva a caer el sol!"
+  },
+  "source_sha256": "0cf9029b2f406add1edb5eec5df6f4526d8f436b0999e53600668693d9937bf8"
+}

@@ -1,0 +1,204 @@
+{
+  "source_sha256": "2024436648529193ee38fb18108c5b67a4bc2e74d15ff3051c6a232e63c8ee84",
+  "duration_ms": 81987,
+  "cues": [
+    {
+      "start_ms": 3085,
+      "end_ms": 4110,
+      "speaker": "arc",
+      "spa": "¡Holaaa!"
+    },
+    {
+      "start_ms": 4190,
+      "end_ms": 5145,
+      "speaker": "arc",
+      "spa": "¿Me llamaron?"
+    },
+    {
+      "start_ms": 5225,
+      "end_ms": 5840,
+      "speaker": "arc",
+      "spa": "¿Qué pasa?"
+    },
+    {
+      "start_ms": 5920,
+      "end_ms": 8375,
+      "speaker": "sion",
+      "spa": "Disculpe que la hayamos hecho venir."
+    },
+    {
+      "start_ms": 8540,
+      "end_ms": 9520,
+      "speaker": "sion",
+      "spa": "Es que Satsuki..."
+    },
+    {
+      "start_ms": 9560,
+      "end_ms": 12880,
+      "speaker": "satsuki",
+      "spa": "Eh... ¡Quiero ir a la piscina ahora mismo!"
+    },
+    {
+      "start_ms": 12950,
+      "end_ms": 13700,
+      "speaker": "arc",
+      "spa": "¡Oh!"
+    },
+    {
+      "start_ms": 13780,
+      "end_ms": 14860,
+      "speaker": "arc",
+      "spa": "¡Sí, me encanta!"
+    },
+    {
+      "start_ms": 14860,
+      "end_ms": 15910,
+      "speaker": "arc",
+      "spa": "¡Vamos, vamos!"
+    },
+    {
+      "start_ms": 15990,
+      "end_ms": 18770,
+      "speaker": "satsuki",
+      "spa": "¡Ah, espera! ¡No tires de mí...!"
+    },
+    {
+      "start_ms": 16130,
+      "end_ms": 21020,
+      "speaker": "arc",
+      "spa": "¡Vamos, no pasa nada! ¡Piscina, piscina! ¡En marcha!"
+    },
+    {
+      "start_ms": 19750,
+      "end_ms": 23920,
+      "speaker": "satsuki",
+      "spa": "¡Ay, ay, ay, ay! ¡Ah! ¡N-no, espera!"
+    },
+    {
+      "start_ms": 24000,
+      "end_ms": 25940,
+      "speaker": "satsuki",
+      "spa": "¡Para, Arcueid!"
+    },
+    {
+      "start_ms": 26495,
+      "end_ms": 28590,
+      "speaker": "satsuki",
+      "spa": "¡Me vas a arrancar el brazo!"
+    },
+    {
+      "start_ms": 28725,
+      "end_ms": 31340,
+      "speaker": "arc",
+      "spa": "¿Eh? ¿No querías ir a la piscina?"
+    },
+    {
+      "start_ms": 31420,
+      "end_ms": 34820,
+      "speaker": "satsuki",
+      "spa": "Es que, verás... De día, el sol..."
+    },
+    {
+      "start_ms": 34910,
+      "end_ms": 40330,
+      "speaker": "arc",
+      "spa": "¡Sí! ¡Todo despejado! Ni una nube de lluvia a la vista. ¡Sin problema!"
+    },
+    {
+      "start_ms": 40330,
+      "end_ms": 43240,
+      "speaker": "satsuki",
+      "spa": "¡Aaaah! ¡Para mí sí es un problema!"
+    },
+    {
+      "start_ms": 43320,
+      "end_ms": 45280,
+      "speaker": "arc",
+      "spa": "¿Eh? ¿Te deslumbra?"
+    },
+    {
+      "start_ms": 45360,
+      "end_ms": 49650,
+      "speaker": "arc",
+      "spa": "Qué raro. Con un sol así, ¿no es normal poder mirarlo de frente?"
+    },
+    {
+      "start_ms": 49720,
+      "end_ms": 52265,
+      "speaker": "satsuki",
+      "spa": "¡Ni los humanos pueden mirar así al sol!"
+    },
+    {
+      "start_ms": 52425,
+      "end_ms": 57350,
+      "speaker": "ries",
+      "spa": "Sion, es muy especial. No sirve de ejemplo."
+    },
+    {
+      "start_ms": 52970,
+      "end_ms": 60040,
+      "speaker": "arc",
+      "spa": "¡Vamos! ¡Piscina, piscina! ¡Andando!"
+    },
+    {
+      "start_ms": 55005,
+      "end_ms": 60100,
+      "speaker": "satsuki",
+      "spa": "¡Espera, no tires...! ¡Ay, ay, ay!"
+    },
+    {
+      "start_ms": 58600,
+      "end_ms": 59893,
+      "speaker": "sion",
+      "spa": "Eso parece."
+    },
+    {
+      "start_ms": 60440,
+      "end_ms": 63255,
+      "speaker": "sion",
+      "spa": "Creí que tendría alguna técnica especial,"
+    },
+    {
+      "start_ms": 63560,
+      "end_ms": 65520,
+      "speaker": "sion",
+      "spa": "pero es despistada por naturaleza."
+    },
+    {
+      "start_ms": 66060,
+      "end_ms": 67180,
+      "speaker": "sion",
+      "spa": "En fin."
+    },
+    {
+      "start_ms": 67260,
+      "end_ms": 70170,
+      "speaker": "sion",
+      "spa": "No me entusiasma la idea, pero pasemos al plan B."
+    },
+    {
+      "start_ms": 70385,
+      "end_ms": 71520,
+      "speaker": "ries",
+      "spa": "¿Cuál es?"
+    },
+    {
+      "start_ms": 71600,
+      "end_ms": 72915,
+      "speaker": "sion",
+      "spa": "Conozco a otra persona"
+    },
+    {
+      "start_ms": 72995,
+      "end_ms": 75500,
+      "speaker": "sion",
+      "spa": "que desafía la lógica de esa manera."
+    },
+    {
+      "start_ms": 75930,
+      "end_ms": 78340,
+      "speaker": "sion",
+      "spa": "Será más rápido ir a verla."
+    }
+  ]
+}

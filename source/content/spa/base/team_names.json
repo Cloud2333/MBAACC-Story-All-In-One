@@ -1,0 +1,2482 @@
+[
+  {
+    "index": 0,
+    "pair": "00+00",
+    "spa": "Alquimistas de Atlas"
+  },
+  {
+    "index": 1,
+    "pair": "00+01",
+    "spa": "Ancestro Verdadero y alquimista"
+  },
+  {
+    "index": 2,
+    "pair": "00+02",
+    "spa": "Sin vida, sin sangre"
+  },
+  {
+    "index": 3,
+    "pair": "00+03",
+    "spa": "Señorita y alquimista"
+  },
+  {
+    "index": 4,
+    "pair": "00+05",
+    "spa": "Nuestros roles se superponen."
+  },
+  {
+    "index": 5,
+    "pair": "00+06",
+    "spa": "Las dos grandes doctoras del sótano de los Tohno"
+  },
+  {
+    "index": 6,
+    "pair": "00+07",
+    "spa": "Sueño de una noche de verano"
+  },
+  {
+    "index": 7,
+    "pair": "00+08",
+    "spa": "Patada egipcio-china"
+  },
+  {
+    "index": 8,
+    "pair": "00+09",
+    "spa": "Código: Uróboros"
+  },
+  {
+    "index": 9,
+    "pair": "00+10",
+    "spa": "Avaricia y gula"
+  },
+  {
+    "index": 10,
+    "pair": "00+11",
+    "spa": "Noche de TATARI"
+  },
+  {
+    "index": 11,
+    "pair": "00+12",
+    "spa": "Virus y paciente"
+  },
+  {
+    "index": 12,
+    "pair": "00+13",
+    "spa": "Señorita altiva y alquimista"
+  },
+  {
+    "index": 13,
+    "pair": "00+14",
+    "spa": "Científicamente imposible"
+  },
+  {
+    "index": 14,
+    "pair": "00+15",
+    "spa": "Asesino y alquimista"
+  },
+  {
+    "index": 15,
+    "pair": "00+16",
+    "spa": "Alquimia y un error de cálculo gigante"
+  },
+  {
+    "index": 16,
+    "pair": "00+17",
+    "spa": "Alianza del Callejón original"
+  },
+  {
+    "index": 17,
+    "pair": "00+18",
+    "spa": "Súcubo y alquimista"
+  },
+  {
+    "index": 18,
+    "pair": "00+19",
+    "spa": "Pistola de Atlas y Escritura"
+  },
+  {
+    "index": 19,
+    "pair": "00+20",
+    "spa": "Biológicamente imposible"
+  },
+  {
+    "index": 20,
+    "pair": "00+22",
+    "spa": "Klein Magis"
+  },
+  {
+    "index": 21,
+    "pair": "00+23",
+    "spa": "Segunda Alianza del Callejón"
+  },
+  {
+    "index": 22,
+    "pair": "00+25",
+    "spa": "Ya es galácticamente imposible"
+  },
+  {
+    "index": 23,
+    "pair": "00+27",
+    "spa": "El gato robot negro supera al arsenal de Atlas"
+  },
+  {
+    "index": 24,
+    "pair": "00+28",
+    "spa": "Aliados silenciosos"
+  },
+  {
+    "index": 25,
+    "pair": "00+29",
+    "spa": "Guerra de ingenio entre academias"
+  },
+  {
+    "index": 26,
+    "pair": "00+30",
+    "spa": "Alianza del Callejón"
+  },
+  {
+    "index": 27,
+    "pair": "00+31",
+    "spa": "La serpiente y la ecuación"
+  },
+  {
+    "index": 28,
+    "pair": "00+32",
+    "spa": "Mi otro yo al final de los cálculos"
+  },
+  {
+    "index": 29,
+    "pair": "00+33",
+    "spa": "Etherlite y Percepción de la Muerte"
+  },
+  {
+    "index": 30,
+    "pair": "00+51",
+    "spa": "Atlas y el alma del planeta"
+  },
+  {
+    "index": 31,
+    "pair": "01+01",
+    "spa": "Princesa de los Ancestros Verdaderos"
+  },
+  {
+    "index": 32,
+    "pair": "01+02",
+    "spa": "Amistad femenina: puñetazo de un megatón"
+  },
+  {
+    "index": 33,
+    "pair": "01+03",
+    "spa": "Señorita y princesa"
+  },
+  {
+    "index": 34,
+    "pair": "01+05",
+    "spa": "Sirvienta y princesa"
+  },
+  {
+    "index": 35,
+    "pair": "01+06",
+    "spa": "Dúo «¡Todo vale si nos divierte!»"
+  },
+  {
+    "index": 36,
+    "pair": "01+07",
+    "spa": "Amantes a la luz de la luna"
+  },
+  {
+    "index": 37,
+    "pair": "01+08",
+    "spa": "Mi maestra es una vampira voluble"
+  },
+  {
+    "index": 38,
+    "pair": "01+09",
+    "spa": "Un milenio en vano"
+  },
+  {
+    "index": 39,
+    "pair": "01+10",
+    "spa": "Ancestro Verdadero y caos"
+  },
+  {
+    "index": 40,
+    "pair": "01+11",
+    "spa": "Vampiras de oro y púrpura"
+  },
+  {
+    "index": 41,
+    "pair": "01+12",
+    "spa": "Princesas del Castillo Milenario"
+  },
+  {
+    "index": 42,
+    "pair": "01+13",
+    "spa": "Dama de sangre y princesa vampira"
+  },
+  {
+    "index": 43,
+    "pair": "01+14",
+    "spa": "Robot vampiro Mech-Hisui"
+  },
+  {
+    "index": 44,
+    "pair": "01+15",
+    "spa": "Cadáver andante"
+  },
+  {
+    "index": 45,
+    "pair": "01+16",
+    "spa": "¡¿Duelo de heroínas XXL?!"
+  },
+  {
+    "index": 46,
+    "pair": "01+17",
+    "spa": "El auténtico dúo del gato y el ratón"
+  },
+  {
+    "index": 47,
+    "pair": "01+18",
+    "spa": "El equipo Gatito original"
+  },
+  {
+    "index": 48,
+    "pair": "01+19",
+    "spa": "La princesa y la cazavampiros"
+  },
+  {
+    "index": 49,
+    "pair": "01+20",
+    "spa": "Súper Shingettan Tsukihime"
+  },
+  {
+    "index": 50,
+    "pair": "01+22",
+    "spa": "Duelo en la cima"
+  },
+  {
+    "index": 51,
+    "pair": "01+23",
+    "spa": "Equipo Gatito: mordiscos entre amigas"
+  },
+  {
+    "index": 52,
+    "pair": "01+25",
+    "spa": "¡Eh, tú, gato! ¡Deja de fumar!"
+  },
+  {
+    "index": 53,
+    "pair": "01+27",
+    "spa": "Ancestro Verdadero y gato robot rompegalaxias"
+  },
+  {
+    "index": 54,
+    "pair": "01+28",
+    "spa": "20 010 000 puntos de poder"
+  },
+  {
+    "index": 55,
+    "pair": "01+29",
+    "spa": "La princesa visita la escuela"
+  },
+  {
+    "index": 56,
+    "pair": "01+30",
+    "spa": "Princesa blanca y caballera del escudo"
+  },
+  {
+    "index": 57,
+    "pair": "01+31",
+    "spa": "El destino que une a la Ancestra Verdadera y al Apóstol Muerto"
+  },
+  {
+    "index": 58,
+    "pair": "01+32",
+    "spa": "Piedra filosofal del fin y realeza de los Ancestros Verdaderos"
+  },
+  {
+    "index": 59,
+    "pair": "01+33",
+    "spa": "La princesa y la chica de la frontera"
+  },
+  {
+    "index": 60,
+    "pair": "01+51",
+    "spa": "Ancestros Verdaderos blanco y rojo"
+  },
+  {
+    "index": 61,
+    "pair": "02+02",
+    "spa": "Ejecutoras de la Agencia de Sepultura"
+  },
+  {
+    "index": 62,
+    "pair": "02+03",
+    "spa": "Más allá de las cumbres: elegancia y curry"
+  },
+  {
+    "index": 63,
+    "pair": "02+05",
+    "spa": "¡Dispara! ¡Dispara! ¡Dispara!"
+  },
+  {
+    "index": 64,
+    "pair": "02+06",
+    "spa": "La guerra por el curry"
+  },
+  {
+    "index": 65,
+    "pair": "02+07",
+    "spa": "Lentes a juego"
+  },
+  {
+    "index": 66,
+    "pair": "02+08",
+    "spa": "Aún no puedo comer curry"
+  },
+  {
+    "index": 67,
+    "pair": "02+09",
+    "spa": "Cruzada del Camino de Sangre"
+  },
+  {
+    "index": 68,
+    "pair": "02+10",
+    "spa": "Caos y Ejecutora"
+  },
+  {
+    "index": 69,
+    "pair": "02+11",
+    "spa": "Reconquista del Camino de Sangre"
+  },
+  {
+    "index": 70,
+    "pair": "02+12",
+    "spa": "Verdugos de negro y blanco"
+  },
+  {
+    "index": 71,
+    "pair": "02+13",
+    "spa": "Sociedad protectora de la noche de Misaki"
+  },
+  {
+    "index": 72,
+    "pair": "02+14",
+    "spa": "Mecha y curry"
+  },
+  {
+    "index": 73,
+    "pair": "02+15",
+    "spa": "Expreso de la noche lunar"
+  },
+  {
+    "index": 74,
+    "pair": "02+16",
+    "spa": "Señorita gigante y senpai del curry"
+  },
+  {
+    "index": 75,
+    "pair": "02+17",
+    "spa": "Equipo del águila y el ratón"
+  },
+  {
+    "index": 76,
+    "pair": "02+18",
+    "spa": "No tentarás al prójimo"
+  },
+  {
+    "index": 77,
+    "pair": "02+19",
+    "spa": "Séptima Escritura: liberación total"
+  },
+  {
+    "index": 78,
+    "pair": "02+20",
+    "spa": "¡Enséñame, profesora Chiel!"
+  },
+  {
+    "index": 79,
+    "pair": "02+22",
+    "spa": "Hermanas mayores / Reinas del disparo"
+  },
+  {
+    "index": 80,
+    "pair": "02+23",
+    "spa": "Pastel de curry: un espectáculo de ensueño"
+  },
+  {
+    "index": 81,
+    "pair": "02+25",
+    "spa": "¡Enséñame ya, profesor Neco-Chaos!"
+  },
+  {
+    "index": 82,
+    "pair": "02+27",
+    "spa": "Agencia de Sepultura: recuperar la misteriosa arma felina gigante"
+  },
+  {
+    "index": 83,
+    "pair": "02+28",
+    "spa": "Oni y arco"
+  },
+  {
+    "index": 84,
+    "pair": "02+29",
+    "spa": "Club de curry tras las clases"
+  },
+  {
+    "index": 85,
+    "pair": "02+30",
+    "spa": "Ejecutora y caballera del escudo"
+  },
+  {
+    "index": 86,
+    "pair": "02+31",
+    "spa": "Reencarnado y Ejecutora"
+  },
+  {
+    "index": 87,
+    "pair": "02+32",
+    "spa": "Santa Iglesia: equipo para sellar la Piedra filosofal herética"
+  },
+  {
+    "index": 88,
+    "pair": "02+33",
+    "spa": "Llaves Negras y filo desnudo"
+  },
+  {
+    "index": 89,
+    "pair": "02+51",
+    "spa": "Agencia de Sepultura y princesa del planeta"
+  },
+  {
+    "index": 90,
+    "pair": "03+03",
+    "spa": "¿Le basta con la matriarca de los Tohno?"
+  },
+  {
+    "index": 91,
+    "pair": "03+05",
+    "spa": "Ama y sirvienta (jerarquía correcta)"
+  },
+  {
+    "index": 92,
+    "pair": "03+06",
+    "spa": "Ama y sirvienta (jerarquía delicada)"
+  },
+  {
+    "index": 93,
+    "pair": "03+07",
+    "spa": "Hermanos unidos pese a todo"
+  },
+  {
+    "index": 94,
+    "pair": "03+08",
+    "spa": "¡Hermanas al rojo vivo!"
+  },
+  {
+    "index": 95,
+    "pair": "03+09",
+    "spa": "Giselle de la pesadilla"
+  },
+  {
+    "index": 96,
+    "pair": "03+10",
+    "spa": "Gula y represión"
+  },
+  {
+    "index": 97,
+    "pair": "03+11",
+    "spa": "Señoritas chupasangre"
+  },
+  {
+    "index": 98,
+    "pair": "03+12",
+    "spa": "Reina Demonio y señorita"
+  },
+  {
+    "index": 99,
+    "pair": "03+13",
+    "spa": "Impulso de Inversión"
+  },
+  {
+    "index": 100,
+    "pair": "03+14",
+    "spa": "Caos total en la cadena de mando"
+  },
+  {
+    "index": 101,
+    "pair": "03+15",
+    "spa": "...De vez en cuando no está mal"
+  },
+  {
+    "index": 102,
+    "pair": "03+16",
+    "spa": "Otro yo que jamás quise ver"
+  },
+  {
+    "index": 103,
+    "pair": "03+17",
+    "spa": "Te acepto, pero solo como sirvienta"
+  },
+  {
+    "index": 104,
+    "pair": "03+18",
+    "spa": "Matriarca y gata doméstica"
+  },
+  {
+    "index": 105,
+    "pair": "03+19",
+    "spa": "Prisión de Cabellos y Escritura"
+  },
+  {
+    "index": 106,
+    "pair": "03+20",
+    "spa": "Los irreconciliables"
+  },
+  {
+    "index": 107,
+    "pair": "03+22",
+    "spa": "Señorita y usuaria de Magia"
+  },
+  {
+    "index": 108,
+    "pair": "03+23",
+    "spa": "Club de señoritas: cuestión de carácter"
+  },
+  {
+    "index": 109,
+    "pair": "03+25",
+    "spa": "Los totalmente irreconciliables"
+  },
+  {
+    "index": 110,
+    "pair": "03+27",
+    "spa": "La fortaleza felina del mal deja muda a la matriarca"
+  },
+  {
+    "index": 111,
+    "pair": "03+28",
+    "spa": "Descendientes de oni"
+  },
+  {
+    "index": 112,
+    "pair": "03+29",
+    "spa": "Academia femenina Asagami"
+  },
+  {
+    "index": 113,
+    "pair": "03+30",
+    "spa": "Combate semanal de práctica"
+  },
+  {
+    "index": 114,
+    "pair": "03+31",
+    "spa": "El karma de los Tohno"
+  },
+  {
+    "index": 115,
+    "pair": "03+32",
+    "spa": "Carmesí que roba y arena que guarda recuerdos"
+  },
+  {
+    "index": 116,
+    "pair": "03+33",
+    "spa": "Herederas de Tohno y Ryougi"
+  },
+  {
+    "index": 117,
+    "pair": "03+51",
+    "spa": "Banquete de la matriarca y la princesa"
+  },
+  {
+    "index": 118,
+    "pair": "05+05",
+    "spa": "Sirvientas de la mansión"
+  },
+  {
+    "index": 119,
+    "pair": "05+06",
+    "spa": "Hisui y Kohaku"
+  },
+  {
+    "index": 120,
+    "pair": "05+07",
+    "spa": "Usted es mi amo"
+  },
+  {
+    "index": 121,
+    "pair": "05+08",
+    "spa": "Chica de puños de hierro y telón de acero"
+  },
+  {
+    "index": 122,
+    "pair": "05+09",
+    "spa": "Alicia en el país de TATARI"
+  },
+  {
+    "index": 123,
+    "pair": "05+10",
+    "spa": "Dandi y sirvienta"
+  },
+  {
+    "index": 124,
+    "pair": "05+11",
+    "spa": "Sion TATARI y un despiadado país de sirvientas"
+  },
+  {
+    "index": 125,
+    "pair": "05+12",
+    "spa": "Alicia en el país de la Reina Demonio"
+  },
+  {
+    "index": 126,
+    "pair": "05+13",
+    "spa": "Las aventuras de la matriarca traviesa"
+  },
+  {
+    "index": 127,
+    "pair": "05+14",
+    "spa": "¿Cuál es la auténtica?"
+  },
+  {
+    "index": 128,
+    "pair": "05+15",
+    "spa": "Asesinato en la Mansión de los Tohno"
+  },
+  {
+    "index": 129,
+    "pair": "05+16",
+    "spa": "Señorita Akiha, ¡la mansión se derrumba!"
+  },
+  {
+    "index": 130,
+    "pair": "05+17",
+    "spa": "Chicas tímidas"
+  },
+  {
+    "index": 131,
+    "pair": "05+18",
+    "spa": "Compañeras de pocas palabras"
+  },
+  {
+    "index": 132,
+    "pair": "05+19",
+    "spa": "Limpieza y purificación"
+  },
+  {
+    "index": 133,
+    "pair": "05+20",
+    "spa": "No da miedo, no da miedo"
+  },
+  {
+    "index": 134,
+    "pair": "05+22",
+    "spa": "Magas del café Mailish"
+  },
+  {
+    "index": 135,
+    "pair": "05+23",
+    "spa": "El pastel de ciruela sí que no lo perdono"
+  },
+  {
+    "index": 136,
+    "pair": "05+25",
+    "spa": "El tabaco perjudica su salud"
+  },
+  {
+    "index": 137,
+    "pair": "05+27",
+    "spa": "Sirvienta inexpresiva y gato de acero inmortal"
+  },
+  {
+    "index": 138,
+    "pair": "05+28",
+    "spa": "Los de pocas palabras"
+  },
+  {
+    "index": 139,
+    "pair": "05+29",
+    "spa": "Señorita, he venido a recogerla"
+  },
+  {
+    "index": 140,
+    "pair": "05+30",
+    "spa": "La mansión está bien protegida"
+  },
+  {
+    "index": 141,
+    "pair": "05+31",
+    "spa": "Prohibida la entrada a serpientes"
+  },
+  {
+    "index": 142,
+    "pair": "05+32",
+    "spa": "Sirvienta silenciosa y reloj de arena eterno"
+  },
+  {
+    "index": 143,
+    "pair": "05+33",
+    "spa": "La cocina, en manos de la Srta. Ryougi"
+  },
+  {
+    "index": 144,
+    "pair": "05+51",
+    "spa": "Sirvienta del Castillo Milenario"
+  },
+  {
+    "index": 145,
+    "pair": "06+06",
+    "spa": "Demonio con delantal"
+  },
+  {
+    "index": 146,
+    "pair": "06+07",
+    "spa": "Por favor, ahórrame las inyecciones"
+  },
+  {
+    "index": 147,
+    "pair": "06+08",
+    "spa": "Kohaku es increíble"
+  },
+  {
+    "index": 148,
+    "pair": "06+09",
+    "spa": "Guionista y director sin dirección"
+  },
+  {
+    "index": 149,
+    "pair": "06+10",
+    "spa": "Estratega y caos"
+  },
+  {
+    "index": 150,
+    "pair": "06+11",
+    "spa": "Comité para la subversión del mundo"
+  },
+  {
+    "index": 151,
+    "pair": "06+12",
+    "spa": "Kohakucchi, domadora de demonios"
+  },
+  {
+    "index": 152,
+    "pair": "06+13",
+    "spa": "Seguro que te está engañando"
+  },
+  {
+    "index": 153,
+    "pair": "06+14",
+    "spa": "La aterradora tecnología de Kohaku"
+  },
+  {
+    "index": 154,
+    "pair": "06+15",
+    "spa": "Amo y sirvienta (el día en que cae el demonio)"
+  },
+  {
+    "index": 155,
+    "pair": "06+16",
+    "spa": "El cuarto estilo: obra de Kohaku"
+  },
+  {
+    "index": 156,
+    "pair": "06+17",
+    "spa": "Ya tengo un nuevo peón"
+  },
+  {
+    "index": 157,
+    "pair": "06+18",
+    "spa": "Dúo inseparable de la cocina"
+  },
+  {
+    "index": 158,
+    "pair": "06+19",
+    "spa": "Siete artilugios y la Séptima Escritura"
+  },
+  {
+    "index": 159,
+    "pair": "06+20",
+    "spa": "¡Este dúo queda disuelto!"
+  },
+  {
+    "index": 160,
+    "pair": "06+22",
+    "spa": "Maquinadoras de sonrisa diabólica"
+  },
+  {
+    "index": 161,
+    "pair": "06+23",
+    "spa": "Rivales en secreto"
+  },
+  {
+    "index": 162,
+    "pair": "06+25",
+    "spa": "Oye, delantal, enciéndeme el cigarro"
+  },
+  {
+    "index": 163,
+    "pair": "06+27",
+    "spa": "¡Kohaku, te pasaste con las mejoras!"
+  },
+  {
+    "index": 164,
+    "pair": "06+28",
+    "spa": "Girasol y león"
+  },
+  {
+    "index": 165,
+    "pair": "06+29",
+    "spa": "Almuerzo en fase de prueba"
+  },
+  {
+    "index": 166,
+    "pair": "06+30",
+    "spa": "¿Y si modificamos ese escudo?"
+  },
+  {
+    "index": 167,
+    "pair": "06+31",
+    "spa": "Le traigo un elixir de inmortalidad"
+  },
+  {
+    "index": 168,
+    "pair": "06+32",
+    "spa": "Sonrisa de boticaria y arena alquímica dorada"
+  },
+  {
+    "index": 169,
+    "pair": "06+33",
+    "spa": "Escoba de bambú y katana"
+  },
+  {
+    "index": 170,
+    "pair": "06+51",
+    "spa": "Operación limpieza del Castillo Milenario"
+  },
+  {
+    "index": 171,
+    "pair": "07+07",
+    "spa": "Perforar la luna"
+  },
+  {
+    "index": 172,
+    "pair": "07+08",
+    "spa": "¡Al ataque, paraíso chino!"
+  },
+  {
+    "index": 173,
+    "pair": "07+09",
+    "spa": "Asesinato de las reglas"
+  },
+  {
+    "index": 174,
+    "pair": "07+10",
+    "spa": "Quien domina el caos"
+  },
+  {
+    "index": 175,
+    "pair": "07+11",
+    "spa": "El festín está justo delante"
+  },
+  {
+    "index": 176,
+    "pair": "07+12",
+    "spa": "Sobrecarga de apoptosis"
+  },
+  {
+    "index": 177,
+    "pair": "07+13",
+    "spa": "Hermano dios y hermana oni"
+  },
+  {
+    "index": 178,
+    "pair": "07+14",
+    "spa": "Taladros y rayos, el sueño de todos"
+  },
+  {
+    "index": 179,
+    "pair": "07+15",
+    "spa": "Luna de las siete noches"
+  },
+  {
+    "index": 180,
+    "pair": "07+16",
+    "spa": "Hermano, ¿estás preparado?"
+  },
+  {
+    "index": 181,
+    "pair": "07+17",
+    "spa": "Amor no correspondido: aún a distancia cero"
+  },
+  {
+    "index": 182,
+    "pair": "07+18",
+    "spa": "Hermosa ensoñación diurna"
+  },
+  {
+    "index": 183,
+    "pair": "07+19",
+    "spa": "Senpai, ¿no pesa demasiado?"
+  },
+  {
+    "index": 184,
+    "pair": "07+20",
+    "spa": "¡Cuatro ojos, abre la lata para gatos con el cuchillo!"
+  },
+  {
+    "index": 185,
+    "pair": "07+22",
+    "spa": "Aliados de la Justicia, S. A. (jefa y secretario)"
+  },
+  {
+    "index": 186,
+    "pair": "07+23",
+    "spa": "Cenicienta de blanca nieve"
+  },
+  {
+    "index": 187,
+    "pair": "07+25",
+    "spa": "En 666 pedazos"
+  },
+  {
+    "index": 188,
+    "pair": "07+27",
+    "spa": "Ojos Místicos de Percepción de la Muerte vs. el 666 inmortal"
+  },
+  {
+    "index": 189,
+    "pair": "07+28",
+    "spa": "Brillante reflejo lunar sobre el agua"
+  },
+  {
+    "index": 190,
+    "pair": "07+29",
+    "spa": "Hermano, nada de desvíos"
+  },
+  {
+    "index": 191,
+    "pair": "07+30",
+    "spa": "Cuchillo y escudo de cuerdas"
+  },
+  {
+    "index": 192,
+    "pair": "07+31",
+    "spa": "Percepción de la Muerte y ciclo de reencarnación"
+  },
+  {
+    "index": 193,
+    "pair": "07+32",
+    "spa": "Líneas de la Muerte y arena que calcula la ruina"
+  },
+  {
+    "index": 194,
+    "pair": "07+33",
+    "spa": "Doble Percepción de la Muerte"
+  },
+  {
+    "index": 195,
+    "pair": "07+51",
+    "spa": "La princesa y el chico que mató a la luna"
+  },
+  {
+    "index": 196,
+    "pair": "08+08",
+    "spa": "Chica china al ataque"
+  },
+  {
+    "index": 197,
+    "pair": "08+09",
+    "spa": "Director, ¿la próxima será de Ecole?"
+  },
+  {
+    "index": 198,
+    "pair": "08+10",
+    "spa": "Un zoológico sin pandas gigantes"
+  },
+  {
+    "index": 199,
+    "pair": "08+11",
+    "spa": "Superchica del mercado chino"
+  },
+  {
+    "index": 200,
+    "pair": "08+12",
+    "spa": "Chica y dama superpoderosas"
+  },
+  {
+    "index": 201,
+    "pair": "08+13",
+    "spa": "Hermana oni y hermana al ataque"
+  },
+  {
+    "index": 202,
+    "pair": "08+14",
+    "spa": "Miyako y el puño del muñeco de madera"
+  },
+  {
+    "index": 203,
+    "pair": "08+15",
+    "spa": "El largo camino hacia el panda"
+  },
+  {
+    "index": 204,
+    "pair": "08+16",
+    "spa": "Diminuta artista marcial y hermana mayor gigante"
+  },
+  {
+    "index": 205,
+    "pair": "08+17",
+    "spa": "Prima y compañera de clase"
+  },
+  {
+    "index": 206,
+    "pair": "08+18",
+    "spa": "La niña y la gata negra"
+  },
+  {
+    "index": 207,
+    "pair": "08+19",
+    "spa": "Puños de Bajiquan y Séptima Escritura"
+  },
+  {
+    "index": 208,
+    "pair": "08+20",
+    "spa": "Rivales por destino"
+  },
+  {
+    "index": 209,
+    "pair": "08+22",
+    "spa": "Dúo inédito que une hechicería y kung-fu"
+  },
+  {
+    "index": 210,
+    "pair": "08+23",
+    "spa": "La niña y la gata blanca"
+  },
+  {
+    "index": 211,
+    "pair": "08+25",
+    "spa": "Rivales por obra del caos"
+  },
+  {
+    "index": 212,
+    "pair": "08+27",
+    "spa": "¡A golpes de Bajiquan contra el supergato robot!"
+  },
+  {
+    "index": 213,
+    "pair": "08+28",
+    "spa": "Shugendo, kung-fu y esas cosas"
+  },
+  {
+    "index": 214,
+    "pair": "08+29",
+    "spa": "¡Otra pelea por el hermano mayor!"
+  },
+  {
+    "index": 215,
+    "pair": "08+30",
+    "spa": "¡Hermana, préstame tu escudo!"
+  },
+  {
+    "index": 216,
+    "pair": "08+31",
+    "spa": "Bajiquan contra relámpagos"
+  },
+  {
+    "index": 217,
+    "pair": "08+32",
+    "spa": "Pequeña artista marcial ante el gigante de arena"
+  },
+  {
+    "index": 218,
+    "pair": "08+33",
+    "spa": "¡También soy fuerte sin armas!"
+  },
+  {
+    "index": 219,
+    "pair": "08+51",
+    "spa": "La princesa y la chica del kung-fu"
+  },
+  {
+    "index": 220,
+    "pair": "09+09",
+    "spa": "La Noche del Mentiroso Sangriento"
+  },
+  {
+    "index": 221,
+    "pair": "09+10",
+    "spa": "Título ancestral"
+  },
+  {
+    "index": 222,
+    "pair": "09+11",
+    "spa": "Arena del inframundo, Rey de la Mentira"
+  },
+  {
+    "index": 223,
+    "pair": "09+12",
+    "spa": "Gran Guiñol final"
+  },
+  {
+    "index": 224,
+    "pair": "09+13",
+    "spa": "Cine negro: metasadismo"
+  },
+  {
+    "index": 225,
+    "pair": "09+14",
+    "spa": "Robot asesino: función de terror"
+  },
+  {
+    "index": 226,
+    "pair": "09+15",
+    "spa": "Teatro de sombras: catolicismo"
+  },
+  {
+    "index": 227,
+    "pair": "09+16",
+    "spa": "El teatro gigante de la pesadilla"
+  },
+  {
+    "index": 228,
+    "pair": "09+17",
+    "spa": "Director y novata"
+  },
+  {
+    "index": 229,
+    "pair": "09+18",
+    "spa": "Pesadilla y súcubo"
+  },
+  {
+    "index": 230,
+    "pair": "09+19",
+    "spa": "Martillo sagrado que perfora los rumores"
+  },
+  {
+    "index": 231,
+    "pair": "09+20",
+    "spa": "Una auténtica pesadilla"
+  },
+  {
+    "index": 232,
+    "pair": "09+22",
+    "spa": "Destructora y crupier"
+  },
+  {
+    "index": 233,
+    "pair": "09+23",
+    "spa": "Vestigios de TATARI"
+  },
+  {
+    "index": 234,
+    "pair": "09+25",
+    "spa": "Una pesadilla aún peor"
+  },
+  {
+    "index": 235,
+    "pair": "09+27",
+    "spa": "El arma de broma más letal de TATARI"
+  },
+  {
+    "index": 236,
+    "pair": "09+28",
+    "spa": "Compañía de teatro mudo"
+  },
+  {
+    "index": 237,
+    "pair": "09+29",
+    "spa": "Los siete misterios de la academia femenina"
+  },
+  {
+    "index": 238,
+    "pair": "09+30",
+    "spa": "Saldemos la cuenta de hace tres años"
+  },
+  {
+    "index": 239,
+    "pair": "09+31",
+    "spa": "TATARI y la serpiente de la reencarnación"
+  },
+  {
+    "index": 240,
+    "pair": "09+32",
+    "spa": "Arena dorada que hereda la pesadilla"
+  },
+  {
+    "index": 241,
+    "pair": "09+33",
+    "spa": "Ojos que contemplan el acto final"
+  },
+  {
+    "index": 242,
+    "pair": "09+51",
+    "spa": "Luna Carmesí, último acto"
+  },
+  {
+    "index": 243,
+    "pair": "10+10",
+    "spa": "Bestias del caos"
+  },
+  {
+    "index": 244,
+    "pair": "10+11",
+    "spa": "TATARI y caos"
+  },
+  {
+    "index": 245,
+    "pair": "10+12",
+    "spa": "Reina Demonio y ración de emergencia"
+  },
+  {
+    "index": 246,
+    "pair": "10+13",
+    "spa": "Bebedor compulsivo de sangre"
+  },
+  {
+    "index": 247,
+    "pair": "10+14",
+    "spa": "Eso no se me ocurrió (¡un robot!)"
+  },
+  {
+    "index": 248,
+    "pair": "10+15",
+    "spa": "Circo asesino"
+  },
+  {
+    "index": 249,
+    "pair": "10+16",
+    "spa": "Las 666 bestias y la matriarca gigante"
+  },
+  {
+    "index": 250,
+    "pair": "10+17",
+    "spa": "Gran veterano y recién llegada"
+  },
+  {
+    "index": 251,
+    "pair": "10+18",
+    "spa": "Súcubo y caos"
+  },
+  {
+    "index": 252,
+    "pair": "10+19",
+    "spa": "666 y la Séptima"
+  },
+  {
+    "index": 253,
+    "pair": "10+20",
+    "spa": "El amiguito número 667"
+  },
+  {
+    "index": 254,
+    "pair": "10+22",
+    "spa": "Cosmos y caos"
+  },
+  {
+    "index": 255,
+    "pair": "10+23",
+    "spa": "Caballero maduro y lolita"
+  },
+  {
+    "index": 256,
+    "pair": "10+25",
+    "spa": "Ya estoy cansado, Necorash..."
+  },
+  {
+    "index": 257,
+    "pair": "10+27",
+    "spa": "El Chaos original y el 666 de acero"
+  },
+  {
+    "index": 258,
+    "pair": "10+28",
+    "spa": "Oni y bestia"
+  },
+  {
+    "index": 259,
+    "pair": "10+29",
+    "spa": "El zoológico visita la academia femenina"
+  },
+  {
+    "index": 260,
+    "pair": "10+30",
+    "spa": "Jauría de bestias y escudo sagrado"
+  },
+  {
+    "index": 261,
+    "pair": "10+31",
+    "spa": "Caos y Serpiente de Akasha"
+  },
+  {
+    "index": 262,
+    "pair": "10+32",
+    "spa": "Bestias del caos y arena calculadora del orden"
+  },
+  {
+    "index": 263,
+    "pair": "10+33",
+    "spa": "666 Líneas de la Muerte"
+  },
+  {
+    "index": 264,
+    "pair": "10+51",
+    "spa": "Princesa del planeta y bestia del caos"
+  },
+  {
+    "index": 265,
+    "pair": "11+11",
+    "spa": "Herederas de TATARI"
+  },
+  {
+    "index": 266,
+    "pair": "11+12",
+    "spa": "Ruido del desierto: mundo perdido"
+  },
+  {
+    "index": 267,
+    "pair": "11+13",
+    "spa": "Frenesí de sangre"
+  },
+  {
+    "index": 268,
+    "pair": "11+14",
+    "spa": "...Esto no tiene nada que ver con TATARI, ¿o sí?"
+  },
+  {
+    "index": 269,
+    "pair": "11+15",
+    "spa": "Satsujinki y la vampira"
+  },
+  {
+    "index": 270,
+    "pair": "11+16",
+    "spa": "Rojo y negro: impulsos sin freno"
+  },
+  {
+    "index": 271,
+    "pair": "11+17",
+    "spa": "Vampirización en curso"
+  },
+  {
+    "index": 272,
+    "pair": "11+18",
+    "spa": "Mal sueño de Klein"
+  },
+  {
+    "index": 273,
+    "pair": "11+19",
+    "spa": "Una estaca para la vampira"
+  },
+  {
+    "index": 274,
+    "pair": "11+20",
+    "spa": "No es un gato. Es un Neco."
+  },
+  {
+    "index": 275,
+    "pair": "11+22",
+    "spa": "TATARI y usuaria de Magia"
+  },
+  {
+    "index": 276,
+    "pair": "11+23",
+    "spa": "Diseñadoras de mundos en miniatura"
+  },
+  {
+    "index": 277,
+    "pair": "11+25",
+    "spa": "...Pide perdón a Hitchc*ck"
+  },
+  {
+    "index": 278,
+    "pair": "11+27",
+    "spa": "Vampira y superarma felina de escala cósmica"
+  },
+  {
+    "index": 279,
+    "pair": "11+28",
+    "spa": "Oni y vampira"
+  },
+  {
+    "index": 280,
+    "pair": "11+29",
+    "spa": "Ni una gota de sangre en el uniforme"
+  },
+  {
+    "index": 281,
+    "pair": "11+30",
+    "spa": "Aun así, te protegeré"
+  },
+  {
+    "index": 282,
+    "pair": "11+31",
+    "spa": "La serpiente oculta en la sangre"
+  },
+  {
+    "index": 283,
+    "pair": "11+32",
+    "spa": "Sed de sangre y destino final de Hermes"
+  },
+  {
+    "index": 284,
+    "pair": "11+33",
+    "spa": "El fin de la sed"
+  },
+  {
+    "index": 285,
+    "pair": "11+51",
+    "spa": "Luna Carmesí y sed de sangre"
+  },
+  {
+    "index": 286,
+    "pair": "12+12",
+    "spa": "Ancestros Verdaderos caídos"
+  },
+  {
+    "index": 287,
+    "pair": "12+13",
+    "spa": "Dos emperatrices fanáticas"
+  },
+  {
+    "index": 288,
+    "pair": "12+14",
+    "spa": "Mecanoides, nuevo ejército de la Reina Demonio"
+  },
+  {
+    "index": 289,
+    "pair": "12+15",
+    "spa": "Día del Juicio Final"
+  },
+  {
+    "index": 290,
+    "pair": "12+16",
+    "spa": "Dos tiranas que renunciaron a la razón"
+  },
+  {
+    "index": 291,
+    "pair": "12+17",
+    "spa": "V.V.V."
+  },
+  {
+    "index": 292,
+    "pair": "12+18",
+    "spa": "Reina Demonio y súcubo"
+  },
+  {
+    "index": 293,
+    "pair": "12+19",
+    "spa": "Orden de caza contra la Ancestra Verdadera desatada"
+  },
+  {
+    "index": 294,
+    "pair": "12+20",
+    "spa": "Sin su lado gatuno, ya no es un Neco"
+  },
+  {
+    "index": 295,
+    "pair": "12+22",
+    "spa": "Reina Demonio y usuaria de Magia"
+  },
+  {
+    "index": 296,
+    "pair": "12+23",
+    "spa": "Espíritus caídos"
+  },
+  {
+    "index": 297,
+    "pair": "12+25",
+    "spa": "¡El esbirro más insignificante del ejército de la Reina Demonio!"
+  },
+  {
+    "index": 298,
+    "pair": "12+27",
+    "spa": "Luna Carmesí y un mundo destruido 666 veces"
+  },
+  {
+    "index": 299,
+    "pair": "12+28",
+    "spa": "Oni y Reina Demonio"
+  },
+  {
+    "index": 300,
+    "pair": "12+29",
+    "spa": "Princesa vampira contra el reglamento escolar"
+  },
+  {
+    "index": 301,
+    "pair": "12+30",
+    "spa": "Escudo sagrado contra garras"
+  },
+  {
+    "index": 302,
+    "pair": "12+31",
+    "spa": "Pacto de sangre, maldición milenaria"
+  },
+  {
+    "index": 303,
+    "pair": "12+32",
+    "spa": "Princesa demente y arena que contiene a la humanidad"
+  },
+  {
+    "index": 304,
+    "pair": "12+33",
+    "spa": "La hoja que corta el frenesí"
+  },
+  {
+    "index": 305,
+    "pair": "12+51",
+    "spa": "Los dos rostros de la Luna Carmesí"
+  },
+  {
+    "index": 306,
+    "pair": "13+13",
+    "spa": "Encarnación del Bermellón"
+  },
+  {
+    "index": 307,
+    "pair": "13+14",
+    "spa": "...¿Cuánto costará en realidad...?"
+  },
+  {
+    "index": 308,
+    "pair": "13+15",
+    "spa": "Hermanos en plena Inversión"
+  },
+  {
+    "index": 309,
+    "pair": "13+16",
+    "spa": "Bermellón Carmesí en tamaño colosal"
+  },
+  {
+    "index": 310,
+    "pair": "13+17",
+    "spa": "Sacchin: declaración desesperada de rivalidad"
+  },
+  {
+    "index": 311,
+    "pair": "13+18",
+    "spa": "¿Un dúo de gatas monstruosas?"
+  },
+  {
+    "index": 312,
+    "pair": "13+19",
+    "spa": "Bermellón y martillo sagrado negro"
+  },
+  {
+    "index": 313,
+    "pair": "13+20",
+    "spa": "El auténtico dúo de gatas monstruosas"
+  },
+  {
+    "index": 314,
+    "pair": "13+22",
+    "spa": "...¿No nos parecemos un poco?"
+  },
+  {
+    "index": 315,
+    "pair": "13+23",
+    "spa": "Club de señoritas: edición tsundere"
+  },
+  {
+    "index": 316,
+    "pair": "13+25",
+    "spa": "¡Que dejes de fumar, te digo!"
+  },
+  {
+    "index": 317,
+    "pair": "13+27",
+    "spa": "Melena de fuego y puño cohete felino"
+  },
+  {
+    "index": 318,
+    "pair": "13+28",
+    "spa": "Bermellón Carmesí"
+  },
+  {
+    "index": 319,
+    "pair": "13+29",
+    "spa": "¿El reglamento prohíbe el pelo rojo?"
+  },
+  {
+    "index": 320,
+    "pair": "13+30",
+    "spa": "Cabellos rojos y escudo de cuerdas"
+  },
+  {
+    "index": 321,
+    "pair": "13+31",
+    "spa": "El doble karma de los Tohno"
+  },
+  {
+    "index": 322,
+    "pair": "13+32",
+    "spa": "Inversión carmesí y arena de cenizas"
+  },
+  {
+    "index": 323,
+    "pair": "13+33",
+    "spa": "Al final de la Inversión, más allá de la frontera"
+  },
+  {
+    "index": 324,
+    "pair": "13+51",
+    "spa": "Bermellón Carmesí y Luna Carmesí"
+  },
+  {
+    "index": 325,
+    "pair": "14+14",
+    "spa": "M x M x M x M"
+  },
+  {
+    "index": 326,
+    "pair": "14+15",
+    "spa": "Mi sistema los reconoce como el mismo amo"
+  },
+  {
+    "index": 327,
+    "pair": "14+16",
+    "spa": "¡Sirvienta robot antikaiju en acción!"
+  },
+  {
+    "index": 328,
+    "pair": "14+17",
+    "spa": "Especialistas en agarres hiperpotentes"
+  },
+  {
+    "index": 329,
+    "pair": "14+18",
+    "spa": "No se me dan bien las frases largas"
+  },
+  {
+    "index": 330,
+    "pair": "14+19",
+    "spa": "Proyecto de sirvienta fuertemente armada"
+  },
+  {
+    "index": 331,
+    "pair": "14+20",
+    "spa": "Neco y sirvienta mecha"
+  },
+  {
+    "index": 332,
+    "pair": "14+22",
+    "spa": "Doncella de hierro con postquemador"
+  },
+  {
+    "index": 333,
+    "pair": "14+23",
+    "spa": "¿Sueñan las sirvientas electrónicas con gatos blancos?"
+  },
+  {
+    "index": 334,
+    "pair": "14+25",
+    "spa": "Ya nadie entiende nada"
+  },
+  {
+    "index": 335,
+    "pair": "14+27",
+    "spa": "Guerra de robots soñada (con gatos)"
+  },
+  {
+    "index": 336,
+    "pair": "14+28",
+    "spa": "Los de pocas palabras: la secuela"
+  },
+  {
+    "index": 337,
+    "pair": "14+29",
+    "spa": "Mech-Hisui modelo escolar"
+  },
+  {
+    "index": 338,
+    "pair": "14+30",
+    "spa": "Blindaje y escudo sagrado"
+  },
+  {
+    "index": 339,
+    "pair": "14+31",
+    "spa": "Recárgueme con relámpagos, por favor"
+  },
+  {
+    "index": 340,
+    "pair": "14+32",
+    "spa": "Duelo digital: Hermes vs. Mech"
+  },
+  {
+    "index": 341,
+    "pair": "14+33",
+    "spa": "Hasta las máquinas pueden morir"
+  },
+  {
+    "index": 342,
+    "pair": "14+51",
+    "spa": "Incluye garantía de mil años"
+  },
+  {
+    "index": 343,
+    "pair": "15+15",
+    "spa": "Satsujinki"
+  },
+  {
+    "index": 344,
+    "pair": "15+16",
+    "spa": "Hermana gigante imposible de hacer pedazos"
+  },
+  {
+    "index": 345,
+    "pair": "15+17",
+    "spa": "Tragedia serpenteante bajo la luna"
+  },
+  {
+    "index": 346,
+    "pair": "15+18",
+    "spa": "Súcubo y asesino"
+  },
+  {
+    "index": 347,
+    "pair": "15+19",
+    "spa": "Nanaya y la Séptima Escritura"
+  },
+  {
+    "index": 348,
+    "pair": "15+20",
+    "spa": "¿Eh? ¿Lo corté en 18 pedazos...?"
+  },
+  {
+    "index": 349,
+    "pair": "15+22",
+    "spa": "Aliados de la Justicia, S. A. (jefa y encargado del trabajo sucio)"
+  },
+  {
+    "index": 350,
+    "pair": "15+23",
+    "spa": "¿Desequilibrado, lloroso y feliz?"
+  },
+  {
+    "index": 351,
+    "pair": "15+25",
+    "spa": "...Quita ese olor a tabaco"
+  },
+  {
+    "index": 352,
+    "pair": "15+27",
+    "spa": "Blindaje que repele hasta Kyokushi: Nanaya"
+  },
+  {
+    "index": 353,
+    "pair": "15+28",
+    "spa": "León rojo"
+  },
+  {
+    "index": 354,
+    "pair": "15+29",
+    "spa": "Cuidado con la escuela de noche"
+  },
+  {
+    "index": 355,
+    "pair": "15+30",
+    "spa": "Asesino y caballera guardiana"
+  },
+  {
+    "index": 356,
+    "pair": "15+31",
+    "spa": "La araña que caza a la serpiente"
+  },
+  {
+    "index": 357,
+    "pair": "15+32",
+    "spa": "Asesino de sueños y arena del fin del mundo"
+  },
+  {
+    "index": 358,
+    "pair": "15+33",
+    "spa": "Filos de Nanaya y Ryougi"
+  },
+  {
+    "index": 359,
+    "pair": "15+51",
+    "spa": "Asesino y princesa bajo la luna"
+  },
+  {
+    "index": 360,
+    "pair": "16+16",
+    "spa": "Doble Akiha gigante: ruina de la Mansión de los Tohno"
+  },
+  {
+    "index": 361,
+    "pair": "16+17",
+    "spa": "Sacchin alza la vista hacia la sombra colosal de Tohno"
+  },
+  {
+    "index": 362,
+    "pair": "16+18",
+    "spa": "Gata negra y señorita que rompe el techo"
+  },
+  {
+    "index": 363,
+    "pair": "16+19",
+    "spa": "Séptima Escritura: modelo antigigantes"
+  },
+  {
+    "index": 364,
+    "pair": "16+20",
+    "spa": "Víctima gigante de la dimensión cómica"
+  },
+  {
+    "index": 365,
+    "pair": "16+22",
+    "spa": "Quinta Magia y rayo de la matriarca gigante"
+  },
+  {
+    "index": 366,
+    "pair": "16+23",
+    "spa": "La súcubo se ríe de una tragedia gigante"
+  },
+  {
+    "index": 367,
+    "pair": "16+25",
+    "spa": "Jurado final de Boss Rush"
+  },
+  {
+    "index": 368,
+    "pair": "16+27",
+    "spa": "Duelo de gigantes: señorita y gato robot negro"
+  },
+  {
+    "index": 369,
+    "pair": "16+28",
+    "spa": "Tohno y Kishima: choque de titanes"
+  },
+  {
+    "index": 370,
+    "pair": "16+29",
+    "spa": "Uniforme demasiado pequeño (talla extragrande)"
+  },
+  {
+    "index": 371,
+    "pair": "16+30",
+    "spa": "Ni un escudo detiene esa bofetada"
+  },
+  {
+    "index": 372,
+    "pair": "16+31",
+    "spa": "Fuego colosal que asombra a la serpiente de la reencarnación"
+  },
+  {
+    "index": 373,
+    "pair": "16+32",
+    "spa": "Colosos de AA: fuego carmesí y arena dorada"
+  },
+  {
+    "index": 374,
+    "pair": "16+33",
+    "spa": "Hasta las gigantes tienen Líneas de la Muerte"
+  },
+  {
+    "index": 375,
+    "pair": "16+51",
+    "spa": "Princesa que rige el planeta y hermana que derriba la mansión"
+  },
+  {
+    "index": 376,
+    "pair": "17+17",
+    "spa": "Vampiras desdichadas"
+  },
+  {
+    "index": 377,
+    "pair": "17+18",
+    "spa": "Dos que corren por la noche"
+  },
+  {
+    "index": 378,
+    "pair": "17+19",
+    "spa": "¡Déjame ir, Ciel-senpai!"
+  },
+  {
+    "index": 379,
+    "pair": "17+20",
+    "spa": "Geccha 2"
+  },
+  {
+    "index": 380,
+    "pair": "17+22",
+    "spa": "Regañan a la vampira novata"
+  },
+  {
+    "index": 381,
+    "pair": "17+23",
+    "spa": "Tercera Alianza del Callejón"
+  },
+  {
+    "index": 382,
+    "pair": "17+25",
+    "spa": "Déjà vu caótico"
+  },
+  {
+    "index": 383,
+    "pair": "17+27",
+    "spa": "Alianza del Callejón: misterioso refuerzo gigante"
+  },
+  {
+    "index": 384,
+    "pair": "17+28",
+    "spa": "¡Enemigo a la vista, remate al instante!"
+  },
+  {
+    "index": 385,
+    "pair": "17+29",
+    "spa": "Rivales en el amor después de clase"
+  },
+  {
+    "index": 386,
+    "pair": "17+30",
+    "spa": "Escudo y colmillo del Callejón"
+  },
+  {
+    "index": 387,
+    "pair": "17+31",
+    "spa": "Apóstoles Muertos: novata y veterano"
+  },
+  {
+    "index": 388,
+    "pair": "17+32",
+    "spa": "Jardín del Agotamiento y arena que sella la esperanza"
+  },
+  {
+    "index": 389,
+    "pair": "17+33",
+    "spa": "Jardín del Agotamiento y El límite del vacío"
+  },
+  {
+    "index": 390,
+    "pair": "17+51",
+    "spa": "Del Callejón al Castillo Milenario"
+  },
+  {
+    "index": 391,
+    "pair": "18+18",
+    "spa": "Súcubos de negro"
+  },
+  {
+    "index": 392,
+    "pair": "18+19",
+    "spa": "Gata negra que sueña con curry"
+  },
+  {
+    "index": 393,
+    "pair": "18+20",
+    "spa": "Gata negra y Neco ni negra ni blanca"
+  },
+  {
+    "index": 394,
+    "pair": "18+22",
+    "spa": "Súcubo y usuaria de Magia"
+  },
+  {
+    "index": 395,
+    "pair": "18+23",
+    "spa": "Rondó en blanco y negro"
+  },
+  {
+    "index": 396,
+    "pair": "18+25",
+    "spa": "Pesadilla del vientre infernal"
+  },
+  {
+    "index": 397,
+    "pair": "18+27",
+    "spa": "Gatita negra y gato robot negro gigante"
+  },
+  {
+    "index": 398,
+    "pair": "18+28",
+    "spa": "Dios demonio y súcubo"
+  },
+  {
+    "index": 399,
+    "pair": "18+29",
+    "spa": "Una gata negra escondida en la mochila"
+  },
+  {
+    "index": 400,
+    "pair": "18+30",
+    "spa": "Canción de cuna al son de las cuerdas"
+  },
+  {
+    "index": 401,
+    "pair": "18+31",
+    "spa": "El sueño del reencarnado"
+  },
+  {
+    "index": 402,
+    "pair": "18+32",
+    "spa": "Familiar de los sueños y dunas de la memoria"
+  },
+  {
+    "index": 403,
+    "pair": "18+33",
+    "spa": "Frontera entre sueño y realidad"
+  },
+  {
+    "index": 404,
+    "pair": "18+51",
+    "spa": "La princesa y su familiar de negro"
+  },
+  {
+    "index": 405,
+    "pair": "19+19",
+    "spa": "Artillería pesada de la Agencia de Sepultura"
+  },
+  {
+    "index": 406,
+    "pair": "19+20",
+    "spa": "¡Enséñame, profe armada!"
+  },
+  {
+    "index": 407,
+    "pair": "19+22",
+    "spa": "Balas mágicas y la Escritura"
+  },
+  {
+    "index": 408,
+    "pair": "19+23",
+    "spa": "Martillo sagrado y estalactitas de hielo"
+  },
+  {
+    "index": 409,
+    "pair": "19+25",
+    "spa": "La Escritura te hará dejar de fumar"
+  },
+  {
+    "index": 410,
+    "pair": "19+27",
+    "spa": "Ciel armada contra el gato robot definitivo"
+  },
+  {
+    "index": 411,
+    "pair": "19+28",
+    "spa": "Diamante y martillo sagrado"
+  },
+  {
+    "index": 412,
+    "pair": "19+29",
+    "spa": "Armamento pesado ante la puerta de la escuela"
+  },
+  {
+    "index": 413,
+    "pair": "19+30",
+    "spa": "Séptima Escritura y Apócrifo Oficial"
+  },
+  {
+    "index": 414,
+    "pair": "19+31",
+    "spa": "Estaca negra que corta la reencarnación"
+  },
+  {
+    "index": 415,
+    "pair": "19+32",
+    "spa": "Inquisición: misión de exterminio de Osiris"
+  },
+  {
+    "index": 416,
+    "pair": "19+33",
+    "spa": "Dos filos que matan lo inmortal"
+  },
+  {
+    "index": 417,
+    "pair": "19+51",
+    "spa": "¿Llegará este martillo sagrado al planeta?"
+  },
+  {
+    "index": 418,
+    "pair": "20+20",
+    "spa": "Sacos de boxeo"
+  },
+  {
+    "index": 419,
+    "pair": "20+22",
+    "spa": "Cangrejo contra camarón"
+  },
+  {
+    "index": 420,
+    "pair": "20+23",
+    "spa": "Gata blanca y gato pixelado"
+  },
+  {
+    "index": 421,
+    "pair": "20+25",
+    "spa": "Los Grandes Necos Antiguos"
+  },
+  {
+    "index": 422,
+    "pair": "20+27",
+    "spa": "Grandes Gatos: arma definitiva activada"
+  },
+  {
+    "index": 423,
+    "pair": "20+28",
+    "spa": "Ne-Ne-Ne no Kishima"
+  },
+  {
+    "index": 424,
+    "pair": "20+29",
+    "spa": "Club Neco de la Academia femenina Asagami"
+  },
+  {
+    "index": 425,
+    "pair": "20+30",
+    "spa": "Orden de los Caballeros Olfateagatos"
+  },
+  {
+    "index": 426,
+    "pair": "20+31",
+    "spa": "El gato tiene nueve vidas. ¿Y la serpiente?"
+  },
+  {
+    "index": 427,
+    "pair": "20+32",
+    "spa": "¡El Polvo de Osiris no es arena para gatos!"
+  },
+  {
+    "index": 428,
+    "pair": "20+33",
+    "spa": "El límite de los Necos"
+  },
+  {
+    "index": 429,
+    "pair": "20+51",
+    "spa": "Neco primordial"
+  },
+  {
+    "index": 430,
+    "pair": "22+22",
+    "spa": "Pistolera mágica Miss Blue"
+  },
+  {
+    "index": 431,
+    "pair": "22+23",
+    "spa": "Fuga de Agathion"
+  },
+  {
+    "index": 432,
+    "pair": "22+25",
+    "spa": "¿Podrías dejar de fumar?"
+  },
+  {
+    "index": 433,
+    "pair": "22+27",
+    "spa": "Usuaria de Magia y bomba 666 del fin del mundo"
+  },
+  {
+    "index": 434,
+    "pair": "22+28",
+    "spa": "El monje y Benzaiten"
+  },
+  {
+    "index": 435,
+    "pair": "22+29",
+    "spa": "Lección de Magia después de clase"
+  },
+  {
+    "index": 436,
+    "pair": "22+30",
+    "spa": "Luz azul y escudo plateado"
+  },
+  {
+    "index": 437,
+    "pair": "22+31",
+    "spa": "Quinta Magia y arte de la reencarnación"
+  },
+  {
+    "index": 438,
+    "pair": "22+32",
+    "spa": "Magia temporal y arena que calcula el futuro"
+  },
+  {
+    "index": 439,
+    "pair": "22+33",
+    "spa": "Frontera y Magia"
+  },
+  {
+    "index": 440,
+    "pair": "22+51",
+    "spa": "La voz del planeta y la Quinta Magia"
+  },
+  {
+    "index": 441,
+    "pair": "23+23",
+    "spa": "Súcubos de blanco"
+  },
+  {
+    "index": 442,
+    "pair": "23+25",
+    "spa": "Chaos el dandi y la lolita tsundere"
+  },
+  {
+    "index": 443,
+    "pair": "23+27",
+    "spa": "Súcubo de blanco y G666 negro azabache"
+  },
+  {
+    "index": 444,
+    "pair": "23+28",
+    "spa": "Hielo y llamas"
+  },
+  {
+    "index": 445,
+    "pair": "23+29",
+    "spa": "A estas señoritas les sienta bien el uniforme"
+  },
+  {
+    "index": 446,
+    "pair": "23+30",
+    "spa": "Gata blanca y caballera de la siesta"
+  },
+  {
+    "index": 447,
+    "pair": "23+31",
+    "spa": "Concierto de hielo y trueno"
+  },
+  {
+    "index": 448,
+    "pair": "23+32",
+    "spa": "Dueña de los sueños y Piedra filosofal que alberga mentes"
+  },
+  {
+    "index": 449,
+    "pair": "23+33",
+    "spa": "Frontera de una noche nevada"
+  },
+  {
+    "index": 450,
+    "pair": "23+51",
+    "spa": "Sueño blanco, princesa blanca"
+  },
+  {
+    "index": 451,
+    "pair": "25+25",
+    "spa": "Supersacos de boxeo"
+  },
+  {
+    "index": 452,
+    "pair": "25+27",
+    "spa": "Duelo del destino: tras el doble KO"
+  },
+  {
+    "index": 453,
+    "pair": "25+28",
+    "spa": "¡Me encanta beber, fumar y apostar!"
+  },
+  {
+    "index": 454,
+    "pair": "25+29",
+    "spa": "¡Prohibido fumar en la escuela!"
+  },
+  {
+    "index": 455,
+    "pair": "25+30",
+    "spa": "¡No fumes detrás del escudo!"
+  },
+  {
+    "index": 456,
+    "pair": "25+31",
+    "spa": "Neco del caos y serpiente de la reencarnación"
+  },
+  {
+    "index": 457,
+    "pair": "25+32",
+    "spa": "Neco-Chaos y el cálculo final de Atlas"
+  },
+  {
+    "index": 458,
+    "pair": "25+33",
+    "spa": "¿Puedes cortar ese humo?"
+  },
+  {
+    "index": 459,
+    "pair": "25+51",
+    "spa": "¿Tampoco se fuma en el Castillo Milenario?"
+  },
+  {
+    "index": 460,
+    "pair": "27+27",
+    "spa": "Doble G666: 1332 fines del mundo"
+  },
+  {
+    "index": 461,
+    "pair": "27+28",
+    "spa": "Puño férreo del oni y gato taladro de acero"
+  },
+  {
+    "index": 462,
+    "pair": "27+29",
+    "spa": "Academia Asagami: invasión del gato robot gigante"
+  },
+  {
+    "index": 463,
+    "pair": "27+30",
+    "spa": "Apócrifo Oficial contra gato de superaleación"
+  },
+  {
+    "index": 464,
+    "pair": "27+31",
+    "spa": "La serpiente eterna y el 666 inmortal"
+  },
+  {
+    "index": 465,
+    "pair": "27+32",
+    "spa": "Superarma cómica y arma apocalíptica seria"
+  },
+  {
+    "index": 466,
+    "pair": "27+33",
+    "spa": "Aunque sea un gato robot, lo mataré"
+  },
+  {
+    "index": 467,
+    "pair": "27+51",
+    "spa": "Sentido táctil del planeta y robot Chaos galáctico"
+  },
+  {
+    "index": 468,
+    "pair": "28+28",
+    "spa": "Dioses demonio carmesíes"
+  },
+  {
+    "index": 469,
+    "pair": "28+29",
+    "spa": "Uniforme escolar y retiro en la montaña"
+  },
+  {
+    "index": 470,
+    "pair": "28+30",
+    "spa": "Puño inamovible, escudo indomable"
+  },
+  {
+    "index": 471,
+    "pair": "28+31",
+    "spa": "Dios demonio y serpiente de la reencarnación"
+  },
+  {
+    "index": 472,
+    "pair": "28+32",
+    "spa": "Oni del fuego infernal y Piedra filosofal del desierto"
+  },
+  {
+    "index": 473,
+    "pair": "28+33",
+    "spa": "El oni y quien taja a los oni"
+  },
+  {
+    "index": 474,
+    "pair": "28+51",
+    "spa": "Dios demonio carmesí y princesa de la luna"
+  },
+  {
+    "index": 475,
+    "pair": "29+29",
+    "spa": "Los dos pilares de la Academia Asagami"
+  },
+  {
+    "index": 476,
+    "pair": "29+30",
+    "spa": "Escolta temporal de la academia femenina"
+  },
+  {
+    "index": 477,
+    "pair": "29+31",
+    "spa": "La serpiente con el rostro de mi hermano"
+  },
+  {
+    "index": 478,
+    "pair": "29+32",
+    "spa": "Alumna ejemplar y máquina que calcula el fin del mundo"
+  },
+  {
+    "index": 479,
+    "pair": "29+33",
+    "spa": "Uniforme escolar y kimono"
+  },
+  {
+    "index": 480,
+    "pair": "29+51",
+    "spa": "Una princesa llega a la academia"
+  },
+  {
+    "index": 481,
+    "pair": "30+30",
+    "spa": "Dúo de Gamaliel"
+  },
+  {
+    "index": 482,
+    "pair": "30+31",
+    "spa": "Un rayo sobre el escudo sagrado"
+  },
+  {
+    "index": 483,
+    "pair": "30+32",
+    "spa": "El escudo que salva a su mejor amiga y la amiga transformada"
+  },
+  {
+    "index": 484,
+    "pair": "30+33",
+    "spa": "Eco de las cuerdas y destello del filo"
+  },
+  {
+    "index": 485,
+    "pair": "30+51",
+    "spa": "El escudo que protege a la princesa del planeta"
+  },
+  {
+    "index": 486,
+    "pair": "31+31",
+    "spa": "Serpiente que se reencarna sin fin"
+  },
+  {
+    "index": 487,
+    "pair": "31+32",
+    "spa": "Serpiente de Akasha y el fin de Atlas"
+  },
+  {
+    "index": 488,
+    "pair": "31+33",
+    "spa": "Percepción de la Muerte que corta el ciclo de vidas"
+  },
+  {
+    "index": 489,
+    "pair": "31+51",
+    "spa": "La serpiente que anhelaba la luna"
+  },
+  {
+    "index": 490,
+    "pair": "32+32",
+    "spa": "Hermes gemelos: fin del cálculo doble"
+  },
+  {
+    "index": 491,
+    "pair": "32+33",
+    "spa": "Ojos ligados a la Raíz y arena de la historia humana"
+  },
+  {
+    "index": 492,
+    "pair": "32+51",
+    "spa": "Memoria del planeta y arena que registra a la humanidad"
+  },
+  {
+    "index": 493,
+    "pair": "33+33",
+    "spa": "Frontera entre Shiki y SHIKI"
+  },
+  {
+    "index": 494,
+    "pair": "33+51",
+    "spa": "La Raíz y la voluntad del planeta"
+  },
+  {
+    "index": 495,
+    "pair": "51+51",
+    "spa": "Arquetipo del planeta"
+  }
+]

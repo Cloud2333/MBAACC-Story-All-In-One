@@ -9,18 +9,94 @@ import numpy as np
 from PIL import Image
 
 
+# --- Text utilities & constants ---
+
+_FIELDS_RE = re.compile(r"\s*/\s*|\n")
+_FR_ES_SPACE_RE = re.compile(r"(?<![«¡¿]) (?![!?:;»])")
+_TITLE_SPLIT_RE = re.compile(r"\s*(?:[:：\[［【「]| — | - )\s*")
+_TITLE_KEYWORD_RE = re.compile(
+    r"(?:히로인\s*십이궁|двенадцать|12\s+(?:чертог|дворц|palais|palacios)|"
+    r"(?:les\s+)?douze\s+palais|(?:los\s+)?doce\s+palacios)",
+    re.I,
+)
+_BIO_SPLIT_RE = re.compile(r"\s+[—–/-]\s+|[\n　]|[:：]\s*|\s{2,}")
+_FIGHTER_ORDINAL_RE = re.compile(
+    r"(?:№\s*|제\s*|#\s*|[Nn]\.?[°º]\s*)?\d+"
+    r"(?:\s*번\s*주자|\s*번째|\s*번|\s*명째|-(?:й|я|ый|ой|ая)|(?:er|re|ère|ème|e)\b|\.?[ºª°])?",
+    re.I,
+)
+_WHISPER_MULT_RE = re.compile(r"\s*[×xх]\s*[23]$")
+_GAME_OVER_PREFIX_RE = re.compile(r"^GAME\s*OVER\s*[/:\-]?\s*", re.I)
+
+_KO_FACE_MAP = {
+    "malgun": "malgun",
+    "segoeui": "malgun",
+    "seguisb": "malgunbd",
+    "segoeuib": "malgunbd",
+    "malgunbd": "malgunbd",
+    "georgiab": "GowunBatang-Bold",
+    "constanb": "GowunBatang-Bold",
+    "sylfaen": "GowunBatang-Bold",
+    "palabi": "SongMyung-Regular",
+    "GowunBatang-Bold": "GowunBatang-Bold",
+    "SongMyung-Regular": "SongMyung-Regular",
+    "timesbi": "NanumBrushScript-Regular",
+    "Inkfree": "NanumBrushScript-Regular",
+    "segoescb": "NanumBrushScript-Regular",
+    "NanumBrushScript-Regular": "NanumBrushScript-Regular",
+    "comicbd": "Jua-Regular",
+    "comicz": "Jua-Regular",
+    "Jua-Regular": "Jua-Regular",
+    "ariblk": "BlackHanSans-Regular",
+    "impact": "BlackHanSans-Regular",
+    "seguibl": "BlackHanSans-Regular",
+    "BlackHanSans-Regular": "BlackHanSans-Regular",
+    "arialbd": "DoHyeon-Regular",
+    "seguibli": "DoHyeon-Regular",
+    "DoHyeon-Regular": "DoHyeon-Regular",
+}
+_LATIN_FACE_MAP = {
+    "Inkfree": "timesbi",
+    "segoescb": "timesbi",
+    "segoeprb": "segoeuib",
+    "constanb": "georgiab",
+    "palabi": "timesbi",
+    "sylfaen": "georgiab",
+    "ariblk": "arialbd",
+    "impact": "arialbd",
+}
+_SPLIT_LINKS = frozenset({
+    "в", "на", "с", "и", "к", "от", "за", "но", "не", "из", "у", "во", "о", "—", "«",
+    "de", "du", "des", "la", "le", "les", "un", "une", "au", "aux", "à", "en", "et", "ou",
+    "el", "lo", "los", "las", "y", "o", "a", "por", "con", "sin", "del", "al", "que",
+})
+_NO_START_PUNCT = frozenset(("!", "?", ",", ":", ";", "…", "»", "?!", "!?"))
+
+
 def flat(s):
     return " ".join(s.split())
 
 
 def fields(s):
-    return [a.strip() for a in re.split(r"\s*/\s*|\n", s) if a.strip()]
+    return [a.strip() for a in _FIELDS_RE.split(s) if a.strip()]
 
 
 @lru_cache(None)
 def charset(path):
     with TTFont(path, lazy=True, recalcBBoxes=False) as f:
-        return set(f.getBestCmap())
+        return frozenset(f.getBestCmap())
+
+
+@lru_cache(maxsize=64)
+def _font_cmap(repo_fonts, sys_fonts, face_name):
+    for base in (repo_fonts, sys_fonts):
+        path = base / (face_name + ".ttf")
+        if path.is_file():
+            return charset(path)
+    return None
+
+
+# --- Optical layout engine ---
 
 
 class Layout:
@@ -49,53 +125,29 @@ class Layout:
         if not text.strip() or "\n" in text:
             raise ValueError((self.i, "Invalid line", text))
         if self.ko and any("\u3130" <= c <= "\ud7af" for c in text):
-            face = {
-                "malgun": "malgun",
-                "segoeui": "malgun",
-                "seguisb": "malgunbd",
-                "segoeuib": "malgunbd",
-                "malgunbd": "malgunbd",
-                "georgiab": "GowunBatang-Bold",
-                "constanb": "GowunBatang-Bold",
-                "sylfaen": "GowunBatang-Bold",
-                "palabi": "SongMyung-Regular",
-                "GowunBatang-Bold": "GowunBatang-Bold",
-                "SongMyung-Regular": "SongMyung-Regular",
-                "timesbi": "NanumBrushScript-Regular",
-                "Inkfree": "NanumBrushScript-Regular",
-                "segoescb": "NanumBrushScript-Regular",
-                "NanumBrushScript-Regular": "NanumBrushScript-Regular",
-                "comicbd": "Jua-Regular",
-                "comicz": "Jua-Regular",
-                "Jua-Regular": "Jua-Regular",
-                "ariblk": "BlackHanSans-Regular",
-                "impact": "BlackHanSans-Regular",
-                "seguibl": "BlackHanSans-Regular",
-                "BlackHanSans-Regular": "BlackHanSans-Regular",
-                "arialbd": "DoHyeon-Regular",
-                "seguibli": "DoHyeon-Regular",
-                "DoHyeon-Regular": "DoHyeon-Regular",
-            }.get(face, "GowunBatang-Bold")
+            face = _KO_FACE_MAP.get(face, "GowunBatang-Bold")
         if not self.ko:
-            face = {"Inkfree": "timesbi", "segoescb": "timesbi", "segoeprb": "segoeuib",
-                    "constanb": "georgiab", "palabi": "timesbi", "sylfaen": "georgiab",
-                    "ariblk": "arialbd", "impact": "arialbd"}.get(face, face)
+            face = _LATIN_FACE_MAP.get(face, face)
         fallbacks = (face, "GowunBatang-Bold", self.face, "segoeuib", "malgunbd") if self.ko else (face, self.face, "segoeuib", "malgunbd")
+        repo_fonts, sys_fonts = self.u.REPO_FONTS, self.u.FONTS
         for f in dict.fromkeys(fallbacks):
-            for base in (self.u.REPO_FONTS, self.u.FONTS):
-                path = base / (f + ".ttf")
-                if path.is_file() and all(ord(c) in charset(path) for c in text):
-                    return f
+            cmap = _font_cmap(repo_fonts, sys_fonts, f)
+            if cmap is not None and all(ord(c) in cmap for c in text):
+                return f
         raise ValueError((self.i, "Missing font glyphs", text))
 
     def measure(self, text, face=None, size=32):
         return self.u.font(self.font(text, face or self.face), 64).getlength(text)*size/64
 
-    def split(self, text, n, ratios=None, face=None):
+    def split(self, text, n, ratios=None, face=None, *, flexible=False):
         """Balance word widths over n lines. Keep short prepositions with their nouns."""
         text = flat(text)
-        words = text.split()
+        # Treat French spaced punctuation and Spanish openers as part of the word.
+        words = _FR_ES_SPACE_RE.split(text) if self.lang in ("fra", "spa") else text.split()
         n = min(n, len(words))
+        if flexible and self.lang in ("fra", "spa"):
+            # A narrow balloon can request more rows than there are word groups.
+            n = min(n, 1 + sum(w.lower() not in _SPLIT_LINKS for w in words[:-1]))
         if n <= 1:
             return [text]
         ratios = (ratios or [1]*n)[:n]
@@ -108,17 +160,18 @@ class Layout:
         costs = {0: (0, [])}
         for row, ratio in enumerate(ratios):
             limits = {}
+            target_ratio = target * ratio
             for end in range(row+1, len(words)-n+row+2):
+                end_link = end < len(words) and words[end-1].lower() in _SPLIT_LINKS
                 for start, (price, cuts) in costs.items():
                     if start >= end:
                         continue
                     w = widths[end] - widths[start] + space*(end-start-1)
-                    q = w/(target*ratio)
+                    q = w/target_ratio
                     p = price + (q-1)**2*(2.8 if q>1 else 1)
-                    if end < len(words) and words[end-1].lower() in (
-                            "в", "на", "с", "и", "к", "от", "за", "но", "не", "из", "у", "во", "о", "—"):
+                    if end_link:
                         p += .23
-                    if start and words[start] in ("!", "?", ",", ":", "…"):
+                    if start and words[start] in _NO_START_PUNCT:
                         p += .8
                     if end not in limits or p < limits[end][0]:
                         limits[end] = (p, cuts + [end])
@@ -128,7 +181,7 @@ class Layout:
 
     def wrap(self, text, width, size, maximum, face=None):
         n = min(maximum, max(1, math.ceil(self.measure(flat(text), face, size)/width)))
-        return self.split(text, n, face=face)
+        return self.split(text, n, face=face, flexible=True)
 
     def paste(self, im, layer, pos, safe, text, face):
         """Fit the whole raster within the declared region and log the actual bounds."""
@@ -202,12 +255,21 @@ class Layout:
                       safe=(x, y+j*step, X, y+(j+1)*step), **style)
 
 
+# --- UI plates, crest & cards ---
+
+
 class UI:
     """Reuse registration, grain restoration, original gemstone facets and JP frames."""
     def __init__(self, layout):
         self.l = l = layout
         self.u = u = l.u
         self.copy, self.ko = l.copy, l.ko
+        self._button_ids = frozenset(u.BUTTONS)
+        self._gem_ids = frozenset(u.GEMS)
+        self._clock_ids = frozenset(u.CLOCKS)
+        self._sky_ids = frozenset(u.SKY)
+        self._card_ids = self._sky_ids | frozenset(u.ILLUSTRATED) | self._clock_ids
+        self._fighter_ids = frozenset(u.FIGHTERS)
         u.source = lambda i, root=u.JP: l.s.source(i, "jpn" if root == u.JP else "zh")
         self.original = u.ROWS
         self.place_source = u.place_logo
@@ -219,11 +281,16 @@ class UI:
         u.lettering = self.template_label
         u.crest = lru_cache(1)(self.crest)
         u.subtitle = self.subtitle
-        u.PALACES = [(x,y,s) for (x,y,_),s in zip(u.PALACES, (
-            ("고수의 문","우유전","동물원","참수장","용희 감옥","여름귤관","전망대","미래 언덕","허신성","꼬치구이집","개귀회","도깨비섬")
-            if self.ko else ("Врата","Зал молока","Зоопарк","Эшафот","Узница-дракон","Летний цитрус",
-                             "Обзорная","Холм грядущего","Звезда пустоты","Якитори","Собачьи уши","Остров они")
-        ), strict=True)]
+        palaces = {
+            "kor": ("고수의 문","우유전","동물원","참수장","용희 감옥","여름귤관","전망대","미래 언덕","허신성","꼬치구이집","개귀회","도깨비섬"),
+            "rus": ("Врата","Зал молока","Зоопарк","Эшафот","Узница-дракон","Летний цитрус",
+                    "Обзорная","Холм грядущего","Звезда пустоты","Якитори","Собачьи уши","Остров они"),
+            "fra": ("Porte Proto","Salle du lait","Le Zoo","Échafaud","Geôle de la Princesse Dragon","Mandarine d'été",
+                    "Belvédère","Colline du Futur","Étoile du Singe Creux","Yakitori","Club des Oreilles de Chien","Île des ogres"),
+            "spa": ("Puerta Proto","Salón de la leche","Zoológico","Cadalso","Prisión de la Princesa Dragón","Naranja de Verano",
+                    "Mirador","Colina del Futuro","Estrella del Mono Vacío","Yakitori","Club de las Orejas de Perro","Isla de los ogros"),
+        }[l.lang]
+        u.PALACES = [(x,y,s) for (x,y,_),s in zip(u.PALACES, palaces, strict=True)]
         # These two templates own their background repairs. We typeset their copy separately.
         u.ROWS[137]["eng"] = self.copy[137].splitlines()[0]
         u.ROWS[54]["eng"] = "logo\nhead tail"
@@ -242,9 +309,15 @@ class UI:
                 return
             text = chunks[int(text == "TAIL")].upper()
             if center[1] < 400:
-                height, limit, style["tracking"] = (116,493,4) if self.ko else (102,653,1)
+                if l.lang in ("fra", "spa"):
+                    height, limit, style["tracking"], style["stretch"] = (106, 620, 6, False)
+                else:
+                    height, limit, style["tracking"] = (116,493,4) if self.ko else (102,653,1)
             else:
-                height, limit, style["tracking"] = (58,252,21) if self.ko else (45,471,5)
+                if l.lang in ("fra", "spa"):
+                    height, limit, style["tracking"], style["stretch"] = (42, 540, 34, False)
+                else:
+                    height, limit, style["tracking"] = (58,252,21) if self.ko else (45,471,5)
         elif i == 113 and text in ("Love you,", "Sacchin!"):
             lines = l.split(self.copy[i], 2, (1.28,1))
             if not self.ko:
@@ -257,14 +330,14 @@ class UI:
             face = l.pen
         elif i == 120 and text.startswith("Palace "):
             n = text.split()[-1]
-            text = f"제{n}궁" if self.ko else f"Чертог {n}"
-        if i in u.BUTTONS:
+            text = {"kor": f"제{n}궁", "rus": f"Чертог {n}", "fra": f"Palais {n}", "spa": f"Palacio {n}"}[l.lang]
+        if i in self._button_ids:
             j = int(center[0]//423)
             style["safe"] = (j*423+22, 7, j*423+401, 70)
             if j:
                 style["edge"] = [(.82 if j==1 else .65,"#b36426" if j==1 else "#b35b1a")]
                 style["shade"] = (0,1.35,1.35,"#924308",.78)
-        if i in u.GEMS or i-1 in u.GEMS:
+        if i in self._gem_ids or i-1 in self._gem_ids:
             height = min(height, limit*height/max(l.measure(text, l.display, height*1.16)*.78,1))
         return l.label(im, text, face, center, height, limit, **style)
 
@@ -272,9 +345,9 @@ class UI:
         if self.title == title:
             return
         self.title = title
-        parts = re.split(r"\s*(?:[:：\[［【「]| — | - )\s*", title, maxsplit=1)
+        parts = _TITLE_SPLIT_RE.split(title, maxsplit=1)
         if len(parts) == 1:
-            m = re.search(r"(?:히로인\s*십이궁|двенадцать|12\s+(?:чертог|дворц))", title, re.I)
+            m = _TITLE_KEYWORD_RE.search(title)
             parts = [title[:m.start()],title[m.start():]] if m else self.l.split(title, 2)
         self.head = parts[0].strip(" -—.「«»")
         self.sub = parts[1].strip(" []［］【】」«»—-") if len(parts) > 1 else ""
@@ -329,10 +402,11 @@ class UI:
         u.paint(im,Image.fromarray(u.u8(diff)),"#fffdd6")
         u.paint(im,Image.fromarray(u.u8(-np.roll(diff,(-7,-4),(0,1)))),"#996007",.88)
         # Paired ruby settings free the centre for an unbroken Cyrillic word.
+        th = np.arange(10)*math.pi/5
+        r = np.tile([23,10],5)
+        star_dx, star_dy = r*np.sin(th), 41-r*np.cos(th)
         for cx in (117,w-117):
-            th = np.arange(10)*math.pi/5
-            r = np.tile([23,10],5)
-            pts = np.c_[cx+r*np.sin(th),41-r*np.cos(th)]
+            pts = np.c_[cx+star_dx,star_dy]
             star = Image.fromarray(u.poly(mask.shape,pts*a-.5))
             u.paint(im,u.expand(star,3),"#fff5bd")
             u.paint(im,u.expand(star,1.75),"#230900")
@@ -343,7 +417,9 @@ class UI:
         im = Image.new("RGBA",(width,height))
         if self.sub:
             k = height/46
-            self.l.label(im,self.sub,self.l.display,(width/2,height*.48),height*.65,width*.94,
+            h_frac = .72 if self.l.lang in ("fra", "spa") else .65
+            w_frac = .95 if self.l.lang in ("fra", "spa") else .94
+            self.l.label(im,self.sub,self.l.display,(width/2,height*.48),height*h_frac,width*w_frac,
                          fill=self.u.FOIL,stretch=True,
                          edge=[(max(.9,2*k),"#281203"),(max(.4,.8*k),"#9c640f")],
                          shade=(0,1.6*k,k,"#240d00",.97),bevel=.95*k)
@@ -398,8 +474,31 @@ class UI:
             y = 611+step*(j+.5)
             style = dict(glow=[(2.4,"#6a2d1b",1.35)],edge=[(.95,"#301821")],
                          shade=(0,1.2,1,"#130819",.98))
+            if l.lang in ("fra", "spa") and j in (8, 9, 10) and ":" in line:
+                lead_raw, _, tail_raw = line.partition(":")
+                word = lead_raw.rstrip()
+                body = ":" + tail_raw
+                w_color = {8: "#ffe47a", 9: "#dce7ff", 10: "#f4bd95"}[j]
+                wf = self.u.font(l.font(word, l.face), round(19.5 * 4))
+                bf = self.u.font(l.font(body, l.face), round(17.5 * 4))
+                wa, wb, wc, wd = wf.getbbox(word, anchor="ls")
+                ba, bb, bc, bd = bf.getbbox(body, anchor="ls")
+                w_adv = wf.getlength(word) / 4
+                gap = (bf.getlength(" ") / 4) if l.lang == "fra" else 1.5
+                b_adv = bf.getlength(body) / 4
+                total_w = w_adv + gap + b_adv
+                sc = min(1.0, 840 / total_w, (step * .82) / max((wd - wb) / 4, (bd - bb) / 4))
+                x0 = 450 - total_w * sc / 2
+                base_y = y + 6.5 * sc
+                l.label(im, word, l.face, (x0, base_y + (wb + wd) * sc / 8),
+                        (wd - wb) * sc / 4, (wc - wa) * sc / 4,
+                        left=True, stretch=True, fill=w_color, **style)
+                l.label(im, body, l.face, (x0 + (w_adv + gap) * sc, base_y + (bb + bd) * sc / 8),
+                        (bd - bb) * sc / 4, (bc - ba) * sc / 4,
+                        left=True, stretch=True, fill="#fff8ed", **style)
+                continue
             color = {8:"#ffe490",9:"#d1e6ff",10:"#ffc5a0"}.get(j,"#fff7e7")
-            pt = 20 if j == 0 else 17.5
+            pt = (21 if j == 0 else (18.5 if j in (6, 14) else 17.5)) if l.lang in ("fra", "spa") else (20 if j == 0 else 17.5)
             font = self.u.font(l.font(line,l.face),round(pt*4))
             a,b,c,d = font.getbbox(line)
             # Preserve the measured aspect of long lines, including the closing sentence.
@@ -412,7 +511,7 @@ class UI:
     def bio(self, i):
         l,u = self.l,self.u
         im = u.paper_clean(i)
-        split = re.split(r"\s+[—–/-]\s+|[\n　]|[:：]\s*|\s{2,}", self.copy[i], maxsplit=1)
+        split = _BIO_SPLIT_RE.split(self.copy[i], maxsplit=1)
         if len(split)==1:
             # Several source catalogs concatenate a short character name and body.
             count = {123:2,124:3,125:2,126:1,127:3,128:2}[i]
@@ -427,7 +526,7 @@ class UI:
         l.label(im,name,l.display,(name_x,45),31,789-name_x,
                 fill="#fffffa",edge=[(1.85,"#411f21")],**style)
         max_rows = 7 if i==128 else 5
-        n = min(max_rows, max(2,math.ceil(l.measure(flat(para),size=20)/(790-start))))
+        n = min(max_rows, max(2,math.ceil(l.measure(para,size=20)/(790-start))))
         if i == 127 and n>=3:
             n = min(max_rows,n+1)
         widths = [790-(378 if i==127 and j>=2 else start) for j in range(n)]
@@ -450,9 +549,9 @@ class UI:
         title = lines.pop(0)
         style = dict(edge=[(.95,"#252126")],glow=[(3.2,"#08060a",2.25)],
                      shade=(0,1.5,1.4,"#151215",1.35))
-        if i in u.CLOCKS:
+        if i in self._clock_ids:
             im = u.stone_card(i)
-        elif i in u.SKY:
+        elif i in self._sky_ids:
             im = u.starfield().copy()
             style = dict(shade=(1,2,1.5,"#00000f",1.65))
         elif i == 1:
@@ -477,7 +576,7 @@ class UI:
             lines = l.wrap(lines[0],760,39,2,l.display)
         if len(lines)>3:
             lines = l.split(" ".join(lines),3,face=l.display)
-        cy = 221 if i in u.CLOCKS else 241
+        cy = 221 if i in self._clock_ids else 241
         l.label(im,title.upper(),l.display,(400,cy),50,443,tracking=2.2,**style)
         for j,line in enumerate(lines):
             width = l.measure(line,l.display,39)
@@ -495,12 +594,12 @@ class UI:
         im = Image.fromarray(frame)
         style = dict(glow=[(1.6,tuple(map(int,frame[1,20,:3])),1.3)])
         value = flat(self.copy[i])
-        m = re.search(r"(?:№\s*|제\s*|#\s*)?\d+(?:\s*번\s*주자|\s*번째|\s*번|\s*명째|-(?:й|я|ый|ой|ая))?",value)
+        m = _FIGHTER_ORDINAL_RE.search(value)
         if not m:
             raise ValueError((i, "Missing fighter ordinal"))
         label = (value[:m.start()]+value[m.end():]).strip(" /-:")
         ordinal = m[0]
-        if not self.ko and "№" not in ordinal and ordinal.isnumeric():
+        if l.lang == "rus" and "№" not in ordinal and ordinal.isnumeric():
             ordinal = "№ "+ordinal
         l.label(im,label.upper(),l.face,(107.5,37),36,177,safe=(11,11,205,63),**style)
         l.label(im,ordinal,l.face,(107.5,92),23,104 if self.ko else 76,safe=(52,74,162,106),**style)
@@ -518,7 +617,7 @@ class UI:
         w,h = box[2]-box[0],box[3]-box[1]
         n = {41:1,69:3,112:2}[i]
         s = flat(self.copy[i])
-        m = re.search(r"\s*[×xх]\s*[23]$",s)
+        m = _WHISPER_MULT_RE.search(s)
         parts = [s[:m.start()]]*n if m else fields(self.copy[i])
         if len(parts)==1 and not m:
             parts = l.split(s,n)
@@ -547,9 +646,9 @@ class UI:
             self.set_title(self.copy[i].splitlines()[0])
         if i in (129,130):
             return self.master(self.title,u.source(i).size)
-        if i in u.SKY + u.ILLUSTRATED + u.CLOCKS:
+        if i in self._card_ids:
             return self.card(i)
-        if i in u.FIGHTERS:
+        if i in self._fighter_ids:
             return self.fighter(i)
         if 123<=i<=128:
             return self.bio(i)
@@ -560,7 +659,7 @@ class UI:
         if i == 137:
             return self.prologue()
         if i == 51:
-            tail = re.sub(r"^GAME\s*OVER\s*[/:\-]?\s*", "", self.copy[i], flags=re.I).split("/")[-1]
+            tail = _GAME_OVER_PREFIX_RE.sub("", self.copy[i]).split("/")[-1]
             u.ROWS[i]["eng"] = "GAME OVER / " + flat(tail)
         if i == 98:
             im = u.cover()

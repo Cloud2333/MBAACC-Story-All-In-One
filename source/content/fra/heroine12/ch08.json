@@ -1,0 +1,944 @@
+{
+  "10": {
+    "id": "ch08_0010",
+    "append_r": false,
+    "text": "Il est peut-être un peu tard pour poser la question, mais était-il vraiment prudent de laisser fuir la Cinquième Magicienne blessée ?",
+    "cuts": []
+  },
+  "13": {
+    "id": "ch08_0017",
+    "append_r": false,
+    "text": "Quelle mauvaise perdante ! Elle risque de revenir se venger un jour.",
+    "cuts": []
+  },
+  "16": {
+    "id": "ch08_0022",
+    "append_r": false,
+    "text": "Il fallait justement que ce soit elle qui retienne nos visages... Faites attention en marchant seule la nuit, Yumizuka !",
+    "cuts": []
+  },
+  "18": {
+    "id": "ch08_0026",
+    "append_r": false,
+    "text": "Je n'ai même rien fait, moi... Si je ne peux plus sortir le soir non plus, je suis mal barrée...",
+    "cuts": []
+  },
+  "20": {
+    "id": "ch08_0030",
+    "append_r": false,
+    "text": "Notre amie là-bas a de la chance : sa casquette lui cache le visage.",
+    "cuts": []
+  },
+  "22": {
+    "id": "ch08_0034",
+    "append_r": false,
+    "text": "Moi ? Eh bien, comme j'ai presque atteint mon objectif initial, cela ne me dérangerait pas de l'enlever maintenant...",
+    "cuts": []
+  },
+  "24": {
+    "id": "ch08_0040",
+    "append_r": false,
+    "text": "Non, inutile. Ce serait gênant à ce stade, gardez-la donc.",
+    "cuts": []
+  },
+  "26": {
+    "id": "ch08_0044",
+    "append_r": false,
+    "text": "Ah, vraiment ? Ma véritable identité est pourtant très surprenante, je vous garantis que vous seriez toutes stupéfaites...",
+    "cuts": []
+  },
+  "28": {
+    "id": "ch08_0050",
+    "append_r": false,
+    "text": "N'empêche, quand l'héroïne d'une trilogie sort sur blessure, on peut s'attendre à la voir revenir fracasser du verre renforcé d'un coup de poing. J'ai hâte !",
+    "cuts": []
+  },
+  "31": {
+    "id": "ch08_0057",
+    "append_r": false,
+    "text": "Quoi ?! Elle aussi, elle va renoncer à son humanité ?!",
+    "cuts": []
+  },
+  "34": {
+    "id": "ch08_0062",
+    "append_r": false,
+    "text": "Non, je ne pense pas qu'elle renonce à son humanité. Elle restera humaine, mais les Héroïnes d'or ont des super champignons, des champignons 1-UP et tout ça...",
+    "cuts": [
+      [
+        36,
+        55
+      ]
+    ]
+  },
+  "38": {
+    "id": "ch08_0070",
+    "append_r": false,
+    "text": "En effet, voilà de bien bonnes choses.",
+    "cuts": []
+  },
+  "40": {
+    "id": "ch08_0072",
+    "append_r": false,
+    "text": "Tout le monde, il semble que nous soyons arrivées. Restez sur vos gar...",
+    "cuts": []
+  },
+  "50": {
+    "id": "ch08_0084",
+    "append_r": false,
+    "text": "Ouah ! T-trop mignon !!",
+    "cuts": []
+  },
+  "53": {
+    "id": "ch08_0089",
+    "append_r": false,
+    "text": "Quel goût de jeune fille... On devine sans peine le côté tout doux et cotonneux de la maîtresse des lieux.",
+    "cuts": []
+  },
+  "55": {
+    "id": "ch08_0097",
+    "append_r": false,
+    "text": "C'est donc cela que les gens appellent « apaisant » ?",
+    "cuts": []
+  },
+  "58": {
+    "id": "ch08_0100",
+    "append_r": false,
+    "text": "Oui, c'est super apaisant ! Ça faisait une éternité que je n'avais pas vu un endroit aussi lumineux et mignon !",
+    "cuts": []
+  },
+  "60": {
+    "id": "ch08_0104",
+    "append_r": false,
+    "text": "On ne se serait pas trompées de chemin ? Tant qu'on est là, faisons une petite pause.",
+    "cuts": []
+  },
+  "63": {
+    "id": "ch08_0109",
+    "append_r": false,
+    "text": "Selon mes calculs, c'est pourtant bien ici...",
+    "cuts": []
+  },
+  "65": {
+    "id": "ch08_0111",
+    "append_r": false,
+    "text": "Comme c'est étrange.",
+    "cuts": []
+  },
+  "68": {
+    "id": "ch08_0114",
+    "append_r": false,
+    "text": "Il y a quelque chose qui me déplaît, ici. On avait une héroïne de ce genre, nous ?",
+    "cuts": []
+  },
+  "70": {
+    "id": "ch08_0118",
+    "append_r": false,
+    "text": "Une petite magicienne du dimanche matin... mais armée d'une batte cloutée couverte de sang ?",
+    "cuts": []
+  },
+  "73": {
+    "id": "ch08_0123",
+    "append_r": false,
+    "text": "Oh ? Quelque chose de tout moelleux bondit droit sur nous.",
+    "cuts": []
+  },
+  "76": {
+    "id": "ch08_0128",
+    "append_r": false,
+    "text": "Restez sur vos gardes, c'est probablement l'ennemie.",
+    "cuts": []
+  },
+  "81": {
+    "id": "ch08_0133",
+    "append_r": false,
+    "text": "Coucouuu ! Bienvenue à toutes~ Oui, oui, venir de si loin... vous avez fait de beaux efforts !",
+    "cuts": [
+      [
+        84,
+        32
+      ]
+    ]
+  },
+  "86": {
+    "id": "ch08_0142",
+    "append_r": false,
+    "text": "Ouah, mais c'est Arcueid !! La deuxième vraie Héroïne d'or débarque déjà aussi tôt ?!",
+    "cuts": []
+  },
+  "89": {
+    "id": "ch08_0149",
+    "append_r": false,
+    "text": "Quoi, la Princesse des Vrais Ancêtres ?! C'est un boss digne du Douzième Palais ou de la salle du Grand Pope !",
+    "cuts": []
+  },
+  "92": {
+    "id": "ch08_0156",
+    "append_r": false,
+    "text": "Ah ha ha ha... Une petite magicienne des ténèbres aurait encore été préférable.",
+    "cuts": []
+  },
+  "95": {
+    "id": "ch08_0163",
+    "append_r": false,
+    "text": "Impossible... Elle n'est pas censée apparaître dans un palais à un chiffre... Aurais-je fait une erreur de calcul... ?",
+    "cuts": []
+  },
+  "98": {
+    "id": "ch08_0170",
+    "append_r": false,
+    "text": "Tu as vu juste ! C'est mon pays des rêves, la Colline du Futur ! Allez, viens toucher ! Je suis toute douce~",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch08_0183",
+    "append_r": false,
+    "text": "Ghh... C-c'est si apaisant... Beaucoup trop apaisant !",
+    "cuts": []
+  },
+  "106": {
+    "id": "ch08_0188",
+    "append_r": false,
+    "text": "Ne baisse pas ta garde, Riesbyfe !",
+    "cuts": []
+  },
+  "108": {
+    "id": "ch08_0190",
+    "append_r": false,
+    "text": "Ohhh... C'est tout doux, comme les coussinets d'un chat... Aaah~",
+    "cuts": []
+  },
+  "110": {
+    "id": "ch08_0194",
+    "append_r": true,
+    "text": "Ah ha ha ha ha~ !",
+    "cuts": []
+  },
+  "113": {
+    "id": "ch08_0198",
+    "append_r": false,
+    "text": "Prends ça !",
+    "cuts": []
+  },
+  "116": {
+    "id": "ch08_0201",
+    "append_r": false,
+    "text": "Gaaah !! Boum ! Au tapis !!",
+    "cuts": [
+      [
+        118,
+        9
+      ]
+    ]
+  },
+  "121": {
+    "id": "ch08_0208",
+    "append_r": false,
+    "text": "Kyaaa !",
+    "cuts": []
+  },
+  "124": {
+    "id": "ch08_0211",
+    "append_r": false,
+    "text": "Avec toute votre puissance, recourir à une attaque surprise ? Quelle lâcheté !",
+    "cuts": []
+  },
+  "127": {
+    "id": "ch08_0214",
+    "append_r": false,
+    "text": "Hein ? Je l'ai juste un tout petit peu câlinée, voyons ?",
+    "cuts": []
+  },
+  "130": {
+    "id": "ch08_0219",
+    "append_r": false,
+    "text": "Vous avez toujours été comme ça, vous. Un vrai gorille qui se prend pour une petite bête toute tremblante.",
+    "cuts": []
+  },
+  "133": {
+    "id": "ch08_0226",
+    "append_r": false,
+    "text": "Hé, tu cherches la bagarre ?! Et puis me faire dire ça par toi, Ciel, ça m'énerve au plus haut point !",
+    "cuts": []
+  },
+  "136": {
+    "id": "ch08_0233",
+    "append_r": false,
+    "text": "Bon, là, je suis fâchée~ Moi, l'Héroïne d'or la plus proche de Dieu, je vous réserve un {37564|massacre général}, les Bronzes !",
+    "cuts": []
+  },
+  "138": {
+    "id": "ch08_0239",
+    "append_r": false,
+    "text": "Pour commencer, une chaleur à faire fondre les os ou un froid qui te gèle jusqu'à la moelle... Tu préfères quoi ? Allez, choisis, Sacchin !",
+    "cuts": [
+      [
+        140,
+        98
+      ],
+      [
+        141,
+        119
+      ]
+    ]
+  },
+  "143": {
+    "id": "ch08_0249",
+    "append_r": false,
+    "text": "Hiiii ! Dire des trucs aussi terrifiants avec cette voix toute mignonne, c'est encore plus flippant !",
+    "cuts": []
+  },
+  "145": {
+    "id": "ch08_0255",
+    "append_r": false,
+    "text": "Exécutrice, voilà ce qui arrive quand vous la provoquez sans réfléchir ! Avez-vous au moins un plan pour gagner ?!",
+    "cuts": []
+  },
+  "147": {
+    "id": "ch08_0261",
+    "append_r": false,
+    "text": "Hi hi hi. Auriez-vous oublié ? Nous avons encore un atout dans notre manche.",
+    "cuts": []
+  },
+  "150": {
+    "id": "ch08_0266",
+    "append_r": false,
+    "text": "Oh !",
+    "cuts": []
+  },
+  "152": {
+    "id": "ch08_0268",
+    "append_r": false,
+    "text": "Le sachet d'Ayaka. Vous savez ce qu'il contient, Ciel ?",
+    "cuts": []
+  },
+  "154": {
+    "id": "ch08_0272",
+    "append_r": false,
+    "text": "Non ? Mais aucune fille à lunettes qui offre des cadeaux ne saurait être mauvaise.",
+    "cuts": [
+      [
+        157,
+        6
+      ]
+    ]
+  },
+  "161": {
+    "id": "ch08_0283",
+    "append_r": false,
+    "text": "J'ai un très, très mauvais pressentiment...",
+    "cuts": []
+  },
+  "165": {
+    "id": "ch08_0287",
+    "append_r": false,
+    "text": "Arcueid, votre invincibilité légendaire s'achève à la veille du remake. À vous de jouer, mes {lentilles pourries|gentilles amies} !!",
+    "cuts": [
+      [
+        167,
+        76
+      ]
+    ]
+  },
+  "169": {
+    "id": "ch08_0295",
+    "append_r": false,
+    "text": "!!",
+    "cuts": []
+  },
+  "171": {
+    "id": "ch08_0297",
+    "append_r": false,
+    "text": "?!",
+    "cuts": []
+  },
+  "173": {
+    "id": "ch08_0299",
+    "append_r": false,
+    "text": "...",
+    "cuts": []
+  },
+  "176": {
+    "id": "ch08_0302",
+    "append_r": false,
+    "text": "... Ohhh ?",
+    "cuts": []
+  },
+  "179": {
+    "id": "ch08_0305",
+    "append_r": false,
+    "text": "Il ne s'est rien passé, on dirait ?",
+    "cuts": []
+  },
+  "181": {
+    "id": "ch08_0307",
+    "append_r": false,
+    "text": "Si, quelque chose est tombé par terre.",
+    "cuts": []
+  },
+  "183": {
+    "id": "ch08_0309",
+    "append_r": false,
+    "text": "Hein ? Cette carte, là ? Il n'y a rien d'autre ?",
+    "cuts": []
+  },
+  "186": {
+    "id": "ch08_0316",
+    "append_r": false,
+    "text": "Rien du tout.",
+    "cuts": []
+  },
+  "188": {
+    "id": "ch08_0318",
+    "append_r": true,
+    "text": "Je vois ? Hum... ?",
+    "cuts": []
+  },
+  "191": {
+    "id": "ch08_0322",
+    "append_r": false,
+    "text": "Aha ! Ce doit être un mot contenant sa stratégie secrète !",
+    "cuts": []
+  },
+  "194": {
+    "id": "ch08_0327",
+    "append_r": false,
+    "text": "Je vais le lire à voix haute tout de suite, alors préparez-vous au pire !",
+    "cuts": []
+  },
+  "196": {
+    "id": "ch08_0331",
+    "append_r": false,
+    "text": "Oui, oui.",
+    "cuts": []
+  },
+  "203": {
+    "id": "ch08_0338",
+    "append_r": false,
+    "text": "« Bien fait pour vous ! MDR »",
+    "cuts": []
+  },
+  "205": {
+    "id": "ch08_0340",
+    "append_r": false,
+    "text": "... C'est tout ?",
+    "cuts": []
+  },
+  "208": {
+    "id": "ch08_0343",
+    "append_r": false,
+    "text": "C'est tout.",
+    "cuts": []
+  },
+  "212": {
+    "id": "ch08_0347",
+    "append_r": false,
+    "text": "Hum hum~ Alors, prêtes à me supplier de vous épargner ?",
+    "cuts": []
+  },
+  "221": {
+    "id": "ch08_0358",
+    "append_r": false,
+    "text": "Et c'est ainsi que l'incroyable série de victoires des Héroïnes de bronze prit fin, annulée en plein vol !",
+    "cuts": []
+  },
+  "224": {
+    "id": "ch08_0365",
+    "append_r": false,
+    "text": "NOOOON !! Catégoriquement NON !!",
+    "cuts": []
+  },
+  "226": {
+    "id": "ch08_0369",
+    "append_r": false,
+    "text": "Ben quoi, vous n'avez plus aucune carte à jouer, et moi je suis hyper en colère, non ? La seule issue, c'est que vous mouriez toutes !",
+    "cuts": []
+  },
+  "229": {
+    "id": "ch08_0376",
+    "append_r": false,
+    "text": "M-même dans ce cas, moi, je ne risque rien ! Je ne peux pas mourir ! C'est écrit dans ma fiche !",
+    "cuts": []
+  },
+  "231": {
+    "id": "ch08_0380",
+    "append_r": false,
+    "text": "Ne pas pouvoir mourir, c'est de troisième ordre. Ça te dit, un petit tour sans combinaison au fond des abysses ou aux confins de l'espace ?",
+    "cuts": []
+  },
+  "233": {
+    "id": "ch08_0386",
+    "append_r": false,
+    "text": "Même la Forme de Vie Ultime n'a pas pu vaincre l'espace... !",
+    "cuts": []
+  },
+  "236": {
+    "id": "ch08_0389",
+    "append_r": false,
+    "text": "Ayaka... Elle comptait nous piéger depuis le tout début...",
+    "cuts": []
+  },
+  "238": {
+    "id": "ch08_0395",
+    "append_r": false,
+    "text": "Quelle peste, jusqu'au bout ! Voilà pourquoi il faut se méfier des rats de bibliothèque à lunettes !",
+    "cuts": []
+  },
+  "241": {
+    "id": "ch08_0400",
+    "append_r": false,
+    "text": "Les lunettes n'ont rien à voir là-dedans ! C'est juste Ayaka qui est perfide !",
+    "cuts": []
+  },
+  "245": {
+    "id": "ch08_0406",
+    "append_r": false,
+    "text": "Regardez toute la rancœur qu'elle a accumulée dans ce sachet ! Le poids de dix-sept ans de malédictions... Tiens, mais ça pèse vraiment lourd...",
+    "cuts": []
+  },
+  "248": {
+    "id": "ch08_0413",
+    "append_r": false,
+    "text": "Il y a bien encore quelque chose dedans. Voyons... Hum ? On dirait Tsukihime...",
+    "cuts": []
+  },
+  "250": {
+    "id": "ch08_0419",
+    "append_r": false,
+    "text": "Ou KnK... Et pourtant on dirait aussi Mahoyo... Mais ça a aussi un air de Fate... ?",
+    "cuts": []
+  },
+  "252": {
+    "id": "ch08_0425",
+    "append_r": false,
+    "text": "Un mélange de Tsukihime, Kara no Kyoukai, Mahoutsukai no Yoru et Fate... ? Ah ! Non, c'est... !",
+    "cuts": []
+  },
+  "254": {
+    "id": "ch08_0431",
+    "append_r": false,
+    "text": "Tiens ? Ce n'est pas quelqu'un de la famille de Blue, ça ? Hé ! Mais qu'est-ce que vous avez amené ici ?!",
+    "cuts": [
+      [
+        256,
+        60
+      ]
+    ]
+  },
+  "263": {
+    "id": "ch08_0444",
+    "append_r": false,
+    "text": "Coucou tout le monde ! C'est votre grande sœur, l'Apôtre des Lunettes, l'ange gardien des gentilles filles à lunettes~ Où se cachent les vilains {yeux nus|RAGAN} ?",
+    "cuts": []
+  },
+  "265": {
+    "id": "ch08_0454",
+    "append_r": false,
+    "text": "Bouche bée.",
+    "cuts": []
+  },
+  "268": {
+    "id": "ch08_0457",
+    "append_r": false,
+    "text": "Satsuki ! Ne reste pas plantée là ! Si tu la regardes à l'œil nu, tu vas te faire maudire !",
+    "cuts": []
+  },
+  "271": {
+    "id": "ch08_0464",
+    "append_r": false,
+    "text": "Ayaka... Aussi effacée soit-elle, c'est bien une Héroïne d'or : au moins, ses relations avec les gros bonnets sont de premier ordre...",
+    "cuts": []
+  },
+  "273": {
+    "id": "ch08_0470",
+    "append_r": false,
+    "text": "Tiens, c'est elle, « Orange » ? Ni Or ni Argent, mais présente dans toutes les œuvres sans exception, à ce qu'on dit ?",
+    "cuts": []
+  },
+  "275": {
+    "id": "ch08_0476",
+    "append_r": false,
+    "text": "Exactement. Elle a renoncé au rôle d'héroïne pour devenir celle qui tire les scénaristes de toutes les impasses et justifie toutes leurs facilités. Un vrai deus ex machina.",
+    "cuts": []
+  },
+  "277": {
+    "id": "ch08_0482",
+    "append_r": false,
+    "text": "Pour ainsi dire, c'est une gardienne au-dessus des lois... La grande sœur à tout faire du système, modèle « sœur aînée » !",
+    "cuts": []
+  },
+  "279": {
+    "id": "ch08_0486",
+    "append_r": false,
+    "text": "Sion, « grande sœur » et « sœur aînée », ça fait doublon.",
+    "cuts": []
+  },
+  "281": {
+    "id": "ch08_0488",
+    "append_r": false,
+    "text": "Ô ange gardien des lunettes ! Quel honneur de pouvoir vous contempler de mon vivant !",
+    "cuts": []
+  },
+  "283": {
+    "id": "ch08_0494",
+    "append_r": false,
+    "text": "Alors, vite, chassez cette vampire toute pelucheuse du système solaire, je vous prie !",
+    "cuts": []
+  },
+  "285": {
+    "id": "ch08_0500",
+    "append_r": false,
+    "text": "Ou bien la jeter dans un trou noir pour l'expédier dans un univers d'une autre dimension, ça marche aussi !",
+    "cuts": [
+      [
+        287,
+        91
+      ]
+    ]
+  },
+  "288": {
+    "id": "ch08_0506",
+    "append_r": false,
+    "text": "Hi hi hi, quelle idée délicieusement violente. Et c'est bien pour ça qu'elle me plaît ! Une vraie fille à lunettes se doit d'être sans pitié pour vaincre. Oui.",
+    "cuts": []
+  },
+  "290": {
+    "id": "ch08_0512",
+    "append_r": false,
+    "text": "Maaais avant ça, je vais d'abord encaisser mes frais d'invocation. On se fait un petit échange équivalent~ ?",
+    "cuts": []
+  },
+  "295": {
+    "id": "ch08_0521",
+    "append_r": false,
+    "text": "Aaaah !",
+    "cuts": []
+  },
+  "299": {
+    "id": "ch08_0525",
+    "append_r": false,
+    "text": "Aaah ! X est en train de couler dans la boue noire !",
+    "cuts": []
+  },
+  "301": {
+    "id": "ch08_0527",
+    "append_r": false,
+    "text": "Espèce de vauri...",
+    "cuts": []
+  },
+  "306": {
+    "id": "ch08_0532",
+    "append_r": false,
+    "text": "Non, je suis encore en vie.",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch08_0536",
+    "append_r": false,
+    "text": "Tant mieux.",
+    "cuts": []
+  },
+  "314": {
+    "id": "ch08_0540",
+    "append_r": false,
+    "text": "Mais je doute de tenir encore longtemps.",
+    "cuts": []
+  },
+  "319": {
+    "id": "ch08_0545",
+    "append_r": false,
+    "text": "Vous abandonnez déjà ?!",
+    "cuts": []
+  },
+  "323": {
+    "id": "ch08_0549",
+    "append_r": false,
+    "text": "Avant de partir, j'ai un dernier aveu à vous faire... En réalité, je suis...",
+    "cuts": []
+  },
+  "327": {
+    "id": "ch08_0555",
+    "append_r": false,
+    "text": "Saber, n'est-ce pas ?",
+    "cuts": []
+  },
+  "332": {
+    "id": "ch08_0560",
+    "append_r": false,
+    "text": "Impossible ?! Depuis quand savez-vous que je suis Saber ?!",
+    "cuts": []
+  },
+  "336": {
+    "id": "ch08_0566",
+    "append_r": false,
+    "text": "Depuis le début.",
+    "cuts": []
+  },
+  "339": {
+    "id": "ch08_0569",
+    "append_r": false,
+    "text": "Comme vous aviez enfoncé votre casquette jusqu'aux yeux, je pensais que vous aviez raté votre {coiffure|brushing}.",
+    "cuts": []
+  },
+  "341": {
+    "id": "ch08_0578",
+    "append_r": false,
+    "text": "Je vous appelle « Roi des Chevaliers » depuis le début. Comment avez-vous pu croire qu'on ne vous avait pas reconnue ?",
+    "cuts": []
+  },
+  "345": {
+    "id": "ch08_0584",
+    "append_r": true,
+    "text": "Vraiment... Alors je n'ai plus aucun regret.",
+    "cuts": []
+  },
+  "348": {
+    "id": "ch08_0588",
+    "append_r": true,
+    "text": "... Enfin si, j'en ai un !!",
+    "cuts": []
+  },
+  "352": {
+    "id": "ch08_0593",
+    "append_r": false,
+    "text": "Je ne veux plus jamais de boue noire ! Glou, glou, glou...",
+    "cuts": []
+  },
+  "358": {
+    "id": "ch08_0599",
+    "append_r": false,
+    "text": "Héroïne X...",
+    "cuts": []
+  },
+  "360": {
+    "id": "ch08_0601",
+    "append_r": false,
+    "text": "Elle va encore revenir nous hanter en héroïne sans dignité, le palais complètement détraqué ?",
+    "cuts": []
+  },
+  "362": {
+    "id": "ch08_0605",
+    "append_r": false,
+    "text": "Non, non, ça ne marche pas comme le Graal. Les héroïnes qu'on récupère, on les passe en 2D tant qu'elles sont fraîches. Tout ça pour le plus grand bien des gentilles filles à lunettes.",
+    "cuts": []
+  },
+  "365": {
+    "id": "ch08_0612",
+    "append_r": false,
+    "text": "Quel soulagement ! Voilà qui résout la crise énergétique mondiale et le problème du « coefficient de Fringale » chez les Emiya !",
+    "cuts": []
+  },
+  "369": {
+    "id": "ch08_0620",
+    "append_r": false,
+    "text": "Ce n'est pas bien du tout ! Comment comptez-vous mettre de l'ordre dans ce chaos ?!",
+    "cuts": []
+  },
+  "372": {
+    "id": "ch08_0627",
+    "append_r": false,
+    "text": "N'est-ce pas pour ça que notre Ange des Lunettes est là ? Ô Ange, voudriez-vous bien reprendre aussi cette vieille héroïne blonde bien faisandée ?",
+    "cuts": []
+  },
+  "374": {
+    "id": "ch08_0633",
+    "append_r": false,
+    "text": "Pff, essaie toujours ! Si j'ai affaire à quelqu'un du niveau d'une Magicienne, je vais passer à pleine puissance moi aussi.",
+    "cuts": []
+  },
+  "376": {
+    "id": "ch08_0639",
+    "append_r": false,
+    "text": "Concrètement, je redeviens Princesse... ! Je n'hésiterais pas à déclencher le {Second Impact|Tsukihime 2} ici et maintenant !",
+    "cuts": []
+  },
+  "378": {
+    "id": "ch08_0651",
+    "append_r": false,
+    "text": "Arcueid s'y met sérieusement !! Avis à la population : le monde prendra fin avant même que le 1er avril soit terminé !!",
+    "cuts": []
+  },
+  "380": {
+    "id": "ch08_0657",
+    "append_r": false,
+    "text": "Oh là là, face à Arcueid, je ne suis pas vraiment à mon avantage. Mais dans ce genre de cas, il faut voir les choses dans l'autre sens.",
+    "cuts": []
+  },
+  "382": {
+    "id": "ch08_0663",
+    "append_r": false,
+    "text": "Écoutez : au lieu de chercher à la chasser, pensons plutôt à l'envoyer en voyage.",
+    "cuts": []
+  },
+  "388": {
+    "id": "ch08_0671",
+    "append_r": false,
+    "text": "Arcueid, voici l'accès au monde du remake.",
+    "cuts": []
+  },
+  "390": {
+    "id": "ch08_0675",
+    "append_r": false,
+    "text": "Qui sait ? Un héros tout simple, à lunettes, attend peut-être en ce moment même de faire votre connaissance, un couteau à la main... ?",
+    "cuts": []
+  },
+  "392": {
+    "id": "ch08_0681",
+    "append_r": false,
+    "text": "... Hé hé. C'est vrai, ce n'est pas très digne d'un Vrai Ancêtre d'y aller à fond contre des Bronzes !",
+    "cuts": []
+  },
+  "394": {
+    "id": "ch08_0687",
+    "append_r": false,
+    "text": "Désolée, Ciel ! Je viens de me souvenir d'une petite course à faire ! Allez, à plus tard~ !",
+    "cuts": []
+  },
+  "399": {
+    "id": "ch08_0696",
+    "append_r": false,
+    "text": "Quelle vitesse ! Toujours aussi libre que le vent ! Mais à part ça, moi aussi je veux passer ce portail !",
+    "cuts": []
+  },
+  "401": {
+    "id": "ch08_0702",
+    "append_r": false,
+    "text": "Désolée, ce portail est réservé aux seules Héroïnes d'or. Pour l'instant, Yumizuka, vous n'y avez pas droit.",
+    "cuts": []
+  },
+  "403": {
+    "id": "ch08_0708",
+    "append_r": false,
+    "text": "Bon, passons à l'encaissement ! En paiement pour cette petite retouche du système, veuillez m'offrir vos plus précieuses lunettes vivantes~",
+    "cuts": []
+  },
+  "405": {
+    "id": "ch08_0714",
+    "append_r": false,
+    "text": "Des « lunettes vivantes », vous voulez dire celles que je porte en ce moment ? Mais si je les enlève, je suis éliminée, non ?!",
+    "cuts": [
+      [
+        407,
+        81
+      ]
+    ]
+  },
+  "408": {
+    "id": "ch08_0719",
+    "append_r": false,
+    "text": "Les traîtresses qui retirent leurs lunettes par pur égoïsme ont droit sur-le-champ à un coup de marteau de fer sur le crâne. Les {yeux nus|adversaires} meurent.",
+    "cuts": []
+  },
+  "410": {
+    "id": "ch08_0728",
+    "append_r": false,
+    "text": "Alors comment faire... ?!",
+    "cuts": []
+  },
+  "418": {
+    "id": "ch08_0735",
+    "append_r": false,
+    "text": "On n'a qu'à offrir Ciel en même temps, non ?",
+    "cuts": []
+  },
+  "423": {
+    "id": "ch08_0740",
+    "append_r": false,
+    "text": "Hein ? Cette pente interminable des héroïnes, je commence à peine à la...",
+    "cuts": []
+  },
+  "429": {
+    "id": "ch08_0748",
+    "append_r": false,
+    "text": "Demande acceptée~ Exécution du contrat~ Pour commencer, notre précieuse offrande à lunettes.",
+    "cuts": []
+  },
+  "433": {
+    "id": "ch08_0756",
+    "append_r": false,
+    "text": "... gravir...",
+    "cuts": []
+  },
+  "440": {
+    "id": "ch08_0763",
+    "append_r": false,
+    "text": "E-elle a disparu ?!",
+    "cuts": []
+  },
+  "442": {
+    "id": "ch08_0765",
+    "append_r": false,
+    "text": "Bon, et si on expédiait les autres vite fait aussi ? Je suis vraiment désolée, mais les yeux nus doivent périr : récitez votre haïku d'adieu !",
+    "cuts": []
+  },
+  "444": {
+    "id": "ch08_0771",
+    "append_r": false,
+    "text": "Ha ha ha. Quand c'est absurde à ce point, ça en devient presque libérateur.",
+    "cuts": []
+  },
+  "446": {
+    "id": "ch08_0775",
+    "append_r": false,
+    "text": "J'aurais vraiment dû rentrer plus tôt...",
+    "cuts": []
+  },
+  "448": {
+    "id": "ch08_0777",
+    "append_r": false,
+    "text": "... Tiens, attendez une seconde. C'est vous qui avez mis une raclée à cette idiote obsédée par les rayons ?",
+    "cuts": []
+  },
+  "450": {
+    "id": "ch08_0783",
+    "append_r": false,
+    "text": "Par « idiote obsédée par les rayons », vous parlez de celle du palais précédent ?",
+    "cuts": []
+  },
+  "453": {
+    "id": "ch08_0786",
+    "append_r": false,
+    "text": "Parfait ! Dans ce cas, vous m'en devrez une pour cette fois ! Allez, à la prochaine~ !",
+    "cuts": [
+      [
+        456,
+        10
+      ]
+    ]
+  },
+  "463": {
+    "id": "ch08_0800",
+    "append_r": false,
+    "text": "Hein ?",
+    "cuts": []
+  },
+  "465": {
+    "id": "ch08_0802",
+    "append_r": false,
+    "text": "On est... sauvées ?",
+    "cuts": []
+  },
+  "468": {
+    "id": "ch08_0805",
+    "append_r": false,
+    "text": "Difficile de dire si cette situation mérite qu'on se dise « sauvées ».",
+    "cuts": []
+  },
+  "470": {
+    "id": "ch08_0809",
+    "append_r": false,
+    "text": "Il ne reste plus que nous trois...",
+    "cuts": []
+  },
+  "473": {
+    "id": "ch08_0812",
+    "append_r": false,
+    "text": "On a survécu à une situation aussi désespérée. C'est déjà un sacré résultat, non ?",
+    "cuts": []
+  },
+  "476": {
+    "id": "ch08_0817",
+    "append_r": false,
+    "text": "Tu sais vraiment rester positive, Ries...",
+    "cuts": []
+  }
+}

@@ -1,14 +1,17 @@
 """Build locale-specific Black G666 PAni lettering archives (JP/EN/ZH)."""
 
 import argparse
-from hashlib import sha256
 from pathlib import Path
 import struct
+import sys
 
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "source/patch"))
+from asset_io import sha256_bytes
 
 PAGE_SIZE = (512, 512)
 PAGE_BYTES = 512 * 512 * 4
@@ -119,15 +122,17 @@ def draw_mask_lettering(stock, mask_file):
 
 def build_trilang_g_chaos(zh_pat_bytes, jp_page_png, en_mask_png):
     """Return locale-separated JP (bit-exact original), EN (brush calligraphy), and ZH g_chaos.pat bytes."""
-    if sha256(zh_pat_bytes).hexdigest() != ZH_PAT_SHA256:
+    zh_sha = sha256_bytes(zh_pat_bytes)
+    if zh_sha != ZH_PAT_SHA256:
         raise ValueError("Unexpected ZH donor g_chaos.pat SHA-256")
     with Image.open(jp_page_png) as raw_jp:
         jp_pat = apply_page(zh_pat_bytes, raw_jp)
-    if sha256(jp_pat).hexdigest() != JP_ORIG_PAT_SHA256:
+    jp_sha = sha256_bytes(jp_pat)
+    if jp_sha != JP_ORIG_PAT_SHA256:
         raise ValueError("Reconstructed original Japanese g_chaos.pat SHA-256 mismatch")
     stock = extract_page(jp_pat)
     en_pat = apply_page(jp_pat, draw_mask_lettering(stock, en_mask_png))
-    if len({sha256(p).hexdigest() for p in (jp_pat, en_pat, zh_pat_bytes)}) != 3:
+    if len({jp_sha, sha256_bytes(en_pat), zh_sha}) != 3:
         raise ValueError("Trilingual g_chaos.pat outputs are not distinct")
     return {"jpn": jp_pat, "eng": en_pat, "zh": zh_pat_bytes}
 

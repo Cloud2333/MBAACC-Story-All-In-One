@@ -4,13 +4,12 @@ import argparse
 from collections import Counter
 from dataclasses import dataclass
 from functools import cached_property
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
 import unicodedata
 
-from asset_io import SOURCE
+from asset_io import SOURCE, sha256_bytes
 from filepac import FilePac
 
 
@@ -26,6 +25,13 @@ UNBREAKABLE = re.compile(
 KINSOKU_START = set("，。！？”’：；、）》】…」』％〕〉,.!?;:%")
 KINSOKU_END = set("“‘（《【「『〔〈")
 CLAUSE_END = set("，。！？：；、,.!?;:…")
+
+_WHITESPACE = re.compile(r"\s+")
+_ELLIPSIS_ONLY = re.compile(r"…+。?")
+_SPEAKER_START = re.compile(r"^\s*[①-⑤]")
+_SPEAKER_SPLIT = re.compile(r"\s*[/／]?\s*(?=[①-⑤])")
+_FORBIDDEN_TEXT = re.compile(r"[\\<>\0■]")
+_WIN_BREAK = "■".encode("cp932")
 
 
 @dataclass(frozen=True)
@@ -45,20 +51,23 @@ class Text:
 
     @cached_property
     def source_hash(self):
-        return sha256(self.source.encode("utf-8")).hexdigest()
+        return sha256_bytes(self.source.encode("utf-8"))
 
 
 def scan(entry, data):
-    rows = [(m.start(), m.group()) for m in EOL.finditer(data) if m.group()]
+    rows = [(m.start(), g) for m in EOL.finditer(data) if (g := m.group())]
     counts = Counter()
     voice = ""
+    is_win = entry.endswith("_win.txt")
     row = 0
     while row < len(rows):
         offset, raw = rows[row]
         content = raw.rstrip(b"\r\n")
         if content.lstrip().startswith(b"SE "):
-            voice = content.strip().split(maxsplit=1)[1].decode("ascii", "replace")
-        if win := WIN.match(content) if entry.endswith("_win.txt") else None:
+            parts = content.strip().split(maxsplit=1)
+            if len(parts) == 2:
+                voice = parts[1].decode("ascii", "replace")
+        if is_win and (win := WIN.match(content)):
             kind = "WIN"
             counts[kind] += 1
             source = content[win.end():].decode("cp932")
@@ -108,6 +117,8 @@ def replace_spans(data, spans):
     result = bytearray()
     cursor = 0
     for begin, end, value in spans:
+        if begin < cursor or end < begin or end > len(data):
+            raise ValueError(f"invalid or overlapping span ({begin}, {end}) after {cursor}")
         result.extend(data[cursor:begin])
         result.extend(value)
         cursor = end
@@ -127,13 +138,20 @@ def to_fullwidth_dialogue(text):
     return text.translate(FULLWIDTH)
 
 
+_eaw = unicodedata.east_asian_width
+
+
 def widths(text):
-    return sum(2 if unicodedata.east_asian_width(c) in "FAW" else 1 for c in text)
+    if len(text) == 1:
+        return 2 if _eaw(text) in "FAW" else 1
+    return sum(2 if _eaw(c) in "FAW" else 1 for c in text)
 
 
 def win_widths(text):
     # MBAA.exe 0x58B018 maps every ASCII 0x20..0x7E to fullwidth JIS (24px) on the 640px box.
-    return sum(2 if (c.isascii() or unicodedata.east_asian_width(c) in "FAW") else 1 for c in text)
+    if len(text) == 1:
+        return 2 if (text.isascii() or _eaw(text) in "FAW") else 1
+    return sum(2 if (c.isascii() or _eaw(c) in "FAW") else 1 for c in text)
 
 
 CJK_GAP = re.compile(r"(?<=[\u3000-\u9fff\uff01-\uff0f\uff1a-\uff20\uff3b-\uff40\uff5b-\uff65“”‘’—…♪])\s+(?=[\u3000-\u9fff\uff01-\uff0f\uff1a-\uff20\uff3b-\uff40\uff5b-\uff65“”‘’—…])")
@@ -142,7 +160,7 @@ CJK_GAP = re.compile(r"(?<=[\u3000-\u9fff\uff01-\uff0f\uff1a-\uff20\uff3b-\uff40
 def wrap(value, width, measure=widths):
     value = CJK_GAP.sub("", value.strip())
     # MD/XM consume two bytes per cell. Keep full-width word spaces in that representation.
-    value = re.sub(r"\s+", lambda m: "　" if "　" in m[0] else " ", value)
+    value = _WHITESPACE.sub(lambda m: "　" if "　" in m[0] else " ", value)
     return ["".join(line).strip() for line in wrap_glyphs(list(value), width, measure)]
 
 
@@ -237,7 +255,7 @@ def encode_lines(lines, encoding):
 
 def wrap_win_quote(value):
     stripped = value.strip()
-    if re.fullmatch(r"…+。?", stripped):
+    if _ELLIPSIS_ONLY.fullmatch(stripped):
         if win_widths(stripped) <= 36:
             return [stripped]
         trail = "。" if stripped.endswith("。") else ""
@@ -246,9 +264,9 @@ def wrap_win_quote(value):
         if first <= 0:
             first = dots
         return ["…" * first, "…" * (dots - first) + trail]
-    if re.match(r"^\s*[①-⑤]", value):
+    if _SPEAKER_START.match(value):
         # The game reads a team speaker marker at the start of a physical row.
-        turns = re.split(r"\s*[/／]?\s*(?=[①-⑤])", value.strip())
+        turns = _SPEAKER_SPLIT.split(stripped)
         lines = []
         for turn in filter(None, turns):
             authored = [line.strip() for line in turn.splitlines() if line.strip()]
@@ -269,7 +287,7 @@ def localize(scripts, units, translations, font):
         if "source_hash" in row and row["source_hash"] != text.source_hash:
             raise ValueError(f"source text changed for {text.key}")
         content = row.get("zh")
-        if not isinstance(content, str) or not content.strip() or any(c in content for c in "\\<>\0■"):
+        if not isinstance(content, str) or not content.strip() or _FORBIDDEN_TEXT.search(content):
             raise ValueError(f"missing translation or unexpected script token in {text.key}")
 
     replacements = {}
@@ -282,7 +300,7 @@ def localize(scripts, units, translations, font):
             line_limit = max(text.line_limit, 3)
             if len(lines) > line_limit:
                 raise ValueError(f"translation exceeds {line_limit} lines in {text.key}")
-        separator = "■".encode("cp932") if text.kind == "WIN" else b"\r\n"
+        separator = _WIN_BREAK if text.kind == "WIN" else b"\r\n"
         replacement = separator.join(font.encode(line) for line in lines)
         replacements.setdefault(text.entry, []).append((text.begin, text.end, replacement))
 
@@ -297,6 +315,7 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     units = list(extract(FilePac(args.archive)))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8") as dest:
         for unit in units:
             print(json.dumps({"key": unit.key, "kind": unit.kind, "ja": clean_japanese(unit.source),

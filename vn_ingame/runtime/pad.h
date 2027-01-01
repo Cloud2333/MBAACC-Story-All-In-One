@@ -1,4 +1,5 @@
 #pragma once
+// Gamepad/keyboard menu direction decoding, anti-snapback debouncing, and auto-repeat.
 
 namespace vn_ingame {
 
@@ -8,30 +9,34 @@ constexpr unsigned menuInputBit(PadInput input) {
     return input == PadInput::None ? 0 : 1u << (static_cast<unsigned>(input) - 1);
 }
 
-// Cardinal pad state that preserves an already-held cardinal direction across
-// adjacent diagonals without introducing perpendicular misfires (e.g. Down ->
-// Down-Right in Pause must keep Down held and never trigger Right to close).
-inline unsigned padMenuHeld(const unsigned char* record, unsigned previousDirHeld,
-                            bool horizontalOnly = false) {
-    unsigned held = 0;
-    if (record[1] & 1) held |= menuInputBit(PadInput::Confirm);
-    if (record[2] & 1) held |= menuInputBit(PadInput::Back);
-    const auto direction = record[0] & 0x0F;
+// Decode a numpad-encoded direction nibble into cardinal menu bits.
+// When previousDirHeld is non-zero, adjacent diagonals preserve the already-held
+// cardinal axis without introducing perpendicular misfires (e.g. Down -> Down-Right
+// in Pause keeps Down held and never triggers Right to close).
+inline unsigned padDirectionBits(unsigned direction, unsigned previousDirHeld, bool horizontalOnly) {
     constexpr unsigned kUp = menuInputBit(PadInput::Up);
     constexpr unsigned kDown = menuInputBit(PadInput::Down);
     constexpr unsigned kLeft = menuInputBit(PadInput::Left);
     constexpr unsigned kRight = menuInputBit(PadInput::Right);
     switch (direction) {
-    case 8: if (!horizontalOnly) held |= kUp; break;
-    case 2: if (!horizontalOnly) held |= kDown; break;
-    case 4: held |= kLeft; break;
-    case 6: held |= kRight; break;
-    case 7: held |= horizontalOnly ? kLeft : (previousDirHeld & (kUp | kLeft)); break;
-    case 9: held |= horizontalOnly ? kRight : (previousDirHeld & (kUp | kRight)); break;
-    case 1: held |= horizontalOnly ? kLeft : (previousDirHeld & (kDown | kLeft)); break;
-    case 3: held |= horizontalOnly ? kRight : (previousDirHeld & (kDown | kRight)); break;
-    default: break;
+    case 8: return horizontalOnly ? 0u : kUp;
+    case 2: return horizontalOnly ? 0u : kDown;
+    case 4: return kLeft;
+    case 6: return kRight;
+    case 7: return horizontalOnly ? kLeft : (previousDirHeld & (kUp | kLeft));
+    case 9: return horizontalOnly ? kRight : (previousDirHeld & (kUp | kRight));
+    case 1: return horizontalOnly ? kLeft : (previousDirHeld & (kDown | kLeft));
+    case 3: return horizontalOnly ? kRight : (previousDirHeld & (kDown | kRight));
+    default: return 0u;
     }
+}
+
+inline unsigned padMenuHeld(const unsigned char* record, unsigned previousDirHeld,
+                            bool horizontalOnly = false) {
+    unsigned held = 0;
+    if (record[1] & 1) held |= menuInputBit(PadInput::Confirm);
+    if (record[2] & 1) held |= menuInputBit(PadInput::Back);
+    held |= padDirectionBits(record[0] & 0x0Fu, previousDirHeld, horizontalOnly);
     return held;
 }
 
@@ -41,20 +46,7 @@ inline unsigned menuFreshEdges(const unsigned char* record, bool horizontalOnly 
     unsigned edges = 0;
     if (record[1] & 2) edges |= menuInputBit(PadInput::Confirm);
     if (record[2] & 2) edges |= menuInputBit(PadInput::Back);
-    if (record[0] & 0x80) {
-        const auto direction = record[0] & 0x0F;
-        switch (direction) {
-        case 8: if (!horizontalOnly) edges |= menuInputBit(PadInput::Up); break;
-        case 2: if (!horizontalOnly) edges |= menuInputBit(PadInput::Down); break;
-        case 4: edges |= menuInputBit(PadInput::Left); break;
-        case 6: edges |= menuInputBit(PadInput::Right); break;
-        case 1:
-        case 7: if (horizontalOnly) edges |= menuInputBit(PadInput::Left); break;
-        case 3:
-        case 9: if (horizontalOnly) edges |= menuInputBit(PadInput::Right); break;
-        default: break;
-        }
-    }
+    if (record[0] & 0x80) edges |= padDirectionBits(record[0] & 0x0Fu, 0u, horizontalOnly);
     return edges;
 }
 
@@ -189,4 +181,4 @@ private:
     unsigned long long releasedAt_[6] = {};
 };
 
-}
+} // namespace vn_ingame

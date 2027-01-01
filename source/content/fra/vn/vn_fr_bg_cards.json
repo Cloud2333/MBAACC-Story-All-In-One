@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "language": "fra",
+    "schema": "vn-bg-cards-1",
+    "total_cards": 50,
+    "notes": "Textes des cartons de Melty Blood (2002) et de Re-ACT. Sur le carton 90, le repère « OO » indique deux anneaux creux inclinés."
+  },
+  "opening": {
+    "120": "Tsukihime",
+    "121": "Si c'était un rêve de folie",
+    "122": "L'été des illusions, la nuit du mensonge sanglant",
+    "123": "Anomalie du sixième programme"
+  },
+  "chapter": {
+    "77": "Rencontre et retour",
+    "78": "La fille d'Atlas",
+    "79": "L'alchimiste d'Atlas",
+    "80": "Canicule, mensonges par endroits.",
+    "81": "Chantez, vous autres, comme des mouches",
+    "82": "Ces demoiselles partent en guerre",
+    "83": "Nous voilà bien",
+    "84": "Un lointain adieu",
+    "85": "La nostalgie est déjà un péché",
+    "86": "Si l'on prononce ce nom la nuit",
+    "87": "Celui qui se dit Chaos",
+    "88": "Celui qui se dit Nanaya",
+    "89": "Dans la ville des silhouettes",
+    "90": "Bats-toi, notre OO Hisui !",
+    "91": "L'été des illusions, le roi des mensonges",
+    "92": "Le roi des mensonges",
+    "93": "Quand le jour se lèvera",
+    "94": "L'été des illusions",
+    "95": "La nuit de TATARI",
+    "96": "Interlude de Tsukihime",
+    "97": "L'ennemi suprême",
+    "98": "Le véritable ennemi suprême"
+  },
+  "locations": {
+    "33": "Parc",
+    "34": "Devant la tour du Sanctuaire",
+    "39": "Toit de la tour du Sanctuaire",
+    "54": "Royaume souterrain des Tohno",
+    "55": "Ruelle",
+    "56": "Grand hall des Tohno",
+    "57": "Ville des silhouettes",
+    "58": "Devant le manoir des Tohno"
+  },
+  "calculations": {
+    "61": [
+      "Impossible de le situer en longitude. Aucun cycle fixe.",
+      "Pourtant, il apparaît dans la zone prévue.",
+      "Il ne naît pas du néant. Ne pas compter sur le hasard.",
+      "Ce qui semble fortuit est inévitable. Les pièces sont",
+      "en place. Les coups fixés, l'avenir se calcule aisément."
+    ],
+    "62": [
+      "Impossible de le situer en longitude. Aucun cycle fixe.",
+      "Pourtant, il apparaît dans la zone prévue.",
+      "Il ne naît pas du néant. Ne pas compter sur le hasard.",
+      "Ce qui semble fortuit est inévitable. Les pièces sont",
+      "en place. Les coups fixés, l'avenir se calcule aisément."
+    ],
+    "63": [
+      "Pourquoi me suis-je portée volontaire ? L'incident",
+      "a eu lieu dans un village montagnard d'Europe de l'Ouest.",
+      "On pouvait choisir un alchimiste à Prague. Pourtant,",
+      "l'Église a fait appel à nous, à l'Institut Atlas."
+    ],
+    "64": [
+      "Limiter les paramètres. Terrain, culture, population.",
+      "Simuler la situation mondiale. Tenir compte des talents",
+      "exceptionnels qui se révèlent par hasard.",
+      "Environ deux mille modèles suffiront. Commencer",
+      "dès que les chiffres sont réunis. Inutile de tout tester."
+    ],
+    "65": [
+      "J'ai levé la main. On disait qu'il fallait calculer,",
+      "alors je me suis dit que je le ferais moi-même.",
+      "Oui, nous devons calculer. Pour nous, alchimistes",
+      "d'Atlas, le calcul est la base de tout. Il est tout."
+    ],
+    "66": [
+      "Affiner la sélection. Sur Terre, 102 500 zones répondent",
+      "aux critères. Il peut apparaître dans chacune d'elles.",
+      "La pression de l'air nous dit où et quand naît un typhon.",
+      "De même, on peut estimer l'ordre de ses apparitions."
+    ],
+    "67": [
+      "Nos rares Circuits magiques ne suffisent pas à produire",
+      "des Mystères par l'énergie magique. Nous y parvenons",
+      "par l'esprit, seul outil dont nous disposons librement.",
+      "Nous lisons les astres, le vent, les cœurs et le monde."
+    ],
+    "68": [
+      "Le problème, le problème, le problème... Voilà.",
+      "Il me faut déduire quelle condition prime pour lui.",
+      "Qu'est-ce qui a engendré ce phénomène ? Que veut-il ?",
+      "L'éternité ? Impossible. Pourquoi faudrait-il y penser ?"
+    ],
+    "69": [
+      "Réunir les faits. Dresser la généalogie des phénomènes.",
+      "Le démon de Laplace habite toujours nos esprits.",
+      "Nous agissons sur une quasi-infinité de probabilités,",
+      "écrivons une série finie et y « lisons » le « futur »."
+    ],
+    "70": [
+      "Vivre éternellement a-t-il un sens ? Vraiment ?",
+      "Voulons-nous rendre possible l'impossible ?",
+      "Ah, pourquoi tenons-nous tant à être humains ?"
+    ]
+  },
+  "cards_71_72": {
+    "71": [
+      "Halte. Halte. Halte. Halte."
+    ],
+    "72": [
+      "Halte. Halte. Halte. Halte.",
+      "Arrête. Arrête. Arrête. Arrête."
+    ]
+  },
+  "status": {
+    "73": "N° 3 arrêté.",
+    "74": "N° 7 arrêté.",
+    "75": "N° 2 arrêté.",
+    "76": "N° 6 arrêté."
+  }
+}

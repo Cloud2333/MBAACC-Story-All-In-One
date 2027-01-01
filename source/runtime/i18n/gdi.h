@@ -1,4 +1,9 @@
 #pragma once
+// GDI font & glyph localization hooks: multibyte character boundaries, per-locale
+// fallback font chains, HFONT tracking, single-pass glyph outline resolution, and
+// safe glyph bitmap reads.
+#include "../core/utf8.h"
+#include "../core/font_runtime.h"
 #include "api.h"
 #include <intrin.h>
 #include <map>
@@ -7,9 +12,10 @@
 #pragma comment(lib, "user32.lib")
 
 namespace i18n {
+// --- Multibyte boundaries & glyph decoding ---
 inline unsigned charBytes(AppLang lang, const BYTE* p) noexcept {
     if (!p || !*p) return 0;
-    if (lang == AppLang::Rus) return 1;
+    if (isExtendedBitmapLang(lang)) return 1;
     if (lang == AppLang::Kor) {
         if (*p < 0x81 || *p > 0xFE) return 1;
         const BYTE t = p[1];
@@ -26,36 +32,39 @@ inline unsigned __stdcall boundary(const BYTE* p) noexcept {
     return charBytes(currentLang(), p);
 }
 inline bool decodeGlyph(AppLang lang, UINT u, wchar_t& glyph) {
+    if (u < 0x80u) {
+        glyph = static_cast<wchar_t>(u);
+        return true;
+    }
     const bool single = u <= 0xFF || (u & 0xFFFFFF00u) == 0xFFFFFF00u;
     if (!single && u > 0xFFFF) return false;
     const char bytes[] = {static_cast<char>(u >> 8), static_cast<char>(u)};
     return MultiByteToWideChar(codePage(lang), MB_ERR_INVALID_CHARS,
                                bytes + int(single), single ? 1 : 2, &glyph, 1) == 1;
 }
-inline std::wstring wideText(const char* s, int count, UINT cp) {
-    if (!s || count == 0) return {};
-    int n = MultiByteToWideChar(cp, MB_ERR_INVALID_CHARS, s, count, nullptr, 0);
-    if (n <= 0) return {};
-    std::wstring w(n, 0);
-    if (MultiByteToWideChar(cp, MB_ERR_INVALID_CHARS, s, count, w.data(), n) != n) return {};
-    if (count == -1) w.pop_back();
-    return w;
-}
+using mbaa::text::wideText;
 
+// --- Locale font chains & face discovery ---
 struct Faces {
     BYTE charset;
     std::array<const wchar_t*, 4> family;
 };
-inline Faces faces(AppLang lang) {
-    if (lang == AppLang::Zh)
+inline constexpr Faces faces(AppLang lang) noexcept {
+    switch (lang) {
+    case AppLang::Zh:
         return {GB2312_CHARSET, {L"Microsoft YaHei UI", L"Microsoft YaHei", L"SimHei", L"SimSun"}};
-    if (lang == AppLang::Eng)
+    case AppLang::Eng:
         return {DEFAULT_CHARSET, {L"Segoe UI", L"Yu Gothic UI", L"Yu Gothic", L"MS Gothic"}};
-    if (lang == AppLang::Kor)
+    case AppLang::Kor:
         return {HANGEUL_CHARSET, {L"Malgun Gothic", L"Gulim", L"Dotum", nullptr}};
-    if (lang == AppLang::Rus)
+    case AppLang::Rus:
         return {RUSSIAN_CHARSET, {L"Segoe UI", L"Arial", L"Tahoma", nullptr}};
-    return {SHIFTJIS_CHARSET, {L"Yu Gothic UI", L"Yu Gothic", L"MS Gothic", nullptr}};
+    case AppLang::Fra:
+    case AppLang::Spa:
+        return {ANSI_CHARSET, {L"Segoe UI", L"Arial", L"Tahoma", nullptr}};
+    default:
+        return {SHIFTJIS_CHARSET, {L"Yu Gothic UI", L"Yu Gothic", L"MS Gothic", nullptr}};
+    }
 }
 inline constexpr AppLang effectiveFaceLang(AppLang lang, bool unnamed) noexcept {
     // An unnamed outline DC is also used as a raw CP932 glyph-index source.
@@ -86,8 +95,8 @@ inline unsigned installedFacesMask(AppLang lang) noexcept {
             if (found) mask |= (1u << i);
         }
         ReleaseDC(nullptr, dc);
+        cached[idx].store(mask, std::memory_order_release);
     }
-    cached[idx].store(mask, std::memory_order_release);
     return mask;
 }
 inline const wchar_t* preferredFace(AppLang lang) noexcept {
@@ -98,6 +107,20 @@ inline const wchar_t* preferredFace(AppLang lang) noexcept {
     return choices.family.front();
 }
 
+inline void applyPreferredFace(LOGFONTW& font, AppLang faceLang) noexcept {
+    font.lfCharSet = faces(faceLang).charset;
+    setFaceName(font, preferredFace(faceLang));
+}
+
+inline mbaa::font::Face fontFace(AppLang lang) noexcept {
+    static constexpr const wchar_t* tags[] = {L"ja-JP", L"en-US", L"zh-CN", L"ko-KR",
+                                              L"ru-RU", L"fr-FR", L"es-ES"};
+    static_assert(std::size(tags) == std::size(locales));
+    const size_t idx = static_cast<unsigned>(lang) < std::size(tags) ? static_cast<size_t>(lang) : 0u;
+    return {preferredFace(lang), faces(lang).charset, tags[idx]};
+}
+
+// --- GDI font tracking & GetTextMetricsA hook ---
 struct FontRecord {
     AppLang lang;
     uint64_t generation;
@@ -124,6 +147,9 @@ inline bool lookupFont(HFONT handle, FontRecord& record) {
 struct FallbackFont {
     LOGFONTW key{};
     HFONT handle{};
+    FallbackFont() = default;
+    FallbackFont(const FallbackFont&) = delete;
+    FallbackFont& operator=(const FallbackFont&) = delete;
     ~FallbackFont() { if (handle) DeleteObject(handle); }
     HFONT get(const LOGFONTW& font) {
         if (!handle || memcmp(&key, &font, sizeof(key))) {
@@ -136,15 +162,12 @@ struct FallbackFont {
 };
 inline HFONT WINAPI hookedCreateFontIndirectA(const LOGFONTA* source) noexcept {
     if (!source) return nullptr;
-    const int n = static_cast<int>(strnlen_s(source->lfFaceName, LF_FACESIZE));
-    FontRecord record{currentLang(), 0, {}, n == 0};
+    FontRecord record{currentLang(), 0, {}, source->lfFaceName[0] == '\0'};
     auto& font = record.font;
     static_assert(offsetof(LOGFONTW, lfFaceName) == offsetof(LOGFONTA, lfFaceName));
     memcpy(&font, source, offsetof(LOGFONTA, lfFaceName));
     const auto faceLang = effectiveFaceLang(record.lang, record.unnamed);
-    const auto chain = faces(faceLang);
-    font.lfCharSet = chain.charset;
-    setFaceName(font, preferredFace(faceLang));
+    applyPreferredFace(font, faceLang);
     HFONT handle = CreateFontIndirectW(&font);
     if (handle) {
         try {
@@ -178,6 +201,8 @@ public:
             saved = SelectObject(dc, pending.handle);
     }
     bool ok() const { return saved && saved != HGDI_ERROR; }
+    SelectFont(const SelectFont&) = delete;
+    SelectFont& operator=(const SelectFont&) = delete;
     ~SelectFont() { if (ok()) SelectObject(dc, saved); }
 };
 inline BYTE metricByte(UINT cp, WCHAR c, BYTE fallback) {
@@ -203,9 +228,7 @@ inline BOOL WINAPI hookedGetTextMetricsA(HDC dc, TEXTMETRICA* out) {
     const auto faceLang = effectiveFaceLang(lang, record.unnamed);
     HFONT replacement = nullptr;
     if (effectiveFaceLang(record.lang, record.unnamed) != faceLang) {
-        const auto chain = faces(faceLang);
-        record.font.lfCharSet = chain.charset;
-        setFaceName(record.font, preferredFace(faceLang));
+        applyPreferredFace(record.font, faceLang);
         static thread_local FallbackFont metricsCache;
         replacement = metricsCache.get(record.font);
         if (!replacement) return FALSE;
@@ -232,6 +255,7 @@ inline BOOL WINAPI hookedGetTextMetricsA(HDC dc, TEXTMETRICA* out) {
     return TRUE;
 }
 
+// --- Single-pass glyph resolution & bitmap hooks ---
 inline bool containsGlyph(HDC dc, wchar_t glyph) {
     WORD index{};
     return GetGlyphIndicesW(dc, &glyph, 1, &index, GGI_MARK_NONEXISTING_GLYPHS) == 1 &&
@@ -255,22 +279,22 @@ public:
         if (!selected) return;
         FontRecord record{};
         const bool knownFont = lookupFont(selected, record);
-        bool checkedOriginal = !knownFont || record.lang == lang;
+        const auto faceLang = knownFont ? effectiveFaceLang(lang, record.unnamed) : lang;
+        bool checkedOriginal = !knownFont || effectiveFaceLang(record.lang, record.unnamed) == faceLang;
         if (checkedOriginal && containsGlyph(dc, glyph_)) {
             ok_ = true;
             return;
         }
         if (!knownFont && !GetObjectW(selected, sizeof(record.font), &record.font)) return;
-        const auto chain = faces(lang);
-        const unsigned mask = installedFacesMask(lang);
+        const auto chain = faces(faceLang);
+        const unsigned mask = installedFacesMask(faceLang);
         const auto original = record.font;
+        const bool sameCharset = original.lfCharSet == chain.charset;
         record.font.lfCharSet = chain.charset;
         static thread_local FallbackFont cache[4];
         for (size_t i = 0; i < chain.family.size() && chain.family[i]; ++i) {
             if ((mask & 0x0Fu) && !(mask & (1u << i))) continue;
-            setFaceName(record.font, chain.family[i]);
-            if (original.lfCharSet == record.font.lfCharSet &&
-                !_wcsnicmp(original.lfFaceName, record.font.lfFaceName, LF_FACESIZE)) {
+            if (sameCharset && !_wcsnicmp(original.lfFaceName, chain.family[i], LF_FACESIZE)) {
                 if (!checkedOriginal && containsGlyph(dc, glyph_)) {
                     ok_ = true;
                     return;
@@ -278,6 +302,7 @@ public:
                 checkedOriginal = true;
                 continue;
             }
+            setFaceName(record.font, chain.family[i]);
             HFONT candidate = cache[i].get(record.font);
             if (!candidate) continue;
             HGDIOBJ prev = SelectObject(dc, candidate);
@@ -321,7 +346,7 @@ inline DWORD readGlyphBitmap(void* font, UINT u, GLYPHMETRICS* gm, void** out,
                              GlyphAllocate alloc, GlyphFree release) {
     if (!out) return 0;
     *out = nullptr;
-    if (!font || !gm) return 0;
+    if (!font || !gm || !alloc || !release) return 0;
     *gm = {};
     const UINT format = field<int>(font, 0x14) ? GGO_GRAY8_BITMAP : GGO_BITMAP;
     const auto dc = field<HDC>(font, 0x0C);
@@ -333,7 +358,7 @@ inline DWORD readGlyphBitmap(void* font, UINT u, GLYPHMETRICS* gm, void** out,
         bytes > 16 * 1024 * 1024 || gm->gmBlackBoxX > 16384) return 0;
     const DWORD stride = format == GGO_BITMAP ? (gm->gmBlackBoxX + 31) / 32 * 4 :
                                              (gm->gmBlackBoxX + 3) & ~3u;
-    if (bytes % gm->gmBlackBoxY || bytes / gm->gmBlackBoxY != stride) return 0;
+    if (uint64_t(stride) * gm->gmBlackBoxY != bytes) return 0;
     void* bits = alloc(bytes);
     if (!bits) return 0;
     if (GetGlyphOutlineW(dc, resolved.glyph(), format, gm, bytes, bits, matrix) != bytes) {
@@ -346,6 +371,7 @@ inline DWORD readGlyphBitmap(void* font, UINT u, GLYPHMETRICS* gm, void** out,
 inline DWORD __fastcall safeGlyphBitmap(void* font, void*, UINT u, GLYPHMETRICS* gm, void** out) {
     return readGlyphBitmap(font, u, gm, out, host<GlyphAllocate>(0x12E9E0), host<GlyphFree>(0x12E979));
 }
+// --- Native x86 boundary trampolines & hook table ---
 inline BYTE* drawOne = image + 0x0EF0BD;
 inline BYTE* drawTwo = image + 0x0EF071;
 inline BYTE* measureOne = image + 0x0EF4F6;

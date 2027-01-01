@@ -1,16 +1,20 @@
 #pragma once
+// In-game visual novel D3D9/GDI+ overlay renderer, dialogue reflow engine, and menu controller.
 
 #include <d3d9.h>
 #include <gdiplus.h>
+#include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstring>
+#include <cwctype>
 #include <memory>
 #include <string_view>
 #include <unordered_map>
-#include "story.h"
 #include "audio.h"
 #include "pad.h"
 #include "player_common.h"
+#include "story.h"
 
 #pragma comment(lib, "gdiplus.lib")
 
@@ -18,23 +22,37 @@ namespace vn_ingame {
 
 constexpr UINT Width = 960, Height = 720;
 
+// --- Dialogue Line-Breaking & Reflow ---
+
 inline std::vector<bool> protectedBreaks(std::wstring_view whole) {
-    static const auto wordsByInitial = [] {
+    struct InitialIndex {
+        wchar_t minChar = 0xFFFF;
+        wchar_t maxChar = 0;
+        std::unordered_map<wchar_t, std::vector<std::wstring_view>> grouped;
+    };
+    static const auto index = [] {
         constexpr std::wstring_view words[] = {
 #include "../../source/runtime/linebreak_words.inc"
         };
-        std::unordered_map<wchar_t, std::vector<std::wstring_view>> grouped;
-        for (auto word : words) grouped[word.front()].push_back(word);
-        return grouped;
+        InitialIndex result;
+        for (auto word : words) {
+            const wchar_t first = word.front();
+            if (first < result.minChar) result.minChar = first;
+            if (first > result.maxChar) result.maxChar = first;
+            result.grouped[first].push_back(word);
+        }
+        return result;
     }();
     std::vector<bool> protectedAt(whole.size() + 1);
     for (size_t at = 0; at < whole.size(); ++at) {
-        if (whole[at] < 0x80) continue;
-        const auto group = wordsByInitial.find(whole[at]);
-        if (group == wordsByInitial.end()) continue;
+        const wchar_t ch = whole[at];
+        if (ch < index.minChar || ch > index.maxChar) continue;
+        const auto group = index.grouped.find(ch);
+        if (group == index.grouped.end()) continue;
         for (auto word : group->second) {
-            if (whole.compare(at, word.size(), word) == 0)
-                std::fill(protectedAt.begin() + at + 1, protectedAt.begin() + at + word.size(), true);
+            if (at + word.size() <= whole.size() && whole.compare(at, word.size(), word) == 0) {
+                for (size_t k = 1; k < word.size(); ++k) protectedAt[at + k] = true;
+            }
         }
     }
     return protectedAt;
@@ -56,7 +74,7 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
     constexpr std::wstring_view avoidBefore =
         L"，、；：。！？!?,.：:;％%）)]》】〉」』”»’"
         L"ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶー・々〆ゝゞヽヾ〜～";
-    constexpr std::wstring_view avoidAfter = L"「『“«‘（(【[《〈";
+    constexpr std::wstring_view avoidAfter = L"「『“«‘（(【[《〈¡¿";
     const int length = static_cast<int>(text.size());
     if (!length) return {};
     const std::wstring_view whole(text);
@@ -97,14 +115,31 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
         }
         return true;
     };
+    const auto endsHonorificSpace = [&](int at) {
+        if (at < 3 || text[at - 1] != L' ') return false;
+        int lo = at - 1;
+        while (lo > 0 && text[lo - 1] != L' ' && text[lo - 1] != L'\n') --lo;
+        while (lo < at - 1 && (text[lo] == L'«' || text[lo] == L'¡' || text[lo] == L'¿' ||
+                               text[lo] == L'(' || text[lo] == L'"')) ++lo;
+        const std::wstring_view tok(text.data() + lo, static_cast<size_t>((at - 1) - lo));
+        return tok == L"M." || tok == L"Mme" || tok == L"Mlle" || tok == L"Dr" || tok == L"Dra." ||
+               tok == L"Sr." || tok == L"Sra." || tok == L"Srta." || tok == L"n°" || tok == L"n.°" ||
+               tok == L"N°" || tok == L"N.°";
+    };
     const auto canBreak = [&](int at) {
         const auto before = text[at - 1], after = text[at];
-        if (isLowSurrogate(after) || protectedAt[at] || (latin(before) && latin(after)) ||
-            (katakana(before) && katakana(after)) || (jpNum(before) && katakana(after)) ||
-            after == L' ' || avoidBefore.find(after) != whole.npos || avoidAfter.find(before) != whole.npos) return false;
         // Keep contractions, hyphenated names, quotes and ellipses intact.
         // A closed em dash is also a boundary, except inside a dash run.
-        if (wordWrap) return before == L' ' || (before == L'—' && after != L'—');
+        if (wordWrap) {
+            if (before != L' ' && (before != L'—' || after == L'—')) return false;
+            return !isLowSurrogate(after) && !protectedAt[at] && after != L' ' &&
+                   avoidBefore.find(after) == whole.npos &&
+                   !(before == L' ' && at >= 2 && text[at - 2] == L'«') && !endsHonorificSpace(at);
+        }
+        if (isLowSurrogate(after) || protectedAt[at] || (latin(before) && latin(after)) ||
+            (katakana(before) && katakana(after)) || (jpNum(before) && katakana(after)) ||
+            after == L' ' || avoidBefore.find(after) != whole.npos || avoidAfter.find(before) != whole.npos ||
+            (before == L' ' && at >= 2 && text[at - 2] == L'«')) return false;
         if (after == L'…' && before != L'…' && breakAfter.find(before) == whole.npos) return false;
         if (before == after && (after == L'…' || after == L'—' || after == L'―')) {
             int first = at - 1;
@@ -129,7 +164,7 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
     }
     const RectF contBox(0, 0, (std::max)(1.0f, width - indentWidth), lineHeight);
     std::vector<ReflowBreak> allBreaks;
-    std::vector<int> fitted(length, -1);
+    std::vector<int> fitted(static_cast<size_t>(wordWrap ? 0 : length), -1);
     for (int start = 0; start < length;) {
         const auto newline = text.find(L'\n', start);
         const int end = newline == text.npos ? length : static_cast<int>(newline);
@@ -161,7 +196,8 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
             std::vector<int> breaks;
             for (int first = start; first < end;) {
                 const RectF& activeBox = first > start ? (hang ? contBox : wrapIndent > 0 ? indentBox : lineBox) : lineBox;
-                auto& count = fitted[first];
+                int measured = -1;
+                int& count = wordWrap ? measured : fitted[first];
                 if (count < 0) {
                     RectF bounds;
                     canvas.MeasureString(text.data() + first, end - first, &font, activeBox, &format, &bounds, &count);
@@ -212,20 +248,10 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
                             }
                         }
                     }
-                    // 4. At the minimum font size (or fixed-size surfaces), fall back to
-                    //    codepoint-boundary character wrapping so no single token overflows.
-                    if (split <= minSplit && hardWrap) {
-                        split = limit;
-                        while (split > minSplit && isLowSurrogate(text[split])) --split;
-                        if (split <= minSplit) {
-                            split = (std::min)(end, (std::max)(limit, minSplit) + 1);
-                            while (split < end && isLowSurrogate(text[split])) ++split;
-                        }
-                        if (split >= end) break;
-                    }
-                    // 5. While font fitting above the floor, keep indivisible Latin/Cyrillic words
+                    // 4. While font fitting above the floor, keep indivisible Latin/Cyrillic words
                     //    whole so the caller can shrink the font size to fit them intact.
-                    if (split <= minSplit) {
+                    //    At the floor (hardWrap), fall through to the codepoint-boundary wrap below.
+                    if (split <= minSplit && !hardWrap) {
                         split = (std::max)(limit, minSplit) + 1;
                         while (split < end && !canBreak(split)) ++split;
                         if (split >= end) break;
@@ -250,7 +276,7 @@ inline std::vector<ReflowBreak> computeReflowBreaks(Gdiplus::Graphics& canvas, c
                         if (!canBreak(preferred)) preferred = split;
                     }
                     for (int pos = preferred; pos >= floor; --pos) {
-                        if (canBreak(pos) && breakAfter.find(text[pos - 1]) != whole.npos) {
+                        if (breakAfter.find(text[pos - 1]) != whole.npos && canBreak(pos)) {
                             preferred = pos;
                             break;
                         }
@@ -310,8 +336,11 @@ inline std::wstring applyReflowBreaks(const std::wstring& text, int visibleLengt
     const int length = static_cast<int>(text.size());
     visibleLength = (std::clamp)(visibleLength, 0, length);
     if (!visibleLength) return {};
-    size_t extra = breaks.size() * 2;
-    for (const auto& br : breaks) extra += static_cast<size_t>((std::max)(0, br.indent));
+    size_t extra = 0;
+    for (const auto& br : breaks) {
+        if (br.pos >= visibleLength) break;
+        extra += 2 + static_cast<size_t>((std::max)(0, br.indent));
+    }
     std::wstring visible;
     visible.reserve(static_cast<size_t>(visibleLength) + extra);
     int first = 0;
@@ -344,6 +373,8 @@ inline std::wstring reflowDialogue(Gdiplus::Graphics& canvas, const std::wstring
     return reflowDialogue(canvas, text, visibleLength, font, width, balancePreview, protectedBreaks(text), hangJapanese, wordWrap, hardWrap);
 }
 
+// --- Speech Quotation Normalization ---
+
 inline bool startsWithSpeechQuote(std::wstring_view text) {
     const auto first = text.find_first_not_of(L" \t\r\n\v\f\u00a0\u2028\u2029\u3000");
     return first != text.npos && speechOpen.find(text[first]) != text.npos;
@@ -359,14 +390,18 @@ inline void quoteSpeech(std::wstring& text, int& visible, std::string_view code)
     const auto close = last != text.npos && closingQuoteEdge(text, last) ? speechClose.find(text[last]) : text.npos;
     // Respect a single authored edge even if it differs from the locale default.
     const auto pair = open != text.npos ? open : close != text.npos ? close :
-        code == "rus" ? 2u : code == "eng" ? 1u : 0u;
+        player_common::isGuillemetLocale(code) ? 2u : code == "eng" ? 1u : 0u;
+    const bool spaced = code == "fra" && pair == 2u;
     if (open == text.npos) {
-        text.insert(0, 1, speechOpen[pair]);
-        ++visible;
+        const bool pad = spaced && text.front() != L' ';
+        text.insert(0, pad ? 2 : 1, L' ');
+        text.front() = speechOpen[pair];
+        visible += pad ? 2 : 1;
     }
     if (close == text.npos) {
+        if (spaced && text.back() != L' ') text.push_back(L' ');
         text.push_back(speechClose[pair]);
-        if (complete) ++visible;
+        if (complete) visible = static_cast<int>(text.size());
     }
 }
 
@@ -378,6 +413,8 @@ inline const std::wstring& dialogueMessage(const DialoguePanel& panel, bool reac
     quoteSpeech(quoted, visible, code);
     return quoted;
 }
+
+// --- Overlay Public API & Lifecycle ---
 
 enum class Action { None, Next, History, Auto, Skip, Save, Load, Slot, Choice1, Choice2, Choice3, Choice4, Hint };
 
@@ -405,24 +442,37 @@ public:
             for (const auto& label : legacyLabels())
                 if (!next.labels().count(label.first)) return false;
             for (const auto* required : {L"ui/dialogue.png", L"ui/dialogue_lower.png", L"ui/page_turn.png",
-                                        L"ui/title_background.png", L"audio-levels.json"})
+                                        L"ui/title_background.png"})
                 if (!std::filesystem::is_regular_file(folder / required, error)) return false;
             // Identical title art can be stored once under the shared VN root.
-            if (!std::filesystem::is_regular_file(titleLogo, error)) {
+            bool logoProbeError = false;
+            if (!probeStoryAsset(titleLogo, logoProbeError)) {
+                if (logoProbeError) return false;
                 titleLogo = folder / L"ui/title_logo.png";
                 if (!std::filesystem::is_regular_file(titleLogo, error)) return false;
             }
         }
         std::unordered_map<std::filesystem::path, float> audioGains;
-        std::ifstream levels(folder / L"audio-levels.json");
+        std::ifstream levels(folder / L"audio-levels.json", std::ios::binary);
         if (!code.empty() && !levels) return false;
         if (levels) {
             try {
-                const auto gains = nlohmann::json::parse(levels).get<std::unordered_map<std::string, long>>();
-                audioGains.reserve(gains.size());
-                for (const auto& [cue, attenuation] : gains)
-                    audioGains.emplace(absolute / std::filesystem::u8path(cue),
-                                       std::pow(10.0f, (std::clamp)(attenuation, -10000L, 2000L) / 2000.0f));
+                const auto parsed = nlohmann::json::parse(levels);
+                if (!parsed.is_object()) return false;
+                audioGains.reserve(parsed.size());
+                for (auto it = parsed.begin(); it != parsed.end(); ++it) {
+                    std::int64_t db = 0;
+                    if (it.value().is_number_unsigned()) {
+                        const auto raw = it.value().get<std::uint64_t>();
+                        db = raw > 2000ULL ? 2000LL : static_cast<std::int64_t>(raw);
+                    } else if (it.value().is_number_integer()) {
+                        db = (std::clamp)(it.value().get<std::int64_t>(), -10000LL, 2000LL);
+                    } else {
+                        return false;
+                    }
+                    audioGains.emplace(absolute / std::filesystem::u8path(it.key()),
+                                       std::pow(10.0f, static_cast<float>(db) / 2000.0f));
+                }
             } catch (const nlohmann::json::exception&) {
                 return false;
             }
@@ -449,7 +499,7 @@ public:
             storyFace_ = uiFace_;
         } else if (code == "kor") {
             uiFace_ = storyFace_ = pickFace({L"Malgun Gothic", L"Gulim", L"Dotum"}, L"Malgun Gothic");
-        } else if (code == "rus") {
+        } else if (player_common::isGuillemetLocale(code)) {
             uiFace_ = storyFace_ = pickFace({L"Segoe UI", L"Arial", L"Tahoma"}, L"Segoe UI");
         } else if (code == "zh") {
             uiFace_ = L"Microsoft YaHei";
@@ -499,56 +549,38 @@ public:
         if (!active_) return;
         session_.flushHistory();
         releaseTexture();
-        portrait_ = {};
-        background_ = {};
-        outgoingBackground_ = {};
+        resetPlaybackState();
         dialogueFrame_ = {};
         lowerDialogueFrame_ = {};
         pageTurn_ = {};
         localeCode_.clear();
         uiFace_ = nullptr;
         storyFace_ = nullptr;
+        preferences_.clear();
         slotCards_ = {};
         saveStatus_.clear();
-        historyEntries_.clear();
-        historyEnd_ = 0;
+        confirmOverwrite_ = false;
         slot_ = 1;
-        letters_ = 0;
-        choiceSelection_ = 0;
+        padSelection_ = 0;
         audioGains_.clear();
         owner_ = nullptr;
         scratchFrame_.reset();
         menuFrame_.reset();
         previousMenuFrame_.reset();
         paintedMenu_ = MenuScreen::Story;
-        menuFadeUntil_ = 0;
-        lastMenuFadeTime_ = 0;
+        menuTime_ = menuFadeUntil_ = lastMenuFadeTime_ = 0;
         hasPaintedMenuFade_ = false;
+        pageTurnFrame_ = 0;
         entryLogo_ = {};
         entryBackground_ = {};
-        creditsStaff_ = {};
-        creditsEnd_ = {};
-        creditsArt_ = {};
-        sceneLayer_ = {};
-        outgoingLayer_.reset();
-        layerOpacity_ = 1.0f;
-        layerFading_ = false;
-        fadeOpacity_ = 1.0f;
-        shakeFrame_ = 0;
-        rollFrame_ = creditStartFrame_ = 0;
-        creditsSkipped_ = false;
-        panelPortraits_ = {};
-        voice_.close();
-        sound_.close();
-        music_.close();
-        currentMusic_.clear();
+        fadeStarted_ = 0;
+        fadeDuration_ = backgroundFadeMode_ = 0;
+        creditsAppear_ = creditsY_ = 0;
+        since_ = advanceAt_ = historyOpenedAt_ = padMenuSince_ = saveOpenedAt_ = 0;
+        enteredRead_ = false;
+        entryOpen_ = false;
         Gdiplus::GdiplusShutdown(graphicsToken_);
         graphicsToken_ = 0;
-        auto_ = skip_ = history_ = padMenu_ = false;
-        entryOpen_ = false;
-        endingsOpen_ = false;
-        saveMode_ = Action::None;
-        battleHandoff_ = BattleHandoff::Idle;
         active_ = false;
     }
 
@@ -614,6 +646,8 @@ public:
         menuTime_ = now;
         show(now, false);
     }
+
+    // --- Input Handling & Playback Progression ---
 
     // A true return asks the host to close the VN and resume its native menu.
     bool updatePad(ULONGLONG now, PadInput input) {
@@ -771,8 +805,11 @@ public:
                 const auto start = previousTint_ >> 24;
                 const auto end = *page.screenTint >> 24;
                 const auto alpha = static_cast<std::uint32_t>(start * (1.0f - progress) + end * progress);
-                activeTint_ = (*page.screenTint & 0x00FFFFFFu) | (alpha << 24);
-                dirty_ = true;
+                const auto nextTint = (*page.screenTint & 0x00FFFFFFu) | (alpha << 24);
+                if (nextTint != activeTint_) {
+                    activeTint_ = nextTint;
+                    dirty_ = true;
+                }
             }
             if (layerFading_) {
                 if (progress != layerOpacity_) {
@@ -819,9 +856,10 @@ public:
     }
 
     bool draw(IDirect3DDevice9* device, bool refresh = true) {
+        if (!active_ || !device) return false;
         // A lost handoff frame can be rebuilt from the scene without a confirmation prompt.
         refresh = refresh || !texture_ || owner_ != device;
-        if (active_ && refresh && animateMenus_) updateMenuFade();
+        if (refresh && animateMenus_) updateMenuFade();
         if (refresh && pageTurn_.bitmap && readyForPageTurn()) {
             constexpr int frames[] = {0, 1, 2, 1};
             const int frame = frames[(GetTickCount64() / 120) % _countof(frames)];
@@ -830,7 +868,7 @@ public:
                 dirty_ = true;
             }
         }
-        if (!active_ || (refresh && !upload(device))) return false;
+        if (refresh && !upload(device)) return false;
         D3DVIEWPORT9 viewport{};
         if (FAILED(device->GetViewport(&viewport)) || !viewport.Width || !viewport.Height) return false;
         player_common::D3D9StateBlockGuard state(device);
@@ -847,7 +885,9 @@ private:
 #ifdef VN_INGAME_AUDIT
     friend struct OverlayAudit;
 #endif
-    bool westernLayout() const { return localeCode_ == "eng" || localeCode_ == "rus"; }
+    bool westernLayout() const {
+        return player_common::isWesternLocale(localeCode_);
+    }
     bool usesWordWrap() const { return westernLayout() || localeCode_ == "kor"; }
 
     enum class BattleHandoff { Idle, Requested, Dispatched };
@@ -902,6 +942,8 @@ private:
         std::vector<bool> protectedAt;
         std::vector<ReflowBreak> breaks;
     };
+    // --- Text Measurement, Legacy UI Catalog & Menu State ---
+
     mutable std::array<PanelFit, 3> panelFits_{};
 
     float paintStoryText(Gdiplus::Graphics& canvas, const std::wstring& text, int length,
@@ -919,7 +961,7 @@ private:
         RectF icon;
         if (turn && pageTurn_.bitmap) {
             int end = length;
-            while (end && iswspace(text[end - 1])) --end;
+            while (end && std::iswspace(text[end - 1])) --end;
             if (end) {
                 RectF last;
                 // GDI+ assigns the advance of a shaped cluster (e.g. ——) to
@@ -1052,6 +1094,7 @@ private:
     }
 
     void changeSelection(size_t& selection, size_t count, PadInput input) {
+        if (!count) return;
         const bool backward = input == PadInput::Up || input == PadInput::Left;
         selection = (selection + (backward ? count - 1 : 1)) % count;
         dirty_ = true;
@@ -1098,8 +1141,7 @@ private:
         if (outgoingBackground_) fadeStarted_ += paused;
     }
 
-    void returnToTitle() {
-        session_.restart();
+    void resetPlaybackState() {
         voice_.close();
         sound_.close();
         music_.close();
@@ -1122,12 +1164,20 @@ private:
         shakeFrame_ = 0;
         letters_ = 0;
         choiceSelection_ = 0;
+        historyEntries_.clear();
+        historyEnd_ = 0;
+        panelFits_ = {};
         battleHandoff_ = BattleHandoff::Idle;
         auto_ = skip_ = history_ = padMenu_ = false;
         saveMode_ = Action::None;
-        entryOpen_ = true;
         endingsOpen_ = false;
         entrySelection_ = 0;
+    }
+
+    void returnToTitle() {
+        session_.restart();
+        resetPlaybackState();
+        entryOpen_ = true;
         dirty_ = true;
     }
 
@@ -1151,6 +1201,8 @@ private:
             dirty_ = true;
         }
     }
+
+    // --- Save/Load Screen & Thumbnail Capture ---
 
     static constexpr unsigned LastSavePage = (SaveSlots + SlotsPerPage - 1) / SlotsPerPage;
     unsigned savePage() const { return slot_ > SaveSlots ? 0 : 1 + (slot_ - 1) / SlotsPerPage; }
@@ -1245,8 +1297,10 @@ private:
     std::vector<char> thumbnail() const {
         using namespace Gdiplus;
         Bitmap scene(Width, Height, PixelFormat32bppARGB);
+        if (scene.GetLastStatus() != Ok) return {};
         paint(scene, true);
         Bitmap previewImage(ThumbnailWidth, ThumbnailHeight, PixelFormat32bppRGB);
+        if (previewImage.GetLastStatus() != Ok) return {};
         {
             Graphics scaled(&previewImage);
             scaled.SetInterpolationMode(InterpolationModeHighQualityBicubic);
@@ -1257,11 +1311,14 @@ private:
         const Rect bounds(0, 0, ThumbnailWidth, ThumbnailHeight);
         if (previewImage.LockBits(&bounds, ImageLockModeRead, PixelFormat32bppRGB, &data) != Ok) return {};
         for (int row = 0; row < ThumbnailHeight; ++row)
-            memcpy(pixels.data() + row * ThumbnailWidth * 4,
-                   static_cast<const char*>(data.Scan0) + row * data.Stride, ThumbnailWidth * 4);
+            std::memcpy(pixels.data() + static_cast<size_t>(row) * ThumbnailWidth * 4,
+                        static_cast<const char*>(data.Scan0) + static_cast<ptrdiff_t>(row) * data.Stride,
+                        ThumbnailWidth * 4);
         if (previewImage.UnlockBits(&data) != Ok) return {};
         return pixels;
     }
+
+    // --- Menu, History, Game Over & Credits Rendering ---
 
     struct MenuInk {
         Gdiplus::SolidBrush rule{Gdiplus::Color(135, 162, 180, 198)};
@@ -1271,16 +1328,27 @@ private:
         Gdiplus::SolidBrush cursor{Gdiplus::Color(175, 28, 28)};
     };
 
+    template<class DestRect, class Coord>
+    static void drawImageAlpha(Gdiplus::Graphics& canvas, Gdiplus::Image* img, const DestRect& dst,
+                               Coord sx, Coord sy, Coord sw, Coord sh, float opacity) {
+        if (!img || opacity <= 0.0f) return;
+        if (opacity >= 1.0f) {
+            canvas.DrawImage(img, dst, sx, sy, sw, sh, Gdiplus::UnitPixel);
+            return;
+        }
+        Gdiplus::ImageAttributes blend;
+        if (!player_common::setAlphaAttributes(blend, opacity)) return;
+        canvas.DrawImage(img, dst, sx, sy, sw, sh, Gdiplus::UnitPixel, &blend);
+    }
+
     static void paintFrameFill(Gdiplus::Graphics& canvas, Gdiplus::Image& frame,
                                const Gdiplus::RectF& box, Gdiplus::REAL opacity) {
         using namespace Gdiplus;
-        ImageAttributes tint;
-        player_common::setAlphaAttributes(tint, opacity);
         // Sample the interior so the window's portrait cutout does not become a seam.
         const auto width = static_cast<REAL>(frame.GetWidth());
         const auto height = static_cast<REAL>(frame.GetHeight());
-        canvas.DrawImage(&frame, box, width * 0.25f, height * 0.05f,
-                         width * 0.5f, height * 0.9f, UnitPixel, &tint);
+        drawImageAlpha(canvas, &frame, box, width * 0.25f, height * 0.05f,
+                       width * 0.5f, height * 0.9f, opacity);
     }
 
     void paintMenuSurface(Gdiplus::Graphics& canvas, const Gdiplus::RectF& box) const {
@@ -1422,6 +1490,43 @@ private:
         menuFooter(canvas, ink, box, ui("endings_keys"), progress.c_str());
     }
 
+    static bool hasKoreanAutoOrphan(const std::wstring& wrapped, const std::wstring& src) {
+        auto isTrail = [](wchar_t c) {
+            return c == L' ' || c == L'.' || c == L',' || c == L'!' || c == L'?' ||
+                   c == L'「' || c == L'」' || c == L'『' || c == L'』' || c == L'"' ||
+                   c == L'\'' || c == L'“' || c == L'”' || c == L'’' || c == L')' || c == L'(';
+        };
+        // Walk source paragraphs separated by authored \n / \u2028 in lockstep with wrapped lines.
+        size_t si = 0, wi = 0;
+        while (si <= src.size() && wi <= wrapped.size()) {
+            size_t sEnd = si;
+            while (sEnd < src.size() && src[sEnd] != L'\n' && src[sEnd] != L'\u2028') ++sEnd;
+            const size_t wStart = wi;
+            size_t nonWsSrc = 0;
+            for (size_t k = si; k < sEnd; ++k) if (!std::iswspace(src[k])) ++nonWsSrc;
+            size_t matched = 0, wEnd = wi;
+            while (wEnd < wrapped.size() && matched < nonWsSrc) {
+                if (!std::iswspace(wrapped[wEnd])) ++matched;
+                ++wEnd;
+            }
+            while (wEnd < wrapped.size() && wrapped[wEnd] != L'\n') ++wEnd;
+            // Only inspect paragraphs where reflow inserted at least one automatic newline.
+            if (wrapped.find(L'\n', wStart) < wEnd) {
+                for (size_t ls = wStart; ls < wEnd;) {
+                    size_t le = wrapped.find(L'\n', ls);
+                    if (le == std::wstring::npos || le > wEnd) le = wEnd;
+                    size_t core = 0;
+                    for (size_t k = ls; k < le; ++k) if (!isTrail(wrapped[k])) ++core;
+                    if (core <= 1) return true;
+                    ls = le + 1;
+                }
+            }
+            si = sEnd + 1;
+            wi = wEnd + 1;
+        }
+        return false;
+    }
+
     void paintSaveScreen(Gdiplus::Graphics& canvas) const {
         using namespace Gdiplus;
         const MenuInk ink;
@@ -1479,55 +1584,22 @@ private:
                               RectF(previewX + 15, 122, previewW - 30, 24), &alignRight, &ink.secondary);
             constexpr float minShotHeight = 125;
             const auto protectedAt = protectedBreaks(selected->text);
-            const auto hasKorAutoOrphan = [](const std::wstring& wrapped, const std::wstring& src) {
-                auto isTrail = [](wchar_t c) {
-                    return c == L' ' || c == L'.' || c == L',' || c == L'!' || c == L'?' ||
-                           c == L'「' || c == L'」' || c == L'『' || c == L'』' || c == L'"' ||
-                           c == L'\'' || c == L'“' || c == L'”' || c == L'’' || c == L')' || c == L'(';
-                };
-                // Walk source paragraphs separated by authored \n / \u2028 in lockstep with wrapped lines.
-                size_t si = 0, wi = 0;
-                while (si <= src.size() && wi <= wrapped.size()) {
-                    size_t sEnd = si;
-                    while (sEnd < src.size() && src[sEnd] != L'\n' && src[sEnd] != L'\u2028') ++sEnd;
-                    size_t wStart = wi;
-                    size_t nonWsSrc = 0;
-                    for (size_t k = si; k < sEnd; ++k) if (!iswspace(src[k])) ++nonWsSrc;
-                    size_t matched = 0, wEnd = wi;
-                    while (wEnd < wrapped.size() && matched < nonWsSrc) {
-                        if (!iswspace(wrapped[wEnd])) ++matched;
-                        ++wEnd;
-                    }
-                    while (wEnd < wrapped.size() && wrapped[wEnd] != L'\n') ++wEnd;
-                    // Only inspect paragraphs where reflow inserted at least one automatic newline.
-                    if (wrapped.find(L'\n', wStart) < wEnd) {
-                        for (size_t ls = wStart; ls < wEnd;) {
-                            size_t le = wrapped.find(L'\n', ls);
-                            if (le == std::wstring::npos || le > wEnd) le = wEnd;
-                            size_t core = 0;
-                            for (size_t k = ls; k < le; ++k) if (!isTrail(wrapped[k])) ++core;
-                            if (core <= 1) return true;
-                            ls = le + 1;
-                        }
-                    }
-                    si = sEnd + 1;
-                    wi = wEnd + 1;
-                }
-                return false;
-            };
+            const bool isJpn = localeCode_ == "jpn";
+            const bool isKor = localeCode_ == "kor";
+            const bool wordWrap = usesWordWrap();
+            const bool dashOnlyQuote = player_common::isGuillemetLocale(localeCode_) &&
+                selected->text.find(L"——") != std::wstring::npos &&
+                selected->text.find_first_not_of(L"«»— \n") == std::wstring::npos;
             for (;;) {
                 const auto font = storyFont(summarySize);
                 const bool atFloor = summarySize <= 13;
                 summary = reflowDialogue(canvas, selected->text, static_cast<int>(selected->text.size()),
-                                         font, summaryWidth, true, protectedAt, localeCode_ == "jpn",
-                                         usesWordWrap(), atFloor);
-                if (localeCode_ == "rus" && !atFloor && summary != selected->text &&
-                    selected->text.find(L"——") != std::wstring::npos &&
-                    selected->text.find_first_not_of(L"«»—\n") == std::wstring::npos) {
+                                         font, summaryWidth, true, protectedAt, isJpn, wordWrap, atFloor);
+                if (dashOnlyQuote && !atFloor && summary != selected->text) {
                     summarySize -= 1;
                     continue;
                 }
-                if (localeCode_ == "kor" && !atFloor && hasKorAutoOrphan(summary, selected->text)) {
+                if (isKor && !atFloor && hasKoreanAutoOrphan(summary, selected->text)) {
                     summarySize -= 1;
                     continue;
                 }
@@ -1545,7 +1617,7 @@ private:
         }
         const float shotWidth = shotHeight * 4.0f / 3.0f;
         const RectF shotArea(previewX + (previewW - shotWidth) / 2, shotTop, shotWidth, shotHeight);
-        if (selected && !selected->thumbnail.empty()) {
+        if (selected && selected->thumbnail.size() == ThumbnailBytes) {
             Bitmap shot(ThumbnailWidth, ThumbnailHeight, ThumbnailWidth * 4, PixelFormat32bppRGB,
                         reinterpret_cast<BYTE*>(const_cast<char*>(selected->thumbnail.data())));
             canvas.DrawImage(&shot, shotArea);
@@ -1612,17 +1684,20 @@ private:
         canvas.FillRectangle(&ink.divider, left, top - 5, right - left, 1.0f);
         struct Row { const Page* page; std::wstring text; float height; };
         std::vector<Row> rows;
+        const bool wordWrap = usesWordWrap();
+        const bool reflow = session_.reactLayout() || wordWrap;
+        const bool hangJapanese = localeCode_ == "jpn";
         StringFormat bodyFormat(StringFormat::GenericTypographic());
         // Clip each row explicitly so the text column retains glyph overhangs.
         bodyFormat.SetFormatFlags(bodyFormat.GetFormatFlags() | StringFormatFlagsNoClip);
-        if (usesWordWrap()) bodyFormat.SetFormatFlags(bodyFormat.GetFormatFlags() | StringFormatFlagsNoWrap);
+        if (wordWrap) bodyFormat.SetFormatFlags(bodyFormat.GetFormatFlags() | StringFormatFlagsNoWrap);
         bodyFormat.SetTrimming(StringTrimmingEllipsisCharacter);
         float used = 0;
         for (size_t i = historyEntries_.size() - historyEnd_; i < historyEntries_.size(); ++i) {
             const auto& page = session_.page(session_.trail()[historyEntries_[i]]);
-            auto text = (session_.reactLayout() || usesWordWrap()) ?
+            auto text = reflow ?
                 reflowDialogue(canvas, page.text, static_cast<int>(page.text.size()), font, textWidth,
-                               false, localeCode_ == "jpn", usesWordWrap(), true) : page.text;
+                               false, hangJapanese, wordWrap, true) : page.text;
             RectF bounds;
             canvas.MeasureString(text.c_str(), -1, &font, RectF(0, 0, textWidth, 4096), &bodyFormat, &bounds);
             const float height = (std::max)(42.0f, std::ceil(bounds.Height) + 16);
@@ -1742,23 +1817,16 @@ private:
                 if (y < 0) continue;
                 const float alpha = (std::clamp)((std::min)(y - 16, 432 - y) / 8.0f, 0.0f, 1.0f);
                 const RectF rect(126 * scale, y * scale, 512 * scale, 32 * scale);
-                const auto draw = [&](Bitmap* sheet, float opacity) {
-                    if (opacity <= 0) return;
-                    ImageAttributes blend;
-                    player_common::setAlphaAttributes(blend, opacity);
-                    canvas.DrawImage(sheet, rect, 0.f, static_cast<float>(tile * 60), 512.f, 32.f, UnitPixel, &blend);
-                };
-                draw(glow, 1.0f - alpha);
-                draw(staff, alpha);
+                drawImageAlpha(canvas, glow, rect, 0.f, static_cast<float>(tile * 60), 512.f, 32.f, 1.0f - alpha);
+                drawImageAlpha(canvas, staff, rect, 0.f, static_cast<float>(tile * 60), 512.f, 32.f, alpha);
             }
             return;
         }
         if (creditsArt_.bitmap && (creditsSkipped_ || rollFrame_ >= creditsAppear_)) {
             const float opacity = creditsSkipped_ ? 1.0f : (std::min)(1.0f, (rollFrame_ - creditsAppear_) / 60.0f);
-            ImageAttributes blend;
-            player_common::setAlphaAttributes(blend, opacity);
-            canvas.DrawImage(creditsArt_.bitmap.get(), RectF(64 * scale, creditsY_ * scale, 512 * scale, 384 * scale),
-                             0, 0, 512, 384, UnitPixel, &blend);
+            drawImageAlpha(canvas, creditsArt_.bitmap.get(),
+                           RectF(64 * scale, creditsY_ * scale, 512 * scale, 384 * scale),
+                           0.f, 0.f, 512.f, 384.f, opacity);
         }
         if (!creditsSkipped_ && creditsStaff_.bitmap) {
             auto* staff = creditsStaff_.bitmap.get();
@@ -1770,9 +1838,8 @@ private:
         }
         if ((creditsSkipped_ || rollFrame_ >= credits.endAt) && creditsEnd_.bitmap) {
             const float opacity = creditsSkipped_ ? 1.0f : (std::min)(1.0f, (rollFrame_ - credits.endAt) / 60.0f);
-            ImageAttributes blend;
-            player_common::setAlphaAttributes(blend, opacity);
-            canvas.DrawImage(creditsEnd_.bitmap.get(), Rect(768, 624, 192, 96), 0, 0, 128, 64, UnitPixel, &blend);
+            drawImageAlpha(canvas, creditsEnd_.bitmap.get(), Rect(768, 624, 192, 96),
+                           0, 0, 128, 64, opacity);
         }
         const auto remaining = credits.frames - rollFrame_;
         if (rollFrame_ < 30 || remaining < 60) {
@@ -1816,6 +1883,8 @@ private:
         letters_ = revealed;
     }
 
+    // --- Scene Presentation, Dialogue Panels & Frame Compositing ---
+
     void show(ULONGLONG now, bool animate = true, bool freshVisit = true) {
         since_ = now;
         shakeFrame_ = 0;
@@ -1840,8 +1909,18 @@ private:
         if ((!freshVisit || !simulateBattles_) && !page.battleResults.empty()) letters_ = page.text.size();
         const auto& presentation = session_.presentation();
         previousTint_ = activeTint_;
-        if (!animate || page.sceneFrames < 2 || !page.screenTint) activeTint_ = presentation.screenTint;
-        else activeTint_ = (*page.screenTint & 0x00FFFFFFu) | (previousTint_ & 0xFF000000u);
+        if (!animate || page.sceneFrames < 2 || !page.screenTint) {
+            activeTint_ = presentation.screenTint;
+        } else {
+            const uint32_t targetTint = *page.screenTint;
+            if ((targetTint >> 24) == 0 && (previousTint_ >> 24) == 0) {
+                previousTint_ = (targetTint & 0x00FFFFFFu) | 0xFF000000u;
+            } else if ((targetTint >> 24) == 0xFF && (previousTint_ >> 24) == 0xFF &&
+                       (previousTint_ & 0x00FFFFFFu) != (targetTint & 0x00FFFFFFu)) {
+                previousTint_ = targetTint & 0x00FFFFFFu;
+            }
+            activeTint_ = (targetTint & 0x00FFFFFFu) | (previousTint_ & 0xFF000000u);
+        }
         outgoingLayer_.reset();
         layerOpacity_ = 1.0f;
         layerFading_ = false;
@@ -1872,7 +1951,8 @@ private:
         for (size_t index = 0; index < panelPortraits_.size(); ++index)
             panelPortraits_[index].set(presentation.panels[index].portrait);
         const auto& music = creditsArt ? creditsArt->music : presentation.music;
-        if (page.battleResults.empty() && music != currentMusic_) {
+        if (page.battleResults.empty() &&
+            (music != currentMusic_ || (!animate && music.empty() && music_.busy()))) {
             if (animate && page.stopMusicWithFade) {
                 music_.fadeOut((page.sceneFrames * 1000 + 30) / 60);
                 currentMusic_.clear();
@@ -1884,7 +1964,8 @@ private:
             }
         }
         voice_.set(skip_ ? std::filesystem::path{} : page.voice, false, cueGain(page.voice));
-        if (!page.sound.empty() && animate && !skip_) sound_.set(page.sound, false, cueGain(page.sound));
+        if (!animate) sound_.close();
+        else if (!page.sound.empty() && !skip_) sound_.set(page.sound, false, cueGain(page.sound));
         if (freshVisit && !page.choices.empty()) saveCheckpoint(Checkpoint::Choice);
     }
 
@@ -1901,6 +1982,9 @@ private:
         const auto& panels = session_.presentation().panels;
         const bool stacked = session_.stackedLayout();
         const bool react = session_.reactLayout();
+        const bool western = westernLayout();
+        const bool wordWrap = usesWordWrap();
+        const bool hangJapanese = localeCode_ == "jpn";
         const SolidBrush shadow(Color(16, 12, 16));
         const SolidBrush inactiveInk(Color(184, 192, 208));
         const std::array<RectF, 3> stackedBoxes = react
@@ -1968,8 +2052,8 @@ private:
                     canvas.MeasureString(panel.speaker.c_str(), -1, &speakerFont, PointF(nameX, nameY), &name);
                     const auto& accent = active ? speakerAccent : speakerDimAccent;
                     const SolidBrush marker(accent);
-                    const float accentCenter = nameY + (westernLayout() ? 15.0f
-                        : localeCode_ == "jpn" ? 14.0f
+                    const float accentCenter = nameY + (western ? 15.0f
+                        : hangJapanese ? 14.0f
                         : localeCode_ == "kor" ? 13.5f : 12.5f);
                     const float barY = std::floor(accentCenter - 7.0f + 0.5f);
                     const float lineY = std::floor(accentCenter + 0.5f);
@@ -1990,8 +2074,6 @@ private:
             const float textTop = react ? box.Y + (index < 2 ? 13.0f : 0.0f)
                 : stacked ? (index == 0 ? 48.0f : index == 1 ? 504.0f : 36.0f) : box.Y + 10;
             const float y = textTop + (showSpeaker ? 27 : 0);
-            const bool western = westernLayout();
-            const bool wordWrap = western || localeCode_ == "kor";
             const float rightInset = western ? 12.0f : react ? (portrait ? 13.0f : 20.0f) : 24.0f;
             const float textWidth = box.GetRight() - left - rightInset;
             const RectF visible(left, y, textWidth, box.GetBottom() - y - 10);
@@ -2014,7 +2096,6 @@ private:
                     fit.text = message;
                     fit.protectedAt = protectedBreaks(message);
                 }
-                const bool hangJapanese = localeCode_ == "jpn";
                 if (changed || fit.width != textWidth || fit.height != visible.Height ||
                     fit.marker != marker || fit.hangJapanese != hangJapanese) {
                     fit.width = textWidth;
@@ -2022,22 +2103,34 @@ private:
                     fit.marker = marker;
                     fit.hangJapanese = hangJapanese;
                     fit.size = react ? 27.0f : 28.0f;
+                    const int msgLen = static_cast<int>(message.size());
                     for (;;) {
                         const auto candidate = storyFont(fit.size);
                         const bool atFloor = fit.size <= 16.0f;
                         fit.breaks = computeReflowBreaks(canvas, message, candidate, textWidth,
                                                          false, fit.protectedAt, hangJapanese, wordWrap, atFloor);
                         if (atFloor) break;
-                        const auto full = applyReflowBreaks(message, static_cast<int>(message.size()), fit.breaks);
-                        if (paintStoryText(canvas, full, static_cast<int>(full.size()), candidate, visible,
-                                           ink, &shadow, marker, true, wordWrap) <= 0) break;
+                        if (fit.breaks.empty()) {
+                            if (paintStoryText(canvas, message, msgLen, candidate, visible,
+                                               ink, &shadow, marker, true, wordWrap) <= 0) break;
+                        } else {
+                            const auto full = applyReflowBreaks(message, msgLen, fit.breaks);
+                            if (paintStoryText(canvas, full, static_cast<int>(full.size()), candidate, visible,
+                                               ink, &shadow, marker, true, wordWrap) <= 0) break;
+                        }
                         fit.size -= 1.0f;
                     }
                 }
                 const auto fitted = storyFont(fit.size);
-                const auto lines = applyReflowBreaks(message, length, fit.breaks);
-                paintStoryText(canvas, lines, static_cast<int>(lines.size()), fitted, visible,
-                               ink, react ? &shadow : nullptr, turn, false, wordWrap);
+                if (!fit.breaks.empty() && fit.breaks.front().pos < length) {
+                    const auto lines = applyReflowBreaks(message, length, fit.breaks);
+                    paintStoryText(canvas, lines, static_cast<int>(lines.size()), fitted, visible,
+                                   ink, react ? &shadow : nullptr, turn, false, wordWrap);
+                } else {
+                    const int clamped = (std::clamp)(length, 0, static_cast<int>(message.size()));
+                    paintStoryText(canvas, message, clamped, fitted, visible,
+                                   ink, react ? &shadow : nullptr, turn, false, wordWrap);
+                }
             } else paintStoryText(canvas, message, length, textFont, visible, ink, nullptr, turn);
             if (react && index == static_cast<size_t>(Window::Lower) && page.window == Window::Lower &&
                 !page.choices.empty() && letters_ == page.text.size()) {
@@ -2079,10 +2172,10 @@ private:
             ? storyShake(*page.shakeMode, page.sceneFrames, shakeFrame_) : ShakeOffset{};
         if (shift.x || shift.y) canvas.TranslateTransform(shift.x * 1.5f, shift.y * 1.5f);
         const auto drawBackground = [&](Bitmap* backdrop, float opacity) {
-            if (!backdrop) return;
+            if (!backdrop || opacity <= 0.0f) return;
             ImageAttributes edges;
             edges.SetWrapMode(WrapModeTileFlipXY);
-            if (opacity < 1.0f) player_common::setAlphaAttributes(edges, opacity);
+            if (opacity < 1.0f && !player_common::setAlphaAttributes(edges, opacity)) return;
             canvas.DrawImage(backdrop, Rect(0, 0, Width, Height), 0, 0,
                 static_cast<INT>(backdrop->GetWidth()), static_cast<INT>(backdrop->GetHeight()),
                 UnitPixel, &edges);
@@ -2094,11 +2187,11 @@ private:
             drawBackground(background_.bitmap.get(), 1.0f);
             GraphicsPath strips;
             const float remaining = static_cast<float>(static_cast<int>((1.0f - fadeOpacity_) * 255.0f));
+            const bool vertical = backgroundFadeMode_ == 1;
             for (int row = 0; row < 2; ++row) {
                 for (int column = 0; column < 3; ++column) {
                     for (int strip = 0; strip < 16; ++strip) {
-                        const bool vertical = backgroundFadeMode_ == 1;
-                        const float phase = vertical ? ((3 - column) * 16 - strip) * 5.3125f - 48.0f
+                        const float phase = vertical ? ((3 - column) * 16 - strip) * 4.3125f
                                                      : ((2 - row) * 16 - strip) * 6.375f;
                         const int thickness = (std::min)(48, static_cast<int>(std::round(remaining - phase))) / 3;
                         if (thickness <= 0) continue;
@@ -2120,11 +2213,9 @@ private:
             drawBackground(background_.bitmap.get(), outgoingBackground_ && !sceneOnly ? fadeOpacity_ : 1.0f);
         }
         const auto drawLayer = [&](Bitmap* layer, float opacity) {
-            if (!layer || opacity <= 0.0f) return;
-            ImageAttributes attributes;
-            player_common::setAlphaAttributes(attributes, opacity);
-            canvas.DrawImage(layer, Rect(0, 0, Width, Height), 0, 0,
-                static_cast<INT>(layer->GetWidth()), static_cast<INT>(layer->GetHeight()), UnitPixel, &attributes);
+            if (!layer) return;
+            drawImageAlpha(canvas, layer, Rect(0, 0, Width, Height), 0, 0,
+                static_cast<INT>(layer->GetWidth()), static_cast<INT>(layer->GetHeight()), opacity);
         };
         if (!sceneOnly) drawLayer(outgoingLayer_.get(), 1.0f - layerOpacity_);
         drawLayer(sceneLayer_.bitmap.get(), sceneOnly ? 1.0f : layerOpacity_);
@@ -2215,12 +2306,15 @@ private:
         }
     }
 
+    // --- D3D9 Texture Upload & Quad Presentation ---
+
     bool upload(IDirect3DDevice9* device) {
         // A managed texture cannot survive a different device, even when it can survive Reset.
         if (device != owner_) { releaseTexture(); owner_ = device; }
         if (!dirty_) return true;
-        if (!texture_ && FAILED(device->CreateTexture(1024, 1024, 1, 0, D3DFMT_A8R8G8B8,
-                                                     D3DPOOL_MANAGED, &texture_, nullptr))) return false;
+        if (!texture_ && (FAILED(device->CreateTexture(1024, 1024, 1, 0, D3DFMT_A8R8G8B8,
+                                                      D3DPOOL_MANAGED, &texture_, nullptr)) ||
+                          !texture_)) return false;
         if (!scratchFrame_) {
             scratchFrame_ = std::make_unique<Gdiplus::Bitmap>(Width, Height, PixelFormat32bppARGB);
             if (!scratchFrame_ || scratchFrame_->GetLastStatus() != Gdiplus::Ok) {
@@ -2237,11 +2331,9 @@ private:
                 ? (std::clamp)(static_cast<float>(menuFadeUntil_ - menuTime_) / MenuFadeDuration, 0.0f, 1.0f)
                 : 0.0f;
             if (previousMenuFrame_) {
-                ImageAttributes blend;
-                player_common::setAlphaAttributes(blend, opacity);
-                canvas.DrawImage(previousMenuFrame_.get(), Rect(0, 0, Width, Height),
-                                 0, 0, Width, Height, UnitPixel, &blend);
-            } else {
+                drawImageAlpha(canvas, previousMenuFrame_.get(), Rect(0, 0, Width, Height),
+                               0, 0, static_cast<INT>(Width), static_cast<INT>(Height), opacity);
+            } else if (opacity > 0.0f) {
                 const SolidBrush dim(Color(static_cast<BYTE>(opacity * 255.0f), 0, 0, 0));
                 canvas.FillRectangle(&dim, 0, 0, static_cast<INT>(Width), static_cast<INT>(Height));
             }
@@ -2270,6 +2362,8 @@ private:
         device->SetTexture(0, texture_);
         return player_common::drawTexturedQuad(device, left, top, right, bottom, 0.0f, 0.0f, u, v);
     }
+
+    // --- Overlay State ---
 
     Session session_;
     Picture portrait_, background_, dialogueFrame_, lowerDialogueFrame_, sceneLayer_, pageTurn_;
@@ -2326,4 +2420,5 @@ private:
     bool auto_ = false, skip_ = false, enteredRead_ = false, history_ = false, simulateBattles_ = false;
     bool dirty_ = true, active_ = false;
 };
-}
+
+} // namespace vn_ingame

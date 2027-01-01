@@ -1,0 +1,627 @@
+{
+  "12": {
+    "id": "ch02_0012",
+    "append_r": false,
+    "text": "Je, je. Tras cinco años, por fin vuelve el momento. La hora de una hermosa producción divina a cargo de nosotras, tan hermosas.",
+    "cuts": [
+      [
+        14,
+        53
+      ]
+    ]
+  },
+  "17": {
+    "id": "ch02_0021",
+    "append_r": false,
+    "text": "¡...!",
+    "cuts": []
+  },
+  "20": {
+    "id": "ch02_0024",
+    "append_r": false,
+    "text": "Así es, Esteno. ¡Por fin llega... «Diez noches de ensueño en la lucha libre. Crónicas de la Gorgona Enmascarada»!",
+    "cuts": []
+  },
+  "22": {
+    "id": "ch02_0030",
+    "append_r": false,
+    "text": "¡Solo la heroína que ha comido pan sazonado con la sal de sus lágrimas despierta el verdadero espíritu de lucha ante la vida!",
+    "cuts": []
+  },
+  "24": {
+    "id": "ch02_0036",
+    "append_r": false,
+    "text": "¡...! ¡...!",
+    "cuts": []
+  },
+  "26": {
+    "id": "ch02_0038",
+    "append_r": false,
+    "text": "...Ejem. Te equivocas, mi otro {yo|Euríale}. Esta vez el tema no es la lucha libre, ¿recuerdas?",
+    "cuts": [
+      [
+        28,
+        9
+      ],
+      [
+        29,
+        46
+      ]
+    ]
+  },
+  "30": {
+    "id": "ch02_0048",
+    "append_r": false,
+    "text": "Hoy producimos idols. Por muy tosca que sea Medusa, tendremos que darle el brillo que merece una heroína.",
+    "cuts": []
+  },
+  "33": {
+    "id": "ch02_0055",
+    "append_r": false,
+    "text": "¡Ja, ja, ja! ¡Eso es imposible, mi otro {yo|Esteno}!",
+    "cuts": []
+  },
+  "36": {
+    "id": "ch02_0062",
+    "append_r": false,
+    "text": "¡Estamos hablando de Medusa! ¿Cómo va a ser idol una giganta que usa el monte Atlas de almohada?",
+    "cuts": []
+  },
+  "38": {
+    "id": "ch02_0068",
+    "append_r": false,
+    "text": "Ya sabes lo que dicen, hasta el peor caballo luce con una buena silla de montar. Le preparé un vestido precioso, digno de una Heroína de oro.",
+    "cuts": []
+  },
+  "40": {
+    "id": "ch02_0074",
+    "append_r": true,
+    "text": "¡¿...?!",
+    "cuts": []
+  },
+  "44": {
+    "id": "ch02_0079",
+    "append_r": false,
+    "text": "(¡¿Un vestido deslumbrante a tono con el tema de esta vez, las «idols»?!)",
+    "cuts": []
+  },
+  "46": {
+    "id": "ch02_0083",
+    "append_r": false,
+    "text": "¡Vaya, lo tienes todo pensado! Y lo del caballo va por Pegaso, ¿verdad? Qué grande eres, mi otro {yo|Esteno}. En serio.",
+    "cuts": []
+  },
+  "48": {
+    "id": "ch02_0091",
+    "append_r": false,
+    "text": "No ganarás nada adulándome, mi otro {yo|Euríale}. Es por nuestra querida hermanita.",
+    "cuts": []
+  },
+  "50": {
+    "id": "ch02_0097",
+    "append_r": false,
+    "text": "Como hermanas mayores, lo primero es captar el espíritu del proyecto y elegir el vestido perfecto para que Medusa no pase vergüenza.",
+    "cuts": []
+  },
+  "52": {
+    "id": "ch02_0103",
+    "append_r": false,
+    "text": "Si no, ¿con qué cara nos llamaríamos «productoras divinas»?",
+    "cuts": []
+  },
+  "55": {
+    "id": "ch02_0108",
+    "append_r": false,
+    "text": "(¡Hermana mayor...! ¡Ah, hermana mayor...! ¡Qué maravilla! ¡Eres increíble!)",
+    "cuts": []
+  },
+  "57": {
+    "id": "ch02_0114",
+    "append_r": false,
+    "text": "(Por fría y diabólica que sea en el fondo, ¡es toda una Idolmaster, capaz de convertir a cualquier chica en una Cinderella Girl!)",
+    "cuts": []
+  },
+  "59": {
+    "id": "ch02_0120",
+    "append_r": false,
+    "text": "(¡Ese espíritu de «Hechízame» me llena el corazón hasta desbordarse...!)",
+    "cuts": []
+  },
+  "62": {
+    "id": "ch02_0127",
+    "append_r": false,
+    "text": "(¡Sí, voy a cambiar! Con un vestido lleno de volantes y destellos, le diré adiós a mi antiguo yo... ¡¡¡¡CHANGE!!!!)",
+    "cuts": []
+  },
+  "64": {
+    "id": "ch02_0133",
+    "append_r": false,
+    "text": "Ven, Rider. Este es el vestido que vas a llevar. Cámbiate y lúcelo con garbo, ¿quieres?",
+    "cuts": []
+  },
+  "69": {
+    "id": "ch02_0142",
+    "append_r": true,
+    "text": "¡...! ...",
+    "cuts": []
+  },
+  "73": {
+    "id": "ch02_0147",
+    "append_r": false,
+    "text": "¡¿...?!",
+    "cuts": []
+  },
+  "84": {
+    "id": "ch02_0158",
+    "append_r": false,
+    "text": "Uf, al principio no sabía qué iba a ser de nosotras, ¡pero empezamos con buen pie!",
+    "cuts": []
+  },
+  "86": {
+    "id": "ch02_0164",
+    "append_r": false,
+    "text": "Fue demasiado fácil, incluso para ser la primera rival. Como hacerle una llave de sumisión a un bebé.",
+    "cuts": []
+  },
+  "89": {
+    "id": "ch02_0169",
+    "append_r": false,
+    "text": "Desde luego. Y se hace llamar «Heroína de oro». Qué risa.",
+    "cuts": []
+  },
+  "91": {
+    "id": "ch02_0173",
+    "append_r": false,
+    "text": "Tenía sus {lentes|puntos a favor}, pero le faltaba mucho encanto. A los lentes hay que sumarles el atributo de senpai...",
+    "cuts": []
+  },
+  "93": {
+    "id": "ch02_0183",
+    "append_r": false,
+    "text": "...es decir, el de una chica mayor en quien confiar. ¡Eso duplica el encanto y lo vuelve a duplicar! ¡Muu, ju, ju! Según mi fórmula...",
+    "cuts": [
+      [
+        95,
+        102
+      ]
+    ]
+  },
+  "105": {
+    "id": "ch02_0199",
+    "append_r": false,
+    "text": "«¡C U E R N O  D E  M E D U S A!» ¡Aaaaaah!",
+    "cuts": [
+      [
+        116,
+        37
+      ]
+    ]
+  },
+  "119": {
+    "id": "ch02_0214",
+    "append_r": false,
+    "text": "Ah... Ese aire regio... Ese inconfundible atributo de chica con lentes... ¡Ah! ¿Será usted...?",
+    "cuts": []
+  },
+  "125": {
+    "id": "ch02_0224",
+    "append_r": false,
+    "text": " ¡¿Señorita Rider?!",
+    "cuts": []
+  },
+  "131": {
+    "id": "ch02_0230",
+    "append_r": false,
+    "text": "¡¿Qué?! ¿La conoce, señorita Ciel?",
+    "cuts": []
+  },
+  "133": {
+    "id": "ch02_0234",
+    "append_r": false,
+    "text": "¿Una enemiga? ¡Por fin llegó la hora de que mi Black Barrel Replica demuestre su valía!",
+    "cuts": []
+  },
+  "136": {
+    "id": "ch02_0241",
+    "append_r": false,
+    "text": "El poder de sus lentes rivaliza con el mío... ¡Un momento! ¡Coeficiente de lentes superior a 300! ¡Ejecución autorizada! ¡Apunte bien y dispare!",
+    "cuts": []
+  },
+  "139": {
+    "id": "ch02_0248",
+    "append_r": false,
+    "text": "¿Hasta la señorita Ciel, la número siete de la Sepultura esa, la ve como una rival temible?",
+    "cuts": []
+  },
+  "142": {
+    "id": "ch02_0253",
+    "append_r": false,
+    "text": "¿Eh? ¿Séptima de qué? ¿Del ranking de Marte?",
+    "cuts": []
+  },
+  "145": {
+    "id": "ch02_0256",
+    "append_r": false,
+    "text": "¡Esto no es un café manga, Satsuki! ¡Cuidado, ahí viene otro ataque!",
+    "cuts": []
+  },
+  "148": {
+    "id": "ch02_0261",
+    "append_r": false,
+    "text": "¡U-Uaaah! ¡¿Ya en el Segundo Palacio se toman tan al pie de la letra lo del «vestido»?!",
+    "cuts": []
+  },
+  "150": {
+    "id": "ch02_0267",
+    "append_r": false,
+    "text": "¿De verdad entendió el tema de esta vez? ¡No! ¡En cierto modo no entendió nada!",
+    "cuts": []
+  },
+  "152": {
+    "id": "ch02_0273",
+    "append_r": false,
+    "text": "¡Qué barbaridad! Sí, da en el clavo, pero ¿una armadura de cuerpo entero? ¡Piel/Zero! ¡Así no se alegra nadie!",
+    "cuts": []
+  },
+  "154": {
+    "id": "ch02_0277",
+    "append_r": false,
+    "text": "¡Miren lo que ha hecho! ¡La barra de entusiasmo del público baja por momentos!",
+    "cuts": []
+  },
+  "156": {
+    "id": "ch02_0283",
+    "append_r": false,
+    "text": "Los fanáticos de las armaduras estarán encantados, pero ¿de qué sirve atraer a un público tan reducido?",
+    "cuts": []
+  },
+  "158": {
+    "id": "ch02_0287",
+    "append_r": false,
+    "text": "Necesitamos más piel... ¡Ejecutora, le toca compensarlo! ¡Es hora de resucitar el festival de la capa sin nada debajo!",
+    "cuts": []
+  },
+  "162": {
+    "id": "ch02_0295",
+    "append_r": false,
+    "text": "Ja, ja, ja. ¿Qué tal si te doy de comer tierra hasta que revientes?",
+    "cuts": [
+      [
+        165,
+        12
+      ]
+    ]
+  },
+  "167": {
+    "id": "ch02_0302",
+    "append_r": false,
+    "text": "¡C U E R N O  D E  M E D U S A!",
+    "cuts": []
+  },
+  "173": {
+    "id": "ch02_0308",
+    "append_r": false,
+    "text": "¡Aaaaaay! ¿Ni siquiera nos deja terminar el número cómico?",
+    "cuts": []
+  },
+  "176": {
+    "id": "ch02_0313",
+    "append_r": false,
+    "text": "¡CUERNOOOO!",
+    "cuts": []
+  },
+  "181": {
+    "id": "ch02_0318",
+    "append_r": false,
+    "text": "¡Nos va a matar!",
+    "cuts": []
+  },
+  "184": {
+    "id": "ch02_0321",
+    "append_r": false,
+    "text": "¡Gran no sé qué!",
+    "cuts": []
+  },
+  "189": {
+    "id": "ch02_0326",
+    "append_r": false,
+    "text": "¡Aaaah!",
+    "cuts": []
+  },
+  "192": {
+    "id": "ch02_0329",
+    "append_r": false,
+    "text": "¡Eso de no sé cuánto!",
+    "cuts": []
+  },
+  "198": {
+    "id": "ch02_0335",
+    "append_r": false,
+    "text": "¡Un momento! Esos ataques... ¡Qué descuidados! ¡Son un auténtico desastre!",
+    "cuts": []
+  },
+  "201": {
+    "id": "ch02_0340",
+    "append_r": false,
+    "text": "Ahora que lo dices, ¿no toma demasiado impulso? ¡Son aún más fáciles de esquivar que mi Puño Meteoro del Callejón!",
+    "cuts": []
+  },
+  "203": {
+    "id": "ch02_0346",
+    "append_r": false,
+    "text": "Mmm. Con toda la potencia que tiene, a esa dama se le ven pocas ganas.",
+    "cuts": []
+  },
+  "206": {
+    "id": "ch02_0351",
+    "append_r": false,
+    "text": "¡Devilman de acción real!",
+    "cuts": []
+  },
+  "211": {
+    "id": "ch02_0356",
+    "append_r": false,
+    "text": "¡ME CONVERTIRÉ EN TIERRA FÉRTIL!",
+    "cuts": []
+  },
+  "215": {
+    "id": "ch02_0360",
+    "append_r": false,
+    "text": "Ya ni se esfuerza con los nombres. ¿Eso último era el nombre de un ataque?",
+    "cuts": []
+  },
+  "218": {
+    "id": "ch02_0365",
+    "append_r": false,
+    "text": "¡Podemos ganar! ¡Solo tenemos que aprovechar una abertura!",
+    "cuts": []
+  },
+  "220": {
+    "id": "ch02_0367",
+    "append_r": false,
+    "text": "En ese caso, supongo que nos toca a nosotras... ¡Señorita enmascarada!",
+    "cuts": []
+  },
+  "223": {
+    "id": "ch02_0372",
+    "append_r": false,
+    "text": "En efecto. Ni hará falta entrar en combate de RPG. Si las dos atacamos juntas...",
+    "cuts": []
+  },
+  "231": {
+    "id": "ch02_0382",
+    "append_r": false,
+    "text": "¡Un KISS y adiós!",
+    "cuts": []
+  },
+  "240": {
+    "id": "ch02_0391",
+    "append_r": false,
+    "text": "¡Ahí viene! Pero con los reflejos de la Ejecutora, le será muy fácil...",
+    "cuts": []
+  },
+  "250": {
+    "id": "ch02_0403",
+    "append_r": false,
+    "text": "¡...!",
+    "cuts": []
+  },
+  "252": {
+    "id": "ch02_0405",
+    "append_r": false,
+    "text": "¿No lo esquivó?",
+    "cuts": []
+  },
+  "255": {
+    "id": "ch02_0408",
+    "append_r": false,
+    "text": "¡¿...?! ¡Podía esquivarlo y le dio de lleno! Medusa se sorprende tanto que...",
+    "cuts": [
+      [
+        259,
+        10
+      ]
+    ]
+  },
+  "267": {
+    "id": "ch02_0423",
+    "append_r": false,
+    "text": "¡Perdió el equilibrio!",
+    "cuts": []
+  },
+  "270": {
+    "id": "ch02_0426",
+    "append_r": false,
+    "text": "¡...!",
+    "cuts": []
+  },
+  "272": {
+    "id": "ch02_0428",
+    "append_r": false,
+    "text": "¡¿...?! ¡Y su rival, que ya debería estar en el suelo, la sorprende con un contraataque! Medusa se desconcierta aún más...",
+    "cuts": [
+      [
+        278,
+        10
+      ]
+    ]
+  },
+  "286": {
+    "id": "ch02_0445",
+    "append_r": false,
+    "text": "¡La superregeneración de la señorita Ciel! ¡Si no la conoces, te toma por sorpresa!",
+    "cuts": []
+  },
+  "296": {
+    "id": "ch02_0457",
+    "append_r": false,
+    "text": "¡Ahora, Ciel!",
+    "cuts": []
+  },
+  "298": {
+    "id": "ch02_0461",
+    "append_r": false,
+    "text": "¡Sí! ¡Ha llegado la hora del ataque en pareja soñado de Tsukihime y Fate...!",
+    "cuts": []
+  },
+  "302": {
+    "id": "ch02_0467",
+    "append_r": false,
+    "text": "«¡Auténtico Acople de Heroínas!»",
+    "cuts": []
+  },
+  "306": {
+    "id": "ch02_0471",
+    "append_r": false,
+    "text": "¡Aaaaaah!",
+    "cuts": []
+  },
+  "321": {
+    "id": "ch02_0484",
+    "append_r": false,
+    "text": "¡Guau! ¡Solo saltó en pedazos la armadura! ¿Estamos en un juego de desnudar chicas de los años 80 o 90?",
+    "cuts": []
+  },
+  "323": {
+    "id": "ch02_0490",
+    "append_r": false,
+    "text": "¡Convirtieron semejante coraza en una armadura bikini, como las del anime de chicas bellas de antaño! ¡Qué ataque en pareja tan temible!",
+    "cuts": []
+  },
+  "325": {
+    "id": "ch02_0496",
+    "append_r": false,
+    "text": "¡Sí! ¡Muy bien! ¡Unos cuantos golpes más, por favor!",
+    "cuts": []
+  },
+  "330": {
+    "id": "ch02_0503",
+    "append_r": false,
+    "text": "«¡Pero si no recordamos haber atacado así!»",
+    "cuts": []
+  },
+  "334": {
+    "id": "ch02_0507",
+    "append_r": false,
+    "text": "Ah, ya veo. Parece que desde el principio diseñaron el traje para que saliera volando.",
+    "cuts": []
+  },
+  "336": {
+    "id": "ch02_0511",
+    "append_r": false,
+    "text": "Qué derroche de erotismo... ¡Lo que se espera de una heroína a la que le toca la actualización de madrugada!",
+    "cuts": []
+  },
+  "338": {
+    "id": "ch02_0515",
+    "append_r": false,
+    "text": "A todos los que nos ven desde sus pantallas... ¿Qué tal? ¿Lo disfrutaron?",
+    "cuts": [
+      [
+        340,
+        47
+      ]
+    ]
+  },
+  "341": {
+    "id": "ch02_0520",
+    "append_r": false,
+    "text": "E-En fin... Fue una rival temible. Bueno, lo habría sido de haberle puesto ganas.",
+    "cuts": []
+  },
+  "343": {
+    "id": "ch02_0524",
+    "append_r": false,
+    "text": "Ganar es ganar. Es el castigo por maldecirme a diario con su «a trabajar, a trabajar».",
+    "cuts": []
+  },
+  "345": {
+    "id": "ch02_0530",
+    "append_r": false,
+    "text": "¡Vamos al siguiente palacio! ¡Al siguiente!",
+    "cuts": []
+  },
+  "368": {
+    "id": "ch02_0553",
+    "append_r": false,
+    "text": "¡Pero qué inúúúúútil es esta niña! ¡Qué inútil!",
+    "cuts": []
+  },
+  "370": {
+    "id": "ch02_0557",
+    "append_r": false,
+    "text": "¡Le dimos el traje perfecto y se pasó toda la pelea con esa actitud de «ya todo me da igual»! ¡No lo entiendo!",
+    "cuts": []
+  },
+  "373": {
+    "id": "ch02_0564",
+    "append_r": false,
+    "text": "¿De verdad eres un árbol que solo da sombra? ¿Tu único mérito es ser enorme? ¿Eres el árbol misterioso del anuncio? ¿O ya llegaste al nivel del Árbol del Mundo?",
+    "cuts": []
+  },
+  "376": {
+    "id": "ch02_0571",
+    "append_r": false,
+    "text": "...Ay, qué problema eres, Medusastre.",
+    "cuts": []
+  },
+  "378": {
+    "id": "ch02_0575",
+    "append_r": false,
+    "text": "Le preparamos una armadura de cuerpo entero que no podía ser más del Santuario. ¿Qué le habrá disgustado?",
+    "cuts": []
+  },
+  "380": {
+    "id": "ch02_0581",
+    "append_r": false,
+    "text": "Apuesto a que pensaba «Si soy una serpiente, ¿por qué me toca el buey?». Quería encargarse del año de la serpiente.",
+    "cuts": []
+  },
+  "383": {
+    "id": "ch02_0588",
+    "append_r": false,
+    "text": "Eso no tendría gracia, mi otro {yo|Euríale}. Simplemente, un mero buey no tenía suficiente impacto.",
+    "cuts": [
+      [
+        385,
+        47
+      ]
+    ]
+  },
+  "386": {
+    "id": "ch02_0597",
+    "append_r": false,
+    "text": "Sí... Algo con más impacto... ¿Un robot? ¿Qué tal uno que pase de caballo a heroína? Al estilo de los Transformers.",
+    "cuts": []
+  },
+  "389": {
+    "id": "ch02_0604",
+    "append_r": false,
+    "text": "¡Bumblebee!\n(Algo así como «¡Bravo!»).",
+    "cuts": []
+  },
+  "391": {
+    "id": "ch02_0608",
+    "append_r": false,
+    "text": "¡Me encanta! ¡Eso haremos la próxima vez!",
+    "cuts": []
+  },
+  "393": {
+    "id": "ch02_0612",
+    "append_r": false,
+    "text": "¡Starscream! <3\n(O sea, «Qué niña difícil»).",
+    "cuts": []
+  },
+  "396": {
+    "id": "ch02_0617",
+    "append_r": false,
+    "text": "Ya me estoy emocionando yo también. Es nuestra hermanita, después de todo. Sus posibilidades son infinitas.",
+    "cuts": []
+  },
+  "400": {
+    "id": "ch02_0623",
+    "append_r": false,
+    "text": "......\n(Quiero volver a la trama normal...)",
+    "cuts": []
+  }
+}

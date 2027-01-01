@@ -1,8 +1,11 @@
 """Reletter the Japanese pre-fight move cards using the current command glossary."""
 
+from functools import lru_cache
 from math import ceil
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+import cv2
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from extra_text import MOVES, keyed
 from latin_text import narrow_latin
@@ -59,6 +62,11 @@ def move_name(source, translations):
     return " ".join(row["zh"].split())
 
 
+@lru_cache(maxsize=16)
+def _dilate_kernel(size):
+    return np.ones((size, size), dtype=np.uint8)
+
+
 def glyph_masks(label, font, width, height, edge, slant=0):
     label = narrow_latin(label)
     scale = 4
@@ -83,45 +91,57 @@ def glyph_masks(label, font, width, height, edge, slant=0):
     size = (source.width + 2 * padding * scale, source.height + 2 * padding * scale)
     fill = Image.new("L", size)
     fill.paste(source, (padding * scale, padding * scale))
-    stroke = fill.filter(ImageFilter.MaxFilter(2 * round(edge * scale) + 1)) if edge else fill
+    radius = round(edge * scale) if edge else 0
+    if radius > 0:
+        # Rectangular dilation matches Pillow's MaxFilter bit-for-bit on zero-padded masks.
+        stroke = Image.fromarray(cv2.dilate(np.asarray(fill), _dilate_kernel(2 * radius + 1)))
+    else:
+        stroke = fill
     target = ((size[0] + scale - 1) // scale, size[1] // scale)
     return tuple(layer.resize(target, Image.Resampling.BOX) for layer in (fill, stroke))
+
+
+_ALPHA_LUT = [255 if value > 32 else 0 for value in range(256)]
+_FACE_LUT = [255 if value >= 150 else 0 for value in range(256)]
+_QUANT17_LUT = [round(value / 17) * 17 for value in range(256)]
 
 
 def build_preview_cards(pack, translations, manifest):
     changes = {}
     font = ImageFont.truetype(str(CHINESE_FACE), 72)
     font.set_variation_by_axes([690])
-    for name, source_rows in manifest.items():
-        path = DIRECTORY + name
-        image = opening(pack.read(path))
-        if image.size != (512, 80):
-            raise ValueError(f"unexpected move card size for {name}")
-        alpha = image.getchannel("A").point(lambda value: 255 if value > 32 else 0)
-        name_column = 158
-        for row in range(4):
-            y = row * 20
-            has_name = alpha.crop((0, y, name_column, y + 20)).getbbox() is not None
-            if has_name != (row < len(source_rows)):
-                raise ValueError(f"move row layout differs in {name}, row {row + 1}")
-            if not has_name:
-                continue
-            label = move_name(source_rows[row], translations)
-            stock = image.crop((0, y, name_column, y + 20))
-            stock_face = stock.getchannel("R").point(lambda value: 255 if value >= 150 else 0)
-            core = ImageChops.multiply(stock_face, alpha.crop((0, y, name_column, y + 20)))
-            left, _, _, _ = core.getbbox()
-            edge = 1.75
-            padding = ceil(edge) + 1
-            x = max(0, left - padding)
-            target_h = 13
-            fill, stroke = glyph_masks(label, font, name_column - x, target_h, edge, slant=0.22)
-            fill = fill.point(lambda value: round(value / 17) * 17)
-            glyph = Image.merge("RGBA", (fill, fill, fill, stroke))
-            image.paste((0, 0, 0, 0), (0, y, name_column, y + 20))
-            row_image = Image.new("RGBA", (name_column, 20))
-            paste_y = max(0, min(20 - glyph.height, (20 - glyph.height) // 2))
-            row_image.paste(glyph, (x, paste_y))
-            image.paste(row_image, (0, y))
-        changes[path] = encoded(image, "PNG")
+    name_column = 158
+    edge = 1.75
+    padding = ceil(edge) + 1
+    target_h = 13
+    with pack.batch_reader() as get:
+        for name, source_rows in manifest.items():
+            path = DIRECTORY + name
+            image = opening(get(path))
+            if image.size != (512, 80):
+                raise ValueError(f"unexpected move card size for {name}")
+            alpha = image.crop((0, 0, name_column, 80)).getchannel("A").point(_ALPHA_LUT)
+            for row in range(4):
+                y = row * 20
+                row_box = (0, y, name_column, y + 20)
+                alpha_row = alpha.crop(row_box)
+                has_name = alpha_row.getbbox() is not None
+                if has_name != (row < len(source_rows)):
+                    raise ValueError(f"move row layout differs in {name}, row {row + 1}")
+                if not has_name:
+                    continue
+                label = move_name(source_rows[row], translations)
+                stock = image.crop(row_box)
+                stock_face = stock.getchannel("R").point(_FACE_LUT)
+                core = ImageChops.multiply(stock_face, alpha_row)
+                left, _, _, _ = core.getbbox()
+                x = max(0, left - padding)
+                fill, stroke = glyph_masks(label, font, name_column - x, target_h, edge, slant=0.22)
+                fill = fill.point(_QUANT17_LUT)
+                glyph = Image.merge("RGBA", (fill, fill, fill, stroke))
+                row_image = Image.new("RGBA", (name_column, 20))
+                paste_y = max(0, min(20 - glyph.height, (20 - glyph.height) // 2))
+                row_image.paste(glyph, (x, paste_y))
+                image.paste(row_image, (0, y))
+            changes[path] = encoded(image, "PNG")
     return changes

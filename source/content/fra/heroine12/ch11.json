@@ -1,0 +1,678 @@
+{
+  "10": {
+    "id": "ch11_0010",
+    "append_r": false,
+    "text": "Voici donc le Onzième Palais...",
+    "cuts": []
+  },
+  "12": {
+    "id": "ch11_0012",
+    "append_r": false,
+    "text": "À première vue, je ne sens aucun danger. Mais il ne reste plus que nous deux maintenant. Reste sur tes gardes, Satsuki.",
+    "cuts": []
+  },
+  "15": {
+    "id": "ch11_0019",
+    "append_r": false,
+    "text": "... Oui ! Pour Sion, qui a disparu (mais quand est-ce que c'est arrivé ?!), je n'ai plus le droit de me dégonfler !",
+    "cuts": []
+  },
+  "25": {
+    "id": "ch11_0033",
+    "append_r": false,
+    "text": "... (Bouche bée.)",
+    "cuts": []
+  },
+  "27": {
+    "id": "ch11_0035",
+    "append_r": false,
+    "text": "... (Bouche bée.)",
+    "cuts": []
+  },
+  "29": {
+    "id": "ch11_0037",
+    "append_r": false,
+    "text": "Une niche.",
+    "cuts": []
+  },
+  "31": {
+    "id": "ch11_0039",
+    "append_r": false,
+    "text": "Oui. Une niche.",
+    "cuts": []
+  },
+  "34": {
+    "id": "ch11_0042",
+    "append_r": false,
+    "text": "Donc la prochaine héroïne est un chien... ? Non, ou un cerf... euh, le zodiaque... « MOI, TOI, CROQUER TOUT CRU »... ?",
+    "cuts": []
+  },
+  "39": {
+    "id": "ch11_0051",
+    "append_r": false,
+    "text": "Aouuuu !",
+    "cuts": []
+  },
+  "43": {
+    "id": "ch11_0055",
+    "append_r": false,
+    "text": "Ouah ?!",
+    "cuts": []
+  },
+  "45": {
+    "id": "ch11_0057",
+    "append_r": false,
+    "text": "Qu'est-ce qui vient de sortir ?!",
+    "cuts": []
+  },
+  "47": {
+    "id": "ch11_0059",
+    "append_r": false,
+    "text": "Coucou ! Bienvenue au Onzième Palais, le Club des Oreilles de Chien ! Son Héroïne d'or, c'est moi, Jeanne... Ouaf !",
+    "cuts": [
+      [
+        49,
+        112
+      ]
+    ]
+  },
+  "50": {
+    "id": "ch11_0067",
+    "append_r": false,
+    "text": "C-c'est elle, l'Héroïne d'or qui garde le Onzième Palais ? Une toute nouvelle recrue... ?!",
+    "cuts": []
+  },
+  "53": {
+    "id": "ch11_0072",
+    "append_r": false,
+    "text": "Méfie-toi, Satsuki ! Cette héroïne ne m'inspire rien de bon !",
+    "cuts": []
+  },
+  "56": {
+    "id": "ch11_0077",
+    "append_r": false,
+    "text": "Hi hi ! Bravo d'être arrivées jusqu'ici toutes les deux ! Mais je suis vraiment désolée : je ne peux pas vous laisser passer !",
+    "cuts": []
+  },
+  "58": {
+    "id": "ch11_0083",
+    "append_r": false,
+    "text": "Oh, c'est vrai, je dois ajouter « ouaf » à la fin de mes phrases, hé hé~ ... Ouaf !",
+    "cuts": [
+      [
+        60,
+        78
+      ]
+    ]
+  },
+  "63": {
+    "id": "ch11_0092",
+    "append_r": false,
+    "text": "Satsuki et Ries : (agacées)",
+    "cuts": []
+  },
+  "66": {
+    "id": "ch11_0095",
+    "append_r": false,
+    "text": "En tant que cadette, je ferai de mon mieux ! Kaï !",
+    "cuts": []
+  },
+  "68": {
+    "id": "ch11_0099",
+    "append_r": false,
+    "text": "C-c'est flagrant ! Ça crève les yeux ! Elle joue les mignonnes avec autant de calcul qu'une certaine Caster renarde !",
+    "cuts": []
+  },
+  "71": {
+    "id": "ch11_0106",
+    "append_r": false,
+    "text": "Non, côté calcul, elle dépasse même {Caster renarde|Casko} ! C'est un tout nouveau genre d'héroïne... !",
+    "cuts": []
+  },
+  "73": {
+    "id": "ch11_0112",
+    "append_r": false,
+    "text": "Oui ! Comme je débute, je me suis dit qu'il fallait me trouver une niche ! Toujours plus calculatrice, toujours plus vorace !",
+    "cuts": [
+      [
+        75,
+        76
+      ]
+    ]
+  },
+  "76": {
+    "id": "ch11_0119",
+    "append_r": false,
+    "text": "En toute franchise, il n'y a qu'un tome de paru ! Côté sérieux, ça va, mais mon personnage comique reste à définir !",
+    "cuts": []
+  },
+  "78": {
+    "id": "ch11_0125",
+    "append_r": false,
+    "text": "Et là, Jeanne a eu une révélation ! Ça veut dire que pour le moment, je peux tout me permettre !",
+    "cuts": [
+      [
+        80,
+        57
+      ]
+    ]
+  },
+  "81": {
+    "id": "ch11_0132",
+    "append_r": false,
+    "text": "Mon modèle, c'est Cure Peace, tout en jaune vif ! Les autres Héroïnes d'or, quoi qu'on en dise, ont toutes un style d'idole assez classique, je trouve.",
+    "cuts": [
+      [
+        83,
+        99
+      ]
+    ]
+  },
+  "85": {
+    "id": "ch11_0140",
+    "append_r": false,
+    "text": "C'est bien pour ça que je fais tout l'inverse ! Je vise le public des « grands enfants » devant leur télé !",
+    "cuts": []
+  },
+  "88": {
+    "id": "ch11_0145",
+    "append_r": false,
+    "text": "Hi hi... Calculatrice, moi ? Vous me trouvez calculatrice ? C'est le plus beau des compliments, ouaf !",
+    "cuts": [
+      [
+        90,
+        96
+      ]
+    ]
+  },
+  "91": {
+    "id": "ch11_0153",
+    "append_r": false,
+    "text": "Tout chez elle n'est que calcul ! Sion ! C'est ça, tu t'entendrais super bien avec Sion !",
+    "cuts": []
+  },
+  "94": {
+    "id": "ch11_0160",
+    "append_r": false,
+    "text": "... Écoutez, moi aussi je suis prête à tout, vous savez.",
+    "cuts": []
+  },
+  "96": {
+    "id": "ch11_0164",
+    "append_r": false,
+    "text": "Tant que je suis sous les projecteurs, je dois vite donner du relief à mon personnage pour assurer ma place d'héroïne !",
+    "cuts": []
+  },
+  "98": {
+    "id": "ch11_0170",
+    "append_r": false,
+    "text": "Sinon, une certaine tignasse rose va foncer à toute allure pour me piquer ma place d'héroïne, ouaf !",
+    "cuts": [
+      [
+        100,
+        97
+      ]
+    ]
+  },
+  "102": {
+    "id": "ch11_0179",
+    "append_r": false,
+    "text": "Cette tignasse rose, c'est du sérieux ! Je ne m'attendais pas à une telle offensive pour me ravir le rôle d'héroïne !",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch11_0185",
+    "append_r": false,
+    "text": "Si c'était un autre personnage féminin, passe encore. Comme Sémiramis. Ou Jack.",
+    "cuts": []
+  },
+  "106": {
+    "id": "ch11_0189",
+    "append_r": false,
+    "text": "Mais... mais je ne peux pas perdre face à cette tignasse rose ! En tant que jeune fille, j'ai mes raisons de ne surtout pas perdre, ou...",
+    "cuts": []
+  },
+  "108": {
+    "id": "ch11_0195",
+    "append_r": false,
+    "text": " Ouaaaf... ! (Sanglots.)",
+    "cuts": []
+  },
+  "111": {
+    "id": "ch11_0198",
+    "append_r": false,
+    "text": "L-les larmes d'une jeune fille... ! (Les nouvelles aussi ont la vie dure...)",
+    "cuts": []
+  },
+  "114": {
+    "id": "ch11_0203",
+    "append_r": false,
+    "text": "{L'Épée de la|Ex}...",
+    "cuts": []
+  },
+  "116": {
+    "id": "ch11_0211",
+    "append_r": false,
+    "text": "Satsuki et Ries : « Hein ? »",
+    "cuts": []
+  },
+  "118": {
+    "id": "ch11_0213",
+    "append_r": false,
+    "text": "{Victoire Promise|calibur} !!",
+    "cuts": []
+  },
+  "124": {
+    "id": "ch11_0226",
+    "append_r": false,
+    "text": "Aïe-ouaf ?! Protège-moi, « ########## » ! (*Nom du Noble Phantasme censuré pour éviter les spoilers, ouaf.)",
+    "cuts": []
+  },
+  "126": {
+    "id": "ch11_0232",
+    "append_r": false,
+    "text": "Tss ! Cette bannière doit être un illustre Noble Phantasme ! Mais la prochaine fois, je ne vous raterai pas !",
+    "cuts": []
+  },
+  "128": {
+    "id": "ch11_0236",
+    "append_r": false,
+    "text": "I-impossible... Seriez-vous... ?!",
+    "cuts": []
+  },
+  "130": {
+    "id": "ch11_0238",
+    "append_r": false,
+    "text": "Tu es en vie, Héroïne X !",
+    "cuts": []
+  },
+  "133": {
+    "id": "ch11_0241",
+    "append_r": false,
+    "text": "Incroyable ! Ressusciter avant même qu'on ait confirmé votre mort !",
+    "cuts": []
+  },
+  "136": {
+    "id": "ch11_0246",
+    "append_r": false,
+    "text": "Oui, enfin, normalement, quand on déclare quelqu'un mort, il ne ressuscite pas.",
+    "cuts": []
+  },
+  "138": {
+    "id": "ch11_0250",
+    "append_r": false,
+    "text": "Ouf ! Quelle frayeur.",
+    "cuts": []
+  },
+  "140": {
+    "id": "ch11_0252",
+    "append_r": false,
+    "text": "Saber bleue, attaquer sans prévenir, c'est cruel ! Respectez au moins le savoir-vivre de la Guerre du Saint Graal ! Ah, ouaf !",
+    "cuts": [
+      [
+        143,
+        121
+      ]
+    ]
+  },
+  "144": {
+    "id": "ch11_0260",
+    "append_r": false,
+    "text": "Pff. Hélas, je ne suis pas Saber bleue. Je suis simplement celle qui déplore la prolifération effrénée des héroïnes de type Saber. Et Jeanne, vous en êtes une.",
+    "cuts": []
+  },
+  "146": {
+    "id": "ch11_0266",
+    "append_r": false,
+    "text": "(De type Saber... ? Elle ne lui ressemble pourtant pas tant que ça, si ?)",
+    "cuts": []
+  },
+  "149": {
+    "id": "ch11_0271",
+    "append_r": false,
+    "text": "(... Pas vraiment. Surtout côté poitrine.)",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch11_0273",
+    "append_r": false,
+    "text": "Multiplier les héroïnes de type Saber, c'est comme verser de l'eau dans une soupe miso parfaitement assaisonnée. Quelle folie !",
+    "cuts": []
+  },
+  "154": {
+    "id": "ch11_0280",
+    "append_r": false,
+    "text": "Par conséquent, toutes les héroïnes de type Saber doivent périr ! Sans aucune pitié !",
+    "cuts": []
+  },
+  "157": {
+    "id": "ch11_0285",
+    "append_r": false,
+    "text": "Surtout vous, Ruler ! Je ne vous le pardonnerai jamais ! Je sais que ce n'est pas de votre faute, mais je ne vous le pardonnerai pas quand même !",
+    "cuts": []
+  },
+  "160": {
+    "id": "ch11_0292",
+    "append_r": false,
+    "text": "Hein ? Qu'y a-t-il... Kaï ?",
+    "cuts": []
+  },
+  "162": {
+    "id": "ch11_0294",
+    "append_r": false,
+    "text": "Elle essaie encore de nous attendrir... !",
+    "cuts": []
+  },
+  "164": {
+    "id": "ch11_0296",
+    "append_r": false,
+    "text": "Elle ne pousse ses petits cris que quand elle y pense... On voit bien que son personnage n'est pas encore au point.",
+    "cuts": []
+  },
+  "166": {
+    "id": "ch11_0300",
+    "append_r": false,
+    "text": "Oui, tout me revient... Cet entretien à la fin de Fate/complete material IV ! Comment pourrais-je l'oublier ?!",
+    "cuts": []
+  },
+  "183": {
+    "id": "ch11_0319",
+    "append_r": false,
+    "text": "Eh bien, excusez-moi de manquer de sensualité ?! Il y a des combats qu'une femme ne peut pas se permettre de perdre... Et celui-ci en est un !",
+    "cuts": []
+  },
+  "190": {
+    "id": "ch11_0330",
+    "append_r": false,
+    "text": "Ries et Satsuki : « Oh... »",
+    "cuts": []
+  },
+  "192": {
+    "id": "ch11_0332",
+    "append_r": false,
+    "text": "Laisser les Saber se multiplier encore est aussi vain que de rebondir sur une tortue en boucle pour gagner des 1-UP... Je dois briser ce cycle maléfique ici et maintenant !",
+    "cuts": [
+      [
+        194,
+        119
+      ]
+    ]
+  },
+  "195": {
+    "id": "ch11_0339",
+    "append_r": false,
+    "text": "C'est faux ! Ouaf !",
+    "cuts": [
+      [
+        197,
+        13
+      ]
+    ]
+  },
+  "198": {
+    "id": "ch11_0343",
+    "append_r": false,
+    "text": "Saber, voulez-vous bien m'écouter ?",
+    "cuts": []
+  },
+  "200": {
+    "id": "ch11_0345",
+    "append_r": false,
+    "text": "Tout comme chaque âme élevée au rang d'Esprit Héroïque est précieuse, chaque héroïne a sa valeur, ouaf.",
+    "cuts": [
+      [
+        202,
+        106
+      ]
+    ]
+  },
+  "204": {
+    "id": "ch11_0354",
+    "append_r": false,
+    "text": "Sornettes... !",
+    "cuts": []
+  },
+  "207": {
+    "id": "ch11_0357",
+    "append_r": false,
+    "text": "Mais enfin, c'est vrai, non ? Pour ainsi dire, Saber bleue est l'archétype de toutes les Saber.",
+    "cuts": []
+  },
+  "209": {
+    "id": "ch11_0363",
+    "append_r": false,
+    "text": "Vous êtes vraiment admirable, Saber.",
+    "cuts": []
+  },
+  "211": {
+    "id": "ch11_0365",
+    "append_r": false,
+    "text": "Voilà neuf ans que vous tenez le front ! En noir, en blanc, en poule mouillée, en lion et même en uniforme marin !",
+    "cuts": []
+  },
+  "213": {
+    "id": "ch11_0371",
+    "append_r": false,
+    "text": "Prenez Saber rouge : sans Saber bleue, il n'y aurait jamais eu de Saber rouge !",
+    "cuts": []
+  },
+  "215": {
+    "id": "ch11_0377",
+    "append_r": false,
+    "text": "Ne vous inquiétez pas ! Peu importe les nouvelles Saber qui apparaîtront, personne n'oubliera jamais Saber bleue !",
+    "cuts": []
+  },
+  "217": {
+    "id": "ch11_0381",
+    "append_r": false,
+    "text": "Ah, j'ai oublié de finir ma phrase par... Ouaf !",
+    "cuts": [
+      [
+        219,
+        43
+      ]
+    ]
+  },
+  "221": {
+    "id": "ch11_0387",
+    "append_r": false,
+    "text": "Hum... C'est... ma foi...",
+    "cuts": []
+  },
+  "223": {
+    "id": "ch11_0389",
+    "append_r": false,
+    "text": "... C'est vrai. Blanche, Noire, ou même Lion... chacune représente une facette différente de moi. Il n'y a nulle raison de les rejeter.",
+    "cuts": []
+  },
+  "227": {
+    "id": "ch11_0397",
+    "append_r": false,
+    "text": "Merci, Ruler. Vous m'avez ouvert les yeux.",
+    "cuts": []
+  },
+  "230": {
+    "id": "ch11_0402",
+    "append_r": false,
+    "text": "Mais non, je vous en prie ! « Chaque Servant est précieux », c'est ma devise, après tout.",
+    "cuts": []
+  },
+  "232": {
+    "id": "ch11_0408",
+    "append_r": false,
+    "text": "Au fait, si cela ne vous dérange pas, j'aimerais vous poser une question.",
+    "cuts": []
+  },
+  "234": {
+    "id": "ch11_0412",
+    "append_r": false,
+    "text": "Y a-t-il d'autres héroïnes de type Saber dans Apocrypha à part vous ?",
+    "cuts": []
+  },
+  "237": {
+    "id": "ch11_0419",
+    "append_r": false,
+    "text": "Oui, il y en a une !",
+    "cuts": []
+  },
+  "243": {
+    "id": "ch11_0425",
+    "append_r": false,
+    "text": "Votre fils Mordred y défend vaillamment les couleurs de la classe Saber, ouaf !",
+    "cuts": []
+  },
+  "245": {
+    "id": "ch11_0429",
+    "append_r": false,
+    "text": "...",
+    "cuts": []
+  },
+  "248": {
+    "id": "ch11_0432",
+    "append_r": false,
+    "text": "... Mor... dred ?",
+    "cuts": []
+  },
+  "250": {
+    "id": "ch11_0434",
+    "append_r": false,
+    "text": "Quelque chose ne va pas ?",
+    "cuts": []
+  },
+  "254": {
+    "id": "ch11_0438",
+    "append_r": false,
+    "text": "... Hi hi, hi hi hi. Mordred ? Qui brise les vitres du château de Camelot la nuit et s'enfuit au galop sur un pur-sang volé...",
+    "cuts": []
+  },
+  "257": {
+    "id": "ch11_0445",
+    "append_r": false,
+    "text": "Qui ose même grignoter les sucreries que j'avais discrètement empruntées à Merlin... pour toujours...",
+    "cuts": []
+  },
+  "260": {
+    "id": "ch11_0450",
+    "append_r": false,
+    "text": "Mordred, qui a fini par se révolter en criant « Je quitte cette tyrannie, diplôme en poche » ? Dans une histoire dérivée ? Hi hi, hi hi hi hi !",
+    "cuts": []
+  },
+  "265": {
+    "id": "ch11_0459",
+    "append_r": false,
+    "text": "Tiens ? Aurais-je marché sur une mine ?",
+    "cuts": []
+  },
+  "267": {
+    "id": "ch11_0461",
+    "append_r": false,
+    "text": "C'est... l'enfant de Saber, non ? Il me semble que dans l'histoire, on a cloné Saber à partir de cellules prélevées à son insu...",
+    "cuts": []
+  },
+  "269": {
+    "id": "ch11_0467",
+    "append_r": false,
+    "text": "Son enfant, oui... sauf que cet enfant s'est rebellé contre elle et a fini par lui fendre le crâne sur la colline de Camlann.",
+    "cuts": []
+  },
+  "271": {
+    "id": "ch11_0473",
+    "append_r": false,
+    "text": "Une mine ? Plutôt de la nitroglycérine.",
+    "cuts": []
+  },
+  "274": {
+    "id": "ch11_0476",
+    "append_r": false,
+    "text": "On touche et boum ?",
+    "cuts": []
+  },
+  "276": {
+    "id": "ch11_0478",
+    "append_r": false,
+    "text": "Boum, sans aucun doute.",
+    "cuts": []
+  },
+  "279": {
+    "id": "ch11_0481",
+    "append_r": false,
+    "text": "Ah ha, ah ha ha... (Sueurs froides.) Il est temps pour moi de fuir — je veux dire, de rentrer en Roumanie !",
+    "cuts": []
+  },
+  "281": {
+    "id": "ch11_0487",
+    "append_r": false,
+    "text": "Ah, au fait, Satsuki ! Vous aurez fort à faire contre la dernière Héroïne d'or.",
+    "cuts": []
+  },
+  "284": {
+    "id": "ch11_0494",
+    "append_r": false,
+    "text": "Faites très, très attention ! Sur ce, au revoir !",
+    "cuts": []
+  },
+  "293": {
+    "id": "ch11_0505",
+    "append_r": false,
+    "text": "Elle a filé ?! Et elle compte rentrer direct en Roumanie en gardant ses oreilles de chien et cette robe ?!",
+    "cuts": []
+  },
+  "295": {
+    "id": "ch11_0511",
+    "append_r": false,
+    "text": "Attends, regarde mieux ! Elle a même changé discrètement sa tenue sur le site officiel !",
+    "cuts": []
+  },
+  "298": {
+    "id": "ch11_0516",
+    "append_r": false,
+    "text": "Jusqu'au bout, elle aura tout fait pour se rendre mignonne, celle-là...",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch11_0520",
+    "append_r": false,
+    "text": "Satsuki, Riesbyfe. À mon grand regret, je ne peux vous accompagner plus loin. Il est un endroit où je dois absolument me rendre.",
+    "cuts": []
+  },
+  "302": {
+    "id": "ch11_0526",
+    "append_r": false,
+    "text": "Hein ? Où ça... ?",
+    "cuts": []
+  },
+  "304": {
+    "id": "ch11_0528",
+    "append_r": false,
+    "text": "Je vais faire un petit saut en Roumanie. Oui, je viens de me souvenir d'une affaire très importante !",
+    "cuts": [
+      [
+        306,
+        41
+      ]
+    ]
+  },
+  "308": {
+    "id": "ch11_0534",
+    "append_r": false,
+    "text": "Attends-moi, Mordred. Cette fois, je vais te donner une leçon dont tu ne te relèveras pas... !",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch11_0538",
+    "append_r": false,
+    "text": "Hum, typique d'une héroïne TYPE-MOON. Quand le temps d'antenne est en jeu, même les liens du sang ne comptent plus.",
+    "cuts": []
+  },
+  "312": {
+    "id": "ch11_0544",
+    "append_r": false,
+    "text": "Mais avec ça, nous voici enfin au tout dernier palais ! Allons-y à fond !",
+    "cuts": [
+      [
+        314,
+        57
+      ]
+    ]
+  }
+}

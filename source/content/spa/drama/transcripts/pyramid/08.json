@@ -1,0 +1,294 @@
+{
+  "id": "pyramid/08",
+  "locale": "spa",
+  "cues": [
+    {
+      "start_ms": 1730,
+      "end_ms": 8295,
+      "speaker": "ries",
+      "spa": "¡No es tan mala! ¡Es mi alma gemela! ¡Basta ver lo bien hecha que está esa sala de conciertos!"
+    },
+    {
+      "start_ms": 8490,
+      "end_ms": 11675,
+      "speaker": "ries",
+      "spa": "¡Obra de un gran músico! Y todas seríamos felices..."
+    },
+    {
+      "start_ms": 8675,
+      "end_ms": 10655,
+      "speaker": "sion",
+      "spa": "Ries, modo seguro por un rato."
+    },
+    {
+      "start_ms": 11750,
+      "end_ms": 12800,
+      "speaker": "ries",
+      "spa": "¿E-eh?"
+    },
+    {
+      "start_ms": 12880,
+      "end_ms": 15165,
+      "speaker": "satsuki",
+      "spa": "Ay... Si lee eso en voz alta,"
+    },
+    {
+      "start_ms": 15245,
+      "end_ms": 17800,
+      "speaker": "satsuki",
+      "spa": "¡me voy a morir de vergüenza!"
+    },
+    {
+      "start_ms": 18650,
+      "end_ms": 26905,
+      "speaker": "sion",
+      "spa": "Osiris Mk. II apenas puede luchar. En esta cámara parece dictar a su antojo las reglas de combate..."
+    },
+    {
+      "start_ms": 27295,
+      "end_ms": 28760,
+      "speaker": "akiha",
+      "spa": "Oye, Sion..."
+    },
+    {
+      "start_ms": 28840,
+      "end_ms": 30925,
+      "speaker": "sion",
+      "spa": "¿Sí? ¿Qué ocurre, Akiha?"
+    },
+    {
+      "start_ms": 31005,
+      "end_ms": 38390,
+      "speaker": "akiha",
+      "spa": "Si quisieras mejorar el rendimiento de Osiris Mk. II, ¿dónde pondrías la pieza?"
+    },
+    {
+      "start_ms": 38475,
+      "end_ms": 41350,
+      "speaker": "sion",
+      "spa": "¿Una pieza para mejorar su rendimiento...?"
+    },
+    {
+      "start_ms": 41430,
+      "end_ms": 42655,
+      "speaker": "akiha",
+      "spa": "Sí..."
+    },
+    {
+      "start_ms": 42735,
+      "end_ms": 44430,
+      "speaker": "akiha",
+      "spa": "Digamos... unas 300 veces..."
+    },
+    {
+      "start_ms": 44510,
+      "end_ms": 48025,
+      "speaker": "sion",
+      "spa": "No está claro qué función se multiplicaría por 300,"
+    },
+    {
+      "start_ms": 48105,
+      "end_ms": 51165,
+      "speaker": "sion",
+      "spa": "y además no tiene puerto para instalarla; es imposible."
+    },
+    {
+      "start_ms": 51245,
+      "end_ms": 52610,
+      "speaker": "akiha",
+      "spa": "¿Qué? Pero..."
+    },
+    {
+      "start_ms": 52690,
+      "end_ms": 56100,
+      "speaker": "sion",
+      "spa": "Seguramente, para cumplir con un plazo imposible,"
+    },
+    {
+      "start_ms": 56180,
+      "end_ms": 58350,
+      "speaker": "sion",
+      "spa": "se modificó a sí misma."
+    },
+    {
+      "start_ms": 58515,
+      "end_ms": 59945,
+      "speaker": "sion",
+      "spa": "Lo siento mucho."
+    },
+    {
+      "start_ms": 60025,
+      "end_ms": 61905,
+      "speaker": "sion",
+      "spa": "No preví los riesgos"
+    },
+    {
+      "start_ms": 61980,
+      "end_ms": 63925,
+      "speaker": "sion",
+      "spa": "y les causé tantos problemas..."
+    },
+    {
+      "start_ms": 63300,
+      "end_ms": 65450,
+      "speaker": "akiha",
+      "spa": "Ah, no es exactamente eso..."
+    },
+    {
+      "start_ms": 65480,
+      "end_ms": 67125,
+      "speaker": "ries",
+      "spa": "No lo entiendo del todo."
+    },
+    {
+      "start_ms": 67205,
+      "end_ms": 69430,
+      "speaker": "ries",
+      "spa": "¿Bastará con cortar el cable eléctrico?"
+    },
+    {
+      "start_ms": 69510,
+      "end_ms": 72760,
+      "speaker": "sion",
+      "spa": "No, no es tan sencillo."
+    },
+    {
+      "start_ms": 72855,
+      "end_ms": 75240,
+      "speaker": "sion",
+      "spa": "Yo instalaría una fuente de reserva"
+    },
+    {
+      "start_ms": 75320,
+      "end_ms": 77485,
+      "speaker": "sion",
+      "spa": "y duplicaría ambas fuentes de energía."
+    },
+    {
+      "start_ms": 77640,
+      "end_ms": 78695,
+      "speaker": "sion",
+      "spa": "Osiris Mk. II"
+    },
+    {
+      "start_ms": 78775,
+      "end_ms": 80500,
+      "speaker": "sion",
+      "spa": "sin duda habrá tomado"
+    },
+    {
+      "start_ms": 80685,
+      "end_ms": 82105,
+      "speaker": "sion",
+      "spa": "precauciones similares."
+    },
+    {
+      "start_ms": 82185,
+      "end_ms": 83915,
+      "speaker": "ries",
+      "spa": "¿No lo complicas demasiado?"
+    },
+    {
+      "start_ms": 83995,
+      "end_ms": 86055,
+      "speaker": "satsuki",
+      "spa": "Bueno, Sion fabricó el robot,"
+    },
+    {
+      "start_ms": 86350,
+      "end_ms": 88785,
+      "speaker": "satsuki",
+      "spa": "así que tal vez tenga razón."
+    },
+    {
+      "start_ms": 88865,
+      "end_ms": 90925,
+      "speaker": "sion",
+      "spa": "Si cortamos todos los cables eléctricos"
+    },
+    {
+      "start_ms": 91005,
+      "end_ms": 92610,
+      "speaker": "sion",
+      "spa": "y le quitamos la batería,"
+    },
+    {
+      "start_ms": 92690,
+      "end_ms": 95385,
+      "speaker": "sion",
+      "spa": "podremos apagarla temporalmente."
+    },
+    {
+      "start_ms": 95465,
+      "end_ms": 96595,
+      "speaker": "ries",
+      "spa": "¿Dónde la lleva?"
+    },
+    {
+      "start_ms": 96675,
+      "end_ms": 97600,
+      "speaker": "sion",
+      "spa": "En la cabeza."
+    },
+    {
+      "start_ms": 97680,
+      "end_ms": 100685,
+      "speaker": "satsuki",
+      "spa": "¡Ah, entonces ese sombrero enorme es una batería!"
+    },
+    {
+      "start_ms": 100765,
+      "end_ms": 101595,
+      "speaker": "sion",
+      "spa": "Exacto."
+    },
+    {
+      "start_ms": 101675,
+      "end_ms": 102345,
+      "speaker": "sion",
+      "spa": "Akiha."
+    },
+    {
+      "start_ms": 102425,
+      "end_ms": 104400,
+      "speaker": "akiha",
+      "spa": "¿S-sí, qué pasa, Sion?"
+    },
+    {
+      "start_ms": 104480,
+      "end_ms": 106800,
+      "speaker": "sion",
+      "spa": "Lo que dijiste antes me recordó algo."
+    },
+    {
+      "start_ms": 107085,
+      "end_ms": 109995,
+      "speaker": "sion",
+      "spa": "Si se controla la línea que indica la carga de la batería,"
+    },
+    {
+      "start_ms": 110075,
+      "end_ms": 112270,
+      "speaker": "sion",
+      "spa": "en teoría cabe añadir más funciones."
+    },
+    {
+      "start_ms": 112450,
+      "end_ms": 116615,
+      "speaker": "sion",
+      "spa": "Pero la única persona capaz de tomar el control de Osiris Mk. II"
+    },
+    {
+      "start_ms": 116695,
+      "end_ms": 119190,
+      "speaker": "sion",
+      "spa": "debería ser yo."
+    },
+    {
+      "start_ms": 119885,
+      "end_ms": 122050,
+      "speaker": "akiha",
+      "spa": "La batería... ya veo..."
+    }
+  ]
+}

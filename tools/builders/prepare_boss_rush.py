@@ -14,17 +14,19 @@ from PIL import Image, ImageDraw, ImageFont
 MOD = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(MOD / "source/patch"))
 import story
-from asset_io import sha256_bytes as digest, sha256_file
+from asset_io import relative_files, require, sha256_bytes as digest, sha256_file
 from base_zh_updates import _latin, build_zh_story_overrides
-from build_react_ending_subtitles import encoding_session, installed_encoding
-from trilang_legacy_arcades import (CONTENT, LANGS, NEW_LANGS, SUFFIX, BitmapText, WinFont, format_wins,
-                                    localized_art, md_advances, read_hashed_json, wrap_md)
-from filepac import FilePac
+from catalog import atomic_write
+from encoding_session import encoding_session, installed_encoding, session_packs
 from story_audio import loudness, read
 from textures import CHINESE_FACE, encoded, opening
+from trilang_legacy_arcades import (CONTENT, LANGS, NEW_LANGS, SUFFIX, BitmapText, WinFont, format_wins,
+                                    localized_art, md_advances, read_hashed_json, repair, win_bank, wrap_md)
 from ui_textures import reletter, write_sprite
 
-MISSING_VOICES = {"boss_e2aa50", "boss_e2aa51", "boss_s2aa081_082", "boss_s2aa150"}
+
+# --- Constants & PS2 Sprite Decoders ---
+
 BOSS_ART = {3: 53, 8: 58, 9: 59, 22: 72, 23: 73, 35: 85}
 CHARACTER_ART = re.compile(
     r"^grp/(?:gauge_aa/face/face|c_sel_aa/(?:palette/color_c|chara/csel_c)|cut/cut_|"
@@ -38,14 +40,13 @@ CHARACTER_ART = re.compile(
 
 def write(root, relative, data):
     target = root / relative
-    target.parent.mkdir(parents=True, exist_ok=True)
     if not target.exists() or target.read_bytes() != data:
-        pending = target.with_suffix(target.suffix + ".tmp")
-        pending.write_bytes(data)
-        pending.replace(target)
+        atomic_write(target, data)
 
 
 def decode_ps2_agi(raw, dimensions):
+    if len(raw) < 0x30:
+        raise ValueError("Unexpected PS2 texture layout")
     width, height, palette_start = struct.unpack_from("<HHI", raw, 0x18)
     if (raw[0x10] != 4 or (width, height) != dimensions or
         palette_start != 0x30 + width * height or len(raw) != palette_start + 1024):
@@ -61,11 +62,16 @@ def decode_ps2_agi(raw, dimensions):
 
 def ps2_sprites(path):
     archive = path.read_bytes()
+    require(len(archive) >= 40, f"Truncated PS2 archive: {path}")
     count, payload = struct.unpack_from("<II", archive, 32)
+    require(count > 0 and 40 + count * 40 <= payload <= len(archive), f"Invalid PS2 archive header: {path}")
     assets = {}
     for index in range(count):
         name, size, offset = struct.unpack_from("<32sII", archive, 40 + index * 40)
-        assets[name.rstrip(b"\0")] = archive[payload + offset:payload + offset + size]
+        key = name.split(b"\0", 1)[0]
+        require(key and key not in assets and size > 0 and payload + offset + size <= len(archive),
+                f"Invalid PS2 archive entry {index}: {path}")
+        assets[key] = archive[payload + offset:payload + offset + size]
     return assets
 
 
@@ -103,6 +109,8 @@ def akiha_art(donor):
         yield target, encoded(decode_ps2_agi(assets[name], size), "PNG")
 
 
+# --- Script Adaptation & Win-Bank Builders ---
+
 def apply_ps2_subtitles(name, original, translations, encoding):
     spans = []
     for page in story.scan(name, original):
@@ -139,52 +147,12 @@ SUBTITLES = MOD / "source/data/boss_rush_subtitles.json"
 MAP_DIR = "grp/nextstage_aa/c_name/"
 STORY_PLATE = "story/st_name/st_name00_16.dds"
 JAPANESE = re.compile(r"[\u3041-\u309f\u30a1-\u30fa\u30fc-\u30ff\u3400-\u9fff\uf900-\ufaff\uff66-\uff9f]")
-
-
-def require(ok, detail):
-    if not ok:
-        raise ValueError(detail)
+_CTRL_SPEECH_RE = re.compile(r"[\\\x00-\x09\x0b-\x1f\x7f]")
+_RUBY_LINE_RE = re.compile(r"(?:[^<>\s](?:<[^<>\r\n]+>)?|\s)+")
 
 
 def as_json(data):
     return (json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
-
-
-def repair_ciel(raw, jp, fixes):
-    name = "f_ciel_win.txt"
-    skeleton = list(story.scan(name, jp))
-    records = list(re.finditer(rb"(?m)^ *\d+[ \t]+\d+[ \t]+[^\r\n]+", raw))
-    require(len(skeleton) == len(records) == 18, name)
-    spans, diff = [], []
-    for row, page in zip(records, skeleton):
-        fields = list(map(int, page.voice.split()))
-        prefix, body = re.fullmatch(rb"( *\d+ +\d+ +)(.+)", row[0]).groups()
-        require(list(map(int, prefix.split())) == fields[:2], page.key)
-        if page.ordinal == 18:
-            require(fields == [17, 0, 1] and body.startswith("Ｉ".encode("cp932")), page.key)
-        else:
-            require(fields[2] in (0, 1) and body[:2] == "０１"[fields[2]].encode("cp932"), page.key)
-            body = body[2:]
-        after = prefix + str(fields[2]).encode() + b"\t" + body
-        spans.append((row.start(), row.end(), after))
-        diff.append(dict(key=page.key, fields=fields, before=row[0].decode("cp932"),
-                         after=after.decode("cp932")))
-    require(diff == fixes["eng/f_ciel_win.txt"]["diff"], "f_ciel repair drift")
-    return story.replace_spans(raw, spans)
-
-
-def repair_riesex(eng, jp, fixes):
-    name, base = "riesex_win.txt", "ries_win.txt"
-    rule = fixes["eng/riesex_win.txt:WIN:36"]
-    rows = [list(story.scan(n, bank[n]))[35] for bank in (jp, eng) for n in (name, base)]
-    for page in rows:
-        require(page.ordinal == 36 and page.voice.split() == ["10", "0", "0", "Ries_W0AA21.adx"],
-                page.key)
-    for page in rows[:3]:
-        require(digest(page.source.rstrip().encode()) == rule["jp_rstrip_utf8_sha256"], page.key)
-    old, new = rows[2:]
-    require((old.source, new.source) == (rule["before"], rule["after"]), old.key)
-    return eng[name][:old.begin] + eng[base][new.begin:new.end] + eng[name][old.end:]
 
 
 def controls(name, raw, pages=None):
@@ -212,9 +180,7 @@ def build_wins(files, origins, packs, donor, rules, font, game, codecs, inputs):
     banks = {}
     for lang, (pack, source) in packs.items():
         prefix = f"story/battle/{source}/"
-        banks[lang] = {p[len(prefix):]: zh_overrides[p] if lang == "zh" and p in zh_overrides else pack.read(p)
-                       for p in pack.entries
-                       if p.startswith(prefix) and p.endswith("_win.txt")}
+        banks[lang] = win_bank(pack, prefix, zh_overrides if lang == "zh" else None)
     jp = banks["jpn"]
     require(len(jp) == 38 and all(b.keys() == jp.keys() for b in banks.values()), "win inventory")
     check_legacy_wins(banks, donor)
@@ -224,16 +190,13 @@ def build_wins(files, origins, packs, donor, rules, font, game, codecs, inputs):
         values = read_hashed_json(CONTENT / lang / "base" / f"story_{SUFFIX[lang]}.json", inputs)
         banks[lang] = {name: codec.script(name, raw, values) if jp_controls[name] else raw
                        for name, raw in jp.items()}
+    repair(jp, banks["eng"], rules)
     for lang, bank in banks.items():
         folder = f"{lang}/boss_rush/scripts/"
         for name, original in bank.items():
             raw = original
             if name == "g_chaos_win.txt":
                 raw = b"END\r\n"
-            elif lang == "eng" and name == "f_ciel_win.txt":
-                raw = repair_ciel(original, jp[name], rules)
-            elif lang == "eng" and name == "riesex_win.txt":
-                raw = repair_riesex(bank, jp, rules)
             if lang in ("jpn", "zh"):
                 raw = format_wins(name, raw, lang)
             pages = list(codecs[lang].scan(name, raw) if lang in codecs else story.scan(name, raw))
@@ -268,12 +231,11 @@ def restore_speech(name, raw, lang, subtitles, advances):
             text = story.to_fullwidth_dialogue(wrap_md(text, advances))
         lines = text.split("\n")
         require(1 <= len(lines) <= 3 and all(line.strip() for line in lines)
-                and not re.search(r"[\\\x00-\x09\x0b-\x1f\x7f]", text), page.key)
+                and not _CTRL_SPEECH_RE.search(text), page.key)
         if "<" in text or ">" in text or "<" in page.source or ">" in page.source:
             # Postfix ruby must stay with its base. Only reflow the donor's exact Japanese.
             require(lang == "jpn" and text.replace("\n", "") == page.source.replace("\n", "")
-                    and all(re.fullmatch(r"(?:[^<>\s](?:<[^<>\r\n]+>)?|\s)+", line)
-                            for line in lines), page.key)
+                    and all(_RUBY_LINE_RE.fullmatch(line) for line in lines), page.key)
         encoded = "\r\n".join(lines).encode("cp932")
         if lang == "eng":
             # Match stock Steam's native 0xFA56 proportional apostrophe (0x572EA0[7]), never 0xEEFB.
@@ -311,10 +273,13 @@ def build_stories(files, origins, stock, game, donor, spec, font, codecs, inputs
             continue
         zh = apply_ps2_subtitles(name, jp, translations, encoding)
         adapted_jp = adapt_boss_script(name, jp)
+        adapted_eng = adapt_boss_script(name, eng)
+        adapted_zh = adapt_boss_script(name, zh)
+        jp_sha, eng_sha = digest(jp), digest(eng)
         skeleton = controls(name, adapted_jp)
-        originals = dict(jpn=jp, eng=eng, zh=zh, kor=jp, rus=eng)
-        for lang, source in originals.items():
-            raw = adapted_jp if lang in ("jpn", "kor") else adapt_boss_script(name, source)
+        adapted_by_lang = dict(jpn=adapted_jp, eng=adapted_eng, zh=adapted_zh,
+                               kor=adapted_jp, rus=adapted_eng, fra=adapted_eng, spa=adapted_eng)
+        for lang, raw in adapted_by_lang.items():
             if lang in codecs:
                 raw = codecs[lang].script(name, raw, banks[lang], max_rows=3)
             if lang in ("jpn", "eng"):
@@ -322,7 +287,7 @@ def build_stories(files, origins, stock, game, donor, spec, font, codecs, inputs
             pages = list(codecs[lang].scan(name, raw) if lang in codecs else story.scan(name, raw))
             require(len(pages) == scripts[name] and controls(name, raw, pages) == skeleton, lang + "/" + name)
             for p in pages:
-                if lang != "zh" and p.key in subtitles and lang in subtitles[p.key]:
+                if lang in ("jpn", "eng") and p.key in subtitles and lang in subtitles[p.key]:
                     restored.add((p.key, lang))
                 if lang == "eng":
                     require(not JAPANESE.search(p.source), p.key)
@@ -336,7 +301,7 @@ def build_stories(files, origins, stock, game, donor, spec, font, codecs, inputs
                 require(controls(name, raw) == skeleton, name)
             target = f"{lang}/boss_rush/scripts/{name}"
             files[target] = raw
-            origins[target] = dict(source_sha256=digest(eng if lang in ("eng", "rus") else jp),
+            origins[target] = dict(source_sha256=eng_sha if lang in ("eng", "rus", "fra", "spa") else jp_sha,
                                    pages={p.key: p.voice for p in pages})
     require(restored == {(key, lang) for key, row in subtitles.items() for lang in row if lang != "voice"}
             and {key for key, _ in restored} == subtitles.keys(), "Unmatched Boss Rush subtitles")
@@ -346,6 +311,8 @@ def build_stories(files, origins, stock, game, donor, spec, font, codecs, inputs
             and [p.key for p in pages] == spec["research"]["BOSSTEST.TXT"]["matches"], "BOSSTEST")
     return {"BOSSTEST.TXT": dict(spec["research"]["BOSSTEST.TXT"], source_sha256=digest(sample))}
 
+
+# --- Nameplates, Common Assets & Audio ---
 
 def render_map16(template, lang, labels):
     original = opening(template)
@@ -362,11 +329,11 @@ def render_map16(template, lang, labels):
 
 
 def build_plates(files, origins, stories, graphics, spec, inputs):
+    valid_locals = {STORY_PLATE, *(MAP_DIR + f"map_cn{cid}.dds" for cid in (16, *BOSS_ART.values()))}
     for row, data in localized_art(inputs, {"boss_rush": 8}):
         target = row["rel_path"]
         lang, mode, local = target.split("/", 2)
-        require(mode == "boss_rush" and local in {STORY_PLATE, *(MAP_DIR + f"map_cn{cid}.dds"
-                for cid in (16, *BOSS_ART.values()))}, target)
+        require(mode == "boss_rush" and local in valid_locals, target)
         if local == MAP_DIR + "map_cn16.dds":
             require(row["labels"] == spec["map_cn16.dds"][lang], target)
         require(target not in files and opening(data).getbbox(), target)
@@ -414,27 +381,32 @@ def review_sheet(files):
 
 def build_common(files, origins, game, donor, graphics):
     root = "common/boss_rush/"
-    for path in graphics.entries:
-        match = CHARACTER_ART.fullmatch(path)
-        if not match or "/c_name/" in path or int(match[1]) not in BOSS_ART:
-            continue
-        actor = BOSS_ART[int(match[1])]
-        dst = root + path[:match.start(1)] + str(actor) + path[match.end(1):]
-        files[dst] = graphics.read(path)
-        origins[dst] = dict(source=path, source_sha256=digest(files[dst]), actor=actor)
+    with graphics.batch_reader() as read_graphics:
+        for path in graphics.entries:
+            match = CHARACTER_ART.fullmatch(path)
+            if not match or "/c_name/" in path or int(match[1]) not in BOSS_ART:
+                continue
+            actor = BOSS_ART[int(match[1])]
+            dst = root + path[:match.start(1)] + str(actor) + path[match.end(1):]
+            raw = read_graphics(path)
+            files[dst] = raw
+            origins[dst] = dict(source=path, source_sha256=digest(raw), actor=actor)
     for path in ("grp/roundcall_aa/ko/ko_name/ko_name16.bmp", "grp/win_aa/win_name/win_name16.dds"):
-        files[root + path] = (MOD / "extra" / path).read_bytes()
-        origins[root + path] = dict(source="extra/" + path, source_sha256=digest(files[root + path]),
+        raw = (MOD / "extra" / path).read_bytes()
+        files[root + path] = raw
+        origins[root + path] = dict(source="extra/" + path, source_sha256=digest(raw),
                                     consumers=["boss_rush"], legacy_visibility="global")
     for path, data in akiha_art(donor):
         files[root + path] = data
     files[root + "grp/nextstage_aa/face/map_c16.dds"] = akiha_portrait(donor, graphics)
-    actors = FilePac(game / "0002.p")
-    for source, target in (("b_hermes_9_c.txt", "hermes_0_c.txt"),
-                           ("b_hermes.cpf", "hermes.cpf"), ("b_hermes.wmt", "hermes.wmt")):
-        path = root + "data/" + target
-        files[path] = actors.read("data/" + source)
-        origins[path] = dict(source="data/" + source, source_sha256=digest(files[path]))
+    actors = session_packs().open(game / "0002.p")
+    with actors.batch_reader() as read_actors:
+        for source, target in (("b_hermes_9_c.txt", "hermes_0_c.txt"),
+                               ("b_hermes.cpf", "hermes.cpf"), ("b_hermes.wmt", "hermes.wmt")):
+            path = root + "data/" + target
+            raw = read_actors("data/" + source)
+            files[path] = raw
+            origins[path] = dict(source="data/" + source, source_sha256=digest(raw))
 
 
 def calibrated_audio(files, spec):
@@ -446,13 +418,14 @@ def calibrated_audio(files, spec):
 
     def measure(path):
         data = (legacy / path).read_bytes()
-        require(digest(data) == spec["ogg_sha256"][path], path)
+        sha = digest(data)
+        require(sha == spec["ogg_sha256"][path], path)
         samples, rate = read(data)
         peak = float(np.abs(samples).max())
         level = float(loudness(samples, rate))
         record = report["audio"][path]
         require(0 < peak <= 1 and abs(level - record["installed"]) < 0.01, "audio levels " + path)
-        record.update(peak=peak, measured_lufs=level, sha256=digest(data))
+        record.update(peak=peak, measured_lufs=level, sha256=sha)
         return data
 
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -461,20 +434,24 @@ def calibrated_audio(files, spec):
     files["common/boss_rush/audio-audit.json"] = as_json(report)
 
 
+# --- V2 Staging & CLI ---
+
 @encoding_session()
 def v2_assets(game, donor):
     spec = json.loads(FIXES.read_bytes())
     localized = MOD / json.loads((MOD / "coverage.json").read_bytes())["pack_directory"]
-    stock = FilePac(game / "0007.p")
+    packs = session_packs()
+    stock = packs.open(game / "0007.p")
     stories = {"jpn": (stock, "jpn"), "eng": (stock, "eng"),
-               "zh": (FilePac(localized / "0007.p"), "jpn")}
-    art = FilePac(game / "0003.p")
-    graphics = {"jpn": art, "eng": art, "zh": FilePac(localized / "0003.p")}
+               "zh": (packs.open(localized / "0007.p"), "jpn")}
+    art = packs.open(game / "0003.p")
+    graphics = {"jpn": art, "eng": art, "zh": packs.open(localized / "0003.p")}
     files, origins = {}, {}
     font = WinFont(game)
     hashes = {}
     codecs = {lang: BitmapText(lang, hashes) for lang in NEW_LANGS}
-    research = build_stories(files, origins, stock, game, donor, spec, font, codecs, hashes)
+    with stock.batch() as batch:
+        research = build_stories(files, origins, batch, game, donor, spec, font, codecs, hashes)
     build_wins(files, origins, stories, donor, spec["wins"], font, game, codecs, hashes)
     build_common(files, origins, game, donor, art)
     build_plates(files, origins, stories, graphics, spec["nameplates"], hashes)
@@ -509,10 +486,9 @@ def build_v2(game, donor, output):
     for reserved in (game, donor, MOD / "extra/boss_rush"):
         require(not output.is_relative_to(reserved.resolve()), "reserved output root")
     files = v2_assets(game, donor)
-    extras = {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()} - files.keys()
+    extras = relative_files(output) - files.keys()
     require(not extras, f"Unexpected files in staging directory: {sorted(extras)}")
     for path, raw in files.items():
-        require((output / path).resolve().is_relative_to(output), path)
         write(output, path, raw)
     print(f"Staged {len(files)} files in {output}")
 

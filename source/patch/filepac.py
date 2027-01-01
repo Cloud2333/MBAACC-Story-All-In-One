@@ -2,9 +2,11 @@
 
 import argparse
 from collections import Counter
+from collections.abc import Callable
 from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import lru_cache
+import os
 from pathlib import Path, PurePosixPath
 import struct
 
@@ -56,6 +58,13 @@ class Entry:
     size: int
 
 
+@dataclass(frozen=True)
+class _Batch:
+    """Entry metadata and a reader borrowing a handle for the enclosing with block."""
+    entries: dict[str, Entry]
+    read: Callable[[str], bytes]
+
+
 class FilePac:
     def __init__(self, path):
         self.path = Path(path)
@@ -69,7 +78,7 @@ class FilePac:
             )
             _, self.step, self.window = struct.unpack_from("<3I", header, 40)
             if (version != 1 or self.body != 52 + 268 * folders + 44 * files
-                    or self.body + body_size != self.path.stat().st_size or not self.window):
+                    or self.body + body_size != os.fstat(stream.fileno()).st_size or not self.window):
                 raise ValueError(f"{path}: inconsistent header")
 
             folder_raw = stream.read(268 * folders)
@@ -77,27 +86,29 @@ class FilePac:
             if len(folder_raw) != 268 * folders or len(file_raw) != 44 * files:
                 raise ValueError(f"{path}: truncated directory tables")
 
-            directories = []
+            populated = []
             for pos in range(0, len(folder_raw), 268):
-                index = folder_raw[pos:pos + 268]
-                _, start, size = struct.unpack_from("<3I", index)
-                name = unpack_name(index[12:], self.seed, size).replace("\\", "/")
-                directories.append((start, size, name))
+                _, start, size = struct.unpack_from("<3I", folder_raw, pos)
+                if not size:
+                    continue
+                name = unpack_name(folder_raw[pos + 12:pos + 268], self.seed, size).replace("\\", "/")
+                populated.append((start, name))
 
             file_table = []
             for pos in range(0, len(file_raw), 44):
-                index = file_raw[pos:pos + 44]
-                offset, _, size = struct.unpack_from("<3I", index)
+                offset, _, size = struct.unpack_from("<3I", file_raw, pos)
                 if offset + size > body_size:
                     raise ValueError(f"{path}: entry exceeds archive")
-                file_table.append((offset, size, unpack_name(index[12:], self.seed, size)))
+                file_table.append((offset, size, unpack_name(file_raw[pos + 12:pos + 44], self.seed, size)))
 
-            populated = [(start, name) for start, size, name in directories if size]
-            ranges = [(0, ".")] if not populated else populated
+            ranges = populated if populated else [(0, ".")]
             ranges.append((files, ""))
+            if ranges[0][0] != 0 or any(start > stop for (start, _), (stop, _) in zip(ranges, ranges[1:])):
+                raise ValueError(f"{path}: non-monotonic directory ranges")
             for (start, folder), (stop, _) in zip(ranges, ranges[1:]):
+                folder_path = PurePosixPath(folder)
                 for offset, size, name in file_table[start:stop]:
-                    entry_path = (PurePosixPath(folder) / name).as_posix()
+                    entry_path = (folder_path / name).as_posix()
                     key = entry_path.lower()
                     if key in self.entries:
                         raise ValueError(f"{path}: duplicate {entry_path}")
@@ -125,6 +136,35 @@ class FilePac:
                 return self._read_entry(stream, self.entries[name.replace("\\", "/").lower()])
             yield read
 
+    @contextmanager
+    def batch(self):
+        """Pass one private reader through helpers that also inspect the index."""
+        with self.batch_reader() as read:
+            yield _Batch(self.entries, read)
+
+
+class PackPool:
+    """One build's archive indexes. Open streams belong to individual batch readers."""
+
+    def __init__(self, packs=None):
+        self._packs = {} if packs is None else packs
+
+    @classmethod
+    def coerce(cls, packs=None):
+        # Older Python callers pass a mutable path-to-FilePac dictionary.
+        return packs if isinstance(packs, cls) else cls(packs)
+
+    def open(self, path: Path) -> FilePac:
+        key = Path(path).resolve()
+        if key not in self._packs:
+            self._packs[key] = FilePac(key)
+        return self._packs[key]
+
+
+def open_pac(path: Path, packs=None):
+    """Without a supplied pool an ordinary caller always gets a fresh index."""
+    return PackPool.coerce(packs).open(path)
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -141,6 +181,7 @@ def main():
     for path in args.archives:
         pack = FilePac(path)
         if args.extract:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_bytes(pack.read(args.extract))
             continue
         extensions = Counter(PurePosixPath(name).suffix for name in pack.entries)

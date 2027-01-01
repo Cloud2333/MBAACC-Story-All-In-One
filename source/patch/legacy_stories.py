@@ -1,14 +1,24 @@
 """Convert and localize legacy MBAC Ver.B and Re-ACT Arcade story routes into MBAACC extra scripts."""
 
-import re
 from functools import lru_cache
 from itertools import count
+import re
 
-import story
-from asset_io import DATA
 from arcade_stages import battle_stage
+from asset_io import DATA
+import story
 
 TEMPLATES_PATH = DATA / "legacy_templates.json"
+_TABLE_ROW_RE = re.compile(r"^(\d+)\s*,\s*(\d+)\s*,(.*)$")
+_REACT_SCENE_RE = re.compile(r"(.+?)([0-9]{2})\.EX3")
+_REACT_STEM_RE = re.compile(r"_START|[0-9]{2}\.EX3")
+_WIN_PREFIX_RE = re.compile(r"^\s*(\d+)\s+(\d+)\s+(\d+)\s*$")
+_WIN_EXPR_RE = re.compile(rb"(?m)^( *\d+ +\d+ +)(\d+)(?=\t)")
+_WIN_PREFIX_BYTES_RE = re.compile(rb"^\s*(\d+)\s+(\d+)\s+(\d+)\s*$")
+_WIN_BREAK = "■".encode("cp932")
+
+
+# --- Character ID & Expression Tables ---
 
 # Verified against stock MBAACC 0007.p *_table.txt & st_face:
 #   0..15, 17, 18, 20 (Neco-Arc), 22 (Aoko), 23 (White Len), 28 (Kishima) are IDENTICAL across Re-ACT/MBAC/AACC.
@@ -22,7 +32,7 @@ MBAC_WIN_CID_MAP = {24: 28}
 # AACC's native victory poses by source quote number (the same numbering as
 # mbac_zh.json). Keep the donor expressions for tables already using variants.
 MBAC_ARCADE_WIN_EXPRESSIONS = {
-    "sion": {3: 1, 6: 1, 9: 1, 15: 1},
+    "sion": {15: 1},
     "hisui": {5: 1, 8: 1, 12: 1, 14: 1, 16: 1},
     "kohaku": {3: 1, 4: 2, 5: 1, 6: 1, 7: 2, 8: 3, 9: 2, 10: 2, 12: 1, 14: 1, 15: 3, 16: 2},
     "shiki": {3: 3, 5: 3, 7: 2, 8: 2, 9: 1, 10: 1, 11: 1, 12: 1, 13: 3,
@@ -45,7 +55,7 @@ REACT_FACE_CID_MAP = {4: 6, 24: 19}
 # Re-ACT WMT quote numbers differ from AC in some tables. Keep the original
 # WMT expressions in react_wins.json and apply these choices only in Arcade.
 REACT_ARCADE_WIN_EXPRESSIONS = {
-    "sion": {3: 1, 6: 1, 9: 1, 15: 1},
+    "sion": {15: 1},
     "hisui": {5: 1, 8: 1, 12: 1, 14: 1},
     "kohaku": MBAC_ARCADE_WIN_EXPRESSIONS["kohaku"],
     "shiki": {3: 3, 5: 3, 7: 2, 8: 2, 9: 1, 10: 1, 11: 1, 12: 1, 13: 3,
@@ -79,6 +89,9 @@ REACT_CHARS = {
 }
 
 
+# --- Route Table & Face Helpers ---
+
+
 def _convert_table(raw_text, cid_map, edition, script_rows):
     out_lines = []
     stage_idx = -1
@@ -90,7 +103,7 @@ def _convert_table(raw_text, cid_map, edition, script_rows):
         code = s.split("//", 1)[0].strip()
         if not code:
             continue
-        m = re.match(r"^(\d+)\s*,\s*(\d+)\s*,(.*)$", code)
+        m = _TABLE_ROW_RE.match(code)
         if m and stages_left > 0:
             raw_cid = int(m.group(1))
             cid = cid_map.get(raw_cid, raw_cid)
@@ -141,14 +154,31 @@ def _scene_tracks(table):
 
 
 def react_scene_track(fname, tables):
-    char, stage = re.fullmatch(r"(.+?)([0-9]{2})\.EX3", fname).groups()
+    char, stage = _REACT_SCENE_RE.fullmatch(fname).groups()
     tracks = _scene_tracks(tables[char + "_TABLE.EX3"]).get(int(stage), set())
     if len(tracks) != 1:
         raise ValueError(f"{fname}: ambiguous pre-battle music {tracks}")
     return next(iter(tracks))
 
 
+# --- Battle, Intro & Ending Script Converters ---
+
 SCRIPT_OP = re.compile(r"^[A-Z]{2}(\s|$)")
+
+
+def _script_command(line, in_message, buf, flush_md):
+    """Consume dialogue through its terminator, or return the next script command."""
+    if in_message:
+        if line and not line.startswith(("//", "#")) and not SCRIPT_OP.match(line):
+            buf.append(line.rstrip("\\"))
+            if line.endswith("\\"):
+                flush_md()
+            return None
+        flush_md()
+    if not line or line.startswith(("//", "#", ";")):
+        return None
+    code = line.split("//", 1)[0].strip()
+    return code, code.split()
 
 
 def _convert_battle_or_start(fname, raw_text, zh_map, encoding, edition, valid_faces, tables=None):
@@ -158,7 +188,7 @@ def _convert_battle_or_start(fname, raw_text, zh_map, encoding, edition, valid_f
     cid_map = MBAC_FACE_CID_MAP if edition == "mbac" else REACT_FACE_CID_MAP
     slots = {}
     if edition == "react":
-        actor = react_actor(re.split(r"_START|[0-9]{2}\.EX3", fname)[0])
+        actor = react_actor(_REACT_STEM_RE.split(fname)[0])
     out = bytearray()
     if ex_boss == 27:
         # G-Chaos's AC intro action 225 spawns Kohaku (action 220) while
@@ -196,23 +226,12 @@ def _convert_battle_or_start(fname, raw_text, zh_map, encoding, edition, valid_f
     ed_emitted = False
     for raw in raw_text.splitlines():
         s = raw.strip()
-        if cur_md is not None:
-            if not s and not buf:
-                continue
-            if not s or s.startswith("//") or s.startswith("#") or SCRIPT_OP.match(s):
-                flush_md()
-            else:
-                has_end = s.endswith("\\")
-                buf.append(s.rstrip("\\"))
-                if has_end:
-                    flush_md()
-                continue
-        if not s or s.startswith("//") or s.startswith("#") or s.startswith(";"):
+        if cur_md is not None and not s and not buf:
             continue
-        code = s.split("//", 1)[0].strip()
-        if not code:
+        command = _script_command(s, cur_md is not None, buf, flush_md)
+        if command is None:
             continue
-        parts = code.split()
+        code, parts = command
         op = parts[0]
         if op == "MD":
             cur_md = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 1
@@ -253,7 +272,7 @@ def _convert_battle_or_start(fname, raw_text, zh_map, encoding, edition, valid_f
         elif op == "GB" and len(parts) >= 2 and parts[1].isdigit():
             # An intro's GB names a narrative background directly.
             out.extend(f"GB {int(parts[1])}\r\n".encode("ascii"))
-        elif edition == "react" and op == "VP":
+        elif edition == "react" and op == "VP" and len(parts) >= 2:
             out.extend(f"SE mbac_r{actor:02}_{parts[1].lower()}\r\n".encode("ascii"))
         elif op == "SE" and len(parts) >= 2:
             if edition == "mbac":
@@ -271,14 +290,14 @@ def _convert_battle_or_start(fname, raw_text, zh_map, encoding, edition, valid_f
             ed_emitted = True
             break
         elif op in {"EF", "BP", "XA", "XC", "END"}:
-            if op == "BP":
+            if op == "BP" and len(parts) >= 2:
                 track = int(parts[1])
                 if 71 <= track <= 74:
                     track -= 11 if edition == "react" else 7
                 out.extend(f"BP {track}\r\n".encode("ascii"))
             elif op in {"EF", "XA", "XC"}:
                 out.extend((code + "\r\n").encode("ascii"))
-            else:
+            elif op == "END":
                 out.extend(b"END\r\n")
     flush_md()
     if not ed_emitted:
@@ -290,19 +309,24 @@ def _convert_mbac_ending(fname, raw_text, zh_map, encoding, valid_faces):
     lines = raw_text.splitlines()
     # Use isolated [BGM_095] (mbac_ed.ogg) & [BGM_097] (mbac_ed2.ogg) so MBAC endings never touch AACC [BGM_090/091].
     mbac_ed_bp_map = {"90": "95", "91": "97"}
-    first_bp = "95"
+    first_bp = None
     first_xh_idx = None
     has_pre_xh_md = False
     for idx, raw in enumerate(lines):
         s = raw.strip()
-        if s.startswith("BP ") and first_bp == "95":
-            bp_val = s.split()[1]
-            first_bp = mbac_ed_bp_map.get(bp_val, bp_val)
+        if s.startswith("BP ") and first_bp is None:
+            bp_parts = s.split()
+            if len(bp_parts) >= 2:
+                bp_val = bp_parts[1]
+                first_bp = mbac_ed_bp_map.get(bp_val, bp_val)
         if s.startswith("XH "):
             if first_xh_idx is None:
                 first_xh_idx = idx
         if s.startswith("MD ") and first_xh_idx is None:
             has_pre_xh_md = True
+        if first_bp is not None and first_xh_idx is not None:
+            break
+    first_bp = first_bp or "95"
 
     out = bytearray()
     out.extend(f"BP {first_bp}\r\nEF 0 1 1\r\n".encode("ascii"))
@@ -334,21 +358,10 @@ def _convert_mbac_ending(fname, raw_text, zh_map, encoding, valid_faces):
     ed_emitted = False
     for idx, raw in enumerate(lines):
         s = raw.strip()
-        if cur_md is not None:
-            if not s or s.startswith("//") or s.startswith("#") or SCRIPT_OP.match(s):
-                flush_md()
-            else:
-                has_end = s.endswith("\\")
-                buf.append(s.rstrip("\\"))
-                if has_end:
-                    flush_md()
-                continue
-        if not s or s.startswith("//") or s.startswith("#") or s.startswith(";"):
+        command = _script_command(s, cur_md is not None, buf, flush_md)
+        if command is None:
             continue
-        code = s.split("//", 1)[0].strip()
-        if not code:
-            continue
-        parts = code.split()
+        code, parts = command
         op = parts[0]
         if op == "MD":
             cur_md = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 0
@@ -393,7 +406,7 @@ def _convert_mbac_ending(fname, raw_text, zh_map, encoding, valid_faces):
             out.extend((code + "\r\n").encode("ascii"))
         elif op == "XP" and len(parts) >= 2:
             out.extend(f"XP {parts[1]}\r\n".encode("ascii"))
-        elif op == "BP" and idx > 15:
+        elif op == "BP" and idx > 15 and len(parts) >= 2:
             bp_val = mbac_ed_bp_map.get(parts[1], parts[1])
             out.extend(f"BP {bp_val}\r\n".encode("ascii"))
         elif op == "XR":
@@ -412,14 +425,18 @@ def _convert_mbac_ending(fname, raw_text, zh_map, encoding, valid_faces):
     return bytes(out)
 
 
+# --- Win Quote Converters & Parser ---
+
+
 def _convert_mbac_win(fname, raw_text, zh_map, encoding, windemo_dir):
     out = bytearray()
     win_idx = 0
+    low_fname = fname.lower()
     for raw in raw_text.splitlines():
         if "\t" not in raw:
             continue
         prefix, rest = raw.split("\t", 1)
-        m = re.match(r"^\s*(\d+)\s+(\d+)\s+(\d+)\s*$", prefix)
+        m = _WIN_PREFIX_RE.match(prefix)
         if not m:
             continue
         opp = MBAC_WIN_CID_MAP.get(int(m.group(1)), int(m.group(1)))
@@ -431,7 +448,6 @@ def _convert_mbac_win(fname, raw_text, zh_map, encoding, windemo_dir):
         adx = parts[0]
         stem = adx.rsplit(".", 1)[0].lower()
         ogg_name = f"mbac_{stem}"
-        low_fname = fname.lower()
         if low_fname == "damien_win.txt" and (windemo_dir / f"mbac_damien_v{win_idx:02d}.ogg").exists():
             ogg_name = f"mbac_damien_v{win_idx:02d}"
         elif low_fname == "g_chaos_win.txt" and (windemo_dir / f"mbac_g_chaos_v{win_idx:02d}.ogg").exists():
@@ -440,7 +456,7 @@ def _convert_mbac_win(fname, raw_text, zh_map, encoding, windemo_dir):
         cue = f"{ogg_name}.adx " if (windemo_dir / f"{ogg_name}.ogg").exists() else "silent.adx "
         zh = story.to_fullwidth_dialogue(zh_map[f"{fname}:WIN:{win_idx}"])
         wrapped = story.wrap_win_quote(zh)
-        joined = "■".encode("cp932").join(encoding.encode(line) for line in wrapped)
+        joined = _WIN_BREAK.join(encoding.encode(line) for line in wrapped)
         out.extend(f"{opp:3d} {cond:2d} {flag:2d}\t{cue}".encode("ascii"))
         out.extend(joined)
         out.extend(b"\r\n")
@@ -470,7 +486,7 @@ def _apply_arcade_win_expressions(data, expressions):
             return match[0]
         return match[1] + str(expression).encode("ascii")
 
-    return re.sub(rb"(?m)^( *\d+ +\d+ +)(\d+)(?=\t)", replace_expression, data)
+    return _WIN_EXPR_RE.sub(replace_expression, data)
 
 
 def _encode_react_win(entries, encoding):
@@ -478,7 +494,7 @@ def _encode_react_win(entries, encoding):
     for opp, cond, expr, cue, quote in entries:
         text = story.wrap_win_quote(story.to_fullwidth_dialogue(quote))
         prefix = f"{opp:3d} {cond:2d} {expr:2d}\t{cue}.adx ".encode("ascii")
-        lines.append(prefix + "■".encode("cp932").join(encoding.encode(line) for line in text))
+        lines.append(prefix + _WIN_BREAK.join(encoding.encode(line) for line in text))
     return b"\r\n".join([*lines, b"", b"END", b""])
 
 
@@ -490,7 +506,7 @@ def _parse_win_entries(raw_bytes):
         if not s or s == b"END" or s.startswith(b"//") or b"\t" not in raw:
             continue
         pfx, rest = raw.split(b"\t", 1)
-        m = re.match(rb"^\s*(\d+)\s+(\d+)\s+(\d+)\s*$", pfx)
+        m = _WIN_PREFIX_BYTES_RE.match(pfx)
         if not m:
             continue
         opp, cond, flag = int(m.group(1)), int(m.group(2)), int(m.group(3))

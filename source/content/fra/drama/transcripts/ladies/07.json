@@ -1,0 +1,234 @@
+{
+  "source_sha256": "48ac8c210cef15d9c06f421e15f42000202368de4be9c2d4bb7752a5526273c6",
+  "duration_ms": 137840,
+  "cues": [
+    {
+      "start_ms": 8100,
+      "end_ms": 9220,
+      "speaker": "arc",
+      "fra": "Ohéééé !"
+    },
+    {
+      "start_ms": 9625,
+      "end_ms": 12370,
+      "speaker": "arc",
+      "fra": "Tout le monde est encore en vie ?"
+    },
+    {
+      "start_ms": 12925,
+      "end_ms": 17705,
+      "speaker": "ries",
+      "fra": "Aïe... Les cloches des vêpres sonnent à toute volée dans ma tête..."
+    },
+    {
+      "start_ms": 17785,
+      "end_ms": 19875,
+      "speaker": "sion",
+      "fra": "Aucune blessure grave."
+    },
+    {
+      "start_ms": 19955,
+      "end_ms": 23660,
+      "speaker": "satsuki",
+      "fra": "Ouuuh... Ça va à peu près..."
+    },
+    {
+      "start_ms": 23740,
+      "end_ms": 26265,
+      "speaker": "arc",
+      "fra": "Comme prévu, vous êtes solides !"
+    },
+    {
+      "start_ms": 26460,
+      "end_ms": 28580,
+      "speaker": "arc",
+      "fra": "Bon, on va piquer une tête ?"
+    },
+    {
+      "start_ms": 28660,
+      "end_ms": 30620,
+      "speaker": "sion",
+      "fra": "Mieux vaut s'abstenir."
+    },
+    {
+      "start_ms": 30700,
+      "end_ms": 34190,
+      "speaker": "sion",
+      "fra": "Le sable soulevé du fond a changé la mer en une mare de boue,"
+    },
+    {
+      "start_ms": 34270,
+      "end_ms": 37860,
+      "speaker": "sion",
+      "fra": "et ce liquide si rouge qui fuit du robot m'inquiète. Que contient-il ?"
+    },
+    {
+      "start_ms": 38115,
+      "end_ms": 40740,
+      "speaker": "satsuki",
+      "fra": "Beurk, je passe mon tour..."
+    },
+    {
+      "start_ms": 40820,
+      "end_ms": 44055,
+      "speaker": "ries",
+      "fra": "Les filles, j'ai une autre mauvaise nouvelle."
+    },
+    {
+      "start_ms": 44135,
+      "end_ms": 46285,
+      "speaker": "sion",
+      "fra": "Que se passe-t-il, Ries ?"
+    },
+    {
+      "start_ms": 46470,
+      "end_ms": 52020,
+      "speaker": "ries",
+      "fra": "On dirait que le flacon de dissolvant pour le film imperméable a pris un choc."
+    },
+    {
+      "start_ms": 52100,
+      "end_ms": 54955,
+      "speaker": "arc",
+      "fra": "Hmm ? Et alors ?"
+    },
+    {
+      "start_ms": 55035,
+      "end_ms": 57440,
+      "speaker": "arc",
+      "fra": "Si le produit est intact, ça va, non ?"
+    },
+    {
+      "start_ms": 57520,
+      "end_ms": 65260,
+      "speaker": "satsuki",
+      "fra": "Euh... Sion, à ton avis, on a quelles chances de s'en tirer indemnes ?"
+    },
+    {
+      "start_ms": 65340,
+      "end_ms": 66590,
+      "speaker": "sion",
+      "fra": "Au mieux, 10 %."
+    },
+    {
+      "start_ms": 66670,
+      "end_ms": 68965,
+      "speaker": "sion",
+      "fra": "À la vitesse d'un Vrai Ancêtre, peut-être,"
+    },
+    {
+      "start_ms": 69045,
+      "end_ms": 72825,
+      "speaker": "sion",
+      "fra": "mais à la nôtre, impossible de sortir du rayon de l'explosion."
+    },
+    {
+      "start_ms": 72950,
+      "end_ms": 74065,
+      "speaker": "sion",
+      "fra": "Par conséquent..."
+    },
+    {
+      "start_ms": 74145,
+      "end_ms": 76700,
+      "speaker": "ries",
+      "fra": "En effet. Et hop !"
+    },
+    {
+      "start_ms": 76800,
+      "end_ms": 78500,
+      "speaker": "arc",
+      "fra": "Hein ? Une poignée de main ?"
+    },
+    {
+      "start_ms": 78600,
+      "end_ms": 80450,
+      "speaker": "arc",
+      "fra": "Je veux bien, mais pourquoi ?"
+    },
+    {
+      "start_ms": 80560,
+      "end_ms": 83450,
+      "speaker": "arc",
+      "fra": "Oh ? Sion et Sacchin aussi ?"
+    },
+    {
+      "start_ms": 83675,
+      "end_ms": 85060,
+      "speaker": "arc",
+      "fra": "Allons, arrêtez..."
+    },
+    {
+      "start_ms": 85365,
+      "end_ms": 87640,
+      "speaker": "arc",
+      "fra": "Vous allez me faire rougir !"
+    },
+    {
+      "start_ms": 87720,
+      "end_ms": 95020,
+      "speaker": "arc",
+      "fra": "Hé, pourquoi il y a du plasma qui jaillit du sac avec le dissolvant... ?!"
+    },
+    {
+      "start_ms": 95100,
+      "end_ms": 97000,
+      "speaker": "satsuki",
+      "fra": "Arcueid, on compte sur vous !"
+    },
+    {
+      "start_ms": 97245,
+      "end_ms": 100625,
+      "speaker": "sion",
+      "fra": "Une petite explosion ne devrait rien vous faire."
+    },
+    {
+      "start_ms": 100705,
+      "end_ms": 105910,
+      "speaker": "sion",
+      "fra": "Et ne vous méprenez pas. Je vous en veux à peine d'avoir fui toute seule tout à l'heure."
+    },
+    {
+      "start_ms": 105990,
+      "end_ms": 109320,
+      "speaker": "sion",
+      "fra": "Ma décision est purement rationnelle."
+    },
+    {
+      "start_ms": 109400,
+      "end_ms": 110515,
+      "speaker": "arc",
+      "fra": "QUOI ?!"
+    },
+    {
+      "start_ms": 110595,
+      "end_ms": 112560,
+      "speaker": "arc",
+      "fra": "Mais je tiendrai pas le coup !"
+    },
+    {
+      "start_ms": 112640,
+      "end_ms": 115275,
+      "speaker": "arc",
+      "fra": "Une explosion qui dévaste la nature, je peux pas !"
+    },
+    {
+      "start_ms": 115355,
+      "end_ms": 116840,
+      "speaker": "arc",
+      "fra": "Hé, lâchez-moi !"
+    },
+    {
+      "start_ms": 116840,
+      "end_ms": 119920,
+      "speaker": "arc",
+      "fra": "Ça me rappelle soudain des moments atrocement douloureux !"
+    },
+    {
+      "start_ms": 120000,
+      "end_ms": 121990,
+      "speaker": "arc",
+      "fra": "Aaaaaaaaah !"
+    }
+  ]
+}

@@ -1,0 +1,912 @@
+{
+  "id": "pyramid/05",
+  "locale": "fra",
+  "cues": [
+    {
+      "start_ms": 2140,
+      "end_ms": 4920,
+      "speaker": "sion",
+      "fra": "Le décor devient singulièrement somptueux."
+    },
+    {
+      "start_ms": 5460,
+      "end_ms": 8570,
+      "speaker": "sion",
+      "fra": "On dirait un cinéma, ou plutôt un opéra..."
+    },
+    {
+      "start_ms": 8875,
+      "end_ms": 11430,
+      "speaker": "sion",
+      "fra": "Attention où vous mettez les pieds."
+    },
+    {
+      "start_ms": 11510,
+      "end_ms": 16130,
+      "speaker": "ries",
+      "fra": "Pour moi, ça va, puisque c'est Sion qui a reconstitué mon corps."
+    },
+    {
+      "start_ms": 16210,
+      "end_ms": 18150,
+      "speaker": "ries",
+      "fra": "Sion, Satsuki, soyez prudentes."
+    },
+    {
+      "start_ms": 18810,
+      "end_ms": 20510,
+      "speaker": "ries",
+      "fra": "Tomber, c'est pas une blague."
+    },
+    {
+      "start_ms": 20590,
+      "end_ms": 21235,
+      "speaker": "satsuki",
+      "fra": "Oui..."
+    },
+    {
+      "start_ms": 21315,
+      "end_ms": 23425,
+      "speaker": "sion",
+      "fra": "Vous aussi, Ries."
+    },
+    {
+      "start_ms": 23505,
+      "end_ms": 27735,
+      "speaker": "sion",
+      "fra": "J'ai beau pouvoir vous reconstituer, mourir n'en est pas moins douloureux."
+    },
+    {
+      "start_ms": 27900,
+      "end_ms": 28880,
+      "speaker": "ries",
+      "fra": "Ah..."
+    },
+    {
+      "start_ms": 28960,
+      "end_ms": 31440,
+      "speaker": "ries",
+      "fra": "Tu as raison. Je ferai attention."
+    },
+    {
+      "start_ms": 31555,
+      "end_ms": 36250,
+      "speaker": "ries",
+      "fra": "Le jour où je m'habituerai à cette douleur, j'aurai cessé d'être humaine."
+    },
+    {
+      "start_ms": 36330,
+      "end_ms": 40730,
+      "speaker": "akiha",
+      "fra": "Douter, avoir peur, c'est cela qui fait de nous des êtres humains."
+    },
+    {
+      "start_ms": 41890,
+      "end_ms": 47255,
+      "speaker": "akiha",
+      "fra": "Qui aspire au ciel ne doit pas oublier les contraintes de la vie au sol."
+    },
+    {
+      "start_ms": 47485,
+      "end_ms": 51705,
+      "speaker": "akiha",
+      "fra": "Mais dans ce cas, que penser de cet édifice ?"
+    },
+    {
+      "start_ms": 52245,
+      "end_ms": 56235,
+      "speaker": "akiha",
+      "fra": "Plus je monte, plus j'ai l'impression de m'enfoncer sous terre."
+    },
+    {
+      "start_ms": 56315,
+      "end_ms": 60210,
+      "speaker": "ries",
+      "fra": "Oui. Des hommes bâtissent une tour sans fin pour atteindre le ciel,"
+    },
+    {
+      "start_ms": 60290,
+      "end_ms": 64920,
+      "speaker": "ries",
+      "fra": "et la voûte de l'univers se révèle être le sol dont ils sont partis."
+    },
+    {
+      "start_ms": 65035,
+      "end_ms": 67020,
+      "speaker": "ries",
+      "fra": "Il y a un récit de SF comme ça."
+    },
+    {
+      "start_ms": 67125,
+      "end_ms": 67935,
+      "speaker": "sion",
+      "fra": "Ou alors..."
+    },
+    {
+      "start_ms": 68015,
+      "end_ms": 71670,
+      "speaker": "sion",
+      "fra": "Un ruban de Möbius qui permettrait une chute sans fin ?"
+    },
+    {
+      "start_ms": 72015,
+      "end_ms": 76270,
+      "speaker": "sion",
+      "fra": "Un satellite semble tourner sans fin autour d'une planète,"
+    },
+    {
+      "start_ms": 76350,
+      "end_ms": 79770,
+      "speaker": "sion",
+      "fra": "alors qu'il ne cesse de tomber le long de sa surface."
+    },
+    {
+      "start_ms": 80090,
+      "end_ms": 83030,
+      "speaker": "satsuki",
+      "fra": "Ça devient drôlement savant..."
+    },
+    {
+      "start_ms": 83415,
+      "end_ms": 84735,
+      "speaker": "satsuki",
+      "fra": "J'y comprends rien,"
+    },
+    {
+      "start_ms": 84830,
+      "end_ms": 88335,
+      "speaker": "satsuki",
+      "fra": "mais je veux surtout pas habiter une maison pareille !"
+    },
+    {
+      "start_ms": 89140,
+      "end_ms": 90725,
+      "speaker": "ries",
+      "fra": "Moi non plus."
+    },
+    {
+      "start_ms": 90805,
+      "end_ms": 93635,
+      "speaker": "ries",
+      "fra": "Vivement qu'on rase tout pour en bâtir une autre !"
+    },
+    {
+      "start_ms": 93850,
+      "end_ms": 97690,
+      "speaker": "sion",
+      "fra": "Encore faut-il tenir le rythme de la construction."
+    },
+    {
+      "start_ms": 97830,
+      "end_ms": 101030,
+      "speaker": "sion",
+      "fra": "Le robot doit être en tête du chantier. Rattrapons-le"
+    },
+    {
+      "start_ms": 101110,
+      "end_ms": 102385,
+      "speaker": "sion",
+      "fra": "et arrêtons-le !"
+    },
+    {
+      "start_ms": 102740,
+      "end_ms": 104885,
+      "speaker": "satsuki",
+      "fra": "Oh, encore une porte !"
+    },
+    {
+      "start_ms": 105365,
+      "end_ms": 110040,
+      "speaker": "ries",
+      "fra": "Une porte insonorisée... C'est sans doute ma chambre."
+    },
+    {
+      "start_ms": 115255,
+      "end_ms": 117065,
+      "speaker": "ries",
+      "fra": "Ah... C'est..."
+    },
+    {
+      "start_ms": 119235,
+      "end_ms": 120435,
+      "speaker": "akiha",
+      "fra": "Oh, ravissant !"
+    },
+    {
+      "start_ms": 121010,
+      "end_ms": 124795,
+      "speaker": "akiha",
+      "fra": "Une chambre ? C'est une véritable petite salle de concert."
+    },
+    {
+      "start_ms": 124875,
+      "end_ms": 127290,
+      "speaker": "ries",
+      "fra": "Superbe ! Tout simplement superbe !"
+    },
+    {
+      "start_ms": 127370,
+      "end_ms": 131130,
+      "speaker": "satsuki",
+      "fra": "Mais c'est immense ! Tu vas pas te sentir perdue ici ?"
+    },
+    {
+      "start_ms": 131130,
+      "end_ms": 134490,
+      "speaker": "sion",
+      "fra": "La taille de la pièce importe peu à Ries."
+    },
+    {
+      "start_ms": 134785,
+      "end_ms": 137625,
+      "speaker": "sion",
+      "fra": "Attention ! Une autre embuscade !"
+    },
+    {
+      "start_ms": 138775,
+      "end_ms": 142870,
+      "speaker": "amber",
+      "fra": "Coucou, tout le monde ! Les mains en l'air, s'il vous plaît !"
+    },
+    {
+      "start_ms": 143330,
+      "end_ms": 144010,
+      "speaker": "akiha",
+      "fra": "K-Kohaku ?"
+    },
+    {
+      "start_ms": 144090,
+      "end_ms": 145135,
+      "speaker": "amber",
+      "fra": "Noooon !"
+    },
+    {
+      "start_ms": 145215,
+      "end_ms": 151620,
+      "speaker": "amber",
+      "fra": "Prêtresse en tablier défiant les dieux, je suis la fille qui tire les ficelles, le Dr Ambre !"
+    },
+    {
+      "start_ms": 151620,
+      "end_ms": 153040,
+      "speaker": "ries",
+      "fra": "Je m'en moque !"
+    },
+    {
+      "start_ms": 153120,
+      "end_ms": 156925,
+      "speaker": "ries",
+      "fra": "Vous, là, l'individu louche ! Qui vous a permis d'utiliser ma scène ?"
+    },
+    {
+      "start_ms": 157005,
+      "end_ms": 161085,
+      "speaker": "amber",
+      "fra": "Oh là, quelle colère ! Vous faites peur, Mlle Parfait aux fraises !"
+    },
+    {
+      "start_ms": 161120,
+      "end_ms": 164650,
+      "speaker": "ries",
+      "fra": "Riesbyfe ! Riesbyfe Stridberg !"
+    },
+    {
+      "start_ms": 164730,
+      "end_ms": 167450,
+      "speaker": "ries",
+      "fra": "Rectifiez ! Avec un nom aussi appétissant,"
+    },
+    {
+      "start_ms": 167450,
+      "end_ms": 169250,
+      "speaker": "ries",
+      "fra": "j'aurais eu moins de mal !"
+    },
+    {
+      "start_ms": 169250,
+      "end_ms": 171980,
+      "speaker": "akiha",
+      "fra": "Ne faites pas son jeu !"
+    },
+    {
+      "start_ms": 172060,
+      "end_ms": 173420,
+      "speaker": "akiha",
+      "fra": "Kohaku, que fais-tu ?!"
+    },
+    {
+      "start_ms": 173725,
+      "end_ms": 176470,
+      "speaker": "amber",
+      "fra": "Eh bien, à vrai dire... Mais non !"
+    },
+    {
+      "start_ms": 176550,
+      "end_ms": 179235,
+      "speaker": "amber",
+      "fra": "Appelez-moi Docteur, mademoiselle Akiha."
+    },
+    {
+      "start_ms": 179315,
+      "end_ms": 183245,
+      "speaker": "ries",
+      "fra": "Allez droit au but. Et descendez de ma scène."
+    },
+    {
+      "start_ms": 183325,
+      "end_ms": 186040,
+      "speaker": "amber",
+      "fra": "Oh là là, quelle impatience !"
+    },
+    {
+      "start_ms": 186120,
+      "end_ms": 188290,
+      "speaker": "amber",
+      "fra": "Vous, d'habitude si calme, Mlle Ries..."
+    },
+    {
+      "start_ms": 188370,
+      "end_ms": 191555,
+      "speaker": "amber",
+      "fra": "Dès qu'il s'agit de musique, vous ne plaisantez plus !"
+    },
+    {
+      "start_ms": 191635,
+      "end_ms": 195610,
+      "speaker": "ries",
+      "fra": "Non. Je sens simplement un mal tel que je n'en ai jamais connu."
+    },
+    {
+      "start_ms": 195945,
+      "end_ms": 198925,
+      "speaker": "ries",
+      "fra": "Descendez donc, que j'en finisse avec vous."
+    },
+    {
+      "start_ms": 199005,
+      "end_ms": 201290,
+      "speaker": "ries",
+      "fra": "Vous aussi, vous nous défiez, je présume ?"
+    },
+    {
+      "start_ms": 201475,
+      "end_ms": 204860,
+      "speaker": "amber",
+      "fra": "Oh, quel plaisir ! Vous comprenez vite !"
+    },
+    {
+      "start_ms": 204940,
+      "end_ms": 206850,
+      "speaker": "amber",
+      "fra": "L'épreuve de ce niveau sera..."
+    },
+    {
+      "start_ms": 206850,
+      "end_ms": 209970,
+      "speaker": "amber",
+      "fra": "Le mah-jong hyper irréel !"
+    },
+    {
+      "start_ms": 213620,
+      "end_ms": 216695,
+      "speaker": "akiha",
+      "fra": "Tu as bien dit... du mah-jong ?"
+    },
+    {
+      "start_ms": 217050,
+      "end_ms": 219305,
+      "speaker": "ries",
+      "fra": "Même une banderole..."
+    },
+    {
+      "start_ms": 219385,
+      "end_ms": 223450,
+      "speaker": "ries",
+      "fra": "La soirée inaugurale de ma salle... gâchée pour ces idioties..."
+    },
+    {
+      "start_ms": 224420,
+      "end_ms": 227425,
+      "speaker": "amber",
+      "fra": "J'ai même eu tout le temps de faire des répétitions !"
+    },
+    {
+      "start_ms": 227425,
+      "end_ms": 228925,
+      "speaker": "ries",
+      "fra": "Misérable !"
+    },
+    {
+      "start_ms": 229005,
+      "end_ms": 233100,
+      "speaker": "ries",
+      "fra": "Venez goûter mon direct de 16 tonnes, mon nouveau record !"
+    },
+    {
+      "start_ms": 233260,
+      "end_ms": 234640,
+      "speaker": "sion",
+      "fra": "Non, Ries !"
+    },
+    {
+      "start_ms": 234720,
+      "end_ms": 237945,
+      "speaker": "sion",
+      "fra": "Si le docteur flaire une faiblesse, elle en abusera."
+    },
+    {
+      "start_ms": 238105,
+      "end_ms": 239970,
+      "speaker": "sion",
+      "fra": "Gardez votre calme."
+    },
+    {
+      "start_ms": 240050,
+      "end_ms": 243960,
+      "speaker": "sion",
+      "fra": "À ce train-là, on finira par vous traiter comme Roa."
+    },
+    {
+      "start_ms": 244325,
+      "end_ms": 246255,
+      "speaker": "ries",
+      "fra": "Ah, ça, je m'en passerais..."
+    },
+    {
+      "start_ms": 250270,
+      "end_ms": 252150,
+      "speaker": "ries",
+      "fra": "On vous bat et on passe ?"
+    },
+    {
+      "start_ms": 252230,
+      "end_ms": 254170,
+      "speaker": "amber",
+      "fra": "Mais oui, bien sûr !"
+    },
+    {
+      "start_ms": 254250,
+      "end_ms": 260940,
+      "speaker": "amber",
+      "fra": "Au fait, qui sait jouer au mah-jong ici ? Pour mademoiselle Akiha, je le sais déjà."
+    },
+    {
+      "start_ms": 261020,
+      "end_ms": 262500,
+      "speaker": "amber",
+      "fra": "Et vous trois ?"
+    },
+    {
+      "start_ms": 262580,
+      "end_ms": 264880,
+      "speaker": "satsuki",
+      "fra": "Moi, je sais pas jouer."
+    },
+    {
+      "start_ms": 264965,
+      "end_ms": 267495,
+      "speaker": "ries",
+      "fra": "Moi non plus. Les kanji et moi..."
+    },
+    {
+      "start_ms": 267575,
+      "end_ms": 269205,
+      "speaker": "sion",
+      "fra": "Je connais les bases."
+    },
+    {
+      "start_ms": 269285,
+      "end_ms": 272055,
+      "speaker": "amber",
+      "fra": "Oh, là, ça m'ennuie beaucoup..."
+    },
+    {
+      "start_ms": 272290,
+      "end_ms": 274715,
+      "speaker": "amber",
+      "fra": "Nous n'avons pas assez de joueuses."
+    },
+    {
+      "start_ms": 274795,
+      "end_ms": 277040,
+      "speaker": "amber",
+      "fra": "Donc, à mon grand regret..."
+    },
+    {
+      "start_ms": 277120,
+      "end_ms": 279090,
+      "speaker": "amber",
+      "fra": "Vous perdez par forfait !"
+    },
+    {
+      "start_ms": 279090,
+      "end_ms": 281450,
+      "speaker": "akiha",
+      "fra": "Comme cela t'arrange !"
+    },
+    {
+      "start_ms": 281530,
+      "end_ms": 284155,
+      "speaker": "akiha",
+      "fra": "Laisse-nous passer ou tu le paieras cher !"
+    },
+    {
+      "start_ms": 284235,
+      "end_ms": 287800,
+      "speaker": "amber",
+      "fra": "Oh ! Pas de menaces qui touchent à ma vie privée !"
+    },
+    {
+      "start_ms": 288215,
+      "end_ms": 289595,
+      "speaker": "amber",
+      "fra": "De peur et de chagrin,"
+    },
+    {
+      "start_ms": 289925,
+      "end_ms": 293650,
+      "speaker": "amber",
+      "fra": "je pourrais bien actionner ce détonateur par mégarde !"
+    },
+    {
+      "start_ms": 293675,
+      "end_ms": 295190,
+      "speaker": "akiha",
+      "fra": "Qui menace qui, là ?!"
+    },
+    {
+      "start_ms": 295295,
+      "end_ms": 297455,
+      "speaker": "satsuki",
+      "fra": "Toutes les deux, je crois..."
+    },
+    {
+      "start_ms": 298450,
+      "end_ms": 301945,
+      "speaker": "ries",
+      "fra": "Je n'arrive jamais à savoir si elles s'entendent bien."
+    },
+    {
+      "start_ms": 302025,
+      "end_ms": 304535,
+      "speaker": "akiha",
+      "fra": "Ah, on n'en sortira jamais !"
+    },
+    {
+      "start_ms": 304670,
+      "end_ms": 309850,
+      "speaker": "akiha",
+      "fra": "Soit. Mlle Yumizuka, Sion et moi-même serons tes adversaires."
+    },
+    {
+      "start_ms": 310150,
+      "end_ms": 311905,
+      "speaker": "akiha",
+      "fra": "D'accord, toutes les deux ?"
+    },
+    {
+      "start_ms": 311985,
+      "end_ms": 313810,
+      "speaker": "satsuki",
+      "fra": "Oui ! Je ferai de mon mieux !"
+    },
+    {
+      "start_ms": 313890,
+      "end_ms": 317360,
+      "speaker": "sion",
+      "fra": "Un choix logique. Cela vous va, Docteur ?"
+    },
+    {
+      "start_ms": 317440,
+      "end_ms": 319050,
+      "speaker": "amber",
+      "fra": "Tout à fait !"
+    },
+    {
+      "start_ms": 319175,
+      "end_ms": 320325,
+      "speaker": "akiha",
+      "fra": "À une condition."
+    },
+    {
+      "start_ms": 320405,
+      "end_ms": 322280,
+      "speaker": "amber",
+      "fra": "Oui ? Laquelle ?"
+    },
+    {
+      "start_ms": 322360,
+      "end_ms": 325690,
+      "speaker": "akiha",
+      "fra": "Nous paierons en bâtonnets de points, comme d'habitude."
+    },
+    {
+      "start_ms": 325800,
+      "end_ms": 330700,
+      "speaker": "akiha",
+      "fra": "Et si toi, tu payais en sang et sur-le-champ tout ce que tu perds ?"
+    },
+    {
+      "start_ms": 330780,
+      "end_ms": 331915,
+      "speaker": "amber",
+      "fra": "V-v-vous..."
+    },
+    {
+      "start_ms": 331995,
+      "end_ms": 335715,
+      "speaker": "amber",
+      "fra": "Vous voulez que je joue ainsi contre trois expertes de la saignée ?!"
+    },
+    {
+      "start_ms": 335795,
+      "end_ms": 338100,
+      "speaker": "satsuki",
+      "fra": "Ah, alors là, je vais me donner à fond !"
+    },
+    {
+      "start_ms": 338180,
+      "end_ms": 339720,
+      "speaker": "sion",
+      "fra": "Voilà qui me motive."
+    },
+    {
+      "start_ms": 339800,
+      "end_ms": 341240,
+      "speaker": "amber",
+      "fra": "Euh... Et le tarif,"
+    },
+    {
+      "start_ms": 341385,
+      "end_ms": 342680,
+      "speaker": "amber",
+      "fra": "combien par point ?"
+    },
+    {
+      "start_ms": 342760,
+      "end_ms": 345750,
+      "speaker": "akiha",
+      "fra": "Puisqu'il s'agit de remplacer les bâtonnets,"
+    },
+    {
+      "start_ms": 345840,
+      "end_ms": 348715,
+      "speaker": "akiha",
+      "fra": "un millilitre par point, bien sûr."
+    },
+    {
+      "start_ms": 348795,
+      "end_ms": 351580,
+      "speaker": "amber",
+      "fra": "U-un pour un, et la mise, c'est du sang ?!"
+    },
+    {
+      "start_ms": 351660,
+      "end_ms": 357560,
+      "speaker": "amber",
+      "fra": "Si je défausse la tuile qui vous fait gagner 3 900 points, je meurs sur le coup !"
+    },
+    {
+      "start_ms": 357640,
+      "end_ms": 361865,
+      "speaker": "amber",
+      "fra": "Trois mille neuf sangs ? Je refuse de mourir dans d'atroces souffrances !"
+    },
+    {
+      "start_ms": 361945,
+      "end_ms": 365805,
+      "speaker": "satsuki",
+      "fra": "Euh... Je boirai le plus lentement possible..."
+    },
+    {
+      "start_ms": 365885,
+      "end_ms": 367650,
+      "speaker": "amber",
+      "fra": "C'est encore pire !"
+    },
+    {
+      "start_ms": 367765,
+      "end_ms": 370170,
+      "speaker": "akiha",
+      "fra": "Tu protestes ? C'était ton idée !"
+    },
+    {
+      "start_ms": 370600,
+      "end_ms": 373705,
+      "speaker": "akiha",
+      "fra": "Pour le reste, les règles habituelles s'appliquent."
+    },
+    {
+      "start_ms": 373785,
+      "end_ms": 375705,
+      "speaker": "akiha",
+      "fra": "Tu as donc l'avantage, non ?"
+    },
+    {
+      "start_ms": 375785,
+      "end_ms": 377065,
+      "speaker": "amber",
+      "fra": "Hmm..."
+    },
+    {
+      "start_ms": 377145,
+      "end_ms": 378760,
+      "speaker": "amber",
+      "fra": "Très bien."
+    },
+    {
+      "start_ms": 378840,
+      "end_ms": 381570,
+      "speaker": "amber",
+      "fra": "Vu votre mine démoniaque, mademoiselle Akiha,"
+    },
+    {
+      "start_ms": 381650,
+      "end_ms": 383940,
+      "speaker": "amber",
+      "fra": "je vous propose un énorme avantage !"
+    },
+    {
+      "start_ms": 383985,
+      "end_ms": 385655,
+      "speaker": "akiha",
+      "fra": "Qui a une mine démoniaque ?!"
+    },
+    {
+      "start_ms": 385520,
+      "end_ms": 388850,
+      "speaker": "amber",
+      "fra": "Hiii ! C'est exactement la réaction que j'attendais !"
+    },
+    {
+      "start_ms": 388930,
+      "end_ms": 391960,
+      "speaker": "sion",
+      "fra": "Akiha, écoutons ce que le docteur a à dire."
+    },
+    {
+      "start_ms": 392445,
+      "end_ms": 393635,
+      "speaker": "amber",
+      "fra": "Ah, zut !"
+    },
+    {
+      "start_ms": 394070,
+      "end_ms": 395800,
+      "speaker": "satsuki",
+      "fra": "C'est quoi, cette sonnerie ?"
+    },
+    {
+      "start_ms": 395880,
+      "end_ms": 401300,
+      "speaker": "amber",
+      "fra": "Le Dr Ambre, Servant de la science, ne peut se matérialiser ici-bas que trois minutes !"
+    },
+    {
+      "start_ms": 401385,
+      "end_ms": 403275,
+      "speaker": "satsuki",
+      "fra": "C'est pas pratique, ça..."
+    },
+    {
+      "start_ms": 403490,
+      "end_ms": 405155,
+      "speaker": "amber",
+      "fra": "Sous la scène se cachent"
+    },
+    {
+      "start_ms": 405390,
+      "end_ms": 407630,
+      "speaker": "amber",
+      "fra": "des charges de C4. Dès qu'elles sauteront,"
+    },
+    {
+      "start_ms": 407710,
+      "end_ms": 411895,
+      "speaker": "amber",
+      "fra": "le Dr Ambre regagnera la merveilleuse planète Chimie !"
+    },
+    {
+      "start_ms": 412295,
+      "end_ms": 412645,
+      "speaker": "amber",
+      "fra": "Clic !"
+    },
+    {
+      "start_ms": 412555,
+      "end_ms": 414070,
+      "speaker": "akiha",
+      "fra": "Vite, maîtrisez-la !"
+    },
+    {
+      "start_ms": 414150,
+      "end_ms": 415450,
+      "speaker": "akiha",
+      "fra": "Un contact homme mort !"
+    },
+    {
+      "start_ms": 415615,
+      "end_ms": 416895,
+      "speaker": "akiha",
+      "fra": "Gardez sa main fermée !"
+    },
+    {
+      "start_ms": 417050,
+      "end_ms": 417460,
+      "speaker": "ries",
+      "fra": "Ha !"
+    },
+    {
+      "start_ms": 417125,
+      "end_ms": 418230,
+      "speaker": "amber",
+      "fra": "Hein ?! Ouf..."
+    },
+    {
+      "start_ms": 418310,
+      "end_ms": 422920,
+      "speaker": "amber",
+      "fra": "Aïe ! Non, par pitié, laissez ma capuche !"
+    },
+    {
+      "start_ms": 423000,
+      "end_ms": 427130,
+      "speaker": "amber",
+      "fra": "On va... on va deviner qui je suis !"
+    },
+    {
+      "start_ms": 427995,
+      "end_ms": 431320,
+      "speaker": "satsuki",
+      "fra": "Ah, vous tenez quand même à ce détail du scénario..."
+    },
+    {
+      "start_ms": 434330,
+      "end_ms": 436045,
+      "speaker": "akiha",
+      "fra": "Vraiment..."
+    },
+    {
+      "start_ms": 436615,
+      "end_ms": 439095,
+      "speaker": "akiha",
+      "fra": "Tu aurais dû repartir sagement dès l'entrée."
+    },
+    {
+      "start_ms": 439330,
+      "end_ms": 440695,
+      "speaker": "akiha",
+      "fra": "Toi alors..."
+    },
+    {
+      "start_ms": 440775,
+      "end_ms": 442300,
+      "speaker": "kohaku",
+      "fra": "Moi ? Je ne suis pas"
+    },
+    {
+      "start_ms": 442380,
+      "end_ms": 445890,
+      "speaker": "kohaku",
+      "fra": "le Dr Ambre de Chimie, qui sert l'amour et la justice !"
+    },
+    {
+      "start_ms": 446410,
+      "end_ms": 447130,
+      "speaker": "kohaku",
+      "fra": "Enfin, plus !"
+    },
+    {
+      "start_ms": 447130,
+      "end_ms": 450840,
+      "speaker": "akiha",
+      "fra": "Assez ! Lève-toi et marche au pas de charge !"
+    },
+    {
+      "start_ms": 450970,
+      "end_ms": 452020,
+      "speaker": "kohaku",
+      "fra": "Bien !"
+    }
+  ]
+}

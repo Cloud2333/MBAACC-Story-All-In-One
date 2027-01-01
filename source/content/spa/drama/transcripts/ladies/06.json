@@ -1,0 +1,1014 @@
+{
+  "source_sha256": "d5f650cc3572fcd90e10295a3c6828e28c2730030a40e5af249d7f39f4c829dc",
+  "duration_ms": 512013,
+  "cues": [
+    {
+      "start_ms": 11330,
+      "end_ms": 13385,
+      "speaker": "neco",
+      "spa": "¿Qué tal el día, miaudamas?"
+    },
+    {
+      "start_ms": 13465,
+      "end_ms": 16560,
+      "speaker": "neco",
+      "spa": "¡Vaya fiesta, señoritas! ¡Qué aliento tan «fresco»!"
+    },
+    {
+      "start_ms": 17220,
+      "end_ms": 20265,
+      "speaker": "neco",
+      "spa": "¿Desayunaron un banquete de carne cruda o qué?"
+    },
+    {
+      "start_ms": 20350,
+      "end_ms": 22370,
+      "speaker": "ries",
+      "spa": "Ah, ¿tanto se nota?"
+    },
+    {
+      "start_ms": 22450,
+      "end_ms": 25255,
+      "speaker": "neco",
+      "spa": "A mí no me disgusta, miau."
+    },
+    {
+      "start_ms": 25335,
+      "end_ms": 26985,
+      "speaker": "neco",
+      "spa": "En fin,"
+    },
+    {
+      "start_ms": 27065,
+      "end_ms": 29240,
+      "speaker": "neco",
+      "spa": "perdón por cortarles el paseo,"
+    },
+    {
+      "start_ms": 29870,
+      "end_ms": 33630,
+      "speaker": "neco",
+      "spa": "pero estamos filmando en la playa. Carretera cerrada."
+    },
+    {
+      "start_ms": 34045,
+      "end_ms": 36520,
+      "speaker": "arc",
+      "spa": "¿Eh? ¿Había algún letrero?"
+    },
+    {
+      "start_ms": 36600,
+      "end_ms": 40920,
+      "speaker": "neco",
+      "spa": "Mi compañero estaba en la bifurcación. ¿No lo vieron, miau?"
+    },
+    {
+      "start_ms": 41320,
+      "end_ms": 43860,
+      "speaker": "neco",
+      "spa": "Ah, ya... Mmm, entonces..."
+    },
+    {
+      "start_ms": 43940,
+      "end_ms": 45660,
+      "speaker": "neco",
+      "spa": "¿Tu licencia, por favor?"
+    },
+    {
+      "start_ms": 45940,
+      "end_ms": 49660,
+      "speaker": "arc",
+      "spa": "¿Una gata en un control de velocidad? ¿Juegas al gato y al ratón?"
+    },
+    {
+      "start_ms": 49740,
+      "end_ms": 51110,
+      "speaker": "neco",
+      "spa": "¡¿Miau?!"
+    },
+    {
+      "start_ms": 51190,
+      "end_ms": 54620,
+      "speaker": "neco",
+      "spa": "¿Qué? ¡N-no, nada de eso, miau!"
+    },
+    {
+      "start_ms": 54700,
+      "end_ms": 57260,
+      "speaker": "sion",
+      "spa": "En cuanto ve un gato, la gente normal"
+    },
+    {
+      "start_ms": 57650,
+      "end_ms": 59400,
+      "speaker": "sion",
+      "spa": "intuye el peligro"
+    },
+    {
+      "start_ms": 59480,
+      "end_ms": 62905,
+      "speaker": "sion",
+      "spa": "y evita tomar este desvío sin darse cuenta."
+    },
+    {
+      "start_ms": 63140,
+      "end_ms": 65690,
+      "speaker": "ries",
+      "spa": "Una barrera subliminal de ternura grotesca..."
+    },
+    {
+      "start_ms": 66175,
+      "end_ms": 70200,
+      "speaker": "ries",
+      "spa": "Qué desperdicio, no poder ver algo tan adorable."
+    },
+    {
+      "start_ms": 70310,
+      "end_ms": 73620,
+      "speaker": "satsuki",
+      "spa": "Y eso del rodaje... ¿Es una película o algo así?"
+    },
+    {
+      "start_ms": 74050,
+      "end_ms": 76050,
+      "speaker": "neco",
+      "spa": "¡Exactamiau!"
+    },
+    {
+      "start_ms": 76130,
+      "end_ms": 79690,
+      "speaker": "neco",
+      "spa": "Moe, sentai, robots gigantes y peleas de gatas de verdad,"
+    },
+    {
+      "start_ms": 79690,
+      "end_ms": 83155,
+      "speaker": "neco",
+      "spa": "¡todo al azar en una epopeya sobre lo efímero de la vida!"
+    },
+    {
+      "start_ms": 83235,
+      "end_ms": 86765,
+      "speaker": "neco",
+      "spa": "¡Robot Neco-Arc Rascacielos contra Mega-Hisui!"
+    },
+    {
+      "start_ms": 86845,
+      "end_ms": 89510,
+      "speaker": "neco",
+      "spa": "¡En Año Nuevo le toca llorar a todo EE. UU.!"
+    },
+    {
+      "start_ms": 89705,
+      "end_ms": 90475,
+      "speaker": "neco",
+      "spa": "¡Ojo ahí!"
+    },
+    {
+      "start_ms": 90555,
+      "end_ms": 91680,
+      "speaker": "arc",
+      "spa": "¿De Año Nuevo?"
+    },
+    {
+      "start_ms": 92275,
+      "end_ms": 96435,
+      "speaker": "neco",
+      "spa": "¡Y ya se decidió el estreno mundial! ¡Directo a DVD!"
+    },
+    {
+      "start_ms": 96515,
+      "end_ms": 99425,
+      "speaker": "ries",
+      "spa": "A mí se me acelera el pulso de oírlo,"
+    },
+    {
+      "start_ms": 99505,
+      "end_ms": 102170,
+      "speaker": "ries",
+      "spa": "pero hay que ser audaz para rodar sin un plan."
+    },
+    {
+      "start_ms": 102610,
+      "end_ms": 104265,
+      "speaker": "ries",
+      "spa": "Descuida."
+    },
+    {
+      "start_ms": 104345,
+      "end_ms": 107420,
+      "speaker": "ries",
+      "spa": "Si llega a salir, te prometo que compraré una copia."
+    },
+    {
+      "start_ms": 107465,
+      "end_ms": 108820,
+      "speaker": "neco",
+      "spa": "¡¿En serio?!"
+    },
+    {
+      "start_ms": 108900,
+      "end_ms": 111120,
+      "speaker": "neco",
+      "spa": "Con más clientes como tú,"
+    },
+    {
+      "start_ms": 111515,
+      "end_ms": 113740,
+      "speaker": "neco",
+      "spa": "el área multimedia de Great Cats Village"
+    },
+    {
+      "start_ms": 113740,
+      "end_ms": 116580,
+      "speaker": "neco",
+      "spa": "podría dormir tranquila, miau."
+    },
+    {
+      "start_ms": 116660,
+      "end_ms": 118640,
+      "speaker": "neco",
+      "spa": "Sí, ¡me caes bien!"
+    },
+    {
+      "start_ms": 118720,
+      "end_ms": 121100,
+      "speaker": "neco",
+      "spa": "Les perdono lo de la licencia."
+    },
+    {
+      "start_ms": 121300,
+      "end_ms": 123080,
+      "speaker": "neco",
+      "spa": "Es más, a ustedes las veo"
+    },
+    {
+      "start_ms": 123220,
+      "end_ms": 125805,
+      "speaker": "neco",
+      "spa": "sacando una licencia para matar sin pestañear"
+    },
+    {
+      "start_ms": 125805,
+      "end_ms": 127570,
+      "speaker": "neco",
+      "spa": "y liquidándome aquí mismo."
+    },
+    {
+      "start_ms": 127650,
+      "end_ms": 128720,
+      "speaker": "neco",
+      "spa": "¡Largo, largo!"
+    },
+    {
+      "start_ms": 128800,
+      "end_ms": 131785,
+      "speaker": "satsuki",
+      "spa": "¡¿Eh?! ¿No vas a detenernos?"
+    },
+    {
+      "start_ms": 131865,
+      "end_ms": 134720,
+      "speaker": "neco",
+      "spa": "Si pudiera, lo haría, miau."
+    },
+    {
+      "start_ms": 134800,
+      "end_ms": 137000,
+      "speaker": "neco",
+      "spa": "Voy última en la tabla de enfrentamientos,"
+    },
+    {
+      "start_ms": 137165,
+      "end_ms": 139370,
+      "speaker": "neco",
+      "spa": "¿cómo voy a detenerlas?"
+    },
+    {
+      "start_ms": 139450,
+      "end_ms": 141470,
+      "speaker": "neco",
+      "spa": "Menos a la egipcia de medias altas."
+    },
+    {
+      "start_ms": 142015,
+      "end_ms": 145500,
+      "speaker": "neco",
+      "spa": "¡De vampira está tan rota que me muero de rabia, miau!"
+    },
+    {
+      "start_ms": 145580,
+      "end_ms": 147620,
+      "speaker": "neco",
+      "spa": "Le quitan el combo infinito"
+    },
+    {
+      "start_ms": 148020,
+      "end_ms": 150420,
+      "speaker": "neco",
+      "spa": "¡¿y un combo fácil ya hace 5000 de daño?!"
+    },
+    {
+      "start_ms": 150500,
+      "end_ms": 152520,
+      "speaker": "neco",
+      "spa": "¡Deja de creerte la protagonista!"
+    },
+    {
+      "start_ms": 152715,
+      "end_ms": 154685,
+      "speaker": "satsuki",
+      "spa": "¡Ja, ja! ¡Qué genial!"
+    },
+    {
+      "start_ms": 154765,
+      "end_ms": 160340,
+      "speaker": "satsuki",
+      "spa": "¡El viaje a la playa viene con regalo! ¡Vamos a ver cómo filman, chicas!"
+    },
+    {
+      "start_ms": 160420,
+      "end_ms": 162430,
+      "speaker": "ries",
+      "spa": "Sí, me apunto."
+    },
+    {
+      "start_ms": 162510,
+      "end_ms": 164020,
+      "speaker": "ries",
+      "spa": "Parece divertido."
+    },
+    {
+      "start_ms": 164100,
+      "end_ms": 165920,
+      "speaker": "ries",
+      "spa": "Por cierto, belleza."
+    },
+    {
+      "start_ms": 166000,
+      "end_ms": 167275,
+      "speaker": "ries",
+      "spa": "En el rodaje,"
+    },
+    {
+      "start_ms": 167355,
+      "end_ms": 169815,
+      "speaker": "ries",
+      "spa": "¿hay muchos bichos tan raros como tú?"
+    },
+    {
+      "start_ms": 169895,
+      "end_ms": 170660,
+      "speaker": "neco",
+      "spa": "Sí."
+    },
+    {
+      "start_ms": 170740,
+      "end_ms": 173850,
+      "speaker": "neco",
+      "spa": "Tantos que hasta yo estoy harta de verlos."
+    },
+    {
+      "start_ms": 174035,
+      "end_ms": 177780,
+      "speaker": "ries",
+      "spa": "Mmm... Una playa llena de gatos..."
+    },
+    {
+      "start_ms": 179820,
+      "end_ms": 183050,
+      "speaker": "ries",
+      "spa": "Vine a la playa y acabé en el paraíso..."
+    },
+    {
+      "start_ms": 183585,
+      "end_ms": 187595,
+      "speaker": "ries",
+      "spa": "Una playa en el paraíso... ¡Un playaíso!"
+    },
+    {
+      "start_ms": 188445,
+      "end_ms": 192120,
+      "speaker": "arc",
+      "spa": "Mmm... A mí me da igual."
+    },
+    {
+      "start_ms": 192200,
+      "end_ms": 193250,
+      "speaker": "arc",
+      "spa": "¿Y tú, Sion?"
+    },
+    {
+      "start_ms": 193355,
+      "end_ms": 196135,
+      "speaker": "sion",
+      "spa": "Si nadie se opone, por mí está bien."
+    },
+    {
+      "start_ms": 196215,
+      "end_ms": 197650,
+      "speaker": "neco",
+      "spa": "¿Ah, sí?"
+    },
+    {
+      "start_ms": 197730,
+      "end_ms": 201770,
+      "speaker": "neco",
+      "spa": "Si tantas ganas tienen de ver el rodaje, adelante."
+    },
+    {
+      "start_ms": 201850,
+      "end_ms": 206135,
+      "speaker": "neco",
+      "spa": "¡Pero si mueren no respondo, locas del volante!"
+    },
+    {
+      "start_ms": 206135,
+      "end_ms": 207370,
+      "speaker": "arc",
+      "spa": "¿Y eso?"
+    },
+    {
+      "start_ms": 207450,
+      "end_ms": 210290,
+      "speaker": "arc",
+      "spa": "Solo nadaremos cerca. No vamos a actuar."
+    },
+    {
+      "start_ms": 210645,
+      "end_ms": 211430,
+      "speaker": "arc",
+      "spa": "¿Hay problema?"
+    },
+    {
+      "start_ms": 211510,
+      "end_ms": 213260,
+      "speaker": "neco",
+      "spa": "Es que... miau..."
+    },
+    {
+      "start_ms": 213360,
+      "end_ms": 216985,
+      "speaker": "neco",
+      "spa": "Enterramos bombas de miaupalm por toda la playa para el rodaje"
+    },
+    {
+      "start_ms": 217405,
+      "end_ms": 221140,
+      "speaker": "neco",
+      "spa": "¡y ya no sabemos dónde están, miau!"
+    },
+    {
+      "start_ms": 221220,
+      "end_ms": 221835,
+      "speaker": "satsuki",
+      "spa": "¡¿Eh?!"
+    },
+    {
+      "start_ms": 221285,
+      "end_ms": 222885,
+      "speaker": "arc",
+      "spa": "¡¿Qué?!"
+    },
+    {
+      "start_ms": 223040,
+      "end_ms": 224760,
+      "speaker": "sion",
+      "spa": "Por si acaso, acláreme algo."
+    },
+    {
+      "start_ms": 224840,
+      "end_ms": 227835,
+      "speaker": "sion",
+      "spa": "¿Napalm del que produce unas llamaradas enormes?"
+    },
+    {
+      "start_ms": 227915,
+      "end_ms": 232905,
+      "speaker": "neco",
+      "spa": "¡Sí! ¡Del que hace unas bolas de fuego gigantes y geniales!"
+    },
+    {
+      "start_ms": 232985,
+      "end_ms": 238810,
+      "speaker": "neco",
+      "spa": "¡Un barril entero por bomba! ¡Sin exagerar, tienen la potencia de un arma de guerra!"
+    },
+    {
+      "start_ms": 238890,
+      "end_ms": 241165,
+      "speaker": "neco",
+      "spa": "¡Pisa una y te vuelves ceniza!"
+    },
+    {
+      "start_ms": 241580,
+      "end_ms": 245065,
+      "speaker": "neco",
+      "spa": "Y esa Z que llevan los barriles... ¡es la Z de zeta!"
+    },
+    {
+      "start_ms": 245145,
+      "end_ms": 248615,
+      "speaker": "ries",
+      "spa": "¡Qué locura! ¿Por qué no marcaron dónde estaban?"
+    },
+    {
+      "start_ms": 248695,
+      "end_ms": 252980,
+      "speaker": "neco",
+      "spa": "Porque si sabes dónde están, sin querer acabas esquivándolas, ¿no?"
+    },
+    {
+      "start_ms": 253060,
+      "end_ms": 256440,
+      "speaker": "neco",
+      "spa": "¡Y el director se pone furioso en cuanto te ve hacerlo!"
+    },
+    {
+      "start_ms": 256830,
+      "end_ms": 259205,
+      "speaker": "neco",
+      "spa": "Le obsesiona que actuemos con naturalidad."
+    },
+    {
+      "start_ms": 259000,
+      "end_ms": 262260,
+      "speaker": "satsuki",
+      "spa": "¡Despidan a ese artista engreído!"
+    },
+    {
+      "start_ms": 262340,
+      "end_ms": 266615,
+      "speaker": "neco",
+      "spa": "¿Qué importa quedar hechas ceniza? ¡Si son vampiras, miau!"
+    },
+    {
+      "start_ms": 266825,
+      "end_ms": 270890,
+      "speaker": "neco",
+      "spa": "Ah, y ya van a filmar el combate entre los dos robots gigantes."
+    },
+    {
+      "start_ms": 270970,
+      "end_ms": 272055,
+      "speaker": "neco",
+      "spa": "¡Peligro, miau!"
+    },
+    {
+      "start_ms": 272135,
+      "end_ms": 274600,
+      "speaker": "sion",
+      "spa": "Me intriga qué clase de película será,"
+    },
+    {
+      "start_ms": 274680,
+      "end_ms": 276685,
+      "speaker": "sion",
+      "spa": "pero dejemos eso de lado."
+    },
+    {
+      "start_ms": 277050,
+      "end_ms": 279895,
+      "speaker": "sion",
+      "spa": "Los robots son efectos especiales, ¿verdad?"
+    },
+    {
+      "start_ms": 279975,
+      "end_ms": 282150,
+      "speaker": "neco",
+      "spa": "Je, je... Ahí está el detalle."
+    },
+    {
+      "start_ms": 282230,
+      "end_ms": 284435,
+      "speaker": "neco",
+      "spa": "Como no hay dinero para CGI,"
+    },
+    {
+      "start_ms": 284700,
+      "end_ms": 287535,
+      "speaker": "neco",
+      "spa": "¡los robots gigantes son de verdad, miau!"
+    },
+    {
+      "start_ms": 287615,
+      "end_ms": 289880,
+      "speaker": "neco",
+      "spa": "Solo las piernas miden unos diez metros"
+    },
+    {
+      "start_ms": 290170,
+      "end_ms": 291950,
+      "speaker": "neco",
+      "spa": "¡y son de metal!"
+    },
+    {
+      "start_ms": 292095,
+      "end_ms": 296180,
+      "speaker": "neco",
+      "spa": "¡Así que aunque te pisen un poquito, duele horrores!"
+    },
+    {
+      "start_ms": 296260,
+      "end_ms": 297510,
+      "speaker": "neco",
+      "spa": "O sea, te mueres."
+    },
+    {
+      "start_ms": 297590,
+      "end_ms": 300120,
+      "speaker": "neco",
+      "spa": "Mira, hasta se ve desde aquí, ¿no?"
+    },
+    {
+      "start_ms": 302035,
+      "end_ms": 303370,
+      "speaker": "arc",
+      "spa": "¡Ah, es verdad!"
+    },
+    {
+      "start_ms": 303605,
+      "end_ms": 308085,
+      "speaker": "satsuki",
+      "spa": "¡Una criada gigantesca nos está mirando desde el otro lado de la montaña!"
+    },
+    {
+      "start_ms": 308165,
+      "end_ms": 312630,
+      "speaker": "ries",
+      "spa": "Es el autómata de aquella vez... Qué obra de arte..."
+    },
+    {
+      "start_ms": 313670,
+      "end_ms": 317750,
+      "speaker": "sion",
+      "spa": "Levantar una estructura tan grande y compleja en la arena..."
+    },
+    {
+      "start_ms": 318335,
+      "end_ms": 321085,
+      "speaker": "sion",
+      "spa": "Una proeza técnica a la altura de las pirámides."
+    },
+    {
+      "start_ms": 321510,
+      "end_ms": 325565,
+      "speaker": "ries",
+      "spa": "Pero, con lo que cuesta construir algo tan enorme,"
+    },
+    {
+      "start_ms": 325645,
+      "end_ms": 328395,
+      "speaker": "ries",
+      "spa": "¿no salía más barato usar CGI?"
+    },
+    {
+      "start_ms": 328570,
+      "end_ms": 332450,
+      "speaker": "neco",
+      "spa": "¡Es que nos lo regalaron! ¡Ni un centavo, miau!"
+    },
+    {
+      "start_ms": 332530,
+      "end_ms": 333730,
+      "speaker": "satsuki",
+      "spa": "¡¿Un regalo?!"
+    },
+    {
+      "start_ms": 334100,
+      "end_ms": 337240,
+      "speaker": "sion",
+      "spa": "Regalarles un robot de ese calibre..."
+    },
+    {
+      "start_ms": 337800,
+      "end_ms": 339600,
+      "speaker": "sion",
+      "spa": "¿Qué gran organización fue?"
+    },
+    {
+      "start_ms": 339650,
+      "end_ms": 345015,
+      "speaker": "neco",
+      "spa": "Mmm... Los detalles son de alto secreto. Sin comentarios, miau."
+    },
+    {
+      "start_ms": 345180,
+      "end_ms": 346745,
+      "speaker": "neco",
+      "spa": "Una yandere que amo y odio"
+    },
+    {
+      "start_ms": 346770,
+      "end_ms": 349550,
+      "speaker": "neco",
+      "spa": "me mandó sal, ¡a mí, su rival! Y dulce, miau."
+    },
+    {
+      "start_ms": 349680,
+      "end_ms": 352140,
+      "speaker": "neco",
+      "spa": "¡Ando por las nubes!"
+    },
+    {
+      "start_ms": 356370,
+      "end_ms": 357570,
+      "speaker": "arc",
+      "spa": "¿Qué es ese ruido?"
+    },
+    {
+      "start_ms": 357765,
+      "end_ms": 358715,
+      "speaker": "neco",
+      "spa": "¿Oh?"
+    },
+    {
+      "start_ms": 358795,
+      "end_ms": 361500,
+      "speaker": "neco",
+      "spa": "Es «Pisé al gato», el código de emergencia"
+    },
+    {
+      "start_ms": 361500,
+      "end_ms": 364345,
+      "speaker": "neco",
+      "spa": "secreto y comprimido. ¡Qué dulzura, miau!"
+    },
+    {
+      "start_ms": 365185,
+      "end_ms": 366680,
+      "speaker": "ries",
+      "spa": "Es de otro mundo..."
+    },
+    {
+      "start_ms": 366680,
+      "end_ms": 368200,
+      "speaker": "ries",
+      "spa": "Esta disonancia caótica..."
+    },
+    {
+      "start_ms": 368510,
+      "end_ms": 370100,
+      "speaker": "ries",
+      "spa": "casi despierta mi sexto sentido"
+    },
+    {
+      "start_ms": 370145,
+      "end_ms": 372520,
+      "speaker": "ries",
+      "spa": "y me envuelve en una dulce adicción..."
+    },
+    {
+      "start_ms": 372600,
+      "end_ms": 374120,
+      "speaker": "neco",
+      "spa": "Mensaje del equipo, miau."
+    },
+    {
+      "start_ms": 374200,
+      "end_ms": 376080,
+      "speaker": "neco",
+      "spa": "Mmm... ¿Qué dice?"
+    },
+    {
+      "start_ms": 376340,
+      "end_ms": 381300,
+      "speaker": "neco",
+      "spa": "«Mega-Hisui pisó miaupalm. Daños graves. Caerá en 60 segundos»."
+    },
+    {
+      "start_ms": 381380,
+      "end_ms": 385945,
+      "speaker": "neco",
+      "spa": "«Evacúen todos. El director se hundirá con su nave»."
+    },
+    {
+      "start_ms": 386420,
+      "end_ms": 387845,
+      "speaker": "neco",
+      "spa": "¡Eso dicen!"
+    },
+    {
+      "start_ms": 387925,
+      "end_ms": 389150,
+      "speaker": "neco",
+      "spa": "¡Miaujajá!"
+    },
+    {
+      "start_ms": 388160,
+      "end_ms": 389685,
+      "speaker": "satsuki",
+      "spa": "¡¿Quéééé?!"
+    },
+    {
+      "start_ms": 389765,
+      "end_ms": 391400,
+      "speaker": "ries",
+      "spa": "¡Espera! ¡Ya se inclina!"
+    },
+    {
+      "start_ms": 391455,
+      "end_ms": 392795,
+      "speaker": "sion",
+      "spa": "Tranquila, Ries."
+    },
+    {
+      "start_ms": 392875,
+      "end_ms": 398630,
+      "speaker": "sion",
+      "spa": "Por el ángulo, caerá al mar. La probabilidad de que nos aplaste no supera el 0,01 %."
+    },
+    {
+      "start_ms": 398710,
+      "end_ms": 400470,
+      "speaker": "satsuki",
+      "spa": "¡¿Y la ola que va a levantar?!"
+    },
+    {
+      "start_ms": 400970,
+      "end_ms": 405975,
+      "speaker": "sion",
+      "spa": "Cierto. Pero, por enorme que sea, es un armazón hueco de utilería."
+    },
+    {
+      "start_ms": 406080,
+      "end_ms": 408435,
+      "speaker": "sion",
+      "spa": "Dudo que levante una ola muy grande."
+    },
+    {
+      "start_ms": 408515,
+      "end_ms": 411695,
+      "speaker": "neco",
+      "spa": "Pues no, por dentro está llena hasta el tope."
+    },
+    {
+      "start_ms": 411775,
+      "end_ms": 413710,
+      "speaker": "neco",
+      "spa": "Sobre todo de cosas que explotan."
+    },
+    {
+      "start_ms": 414305,
+      "end_ms": 416490,
+      "speaker": "neco",
+      "spa": "¡Qué vida tan plena... de explosivos!"
+    },
+    {
+      "start_ms": 416695,
+      "end_ms": 420350,
+      "speaker": "arc",
+      "spa": "¡Uy! ¡Ni yo puedo con una ola de ese tamaño!"
+    },
+    {
+      "start_ms": 420430,
+      "end_ms": 423435,
+      "speaker": "arc",
+      "spa": "¡Sujétense todas, voy a acelerar!"
+    },
+    {
+      "start_ms": 424635,
+      "end_ms": 425600,
+      "speaker": "neco",
+      "spa": "¡Miauuu!"
+    },
+    {
+      "start_ms": 425680,
+      "end_ms": 427655,
+      "speaker": "neco",
+      "spa": "¡Alto! ¡Si huyen, disparo!"
+    },
+    {
+      "start_ms": 427735,
+      "end_ms": 431420,
+      "speaker": "neco",
+      "spa": "¡Aaaaah! ¡¿Adónde se fue mi puño cohete?!"
+    },
+    {
+      "start_ms": 433875,
+      "end_ms": 436915,
+      "speaker": "satsuki",
+      "spa": "¡Ah! ¡La criada se está cayendo al mar!"
+    },
+    {
+      "start_ms": 436995,
+      "end_ms": 439220,
+      "speaker": "arc",
+      "spa": "¡Sacchin, la primera ola! ¡Sube la ventana!"
+    },
+    {
+      "start_ms": 439575,
+      "end_ms": 440775,
+      "speaker": "arc",
+      "spa": "¡Y reza!"
+    },
+    {
+      "start_ms": 440925,
+      "end_ms": 442800,
+      "speaker": "satsuki",
+      "spa": "¡S-sí!"
+    },
+    {
+      "start_ms": 457190,
+      "end_ms": 459850,
+      "speaker": "satsuki",
+      "spa": "¡Un muro! ¡Se nos viene encima un muro, Sion!"
+    },
+    {
+      "start_ms": 460325,
+      "end_ms": 464520,
+      "speaker": "satsuki",
+      "spa": "¡Aaaah! ¡¿Qué hicieron para levantar una ola tan alta?!"
+    },
+    {
+      "start_ms": 464625,
+      "end_ms": 466540,
+      "speaker": "ries",
+      "spa": "¡Mide al menos cincuenta metros!"
+    },
+    {
+      "start_ms": 466620,
+      "end_ms": 468580,
+      "speaker": "ries",
+      "spa": "¡Sion! ¿Se te ocurre algo?"
+    },
+    {
+      "start_ms": 468660,
+      "end_ms": 471875,
+      "speaker": "sion",
+      "spa": "Por supuesto. Una técnica especial de Polvo de Osiris"
+    },
+    {
+      "start_ms": 471955,
+      "end_ms": 475190,
+      "speaker": "sion",
+      "spa": "llamada «Créditos finales» crea una ola de arena roja."
+    },
+    {
+      "start_ms": 475355,
+      "end_ms": 477425,
+      "speaker": "sion",
+      "spa": "Lo más seguro es bloquear."
+    },
+    {
+      "start_ms": 477505,
+      "end_ms": 479240,
+      "speaker": "sion",
+      "spa": "Los nombres entre paréntesis"
+    },
+    {
+      "start_ms": 479320,
+      "end_ms": 481615,
+      "speaker": "sion",
+      "spa": "aluden a métodos de observación astral..."
+    },
+    {
+      "start_ms": 481695,
+      "end_ms": 483800,
+      "speaker": "ries",
+      "spa": "¡Maldición, se congeló!"
+    },
+    {
+      "start_ms": 483880,
+      "end_ms": 486100,
+      "speaker": "ries",
+      "spa": "¡Siempre haces eso cuando hay líos!"
+    },
+    {
+      "start_ms": 486240,
+      "end_ms": 488690,
+      "speaker": "arc",
+      "spa": "¡Aaah, no hay manera!"
+    },
+    {
+      "start_ms": 488770,
+      "end_ms": 491930,
+      "speaker": "arc",
+      "spa": "¡Todas firmes! ¡Prepárense para el impacto!"
+    },
+    {
+      "start_ms": 493545,
+      "end_ms": 495815,
+      "speaker": "arc",
+      "spa": "¡Con suerte nos volvemos a ver!"
+    },
+    {
+      "start_ms": 495895,
+      "end_ms": 497100,
+      "speaker": "arc",
+      "spa": "¡A correr!"
+    },
+    {
+      "start_ms": 498650,
+      "end_ms": 502885,
+      "speaker": "satsuki",
+      "spa": "¡¿Qué?! ¡Rompió la puerta del auto y salió corriendo ella sola!"
+    },
+    {
+      "start_ms": 502965,
+      "end_ms": 504960,
+      "speaker": "satsuki",
+      "spa": "¡Aaaaaaah!"
+    }
+  ]
+}

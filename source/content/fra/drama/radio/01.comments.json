@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "start_ms": 292333,
+      "end_ms": 296000,
+      "y": 14,
+      "fra": "Je te regarde !! Allez, Satsuki !!"
+    },
+    {
+      "start_ms": 321967,
+      "end_ms": 325667,
+      "y": 14,
+      "fra": "Ce qu'on a brillé, nous, ce jour-là !!"
+    },
+    {
+      "start_ms": 495600,
+      "end_ms": 499700,
+      "y": 15,
+      "fra": "Moi, je veux t'entendre !! Chante, Satsuki !!"
+    },
+    {
+      "start_ms": 511000,
+      "end_ms": 514867,
+      "y": 14,
+      "fra": "J'en achète une en rentrant ! Attends-moi, Satsuki !!"
+    },
+    {
+      "start_ms": 520633,
+      "end_ms": 523867,
+      "y": 53,
+      "fra": "Mais non, rien de bizarre ici !"
+    },
+    {
+      "start_ms": 562633,
+      "end_ms": 567667,
+      "y": 14,
+      "fra": "« Rojiura » + « rajio » = « Rojiurajio », Radio Ruelle ! Bien trouvé, Satsuki !!"
+    },
+    {
+      "start_ms": 583400,
+      "end_ms": 586633,
+      "y": 14,
+      "fra": "Je... je ne ferais jamais une chose pareille !!"
+    },
+    {
+      "start_ms": 645900,
+      "end_ms": 649067,
+      "y": 14,
+      "fra": "Ça cloche de partout, là..."
+    },
+    {
+      "start_ms": 723533,
+      "end_ms": 726733,
+      "y": 68,
+      "fra": "Hein ? C'est déjà fini ?"
+    }
+  ],
+  "sign": {
+    "start_ms": 717567,
+    "end_ms": 760000,
+    "y": 101,
+    "fra": "Prochaine émission : quand le soleil se sera levé... puis recouché !!"
+  },
+  "source_sha256": "0cf9029b2f406add1edb5eec5df6f4526d8f436b0999e53600668693d9937bf8"
+}

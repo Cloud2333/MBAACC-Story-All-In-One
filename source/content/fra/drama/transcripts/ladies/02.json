@@ -1,0 +1,204 @@
+{
+  "source_sha256": "2024436648529193ee38fb18108c5b67a4bc2e74d15ff3051c6a232e63c8ee84",
+  "duration_ms": 81987,
+  "cues": [
+    {
+      "start_ms": 3085,
+      "end_ms": 4110,
+      "speaker": "arc",
+      "fra": "Coucou !"
+    },
+    {
+      "start_ms": 4190,
+      "end_ms": 5145,
+      "speaker": "arc",
+      "fra": "On m'appelle ?"
+    },
+    {
+      "start_ms": 5225,
+      "end_ms": 5840,
+      "speaker": "arc",
+      "fra": "Y a quoi ?"
+    },
+    {
+      "start_ms": 5920,
+      "end_ms": 8375,
+      "speaker": "sion",
+      "fra": "Désolée de vous avoir fait venir."
+    },
+    {
+      "start_ms": 8540,
+      "end_ms": 9520,
+      "speaker": "sion",
+      "fra": "C'est Satsuki..."
+    },
+    {
+      "start_ms": 9560,
+      "end_ms": 12880,
+      "speaker": "satsuki",
+      "fra": "Euh, j'aimerais aller à la piscine tout de suite !"
+    },
+    {
+      "start_ms": 12950,
+      "end_ms": 13700,
+      "speaker": "arc",
+      "fra": "Oh !"
+    },
+    {
+      "start_ms": 13780,
+      "end_ms": 14860,
+      "speaker": "arc",
+      "fra": "Super, super !"
+    },
+    {
+      "start_ms": 14860,
+      "end_ms": 15910,
+      "speaker": "arc",
+      "fra": "On y va, on y va !"
+    },
+    {
+      "start_ms": 15990,
+      "end_ms": 18770,
+      "speaker": "satsuki",
+      "fra": "Ah, attendez, ne tirez pas... !"
+    },
+    {
+      "start_ms": 16130,
+      "end_ms": 21020,
+      "speaker": "arc",
+      "fra": "Allez, allez, ça ira ! La piscine, la piscine ! Let's go !"
+    },
+    {
+      "start_ms": 19750,
+      "end_ms": 23920,
+      "speaker": "satsuki",
+      "fra": "Aïe, aïe, aïe, aïe ! Ah ! N-non !"
+    },
+    {
+      "start_ms": 24000,
+      "end_ms": 25940,
+      "speaker": "satsuki",
+      "fra": "Arrêtez, Arcueid !"
+    },
+    {
+      "start_ms": 26495,
+      "end_ms": 28590,
+      "speaker": "satsuki",
+      "fra": "Ma... ma main ! Vous allez l'arracher !"
+    },
+    {
+      "start_ms": 28725,
+      "end_ms": 31340,
+      "speaker": "arc",
+      "fra": "Hmm ? On ne va pas à la piscine ?"
+    },
+    {
+      "start_ms": 31420,
+      "end_ms": 34820,
+      "speaker": "satsuki",
+      "fra": "Euh, c'est qu'en plein jour, il y a le soleil..."
+    },
+    {
+      "start_ms": 34910,
+      "end_ms": 40330,
+      "speaker": "arc",
+      "fra": "Oui ! Grand soleil, grand soleil ! Pas un nuage de pluie en vue, tout va bien !"
+    },
+    {
+      "start_ms": 40330,
+      "end_ms": 43240,
+      "speaker": "satsuki",
+      "fra": "Ouaaah ! Mais moi, je ne le supporte pas !"
+    },
+    {
+      "start_ms": 43320,
+      "end_ms": 45280,
+      "speaker": "arc",
+      "fra": "Hein ? Il t'éblouit trop ?"
+    },
+    {
+      "start_ms": 45360,
+      "end_ms": 49650,
+      "speaker": "arc",
+      "fra": "Bizarre... Avec si peu de soleil, on peut le regarder en face, d'habitude, non ?"
+    },
+    {
+      "start_ms": 49720,
+      "end_ms": 52265,
+      "speaker": "satsuki",
+      "fra": "Même les humains ne peuvent pas faire ça !"
+    },
+    {
+      "start_ms": 52425,
+      "end_ms": 57350,
+      "speaker": "ries",
+      "fra": "Sion, trop atypique comme modèle, non ?"
+    },
+    {
+      "start_ms": 52970,
+      "end_ms": 60040,
+      "speaker": "arc",
+      "fra": "Allez, allez ! Piscine, piscine ! Let's go !"
+    },
+    {
+      "start_ms": 55005,
+      "end_ms": 60100,
+      "speaker": "satsuki",
+      "fra": "Attendez, non ! Aïe, aïe, aïe, aïe !"
+    },
+    {
+      "start_ms": 58600,
+      "end_ms": 59893,
+      "speaker": "sion",
+      "fra": "Il semblerait, oui."
+    },
+    {
+      "start_ms": 60440,
+      "end_ms": 63255,
+      "speaker": "sion",
+      "fra": "Je pensais qu'elle avait une technique bien à elle."
+    },
+    {
+      "start_ms": 63560,
+      "end_ms": 65520,
+      "speaker": "sion",
+      "fra": "Elle est juste tête en l'air."
+    },
+    {
+      "start_ms": 66060,
+      "end_ms": 67180,
+      "speaker": "sion",
+      "fra": "Tant pis."
+    },
+    {
+      "start_ms": 67260,
+      "end_ms": 70170,
+      "speaker": "sion",
+      "fra": "Ça ne m'enchante guère, mais essayons le plan B."
+    },
+    {
+      "start_ms": 70385,
+      "end_ms": 71520,
+      "speaker": "ries",
+      "fra": "C'est-à-dire ?"
+    },
+    {
+      "start_ms": 71600,
+      "end_ms": 72915,
+      "speaker": "sion",
+      "fra": "J'en connais une autre"
+    },
+    {
+      "start_ms": 72995,
+      "end_ms": 75500,
+      "speaker": "sion",
+      "fra": "qui défie tout autant la raison."
+    },
+    {
+      "start_ms": 75930,
+      "end_ms": 78340,
+      "speaker": "sion",
+      "fra": "Allons la voir, ce sera plus rapide."
+    }
+  ]
+}

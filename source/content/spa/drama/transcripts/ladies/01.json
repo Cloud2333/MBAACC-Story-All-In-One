@@ -1,0 +1,654 @@
+{
+  "source_sha256": "71ec4adae3c34d591f0064022e0413bb21d8769ed54cbb8e40d3609d7be0e468",
+  "duration_ms": 412853,
+  "cues": [
+    {
+      "start_ms": 3625,
+      "end_ms": 9480,
+      "speaker": "ries",
+      "spa": "(Principios de agosto. Tráfico: unos cien autos por hora.)"
+    },
+    {
+      "start_ms": 9560,
+      "end_ms": 13910,
+      "speaker": "ries",
+      "spa": "(Ferrocarril estatal: al menos varios cientos de pasajeros al día.)"
+    },
+    {
+      "start_ms": 14100,
+      "end_ms": 17430,
+      "speaker": "ries",
+      "spa": "(Temperatura: probablemente más de 36 grados.)"
+    },
+    {
+      "start_ms": 18565,
+      "end_ms": 22300,
+      "speaker": "ries",
+      "spa": "(Aquel verano hacía tanto calor que costaba respirar...)"
+    },
+    {
+      "start_ms": 22380,
+      "end_ms": 28250,
+      "speaker": "ries",
+      "spa": "(«Como un pez que se asfixia», dijo alguien. O quizá no.)"
+    },
+    {
+      "start_ms": 29735,
+      "end_ms": 32285,
+      "speaker": "ries",
+      "spa": "(Así empezó mi verano.)"
+    },
+    {
+      "start_ms": 32365,
+      "end_ms": 34830,
+      "speaker": "ries",
+      "spa": "(El verano de Riesbyfe Stridberg.)"
+    },
+    {
+      "start_ms": 35415,
+      "end_ms": 39875,
+      "speaker": "ries",
+      "spa": "(Resuelto lo de TATARI, por varias razones dejé de ser caballera de la Santa Iglesia.)"
+    },
+    {
+      "start_ms": 40260,
+      "end_ms": 44770,
+      "speaker": "ries",
+      "spa": "(Ahora miro desde un callejón la avenida, que arde como una sartén.)"
+    },
+    {
+      "start_ms": 45790,
+      "end_ms": 48505,
+      "speaker": "ries",
+      "spa": "(El verano japonés es más caluroso de lo que oí.)"
+    },
+    {
+      "start_ms": 48585,
+      "end_ms": 51320,
+      "speaker": "ries",
+      "spa": "(Más calor y humedad que en Suecia, con creces.)"
+    },
+    {
+      "start_ms": 51890,
+      "end_ms": 55640,
+      "speaker": "ries",
+      "spa": "(Creo que empiezo a entender la religiosidad japonesa.)"
+    },
+    {
+      "start_ms": 56425,
+      "end_ms": 59535,
+      "speaker": "ries",
+      "spa": "(Entrenar el espíritu en un clima tan duro...)"
+    },
+    {
+      "start_ms": 59615,
+      "end_ms": 60765,
+      "speaker": "ries",
+      "spa": "(Ahora lo veo.)"
+    },
+    {
+      "start_ms": 60845,
+      "end_ms": 63415,
+      "speaker": "ries",
+      "spa": "(Con razón es tan enrevesado el zen.)"
+    },
+    {
+      "start_ms": 68255,
+      "end_ms": 72470,
+      "speaker": "sion",
+      "spa": "Mmm. Esto sí que es entretenimiento."
+    },
+    {
+      "start_ms": 72815,
+      "end_ms": 74785,
+      "speaker": "sion",
+      "spa": "¿Así culmina la industria otaku?"
+    },
+    {
+      "start_ms": 74865,
+      "end_ms": 78650,
+      "speaker": "sion",
+      "spa": "¿En un bucle infinito de obras de fans basadas en obras de fans?"
+    },
+    {
+      "start_ms": 79570,
+      "end_ms": 81900,
+      "speaker": "sion",
+      "spa": "Hasta Frank Tipler se sorprendería."
+    },
+    {
+      "start_ms": 82715,
+      "end_ms": 85590,
+      "speaker": "ries",
+      "spa": "(La que lee una revista vieja a la sombra es Sion.)"
+    },
+    {
+      "start_ms": 85885,
+      "end_ms": 89430,
+      "speaker": "ries",
+      "spa": "(El brillo del sudor en su frente tiene cierto encanto.)"
+    },
+    {
+      "start_ms": 90580,
+      "end_ms": 94200,
+      "speaker": "ries",
+      "spa": "(Es una alquimista brillante y amiga mía.)"
+    },
+    {
+      "start_ms": 94800,
+      "end_ms": 98850,
+      "speaker": "ries",
+      "spa": "(Si volviera al Instituto Atlas, sería la próxima directora.)"
+    },
+    {
+      "start_ms": 98930,
+      "end_ms": 101620,
+      "speaker": "ries",
+      "spa": "(Por algún motivo, adora vivir en la calle.)"
+    },
+    {
+      "start_ms": 102710,
+      "end_ms": 107480,
+      "speaker": "ries",
+      "spa": "(Como es medio vampira, aún puede darse el lujo de sentir calor.)"
+    },
+    {
+      "start_ms": 109685,
+      "end_ms": 113395,
+      "speaker": "satsuki",
+      "spa": "Ay... Me muero de hambre..."
+    },
+    {
+      "start_ms": 113475,
+      "end_ms": 115790,
+      "speaker": "satsuki",
+      "spa": "Y de sed..."
+    },
+    {
+      "start_ms": 115885,
+      "end_ms": 119355,
+      "speaker": "satsuki",
+      "spa": "¿Eh? ¡Ries! ¿Aquí a mediodía?"
+    },
+    {
+      "start_ms": 119565,
+      "end_ms": 121620,
+      "speaker": "satsuki",
+      "spa": "¿Hoy no tienes que tocar el violín?"
+    },
+    {
+      "start_ms": 121700,
+      "end_ms": 124620,
+      "speaker": "ries",
+      "spa": "No. Por eso que llaman «vacaciones de Obon»,"
+    },
+    {
+      "start_ms": 124700,
+      "end_ms": 127150,
+      "speaker": "ries",
+      "spa": "parece que cierran el local dos días."
+    },
+    {
+      "start_ms": 127275,
+      "end_ms": 130650,
+      "speaker": "ries",
+      "spa": "Me avisaron tan tarde que no pude hacer otros planes."
+    },
+    {
+      "start_ms": 130865,
+      "end_ms": 132820,
+      "speaker": "ries",
+      "spa": "Y aquí estoy, sin nada que hacer."
+    },
+    {
+      "start_ms": 132900,
+      "end_ms": 135955,
+      "speaker": "satsuki",
+      "spa": "Con razón sigues de traje."
+    },
+    {
+      "start_ms": 136035,
+      "end_ms": 137860,
+      "speaker": "satsuki",
+      "spa": "¡Pero qué increíble!"
+    },
+    {
+      "start_ms": 137940,
+      "end_ms": 140405,
+      "speaker": "satsuki",
+      "spa": "Ries, ¡ni una gota de sudor!"
+    },
+    {
+      "start_ms": 140485,
+      "end_ms": 146170,
+      "speaker": "ries",
+      "spa": "Ah, sí... Es que ni el calor ni el frío me molestan demasiado."
+    },
+    {
+      "start_ms": 147510,
+      "end_ms": 150135,
+      "speaker": "ries",
+      "spa": "(La que despierta en la penumbra es Satsuki.)"
+    },
+    {
+      "start_ms": 150590,
+      "end_ms": 152390,
+      "speaker": "ries",
+      "spa": "(Cuando llegué, esta estudiante)"
+    },
+    {
+      "start_ms": 152725,
+      "end_ms": 155705,
+      "speaker": "ries",
+      "spa": "(ya llevaba medio año viviendo con Sion.)"
+    },
+    {
+      "start_ms": 156070,
+      "end_ms": 159670,
+      "speaker": "ries",
+      "spa": "(Bueno, quizá debería decir exestudiante.)"
+    },
+    {
+      "start_ms": 160460,
+      "end_ms": 162785,
+      "speaker": "ries",
+      "spa": "(Un Apóstol Muerto le bebió la sangre.)"
+    },
+    {
+      "start_ms": 162865,
+      "end_ms": 167160,
+      "speaker": "ries",
+      "spa": "(Su don para adaptarse le permitió sobrevivir de milagro como vampira.)"
+    },
+    {
+      "start_ms": 168480,
+      "end_ms": 171580,
+      "speaker": "ries",
+      "spa": "(Ella también suda, igual que Sion.)"
+    },
+    {
+      "start_ms": 172560,
+      "end_ms": 174425,
+      "speaker": "ries",
+      "spa": "(Retiro lo dicho.)"
+    },
+    {
+      "start_ms": 174505,
+      "end_ms": 177210,
+      "speaker": "ries",
+      "spa": "(Parece que los vampiros sí sienten calor.)"
+    },
+    {
+      "start_ms": 177585,
+      "end_ms": 182010,
+      "speaker": "ries",
+      "spa": "(Sion logró frenar su transformación y sigue siendo medio vampira.)"
+    },
+    {
+      "start_ms": 182165,
+      "end_ms": 185930,
+      "speaker": "ries",
+      "spa": "(Satsuki ya tiene el cuerpo de una vampira en toda regla.)"
+    },
+    {
+      "start_ms": 186810,
+      "end_ms": 191670,
+      "speaker": "ries",
+      "spa": "(El calor y el sol del verano deben de ser una tortura para ella.)"
+    },
+    {
+      "start_ms": 191990,
+      "end_ms": 195430,
+      "speaker": "ries",
+      "spa": "(Y aun así, hoy vuelve a deslumbrarme con su sonrisa.)"
+    },
+    {
+      "start_ms": 196715,
+      "end_ms": 199560,
+      "speaker": "ries",
+      "spa": "(En cuanto a mí, a diferencia de ellas,)"
+    },
+    {
+      "start_ms": 199660,
+      "end_ms": 202060,
+      "speaker": "ries",
+      "spa": "(tengo un cuerpo bastante normal.)"
+    },
+    {
+      "start_ms": 202665,
+      "end_ms": 205465,
+      "speaker": "ries",
+      "spa": "(Antes me dedicaba a cazar vampiros.)"
+    },
+    {
+      "start_ms": 205780,
+      "end_ms": 208115,
+      "speaker": "ries",
+      "spa": "(Ahora soy su guardaespaldas y...)"
+    },
+    {
+      "start_ms": 208195,
+      "end_ms": 209945,
+      "speaker": "ries",
+      "spa": "(su amiga.)"
+    },
+    {
+      "start_ms": 210305,
+      "end_ms": 216600,
+      "speaker": "ries",
+      "spa": "(La Ejecutora dice exasperada que caí muy bajo, pero no me importa.)"
+    },
+    {
+      "start_ms": 216980,
+      "end_ms": 219960,
+      "speaker": "ries",
+      "spa": "(Es que de este lado me divierto mucho más.)"
+    },
+    {
+      "start_ms": 220545,
+      "end_ms": 225335,
+      "speaker": "ries",
+      "spa": "(Aunque cambie de bando, si puedo ser el escudo de alguien, no dudaré.)"
+    },
+    {
+      "start_ms": 228925,
+      "end_ms": 232855,
+      "speaker": "ries",
+      "spa": "(En fin, parece que hoy también será un día tranquilo.)"
+    },
+    {
+      "start_ms": 233255,
+      "end_ms": 235600,
+      "speaker": "ries",
+      "spa": "(Hace tanto que no tengo un día libre...)"
+    },
+    {
+      "start_ms": 236100,
+      "end_ms": 240600,
+      "speaker": "ries",
+      "spa": "(Nada me haría más feliz que pasarlo sin sobresaltos...)"
+    },
+    {
+      "start_ms": 246730,
+      "end_ms": 251375,
+      "speaker": "ries",
+      "spa": "Audiodrama de MELTY BLOOD - Damas en el agua"
+    },
+    {
+      "start_ms": 260305,
+      "end_ms": 263230,
+      "speaker": "satsuki",
+      "spa": "Ay... Hoy también hace calor, ¿eh?"
+    },
+    {
+      "start_ms": 263645,
+      "end_ms": 266810,
+      "speaker": "sion",
+      "spa": "Sí. 36,3 grados, para ser exactos."
+    },
+    {
+      "start_ms": 267100,
+      "end_ms": 269945,
+      "speaker": "sion",
+      "spa": "Aunque es medio grado menos que ayer."
+    },
+    {
+      "start_ms": 270110,
+      "end_ms": 272150,
+      "speaker": "satsuki",
+      "spa": "¡Sí que es verano!"
+    },
+    {
+      "start_ms": 272230,
+      "end_ms": 277250,
+      "speaker": "sion",
+      "spa": "Sí. Tanto por el clima como por la fecha, es verano sin lugar a dudas."
+    },
+    {
+      "start_ms": 279410,
+      "end_ms": 281050,
+      "speaker": "sion",
+      "spa": "No paras de moverte."
+    },
+    {
+      "start_ms": 281130,
+      "end_ms": 283185,
+      "speaker": "sion",
+      "spa": "¿Te pasa algo, Satsuki?"
+    },
+    {
+      "start_ms": 283265,
+      "end_ms": 287505,
+      "speaker": "satsuki",
+      "spa": "Mmm... Es que me gustaría ir a la piscina."
+    },
+    {
+      "start_ms": 288360,
+      "end_ms": 290940,
+      "speaker": "sion",
+      "spa": "Hay una en la Ciudad de Misaki, ¿no?"
+    },
+    {
+      "start_ms": 291020,
+      "end_ms": 292665,
+      "speaker": "sion",
+      "spa": "Y muy cerca."
+    },
+    {
+      "start_ms": 292745,
+      "end_ms": 294945,
+      "speaker": "sion",
+      "spa": "A quince segundos en línea recta."
+    },
+    {
+      "start_ms": 295025,
+      "end_ms": 297800,
+      "speaker": "satsuki",
+      "spa": "¡Pero yo la siento lejísimos!"
+    },
+    {
+      "start_ms": 298170,
+      "end_ms": 299370,
+      "speaker": "sion",
+      "spa": "¿La sientes...?"
+    },
+    {
+      "start_ms": 299860,
+      "end_ms": 302585,
+      "speaker": "sion",
+      "spa": "Ah, ¿es por el dinero?"
+    },
+    {
+      "start_ms": 302765,
+      "end_ms": 304610,
+      "speaker": "sion",
+      "spa": "Entonces ve de noche."
+    },
+    {
+      "start_ms": 304690,
+      "end_ms": 305910,
+      "speaker": "sion",
+      "spa": "Así es gratis."
+    },
+    {
+      "start_ms": 305990,
+      "end_ms": 311145,
+      "speaker": "satsuki",
+      "spa": "Me encanta que sea gratis, pero a esa hora ya cierran los toboganes."
+    },
+    {
+      "start_ms": 311225,
+      "end_ms": 313365,
+      "speaker": "satsuki",
+      "spa": "Y el río lento ni se mueve, ¿no?"
+    },
+    {
+      "start_ms": 313445,
+      "end_ms": 315600,
+      "speaker": "sion",
+      "spa": "Tendrás que resignarte."
+    },
+    {
+      "start_ms": 315770,
+      "end_ms": 319800,
+      "speaker": "sion",
+      "spa": "Ries es la única de nosotras que aporta ingresos."
+    },
+    {
+      "start_ms": 320095,
+      "end_ms": 322710,
+      "speaker": "sion",
+      "spa": "Derrochar nuestros ahorros en diversiones..."
+    },
+    {
+      "start_ms": 322790,
+      "end_ms": 326620,
+      "speaker": "ries",
+      "spa": "¿Eh? Por mí, bien. Puedo pagar unas entradas a la piscina."
+    },
+    {
+      "start_ms": 326620,
+      "end_ms": 328705,
+      "speaker": "sion",
+      "spa": "Ries, guarda silencio, por favor."
+    },
+    {
+      "start_ms": 328785,
+      "end_ms": 331180,
+      "speaker": "sion",
+      "spa": "No consientas tanto a Satsuki."
+    },
+    {
+      "start_ms": 331475,
+      "end_ms": 334070,
+      "speaker": "sion",
+      "spa": "Y tú, Satsuki, piensa en tu condición."
+    },
+    {
+      "start_ms": 334190,
+      "end_ms": 336140,
+      "speaker": "sion",
+      "spa": "De día es inviable. Hay sol,"
+    },
+    {
+      "start_ms": 336360,
+      "end_ms": 338730,
+      "speaker": "sion",
+      "spa": "hay gente mirando, hay que pagar..."
+    },
+    {
+      "start_ms": 338810,
+      "end_ms": 341395,
+      "speaker": "sion",
+      "spa": "Con tanto «hay», me opongo rotundamente."
+    },
+    {
+      "start_ms": 341475,
+      "end_ms": 345305,
+      "speaker": "satsuki",
+      "spa": "Ay... Sabía que ibas a decir que no, Sion..."
+    },
+    {
+      "start_ms": 346635,
+      "end_ms": 348995,
+      "speaker": "satsuki",
+      "spa": "Qué remedio. Me aguantaré."
+    },
+    {
+      "start_ms": 349075,
+      "end_ms": 351175,
+      "speaker": "ries",
+      "spa": "¿Por qué te rindes, Satsuki?"
+    },
+    {
+      "start_ms": 351255,
+      "end_ms": 354795,
+      "speaker": "ries",
+      "spa": "¿Por qué no vas de noche? Yo te acompaño."
+    },
+    {
+      "start_ms": 354875,
+      "end_ms": 359920,
+      "speaker": "satsuki",
+      "spa": "Ah, no... Tienes razón, pero mejor lo dejamos."
+    },
+    {
+      "start_ms": 360000,
+      "end_ms": 366240,
+      "speaker": "satsuki",
+      "spa": "Solo quería salir a divertirme con Sion y contigo, como las chicas normales."
+    },
+    {
+      "start_ms": 366320,
+      "end_ms": 367445,
+      "speaker": "sion",
+      "spa": "Satsuki..."
+    },
+    {
+      "start_ms": 367525,
+      "end_ms": 371160,
+      "speaker": "ries",
+      "spa": "Ah, era eso... Lo siento, Satsuki."
+    },
+    {
+      "start_ms": 371255,
+      "end_ms": 375890,
+      "speaker": "ries",
+      "spa": "No soy la más indicada para decirlo, pero Sion nunca supo divertirse."
+    },
+    {
+      "start_ms": 375970,
+      "end_ms": 381370,
+      "speaker": "ries",
+      "spa": "Es algo torpe, no se lo tomes a mal. Podemos ir tú y yo ahora mismo."
+    },
+    {
+      "start_ms": 381505,
+      "end_ms": 384820,
+      "speaker": "ries",
+      "spa": "Descuida, yo me encargo de suplir a Sion."
+    },
+    {
+      "start_ms": 384900,
+      "end_ms": 387055,
+      "speaker": "sion",
+      "spa": "¡Eh, tú! ¡Dije que no la consientas!"
+    },
+    {
+      "start_ms": 387215,
+      "end_ms": 389200,
+      "speaker": "sion",
+      "spa": "Además, ¿quién dijo que yo no iba?"
+    },
+    {
+      "start_ms": 389280,
+      "end_ms": 392850,
+      "speaker": "sion",
+      "spa": "Hay mil formas de ir a la piscina de día sin problemas."
+    },
+    {
+      "start_ms": 392850,
+      "end_ms": 394430,
+      "speaker": "satsuki",
+      "spa": "¡¿Vas conmigo a la piscina?!"
+    },
+    {
+      "start_ms": 394755,
+      "end_ms": 399640,
+      "speaker": "sion",
+      "spa": "Sí. Ries te va a llevar de todos modos. De nada serviría oponerme."
+    },
+    {
+      "start_ms": 399920,
+      "end_ms": 402350,
+      "speaker": "sion",
+      "spa": "Pero con una condición."
+    },
+    {
+      "start_ms": 402550,
+      "end_ms": 406425,
+      "speaker": "sion",
+      "spa": "Ya que vamos a salir a plena luz, llamemos primero a una experta."
+    }
+  ]
+}

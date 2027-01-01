@@ -12,7 +12,6 @@ import argparse
 from collections import Counter
 from configparser import ConfigParser
 from functools import lru_cache
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -25,9 +24,9 @@ sys.path.insert(0, str(ROOT / "source/patch"))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from asset_io import default_game_dir, require
-from build_react_ending_subtitles import installed_encoding
-from catalog import Catalog, LOCALES, MODES, normalize_path, resolve
+from asset_io import default_game_dir, read_unique_json, relative_files, require, sha256_bytes as digest, sha256_file
+from encoding_session import installed_encoding
+from catalog import ActivePointer, Catalog, LOCALES, MODES, atomic_write, normalize_path, resolve
 from command_textures import open_bmp, save_bmp
 from filepac import FilePac
 from legacy_stories import _parse_win_entries
@@ -36,6 +35,9 @@ import tag_ha6
 from textures import CHINESE_FACE, encoded, opening
 from trilang_legacy_arcades import (CONTENT, NEW_LANGS, BitmapText, WinFont, localized_art, read_hashed_json)
 import ui_textures
+
+
+# --- Constants & Asset Registry ---
 
 STEAM = default_game_dir()
 STAGE = ROOT / ".build/stage/v2_release"
@@ -50,17 +52,13 @@ NAMES = {16: ("G秋葉", "G-AKIHA", "G秋叶"), 27: ("黒G666", "BLACK G666", "�
 LEGACY_TAG = ("hisui_0", "hisui_1", "p_ciel", "ries", "roa", "ryougi", "s_akiha", "p_arc")
 
 
-def digest(raw):
-    return sha256(raw).hexdigest()
-
-
 class Assets:
     def __init__(self, game, release):
         self.battle = FilePac(game / "0002.p")
         self.graphics = FilePac(game / "0003.p")
         self.scripts = FilePac(game / "0007.p")
         self.release = release
-        manifest = json.loads((release / "manifest.json").read_bytes())
+        manifest = read_unique_json(release / "manifest.json")
         self.stock_hashes = manifest["stock_hashes"]
         self.records = {r["rel_path"]: r for r in manifest["files"]}
         self.codec = installed_encoding(game)
@@ -109,7 +107,7 @@ class Assets:
 
     def verify_routes(self, game):
         """Exercise the actual v2 resolver in memory, without staging anything."""
-        from build_v2_release import Assembler
+        from release_assembler import Assembler
         assembly = Assembler(game, retain_payloads=False)
         for row, data in self.files.values():
             assembly.add(row["rel_path"], data, row["route_keys"],
@@ -136,22 +134,19 @@ class Assets:
         rows = [self.files[k][0] for k in sorted(self.files)]
         manifest = dict(schema=2, asset_count=len(rows), files=rows,
                         staged_inputs=self.input_hashes, localized_inputs=self.art_inputs, verification=self.audit)
-        raw = (json.dumps(manifest, sort_keys=True, ensure_ascii=False, indent=2) + "\n").encode()
-        unexpected = {p.relative_to(OUTPUT).as_posix() for p in OUTPUT.rglob("*") if p.is_file()}
+        raw = (json.dumps(manifest, sort_keys=True, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
+        unexpected = relative_files(OUTPUT)
         unexpected -= {*self.files, MANIFEST}
         require(not unexpected, f"Unmanaged files in {OUTPUT}: {sorted(unexpected)}")
         for record in rows:
             rel = record["rel_path"]
-            dest = OUTPUT / rel
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(self.files[rel][1])
-            check = dest.read_bytes()
-            require(len(check) == record["bytes"] and digest(check) == record["sha256"], rel)
-        (OUTPUT / MANIFEST).write_bytes(raw)
-        require((OUTPUT / MANIFEST).read_bytes() == raw, MANIFEST)
+            atomic_write(OUTPUT / rel, self.files[rel][1])
+        atomic_write(OUTPUT / MANIFEST, raw)
         print(f"{len(rows)} assets, {sum(r['bytes'] for r in rows)} bytes")
         print(f"{OUTPUT / MANIFEST}  SHA-256 {digest(raw)}")
 
+
+# --- TAG & Boss Command Profiles ---
 
 def build_tags(a):
     chaos = a.staged("common/mbac/data/g_chaos.ha6")
@@ -161,31 +156,34 @@ def build_tags(a):
     for name in LEGACY_TAG:
         leaf = name + ".ha6"
         require(files[leaf] == a.staged("common/base/tag/data/" + leaf), f"Changed legacy TAG: {leaf}")
+    legacy_set = set(LEGACY_TAG)
     audit = {}
-    for leaf, output in files.items():
-        raw = chaos if leaf == "g_chaos.ha6" else a.battle.read("data/" + leaf)
-        h, size, old = tag_ha6._split_ha6(raw)
-        h2, size2, new = tag_ha6._split_ha6(output)
-        changed = {241} if leaf in ("hisui_0.ha6", "hisui_1.ha6") else {990, 991}
-        keep = {i: v for i, v in old if i not in changed}
-        require((h, size) == (h2, size2) and keep == {i: v for i, v in new if i not in changed}, leaf)
-        added = [(i, v) for i, v in new if i in changed]
-        require({i for i, _ in added} == changed, leaf)
-        tag_ha6._validate_synth_patterns(h, size, added)
-        audit[leaf] = {"unchanged_patterns": len(keep)}
-        if leaf[:-4] not in LEGACY_TAG:
-            inc, out = dict(added)[990], dict(added)[991]
-            for body in (inc, out):
-                require(not any(k in body for k in (b"ATST", b"HRAT", b"IFST", b"EFST", b"AFJP")), leaf)
-            incoming, outgoing = map(tag_ha6._parse_pattern_frames, (inc, out))
-            require(len(incoming) >= 3 and all(fr["hurt"] for fr in incoming)
-                    and b"ASVX" in inc.split(b"FSTR")[-1], leaf)
-            require(len(outgoing) >= 4 and all(not fr["hurt"] for fr in outgoing)
-                    and out.count(b"ASV0") == 1 and b"ASV0" in out.split(b"FSTR")[1]
-                    and out.count(b"ASS1") == len(outgoing) - 2 and out.count(b"ASVX") == 2, leaf)
-            audit[leaf].update(frames=[len(incoming), len(outgoing)],
-                               ticks=[sum(f["dur"] for f in frames) for frames in (incoming, outgoing)])
-        a.add("common", "data/" + leaf, output, tag=True)
+    with a.battle.batch_reader() as read_battle:
+        for leaf, output in files.items():
+            raw = chaos if leaf == "g_chaos.ha6" else read_battle("data/" + leaf)
+            h, size, old = tag_ha6._split_ha6(raw)
+            h2, size2, new = tag_ha6._split_ha6(output)
+            changed = {241} if leaf in ("hisui_0.ha6", "hisui_1.ha6") else {990, 991}
+            keep = {i: v for i, v in old if i not in changed}
+            require((h, size) == (h2, size2) and keep == {i: v for i, v in new if i not in changed}, leaf)
+            added = [(i, v) for i, v in new if i in changed]
+            added_map = dict(added)
+            require(added_map.keys() == changed, leaf)
+            tag_ha6._validate_synth_patterns(h, size, added)
+            audit[leaf] = {"unchanged_patterns": len(keep)}
+            if leaf[:-4] not in legacy_set:
+                inc, out = added_map[990], added_map[991]
+                for body in (inc, out):
+                    require(not any(k in body for k in (b"ATST", b"HRAT", b"IFST", b"EFST", b"AFJP")), leaf)
+                incoming, outgoing = map(tag_ha6._parse_pattern_frames, (inc, out))
+                require(len(incoming) >= 3 and all(fr["hurt"] for fr in incoming)
+                        and b"ASVX" in inc.split(b"FSTR")[-1], leaf)
+                require(len(outgoing) >= 4 and all(not fr["hurt"] for fr in outgoing)
+                        and out.count(b"ASV0") == 1 and b"ASV0" in out.split(b"FSTR")[1]
+                        and out.count(b"ASS1") == len(outgoing) - 2 and out.count(b"ASVX") == 2, leaf)
+                audit[leaf].update(frames=[len(incoming), len(outgoing)],
+                                   ticks=[sum(f["dur"] for f in frames) for frames in (incoming, outgoing)])
+            a.add("common", "data/" + leaf, output, tag=True)
     a.audit["tag"] = audit
     print("TAG 11/11 round-trips, 8/8 stock release matches, G666 spread 1 repaired / 0 old")
     return chaos
@@ -261,7 +259,6 @@ def check_project(pack, raw):
 
 
 def build_profiles(a, chaos):
-    pack = a.battle
     chars = a.staged("common/base/charaselect.txt").decode("cp932")
     profiles = {}
     for cid in ui_textures.SELECT_IDS:
@@ -277,43 +274,46 @@ def build_profiles(a, chaos):
             and profiles[35] == ["kohaku_m", "m_hisui_p"], profiles)
     stems = sorted({stem for names in profiles.values() for stem in names})
     require(len(stems) == 30, stems)
-    for stem in stems:
-        project = pack.read(f"data/{stem}_0.txt")
-        commands = pack.read(f"data/{stem}_0_c.txt")
-        deps = check_project(pack, project)
-        require(not any("_9." in dep for dep in deps) and b"END" in commands, stem)
-        # ProjectName and all file references are the verified C project.
-        # Only the lookup key changes. Do not consume partial native _9 files.
-        a.add("common", f"data/{stem}_9.txt", project, encoding="cp932")
-        a.add("common", f"data/{stem}_9_c.txt", commands, encoding="cp932")
-    for stem in ("ries", "p_arc", "p_arc_d"):
-        require(all(f"data/{stem}_9{s}.txt" in pack.entries for s in ("", "_c")), stem)
-    hermes = pack.read("data/hermes_0.txt")
-    require(check_project(pack, hermes) == ["data/hermes.ha6", "data/hermes.cg", "data/hermes.pat"], "Hermes")
-    a.add("common", "data/hermes_9.txt", hermes, encoding="cp932")
     result = {}
-    for cid, (stem, moons) in BOSSES.items():
-        if cid == 27:
-            raw = a.staged("common/mbac/data/g_chaos_0_c.txt")
-            for moon in moons:
-                require(raw == a.staged(f"common/mbac/data/g_chaos_{moon}_c.txt"), moon)
-            base = chaos
-        else:
-            raw = sanitize(pack.read(f"data/{stem}_{moons[0]}_c.txt"), DEMOS[cid])
-            for moon in moons:
-                a.add("common", f"data/{stem}_{moon}_c.txt", raw, encoding="cp932")
-            base = pack.read(f"data/{stem}.ha6")
-        pats = dict(tag_ha6._split_ha6(base)[2])
-        active = {k: v for k, v in parse_commands(raw).items() if int(v[2][-3:])}
-        for fields in active.values():
-            require(tag_ha6._parse_pattern_frames(pats[int(fields[4])]), fields)
-        result[cid] = active
+    with a.battle.batch() as pack:
+        for stem in stems:
+            project = pack.read(f"data/{stem}_0.txt")
+            commands = pack.read(f"data/{stem}_0_c.txt")
+            deps = check_project(pack, project)
+            require(not any("_9." in dep for dep in deps) and b"END" in commands, stem)
+            # ProjectName and all file references are the verified C project.
+            # Only the lookup key changes. Do not consume partial native _9 files.
+            a.add("common", f"data/{stem}_9.txt", project, encoding="cp932")
+            a.add("common", f"data/{stem}_9_c.txt", commands, encoding="cp932")
+        for stem in ("ries", "p_arc", "p_arc_d"):
+            require(all(f"data/{stem}_9{s}.txt" in pack.entries for s in ("", "_c")), stem)
+        hermes = pack.read("data/hermes_0.txt")
+        require(check_project(pack, hermes) == ["data/hermes.ha6", "data/hermes.cg", "data/hermes.pat"], "Hermes")
+        a.add("common", "data/hermes_9.txt", hermes, encoding="cp932")
+        for cid, (stem, moons) in BOSSES.items():
+            if cid == 27:
+                raw = a.staged("common/mbac/data/g_chaos_0_c.txt")
+                for moon in moons:
+                    require(raw == a.staged(f"common/mbac/data/g_chaos_{moon}_c.txt"), moon)
+                base = chaos
+            else:
+                raw = sanitize(pack.read(f"data/{stem}_{moons[0]}_c.txt"), DEMOS[cid])
+                for moon in moons:
+                    a.add("common", f"data/{stem}_{moon}_c.txt", raw, encoding="cp932")
+                base = pack.read(f"data/{stem}.ha6")
+            pats = dict(tag_ha6._split_ha6(base)[2])
+            active = {k: v for k, v in parse_commands(raw).items() if int(v[2][-3:])}
+            for fields in active.values():
+                require(tag_ha6._parse_pattern_frames(pats[int(fields[4])]), fields)
+            result[cid] = active
     counts = {cid: len(rows) for cid, rows in result.items()}
     require(counts == {16: 11, 27: 26, 32: 8}, counts)
     a.audit.update(eclipse_profiles=profiles, active_commands=counts)
     print("29 C-to-E profiles, 30 independent stems, 64 private data files, 45 active boss command rows")
     return result
 
+
+# --- CSS Icons, Badges, Portraits & Nameplates ---
 
 def unchanged_outside(before, after, boxes):
     check = after.copy()
@@ -409,10 +409,13 @@ def red_flash(portrait):
 
 
 def portraits(a):
-    for cid in (3, 25, 32):
-        src = opening(a.graphics.read(WIN + f"win_chara/win_chara_{cid:02}00.png"))
-        dst = opening(a.graphics.read(WIN + f"win_chara_red/win_charar_{cid:02}00.png"))
-        require(red_flash(src).tobytes() == dst.tobytes(), f"WinDemo flash mismatch: {cid}")
+    with a.graphics.batch_reader() as read_gfx:
+        for cid in (3, 25, 32):
+            src = opening(read_gfx(WIN + f"win_chara/win_chara_{cid:02}00.png"))
+            dst = opening(read_gfx(WIN + f"win_chara_red/win_charar_{cid:02}00.png"))
+            require(red_flash(src).tobytes() == dst.tobytes(), f"WinDemo flash mismatch: {cid}")
+        cat_ref = opening(read_gfx(CSS + "chara/csel_c25.png")).getbbox()
+        giant_ref = opening(read_gfx(CSS + "chara/csel_c32.png")).getbbox()
     black = opening(a.staged("common/mbac/" + WIN + "win_chara/win_chara_2700.png"))
     red = red_flash(black)
     require(black.getchannel("A").tobytes() == red.getchannel("A").tobytes(), "WinDemo flash alpha")
@@ -420,8 +423,6 @@ def portraits(a):
 
     akiha = opening(a.staged("common/base/" + WIN + "win_chara/win_chara_1600.png"))
     cat = opening(a.staged("common/mbac/grp/vsdemo_aa/vs_cut/vs_cut27.png"))
-    cat_ref = opening(a.graphics.read(CSS + "chara/csel_c25.png")).getbbox()
-    giant_ref = opening(a.graphics.read(CSS + "chara/csel_c32.png")).getbbox()
     require(cat_ref == (153, 255, 312, 465) and giant_ref == (132, 45, 336, 481), "CSS baselines")
     large = Image.new("RGBA", (512, 512))
     # Keep the face in the shared 208..336 crop. Feather the cropped
@@ -489,43 +490,44 @@ def name_box(kind, slot):
 def nameplates(a, zh=None):
     zh = zh or ui_textures.select_images(a.graphics)
     bounds = {}
-    for kind in (0, 1):
-        for side in (0, 1):
-            key = CSS + f"csel_name0{kind}_{side}.png"
-            stock = opening(a.graphics.read(key))
-            for index, lang in enumerate(LOCALES[:3]):
-                # Side 0 uses the regenerated 168px-stride ZH sheet so slots
-                # 18/29/30 stay inside [168, 336) with intact right borders;
-                # side 1 preserves the clean shipped ZH donor.
-                if lang == "zh" and not kind:
-                    original = opening(zh[key]) if side == 0 else opening(a.staged("zh/base/" + key))
-                else:
-                    original = stock
-                image = original.copy()
-                # Both right-aligned originals have stray alpha beyond
-                # the last occupied 168px column, including romaji at x336.
-                image.paste((0, 0, 0, 0), (336, 0, 340, 512))
-                cells = []
-                for slot, cid in ((32, 16), (33, 27)):
-                    box = name_box(kind, slot)
-                    label = NAMES[cid][1 if kind else index]
-                    if kind:
-                        glyph = lettering(label, "eng", 160, 12, 1, purple=True, slant=0, aspect=0.78)
+    with a.graphics.batch_reader() as read_gfx:
+        for kind in (0, 1):
+            for side in (0, 1):
+                key = CSS + f"csel_name0{kind}_{side}.png"
+                stock = opening(read_gfx(key))
+                for index, lang in enumerate(LOCALES[:3]):
+                    # Side 0 uses the regenerated 168px-stride ZH sheet so slots
+                    # 18/29/30 stay inside [168, 336) with intact right borders;
+                    # side 1 preserves the clean shipped ZH donor.
+                    if lang == "zh" and not kind:
+                        original = opening(zh[key]) if side == 0 else opening(a.staged("zh/base/" + key))
                     else:
-                        glyph = lettering(label, lang, 162, 21, 2, purple=True, aspect=0.85 if lang == "eng" else 1)
-                    cell = Image.new("RGBA", (168, box[3] - box[1]))
-                    x = cell.width - glyph.width - 3 if side else 3
-                    cell.paste(glyph, (x, (cell.height - glyph.height + 1)//2))
-                    image.paste(cell, box)
-                    left, top, right, bottom = image.crop(box).getbbox()
-                    require(0 < left < right < 168 and 0 < top < bottom < cell.height, (lang, key, slot))
-                    cells.append([box[0]+left, box[1]+top, box[0]+right, box[1]+bottom])
-                for slot in range(32):
-                    box = name_box(kind, slot)
-                    require(image.crop(box).tobytes() == original.crop(box).tobytes(), (key, slot))
-                require(image.crop((336, 0, 339, 512)).getbbox() is None, (key, "column bleed"))
-                bounds[f"{lang}/{Path(key).name}"] = cells
-                a.png(lang, key, image)
+                        original = stock
+                    image = original.copy()
+                    # Both right-aligned originals have stray alpha beyond
+                    # the last occupied 168px column, including romaji at x336.
+                    image.paste((0, 0, 0, 0), (336, 0, 340, 512))
+                    cells = []
+                    for slot, cid in ((32, 16), (33, 27)):
+                        box = name_box(kind, slot)
+                        label = NAMES[cid][1 if kind else index]
+                        if kind:
+                            glyph = lettering(label, "eng", 160, 12, 1, purple=True, slant=0, aspect=0.78)
+                        else:
+                            glyph = lettering(label, lang, 162, 21, 2, purple=True, aspect=0.85 if lang == "eng" else 1)
+                        cell = Image.new("RGBA", (168, box[3] - box[1]))
+                        x = cell.width - glyph.width - 3 if side else 3
+                        cell.paste(glyph, (x, (cell.height - glyph.height + 1)//2))
+                        image.paste(cell, box)
+                        left, top, right, bottom = image.crop(box).getbbox()
+                        require(0 < left < right < 168 and 0 < top < bottom < cell.height, (lang, key, slot))
+                        cells.append([box[0]+left, box[1]+top, box[0]+right, box[1]+bottom])
+                    for slot in range(32):
+                        box = name_box(kind, slot)
+                        require(image.crop(box).tobytes() == original.crop(box).tobytes(), (key, slot))
+                    require(image.crop((336, 0, 339, 512)).getbbox() is None, (key, "column bleed"))
+                    bounds[f"{lang}/{Path(key).name}"] = cells
+                    a.png(lang, key, image)
     a.audit["nameplate_alpha_bounds"] = bounds
 
 
@@ -558,6 +560,8 @@ def style(a, zh=None):
     a.audit.update(eclipse_alpha_bounds=bounds, eclipse_clipped_pixels=clipped)
     print(f"ZH Eclipse: {bounds}, {clipped} clipped pixels. CSS names: 32 old rows preserved per sheet.")
 
+
+# --- Victory Quotes, Command Lists & Quick Cards ---
 
 def victories(a):
     # Stock gakiha_win has no quotes. Use G-Akiha's own lines after
@@ -678,14 +682,34 @@ def display_input(commands, numbers):
     return prefix + "o".join(m[-1] for m in motions)
 
 
+_CMD_MOTION_RE = re.compile(r"[1-9ABCo+]+")
+_CMD_LIST_PARSE_RE = re.compile(
+    rb"(?m)^\[cm_(\d{3})\]\r\nName = ([^\r]+)\r\nType = (\d+)\r\n(?:CmdSub = [^\r]+\r\n)*Cmd = ([^\r]+)\r\n"
+)
+_MOTION_KEY_RE = re.compile(r"(\d+)([ABCo]+)")
+_QUICK_ARROWS = {
+    "2": (161, 0, 175, 20), "3": (175, 0, 188, 20), "6": (188, 0, 204, 20),
+    "4": (161, 60, 177, 80), "1": (174, 40, 188, 60),
+}
+_QUICK_BUTTONS = {
+    "A": (204, 219), "B": (235, 249), "C": (265, 281),
+    "AoB": (204, 249), "BoC": (235, 281), "AoBoC": (204, 281),
+}
+
+
 def pause_list(a, cid, commands, lang):
     moves = MOVES[cid]
     require(Counter(i for row in moves for i in row[0]) == Counter(commands.keys()), cid)
+    is_new_lang = lang in NEW_LANGS
+    if is_new_lang:
+        translated = a.texts[lang]["boss_commands"][str(cid)]["moves"]
+        require(len(translated) == len(moves), (lang, cid))
+        codec = a.codecs[lang]
+    else:
+        lang_idx = LOCALES.index(lang)
     lines = [b"[CommandList]", b""]
     for i, (numbers, kind, flags, *names) in enumerate(moves):
-        if lang in NEW_LANGS:
-            translated = a.texts[lang]["boss_commands"][str(cid)]["moves"]
-            require(len(translated) == len(moves), (lang, cid))
+        if is_new_lang:
             row = translated[i]
             if isinstance(row, dict):
                 # CmdSub is an engine keyword even in the native English files.
@@ -696,16 +720,15 @@ def pause_list(a, cid, commands, lang):
                 name = row["name"]
             else:
                 name = row
-            codec = a.codecs[lang]
             value = codec.encode(name)
             width = sum(codec.advances[c] for c in name)
             require(0 < len(value) <= 254 and codec.decode(value) == name and width <= 1024 and
                     width - codec.advances[name[-1]] + 24 <= 1024, (lang, cid, i, name))
         else:
-            name = names[LOCALES.index(lang)]
+            name = names[lang_idx]
             value = a.codec.encode(name) if lang == "zh" else name.encode("cp932")
         motion = display_input(commands, numbers)
-        require(value and re.fullmatch(r"[1-9ABCo+]+", motion), (name, motion))
+        require(value and _CMD_MOTION_RE.fullmatch(motion), (name, motion))
         if "EXEdge" in flags:
             require(int(commands[numbers[0]][5]) == 10000, name)
         if "150%" in flags:
@@ -716,8 +739,7 @@ def pause_list(a, cid, commands, lang):
         lines += [b"CmdSub = " + flag.encode("cp932") for flag in flags]
         lines += [b"Cmd = " + motion.encode("ascii"), b""]
     raw = b"\r\n".join(lines) + b"\r\n"
-    parsed = re.findall(rb"(?m)^\[cm_(\d{3})\]\r\nName = ([^\r]+)\r\nType = (\d+)\r\n"
-                        rb"(?:CmdSub = [^\r]+\r\n)*Cmd = ([^\r]+)\r\n", raw)
+    parsed = _CMD_LIST_PARSE_RE.findall(raw)
     require([int(row[0]) for row in parsed] == list(range(len(moves))), cid)
     return raw
 
@@ -727,8 +749,9 @@ def pause_badges(a, lang):
     raw = (a.staged("zh/base/" + folder + "com_cname32.bmp") if lang == "zh" else
            a.graphics.read(folder + lang + "/com_cname32.bmp"))
     _, offset = open_bmp(raw, 256, 32, "RGBA")
+    lang_idx = LOCALES.index(lang)
     for cid, labels in NAMES.items():
-        label = labels[LOCALES.index(lang)]
+        label = labels[lang_idx]
         glyph = lettering(label, lang, 232, 23, 2, aspect=0.92 if lang == "eng" else 1.05)
         image = Image.new("RGBA", (256, 32))
         image.paste(glyph, (246 - glyph.width, (32 - glyph.height + 1)//2))
@@ -765,23 +788,21 @@ QUICK = {
 def quick_card(a, lang, cid, commands):
     # Reuse stock numpad arrow and button art. English has an extra
     # 96px in its name column. The Chinese host uses Japanese UVs.
-    stock = opening(a.graphics.read(CARDS + "jpn/vs_com00_0.png"))
-    arrows = {
-        "2": (161, 0, 175, 20), "3": (175, 0, 188, 20), "6": (188, 0, 204, 20),
-        "4": (161, 60, 177, 80), "1": (174, 40, 188, 60),
-    }
-    buttons = {"A": (204, 219), "B": (235, 249), "C": (265, 281),
-               "AoB": (204, 249), "BoC": (235, 281), "AoBoC": (204, 281)}
+    stock = getattr(a, "_quick_stock", None)
+    if stock is None:
+        stock = opening(a.graphics.read(CARDS + "jpn/vs_com00_0.png"))
+        a._quick_stock = stock
     col = 254 if lang == "eng" else 158
+    lang_idx = LOCALES.index(lang)
     card = Image.new("RGBA", (512, 80))
     for i, (numbers, *names) in enumerate(QUICK[cid]):
         y = 20 * i
-        label = names[LOCALES.index(lang)]
+        label = names[lang_idx]
         glyph = lettering(label, lang, col-6, 13, 2, aspect=0.90 if lang == "eng" else 1)
         card.paste(glyph, (2, y+2))
-        motion, keys = re.fullmatch(r"(\d+)([ABCo]+)", display_input(commands, numbers)).groups()
-        pieces = [stock.crop(arrows[d]) for d in motion]
-        x0, x1 = buttons[keys]
+        motion, keys = _MOTION_KEY_RE.fullmatch(display_input(commands, numbers)).groups()
+        pieces = [stock.crop(_QUICK_ARROWS[d]) for d in motion]
+        x0, x1 = _QUICK_BUTTONS[keys]
         pieces.append(stock.crop((x0, 0, x1, 20)))
         x = col + 3
         for piece in pieces:
@@ -836,8 +857,10 @@ def commands_ui(a, commands):
             for slot in sorted({0, *(3 if m == 9 else m for m in moons)}):
                 a.localized(lang, CARDS, f"vs_com{cid:02}_{slot}.dds", card)
     a.audit["pause_rows"] = {cid: len(moves) for cid, moves in MOVES.items()}
-    print("35 pause lists, 10 BGRA name BMPs, 44 DDS cards, 10 silent G-Akiha win tables")
+    print("49 pause lists, 14 BGRA name BMPs, 64 DDS cards, 14 silent G-Akiha win tables")
 
+
+# --- CLI Entry Point ---
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -845,9 +868,9 @@ def main():
     parser.add_argument("--release", type=Path, help="An existing staged v2 release revision directory")
     args = parser.parse_args()
     if args.release is None:
-        active = json.loads((STAGE / "active.json").read_bytes())
-        manifest = STAGE / active["manifest"]
-        require(digest(manifest.read_bytes()) == active["manifest_sha256"], "Active stage manifest mismatch")
+        pointer = ActivePointer.from_dict(read_unique_json(STAGE / "active.json"))
+        manifest = STAGE / pointer.manifest
+        require(sha256_file(manifest) == pointer.manifest_sha256, "Active stage manifest mismatch")
         args.release = manifest.parent
     a = Assets(args.game, args.release)
     commands = build_profiles(a, build_tags(a))
@@ -859,7 +882,7 @@ def main():
     style(a, zh)
     victories(a)
     commands_ui(a, commands)
-    require(len(a.files) == 203, len(a.files))
+    require(len(a.files) == 255, len(a.files))
     a.verify_routes(args.game)
     a.write()
 

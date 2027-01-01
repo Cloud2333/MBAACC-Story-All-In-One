@@ -3,15 +3,14 @@
 from functools import lru_cache
 from io import BytesIO
 from math import ceil
-from pathlib import Path
 
-import numpy as np
 import cv2
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from command_textures import open_bmp, save_bmp
 from preview_text import glyph_masks
-from textures import CHARACTER_SPRITE, CHARACTERS, CHINESE_FACE, NAME, STAGES, STAGE_SPRITE, encoded, opening
+from textures import CHARACTER_SPRITE, CHARACTERS, CHINESE_FACE, STAGES, STAGE_SPRITE, encoded, opening
 
 
 SELECT_IDS = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
@@ -95,7 +94,10 @@ def reletter(image, box, label, *, align="center", weight=590, serif=False, slan
             break
         # Descenders can extend below the reference glyph. Keep the original
         # scale if a shift alone fits the expanded ink between two guard rows.
-        _, first, _, end = stroke.getbbox()
+        bbox = stroke.getbbox()
+        if bbox is None:
+            raise ValueError(f"empty outline rendered in {box}: {label}")
+        _, first, _, end = bbox
         if end - first <= stock.shape[0] - 2:
             y = max(1 - first, min(y, stock.shape[0] - 1 - end))
             break
@@ -197,9 +199,10 @@ def _eclipse_description(image, y, right):
     # The engine samples one 144x64 cell per player. Fit the *outline*
     # before compositing, allowing two pixels of gutter on all four sides.
     cell = Image.new("RGBA", (144, 64))
+    font = face(415, False)
     for row, text in enumerate(BOSS_DESCRIPTION):
         for height in range(14, 9, -1):
-            fill, stroke = glyph_masks(text, face(415, False), 140, height, 0.5)
+            fill, stroke = glyph_masks(text, font, 140, height, 0.5)
             box = stroke.getbbox()
             if box and box[3] - box[1] <= 15:
                 break
@@ -212,10 +215,18 @@ def _eclipse_description(image, y, right):
     image.paste(cell, (288, y))
 
 
-def select_images(pack):
+def select_images(pack, *, keys=None):
+    wanted = None if keys is None else set(keys)
+    with pack.batch() as batch:
+        return _select_images(batch, wanted)
+
+
+def _select_images(pack, wanted=None):
     result = {}
     for side in (0, 1):
         key = f"grp/c_sel_aa/csel_name00_{side}.png"
+        if wanted is not None and key not in wanted:
+            continue
         image = opening(pack.read(key))
         if image.size != (512, 512):
             raise ValueError(f"character selection grid changed: {key}")
@@ -229,31 +240,25 @@ def select_images(pack):
                      edge=2, border=(126, 0, 255))
         result[key] = encoded(image, "PNG")
     key = "grp/c_sel_aa/csel_style00.png"
-    image = opening(pack.read(key))
-    for box, label in SELECT_STYLE:
-        reletter(image, box, label, weight=660, edge=1.5, border=(0, 0, 250),
-                 ink=(250, 250, 250), slant=0.18, fit_width=True, fit_height=True)
-    _style_descriptions(image)
-    _eclipse_description(image, 368, right=False)
-    _eclipse_description(image, 432, right=True)
-    result[key] = encoded(image, "PNG")
+    if wanted is None or key in wanted:
+        image = opening(pack.read(key))
+        for box, label in SELECT_STYLE:
+            reletter(image, box, label, weight=660, edge=1.5, border=(0, 0, 250),
+                     ink=(250, 250, 250), slant=0.18, fit_width=True, fit_height=True)
+        _style_descriptions(image)
+        _eclipse_description(image, 368, right=False)
+        _eclipse_description(image, 432, right=True)
+        result[key] = encoded(image, "PNG")
     key = "grp/c_sel_aa/_mapsel_n00.png"
-    image = opening(pack.read(key))
-    for row, (indices, cuts) in enumerate(STAGE_SELECT_ROWS):
-        edges = (0, *cuts, image.width)
-        for left, right, index in zip(edges[:-1], edges[1:], indices, strict=True):
-            reletter(image, (left, row * 32, right, (row + 1) * 32), STAGES[index], weight=455,
-                     border=(0, 76, 250), edge=2.0, slant=0.19, fit_width=True)
-    result[key] = encoded(image, "PNG")
+    if wanted is None or key in wanted:
+        image = opening(pack.read(key))
+        for row, (indices, cuts) in enumerate(STAGE_SELECT_ROWS):
+            edges = (0, *cuts, image.width)
+            for left, right, index in zip(edges[:-1], edges[1:], indices, strict=True):
+                reletter(image, (left, row * 32, right, (row + 1) * 32), STAGES[index], weight=455,
+                         border=(0, 76, 250), edge=2.0, slant=0.19, fit_width=True)
+        result[key] = encoded(image, "PNG")
     return result
-
-
-def classic_name_tags(raw):
-    image = opening(raw)
-    for y, label in ((8, CHARACTERS[14]), (40, CHARACTERS[20]), (72, "莉兹")):
-        reletter(image, (74, y + 2, 119, y + 15), label, weight=430, slant=0,
-                 ink=(249, 249, 249), edge=0.65, fit_width=True)
-    return image
 
 
 def options_loading(raw):
@@ -276,23 +281,33 @@ def options_loading(raw):
     mask = mask.resize((mask.width // 4, mask.height // 4), Image.Resampling.LANCZOS)
     ink = Image.new("L", inside.shape[::-1])
     ink.paste(mask, (17, 18))
-    if np.any((np.asarray(ink) > 18) & ~inside):
+    ink_arr = np.asarray(ink)
+    if np.any((ink_arr > 18) & ~inside):
         raise ValueError("localized Options text exceeds the original speech balloon")
-    ink = Image.fromarray(np.where(inside, np.asarray(ink), 0))
+    ink = Image.fromarray(np.where(inside, ink_arr, 0))
     image.paste((0, 0, 0, 255), box, ink)
     return encoded(image, "PNG")
 
 
-def menu_images(pack):
-    result = select_images(pack)
+def menu_images(pack, *, keys=None):
+    wanted = None if keys is None else set(keys)
+    with pack.batch() as batch:
+        return _menu_images(batch, wanted)
+
+
+def _menu_images(pack, wanted=None):
+    result = _select_images(pack, wanted)
     loading = "grp/system/loading_00.png"
-    image = opening(pack.read(loading))
-    reletter(image, (0, 0, *image.size), "正在载入……", weight=700,
-             slant=0.23, edge=1.4, border=(67, 25, 174))
-    result[loading] = encoded(image, "PNG")
+    if wanted is None or loading in wanted:
+        image = opening(pack.read(loading))
+        reletter(image, (0, 0, *image.size), "正在载入……", weight=700,
+                 slant=0.23, edge=1.4, border=(67, 25, 174))
+        result[loading] = encoded(image, "PNG")
     key = "grp/option/loading00.png"
-    result[key] = options_loading(pack.read(key))
-    for key in pack.entries:
+    if wanted is None or key in wanted:
+        result[key] = options_loading(pack.read(key))
+    candidates = (k for k in sorted(wanted) if k in pack.entries) if wanted is not None else pack.entries
+    for key in candidates:
         stage = STAGE_SPRITE.fullmatch(key)
         # map_bg01 and map_bg02 are the original companion English title and subtitle.
         if stage and "/bg_name/map_bg00" not in key and "/bgselect/" not in key:
@@ -322,96 +337,9 @@ def menu_images(pack):
     return result
 
 
-EX_SPEAKER_NAMES = {
-    26: CHARACTERS[26],
-    27: "混沌猫姬·黑G666",
-    70: "猫姬·布莱克",
-    71: "猫姬·诺瓦尔",
-    72: "猫姬·施瓦茨",
-    73: "猫姬·尼禄",
-}
-EX_VICTORY_NAME = "NECO CHAOS BLACK G666"
-
-
 def story_name(raw, label, *, border=(0, 0, 0)):
     original = opening(raw)
     image = original.copy()
     reletter(image, (0, 0, *image.size), label, slant=0.16, weight=660,
              edge=1.75, border=border)
     return write_sprite(raw, original, image)
-
-
-def story_names(pack):
-    result = {}
-    for key in pack.entries:
-        if match := NAME.fullmatch(key):
-            index = int(match[1])
-            border = (107, 32, 36) if index == 97 and match[2] == "dds" else (0, 0, 0)
-            result[key] = story_name(pack.read(key), CHARACTERS[index], border=border)
-    return result
-
-
-def ex_story_names(pack):
-    # Use the native Neco-Arc Chaos tile for the EX speakers' text baseline and canvas.
-    template = pack.read("story/st_name/jpn/st_name00_25.dds")
-    return {f"story/st_name/jpn/st_name00_{index:02}.dds": story_name(template, label)
-            for index, label in EX_SPEAKER_NAMES.items()}
-
-
-def ex_win_name(pack, label=EX_VICTORY_NAME):
-    raw = pack.read("grp/win_aa/win_name/win_name25.dds")
-    original = opening(raw)
-    image = original.copy()
-    italic = fixed_font(CHINESE_FACE.with_name("timesbi.ttf"), 72)
-    reletter(image, (0, 0, *image.size), label,
-             align="right", slant=0, edge=1.25, font=italic)
-    return write_sprite(raw, original, image)
-
-
-def gakiha_ko_name(pack):
-    folder = "grp/roundcall_aa/ko/ko_name/"
-    raw = pack.read(folder + "ko_name13.bmp")  # AKIHA VERMILION
-    akiha, offset = open_bmp(raw, 256, 24, "RGBA")
-    riesbyfe, _ = open_bmp(pack.read(folder + "ko_name30.bmp"), 256, 24, "RGBA")
-    # The final G in STRIDBERG shares a few shadow pixels with the preceding R.
-    g = riesbyfe.crop((209, 0, 228, 24))
-    for y, left in enumerate((7, 5, 3, 2, 2, 1, 1, 1, 0, 0, 0, 1, 1, 2, 3, 4, 5, 5, 7), 3):
-        g.paste((0, 0, 0, 0), (0, y, left, y + 1))
-    image = Image.new("RGBA", akiha.size)
-    image.paste(g, (3, 0))
-    image.paste(akiha.crop((3, 0, 76, 24)), (24, 0))
-    return save_bmp(raw, offset, image)
-
-
-def nextstage_player_names(pack):
-    font_path = Path(__file__).resolve().parents[1] / "fonts" / "LXGWWenKaiGBLite-Regular.ttf"
-    font = fixed_font(font_path, 72)
-    result = {}
-    for index in SELECT_IDS:
-        # map_pn01 contains the separate original Roman-letter name.
-        key = f"grp/nextstage_aa/p_name/map_pn00{index:02}.dds"
-        raw = pack.read(key)
-        original = opening(raw)
-        image = original.copy()
-        reletter(image, (0, 0, *image.size), CHARACTERS[index],
-                 align="right", slant=0.17, edge=1.35, font=font)
-        result[key] = write_sprite(raw, original, image)
-    return result
-
-
-def ex_nextstage_names(pack):
-    raw = pack.read("grp/nextstage_aa/c_name/jpn/map_cn25.dds")
-    original = opening(raw)
-    italic = fixed_font(CHINESE_FACE.with_name("timesbi.ttf"), 72)
-    seam = NEXT_NAME_SPLIT[25]
-    names = {26: (EX_SPEAKER_NAMES[26], "DAMIEN ARMIES"),
-             27: (EX_SPEAKER_NAMES[27], EX_VICTORY_NAME)}
-    result = {}
-    for index, (label, subtitle) in names.items():
-        image = original.copy()
-        reletter(image, (0, 0, seam, image.height), label, align="left",
-                 slant=0.15, weight=560, edge=1.35)
-        reletter(image, (seam, 0, image.width, image.height), subtitle, align="left",
-                 slant=0, edge=1.15, font=italic)
-        result[f"grp/nextstage_aa/c_name/jpn/map_cn{index:02}.dds"] = write_sprite(raw, original, image)
-    return result

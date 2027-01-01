@@ -1,0 +1,202 @@
+{
+  "100": [
+    [178, 414, 0, 2, "Shiki, vous rendez-vous compte de ce que vous faites subir à votre corps ?"],
+    [470, 706, 0, 3, "Je vous l'ai dit et répété. Votre santé ne vous permet pas de tels efforts."],
+    [740, 1032, 0, 2, "Pire encore : dès que vous vous en mêlez, l'affaire prend de l'ampleur."],
+    [1090, 1290, 0, 0, "Akiha et l'Exécuteur sont toutes deux en ville."],
+    [1308, 1508, 0, 0, "Laissez-les enquêter sur ces phénomènes étranges."],
+    [1542, 1901, 7, 1, "Euh, oui, mais cette histoire semblait être la suite de celle de l'autre fois..."],
+    [1941, 2225, 7, 2, "Sion, j'avais peur qu'on te vise aussi. J'ai voulu régler ça en douce..."],
+    [2404, 2508, 0, 2, "Merci pour cette attention."],
+    [2558, 2722, 0, 2, "Mais l'ennemi était un vestige de Valachie."],
+    [2773, 2986, 0, 2, "Est-ce vraiment à vous d'affronter des vampires ?"],
+    [3049, 3409, 7, 1, "Hmm... L'ennui, c'est que je suis mal placé pour dire que ça ne me regarde pas."],
+    [3434, 3508, 0, 3, "Dites-le quand même."],
+    [3546, 3712, 0, 4, "Et pourquoi avoir mêlé Satsuki à tout ça ?"],
+    [3780, 4024, 0, 2, "Vous savez à quel point sa situation est précaire, n'est-ce pas, Shiki ?"],
+    [4116, 4418, 0, 8, "Vous avez demandé de l'aide à Satsuki. Pourquoi pas à moi ?"],
+    [4477, 4715, 0, 10, "Si la demande venait de vous, Shiki, je ne refuserais pas..."],
+    [4743, 4963, 7, 1, "Hein ? Tu ne venais pas de me dire de rester tranquille ?"],
+    [5040, 5240, 0, 3, "Tout à fait. C'est exactement ce que je dis."],
+    [5281, 5521, 0, 2, "Et cette fois, vous écouterez mes conseils jusqu'au bout."],
+    [5558, 5701, 0, 4, "Shiki, vous êtes vraiment..."]
+  ],
+  "101": [
+    [177, 358, 1, 0, "Et voilà, affaire classée !"],
+    [380, 666, 1, 1, "La personne qui tirait les ficelles m'a échappé, mais avec la raclée que je lui ai mise, on devrait être tranquilles un moment !"],
+    [702, 1021, 7, 0, "Tant mieux. Et qui tirait les ficelles, au fait ?"],
+    [1043, 1237, 1, 1, "Aucune idée ! Ça m'était égal, alors j'ai oublié."],
+    [1277, 1636, 1, 2, "Et ta promesse, Shiki ? Si je réglais ça, tu m'emmenais où je voulais toute la journée, pas vrai ?"],
+    [1653, 1859, 7, 4, "Euh, oui, c'est vrai, mais j'ai cours aujourd'hui..."],
+    [1870, 2074, 1, 6, "Les cours, plus tard, plus tard ! J'avais tellement hâte !"],
+    [2085, 2445, 1, 6, "Aujourd'hui, c'est moi qui décide ! Tu préfères les cours à ma compagnie, Shiki ?"],
+    [2456, 2533, 7, 1, "Bien sûr que non."],
+    [2590, 2804, 7, 0, "Pff, tu finis toujours par avoir le dernier mot."],
+    [2809, 3184, 1, 0, "Hi hi ! Allez, en route, Shiki ! Il fait super beau, si on allait jusqu'à la mer ?"]
+  ],
+  "102": [
+    [177, 610, 2, 0, "Voilà donc comment l'affaire a été résolue. Tu y vois plus clair, Tohno ?"],
+    [624, 752, 7, 0, "Eh bien, en gros, oui."],
+    [813, 1007, 7, 1, "Mais Ciel, qui tirait les ficelles ?"],
+    [1035, 1354, 2, 5, "Mieux vaut ne pas le dire. Et puis on m'a fait promettre le secret."],
+    [1406, 1589, 2, 0, "Bon, assez parlé de cette affaire."],
+    [1617, 1885, 2, 0, "On a un jour de congé. Et si on parlait de choses plus constructives ?"],
+    [1954, 2265, 2, 0, "Par exemple, comment profiter au mieux du reste de la journée ?"],
+    [2296, 2571, 1, 2, "Ah, trouvé ! Coucou, Shiki ! Qu'est-ce que tu fais par ici ?"],
+    [2607, 2868, 2, 2, "V-Vraie Ancêtre ! Ça vous plaît tant de gâcher mon bonheur ?!"],
+    [2886, 3193, 1, 1, "Oh, tu es là aussi, Ciel. Hmm... bon, tant pis."],
+    [3207, 3599, 1, 1, "Je voulais Shiki pour moi toute seule, mais c'est décidé ! On sort tous les trois !"],
+    [3616, 4058, 7, 5, "Tu l'as entendue, Ciel. Arcueid ne pense pas à mal, ne lui en veux pas, s'il te plaît."],
+    [4087, 4281, 2, 6, "Je sais. C'est bien ce qui m'embarrasse."],
+    [4390, 4665, 2, 6, "Seigneur, voilà une nouvelle épreuve bien délicate."]
+  ],
+  "103": [
+    [176, 381, 6, 0, "Mlle Akiha, le thé est prêt."],
+    [414, 726, 3, 3, "Merci, Kohaku. Apporte-le-moi ici, je prendrai le thé au jardin aujourd'hui."],
+    [764, 840, 6, 0, "Bien, Mademoiselle."],
+    [905, 1174, 6, 0, "Oh ? M. Shiki fait la sieste avec Mlle Len ?"],
+    [1215, 1521, 3, 1, "Oui. Il dort comme un loir, sans se douter de toute la peine que je me suis donnée."],
+    [1608, 1985, 3, 3, "Enfin, peu importe. Je suis heureuse que mon frère ait repris des forces."],
+    [2023, 2173, 3, 3, "Je ne me serai donc pas donné tout ce mal pour rien."],
+    [2223, 2553, 6, 1, "Oh là là. Si vous le permettez, je vous tiendrai compagnie pour le thé."],
+    [2600, 2865, 6, 0, "Ma nouvelle recette de gâteau mousseline devrait vous plaire !"],
+    [2900, 3130, 3, 3, "Eh bien, tu es vraiment pleine d'attentions, Kohaku."],
+    [3193, 3468, 3, 3, "Pour te faire plaisir, je vais les laisser dormir encore un peu."]
+  ],
+  "104": [
+    [178, 281, 6, 5, "M. Shiki repéré !"],
+    [323, 781, 6, 5, "Vous n'êtes pas blessé ? Vous allez bien ? Personne ne vous a fait de mal ?"],
+    [811, 1125, 7, 1, "Euh, non, ni blessure ni danger... Enfin, pas que je m'en souvienne..."],
+    [1166, 1718, 6, 0, "Ouf, tant mieux ! Mais restons prudents. Je vous prends le bras, au cas où."],
+    [1757, 1844, 7, 4, "A-attendez, Kohaku !"],
+    [1896, 2210, 5, 6, "M-ma sœur, arrête, je t'en prie. Tu fais peur à Maître Shiki."],
+    [2247, 2832, 6, 1, "Voyons, c'est nous qui avons résolu l'affaire ! M. Shiki nous pardonnera bien ça."],
+    [2878, 3023, 6, 0, "N'est-ce pas, M. Shiki ?"],
+    [3106, 3461, 7, 4, "Dites, Kohaku, si je refuse, vous allez tout raconter à Akiha, pas vrai ?"],
+    [3612, 3846, 6, 1, "Je laisse cela à votre imagination, M. Shiki."],
+    [3911, 4080, 7, 5, "J'abandonne. Faites comme il vous plaira."],
+    [4137, 4377, 6, 1, "En ce cas, aujourd'hui, on peut se faire dorloter par M. Shiki autant qu'on veut !"],
+    [4435, 4764, 6, 1, "Allez, Hisui, vite, vite ! Une occasion pareille ne se présente pas tous les jours !"],
+    [4883, 5042, 5, 7, "Je... Je ne saurais me le permettre..."],
+    [5096, 5351, 6, 5, "Oh, voyons ! Alors à vous de faire le premier pas, M. Shiki. Allez !"],
+    [5389, 5606, 7, 4, "Hein ? Attendez, Kohaku, qu'est-ce que vous... !"],
+    [5631, 5762, 5, 7, "Ah ! Attention, Maître Shiki !"],
+    [5842, 6056, 6, 1, "Et voilà, tout est bien qui finit bien !"]
+  ],
+  "105": [
+    [226, 423, 7, 0, "Hisui, à propos de la tenue d'été d'hier..."],
+    [470, 928, 5, 2, "Oui, Maître Shiki. Mlle Akiha a ordonné de remplacer tous vos uniformes par des neufs."],
+    [967, 1267, 7, 0, "Ah, d'accord, compris. Repose-toi bien, Hisui."],
+    [1341, 1673, 3, 0, "Hisui, j'ai lu la lettre arrivée ce matin. Brûle-la pour moi."],
+    [1844, 2204, 5, 1, "La lettre de M. Kugamine ? Je crois que ma sœur l'avait tout à l'heure..."],
+    [2246, 2369, 3, 1, "Ah, cette Kohaku..."],
+    [2421, 2652, 3, 3, "Et puis, Hisui, même en été, tu vas attraper froid comme ça."],
+    [2681, 2823, 6, 3, "Aïe aïe aïe, Hisui, Hisui !"],
+    [2828, 3077, 6, 3, "Je faisais le ménage et l'horloge murale est tombée toute seule..."],
+    [3126, 3676, 5, 6, "Une horloge ne tombe pas toute seule. Ma sœur, combien de fois t'ai-je dit de ne pas faire le ménage au manoir..."],
+    [3771, 4250, 6, 0, "Oh, cette couverture en éponge ne suffira pas. Tiens, ce coussin te servira d'oreiller."],
+    [4308, 4514, 6, 1, "Sur ce, fais de beaux rêves, Hisui."]
+  ],
+  "106": [
+    [178, 411, 6, 0, "Et voilà, les préparatifs du dîner sont terminés !"],
+    [495, 861, 6, 3, "Ouf... L'affaire a beau être réglée, je n'en suis pas moins débordée."],
+    [945, 1250, 6, 1, "À l'automne, j'aimerais tant aller me détendre aux sources chaudes."],
+    [1307, 1508, 6, 0, "Oh ? Vous venez aussi, Mlle Len ?"],
+    [1538, 1892, 6, 1, "Vous détestez le bain ? Ah, d'accord, les sources chaudes, c'est différent."],
+    [1964, 2099, 6, 0, "Bien, c'est noté."],
+    [2144, 2460, 6, 1, "Alors dès la fin de l'été, quand viendra l'automne, nous irons tous ensemble."]
+  ],
+  "107": [
+    [177, 341, 7, 0, "Bon, voilà une bonne chose de faite."],
+    [433, 567, 7, 0, "Rentre la première, Len."],
+    [645, 1057, 7, 0, "Moi... voyons voir. Il fait beau, je vais me reposer un peu ici."],
+    [1145, 1289, 7, 0, "Sur ce, bonne nuit."]
+  ],
+  "108": [
+    [177, 678, 8, 0, "Affaire classée ! La personne qui tirait les ficelles était sympa et compréhensive. Elle a exaucé mon vœu !"],
+    [733, 944, 8, 2, "Grand frère, par ici, par ici ! La pastèque est bien fraîche !"],
+    [1015, 1446, 8, 0, "Les vacances d'été sont loin d'être finies ! Le soleil brille de mille feux et le ciel est bleu jusqu'à l'horizon !"],
+    [1489, 1860, 8, 0, "Un jour pareil, on balance les devoirs et on s'amuse à fond !"]
+  ],
+  "109": [
+    [598, 960, 9, 0, "La pièce se passe fort bien d'un premier rôle nommé Zepia. Il est temps que je me donne la mort."],
+    [1072, 1302, 9, 0, "TATARI ne saurait survivre s'il s'obstine à garder une seule et même forme."],
+    [1369, 1540, 9, 0, "Bien, le rideau est tombé."],
+    [1590, 1932, 9, 0, "Laissons aux machinistes le soin de démonter les décors et hâtons-nous vers la scène suivante."],
+    [2004, 2334, 9, 0, "Puisse la prochaine nuit nous offrir un massacre des plus exquis."]
+  ],
+  "110": [
+    [597, 892, 10, 0, "La frénésie s'achève. Fantôme que je suis, vais-je aussi m'effacer ?"],
+    [972, 1013, 10, 1, "Non."],
+    [1074, 1154, 10, 1, "Je suis le Chaos."],
+    [1188, 1334, 10, 1, "Mon nom, Nero, s'est effacé."],
+    [1368, 1518, 10, 1, "Grâce à TATARI, je suis le vrai Chaos."],
+    [1581, 1818, 10, 1, "Jusqu'à la fin du monde, quand l'ordre cédera à la Sixième Magie,"],
+    [1886, 2007, 10, 1, "je vivrai dans l'ombre de l'ordre."]
+  ],
+  "111": [
+    [598, 713, 11, 4, "Sion Eltnam a disparu."],
+    [867, 1087, 11, 4, "Il ne reste ici qu'un Apôtre Mort qui porte le nom de TATARI."],
+    [1162, 1432, 11, 5, "Allons, que s'ouvre un second acte baigné de sang."]
+  ],
+  "112": [
+    [597, 721, 12, 0, "Ce piètre rêve s'achève cette nuit."],
+    [801, 942, 12, 0, "Après cette indigne invocatrice,"],
+    [985, 1208, 12, 0, "il ne me reste qu'à mettre en pièces ce qu'elle a invoqué."],
+    [1371, 1465, 12, 0, "C'est terminé."],
+    [1570, 1815, 12, 0, "Un dénouement tout indiqué pour une fausse Lune Pourpre."]
+  ],
+  "113": [
+    [177, 399, 6, 0, "Mlle Akiha, votre boisson est prête."],
+    [441, 753, 13, 0, "Merci, Kohaku. Apporte-la-moi ici, je la prendrai au jardin aujourd'hui."],
+    [787, 1122, 6, 0, "Vous êtes sûre ? Le soleil tape particulièrement fort aujourd'hui."],
+    [1140, 1579, 13, 0, "Qu'importe, c'est l'été. À côté de la neige, même ce soleil de plomb m'est cher."],
+    [1603, 1961, 6, 0, "Et puis M. Shiki et Mlle Len ont l'air de bien s'amuser."],
+    [2009, 2366, 13, 0, "Oui, je suis un peu jalouse, mais voir mon frère en forme me réjouit."],
+    [2455, 3029, 13, 1, "Enfin, c'était accessoire. Je veille sur cette ville. Comment ignorer pareille menace ?"],
+    [3077, 3339, 6, 1, "Oh là là, vous n'êtes guère franche, Mlle Akiha."],
+    [3377, 3766, 13, 0, "Naturellement. Si je parlais sans détour, cela le mettrait dans l'embarras, non ?"],
+    [3836, 4009, 13, 0, "Une petite sœur modèle ne saurait faire cela."],
+    [4196, 4705, 13, 0, "Cela dit... à la tête des Tohno, je pourrais bien embarrasser mon frère à l'occasion."]
+  ],
+  "114": [
+    [177, 516, null, null, "La paix est sauve dans la ville de Misaki. Mais le rideau se lève sur un nouvel enfer !"],
+    [555, 1032, null, null, "Voyez le ciel rougeoyer à l'est ! Des centaines d'ailes d'acier ! Une prouesse technique inimaginable !"],
+    [1060, 1241, null, null, "Et les habitants s'y font sans broncher !"],
+    [1362, 1773, null, null, "Mech-Hisui, l'arme de répression locale, modèle « Bonne humeur », va enfin dévoiler sa vraie puissance !"]
+  ],
+  "115": [
+    [597, 766, 15, 0, "La projection est à présent terminée."],
+    [780, 984, 15, 0, "Cher public, veillez à ne rien oublier en sortant."],
+    [1150, 1495, 15, 0, "Pas un chat dans le public, mais le spectacle m'a bien plu."],
+    [1598, 1896, 15, 0, "L'acteur que nul ne réclamait va maintenant s'effacer dans l'ombre."]
+  ],
+  "117": [
+    [177, 401, 0, 5, "Je vois. Quelle mésaventure, Satsuki."],
+    [441, 723, 17, 2, "Pas vrai ? J'ai juste rendu un petit service à Mlle Chat noir,"],
+    [737, 899, 17, 4, "et voilà que Ciel m'attaque pour de bon,"],
+    [929, 1111, 17, 3, "et que la plus terrible de toutes s'en mêle..."],
+    [1155, 1355, 17, 4, "Et Tohno, le principal intéressé, n'a rien remarqué !"],
+    [1428, 1644, 17, 4, "Tout ce travail pour si peu en retour, c'est pas juste."],
+    [1694, 1861, 0, 2, "Vous en attendez trop, Satsuki."],
+    [1932, 2153, 0, 3, "Comment voulez-vous que Shiki remarque vos exploits ?"],
+    [2219, 2468, 0, 3, "Dans ce domaine précis, Shiki a la finesse d'une baleine."],
+    [2507, 2599, 17, 3, "Oui, tu as raison."],
+    [2641, 2831, 17, 1, "Même moi, je vais finir par perdre patience."],
+    [2904, 3236, 17, 0, "Dis, Sion, profitons-en ! Et si on faisait une bonne frayeur à Tohno, pour une fois ?"],
+    [3264, 3579, 0, 5, "Oh ? Un peu risqué, mais voilà un excellent remède pour Shiki."],
+    [3650, 4020, 0, 10, "Soit. Je vais vous aider dans ce mauvais coup... pardon, ce plan de génie."],
+    [4066, 4119, 17, 2, "Vraiment ?"],
+    [4165, 4562, 17, 2, "Super ! Mettons ça au point. Sion, tu as une bonne idée ?"],
+    [4600, 4747, 17, 3, "Moi, je n'en ai pas une seule."],
+    [4807, 4923, 0, 2, "Les miennes ? Il me faudrait trois chiffres pour les compter, mais..."],
+    [4992, 5309, 0, 3, "Satsuki, je commence à comprendre pourquoi vos efforts restent vains."]
+  ],
+  "118": [
+    [176, 385, 6, 0, "Mlle Len, c'est l'heure du goûter !"],
+    [407, 630, 5, 3, "Chut, ma sœur. Pose juste le gâteau là."],
+    [685, 1061, 6, 1, "Oh, elle dort déjà ? Mieux vaut ne pas la déranger."],
+    [1104, 1292, 5, 1, "Oui, rentrons au manoir sans la réveiller."],
+    [1351, 1529, 5, 5, "Sur ce, Dame Len, faites de beaux rêves."]
+  ]
+}

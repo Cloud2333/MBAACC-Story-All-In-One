@@ -1,4 +1,4 @@
-MBAACC Steam 五语言全剧情整合补丁 v2 — VER. Your Lie in a Chinese Patch
+MBAACC Steam 七语言全剧情整合补丁 v2 — VER. Hologram Summer, Night ON THE BLOOD LIAR
 MELTY BLOOD Actress Again Current Code
 
 安装与升级
@@ -12,8 +12,8 @@ MELTY BLOOD Actress Again Current Code
 
 切换语言
 
-在主菜单打开「选项 → 语言」（OPTIONS → SELECT LANGUAGE），按左右键选择 JAPANESE、ENGLISH、简体中文、한국어 或 Русский。切换后当前页面立即更新，无需重启。按游戏提示确认并返回即可保存。对战、剧情或影片播放期间，请先回到主菜单。
-第一次使用时默认日语。语言记录在 System\_App.ini 的 [System] 段，Language=0 为日语（JAPANESE），1 为英语（ENGLISH），2 为简体中文，3 为韩语（한국어），4 为俄语（Русский）。原作语音保持不变。原版英文菜单标题、片头和演职员署名等部分美术保留原貌。
+在主菜单打开「选项 → 语言」（OPTIONS → SELECT LANGUAGE），按左右键选择 JAPANESE、ENGLISH、简体中文、한국어、Русский、Français 或 Español。切换后当前页面立即更新，无需重启。按游戏提示确认并返回即可保存。对战、剧情或影片播放期间，请先回到主菜单。
+第一次使用时默认日语。语言记录在 System\_App.ini 的 [System] 段，Language=0 为日语（JAPANESE），1 为英语（ENGLISH），2 为简体中文，3 为韩语（한국어），4 为俄语（Русский），5 为法语（Français），6 为西班牙语（Español）。原作语音保持不变。原版英文菜单标题、片头和演职员署名等部分美术保留原貌。
 
 故事与对战
 
@@ -28,10 +28,18 @@ MELTY BLOOD Actress Again Current Code
 
 对战与街机扩展功能：
 · 对战模式（VS）胜利台词合并了 MBAACC、MBAC Ver.B 和 Re-ACT 的内容，切换语言会同步改变台词。
-· 2v2 双人换人战（Tag Battle）与 2v2 双人组队战（Team Battle），内置 496 组五语队伍名称。
-· 生存模式（Survival），含独立成绩与排行榜记录。
+· 2v2 双人换人战（Tag Battle）与 2v2 双人组队战（Team Battle），内置 496 组七语队伍名称。
+· 自由联机对战（Custom Online）：支持 Steam 房间直连/中继与回滚网络代码、观战槽位、2v2 换人/团队战及 2v 巨型 Boss 趣味模式（Boss 双倍体力）。
+· 生存模式（Survival）与巨型头目讨伐模式（Giant Attack），含独立成绩与排行榜记录。
+· 特殊鉴赏合集（Special / Gallery）：整合五代作品的片头动画、248 首音乐播放器（支持背景续播）、CG 与角色立绘画廊、391 段剧情节点回看及胜利台词播放器。
+· 系统播报语音（选项 → 系统语音 / SYSTEM VOICE）：支持内置全角色播报语音，也支持在 MBAACC_CN\Voices\ 下放入自定义语音包热加载。
+· 主菜单日期彩蛋（复刻自 MBAC Ver.B）：按系统日期在主菜单自动触发限定装饰与立绘，自动避让菜单文字——圣诞节（12 月 24–25 日）飘雪与限定插画、新年（1 月 1–3 日）顶部折扇与限定插画（含 1/32 稀有隐藏版）、9 月 9–30 日生日限定插画。
 · 隐藏 Eclipse 月蚀风格与 3 名隐藏巨型 Boss。
 · 多时代战前开场演出与选人界面扩展配乐。
+· 训练模式显示扩展（暂停菜单 → 训练信息显示 / TRAINING DISPLAY）：
+  - 双方输入显示（DUAL INPUT）：在画面左右两侧同时显示 1P 与 2P 的原生方向/按键输入历史及持续帧数。
+  - 判定框显示（HITBOX VIEWER）：实时叠加显示碰撞（白）、受击（绿）、攻击（红）、投技、相杀与飞行道具判定框。
+  - 帧数表（FRAME METER）：在画面下方以时间轴显示 1P/2P 的发生（S）、持续（A）、收招（R）、总帧（T）与有利帧差（ADV）。
 
 广播剧播控
 
@@ -45,6 +53,6 @@ MELTY BLOOD Actress Again Current Code
 存档、版本与停用
 
 故事进度、自动与手动存档、已读记录、结局解锁以及扩展模式记录等保存在 MBAACC_CN\Saves。备份或换电脑时先退出游戏，再复制整个 Saves 文件夹。
-每个版本的五语资源放在独立的 MBAACC_CN\releases 子目录中。active.json 指向本次使用的完整版本。请让它与同一压缩包中的 dinput8.dll 和资源目录配套，勿混用不同版本的文件。
+每个版本的七语资源放在独立的 MBAACC_CN\releases 子目录中。active.json 指向本次使用的完整版本。请让它与同一压缩包中的 dinput8.dll 和资源目录配套，勿混用不同版本的文件。
 如补丁未生效，先检查解压层级和文件是否完整。重新安装前保留存档备份。
 暂时停用时，退出游戏并移走本补丁的 dinput8.dll。如要退回旧版，先备份当前 Saves，再恢复先前备份的 DLL 和配套文件夹。

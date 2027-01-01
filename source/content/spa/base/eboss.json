@@ -1,0 +1,444 @@
+{
+  "names": {
+    "16": "G-Akiha",
+    "27": "G666 negro",
+    "32": "Polvo de Osiris"
+  },
+  "g_akiha_win_quotes": {
+    "Boss_S2AA091": "¡Esta broma ha ido demasiado lejos!",
+    "Boss_S2AA102": "Je... Je, je... Je, je, je, je...\nMuy bien, yo también iré con todo.\nYa me cansé de oír siempre la misma frase...",
+    "Boss_S2AA104": "Te voy a dar un buen escarmiento.\n¡A ver si una bofetada mía te despierta!\n¡Cabeza hueca...!"
+  },
+  "cmd_sub": {
+    "Air": "En el aire",
+    "EXEdge": "EX Edge",
+    "150%": "150%",
+    "AD": "AD"
+  },
+  "boss_commands": {
+    "16": {
+      "moves": [
+        {
+          "numbers": [
+            7
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Rayo de corto alcance"
+        },
+        {
+          "numbers": [
+            6
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Rayo de largo alcance"
+        },
+        {
+          "numbers": [
+            5
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Furia"
+        },
+        {
+          "numbers": [
+            11
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Rayo de la matriarca"
+        },
+        {
+          "numbers": [
+            10
+          ],
+          "type": 1,
+          "flags": [
+            "EXEdge"
+          ],
+          "name": "Rayo de la matriarca"
+        },
+        {
+          "numbers": [
+            51
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Agarre"
+        },
+        {
+          "numbers": [
+            50
+          ],
+          "type": 1,
+          "flags": [],
+          "name": "Agarre EX"
+        },
+        {
+          "numbers": [
+            103,
+            102,
+            101
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Columna de fuego"
+        },
+        {
+          "numbers": [
+            300
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Capirotazo"
+        }
+      ],
+      "quick": [
+        {
+          "numbers": [
+            7,
+            6
+          ],
+          "name": "Rayo corto / largo"
+        },
+        {
+          "numbers": [
+            11,
+            10
+          ],
+          "name": "Rayo de la matriarca"
+        },
+        {
+          "numbers": [
+            51,
+            50
+          ],
+          "name": "Agarre"
+        },
+        {
+          "numbers": [
+            103,
+            102,
+            101
+          ],
+          "name": "Columna de fuego"
+        }
+      ]
+    },
+    "27": {
+      "moves": [
+        {
+          "numbers": [
+            30,
+            31
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Puño cohete"
+        },
+        {
+          "numbers": [
+            32,
+            33
+          ],
+          "type": 1,
+          "flags": [
+            "EXEdge"
+          ],
+          "name": "Puño cohete"
+        },
+        {
+          "numbers": [
+            50,
+            51
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Aliento"
+        },
+        {
+          "numbers": [
+            52,
+            53
+          ],
+          "type": 1,
+          "flags": [
+            "EXEdge"
+          ],
+          "name": "Aliento"
+        },
+        {
+          "numbers": [
+            60,
+            61
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Taladro"
+        },
+        {
+          "numbers": [
+            62,
+            63
+          ],
+          "type": 1,
+          "flags": [
+            "EXEdge"
+          ],
+          "name": "Taladro"
+        },
+        {
+          "numbers": [
+            40,
+            41
+          ],
+          "type": 0,
+          "flags": [
+            "Air"
+          ],
+          "name": "Salto lateral"
+        },
+        {
+          "numbers": [
+            42,
+            43
+          ],
+          "type": 1,
+          "flags": [
+            "Air",
+            "EXEdge"
+          ],
+          "name": "Salto lateral"
+        },
+        {
+          "numbers": [
+            5
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Especial de 3 barras"
+        },
+        {
+          "numbers": [
+            69
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Golpe direccional B"
+        },
+        {
+          "numbers": [
+            70
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Golpe direccional C"
+        },
+        {
+          "numbers": [
+            71
+          ],
+          "type": 0,
+          "flags": [
+            "Air"
+          ],
+          "name": "Patada de hacha"
+        },
+        {
+          "numbers": [
+            12
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Esquiva"
+        },
+        {
+          "numbers": [
+            90
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Impulso hacia adelante"
+        },
+        {
+          "numbers": [
+            91
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Impulso hacia atrás"
+        },
+        {
+          "numbers": [
+            85
+          ],
+          "type": 0,
+          "flags": [
+            "Air"
+          ],
+          "name": "Impulso hacia adelante"
+        },
+        {
+          "numbers": [
+            86
+          ],
+          "type": 0,
+          "flags": [
+            "Air"
+          ],
+          "name": "Impulso hacia atrás"
+        },
+        {
+          "numbers": [
+            130
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Salto corto"
+        }
+      ],
+      "quick": [
+        {
+          "numbers": [
+            30,
+            31,
+            32
+          ],
+          "name": "Puño cohete"
+        },
+        {
+          "numbers": [
+            50,
+            51,
+            52
+          ],
+          "name": "Aliento"
+        },
+        {
+          "numbers": [
+            60,
+            61,
+            62
+          ],
+          "name": "Taladro"
+        },
+        {
+          "numbers": [
+            40,
+            41,
+            42
+          ],
+          "name": "Salto lateral aéreo"
+        }
+      ]
+    },
+    "32": {
+      "moves": [
+        {
+          "numbers": [
+            30
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Salto mortal"
+        },
+        {
+          "numbers": [
+            31
+          ],
+          "type": 1,
+          "flags": [
+            "150%"
+          ],
+          "name": "Etherlite hexaetilo"
+        },
+        {
+          "numbers": [
+            33
+          ],
+          "type": 10,
+          "flags": [
+            "AD"
+          ],
+          "name": "Tri-Hermes: Tierra Negra"
+        },
+        {
+          "numbers": [
+            10
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Zarpazo"
+        },
+        {
+          "numbers": [
+            11
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Golpe descendente"
+        },
+        {
+          "numbers": [
+            12
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Ataque de arena"
+        },
+        {
+          "numbers": [
+            90
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Impulso hacia adelante"
+        },
+        {
+          "numbers": [
+            91
+          ],
+          "type": 0,
+          "flags": [],
+          "name": "Impulso hacia atrás"
+        }
+      ],
+      "quick": [
+        {
+          "numbers": [
+            30
+          ],
+          "name": "Salto mortal"
+        },
+        {
+          "numbers": [
+            31
+          ],
+          "name": "Etherlite hexaetilo"
+        },
+        {
+          "numbers": [
+            33
+          ],
+          "name": "Tri-Hermes: Tierra Negra"
+        },
+        {
+          "numbers": [
+            10,
+            11,
+            12
+          ],
+          "name": "Zarpazo / Golpe / Arena"
+        }
+      ]
+    }
+  },
+  "eclipse_description": [
+    "Estilo de jefe",
+    "Esquiva y Shield sostenido",
+    "Reverse Beat",
+    "El Circuito se recarga solo"
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "pyramid/03",
+  "locale": "fra",
+  "cues": [
+    {
+      "start_ms": 9850,
+      "end_ms": 13815,
+      "speaker": "sion",
+      "fra": "Eh bien, quel... quel luxe !"
+    },
+    {
+      "start_ms": 13905,
+      "end_ms": 16695,
+      "speaker": "ries",
+      "fra": "On se croirait dans la tour de Babel."
+    },
+    {
+      "start_ms": 17020,
+      "end_ms": 20920,
+      "speaker": "ries",
+      "fra": "Dans le noir, un escalier en colimaçon qui monte jusqu'au ciel..."
+    },
+    {
+      "start_ms": 21025,
+      "end_ms": 22810,
+      "speaker": "satsuki",
+      "fra": "O-oui..."
+    },
+    {
+      "start_ms": 23170,
+      "end_ms": 26135,
+      "speaker": "satsuki",
+      "fra": "Au fait, c'est quoi, cette musique ?"
+    },
+    {
+      "start_ms": 26215,
+      "end_ms": 30565,
+      "speaker": "sion",
+      "fra": "Aucune idée. Je ne me souviens pas du tout d'avoir programmé ça."
+    },
+    {
+      "start_ms": 30645,
+      "end_ms": 35160,
+      "speaker": "akiha",
+      "fra": "Des ruines antiques bâties avec des techniques et matériaux de pointe, en somme."
+    },
+    {
+      "start_ms": 35575,
+      "end_ms": 37900,
+      "speaker": "akiha",
+      "fra": "Mais cette musique détonne affreusement."
+    },
+    {
+      "start_ms": 38095,
+      "end_ms": 42980,
+      "speaker": "kohaku",
+      "fra": "Oui ! Avec tous ces bips, imaginez... Vous ratez une marche et hop, mort instantanée !"
+    },
+    {
+      "start_ms": 43365,
+      "end_ms": 46905,
+      "speaker": "kohaku",
+      "fra": "Ce serait amusant comme règle, vous ne trouvez pas ?"
+    },
+    {
+      "start_ms": 49490,
+      "end_ms": 51155,
+      "speaker": "satsuki",
+      "fra": "Ce bruit, là..."
+    },
+    {
+      "start_ms": 51235,
+      "end_ms": 54070,
+      "speaker": "ries",
+      "fra": "Ça veut dire « Bonne réponse » ?"
+    },
+    {
+      "start_ms": 55280,
+      "end_ms": 60920,
+      "speaker": "akiha",
+      "fra": "Fâcheux. Vu l'enjeu, nous pouvons difficilement en faire l'essai..."
+    },
+    {
+      "start_ms": 61035,
+      "end_ms": 64375,
+      "speaker": "sion",
+      "fra": "Les murs sont entièrement tapissés de capteurs,"
+    },
+    {
+      "start_ms": 64660,
+      "end_ms": 67640,
+      "speaker": "sion",
+      "fra": "mais j'en ignore la fonction précise."
+    },
+    {
+      "start_ms": 67885,
+      "end_ms": 71750,
+      "speaker": "ries",
+      "fra": "Ah, ces motifs en forme d'œil, ce sont des capteurs ?"
+    },
+    {
+      "start_ms": 72195,
+      "end_ms": 73995,
+      "speaker": "ries",
+      "fra": "Je les voyais tirer des rayons."
+    },
+    {
+      "start_ms": 73795,
+      "end_ms": 76700,
+      "speaker": "satsuki",
+      "fra": "Arrête d'imaginer des trucs horribles !"
+    },
+    {
+      "start_ms": 76780,
+      "end_ms": 81825,
+      "speaker": "satsuki",
+      "fra": "L'escalier n'a pas l'air si long. Montons-le sagement !"
+    },
+    {
+      "start_ms": 81905,
+      "end_ms": 85560,
+      "speaker": "akiha",
+      "fra": "En tout cas, cet antre maudit n'est pas pour le commun des mortels."
+    },
+    {
+      "start_ms": 85765,
+      "end_ms": 88790,
+      "speaker": "akiha",
+      "fra": "Kohaku, retourne dehors."
+    },
+    {
+      "start_ms": 89105,
+      "end_ms": 92425,
+      "speaker": "akiha",
+      "fra": "Mlle Yumizuka et moi, ça ira. Le combat n'est pas ton fort, non ?"
+    },
+    {
+      "start_ms": 92425,
+      "end_ms": 93130,
+      "speaker": "kohaku",
+      "fra": "Pardon ?"
+    },
+    {
+      "start_ms": 93210,
+      "end_ms": 97140,
+      "speaker": "kohaku",
+      "fra": "Vous laisser seule, mademoiselle Akiha ? C'est bien trop dangereux !"
+    },
+    {
+      "start_ms": 97285,
+      "end_ms": 103575,
+      "speaker": "ries",
+      "fra": "Elle a raison. Votre caractère mis à part, vous êtes une frêle jeune femme."
+    },
+    {
+      "start_ms": 103655,
+      "end_ms": 109325,
+      "speaker": "ries",
+      "fra": "Je ne peux vous laisser courir ce risque. Je vous raccompagne, en qualité de garde du corps."
+    },
+    {
+      "start_ms": 109405,
+      "end_ms": 114170,
+      "speaker": "kohaku",
+      "fra": "Vraiment ? Alors, je m'en remets à vous."
+    },
+    {
+      "start_ms": 115920,
+      "end_ms": 120740,
+      "speaker": "akiha",
+      "fra": "Ne profite pas de ce que j'ai le dos tourné pour mijoter quelque mauvais coup."
+    },
+    {
+      "start_ms": 120740,
+      "end_ms": 126135,
+      "speaker": "kohaku",
+      "fra": "Je n'oserais jamais ! Et vous, mademoiselle Akiha, soyez très prudente."
+    }
+  ]
+}

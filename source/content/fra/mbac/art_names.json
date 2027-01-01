@@ -1,0 +1,45 @@
+{
+  "st_name": {
+    "26": "Armée de Damien",
+    "27": "G666 noir",
+    "70": "Neco-Arc Black",
+    "71": "Neco-Arc Noir",
+    "72": "Neco-Arc Schwarz",
+    "73": "Neco-Arc Nero"
+  },
+  "map_cn": {
+    "26": "Armée de Damien",
+    "27": "Neco-Chaos G666 noir"
+  },
+  "stages": {
+    "11": "Ondes brouillées",
+    "14": "Signal perdu (G-Akiha)",
+    "15": "Hall des Tohno en ruines",
+    "33": "À la table de G (MBAC)",
+    "55": "Étude du meurtre / Hors-série",
+    "57": "À la table de G (1)",
+    "58": "À la table de G (2)",
+    "68": "Hall des Tohno en ruines (Kohaku)",
+    "69": "Nuit blanche en ville (MBAC)",
+    "70": "Hall des Tohno - Nuit (orig.)",
+    "71": "Hall des Tohno - Anomalie (orig.)",
+    "72": "Portail des Tohno (orig.)",
+    "73": "Royaume souterrain des Tohno (orig.)",
+    "74": "Neige en plein été (MBAC)",
+    "75": "Carrefour sous les étoiles (orig.)",
+    "76": "Forêt du roi fou (MBAC)",
+    "77": "Tour du Sanctuaire (Re-ACT)",
+    "78": "Sanctuaire - Lune Pourpre (Re-ACT)",
+    "79": "Après le repas (Re-ACT)",
+    "80": "Neige en plein été (Re-ACT)",
+    "81": "La nuit de la sorcière (Re-ACT)",
+    "82": "Ondes brouillées (fixe)",
+    "83": "Hall des Tohno en ruines (fixe)",
+    "84": "À la table de G (fixe)"
+  },
+  "g_chaos_pat": [
+    "Même Neco-Chaos",
+    "croit en",
+    "Melty Blood !!"
+  ]
+}

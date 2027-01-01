@@ -17,6 +17,7 @@ TERMS = (
     ("バレルレプリカ", r"巴雷尔复制品", "模造黑枪"),
     ("路地裏同盟", r"(?:后巷|小巷)同盟", "小巷子同盟"),
 )
+_COMPILED_TERMS = tuple((ja, re.compile(pat), std) for ja, pat, std in TERMS)
 TATARI_SOURCE = re.compile(r"タタリ|ＴＡＴＡＲＩ|TATARI", re.I)
 TATARI_TRANSLATION = re.compile(r" *(?:祸祟|(?<!作)祟|ＴＡＴＡＲＩ|TATARI) *", re.I)
 SHARED_LINES = {
@@ -61,9 +62,9 @@ def apply_review(units, translations, review_file):
         if TATARI_SOURCE.search(story.clean_japanese(unit.source)):
             zh = TATARI_TRANSLATION.sub("ＴＡＴＡＲＩ", zh)
         if unit.key not in reviewed:
-            for japanese, pattern, standard in TERMS:
+            for japanese, pattern, standard in _COMPILED_TERMS:
                 if japanese in unit.source:
-                    zh = re.sub(pattern, standard, zh)
+                    zh = pattern.sub(standard, zh)
         if zh != row["zh"]:
             row["zh"] = zh
             terminology_updates += 1

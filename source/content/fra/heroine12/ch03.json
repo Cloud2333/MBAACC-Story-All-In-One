@@ -1,0 +1,2848 @@
+{
+  "11": {
+    "id": "ch03_0011",
+    "append_r": false,
+    "text": "Regardez, les filles ! Voilà le Troisième Palais, le Zoo !",
+    "cuts": []
+  },
+  "13": {
+    "id": "ch03_0015",
+    "append_r": false,
+    "text": "« Le Zoo »... Quel nom banal, on dirait un parc municipal. Aucune subtilité, aucune imagination.",
+    "cuts": []
+  },
+  "15": {
+    "id": "ch03_0021",
+    "append_r": false,
+    "text": "Ah, je crois que j'ai compris ! Il faut un nom de lieu en trois kanji pour chaque palais ! « Porte Machin », « Salle Truc »...",
+    "cuts": []
+  },
+  "18": {
+    "id": "ch03_0028",
+    "append_r": false,
+    "text": "Je vois. L'Héroïne d'or de ce palais est donc une idole de type animal. Qui plus est, carnivore. Mais un animal... quel animal ?",
+    "cuts": []
+  },
+  "20": {
+    "id": "ch03_0034",
+    "append_r": false,
+    "text": "En fait d'héroïne de type animal chez nous... Makidera ?",
+    "cuts": [
+      [
+        22,
+        48
+      ]
+    ]
+  },
+  "29": {
+    "id": "ch03_0045",
+    "append_r": false,
+    "text": "Non, impossible (rires).",
+    "cuts": []
+  },
+  "38": {
+    "id": "ch03_0053",
+    "append_r": false,
+    "text": "Le Zoo ? Plutôt qu'un palais, on dirait...",
+    "cuts": []
+  },
+  "40": {
+    "id": "ch03_0057",
+    "append_r": false,
+    "text": "... le décor de l'attaque spéciale du tout dernier jeu. Au fait, c'est quoi, ce grand sort qui ressemble à une Sphère de Réalité sans en être une, Kinoko ?!",
+    "cuts": [
+      [
+        42,
+        154
+      ]
+    ]
+  },
+  "44": {
+    "id": "ch03_0066",
+    "append_r": false,
+    "text": "Ça suffit, Exécutrice ! Quelque chose surgit du plancher de la scène !",
+    "cuts": []
+  },
+  "50": {
+    "id": "ch03_0074",
+    "append_r": false,
+    "text": "Bienvenue, mes chers citoyens de Rome !!",
+    "cuts": []
+  },
+  "52": {
+    "id": "ch03_0076",
+    "append_r": false,
+    "text": "Hein ? On est citoyennes romaines, nous ?",
+    "cuts": []
+  },
+  "55": {
+    "id": "ch03_0079",
+    "append_r": false,
+    "text": "Génial, Satsuki, on va enfin avoir un certificat de résidence !!",
+    "cuts": []
+  },
+  "58": {
+    "id": "ch03_0082",
+    "append_r": false,
+    "text": "Ce n'est pas la question. Vous avez vu cette tenue ridicule ? C'est ça qui devrait vous faire réagir !",
+    "cuts": [
+      [
+        60,
+        26
+      ]
+    ]
+  },
+  "62": {
+    "id": "ch03_0090",
+    "append_r": false,
+    "text": "Ce soir, et ce soir seulement, vivez un rêve ! Savourez à loisir cette grande épopée de moi, par moi et pour moi !!",
+    "cuts": []
+  },
+  "64": {
+    "id": "ch03_0096",
+    "append_r": false,
+    "text": "Tiens ? Où est passé le Roi masqué X ?",
+    "cuts": []
+  },
+  "66": {
+    "id": "ch03_0100",
+    "append_r": false,
+    "text": "Oh, Mlle X ? Elle a dit qu'elle allait prendre du pop-corn au stand et qu'elle nous rejoindrait.",
+    "cuts": []
+  },
+  "68": {
+    "id": "ch03_0104",
+    "append_r": false,
+    "text": "Voici mon premier morceau, ouvrez grand vos oreilles !! « Fantaisie Impériale !! »",
+    "cuts": []
+  },
+  "77": {
+    "id": "ch03_0115",
+    "append_r": false,
+    "text": "J'ai tooordu le couuu ! Le cou du petit liooon ! (BWAAAAH !!)",
+    "cuts": []
+  },
+  "82": {
+    "id": "ch03_0122",
+    "append_r": false,
+    "text": "C'est tout bonnement atroce à entendre !!",
+    "cuts": [
+      [
+        85,
+        5
+      ],
+      [
+        87,
+        10
+      ],
+      [
+        89,
+        20
+      ],
+      [
+        91,
+        27
+      ],
+      [
+        93,
+        30
+      ]
+    ]
+  },
+  "94": {
+    "id": "ch03_0139",
+    "append_r": false,
+    "text": "Pour être précise, c'est pire que le gamin du dessin animé culte avec le tanuki bleu ! Au secours, Ciel-émon !!",
+    "cuts": []
+  },
+  "96": {
+    "id": "ch03_0145",
+    "append_r": false,
+    "text": "Qui traitez-vous de Ciel-émon ? Tout ça parce que je suis en bleu ? Enfin, passons !",
+    "cuts": []
+  },
+  "98": {
+    "id": "ch03_0149",
+    "append_r": false,
+    "text": "J'ai l'impression que ce palais obéit à des « règles impériales » dont on n'a jamais entendu parler !",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch03_0154",
+    "append_r": false,
+    "text": "Je m'y connais un peu en musique, et là, non. Le festival de Nero, c'est truqué d'avance. Rentrons. Cette {mélodie maudite|cacophonie} est insoutenable.",
+    "cuts": []
+  },
+  "103": {
+    "id": "ch03_0168",
+    "append_r": false,
+    "text": "Impossible, l'entrée est condamnée ! Nous n'avons plus qu'à combattre !",
+    "cuts": []
+  },
+  "109": {
+    "id": "ch03_0176",
+    "append_r": false,
+    "text": "Claudiiiuuus ! (Boum-boum, poueeet !) Maintenant ! (Poueeeeet !) Dé-ploie tes aiiiles ! (Beuurk~ !)",
+    "cuts": []
+  },
+  "115": {
+    "id": "ch03_0186",
+    "append_r": false,
+    "text": "... Ouf (ça fait du bien).",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch03_0188",
+    "append_r": true,
+    "text": "Alors ? Si émues que vous brûlez d'envie de me couvrir d'éloges, n'est-ce pas ?",
+    "cuts": []
+  },
+  "120": {
+    "id": "ch03_0194",
+    "append_r": false,
+    "text": "Je vous y autorise, flattez-moi ! Hein ? Hein ? (air suffisant)",
+    "cuts": []
+  },
+  "122": {
+    "id": "ch03_0196",
+    "append_r": false,
+    "text": "... Oh, c'est fini ? T-tant mieux... On dirait qu'on va échapper au combat finalement.",
+    "cuts": []
+  },
+  "125": {
+    "id": "ch03_0203",
+    "append_r": false,
+    "text": "Et maintenant, enchaînons avec le deuxième morceau : « {Mythe Super-Impérial|Rêve de César} », c'est parti !!",
+    "cuts": []
+  },
+  "127": {
+    "id": "ch03_0217",
+    "append_r": false,
+    "text": "Hein ? Ce n'était pas terminé... ?",
+    "cuts": []
+  },
+  "129": {
+    "id": "ch03_0219",
+    "append_r": false,
+    "text": "Ah, mes adorables citoyens... Déjà vous pleurez la fin du spectacle...",
+    "cuts": []
+  },
+  "131": {
+    "id": "ch03_0225",
+    "append_r": false,
+    "text": "Mais rassurez-vous !! Mon programme de ce soir comporte pas moins de 108 actes !! Les rappels sont négociables !!",
+    "cuts": []
+  },
+  "133": {
+    "id": "ch03_0231",
+    "append_r": false,
+    "text": "Bon, on rentre !",
+    "cuts": []
+  },
+  "141": {
+    "id": "ch03_0239",
+    "append_r": false,
+    "text": "Satsuki prend la fuite !",
+    "cuts": []
+  },
+  "144": {
+    "id": "ch03_0242",
+    "append_r": false,
+    "text": "Mais Sa Majesté lui coupe la route !!",
+    "cuts": []
+  },
+  "149": {
+    "id": "ch03_0247",
+    "append_r": false,
+    "text": "Inutile, Satsuki ! Une sorte de sort majeur qui ressemble à une Sphère de Réalité sans en être une nous empêche bel et bien de sortir !!",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch03_0253",
+    "append_r": false,
+    "text": "Ah, sur ce détail-là, c'est fidèle à l'original...",
+    "cuts": []
+  },
+  "154": {
+    "id": "ch03_0256",
+    "append_r": false,
+    "text": "Héhé, vous ne le saviez donc pas ? Face à l'empereur de Rome, pas la moindre chance de fuir !!",
+    "cuts": [
+      [
+        157,
+        68
+      ],
+      [
+        159,
+        71
+      ],
+      [
+        161,
+        79
+      ],
+      [
+        163,
+        86
+      ],
+      [
+        165,
+        89
+      ],
+      [
+        167,
+        94
+      ]
+    ]
+  },
+  "171": {
+    "id": "ch03_0283",
+    "append_r": false,
+    "text": "Toutes : « ...... »",
+    "cuts": []
+  },
+  "175": {
+    "id": "ch03_0287",
+    "append_r": false,
+    "text": "Toutes : « Bon, on n'a plus qu'à la tuer !! »\n(avec leur plus beau sourire de la journée)",
+    "cuts": []
+  },
+  "183": {
+    "id": "ch03_0297",
+    "append_r": false,
+    "text": "Attendez ?! Ces dégâts sont absurdes, complètement absurdes ?! Aucune de nos attaques ne passe !",
+    "cuts": []
+  },
+  "185": {
+    "id": "ch03_0303",
+    "append_r": false,
+    "text": "Ah, je vois. C'est un de ces combats que le scénario nous oblige à perdre.",
+    "cuts": []
+  },
+  "187": {
+    "id": "ch03_0307",
+    "append_r": false,
+    "text": "Un combat prévu par le scénario, en somme ? Satsuki va donc connaître le découragement avant de gagner de nouveaux pouvoirs ?",
+    "cuts": []
+  },
+  "189": {
+    "id": "ch03_0313",
+    "append_r": false,
+    "text": "Pas du tout ! Moi, je suis une Héroïne de bronze ! Même à la fin, je n'aurai pas droit à la scène où on passe aux commandes du nouveau mécha !",
+    "cuts": []
+  },
+  "191": {
+    "id": "ch03_0319",
+    "append_r": true,
+    "text": "Yumizuka... (larme à l'œil)",
+    "cuts": []
+  },
+  "194": {
+    "id": "ch03_0323",
+    "append_r": false,
+    "text": "Alors c'est tout simplement que Saber rouge est d'une force absurde ?",
+    "cuts": []
+  },
+  "196": {
+    "id": "ch03_0327",
+    "append_r": false,
+    "text": "Évidemment ! CCC vient de sortir et je suis au faîte de ma gloire ! Une certaine NEET bleue passée de mode ne fait pas le poids !!",
+    "cuts": []
+  },
+  "198": {
+    "id": "ch03_0333",
+    "append_r": false,
+    "text": "Voyez donc à quel point je surpasse la Bleue !",
+    "cuts": []
+  },
+  "200": {
+    "id": "ch03_0335",
+    "append_r": false,
+    "text": "En scène pour le deuxième acte !",
+    "cuts": []
+  },
+  "210": {
+    "id": "ch03_0345",
+    "append_r": false,
+    "text": "Argh... Mais tant qu'il y aura la Bleue, il y aura la Rouge... Je le vois déjà... Takeuchi qui nous invente encore une nouvelle Saber... Quel enfer... (s'écroule)",
+    "cuts": [
+      [
+        212,
+        63
+      ],
+      [
+        213,
+        153
+      ]
+    ]
+  },
+  "220": {
+    "id": "ch03_0360",
+    "append_r": false,
+    "text": "Assez de nouvelles Saber !!",
+    "cuts": []
+  },
+  "254": {
+    "id": "ch03_0394",
+    "append_r": false,
+    "text": "Saber rouge : « En garde, les Bronzes !\nVoici Aestus Domus Aurea, mon Théâtre d'Or !\nAutrement dit, c'est toujours mon {règne|tour} ! »",
+    "cuts": []
+  },
+  "257": {
+    "id": "ch03_0401",
+    "append_r": false,
+    "text": "Le Noble Phantasme égoïste de Saber rouge se déploie !\nSa Majesté est en pleine forme !",
+    "cuts": []
+  },
+  "276": {
+    "id": "ch03_0422",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté résonne au loin...\nC'est la panique générale dans la salle !",
+    "cuts": []
+  },
+  "279": {
+    "id": "ch03_0427",
+    "append_r": false,
+    "text": "Satsuki : « S'il s'agit de karaoké, même moi je peux... ! »",
+    "cuts": []
+  },
+  "282": {
+    "id": "ch03_0430",
+    "append_r": false,
+    "text": "Hélas, personne ne lui prête attention dans ce théâtre !",
+    "cuts": []
+  },
+  "285": {
+    "id": "ch03_0433",
+    "append_r": false,
+    "text": "Satsuki : « Quoooi ?! »",
+    "cuts": []
+  },
+  "287": {
+    "id": "ch03_0435",
+    "append_r": false,
+    "text": "Saber rouge : « Umu, va travailler ta voix et reviens ! »",
+    "cuts": []
+  },
+  "293": {
+    "id": "ch03_0441",
+    "append_r": false,
+    "text": "Sion : « C'est épouvantable ! »",
+    "cuts": []
+  },
+  "296": {
+    "id": "ch03_0444",
+    "append_r": false,
+    "text": "Saber rouge : « Tiens ! On coupe le ruban comme ça ?! »",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch03_0448",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté enfle et déferle...\nLa salle devient un véritable enfer !",
+    "cuts": []
+  },
+  "303": {
+    "id": "ch03_0453",
+    "append_r": false,
+    "text": "Sion : « Cloisonnement de la pensée : arrêt des unités\n1, 2 et 3... Toutes mes excuses, je me retire. »",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch03_0462",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "313": {
+    "id": "ch03_0467",
+    "append_r": false,
+    "text": "Ries : « Waaaah ! »",
+    "cuts": []
+  },
+  "315": {
+    "id": "ch03_0469",
+    "append_r": false,
+    "text": "Ries est trop lente pour prendre l'initiative !",
+    "cuts": []
+  },
+  "322": {
+    "id": "ch03_0476",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "325": {
+    "id": "ch03_0481",
+    "append_r": false,
+    "text": "Ciel : « Argh, autant tout miser sur un seul coup ! »",
+    "cuts": []
+  },
+  "328": {
+    "id": "ch03_0484",
+    "append_r": false,
+    "text": "Privilège Impérial de Saber rouge ! Dégâts réduits !",
+    "cuts": []
+  },
+  "331": {
+    "id": "ch03_0487",
+    "append_r": false,
+    "text": "Saber rouge : « Gah ! Mais ça pique ! »",
+    "cuts": []
+  },
+  "333": {
+    "id": "ch03_0489",
+    "append_r": false,
+    "text": "Ciel : « Oh non... »",
+    "cuts": []
+  },
+  "336": {
+    "id": "ch03_0492",
+    "append_r": false,
+    "text": "Saber rouge : « Me voilà lancée, on continue ! »",
+    "cuts": []
+  },
+  "338": {
+    "id": "ch03_0494",
+    "append_r": false,
+    "text": "Saber rouge ne lâche plus le micro !\nDégâts pour toutes ! Satsuki est décimée à elle toute seule.",
+    "cuts": []
+  },
+  "341": {
+    "id": "ch03_0499",
+    "append_r": false,
+    "text": "Ciel : « Moi, je pourrais encore tenir, cela dit... »",
+    "cuts": []
+  },
+  "346": {
+    "id": "ch03_0504",
+    "append_r": false,
+    "text": "Ciel : « Je vais la devancer avec mon coup le plus rapide ! »",
+    "cuts": []
+  },
+  "349": {
+    "id": "ch03_0507",
+    "append_r": false,
+    "text": "Ciel dégaine en un éclair !",
+    "cuts": []
+  },
+  "352": {
+    "id": "ch03_0510",
+    "append_r": false,
+    "text": "Saber rouge : « Oh, “Clés Noires” ! Quel joli nom !\nLes touches noires, je connais : je joue du piano en solo ! »",
+    "cuts": []
+  },
+  "356": {
+    "id": "ch03_0516",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "363": {
+    "id": "ch03_0525",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "366": {
+    "id": "ch03_0530",
+    "append_r": false,
+    "text": "Ries : « Waaaah ! »",
+    "cuts": []
+  },
+  "368": {
+    "id": "ch03_0532",
+    "append_r": false,
+    "text": "Ries est trop lente pour prendre l'initiative !",
+    "cuts": []
+  },
+  "372": {
+    "id": "ch03_0536",
+    "append_r": false,
+    "text": "Le chant de Saber rouge fait rage dans toute la salle !",
+    "cuts": []
+  },
+  "374": {
+    "id": "ch03_0538",
+    "append_r": false,
+    "text": "Tout le monde subit des dégâts !\nSatsuki et ses amies sont anéanties.",
+    "cuts": []
+  },
+  "380": {
+    "id": "ch03_0546",
+    "append_r": false,
+    "text": "Saber rouge : « Un instrument à cordes ? Pas mal ! »",
+    "cuts": []
+  },
+  "382": {
+    "id": "ch03_0548",
+    "append_r": false,
+    "text": "Ries : « Hors de question que je joue pour toi ! »",
+    "cuts": []
+  },
+  "386": {
+    "id": "ch03_0552",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté enfle et déferle...\nLa salle devient un véritable enfer !",
+    "cuts": []
+  },
+  "389": {
+    "id": "ch03_0557",
+    "append_r": false,
+    "text": "Ries : « Prends ça, démon ! »",
+    "cuts": []
+  },
+  "392": {
+    "id": "ch03_0560",
+    "append_r": false,
+    "text": "Saber rouge : « Dans le ventre ?! »",
+    "cuts": []
+  },
+  "399": {
+    "id": "ch03_0567",
+    "append_r": false,
+    "text": "Sion : « Seule la force brute pourra l'arrêter ! »",
+    "cuts": []
+  },
+  "403": {
+    "id": "ch03_0571",
+    "append_r": false,
+    "text": "Saber rouge : « Oh, des pétards ! Quelle belle ambiance ! »",
+    "cuts": []
+  },
+  "405": {
+    "id": "ch03_0573",
+    "append_r": false,
+    "text": "L'enthousiasme de Saber rouge grimpe en flèche !",
+    "cuts": []
+  },
+  "407": {
+    "id": "ch03_0575",
+    "append_r": false,
+    "text": "Sion : « Hein... ?! »",
+    "cuts": []
+  },
+  "411": {
+    "id": "ch03_0579",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "414": {
+    "id": "ch03_0584",
+    "append_r": false,
+    "text": "Sion : « Difficile d'imaginer pire adversaire pour moi. »",
+    "cuts": []
+  },
+  "421": {
+    "id": "ch03_0591",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "424": {
+    "id": "ch03_0596",
+    "append_r": false,
+    "text": "Ciel : « Argh, autant tout miser sur un seul coup ! »",
+    "cuts": []
+  },
+  "427": {
+    "id": "ch03_0599",
+    "append_r": false,
+    "text": "Privilège Impérial de Saber rouge ! Dégâts réduits !",
+    "cuts": []
+  },
+  "430": {
+    "id": "ch03_0602",
+    "append_r": false,
+    "text": "Saber rouge : « Gah ! Mais ça pique ! »",
+    "cuts": []
+  },
+  "432": {
+    "id": "ch03_0604",
+    "append_r": false,
+    "text": "Ciel : « Oh non... »",
+    "cuts": []
+  },
+  "435": {
+    "id": "ch03_0607",
+    "append_r": false,
+    "text": "Saber rouge : « Me voilà lancée, on continue ! »",
+    "cuts": []
+  },
+  "437": {
+    "id": "ch03_0609",
+    "append_r": false,
+    "text": "Saber rouge ne lâche plus le micro !\nDégâts pour toutes ! Satsuki et ses amies sont anéanties.",
+    "cuts": []
+  },
+  "440": {
+    "id": "ch03_0614",
+    "append_r": false,
+    "text": "Ciel : « Moi, je pourrais encore tenir, cela dit... »",
+    "cuts": []
+  },
+  "446": {
+    "id": "ch03_0620",
+    "append_r": false,
+    "text": "Ciel : « Je vais la devancer avec mon coup le plus rapide ! »",
+    "cuts": []
+  },
+  "449": {
+    "id": "ch03_0623",
+    "append_r": false,
+    "text": "Ciel dégaine en un éclair !",
+    "cuts": []
+  },
+  "452": {
+    "id": "ch03_0626",
+    "append_r": false,
+    "text": "Saber rouge : « Oh, “Clés Noires” ! Quel joli nom !\nLes touches noires, je connais : je joue du piano en solo ! »",
+    "cuts": []
+  },
+  "456": {
+    "id": "ch03_0632",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "462": {
+    "id": "ch03_0640",
+    "append_r": false,
+    "text": "Sion : « Quoi que nous fassions, c'est échec et mat !\nSi seulement nous avions utilisé le Gamaliel de Ries... ! »",
+    "cuts": []
+  },
+  "464": {
+    "id": "ch03_0644",
+    "append_r": false,
+    "text": "Sion s'en mord les doigts.",
+    "cuts": []
+  },
+  "468": {
+    "id": "ch03_0648",
+    "append_r": false,
+    "text": "Saber rouge : « Couper un ruban lumineux, quelle joie ! »",
+    "cuts": []
+  },
+  "470": {
+    "id": "ch03_0650",
+    "append_r": false,
+    "text": "Sa Majesté est en pleine forme !",
+    "cuts": []
+  },
+  "474": {
+    "id": "ch03_0654",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "477": {
+    "id": "ch03_0659",
+    "append_r": false,
+    "text": "Sion : « Arme sonique de destruction massive...\nCoupable : Saber rouge... »",
+    "cuts": []
+  },
+  "479": {
+    "id": "ch03_0661",
+    "append_r": false,
+    "text": "Sion laisse un message posthume !",
+    "cuts": []
+  },
+  "483": {
+    "id": "ch03_0665",
+    "append_r": false,
+    "text": "Le chant de Saber rouge fait rage dans toute la salle !",
+    "cuts": []
+  },
+  "485": {
+    "id": "ch03_0667",
+    "append_r": false,
+    "text": "Tout le monde subit des dégâts !\nSatsuki et ses amies sont anéanties.",
+    "cuts": []
+  },
+  "491": {
+    "id": "ch03_0675",
+    "append_r": false,
+    "text": "Ciel : « Ah là là, Saber bleue n'a vraiment pas de chance. »",
+    "cuts": []
+  },
+  "493": {
+    "id": "ch03_0677",
+    "append_r": false,
+    "text": "Saber rouge : « Hum ? Tu connais la Bleue ?\nUmu, deviens donc ma fan sur-le-champ ! »",
+    "cuts": []
+  },
+  "497": {
+    "id": "ch03_0683",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté enfle et déferle...\nLa salle devient un véritable enfer !",
+    "cuts": []
+  },
+  "500": {
+    "id": "ch03_0688",
+    "append_r": false,
+    "text": "Ciel : « Réglons donc ça à la manière de l'Église. »",
+    "cuts": []
+  },
+  "503": {
+    "id": "ch03_0691",
+    "append_r": false,
+    "text": "Mais les Clés Noires ne percent pas !",
+    "cuts": []
+  },
+  "506": {
+    "id": "ch03_0694",
+    "append_r": false,
+    "text": "Ciel : « Tiens ? Serait-ce une Sphère de Réalité ? »",
+    "cuts": []
+  },
+  "513": {
+    "id": "ch03_0701",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "516": {
+    "id": "ch03_0706",
+    "append_r": false,
+    "text": "Ries : « Waaaah ! »",
+    "cuts": []
+  },
+  "518": {
+    "id": "ch03_0708",
+    "append_r": false,
+    "text": "Ries est trop lente pour prendre l'initiative !",
+    "cuts": []
+  },
+  "524": {
+    "id": "ch03_0714",
+    "append_r": false,
+    "text": "Sion : « Quoi que nous fassions, c'est échec et mat !\nSi seulement nous avions utilisé le Gamaliel de Ries... ! »",
+    "cuts": []
+  },
+  "526": {
+    "id": "ch03_0718",
+    "append_r": false,
+    "text": "Sion s'en mord les doigts.",
+    "cuts": []
+  },
+  "530": {
+    "id": "ch03_0722",
+    "append_r": false,
+    "text": "Saber rouge : « Couper un ruban lumineux, quelle joie ! »",
+    "cuts": []
+  },
+  "532": {
+    "id": "ch03_0724",
+    "append_r": false,
+    "text": "Sa Majesté est en pleine forme !",
+    "cuts": []
+  },
+  "536": {
+    "id": "ch03_0728",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "539": {
+    "id": "ch03_0733",
+    "append_r": false,
+    "text": "Sion : « Arme sonique de destruction massive...\nCoupable : Saber rouge... »",
+    "cuts": []
+  },
+  "541": {
+    "id": "ch03_0735",
+    "append_r": false,
+    "text": "Sion laisse un message posthume !",
+    "cuts": []
+  },
+  "545": {
+    "id": "ch03_0739",
+    "append_r": false,
+    "text": "Saber rouge : « Me voilà lancée, on continue ! »",
+    "cuts": []
+  },
+  "547": {
+    "id": "ch03_0741",
+    "append_r": false,
+    "text": "Saber rouge ne lâche plus le micro !\nDégâts pour toutes ! Satsuki et ses amies sont anéanties.",
+    "cuts": []
+  },
+  "553": {
+    "id": "ch03_0749",
+    "append_r": false,
+    "text": "Sion : « Seule la force brute pourra l'arrêter ! »",
+    "cuts": []
+  },
+  "557": {
+    "id": "ch03_0753",
+    "append_r": false,
+    "text": "Saber rouge : « Oh, des pétards ! Quelle belle ambiance ! »",
+    "cuts": []
+  },
+  "559": {
+    "id": "ch03_0755",
+    "append_r": false,
+    "text": "L'enthousiasme de Saber rouge grimpe en flèche !",
+    "cuts": []
+  },
+  "561": {
+    "id": "ch03_0757",
+    "append_r": false,
+    "text": "Sion : « Hein... ?! »",
+    "cuts": []
+  },
+  "565": {
+    "id": "ch03_0761",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "568": {
+    "id": "ch03_0766",
+    "append_r": false,
+    "text": "Sion : « Difficile d'imaginer pire adversaire pour moi. »",
+    "cuts": []
+  },
+  "574": {
+    "id": "ch03_0772",
+    "append_r": false,
+    "text": "Ries : « ... Euh, comme ça ? »",
+    "cuts": []
+  },
+  "577": {
+    "id": "ch03_0775",
+    "append_r": false,
+    "text": "Ries joue le tout pour le tout !",
+    "cuts": []
+  },
+  "580": {
+    "id": "ch03_0778",
+    "append_r": false,
+    "text": "Satsuki récupère 200 PV !\nCiel récupère 200 PV !\nAucun effet sur Sion...",
+    "cuts": []
+  },
+  "583": {
+    "id": "ch03_0785",
+    "append_r": false,
+    "text": "Saber rouge : « Me voilà lancée, on continue ! »",
+    "cuts": []
+  },
+  "585": {
+    "id": "ch03_0787",
+    "append_r": false,
+    "text": "Saber rouge ne lâche plus le micro !",
+    "cuts": []
+  },
+  "589": {
+    "id": "ch03_0791",
+    "append_r": false,
+    "text": "Ries : « Non... Tu comptes détruire le monde\nen chantant ?! »",
+    "cuts": []
+  },
+  "591": {
+    "id": "ch03_0793",
+    "append_r": false,
+    "text": "Le cri de peine de Ries n'atteint pas les cieux.",
+    "cuts": []
+  },
+  "595": {
+    "id": "ch03_0797",
+    "append_r": false,
+    "text": "Le chant de Saber rouge fait rage dans toute la salle !",
+    "cuts": []
+  },
+  "597": {
+    "id": "ch03_0799",
+    "append_r": false,
+    "text": "Tout le monde subit des dégâts !\nSatsuki et ses amies sont anéanties.",
+    "cuts": []
+  },
+  "603": {
+    "id": "ch03_0807",
+    "append_r": false,
+    "text": "Sion : « Calcul terminé. Je vous ai percée à jour. »",
+    "cuts": []
+  },
+  "605": {
+    "id": "ch03_0809",
+    "append_r": false,
+    "text": "Saber rouge : « Ho, belles paroles !\nMontre-moi ça, héritière du clan sans culotte ! »",
+    "cuts": []
+  },
+  "608": {
+    "id": "ch03_0814",
+    "append_r": false,
+    "text": "Sion : « ... Nous venons toutes deux de l'Institut Atlas,\nmais Rani et moi vivons dans des mondes différents... »",
+    "cuts": []
+  },
+  "612": {
+    "id": "ch03_0820",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté résonne au loin...\nC'est la panique générale dans la salle !",
+    "cuts": []
+  },
+  "615": {
+    "id": "ch03_0825",
+    "append_r": false,
+    "text": "Sion : « Argh... Mais au premier palier,\nmême moi je peux encaisser ça ! »",
+    "cuts": []
+  },
+  "619": {
+    "id": "ch03_0831",
+    "append_r": false,
+    "text": "Saber rouge : « Umu, je l'ai vu venir ! »\nSaber rouge choisit elle-même la garde basse !\nSa garde est brisée.",
+    "cuts": []
+  },
+  "625": {
+    "id": "ch03_0841",
+    "append_r": false,
+    "text": "Satsuki : « C'est le moment ! On conclut d'un coup ! »",
+    "cuts": []
+  },
+  "628": {
+    "id": "ch03_0844",
+    "append_r": false,
+    "text": "Des dégâts toujours aussi incroyablement faibles !",
+    "cuts": []
+  },
+  "631": {
+    "id": "ch03_0847",
+    "append_r": false,
+    "text": "Saber rouge : « Umu, ça ne fait même pas mal. »",
+    "cuts": []
+  },
+  "633": {
+    "id": "ch03_0849",
+    "append_r": false,
+    "text": "Satsuki : « Je ne fais vraiment pas le poids ?! »",
+    "cuts": []
+  },
+  "637": {
+    "id": "ch03_0853",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté enfle et déferle...\nLa salle devient un véritable enfer !",
+    "cuts": []
+  },
+  "644": {
+    "id": "ch03_0862",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "647": {
+    "id": "ch03_0867",
+    "append_r": false,
+    "text": "Ries : « Waaaah ! »",
+    "cuts": []
+  },
+  "649": {
+    "id": "ch03_0869",
+    "append_r": false,
+    "text": "Ries est trop lente pour prendre l'initiative !",
+    "cuts": []
+  },
+  "656": {
+    "id": "ch03_0876",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "659": {
+    "id": "ch03_0881",
+    "append_r": false,
+    "text": "Ciel : « Argh, autant tout miser sur un seul coup ! »",
+    "cuts": []
+  },
+  "662": {
+    "id": "ch03_0884",
+    "append_r": false,
+    "text": "Privilège Impérial de Saber rouge ! Dégâts réduits !",
+    "cuts": []
+  },
+  "665": {
+    "id": "ch03_0887",
+    "append_r": false,
+    "text": "Saber rouge : « Gah ! Mais ça pique ! »",
+    "cuts": []
+  },
+  "667": {
+    "id": "ch03_0889",
+    "append_r": false,
+    "text": "Ciel : « Oh non... »",
+    "cuts": []
+  },
+  "671": {
+    "id": "ch03_0893",
+    "append_r": false,
+    "text": "Saber rouge : « Me voilà lancée, on continue ! »",
+    "cuts": []
+  },
+  "673": {
+    "id": "ch03_0895",
+    "append_r": false,
+    "text": "Saber rouge ne lâche plus le micro !\nDégâts pour toutes ! Satsuki et ses amies sont anéanties.",
+    "cuts": []
+  },
+  "679": {
+    "id": "ch03_0903",
+    "append_r": false,
+    "text": "Ciel : « On ne peut vraiment pas compter sur Yumizuka... »",
+    "cuts": []
+  },
+  "681": {
+    "id": "ch03_0905",
+    "append_r": false,
+    "text": "Ciel soupire de consternation.",
+    "cuts": []
+  },
+  "685": {
+    "id": "ch03_0909",
+    "append_r": false,
+    "text": "Saber rouge : « Umu, merci pour vos acclamations !\nEn avant pour le numéro suivant ! »",
+    "cuts": []
+  },
+  "687": {
+    "id": "ch03_0913",
+    "append_r": false,
+    "text": "Ciel : « Du hard rock, s'il vous plaît. »",
+    "cuts": []
+  },
+  "691": {
+    "id": "ch03_0917",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "697": {
+    "id": "ch03_0925",
+    "append_r": false,
+    "text": "Ries : « ... Euh, comme ça ? »",
+    "cuts": []
+  },
+  "700": {
+    "id": "ch03_0928",
+    "append_r": false,
+    "text": "Ries joue le tout pour le tout !",
+    "cuts": []
+  },
+  "703": {
+    "id": "ch03_0931",
+    "append_r": false,
+    "text": "Satsuki récupère 200 PV !\nCiel récupère 200 PV !\nAucun effet sur Sion...",
+    "cuts": []
+  },
+  "706": {
+    "id": "ch03_0938",
+    "append_r": false,
+    "text": "Saber rouge : « Me voilà lancée, on continue ! »",
+    "cuts": []
+  },
+  "708": {
+    "id": "ch03_0940",
+    "append_r": false,
+    "text": "Saber rouge ne lâche plus le micro !",
+    "cuts": []
+  },
+  "712": {
+    "id": "ch03_0944",
+    "append_r": false,
+    "text": "Ries : « Non... Tu comptes détruire le monde\nen chantant ?! »",
+    "cuts": []
+  },
+  "714": {
+    "id": "ch03_0946",
+    "append_r": false,
+    "text": "Le cri de peine de Ries n'atteint pas les cieux.",
+    "cuts": []
+  },
+  "718": {
+    "id": "ch03_0950",
+    "append_r": false,
+    "text": "Le chant de Saber rouge fait rage dans toute la salle !",
+    "cuts": []
+  },
+  "720": {
+    "id": "ch03_0952",
+    "append_r": false,
+    "text": "Tout le monde subit des dégâts !\nSatsuki et ses amies sont anéanties.",
+    "cuts": []
+  },
+  "726": {
+    "id": "ch03_0960",
+    "append_r": false,
+    "text": "Saber rouge ne peut plus bouger.",
+    "cuts": []
+  },
+  "728": {
+    "id": "ch03_0962",
+    "append_r": false,
+    "text": "Ries : « Bien joué, Sion !\nPrends ça, Empereur démoniaque ! »",
+    "cuts": []
+  },
+  "732": {
+    "id": "ch03_0968",
+    "append_r": false,
+    "text": "Poing de fer survolté de Ries !",
+    "cuts": []
+  },
+  "734": {
+    "id": "ch03_0970",
+    "append_r": false,
+    "text": "Un superbe coup au corps !",
+    "cuts": []
+  },
+  "737": {
+    "id": "ch03_0973",
+    "append_r": false,
+    "text": "Saber rouge : « Guh ?! »",
+    "cuts": []
+  },
+  "739": {
+    "id": "ch03_0975",
+    "append_r": false,
+    "text": "Saber rouge a mal au bidou !",
+    "cuts": []
+  },
+  "745": {
+    "id": "ch03_0981",
+    "append_r": false,
+    "text": "Saber rouge se frotte le ventre.",
+    "cuts": []
+  },
+  "747": {
+    "id": "ch03_0983",
+    "append_r": false,
+    "text": "Satsuki : « Super, alors à mon tour... ! »",
+    "cuts": []
+  },
+  "751": {
+    "id": "ch03_0987",
+    "append_r": false,
+    "text": "Les coups pleuvent sur la tête de Saber rouge !\nPliée en deux, elle est au bord des larmes !",
+    "cuts": []
+  },
+  "757": {
+    "id": "ch03_0995",
+    "append_r": false,
+    "text": "Ciel : « Un petit coup pour la garder sous pression. »",
+    "cuts": []
+  },
+  "760": {
+    "id": "ch03_0998",
+    "append_r": false,
+    "text": "Attaque sans cœur de Ciel !",
+    "cuts": []
+  },
+  "763": {
+    "id": "ch03_1001",
+    "append_r": false,
+    "text": "Saber rouge : « Uboaaaah ! »",
+    "cuts": []
+  },
+  "766": {
+    "id": "ch03_1004",
+    "append_r": false,
+    "text": "Saber rouge sombre dans le brasier de l'explosion.",
+    "cuts": []
+  },
+  "770": {
+    "id": "ch03_1008",
+    "append_r": false,
+    "text": "Saber rouge : « ... Hmph. Vous avez cru que c'était fini ? »",
+    "cuts": []
+  },
+  "772": {
+    "id": "ch03_1010",
+    "append_r": false,
+    "text": "Tiens... ? Saber rouge semble changer...",
+    "cuts": []
+  },
+  "776": {
+    "id": "ch03_1016",
+    "append_r": false,
+    "text": "« Même si le soleil se couche trois fois » s'active !",
+    "cuts": []
+  },
+  "778": {
+    "id": "ch03_1018",
+    "append_r": false,
+    "text": "Saber rouge ressuscite !",
+    "cuts": []
+  },
+  "781": {
+    "id": "ch03_1021",
+    "append_r": false,
+    "text": "Satsuki : « Quoooi ?! »",
+    "cuts": []
+  },
+  "787": {
+    "id": "ch03_1027",
+    "append_r": false,
+    "text": "Ciel : « Un empereur qui ne peut chanter ? Une plaie. »",
+    "cuts": []
+  },
+  "790": {
+    "id": "ch03_1030",
+    "append_r": false,
+    "text": "Poursuite bâclée de Ciel !",
+    "cuts": []
+  },
+  "793": {
+    "id": "ch03_1033",
+    "append_r": false,
+    "text": "Saber rouge : « Ngh ! Cette douleur m'a revigorée ! »",
+    "cuts": []
+  },
+  "795": {
+    "id": "ch03_1035",
+    "append_r": false,
+    "text": "Ciel : « Zut, cet empereur aime autant\ndonner que recevoir (S et M) ?! »",
+    "cuts": []
+  },
+  "799": {
+    "id": "ch03_1041",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "806": {
+    "id": "ch03_1050",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "809": {
+    "id": "ch03_1055",
+    "append_r": false,
+    "text": "Satsuki : « Ouah, c'est trop injuste, Ciel ! »",
+    "cuts": []
+  },
+  "811": {
+    "id": "ch03_1057",
+    "append_r": false,
+    "text": "Saber rouge : « Hahaha, ne paniquez pas, petites ! »",
+    "cuts": []
+  },
+  "813": {
+    "id": "ch03_1059",
+    "append_r": false,
+    "text": "Satsuki est balayée !",
+    "cuts": []
+  },
+  "817": {
+    "id": "ch03_1063",
+    "append_r": false,
+    "text": "Saber rouge ne lâche plus le micro !",
+    "cuts": []
+  },
+  "819": {
+    "id": "ch03_1065",
+    "append_r": false,
+    "text": "Dégâts pour toutes ! Sion et ses amies sont anéanties.",
+    "cuts": []
+  },
+  "825": {
+    "id": "ch03_1071",
+    "append_r": false,
+    "text": "Saber rouge ne peut plus bouger !",
+    "cuts": []
+  },
+  "827": {
+    "id": "ch03_1073",
+    "append_r": false,
+    "text": "Ciel : « Allez, on incinère les ordures~ »",
+    "cuts": []
+  },
+  "831": {
+    "id": "ch03_1077",
+    "append_r": false,
+    "text": "L'art est une explosion !",
+    "cuts": []
+  },
+  "834": {
+    "id": "ch03_1080",
+    "append_r": false,
+    "text": "Mais le Privilège Impérial s'active !\nSaber rouge survit de justesse !",
+    "cuts": []
+  },
+  "837": {
+    "id": "ch03_1085",
+    "append_r": false,
+    "text": "Saber rouge : « Grrr... !\nTu vas me le payer, toi que personne n'aime ! »",
+    "cuts": []
+  },
+  "839": {
+    "id": "ch03_1089",
+    "append_r": false,
+    "text": "Ciel : « Quel empereur ! Impoli jusqu'au bout ! »",
+    "cuts": []
+  },
+  "845": {
+    "id": "ch03_1095",
+    "append_r": false,
+    "text": "Satsuki : « Hein, moi ?!\nEncore un tout petit coup et on la bat ?!\nP-prends çaaa ! »",
+    "cuts": []
+  },
+  "848": {
+    "id": "ch03_1102",
+    "append_r": false,
+    "text": "Saber rouge : « Hélas, je suis plus rapide. »",
+    "cuts": []
+  },
+  "852": {
+    "id": "ch03_1106",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "855": {
+    "id": "ch03_1111",
+    "append_r": false,
+    "text": "Satsuki : « Évidemment que chanter va plus vite ?! »",
+    "cuts": []
+  },
+  "857": {
+    "id": "ch03_1113",
+    "append_r": false,
+    "text": "Satsuki s'envole au loin !",
+    "cuts": []
+  },
+  "864": {
+    "id": "ch03_1120",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "867": {
+    "id": "ch03_1125",
+    "append_r": false,
+    "text": "Ries : « Waaaah ! »",
+    "cuts": []
+  },
+  "869": {
+    "id": "ch03_1127",
+    "append_r": false,
+    "text": "Ries est trop lente pour prendre l'initiative !",
+    "cuts": []
+  },
+  "873": {
+    "id": "ch03_1131",
+    "append_r": false,
+    "text": "Le chant de Saber rouge redouble de furie !",
+    "cuts": []
+  },
+  "875": {
+    "id": "ch03_1133",
+    "append_r": false,
+    "text": "Tout le monde subit des dégâts !\nSatsuki et ses amies sont anéanties.",
+    "cuts": []
+  },
+  "881": {
+    "id": "ch03_1141",
+    "append_r": false,
+    "text": "Ries : « Mais voici notre chance... !\nMon Poing de fer serait trop lent, mais avec ceci... ! »",
+    "cuts": []
+  },
+  "883": {
+    "id": "ch03_1145",
+    "append_r": false,
+    "text": "Saber rouge : « Quoi ?! »",
+    "cuts": []
+  },
+  "887": {
+    "id": "ch03_1149",
+    "append_r": false,
+    "text": "Sacrement du cantique de l'Apocryphe Officiel Gamaliel !",
+    "cuts": []
+  },
+  "889": {
+    "id": "ch03_1151",
+    "append_r": false,
+    "text": "Le chant de ce tour est neutralisé !",
+    "cuts": []
+  },
+  "895": {
+    "id": "ch03_1157",
+    "append_r": false,
+    "text": "Saber rouge : « Absurde... absurde !",
+    "cuts": []
+  },
+  "897": {
+    "id": "ch03_1159",
+    "append_r": false,
+    "text": "À ce rythme, c'est moi qui passe pour la méchante... !\nToi là, roturière, tu serais l'héroïne principale ?! »",
+    "cuts": []
+  },
+  "900": {
+    "id": "ch03_1164",
+    "append_r": false,
+    "text": "Satsuki : « Parfaitement !\nUwooooh, mange mon Poing météore de la Ruelle ! »",
+    "cuts": []
+  },
+  "905": {
+    "id": "ch03_1171",
+    "append_r": false,
+    "text": "Saber rouge : « Gwaaaah ! »",
+    "cuts": []
+  },
+  "907": {
+    "id": "ch03_1173",
+    "append_r": false,
+    "text": "Satsuki : « Youpi ! J'ai battu une Héroïne d'or\nà la loyale, par mes propres moyens ! »",
+    "cuts": []
+  },
+  "910": {
+    "id": "ch03_1178",
+    "append_r": false,
+    "text": "Saber rouge : « ... Hmph. Vous avez cru que c'était fini ? »",
+    "cuts": []
+  },
+  "912": {
+    "id": "ch03_1180",
+    "append_r": false,
+    "text": "Tiens... ? Saber rouge semble changer...",
+    "cuts": []
+  },
+  "916": {
+    "id": "ch03_1186",
+    "append_r": false,
+    "text": "« Même si le soleil se couche trois fois » s'active !",
+    "cuts": []
+  },
+  "918": {
+    "id": "ch03_1188",
+    "append_r": false,
+    "text": "Saber rouge ressuscite !",
+    "cuts": []
+  },
+  "921": {
+    "id": "ch03_1191",
+    "append_r": false,
+    "text": "Satsuki : « Quoooi ?! »",
+    "cuts": []
+  },
+  "928": {
+    "id": "ch03_1198",
+    "append_r": false,
+    "text": "Ries : « Je refuse d'appeler ce vacarme de la musique !",
+    "cuts": []
+  },
+  "930": {
+    "id": "ch03_1200",
+    "append_r": false,
+    "text": "Chante, Gamaliel !\nEfface toute souillure et toute fausse note ! »",
+    "cuts": []
+  },
+  "935": {
+    "id": "ch03_1207",
+    "append_r": false,
+    "text": "Riesbyfe montre enfin sa vraie valeur !",
+    "cuts": []
+  },
+  "937": {
+    "id": "ch03_1209",
+    "append_r": false,
+    "text": "Si Ries défend en première position,\nelle agit avant tout le monde !",
+    "cuts": []
+  },
+  "940": {
+    "id": "ch03_1214",
+    "append_r": false,
+    "text": "Saber rouge : « Ngh, je ne céderai pas ! »",
+    "cuts": []
+  },
+  "943": {
+    "id": "ch03_1217",
+    "append_r": false,
+    "text": "Mais les dégâts sont drastiquement réduits !",
+    "cuts": []
+  },
+  "949": {
+    "id": "ch03_1223",
+    "append_r": false,
+    "text": "Satsuki : « Ries, tu as trop la classe !\nAllez, j'y vais moi aussi ! »",
+    "cuts": []
+  },
+  "953": {
+    "id": "ch03_1229",
+    "append_r": false,
+    "text": "Saber rouge : « Hé, ne jette pas d'ordures sur scène ! »",
+    "cuts": []
+  },
+  "957": {
+    "id": "ch03_1233",
+    "append_r": false,
+    "text": "Gamaliel réaccorde la douce voix de Sa Majesté !",
+    "cuts": []
+  },
+  "963": {
+    "id": "ch03_1239",
+    "append_r": false,
+    "text": "Sion : « Voilà la Riesbyfe que je connais ! »",
+    "cuts": []
+  },
+  "966": {
+    "id": "ch03_1242",
+    "append_r": false,
+    "text": "Sion est ravie !",
+    "cuts": []
+  },
+  "969": {
+    "id": "ch03_1245",
+    "append_r": false,
+    "text": "Saber rouge : « Ma voix porte mieux que d'habitude ? »",
+    "cuts": []
+  },
+  "972": {
+    "id": "ch03_1248",
+    "append_r": false,
+    "text": "Les PV de Sion remontent carrément !",
+    "cuts": []
+  },
+  "978": {
+    "id": "ch03_1254",
+    "append_r": false,
+    "text": "Ciel : « Quelle chevalière quand vous vous y mettez ! »",
+    "cuts": []
+  },
+  "981": {
+    "id": "ch03_1257",
+    "append_r": false,
+    "text": "Ciel attaque en regardant ailleurs !",
+    "cuts": []
+  },
+  "984": {
+    "id": "ch03_1260",
+    "append_r": false,
+    "text": "Clé Noire sur un point d'acupuncture de Saber rouge !",
+    "cuts": []
+  },
+  "987": {
+    "id": "ch03_1263",
+    "append_r": false,
+    "text": "Saber rouge : « Oh. Je suis guérie. »",
+    "cuts": []
+  },
+  "989": {
+    "id": "ch03_1265",
+    "append_r": false,
+    "text": "Ciel : « Pardon ? »",
+    "cuts": []
+  },
+  "992": {
+    "id": "ch03_1268",
+    "append_r": false,
+    "text": "Sa douce voix devient un Canon de Dégénérescence !",
+    "cuts": []
+  },
+  "995": {
+    "id": "ch03_1271",
+    "append_r": false,
+    "text": "Ciel : « Pas possible ?! »",
+    "cuts": []
+  },
+  "999": {
+    "id": "ch03_1275",
+    "append_r": false,
+    "text": "Saber rouge : « Umu ! D'où me vient cette forme ? »",
+    "cuts": []
+  },
+  "1001": {
+    "id": "ch03_1277",
+    "append_r": false,
+    "text": "Satsuki : « Ciel, espèce d'idiote ! »",
+    "cuts": []
+  },
+  "1003": {
+    "id": "ch03_1279",
+    "append_r": false,
+    "text": "Le combat revient à la case départ !",
+    "cuts": []
+  },
+  "1010": {
+    "id": "ch03_1286",
+    "append_r": false,
+    "text": "Ciel : « Pulvériser un ennemi déjà hors d'état de nuire...\nQuel bonheur d'être une vraie héroïne ! »",
+    "cuts": []
+  },
+  "1013": {
+    "id": "ch03_1291",
+    "append_r": false,
+    "text": "Saber rouge : « Quoi ?! »",
+    "cuts": []
+  },
+  "1016": {
+    "id": "ch03_1294",
+    "append_r": false,
+    "text": "Le fracas réduit à néant l'accordage de Gamaliel !",
+    "cuts": []
+  },
+  "1019": {
+    "id": "ch03_1297",
+    "append_r": false,
+    "text": "Ciel : « Tiens ? »",
+    "cuts": []
+  },
+  "1021": {
+    "id": "ch03_1299",
+    "append_r": false,
+    "text": "Ries : « Mais qu'avez-vous fait, Mlle Ciel ?! »",
+    "cuts": []
+  },
+  "1023": {
+    "id": "ch03_1301",
+    "append_r": false,
+    "text": "Saber rouge : « Umu ! Tout va bien, j'ignore pourquoi ! »",
+    "cuts": []
+  },
+  "1026": {
+    "id": "ch03_1304",
+    "append_r": false,
+    "text": "Sa douce voix devient un Canon de Dégénérescence !",
+    "cuts": []
+  },
+  "1029": {
+    "id": "ch03_1307",
+    "append_r": false,
+    "text": "Ciel : « Pas possible ?! »",
+    "cuts": []
+  },
+  "1033": {
+    "id": "ch03_1311",
+    "append_r": false,
+    "text": "Satsuki : « Ciel, espèce d'idiote ! »",
+    "cuts": []
+  },
+  "1035": {
+    "id": "ch03_1313",
+    "append_r": false,
+    "text": "Sion : « Elle ne rate jamais une occasion de tout gâcher ! »",
+    "cuts": []
+  },
+  "1037": {
+    "id": "ch03_1315",
+    "append_r": false,
+    "text": "Le combat revient à la case départ !",
+    "cuts": []
+  },
+  "1045": {
+    "id": "ch03_1323",
+    "append_r": false,
+    "text": "Sion : « (Ma vaillante Ries est de retour !) »",
+    "cuts": []
+  },
+  "1047": {
+    "id": "ch03_1325",
+    "append_r": false,
+    "text": "Sion rayonne d'énergie !",
+    "cuts": []
+  },
+  "1051": {
+    "id": "ch03_1329",
+    "append_r": false,
+    "text": "Saber rouge : « Grrr ! »",
+    "cuts": []
+  },
+  "1053": {
+    "id": "ch03_1331",
+    "append_r": false,
+    "text": "Le Privilège Impérial de Saber rouge ne s'active pas !",
+    "cuts": []
+  },
+  "1059": {
+    "id": "ch03_1337",
+    "append_r": false,
+    "text": "Satsuki : « Ries et Sion, vous avez trop la classe !\nAllez, j'y vais moi aussi ! »",
+    "cuts": []
+  },
+  "1061": {
+    "id": "ch03_1341",
+    "append_r": false,
+    "text": "La « Soif » de Satsuki brille et rugit !",
+    "cuts": []
+  },
+  "1065": {
+    "id": "ch03_1345",
+    "append_r": false,
+    "text": "Saber rouge : « Impossible ! Mon Théâtre d'Or...\ns'est changé en Théâtre des Fauteuils Vides ?! »",
+    "cuts": []
+  },
+  "1069": {
+    "id": "ch03_1351",
+    "append_r": false,
+    "text": "Gamaliel réaccorde la douce voix de Sa Majesté !",
+    "cuts": []
+  },
+  "1075": {
+    "id": "ch03_1357",
+    "append_r": false,
+    "text": "Ciel : « (... Hum. Impossible de m'intégrer\ndans leur petit cercle de meilleures amies...) »",
+    "cuts": []
+  },
+  "1079": {
+    "id": "ch03_1363",
+    "append_r": false,
+    "text": "Clé Noire sans conviction de Ciel !",
+    "cuts": []
+  },
+  "1082": {
+    "id": "ch03_1366",
+    "append_r": false,
+    "text": "Saber rouge : « Guh ! »",
+    "cuts": []
+  },
+  "1085": {
+    "id": "ch03_1369",
+    "append_r": false,
+    "text": "Saber rouge est vaincue !",
+    "cuts": []
+  },
+  "1089": {
+    "id": "ch03_1373",
+    "append_r": false,
+    "text": "Saber rouge : « Mais j'ai recouvré mes esprits. »",
+    "cuts": []
+  },
+  "1092": {
+    "id": "ch03_1376",
+    "append_r": false,
+    "text": "Saber rouge ressuscite !",
+    "cuts": []
+  },
+  "1095": {
+    "id": "ch03_1379",
+    "append_r": false,
+    "text": "Satsuki : « Quoooi ?! »",
+    "cuts": []
+  },
+  "1101": {
+    "id": "ch03_1385",
+    "append_r": false,
+    "text": "Ciel : « Après l'alchimiste et la chevalière de l'Église,\nle coup de grâce me revient de droit.",
+    "cuts": []
+  },
+  "1103": {
+    "id": "ch03_1389",
+    "append_r": false,
+    "text": "On en finit, Seven ! »",
+    "cuts": []
+  },
+  "1106": {
+    "id": "ch03_1392",
+    "append_r": false,
+    "text": "Pour une fois, Ciel est surmotivée !",
+    "cuts": []
+  },
+  "1109": {
+    "id": "ch03_1395",
+    "append_r": false,
+    "text": "Lance-roquettes façon Desperado de Ciel !",
+    "cuts": []
+  },
+  "1112": {
+    "id": "ch03_1398",
+    "append_r": false,
+    "text": "Saber rouge : « Hum ? »",
+    "cuts": []
+  },
+  "1114": {
+    "id": "ch03_1400",
+    "append_r": false,
+    "text": "Mais le fracas et le son d'accordage de Gamaliel\nse heurtent et rebondissent l'un sur l'autre !",
+    "cuts": []
+  },
+  "1117": {
+    "id": "ch03_1405",
+    "append_r": false,
+    "text": "Ciel : « Tiens ? »",
+    "cuts": []
+  },
+  "1119": {
+    "id": "ch03_1407",
+    "append_r": false,
+    "text": "Ries : « Mais qu'avez-vous fait, Mlle Ciel ?! »",
+    "cuts": []
+  },
+  "1121": {
+    "id": "ch03_1409",
+    "append_r": false,
+    "text": "Saber rouge : « Umu ! Tout va bien, j'ignore pourquoi ! »",
+    "cuts": []
+  },
+  "1124": {
+    "id": "ch03_1412",
+    "append_r": false,
+    "text": "Sa douce voix devient un Canon de Dégénérescence !",
+    "cuts": []
+  },
+  "1127": {
+    "id": "ch03_1415",
+    "append_r": false,
+    "text": "Ciel : « Pas possible ?! »",
+    "cuts": []
+  },
+  "1131": {
+    "id": "ch03_1419",
+    "append_r": false,
+    "text": "Satsuki : « Ciel, espèce d'idiote ! »",
+    "cuts": []
+  },
+  "1133": {
+    "id": "ch03_1421",
+    "append_r": false,
+    "text": "Sion : « Elle ne rate jamais une occasion de tout gâcher ! »",
+    "cuts": []
+  },
+  "1135": {
+    "id": "ch03_1423",
+    "append_r": false,
+    "text": "Le groupe de Satsuki est anéanti.",
+    "cuts": []
+  },
+  "1144": {
+    "id": "ch03_1432",
+    "append_r": false,
+    "text": "Ciel : « Entre Écritures, pas question\nde nous laisser battre par Gamaliel !",
+    "cuts": []
+  },
+  "1146": {
+    "id": "ch03_1436",
+    "append_r": false,
+    "text": "En avant, Seven ! »",
+    "cuts": []
+  },
+  "1149": {
+    "id": "ch03_1439",
+    "append_r": false,
+    "text": "Pour une fois, Ciel est surmotivée !",
+    "cuts": []
+  },
+  "1152": {
+    "id": "ch03_1442",
+    "append_r": false,
+    "text": "Lance-roquettes façon Desperado de Ciel !",
+    "cuts": []
+  },
+  "1155": {
+    "id": "ch03_1445",
+    "append_r": false,
+    "text": "Saber rouge : « Hum ? »",
+    "cuts": []
+  },
+  "1157": {
+    "id": "ch03_1447",
+    "append_r": false,
+    "text": "Mais le fracas et le son d'accordage de Gamaliel\nse heurtent et rebondissent l'un sur l'autre !",
+    "cuts": []
+  },
+  "1160": {
+    "id": "ch03_1452",
+    "append_r": false,
+    "text": "Ciel : « Tiens ? »",
+    "cuts": []
+  },
+  "1162": {
+    "id": "ch03_1454",
+    "append_r": false,
+    "text": "Ries : « Mais qu'avez-vous fait, Mlle Ciel ?! »",
+    "cuts": []
+  },
+  "1164": {
+    "id": "ch03_1456",
+    "append_r": false,
+    "text": "Saber rouge : « Umu ! Tout va bien, j'ignore pourquoi ! »",
+    "cuts": []
+  },
+  "1167": {
+    "id": "ch03_1459",
+    "append_r": false,
+    "text": "Sa douce voix devient un Canon de Dégénérescence !",
+    "cuts": []
+  },
+  "1170": {
+    "id": "ch03_1462",
+    "append_r": false,
+    "text": "Ciel : « Pas possible ?! »",
+    "cuts": []
+  },
+  "1174": {
+    "id": "ch03_1466",
+    "append_r": false,
+    "text": "Satsuki : « Ciel, espèce d'idiote ! »",
+    "cuts": []
+  },
+  "1176": {
+    "id": "ch03_1468",
+    "append_r": false,
+    "text": "Sion : « Elle ne rate jamais une occasion de tout gâcher ! »",
+    "cuts": []
+  },
+  "1178": {
+    "id": "ch03_1470",
+    "append_r": false,
+    "text": "Le groupe de Satsuki est anéanti.",
+    "cuts": []
+  },
+  "1193": {
+    "id": "ch03_1485",
+    "append_r": false,
+    "text": "Ciel : « Mauvais pressentiment... Tâtons le terrain. »",
+    "cuts": []
+  },
+  "1196": {
+    "id": "ch03_1488",
+    "append_r": false,
+    "text": "Attaque prudente de Ciel !",
+    "cuts": []
+  },
+  "1199": {
+    "id": "ch03_1491",
+    "append_r": false,
+    "text": "Saber rouge : « Merci de tes encouragements (physiques) !\nLa prochaine fois, lance plutôt des épées en or ! »",
+    "cuts": []
+  },
+  "1201": {
+    "id": "ch03_1495",
+    "append_r": false,
+    "text": "Saber rouge ne comprend décidément rien à la situation !",
+    "cuts": []
+  },
+  "1205": {
+    "id": "ch03_1499",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté résonne au loin...\nC'est la panique générale dans la salle !",
+    "cuts": []
+  },
+  "1212": {
+    "id": "ch03_1508",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté enfle et déferle...\nLa salle devient un véritable enfer !",
+    "cuts": []
+  },
+  "1215": {
+    "id": "ch03_1513",
+    "append_r": false,
+    "text": "Satsuki : « Ouaaah, rien que sa voix me fait\ntourner la tête dans tous les sens... !",
+    "cuts": []
+  },
+  "1217": {
+    "id": "ch03_1517",
+    "append_r": false,
+    "text": "Sion ne va peut-être pas y survivre... »",
+    "cuts": []
+  },
+  "1221": {
+    "id": "ch03_1521",
+    "append_r": false,
+    "text": "Satsuki nous ressort son grand classique !",
+    "cuts": []
+  },
+  "1223": {
+    "id": "ch03_1523",
+    "append_r": false,
+    "text": "Sans surprise, ça ne résout rien.",
+    "cuts": []
+  },
+  "1229": {
+    "id": "ch03_1529",
+    "append_r": false,
+    "text": "Saber rouge : « Graouuuuuuh~ ! »",
+    "cuts": []
+  },
+  "1233": {
+    "id": "ch03_1533",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "1236": {
+    "id": "ch03_1538",
+    "append_r": false,
+    "text": "Ries : « Waaaah ! »",
+    "cuts": []
+  },
+  "1238": {
+    "id": "ch03_1540",
+    "append_r": false,
+    "text": "Ries est trop lente pour prendre l'initiative !",
+    "cuts": []
+  },
+  "1244": {
+    "id": "ch03_1546",
+    "append_r": false,
+    "text": "Sion : « Je vais lui coudre la bouche à l'Etherlite ! »",
+    "cuts": []
+  },
+  "1246": {
+    "id": "ch03_1548",
+    "append_r": false,
+    "text": "Sion joue son va-tout !",
+    "cuts": []
+  },
+  "1248": {
+    "id": "ch03_1550",
+    "append_r": false,
+    "text": "Mais rien ne peut clouer le bec à Sa Majesté !",
+    "cuts": []
+  },
+  "1252": {
+    "id": "ch03_1554",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "1255": {
+    "id": "ch03_1559",
+    "append_r": false,
+    "text": "Sion : « Z-z'en peux pluuus ! »",
+    "cuts": []
+  },
+  "1257": {
+    "id": "ch03_1561",
+    "append_r": false,
+    "text": "Des dégâts qui pulvérisent le bon sens de Sion !",
+    "cuts": []
+  },
+  "1259": {
+    "id": "ch03_1563",
+    "append_r": false,
+    "text": "Sion rejoint les étoiles.",
+    "cuts": []
+  },
+  "1266": {
+    "id": "ch03_1570",
+    "append_r": false,
+    "text": "Sion : « Il ne reste qu'à lui tirer en pleine bouche ! »",
+    "cuts": []
+  },
+  "1269": {
+    "id": "ch03_1573",
+    "append_r": false,
+    "text": "Mais Sa Majesté a l'habitude de manger de l'argenterie !",
+    "cuts": []
+  },
+  "1272": {
+    "id": "ch03_1576",
+    "append_r": false,
+    "text": "Saber rouge : « Umu. Un peu douloureux, mais délicieux. »",
+    "cuts": []
+  },
+  "1274": {
+    "id": "ch03_1578",
+    "append_r": false,
+    "text": "L'enthousiasme de Saber rouge grimpe en flèche !",
+    "cuts": []
+  },
+  "1276": {
+    "id": "ch03_1580",
+    "append_r": false,
+    "text": "Sion : « Toutes les Saber sont-elles vraiment comme ça ?! »",
+    "cuts": []
+  },
+  "1280": {
+    "id": "ch03_1584",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "1283": {
+    "id": "ch03_1589",
+    "append_r": false,
+    "text": "Sion : « ... Difficile d'imaginer pire adversaire pour moi... »",
+    "cuts": []
+  },
+  "1290": {
+    "id": "ch03_1596",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "1293": {
+    "id": "ch03_1601",
+    "append_r": false,
+    "text": "Ries : « Waaaah ! »",
+    "cuts": []
+  },
+  "1295": {
+    "id": "ch03_1603",
+    "append_r": false,
+    "text": "Ries est trop lente pour prendre l'initiative !",
+    "cuts": []
+  },
+  "1299": {
+    "id": "ch03_1607",
+    "append_r": false,
+    "text": "Le chant de Saber rouge redouble de furie !",
+    "cuts": []
+  },
+  "1301": {
+    "id": "ch03_1609",
+    "append_r": false,
+    "text": "Tout le monde subit des dégâts !\nSatsuki et ses amies sont anéanties.",
+    "cuts": []
+  },
+  "1307": {
+    "id": "ch03_1617",
+    "append_r": false,
+    "text": "Sion : « Et moi qui vous cloue le bec d'en haut\nd'un coup de pied circulaire, tranchant et plongeant ! »",
+    "cuts": []
+  },
+  "1309": {
+    "id": "ch03_1621",
+    "append_r": false,
+    "text": "Zero Divide de Sion !",
+    "cuts": []
+  },
+  "1312": {
+    "id": "ch03_1624",
+    "append_r": false,
+    "text": "Mais le chant de Sa Majesté est encore plus\ntranchant et plus rapide.",
+    "cuts": []
+  },
+  "1316": {
+    "id": "ch03_1630",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté enfle et déferle...\nLa salle devient un véritable enfer !",
+    "cuts": []
+  },
+  "1319": {
+    "id": "ch03_1635",
+    "append_r": false,
+    "text": "Sion : « Aahn. »",
+    "cuts": []
+  },
+  "1326": {
+    "id": "ch03_1641",
+    "append_r": false,
+    "text": "Satsuki : « Et moi qui te laisse tomber sur le crâne\nle lourd cadavre de Sion, comme une enseigne ! »",
+    "cuts": []
+  },
+  "1330": {
+    "id": "ch03_1645",
+    "append_r": false,
+    "text": "Zero Divide de Satsuki !",
+    "cuts": []
+  },
+  "1333": {
+    "id": "ch03_1648",
+    "append_r": false,
+    "text": "Hélas, le chant de Sa Majesté était encore plus lourd !",
+    "cuts": []
+  },
+  "1339": {
+    "id": "ch03_1652",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "1342": {
+    "id": "ch03_1657",
+    "append_r": false,
+    "text": "Satsuki : « Aahn. »",
+    "cuts": []
+  },
+  "1348": {
+    "id": "ch03_1663",
+    "append_r": false,
+    "text": "Ries : « Pauvre de moi ! Mon Poing de fer est trop lent,\nje dois me rabattre sur un soin pour jouer en premier. »",
+    "cuts": []
+  },
+  "1350": {
+    "id": "ch03_1667",
+    "append_r": false,
+    "text": "Zero Divide de Ries !",
+    "cuts": []
+  },
+  "1354": {
+    "id": "ch03_1671",
+    "append_r": false,
+    "text": "Aucun effet sur Sion.\nAucun effet sur Satsuki.",
+    "cuts": []
+  },
+  "1357": {
+    "id": "ch03_1676",
+    "append_r": false,
+    "text": "Ciel récupère 100 PV !\nCiel : « Mercii ! »",
+    "cuts": []
+  },
+  "1359": {
+    "id": "ch03_1680",
+    "append_r": false,
+    "text": "Ries : « Voilà ce qui arrive avec les accros au curry ! »",
+    "cuts": []
+  },
+  "1363": {
+    "id": "ch03_1684",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "1366": {
+    "id": "ch03_1689",
+    "append_r": false,
+    "text": "Ries : « Aahn. »",
+    "cuts": []
+  },
+  "1369": {
+    "id": "ch03_1692",
+    "append_r": false,
+    "text": "Le groupe de Satsuki est anéanti.",
+    "cuts": []
+  },
+  "1375": {
+    "id": "ch03_1698",
+    "append_r": false,
+    "text": "Ries : « Pauvre de moi ! Mon Poing de fer est trop lent,\nje dois me rabattre sur un soin pour jouer en premier. »",
+    "cuts": []
+  },
+  "1377": {
+    "id": "ch03_1702",
+    "append_r": false,
+    "text": "Zero Divide de Ries !",
+    "cuts": []
+  },
+  "1381": {
+    "id": "ch03_1706",
+    "append_r": false,
+    "text": "Aucun effet sur Sion.",
+    "cuts": []
+  },
+  "1383": {
+    "id": "ch03_1708",
+    "append_r": false,
+    "text": "Satsuki et Ciel récupèrent 100 PV !",
+    "cuts": []
+  },
+  "1386": {
+    "id": "ch03_1711",
+    "append_r": false,
+    "text": "Saber rouge : « Umu, mourez donc. »",
+    "cuts": []
+  },
+  "1390": {
+    "id": "ch03_1715",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "1393": {
+    "id": "ch03_1720",
+    "append_r": false,
+    "text": "Ries : « Pardonne-moi... Satsuki... »",
+    "cuts": []
+  },
+  "1399": {
+    "id": "ch03_1726",
+    "append_r": false,
+    "text": "Satsuki : « Hein, comment je me retrouve toute seule ?! »",
+    "cuts": []
+  },
+  "1401": {
+    "id": "ch03_1728",
+    "append_r": false,
+    "text": "Super ! Ciel ne compte même pas comme une alliée !",
+    "cuts": []
+  },
+  "1404": {
+    "id": "ch03_1733",
+    "append_r": false,
+    "text": "Satsuki : « Puisque c'est comme ça... prends ça ! »",
+    "cuts": []
+  },
+  "1407": {
+    "id": "ch03_1736",
+    "append_r": false,
+    "text": "Saber rouge : « Quoi ?! »",
+    "cuts": []
+  },
+  "1410": {
+    "id": "ch03_1739",
+    "append_r": false,
+    "text": "Satsuki : « Et la suite dans la foulée ! »",
+    "cuts": []
+  },
+  "1414": {
+    "id": "ch03_1743",
+    "append_r": false,
+    "text": "Quelle amitié indéfectible entre Satsuki et ses amies !",
+    "cuts": []
+  },
+  "1416": {
+    "id": "ch03_1745",
+    "append_r": false,
+    "text": "Ça, ça fait mal !",
+    "cuts": []
+  },
+  "1419": {
+    "id": "ch03_1748",
+    "append_r": false,
+    "text": "Saber rouge : « N-ne jetez pas de cadavres\nsur scène, je vous en priiie ! »",
+    "cuts": []
+  },
+  "1422": {
+    "id": "ch03_1751",
+    "append_r": false,
+    "text": "Saber rouge est vaincue !",
+    "cuts": []
+  },
+  "1425": {
+    "id": "ch03_1754",
+    "append_r": false,
+    "text": "Satsuki : « Oui ! Voilà la force de l'Alliance de la Ruelle ! »",
+    "cuts": []
+  },
+  "1427": {
+    "id": "ch03_1756",
+    "append_r": false,
+    "text": "Saber rouge : « Umu, bien reçu. Quelle amitié impitoyable.\nMais j'ai recouvré mes esprits. »",
+    "cuts": []
+  },
+  "1431": {
+    "id": "ch03_1762",
+    "append_r": false,
+    "text": "Saber rouge ressuscite !",
+    "cuts": []
+  },
+  "1434": {
+    "id": "ch03_1765",
+    "append_r": false,
+    "text": "Satsuki : « Pas possible ?! »",
+    "cuts": []
+  },
+  "1440": {
+    "id": "ch03_1771",
+    "append_r": false,
+    "text": "Saber rouge : « Des cordes ? Fort bien, gratte à cœur joie. »",
+    "cuts": []
+  },
+  "1442": {
+    "id": "ch03_1773",
+    "append_r": false,
+    "text": "Ries : « Ce que je te dédie, c'est ce Poing de fer ! »",
+    "cuts": []
+  },
+  "1446": {
+    "id": "ch03_1777",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté enfle et déferle...\nLa salle devient un véritable enfer !",
+    "cuts": []
+  },
+  "1450": {
+    "id": "ch03_1783",
+    "append_r": false,
+    "text": "Le Poing de fer s'enfonce dans le ventre de Sa Majesté !",
+    "cuts": []
+  },
+  "1452": {
+    "id": "ch03_1785",
+    "append_r": false,
+    "text": "Pas de quoi interrompre le chant de Sa Majesté !",
+    "cuts": []
+  },
+  "1458": {
+    "id": "ch03_1791",
+    "append_r": false,
+    "text": "Satsuki : « Poing météore du désespoir ! »",
+    "cuts": []
+  },
+  "1461": {
+    "id": "ch03_1794",
+    "append_r": false,
+    "text": "C'était effectivement désespéré.",
+    "cuts": []
+  },
+  "1465": {
+    "id": "ch03_1798",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "1468": {
+    "id": "ch03_1803",
+    "append_r": false,
+    "text": "Satsuki : « J'ai le cerveau qui fond ! (sanglots) »",
+    "cuts": []
+  },
+  "1474": {
+    "id": "ch03_1809",
+    "append_r": false,
+    "text": "Sion : « Je vais lui coudre la bouche à l'Etherlite ! »",
+    "cuts": []
+  },
+  "1476": {
+    "id": "ch03_1811",
+    "append_r": false,
+    "text": "Sion joue son va-tout !",
+    "cuts": []
+  },
+  "1478": {
+    "id": "ch03_1813",
+    "append_r": false,
+    "text": "Mais rien ne peut clouer le bec à Sa Majesté !",
+    "cuts": []
+  },
+  "1482": {
+    "id": "ch03_1817",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté tonne et rugit...\nC'est l'Armageddon dans la salle !",
+    "cuts": []
+  },
+  "1485": {
+    "id": "ch03_1822",
+    "append_r": false,
+    "text": "Sion : « Z-z'en peux pluuus ! »",
+    "cuts": []
+  },
+  "1487": {
+    "id": "ch03_1824",
+    "append_r": false,
+    "text": "Des dégâts qui pulvérisent le bon sens de Sion !",
+    "cuts": []
+  },
+  "1489": {
+    "id": "ch03_1826",
+    "append_r": false,
+    "text": "Sion rejoint les étoiles.",
+    "cuts": []
+  },
+  "1496": {
+    "id": "ch03_1833",
+    "append_r": false,
+    "text": "Sion : « Il ne reste qu'à lui tirer en pleine bouche ! »",
+    "cuts": []
+  },
+  "1499": {
+    "id": "ch03_1836",
+    "append_r": false,
+    "text": "Mais Sa Majesté a l'habitude de manger de l'argenterie !",
+    "cuts": []
+  },
+  "1502": {
+    "id": "ch03_1839",
+    "append_r": false,
+    "text": "Saber rouge : « Umu. Un peu douloureux, mais délicieux. »",
+    "cuts": []
+  },
+  "1504": {
+    "id": "ch03_1841",
+    "append_r": false,
+    "text": "L'enthousiasme de Saber rouge grimpe en flèche !",
+    "cuts": []
+  },
+  "1506": {
+    "id": "ch03_1843",
+    "append_r": false,
+    "text": "Sion : « Toutes les Saber sont-elles vraiment comme ça ?! »",
+    "cuts": []
+  },
+  "1510": {
+    "id": "ch03_1847",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté se déchaîne...\nLa salle retentit de cris de damnés !",
+    "cuts": []
+  },
+  "1513": {
+    "id": "ch03_1852",
+    "append_r": false,
+    "text": "Sion : « ... Difficile d'imaginer pire adversaire pour moi... »",
+    "cuts": []
+  },
+  "1519": {
+    "id": "ch03_1858",
+    "append_r": false,
+    "text": "Satsuki : « Ouah... là j'en peux vraiment plus ! »",
+    "cuts": []
+  },
+  "1521": {
+    "id": "ch03_1860",
+    "append_r": false,
+    "text": "Saber rouge : « Umu, le public s'évanouit d'extase !\nVoilà ce que doit être un vrai concert ! »",
+    "cuts": []
+  },
+  "1525": {
+    "id": "ch03_1866",
+    "append_r": false,
+    "text": "La douce voix de Sa Majesté retentit sous la lune !\nLUNATIC TOKYO",
+    "cuts": []
+  },
+  "1528": {
+    "id": "ch03_1871",
+    "append_r": false,
+    "text": "Satsuki : « SUGIZO ?! »",
+    "cuts": []
+  },
+  "1551": {
+    "id": "ch03_1894",
+    "append_r": false,
+    "text": "Saber rouge : « Venez ! Expirez donc dans mes bras !! »",
+    "cuts": []
+  },
+  "1555": {
+    "id": "ch03_1898",
+    "append_r": false,
+    "text": "Héroïne X : « Qui traitez-vous de NEET bleue ?!",
+    "cuts": []
+  },
+  "1557": {
+    "id": "ch03_1900",
+    "append_r": false,
+    "text": "Je m'absente pour manger des udon au stand,\net vous en profitez pour faire vos quatre volontés ! »",
+    "cuts": []
+  },
+  "1560": {
+    "id": "ch03_1905",
+    "append_r": false,
+    "text": "Saber rouge : « Quoi, tu es... ?! Tu es...\nTu es... Qui êtes-vous déjà ? »",
+    "cuts": []
+  },
+  "1563": {
+    "id": "ch03_1910",
+    "append_r": false,
+    "text": "Héroïne X : « Parfait, inutile de me retenir !!\nCRÈÈÈÈÈVE !!\nX-CALIBUUUUUUR !!! »",
+    "cuts": []
+  },
+  "1566": {
+    "id": "ch03_1917",
+    "append_r": false,
+    "text": "Satsuki : « Elle a carrément crié “Calibur”, là ?! »",
+    "cuts": []
+  },
+  "2239": {
+    "id": "ch03_2590",
+    "append_r": false,
+    "text": "Satsuki utilise Poing météore de la Ruelle !",
+    "cuts": []
+  },
+  "2316": {
+    "id": "ch03_2667",
+    "append_r": false,
+    "text": "Satsuki utilise Poing météore de la Ruelle !",
+    "cuts": []
+  },
+  "2400": {
+    "id": "ch03_2751",
+    "append_r": false,
+    "text": "Satsuki utilise Lancer de cadavre !",
+    "cuts": []
+  },
+  "2422": {
+    "id": "ch03_2773",
+    "append_r": false,
+    "text": "Satsuki utilise Lancer de cadavre !",
+    "cuts": []
+  },
+  "2453": {
+    "id": "ch03_2804",
+    "append_r": false,
+    "text": "Satsuki utilise Succion de sang !",
+    "cuts": []
+  },
+  "2512": {
+    "id": "ch03_2863",
+    "append_r": false,
+    "text": "Sion utilise Etherlite !",
+    "cuts": []
+  },
+  "2526": {
+    "id": "ch03_2877",
+    "append_r": false,
+    "text": "Sion utilise Frappe haute !",
+    "cuts": []
+  },
+  "2544": {
+    "id": "ch03_2895",
+    "append_r": false,
+    "text": "Sion utilise Sigma Riser !",
+    "cuts": []
+  },
+  "2565": {
+    "id": "ch03_2916",
+    "append_r": false,
+    "text": "Sion utilise Barrel Replica !",
+    "cuts": []
+  },
+  "2603": {
+    "id": "ch03_2954",
+    "append_r": false,
+    "text": "Hermès accumule de l'énergie.",
+    "cuts": []
+  },
+  "2627": {
+    "id": "ch03_2978",
+    "append_r": false,
+    "text": "Poussière d'Osiris utilise Tri-Hermès : Terre Noire !",
+    "cuts": []
+  },
+  "2728": {
+    "id": "ch03_3079",
+    "append_r": false,
+    "text": "Ries utilise Poing de fer !",
+    "cuts": []
+  },
+  "2746": {
+    "id": "ch03_3097",
+    "append_r": false,
+    "text": "Ries utilise Mélodie de soin !",
+    "cuts": []
+  },
+  "2761": {
+    "id": "ch03_3111",
+    "append_r": false,
+    "text": "Ries utilise Mélodie bouclier !",
+    "cuts": []
+  },
+  "2796": {
+    "id": "ch03_3146",
+    "append_r": false,
+    "text": "Ciel utilise Clé Noire !",
+    "cuts": []
+  },
+  "2811": {
+    "id": "ch03_3161",
+    "append_r": false,
+    "text": "Ciel utilise Rafale de Clés Noires !",
+    "cuts": []
+  },
+  "2845": {
+    "id": "ch03_3195",
+    "append_r": false,
+    "text": "Ciel utilise Septième Écriture !",
+    "cuts": []
+  },
+  "2891": {
+    "id": "ch03_3241",
+    "append_r": false,
+    "text": "Héroïne X utilise Coup plongeant !",
+    "cuts": []
+  },
+  "2905": {
+    "id": "ch03_3255",
+    "append_r": false,
+    "text": "Héroïne X utilise Excalibur !",
+    "cuts": []
+  },
+  "2938": {
+    "id": "ch03_3288",
+    "append_r": true,
+    "text": "Héroïne X utilise Excalibur !",
+    "cuts": [
+      [
+        2957,
+        31
+      ]
+    ]
+  },
+  "2959": {
+    "id": "ch03_3310",
+    "append_r": true,
+    "text": "Ayaka utilise Protocalibur !",
+    "cuts": [
+      [
+        2967,
+        28
+      ]
+    ]
+  },
+  "3014": {
+    "id": "ch03_3366",
+    "append_r": false,
+    "text": "Ayaka utilise Sorcellerie !",
+    "cuts": []
+  },
+  "3050": {
+    "id": "ch03_3402",
+    "append_r": false,
+    "text": "Ayaka utilise Protocalibur !",
+    "cuts": []
+  },
+  "3094": {
+    "id": "ch03_3446",
+    "append_r": false,
+    "text": "Saber rouge utilise « Écoutez mon chant ! »",
+    "cuts": []
+  },
+  "3116": {
+    "id": "ch03_3468",
+    "append_r": false,
+    "text": "Saber rouge utilise Résurrection !",
+    "cuts": []
+  },
+  "3148": {
+    "id": "ch03_3499",
+    "append_r": false,
+    "text": "Shiki utilise « Zéro temps, un temps » !",
+    "cuts": []
+  },
+  "3200": {
+    "id": "ch03_3551",
+    "append_r": false,
+    "text": "Aoko utilise Coup magique !",
+    "cuts": []
+  },
+  "3216": {
+    "id": "ch03_3567",
+    "append_r": false,
+    "text": "Aoko utilise Parade !",
+    "cuts": []
+  },
+  "3229": {
+    "id": "ch03_3580",
+    "append_r": false,
+    "text": "Aoko utilise Slider !",
+    "cuts": []
+  },
+  "3294": {
+    "id": "ch03_3645",
+    "append_r": false,
+    "text": "Aoko utilise Slider !",
+    "cuts": []
+  },
+  "3296": {
+    "id": "ch03_3647",
+    "append_r": false,
+    "text": "Ries déploie Gamaliel au maximum !",
+    "cuts": []
+  },
+  "3389": {
+    "id": "ch03_3740",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Méga-tape !",
+    "cuts": []
+  },
+  "3405": {
+    "id": "ch03_3756",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Méga-gifle !",
+    "cuts": []
+  },
+  "3421": {
+    "id": "ch03_3772",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Double méga-gifle !",
+    "cuts": []
+  },
+  "3446": {
+    "id": "ch03_3797",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Méga-pince !",
+    "cuts": []
+  },
+  "3500": {
+    "id": "ch03_3851",
+    "append_r": false,
+    "text": "Sacchin la déesse utilise Déprime !",
+    "cuts": []
+  },
+  "3531": {
+    "id": "ch03_3882",
+    "append_r": false,
+    "text": "Sacchin la déesse utilise Clash !",
+    "cuts": []
+  },
+  "3562": {
+    "id": "ch03_3913",
+    "append_r": false,
+    "text": "Sacchin la déesse utilise Blocage !",
+    "cuts": []
+  }
+}

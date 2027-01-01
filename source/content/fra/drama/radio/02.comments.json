@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "start_ms": 72300,
+      "end_ms": 77233,
+      "y": 9,
+      "fra": "Oui !! Trop mignonne, Satsuki, quand elle dort !!"
+    },
+    {
+      "start_ms": 124033,
+      "end_ms": 128533,
+      "y": 70,
+      "fra": "Sa culotte !! De quelle couleur, sa culotte ?!"
+    },
+    {
+      "start_ms": 145167,
+      "end_ms": 148600,
+      "y": 9,
+      "fra": "Bien joué, Sion !!"
+    },
+    {
+      "start_ms": 159800,
+      "end_ms": 163533,
+      "y": 77,
+      "fra": "Bouuuuh !! Dégage, Atlas !!"
+    },
+    {
+      "start_ms": 171500,
+      "end_ms": 175300,
+      "y": 9,
+      "fra": "Sérieux ?! Atlas, ça vaut rien !!"
+    },
+    {
+      "start_ms": 188300,
+      "end_ms": 193167,
+      "y": 9,
+      "fra": "Ah ah, tu bluffes, mdr !! Comme si tu pouvais faire ça !!"
+    },
+    {
+      "start_ms": 305067,
+      "end_ms": 308900,
+      "y": 52,
+      "fra": "Satsuki !! C'est moi !! Sors avec moi !!!"
+    },
+    {
+      "start_ms": 313833,
+      "end_ms": 316600,
+      "y": 9,
+      "fra": "C'est ce qu'on attendait !!"
+    },
+    {
+      "start_ms": 340767,
+      "end_ms": 344333,
+      "y": 9,
+      "fra": "La lessive au parc... (T_T) *snif*"
+    },
+    {
+      "start_ms": 400367,
+      "end_ms": 402833,
+      "y": 75,
+      "fra": "Q-QUOI ?!"
+    },
+    {
+      "start_ms": 415900,
+      "end_ms": 419767,
+      "y": 9,
+      "fra": "J'en pleure !! Satsuki, épouse-moi !!"
+    },
+    {
+      "start_ms": 455300,
+      "end_ms": 459067,
+      "y": 74,
+      "fra": "Hé ! Arrête ça !! C'est méchant, Sion !!"
+    },
+    {
+      "start_ms": 480367,
+      "end_ms": 483467,
+      "y": 9,
+      "fra": "Ça craint ! Le marketing de Melty Blood, ça craint !!"
+    },
+    {
+      "start_ms": 498533,
+      "end_ms": 504533,
+      "y": 74,
+      "fra": "Hein ? Et ce rôle dans Fate/EXTRA ? Rani, t'es trop mignonne, Rani !"
+    },
+    {
+      "start_ms": 539633,
+      "end_ms": 544933,
+      "y": 9,
+      "fra": "Trop tôt pour te marier, Satsuki ! Papa dit non !"
+    },
+    {
+      "start_ms": 567867,
+      "end_ms": 573233,
+      "y": 70,
+      "fra": "Tu bluffes, mdr !! T'en es incapable, « super hackeuse » d'Atlas, ptdr !!"
+    },
+    {
+      "start_ms": 606567,
+      "end_ms": 610067,
+      "y": 9,
+      "fra": "Faut surfer sur cette vague géante !"
+    },
+    {
+      "start_ms": 660133,
+      "end_ms": 663833,
+      "y": 70,
+      "fra": "Tu me mets ça sur le dos, mdr !! Bien fait, Atlas, ptdr !!"
+    },
+    {
+      "start_ms": 714533,
+      "end_ms": 719367,
+      "y": 154,
+      "fra": "Ah, c'est fini. Quelle pagaille sur la fin..."
+    },
+    {
+      "start_ms": 722000,
+      "end_ms": 726633,
+      "y": 100,
+      "fra": "Bon, il est temps pour moi d'y aller aussi."
+    },
+    {
+      "start_ms": 729500,
+      "end_ms": 735933,
+      "y": 248,
+      "fra": "Tiens ? Qui s'acharne sur la porte depuis tout à l'heure ? Quelle brutalité..."
+    },
+    {
+      "start_ms": 737133,
+      "end_ms": 744367,
+      "y": 248,
+      "fra": "Ah ?! C'est quoi, ça ? Une Clé Noire ?! Mlle Ciel ?! Que faites-vous ici ?!"
+    },
+    {
+      "start_ms": 746267,
+      "end_ms": 752433,
+      "y": 154,
+      "fra": "Attendez ! C'est quoi, ces armes ?! Jamais vu ça ! Un rondin ?! POURQUOI UN RONDIN ?!"
+    },
+    {
+      "start_ms": 753667,
+      "end_ms": 757667,
+      "y": 90,
+      "fra": "Mais pourquoi je continue à poster sagement des commentaires ?!"
+    },
+    {
+      "start_ms": 759967,
+      "end_ms": 765833,
+      "y": 154,
+      "fra": "Bon, j'ai du curry à affronter, moi ! On se recroisera, les amis !!"
+    },
+    {
+      "start_ms": 767767,
+      "end_ms": 773167,
+      "y": 136,
+      "fra": "Prochaine étape de la tournée : sans doute le Tohoku !! À bientôt !!"
+    }
+  ],
+  "play_until_ms": 774410,
+  "source_sha256": "daca8342289c34749b349600c88277d074a2824e09235077ed6d9a21e4363310",
+  "previous_source_sha256": "20a8cb4178d0ce598ea669e559836c204851084a08c720f434b749cb95417848"
+}

@@ -26,7 +26,7 @@ import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "source/patch"))
-from asset_io import require
+from asset_io import require, sha256_bytes
 from story_audio import loudness, native_track_loudness, read
 
 LOG = logging.getLogger(__name__)
@@ -150,7 +150,7 @@ def _ffmpeg(data: bytes, *args: str) -> subprocess.CompletedProcess:
 
 
 def _encode(track: BgmEntry, mp3: bytes) -> bytes:
-    require(sha256(mp3).hexdigest() == track.source_sha256, f"{track.stem}: source MP3 SHA-256 mismatch")
+    require(sha256_bytes(mp3) == track.source_sha256, f"{track.stem}: source MP3 SHA-256 mismatch")
     samples, rate = read(mp3)
     if LOG.isEnabledFor(logging.INFO):
         LOG.info("%s input: %d Hz, %d ch, %d frames, %.9f s, %.9f LUFS", track.stem, rate,
@@ -181,7 +181,7 @@ def _encode(track: BgmEntry, mp3: bytes) -> bytes:
 
 def _verify(track: BgmEntry, ogg: bytes, deep: bool = False) -> None:
     name = track.stem
-    digest = sha256(ogg).hexdigest()
+    digest = sha256_bytes(ogg)
     require(len(ogg) == track.expected_size and digest == track.expected_sha256,
             f"{name}: unexpected OGG, got {len(ogg)} bytes, SHA-256 {digest}")
     k = int(float(np.float32(track.loop_pos)) * RATE)

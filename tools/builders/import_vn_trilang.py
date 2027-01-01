@@ -25,12 +25,17 @@ FILES = (CONTENT / "jpn/vn/vn_jp.json", CONTENT / "zh/vn/vn_zh.json",
          ROOT / ".build/work/vn_trilang_audit.json")
 FIXTURE_NAMES = ("vn_jp.json", "vn_zh.json", "vn_en_ui.json")
 sys.path[:0] = [str(ROOT / "source/patch"), str(VN), str(VN / "research")]
-from asset_io import read_unique_json, require as _require, sha256_bytes as digest, unique_pairs as unique
+from asset_io import (
+    read_unique_json, require, sha256_bytes as digest, sha256_file, unique_pairs as unique,
+)
 from mb2002_catalog import Pack
 from unpack_mb2002 import decode_llif
 from pefile import PE
 from PIL import Image
 import local_opening as lo
+
+
+# --- Constants, Pins & Localization Tables ---
 
 FIXTURES = ROOT / ".build/fixtures/vn-v1"
 # Replay the original package pages and verify revised TSVs separately.
@@ -192,17 +197,25 @@ STAFF = {
 }
 
 
+_OVERLAY_LITERAL_RE = re.compile(r'\{"([a-z_]+)", L"((?:\\.|[^"\\])*)"\}')
+_RUBY_SUB_RE = re.compile(r"<([^,<>]+),([^<>]+)>")
+_RUBY_TAG_RE = re.compile(r"<[^<>]+,[^<>]+>")
+_WS_RE = re.compile(r"\s+")
+_BAD_CHARS_RE = re.compile(r"[\x00-\x1f\x7f-\x9f\ufffd\ufeff\ue000-\uf8ff]|锟斤拷|烫烫烫|<unk>|ï¿½|â€|Ã.|Â.")
+_EN_CJK_RE = re.compile(r"[一-龥ぁ-ヿ]")
+_SUSPICIOUS_RE = re.compile(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2029-\u202e\u2060-\u206f\ud800-\udfff\ufffd\ufeff\ue000-\uf8ff]|锟斤拷|烫烫烫|<unk>|ï¿½|â€|Ã.|Â.")
+_EAST_ASIAN_RE = re.compile(r"[\u2e80-\u2fff\u3001-\u9fff\uac00-\ud7af\uf900-\ufaff\uff66-\uff9f\U00020000-\U000323af]")
+
+
+# --- Source Extraction & Route Audit ---
+
 def overlay_text():
     # Keep the old ZH defaults paired with stable IDs, independent of call order.
     header = (VN / "runtime/overlay.h").read_text("utf8")
-    pairs = re.findall(r'\{"([a-z_]+)", L"((?:\\.|[^"\\])*)"\}', header)
+    pairs = _OVERLAY_LITERAL_RE.findall(header)
     defaults = unique((key, json.loads('"' + value + '"')) for key, value in pairs)
     require(defaults.keys() == OVERLAY.keys(), "Overlay fallback keys")
     return [defaults[k] for k in OVERLAY]
-
-
-def require(ok, context):
-    _require(ok, context)
 
 
 def read(path, hashes=None):
@@ -214,7 +227,16 @@ def encode(value):
     return (json.dumps(value, ensure_ascii=False, indent=2).replace(LS, "\\u2028") + "\n").encode()
 
 
+def group_events(events):
+    by_kind = defaultdict(list)
+    for row in events:
+        by_kind[row[0]].append(row)
+    return by_kind
+
+
 def rows(items, kind):
+    if isinstance(items, dict):
+        return items.get(kind, [])
     return [r for r in items if r[0] == kind]
 
 
@@ -244,7 +266,7 @@ def ui_tables(add, events):
         add("ui", "ending." + key, jp, zh, en)
         add("ui", "subtitle." + key, subtitle, subtitle, subtitle)
     staff = PACKAGE / "credits/staff.png"
-    require(digest(staff.read_bytes()) == "70dd11834c7f6aebbcb1c18df3c7e898d2c66f3173ee655d4710234bcf2d5ee2",
+    require(sha256_file(staff) == "70dd11834c7f6aebbcb1c18df3c7e898d2c66f3173ee655d4710234bcf2d5ee2",
             "Credit artwork changed. Review transcription.")
     with Image.open(staff) as im:
         require(im.size == (512, 4800) and list(STAFF) ==
@@ -285,7 +307,7 @@ class Scripts:
                             require(not rest, (name, pc, rest))
                             break
                     native = LS.join(source) or "　"
-                    require(re.sub(r"<([^,<>]+),([^<>]+)>", r"\1（\2）", native) == body, (name, pc))
+                    require(_RUBY_SUB_RE.sub(r"\1（\2）", native) == body, (name, pc))
                     body = native
                 commands.append((pc, op, args, body))
             self.commands[chapter] = commands
@@ -303,7 +325,7 @@ class Scripts:
         require(sorted(self.commands.keys() - active) == UNUSED, "Unused chapter inventory")
 
         def dialogue(chapter):
-            return [re.sub(r"\s+", "", r[3]) for r in self.commands[chapter] if r[3] is not None]
+            return [_WS_RE.sub("", r[3]) for r in self.commands[chapter] if r[3] is not None]
 
         output = {}
         for whole in UNUSED:
@@ -365,6 +387,12 @@ def audit_routes(events, manifest, scripts, audit):
             audit["native"]["deaths" if death else "endings"].append(key)
 
 
+# --- Page Alignment & Validation ---
+
+_PIPE_RE = re.compile(r"\|")
+_SEGMENT_EDGE_CHARS = frozenset(("。", "、", "！", "？", "」", "…", LS))
+
+
 def segment(native, zh):
     """Map TSV breaks only to real JP line boundaries. No content synthesis."""
     count = zh.count("|")
@@ -377,14 +405,17 @@ def segment(native, zh):
     breaks = [i for i, char in enumerate(native) if char == LS and i >= first]
     require(len(breaks) >= count, (native, zh))
     # Prefer punctuation and similar relative positions when JP wraps more.
+    native_len = len(native)
+    zh_len = len(zh)
     start = 0
     chosen = set()
-    for n, match in enumerate(re.finditer(r"\|", zh)):
+    for n, match in enumerate(_PIPE_RE.finditer(zh)):
         last = len(breaks) - count + n
+        target = match.start() / zh_len
         def score(j):
             pos = breaks[j]
-            edge = native[pos-1:pos] in ("。", "、", "！", "？", "」", "…", LS)
-            return abs(pos / len(native) - match.start() / len(zh)) - .12 * edge
+            edge = pos > 0 and native[pos - 1] in _SEGMENT_EDGE_CHARS
+            return abs(pos / native_len - target) - .12 * edge
         j = min(range(start, last+1), key=score)
         chosen.add(breaks[j])
         start = j + 1
@@ -437,7 +468,7 @@ def extract_pages(add, events, scripts, audit):
         controls = scripts.commands[chapter]
         opcodes = {c["op"] for c in old}
         current = [c for c in controls if c[1] in opcodes]
-        for row, (pc, op, args, body) in zip(old, current, strict=True):
+        for row, (pc, op, args, _) in zip(old, current, strict=True):
             offset = int(chapter == "03" or (chapter == "11_3" and pc > 508))
             require(row["op"] == op and row["line"] + offset == pc, (chapter, row, pc))
             if row["args"] != args:
@@ -475,7 +506,7 @@ def extract_pages(add, events, scripts, audit):
             add(section, key, jp, zh, en)
             inventory[key] = dict(section=section, chapter=chapter, package_pc=ref["line"], source_pc=pc,
                                   event_index=ordinal, op=op, args=args, window=slot, speaker=speaker_ids.get(page[3]),
-                                  shared=code not in direct, ruby=re.findall(r"<[^<>]+,[^<>]+>", body))
+                                  shared=code not in direct, ruby=_RUBY_TAG_RE.findall(body))
             if key in overrides:
                 require(section == "story" and op != "MS", key)
                 add("overrides", key, body, overrides.pop(key))
@@ -489,7 +520,6 @@ def extract_pages(add, events, scripts, audit):
 def validate(jp, zh, en, audit):
     require(jp["meta"].keys() == zh["meta"].keys(), "Metadata parity")
     inventory = audit["inventory"] = {}
-    bad = re.compile(r"[\x00-\x1f\x7f-\x9f\ufffd\ufeff\ue000-\uf8ff]|锟斤拷|烫烫烫|<unk>|ï¿½|â€|Ã.|Â.")
     for section in SECTIONS:
         require(list(jp[section]) == list(zh[section]), section)
         require(en[section].keys() <= jp[section].keys(), section)
@@ -498,24 +528,29 @@ def validate(jp, zh, en, audit):
         counts = {}
         for k, text in jp[section].items():
             counts[k] = text.count("|") + 1
+            jp_mask = [bool(s.strip()) for s in text.split("|")]
             for table in (jp, zh, en):
                 if k not in table[section]:
                     continue
                 value = table[section][k]
-                require(value.strip() and not bad.search(value), (section, k, value))
-                require(value.count("|")+1 == counts[k], (section, k, value))
-                require([bool(s.strip()) for s in value.split("|")] ==
-                        [bool(s.strip()) for s in text.split("|")], ("Empty segment", section, k))
+                require(value.strip() and not _BAD_CHARS_RE.search(value), (section, k, value))
+                if table is not jp:
+                    require(value.count("|") + 1 == counts[k], (section, k, value))
+                    require([bool(s.strip()) for s in value.split("|")] == jp_mask, ("Empty segment", section, k))
                 if table is en:
-                    require(not re.search("[一-龥ぁ-ヿ]", value), (k, value))
+                    require(not _EN_CJK_RE.search(value), (k, value))
         inventory[section] = dict(count=len(counts), en_count=len(en[section]), segments_by_id=counts,
                                   segment_histogram=dict(sorted(Counter(counts.values()).items())),
                                   pipes=sum(counts.values())-len(counts))
     require([len(jp[s]) for s in SECTIONS] == [4663, 249, 254, 95, 13, 41], "Section sizes")
     require(len(en["story"]) == 42, "English choices and retry coverage")
+    ruby_tags = 0
+    page_opcodes = Counter()
+    for r in audit["pages"].values():
+        ruby_tags += len(r["ruby"])
+        page_opcodes[r["op"]] += 1
     audit["checks"] = dict(key_parity=True, pipe_mismatches=0, suspicious_encoding_hits=0,
-                           ruby_tags=sum(len(r["ruby"]) for r in audit["pages"].values()),
-                           page_opcodes=dict(Counter(r["op"] for r in audit["pages"].values())))
+                           ruby_tags=ruby_tags, page_opcodes=dict(page_opcodes))
     # Keep each override immediately after its base. Keys include the section
     # because the same stable ID is used by the optional override layer.
     work = [(s, k) for k, info in audit["pages"].items() for s in (info["section"], "overrides")
@@ -535,13 +570,13 @@ def build():
     pro = read(PACKAGE / "prologue/story.json")["instructions"]
     main = read(PACKAGE / "story.json")["instructions"]
     require(len(rows(pro, "page")) == 254 and len(rows(main, "page")) == 4663, "Profile sizes")
-    events = pro + main
+    events = group_events(pro + main)
     sources = [ISO / "05.p", ISO / "mbr.exe", VN / "local_opening.py", VN / "runtime/overlay.h",
                VN / "research/mb2002_presentation.json", PACKAGE / "manifest.json", PACKAGE / "story.json",
                PACKAGE / "prologue/story.json", PACKAGE / "text.json", PACKAGE / "credits/staff.png",
                DATA / "react_text_overrides.json", *sorted(DATA.glob("react_*_zh.tsv"))]
     audit = dict(schema="vn-trilang-audit-1", scripts={},
-        inputs={f.relative_to(ROOT).as_posix(): digest(f.read_bytes()) for f in sources},
+        inputs={f.relative_to(ROOT).as_posix(): sha256_file(f) for f in sources},
         provenance=dict(story="05.p LLIF CP932, mapped to package IDs and MB2002 control events",
             ui="Localized overlay and package labels. Japanese UI is not 05.p dialogue.",
             credits="Transcribed from staff.png by 60-pixel slot. Name readings are editorial romanizations.",
@@ -579,6 +614,8 @@ def build():
     return (*tables, audit)
 
 
+# --- Editorial Merge & CLI ---
+
 EN_PATH = CONTENT / "eng/vn/vn_en.json"
 
 
@@ -600,16 +637,17 @@ def editorial_tables(jp, zh, audit, hashes=None):
             "Unexpected staff_zh.json revision")
     require(staff.keys() <= zh["credits"].keys(), "Unknown staff slot")
     # Validate both the source values and the seven staff substitutions.
-    snapshots = {}
-
-    def read_input(path):
-        if path not in snapshots:
-            snapshots[path] = read(path, hashes)
-        return snapshots[path]
-
-    merged_english(jp, zh, audit, read_input)
     effective = {**zh, "credits": {**zh["credits"], **staff}}
-    en, checks = merged_english(jp, effective, audit, read_input)
+    en, checks = merged_english(jp, effective, audit, lambda path: read(path, hashes))
+    for k in staff:
+        orig_zh = zh["credits"][k]
+        require(orig_zh.strip() and not _SUSPICIOUS_RE.search(orig_zh), ("encoding", "zh", "credits", k))
+        orig_parts = orig_zh.split("|")
+        orig_ref = [bool(t.strip()) for t in orig_parts]
+        require([bool(t.strip()) for t in jp["credits"][k].split("|")] == orig_ref, ("pipe", "jpn", "credits", k))
+        en_parts = en["credits"][k].split("|")
+        require([bool(t.strip()) for t in en_parts] == orig_ref, ("pipe", "eng", "credits", k))
+        require([t.count(LS) for t in en_parts] == [t.count(LS) for t in orig_parts], ("LS", "credits", k))
     return effective, en, checks
 
 
@@ -647,27 +685,34 @@ def merged_english(jp, zh, audit, read_input=read):
     # The reviewed full table owns every English string.
     source = read_input(EN_PATH)
     require(set(source) == {"meta", *SECTIONS} and source["meta"] == en["meta"], EN_PATH)
-    suspicious = re.compile(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2029-\u202e\u2060-\u206f\ud800-\udfff\ufffd\ufeff\ue000-\uf8ff]|锟斤拷|烫烫烫|<unk>|ï¿½|â€|Ã.|Â.")
-    east_asian = re.compile(r"[\u2e80-\u2fff\u3001-\u9fff\uac00-\ud7af\uf900-\ufaff\uff66-\uff9f\U00020000-\U000323af]")
     breaks = Counter()
     joined = Counter()
     for s in SECTIONS:
-        require(jp[s].keys() == zh[s].keys() == source[s].keys(), s)
-        en[s] = {k: source[s][k] for k in jp[s]}
-        for k, value in en[s].items():
-            require(not east_asian.search(value), ("EN CJK", s, k))
-            counts, totals = {}, {}
-            parts = {lang: table[s][k].split("|") for lang, table in (("jpn", jp), ("zh", zh), ("eng", en))}
-            reference = [bool(t.strip()) for t in parts["zh"]]
-            for lang, table in (("jpn", jp), ("zh", zh), ("eng", en)):
-                text = table[s][k]
-                require(text.strip() and not suspicious.search(text), ("encoding", lang, s, k))
-                counts[lang] = [t.count(LS) for t in parts[lang]]
-                totals[lang] = sum(counts[lang])
-                breaks[lang] += totals[lang]
-            expected = counts["zh"]
-            require([bool(t.strip()) for t in parts["jpn"]] == reference, ("pipe", "jpn", s, k))
-            if s == "story" and k in EN_JOIN_STORY:
+        jp_s, zh_s, src_s = jp[s], zh[s], source[s]
+        require(jp_s.keys() == zh_s.keys() == src_s.keys(), s)
+        en_s = en[s] = {k: src_s[k] for k in jp_s}
+        is_story = s == "story"
+        is_overrides = s == "overrides"
+        for k, en_text in en_s.items():
+            require(not _EAST_ASIAN_RE.search(en_text), ("EN CJK", s, k))
+            jp_text, zh_text = jp_s[k], zh_s[k]
+            for lang, text in (("jpn", jp_text), ("zh", zh_text), ("eng", en_text)):
+                require(text.strip() and not _SUSPICIOUS_RE.search(text), ("encoding", lang, s, k))
+            jp_parts = jp_text.split("|")
+            zh_parts = zh_text.split("|")
+            en_parts = en_text.split("|")
+            jp_counts = [t.count(LS) for t in jp_parts]
+            zh_counts = [t.count(LS) for t in zh_parts]
+            en_counts = [t.count(LS) for t in en_parts]
+            jp_total = sum(jp_counts)
+            zh_total = sum(zh_counts)
+            breaks["jpn"] += jp_total
+            breaks["zh"] += zh_total
+            breaks["eng"] += sum(en_counts)
+            reference = [bool(t.strip()) for t in zh_parts]
+            expected = zh_counts
+            require([bool(t.strip()) for t in jp_parts] == reference, ("pipe", "jpn", s, k))
+            if is_story and k in EN_JOIN_STORY:
                 require(audit["pages"][k]["op"] in ("MD", "MP") and all(reference), ("join", s, k))
                 # Two pages keep two paragraph breaks. Two others join three clauses.
                 keep = 2 if k in ("mb03_1962", "mb10_1_421") else 0
@@ -676,13 +721,13 @@ def merged_english(jp, zh, audit, read_input=read):
                 reference = reference[:1 + keep]
                 expected = expected[:1 + keep]
                 joined["pipes"] += remove
-            elif s == "overrides" and k in EN_JOIN_OVERRIDES:
+            elif is_overrides and k in EN_JOIN_OVERRIDES:
                 require(audit["pages"][k]["op"] in ("MD", "MP") and expected == [1], ("join source", k))
                 expected = [0]
                 joined["u2028"] += 1
-            require([bool(t.strip()) for t in parts["eng"]] == reference, ("pipe", "eng", s, k))
-            require(counts["eng"] == expected, ("LS", s, k))
-            if totals["jpn"] != totals["zh"]:
+            require([bool(t.strip()) for t in en_parts] == reference, ("pipe", "eng", s, k))
+            require(en_counts == expected, ("LS", s, k))
+            if jp_total != zh_total:
                 breaks["jp_distinct_keys"] += 1
     total = sum(len(en[s]) for s in SECTIONS)
     require(total == 5315, total)

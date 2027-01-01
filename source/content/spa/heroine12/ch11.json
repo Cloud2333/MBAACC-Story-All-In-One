@@ -1,0 +1,678 @@
+{
+  "10": {
+    "id": "ch11_0010",
+    "append_r": false,
+    "text": "Este es el Undécimo Palacio...",
+    "cuts": []
+  },
+  "12": {
+    "id": "ch11_0012",
+    "append_r": false,
+    "text": "A simple vista no percibo peligro, pero ya solo quedamos las dos. Andemos con cuidado, Satsuki.",
+    "cuts": []
+  },
+  "15": {
+    "id": "ch11_0019",
+    "append_r": false,
+    "text": "...¡Sí! ¡Aunque solo sea por Sion, que desapareció (ni sé en qué momento), ya no puedo echarme atrás por miedo!",
+    "cuts": []
+  },
+  "25": {
+    "id": "ch11_0033",
+    "append_r": false,
+    "text": "... (Boquiabierta).",
+    "cuts": []
+  },
+  "27": {
+    "id": "ch11_0035",
+    "append_r": false,
+    "text": "... (Boquiabierta).",
+    "cuts": []
+  },
+  "29": {
+    "id": "ch11_0037",
+    "append_r": false,
+    "text": "Es una casita de perro.",
+    "cuts": []
+  },
+  "31": {
+    "id": "ch11_0039",
+    "append_r": false,
+    "text": "Sí. Una casita de perro.",
+    "cuts": []
+  },
+  "34": {
+    "id": "ch11_0042",
+    "append_r": false,
+    "text": "Entonces, ¿la próxima heroína es un perro...? ¿O un ciervo...? Eh... ¿El zodiaco...? ¿«YO, A TI, COMER DE UN BOCADO»...?",
+    "cuts": []
+  },
+  "39": {
+    "id": "ch11_0051",
+    "append_r": false,
+    "text": "¡Auuuuu!",
+    "cuts": []
+  },
+  "43": {
+    "id": "ch11_0055",
+    "append_r": false,
+    "text": "¡¿Ah?!",
+    "cuts": []
+  },
+  "45": {
+    "id": "ch11_0057",
+    "append_r": false,
+    "text": "¡¿Qué salió de ahí?!",
+    "cuts": []
+  },
+  "47": {
+    "id": "ch11_0059",
+    "append_r": false,
+    "text": "¡Holaaa! ¡Aquí, en el Undécimo Palacio, el Club de las Orejas de Perro, la Heroína de oro soy yo, Jeanne... guau!",
+    "cuts": [
+      [
+        49,
+        113
+      ]
+    ]
+  },
+  "50": {
+    "id": "ch11_0067",
+    "append_r": false,
+    "text": "¿E-Esta chica es la Heroína de oro del Undécimo Palacio? ¡Pero si es una novata...!",
+    "cuts": []
+  },
+  "53": {
+    "id": "ch11_0072",
+    "append_r": false,
+    "text": "¡Cuidado, Satsuki! ¡Me da la impresión de que esta heroína no es de fiar!",
+    "cuts": []
+  },
+  "56": {
+    "id": "ch11_0077",
+    "append_r": false,
+    "text": "¡Je, je! ¡Las felicito por haber llegado tan lejos! ¡Pero lo siento muchísimo! ¡No puedo dejarlas pasar!",
+    "cuts": []
+  },
+  "58": {
+    "id": "ch11_0083",
+    "append_r": false,
+    "text": "Ah, tenía que terminar cada frase con un «guau», je, je. ¡Guau!",
+    "cuts": [
+      [
+        60,
+        60
+      ]
+    ]
+  },
+  "63": {
+    "id": "ch11_0092",
+    "append_r": false,
+    "text": "Satsuki y Ries: (Se irritan).",
+    "cuts": []
+  },
+  "66": {
+    "id": "ch11_0095",
+    "append_r": false,
+    "text": "¡Como soy la nueva, daré lo mejor de mí! ¡Ñiii, ñiii!",
+    "cuts": []
+  },
+  "68": {
+    "id": "ch11_0099",
+    "append_r": false,
+    "text": "¡Q-Qué obvio! ¡Es demasiado obvio! ¡Se hace la linda tanto como cierta Caster con cola de zorro!",
+    "cuts": []
+  },
+  "71": {
+    "id": "ch11_0106",
+    "append_r": false,
+    "text": "¡No, yo diría que es aún más calculadora que {Caster vulpina|Casko}! ¡Nunca habíamos visto una heroína así...!",
+    "cuts": []
+  },
+  "73": {
+    "id": "ch11_0112",
+    "append_r": false,
+    "text": "¡Sí! ¡Como soy nueva, pensé que podía probar suerte con los gustos menos comunes! ¡Hacerme la linda sin límites y ser codiciosa sin medida!",
+    "cuts": [
+      [
+        75,
+        87
+      ]
+    ]
+  },
+  "76": {
+    "id": "ch11_0119",
+    "append_r": false,
+    "text": "¡Hablando claro, solo ha salido un tomo! ¡Las escenas serias son otra cosa, pero aún no han decidido qué papel me toca en las cómicas!",
+    "cuts": []
+  },
+  "78": {
+    "id": "ch11_0125",
+    "append_r": false,
+    "text": "Pero de pronto Jeanne se dio cuenta de algo. Si lo vemos al revés, ¡por ahora puedo hacer lo que me dé la gana!",
+    "cuts": [
+      [
+        80,
+        68
+      ]
+    ]
+  },
+  "81": {
+    "id": "ch11_0132",
+    "append_r": false,
+    "text": "Mi concepto es Cure, Peace y amarillo chillón. Creo que las otras de oro, digan lo que digan, se ajustan bastante al modelo de idol tradicional.",
+    "cuts": [
+      [
+        83,
+        95
+      ]
+    ]
+  },
+  "85": {
+    "id": "ch11_0140",
+    "append_r": false,
+    "text": "¡Por eso yo hice todo lo contrario! ¡Puse la mira en los «niños» ya creciditos!",
+    "cuts": []
+  },
+  "88": {
+    "id": "ch11_0145",
+    "append_r": false,
+    "text": "Je, je... ¿Que me hago la linda? ¿Dicen que me hago la linda? ¡Es el mejor cumplido del mundo, guau!",
+    "cuts": [
+      [
+        90,
+        98
+      ]
+    ]
+  },
+  "91": {
+    "id": "ch11_0153",
+    "append_r": false,
+    "text": "¡Lo tiene todo calculado! ¡Sion! ¡Seguro que tú y Sion se llevarían de maravilla!",
+    "cuts": []
+  },
+  "94": {
+    "id": "ch11_0160",
+    "append_r": false,
+    "text": "...Miren, yo también estoy desesperada.",
+    "cuts": []
+  },
+  "96": {
+    "id": "ch11_0164",
+    "append_r": false,
+    "text": "¡Tengo que aprovechar que estoy bajo los reflectores para definir mi personaje y asegurarme el puesto de heroína cuanto antes!",
+    "cuts": []
+  },
+  "98": {
+    "id": "ch11_0170",
+    "append_r": false,
+    "text": "¡Si no, cierta personita de pelo rosa va a lanzarse con todas sus fuerzas a quitarme el puesto de heroína, guau!",
+    "cuts": [
+      [
+        100,
+        109
+      ]
+    ]
+  },
+  "102": {
+    "id": "ch11_0179",
+    "append_r": false,
+    "text": "En serio, esa persona de pelo rosa es un peligro. No me imaginé que se tomaría tan en serio lo de quedarse con el papel de heroína.",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch11_0185",
+    "append_r": false,
+    "text": "Si fuera otro personaje femenino, me daría igual. Semíramis, por ejemplo. O Jack.",
+    "cuts": []
+  },
+  "106": {
+    "id": "ch11_0189",
+    "append_r": false,
+    "text": "Pero... ¡pero no puedo perder contra quien lleva el pelo rosa! Como doncella, tengo un motivo por el que no puedo perder de ninguna manera, gu...",
+    "cuts": []
+  },
+  "108": {
+    "id": "ch11_0195",
+    "append_r": false,
+    "text": " ¡Guaaaaaau...!",
+    "cuts": []
+  },
+  "111": {
+    "id": "ch11_0198",
+    "append_r": false,
+    "text": "¡L-Lágrimas de doncella...! (Las novatas también tienen sus problemas...)",
+    "cuts": []
+  },
+  "114": {
+    "id": "ch11_0203",
+    "append_r": false,
+    "text": "{La espada|Ex-}...",
+    "cuts": []
+  },
+  "116": {
+    "id": "ch11_0211",
+    "append_r": false,
+    "text": "Satsuki y Ries: «¿Eh?»",
+    "cuts": []
+  },
+  "118": {
+    "id": "ch11_0213",
+    "append_r": false,
+    "text": "¡{de la victoria prometida|calibur}!",
+    "cuts": []
+  },
+  "124": {
+    "id": "ch11_0226",
+    "append_r": false,
+    "text": "¡¿Guau, guau?! ¡Protégeme, «##########»! (Nombre del Noble Phantasm censurado para evitar spoilers, guau).",
+    "cuts": []
+  },
+  "126": {
+    "id": "ch11_0232",
+    "append_r": false,
+    "text": "¡Tch! ¡Por lo que veo, ese estandarte es un Noble Phantasm de gran renombre! ¡Pero la próxima vez no fallaré!",
+    "cuts": []
+  },
+  "128": {
+    "id": "ch11_0236",
+    "append_r": false,
+    "text": "¡N-No me digas que eres...!",
+    "cuts": []
+  },
+  "130": {
+    "id": "ch11_0238",
+    "append_r": false,
+    "text": "¡Estás viva, Heroína X!",
+    "cuts": []
+  },
+  "133": {
+    "id": "ch11_0241",
+    "append_r": false,
+    "text": "¡No puede ser! ¡Resucitaste sin que siquiera confirmáramos tu muerte!",
+    "cuts": []
+  },
+  "136": {
+    "id": "ch11_0246",
+    "append_r": false,
+    "text": "Bueno, lo normal sería que una vez confirmada la muerte ya no resucitara.",
+    "cuts": []
+  },
+  "138": {
+    "id": "ch11_0250",
+    "append_r": false,
+    "text": "Uf, qué susto me dio.",
+    "cuts": []
+  },
+  "140": {
+    "id": "ch11_0252",
+    "append_r": false,
+    "text": "¡Saber azul, qué crueldad atacarme sin avisar! ¡Respete las normas de cortesía de la Guerra del Santo Grial! Ah, ¡guau!",
+    "cuts": [
+      [
+        143,
+        117
+      ]
+    ]
+  },
+  "144": {
+    "id": "ch11_0260",
+    "append_r": false,
+    "text": "Ja. Por desgracia, no soy Saber azul. Solo me preocupa la proliferación indiscriminada de heroínas tipo Saber. Jeanne, usted es una de ellas.",
+    "cuts": []
+  },
+  "146": {
+    "id": "ch11_0266",
+    "append_r": false,
+    "text": "(¿De tipo Saber...? Pero si no se parece mucho, ¿verdad?)",
+    "cuts": []
+  },
+  "149": {
+    "id": "ch11_0271",
+    "append_r": false,
+    "text": "(...Es verdad, no se parecen mucho. Sobre todo en el pecho).",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch11_0273",
+    "append_r": false,
+    "text": "Crear más heroínas tipo Saber es tan insensato como echarle agua a una sopa de miso justo cuando está en su punto.",
+    "cuts": []
+  },
+  "154": {
+    "id": "ch11_0280",
+    "append_r": false,
+    "text": "¡Por tanto, las de tipo Saber deben morir! ¡Sin piedad!",
+    "cuts": []
+  },
+  "157": {
+    "id": "ch11_0285",
+    "append_r": false,
+    "text": "¡En especial usted, Ruler...! ¡A usted jamás la perdonaré! Sé que no tiene la culpa, ¡pero igual no la perdonaré!",
+    "cuts": []
+  },
+  "160": {
+    "id": "ch11_0292",
+    "append_r": false,
+    "text": "¿Eh? ¿A qué se refiere...? ¿Ñiii, ñiii?",
+    "cuts": []
+  },
+  "162": {
+    "id": "ch11_0294",
+    "append_r": false,
+    "text": "¡Aún pelea haciéndose la linda...!",
+    "cuts": []
+  },
+  "164": {
+    "id": "ch11_0296",
+    "append_r": false,
+    "text": "Eso de que solo ladre cuando se acuerda... Se nota que aún no tiene claro su personaje.",
+    "cuts": []
+  },
+  "166": {
+    "id": "ch11_0300",
+    "append_r": false,
+    "text": "¡Cómo olvidarlo! ¡La entrevista al final de Fate/complete material IV!",
+    "cuts": []
+  },
+  "183": {
+    "id": "ch11_0319",
+    "append_r": false,
+    "text": "¡¿Pues perdón por no ser sexy?! Hay batallas que una mujer no puede perder... ¡Y esta es una de ellas!",
+    "cuts": []
+  },
+  "190": {
+    "id": "ch11_0330",
+    "append_r": false,
+    "text": "Ries y Satsuki: «Ah...»",
+    "cuts": []
+  },
+  "192": {
+    "id": "ch11_0332",
+    "append_r": false,
+    "text": "Seguir multiplicando a las Saber deja el mismo vacío que pisar tortugas una y otra vez para conseguir 1UP... ¡Debo romper este círculo vicioso aquí y ahora!",
+    "cuts": [
+      [
+        194,
+        110
+      ]
+    ]
+  },
+  "195": {
+    "id": "ch11_0339",
+    "append_r": false,
+    "text": "¡Eso no es cierto, guau!",
+    "cuts": [
+      [
+        197,
+        20
+      ]
+    ]
+  },
+  "198": {
+    "id": "ch11_0343",
+    "append_r": false,
+    "text": "¿Me permite, Saber?",
+    "cuts": []
+  },
+  "200": {
+    "id": "ch11_0345",
+    "append_r": false,
+    "text": "Así como todos los que ascendieron a Espíritus Heroicos son valiosos, cada heroína tiene su propio valor, guau.",
+    "cuts": [
+      [
+        202,
+        109
+      ]
+    ]
+  },
+  "204": {
+    "id": "ch11_0354",
+    "append_r": false,
+    "text": "¡Tonterías...!",
+    "cuts": []
+  },
+  "207": {
+    "id": "ch11_0357",
+    "append_r": false,
+    "text": "¿No es cierto? Podría decirse que Saber azul es el modelo original de todas las Saber.",
+    "cuts": []
+  },
+  "209": {
+    "id": "ch11_0363",
+    "append_r": false,
+    "text": "Es usted admirable, Saber.",
+    "cuts": []
+  },
+  "211": {
+    "id": "ch11_0365",
+    "append_r": false,
+    "text": "¡Ha sido negra, blanca, una inútil, hasta un león, y se ha puesto un uniforme de marinera! ¡Lleva nueve años enteros luchando en primera línea!",
+    "cuts": []
+  },
+  "213": {
+    "id": "ch11_0371",
+    "append_r": false,
+    "text": "¡Hasta Saber roja es Saber roja gracias a que primero hubo una Saber azul!",
+    "cuts": []
+  },
+  "215": {
+    "id": "ch11_0377",
+    "append_r": false,
+    "text": "¡No se preocupe! ¡Salga la Saber que salga de aquí en adelante, nadie olvidará jamás a Saber azul!",
+    "cuts": []
+  },
+  "217": {
+    "id": "ch11_0381",
+    "append_r": false,
+    "text": "Ah, se me olvidó ponerlo al final. ¡Guau!",
+    "cuts": [
+      [
+        219,
+        36
+      ]
+    ]
+  },
+  "221": {
+    "id": "ch11_0387",
+    "append_r": false,
+    "text": "Ah... Eso... supongo que sí...",
+    "cuts": []
+  },
+  "223": {
+    "id": "ch11_0389",
+    "append_r": false,
+    "text": "...Es verdad. La blanca, la negra, hasta el león, todas reflejan distintas facetas de mí. No hay motivo para rechazarlas.",
+    "cuts": []
+  },
+  "227": {
+    "id": "ch11_0397",
+    "append_r": false,
+    "text": "Gracias, Ruler. Me ha abierto los ojos.",
+    "cuts": []
+  },
+  "230": {
+    "id": "ch11_0402",
+    "append_r": false,
+    "text": "¡De nada, de nada! Al fin y al cabo, mi lema es «Cada Servant es valioso».",
+    "cuts": []
+  },
+  "232": {
+    "id": "ch11_0408",
+    "append_r": false,
+    "text": "Por cierto, si no le importa, hay algo que me gustaría preguntarle.",
+    "cuts": []
+  },
+  "234": {
+    "id": "ch11_0412",
+    "append_r": false,
+    "text": "¿Hay alguna otra heroína de tipo Saber en Apocrypha, además de usted?",
+    "cuts": []
+  },
+  "237": {
+    "id": "ch11_0419",
+    "append_r": false,
+    "text": "Sí, claro.",
+    "cuts": []
+  },
+  "243": {
+    "id": "ch11_0425",
+    "append_r": false,
+    "text": "¡Su hijo Mordred se está esforzando muchísimo y es una Saber espléndida, guau!",
+    "cuts": []
+  },
+  "245": {
+    "id": "ch11_0429",
+    "append_r": false,
+    "text": "...",
+    "cuts": []
+  },
+  "248": {
+    "id": "ch11_0432",
+    "append_r": false,
+    "text": "...¿Mor... dred?",
+    "cuts": []
+  },
+  "250": {
+    "id": "ch11_0434",
+    "append_r": false,
+    "text": "¿Qué le pasa?",
+    "cuts": []
+  },
+  "254": {
+    "id": "ch11_0438",
+    "append_r": false,
+    "text": "...Je, je. Je, je, je. ¿Mordred? ¿Quien iba rompiendo de noche las ventanas del castillo de Camelot y se iba al galope en un corcel robado...?",
+    "cuts": []
+  },
+  "257": {
+    "id": "ch11_0445",
+    "append_r": false,
+    "text": "¿Quien hasta se atrevió a comerse a escondidas los dulces que yo le había tomado prestados a Merlín en secreto... para siempre...?",
+    "cuts": []
+  },
+  "260": {
+    "id": "ch11_0450",
+    "append_r": false,
+    "text": "¿Ese Mordred que acabó rebelándose al grito de «¡Me gradúo de esta tiranía!»? ¿En una historia derivada? ¡Je, je, je, je, je!",
+    "cuts": []
+  },
+  "265": {
+    "id": "ch11_0459",
+    "append_r": false,
+    "text": "¿Eh? ¿Será que pisé una mina?",
+    "cuts": []
+  },
+  "267": {
+    "id": "ch11_0461",
+    "append_r": false,
+    "text": "Es... el hijo de Saber, ¿no? Según la historia, alguien le robó unas células a Saber para crear un clon suyo...",
+    "cuts": []
+  },
+  "269": {
+    "id": "ch11_0467",
+    "append_r": false,
+    "text": "Sí, pero se rebeló contra ella y le partió el cráneo en la colina de Camlann.",
+    "cuts": []
+  },
+  "271": {
+    "id": "ch11_0473",
+    "append_r": false,
+    "text": "Más que una mina, es nitroglicerina.",
+    "cuts": []
+  },
+  "274": {
+    "id": "ch11_0476",
+    "append_r": false,
+    "text": "¿Un toquecito y pum?",
+    "cuts": []
+  },
+  "276": {
+    "id": "ch11_0478",
+    "append_r": false,
+    "text": "Seguramente pum.",
+    "cuts": []
+  },
+  "279": {
+    "id": "ch11_0481",
+    "append_r": false,
+    "text": "Ja, ja, ja... (Suda). Bueno, ¡ya es hora de que huya... digo, vuelva a Rumania!",
+    "cuts": []
+  },
+  "281": {
+    "id": "ch11_0487",
+    "append_r": false,
+    "text": "Por cierto, Satsuki, creo que la última Heroína de oro será una rival difícil para usted.",
+    "cuts": []
+  },
+  "284": {
+    "id": "ch11_0494",
+    "append_r": false,
+    "text": "¡Tenga muchísimo cuidado! ¡Bueno, au revoir!",
+    "cuts": []
+  },
+  "293": {
+    "id": "ch11_0505",
+    "append_r": false,
+    "text": "¡¿Huyó?! ¡Y piensa irse a Rumania con esas orejas de perro y ese vestido!",
+    "cuts": []
+  },
+  "295": {
+    "id": "ch11_0511",
+    "append_r": false,
+    "text": "¡Ahora que me fijo, hasta se cambió de ropa a escondidas en la página oficial!",
+    "cuts": []
+  },
+  "298": {
+    "id": "ch11_0516",
+    "append_r": false,
+    "text": "Esa chica siguió haciéndose la linda hasta el último momento...",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch11_0520",
+    "append_r": false,
+    "text": "Satsuki, Riesbyfe. Lamento decirles que solo puedo acompañarlas hasta aquí. Hay un lugar al que debo ir.",
+    "cuts": []
+  },
+  "302": {
+    "id": "ch11_0526",
+    "append_r": false,
+    "text": "¿Eh? ¿Adónde...?",
+    "cuts": []
+  },
+  "304": {
+    "id": "ch11_0528",
+    "append_r": false,
+    "text": "Voy un momento a Rumania. ¡Sí, acabo de recordar un asunto de suma importancia!",
+    "cuts": [
+      [
+        306,
+        26
+      ]
+    ]
+  },
+  "308": {
+    "id": "ch11_0534",
+    "append_r": false,
+    "text": "Espérame, Mordred. ¡Esta vez te daré una lección que te costará la vida...!",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch11_0538",
+    "append_r": false,
+    "text": "Mmm, toda una heroína de TYPE-MOON. Cuando hay un papel en juego, ni su propia familia se salva.",
+    "cuts": []
+  },
+  "312": {
+    "id": "ch11_0544",
+    "append_r": false,
+    "text": "Bueno, ¡por fin nos queda un solo palacio! ¡Vamos con todo!",
+    "cuts": [
+      [
+        314,
+        44
+      ]
+    ]
+  }
+}

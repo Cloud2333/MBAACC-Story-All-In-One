@@ -1,0 +1,938 @@
+{
+  "15": {
+    "id": "ch10_0015",
+    "append_r": false,
+    "text": "¡Hola! ¿Cómo les va...fle?",
+    "cuts": []
+  },
+  "17": {
+    "id": "ch10_0017",
+    "append_r": false,
+    "text": "¡Wafle!",
+    "cuts": []
+  },
+  "22": {
+    "id": "ch10_0022",
+    "append_r": false,
+    "text": "¡Gracias por esperar! Aquí tienen el té negro que pidieron.",
+    "cuts": []
+  },
+  "28": {
+    "id": "ch10_0030",
+    "append_r": false,
+    "text": "Qué descuido... Té de manzanilla y té de rosa mosqueta. Pedí té para acompañar el té...",
+    "cuts": []
+  },
+  "30": {
+    "id": "ch10_0036",
+    "append_r": false,
+    "text": "Está rico. Sí que está rico, pero hoy hasta el sabor de este té negro tan bueno se desliza por mi lengua sin dejar huella...",
+    "cuts": []
+  },
+  "33": {
+    "id": "ch10_0043",
+    "append_r": false,
+    "text": "...¿Eh? ¿En qué estaba pensando...?",
+    "cuts": []
+  },
+  "35": {
+    "id": "ch10_0047",
+    "append_r": false,
+    "text": "Tengo a Ries justo enfrente, comiendo en silencio como siempre...",
+    "cuts": []
+  },
+  "37": {
+    "id": "ch10_0051",
+    "append_r": false,
+    "text": "Las chicas que trabajan en esta cafetería van de un lado a otro tan alegres...",
+    "cuts": []
+  },
+  "41": {
+    "id": "ch10_0057",
+    "append_r": false,
+    "text": "¡Vaya! La camarera de verde está luchando con un teléfono celular.",
+    "cuts": []
+  },
+  "44": {
+    "id": "ch10_0062",
+    "append_r": false,
+    "text": "Eso es... Ya veo. Debe de ser una luchadora profesional de primera.",
+    "cuts": []
+  },
+  "46": {
+    "id": "ch10_0066",
+    "append_r": false,
+    "text": "Dicen que una luchadora de primera puede montar un combate de «lucha libre» hasta con un muñeco de goma inflado...",
+    "cuts": []
+  },
+  "48": {
+    "id": "ch10_0070",
+    "append_r": false,
+    "text": "¡Y ahora, la «encuesta al cliente»!",
+    "cuts": []
+  },
+  "50": {
+    "id": "ch10_0072",
+    "append_r": false,
+    "text": "¿Cuál es el cuarto requisito que le pides a tu pareja ideal?",
+    "cuts": []
+  },
+  "52": {
+    "id": "ch10_0074",
+    "append_r": false,
+    "text": "¡TÉCNICA!",
+    "cuts": []
+  },
+  "57": {
+    "id": "ch10_0079",
+    "append_r": false,
+    "text": "¡Qué «Kiraboshi» ni qué nada! ¡Qué ridiculez!",
+    "cuts": []
+  },
+  "59": {
+    "id": "ch10_0081",
+    "append_r": false,
+    "text": "¡¿S-Saber?! ¿Eh? ¡¿Qué haces aquí...?! ¡Y ni siquiera entiendo a qué viene ese comentario!",
+    "cuts": []
+  },
+  "61": {
+    "id": "ch10_0087",
+    "append_r": false,
+    "text": "¿Cómo que por qué? Donde haya buena comida, allí apareceré, tantas veces como haga falta. Ñam, ñam.",
+    "cuts": [
+      [
+        63,
+        95
+      ]
+    ]
+  },
+  "64": {
+    "id": "ch10_0093",
+    "append_r": false,
+    "text": "¿No lo dijo ya Confucio en la antigua China? «La comida cruza diez mil leguas».",
+    "cuts": []
+  },
+  "67": {
+    "id": "ch10_0100",
+    "append_r": false,
+    "text": "El plato es exquisito... La comida sabrosa tiene sabor. ¡Que venga el chef!",
+    "cuts": [
+      [
+        69,
+        56
+      ]
+    ]
+  },
+  "70": {
+    "id": "ch10_0107",
+    "append_r": false,
+    "text": "¡Hola! ¡Soy yo, Hibino Hibiki! ¿Qué clase de clientes vendrán hoy? ¡Qué emoción!",
+    "cuts": []
+  },
+  "72": {
+    "id": "ch10_0113",
+    "append_r": false,
+    "text": "¡¿Hasta Ciel está aquí?! ¡Pero si la entregamos en el intercambio equivalente!",
+    "cuts": []
+  },
+  "74": {
+    "id": "ch10_0115",
+    "append_r": false,
+    "text": "¿Mmm? ¿Cómo que «hasta Ciel», Satsuki? Estamos las de siempre.",
+    "cuts": []
+  },
+  "76": {
+    "id": "ch10_0119",
+    "append_r": false,
+    "text": "¿Eh? Ah, sí, es verdad, pero...",
+    "cuts": []
+  },
+  "78": {
+    "id": "ch10_0121",
+    "append_r": false,
+    "text": "...¿Eh? Me da la impresión de que hay alguien que no debería estar aquí... No, más bien falta alguien que sí debería estar...",
+    "cuts": []
+  },
+  "80": {
+    "id": "ch10_0127",
+    "append_r": false,
+    "text": "Alguien muy, muy importante... Sí...",
+    "cuts": []
+  },
+  "82": {
+    "id": "ch10_0129",
+    "append_r": false,
+    "text": "Alguien tan importante...",
+    "cuts": []
+  },
+  "92": {
+    "id": "ch10_0139",
+    "append_r": false,
+    "text": "...Es admirable, Yumizuka... Aun atrapada en un espacio con semejante concentración de felicidad absoluta, puede percibir la contradicción...",
+    "cuts": []
+  },
+  "94": {
+    "id": "ch10_0145",
+    "append_r": false,
+    "text": "...Je, je. Je, je, je. ¡Je, je, je, je, je...! Qué lástima. De nada le servirá preocuparse tanto por ella. Jamás saldrán de ahí.",
+    "cuts": []
+  },
+  "96": {
+    "id": "ch10_0151",
+    "append_r": false,
+    "text": "Son un pobre barquito a la deriva en alta mar. Insectos impotentes, insignificantes, ignorados. Porque están...",
+    "cuts": []
+  },
+  "99": {
+    "id": "ch10_0158",
+    "append_r": false,
+    "text": "¡En la palma de mi mano! ¡La mano de la Heroína de oro más cercana al Gran Grial!",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch10_0162",
+    "append_r": false,
+    "text": "¡Ah! ¡¿Espacio de los Números Imaginarios?! ¡Satsuki, Ries, despierten!",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch10_0169",
+    "append_r": false,
+    "text": "Vaya, usted despertó. Para conservar la conciencia en este espacio debe de tener una cabeza privilegiada, ¿no?",
+    "cuts": []
+  },
+  "106": {
+    "id": "ch10_0175",
+    "append_r": false,
+    "text": "¿Tendrá unos cuatro cerebros? Aquí, si no puede observarse desde fuera como un alma separada del cuerpo, hasta el sentido de su existencia se disuelve.",
+    "cuts": []
+  },
+  "109": {
+    "id": "ch10_0182",
+    "append_r": false,
+    "text": "Ah... ¿Usted es la Heroína de oro de este palacio? Ya veo... Esto nos supera.",
+    "cuts": []
+  },
+  "111": {
+    "id": "ch10_0186",
+    "append_r": false,
+    "text": "Algo anda muy mal en un mundo donde una heroína tan entregada al lado oscuro puede ser la idol número uno.",
+    "cuts": []
+  },
+  "113": {
+    "id": "ch10_0190",
+    "append_r": false,
+    "text": "Quien se equivoca es el público que lo permite. El sistema siempre es puro e inocente. Son siempre los humanos quienes envenenan la copa.",
+    "cuts": []
+  },
+  "115": {
+    "id": "ch10_0196",
+    "append_r": false,
+    "text": "Y yo soy el ejemplo más extremo. ¡Villana en el juego de lucha, sin ruta en el anime y en CCC... ya vio cómo acabé!",
+    "cuts": []
+  },
+  "118": {
+    "id": "ch10_0203",
+    "append_r": false,
+    "text": "¡Gracias a eso ya me hice a la idea! ¿Quieren que sea la resentida de turno? ¡En-can-ta-da! ¡Le di tantas vueltas que hasta le tomé el gusto!",
+    "cuts": []
+  },
+  "121": {
+    "id": "ch10_0210",
+    "append_r": false,
+    "text": "Je, je. Así que hasta aquí llega su gloriosa racha de victorias.",
+    "cuts": []
+  },
+  "124": {
+    "id": "ch10_0217",
+    "append_r": false,
+    "text": "¿Más Heroínas de oro? Aunque Dios lo permita, yo no. ¡Húndanse todas en sus dulces sueños...!",
+    "cuts": []
+  },
+  "126": {
+    "id": "ch10_0223",
+    "append_r": false,
+    "text": "Qué necia. De no haber errado el camino, usted podría haber sido amiga de Satsuki y reírse con ella.",
+    "cuts": []
+  },
+  "128": {
+    "id": "ch10_0229",
+    "append_r": true,
+    "text": "¡A-Amigas! ¡No necesito amigas!",
+    "cuts": []
+  },
+  "132": {
+    "id": "ch10_0234",
+    "append_r": false,
+    "text": "¡¿Y a qué viene esa falsa tranquilidad?!",
+    "cuts": []
+  },
+  "134": {
+    "id": "ch10_0236",
+    "append_r": false,
+    "text": "¡Aunque no lo parezca, soy una Heroína de oro! ¡Con un dedo la derribo! Ah, sí, ahora mismo podría hacerlo en el sentido literal. Físicamente.",
+    "cuts": [
+      [
+        136,
+        75
+      ]
+    ]
+  },
+  "138": {
+    "id": "ch10_0244",
+    "append_r": false,
+    "text": "A eso llamo necedad. ¿Acaso la fuerza es la única justicia? ¿Lo es todo la popularidad, oh, cosa llamada Sakura?",
+    "cuts": []
+  },
+  "141": {
+    "id": "ch10_0251",
+    "append_r": false,
+    "text": "¡Sakura! ¡Llámeme Sakura y ya! ¡En algún otro lado ya pedí que dejaran de llamarme como si fuera un monstruo de Cthulhu!",
+    "cuts": []
+  },
+  "143": {
+    "id": "ch10_0257",
+    "append_r": false,
+    "text": "...Una Heroína de oro es una estrella que hace lo que sea por ganar. Una asura que sobrevive pisoteando a las demás heroínas.",
+    "cuts": []
+  },
+  "145": {
+    "id": "ch10_0263",
+    "append_r": false,
+    "text": "¿Cómo va a ser alguien así una idol capaz de hacer feliz a la gente?",
+    "cuts": []
+  },
+  "147": {
+    "id": "ch10_0267",
+    "append_r": false,
+    "text": "Cuestioné el rumbo de esta industria y renuncié por voluntad propia a ser la heroína principal de Melty Blood.",
+    "cuts": []
+  },
+  "150": {
+    "id": "ch10_0272",
+    "append_r": false,
+    "text": "¡¿Heroína... principal?! Entonces, en realidad usted no era de bronce, sino...",
+    "cuts": []
+  },
+  "152": {
+    "id": "ch10_0276",
+    "append_r": false,
+    "text": "Eso fue hace mucho. O mejor dicho, solo dejé el puesto hasta que salga la próxima versión en HD. Pero...",
+    "cuts": []
+  },
+  "154": {
+    "id": "ch10_0282",
+    "append_r": false,
+    "text": "Pero ahora romperé mi juramento. Volveré a ser una asura que solo cree en la fuerza. ¡Lo haré por Satsuki, para protegerla, y no por mí...!",
+    "cuts": []
+  },
+  "161": {
+    "id": "ch10_0293",
+    "append_r": false,
+    "text": "¡¿Q-Qué es esto...?! ¿Se está convirtiendo en vampira...? ¡¿O ni siquiera se le puede llamar así...?!",
+    "cuts": []
+  },
+  "163": {
+    "id": "ch10_0297",
+    "append_r": false,
+    "text": "Es el ave del inframundo que vela al planeta en su agonía. El futuro que jamás debe alcanzar la humanidad. Una Heroína de oro caída, como tú, en el lado oscuro.",
+    "cuts": []
+  },
+  "165": {
+    "id": "ch10_0303",
+    "append_r": false,
+    "text": "Escucha. Mi nombre es Polvo de Osiris. Mi tierra es la {Piedra filosofal|Black Land} teñida de rojo.",
+    "cuts": []
+  },
+  "167": {
+    "id": "ch10_0315",
+    "append_r": false,
+    "text": "Mi cenotafio, mis brazos y piernas, cronista de la humanidad. ¡Desciende del cielo carmesí, Calculador de espiritrones, Hermes!",
+    "cuts": []
+  },
+  "170": {
+    "id": "ch10_0322",
+    "append_r": false,
+    "text": "¡Su transformación en vampira sigue avanzando...! No puede ser... Si cambia tanto, lo único que le espera es...",
+    "cuts": []
+  },
+  "172": {
+    "id": "ch10_0328",
+    "append_r": false,
+    "text": "¡¿Hasta ese punto llegaría por salvar a sus compañeras?! ¡Usted sola podría escapar del Espacio de los Números Imaginarios!",
+    "cuts": []
+  },
+  "174": {
+    "id": "ch10_0332",
+    "append_r": false,
+    "text": "Es mucho más que una compañera. Es mi amiga del alma, una de las pocas personas que contaron conmigo en mi pequeño mundo.",
+    "cuts": []
+  },
+  "176": {
+    "id": "ch10_0338",
+    "append_r": false,
+    "text": "Su futuro es mi futuro. ¡Entregarme en cuerpo y alma para proteger mi propio futuro es una conclusión perfectamente lógica!",
+    "cuts": []
+  },
+  "179": {
+    "id": "ch10_0345",
+    "append_r": false,
+    "text": "¡Argh...! ¡Qué descaro, si usted también es una heroína que cayó al lado oscuro...!",
+    "cuts": []
+  },
+  "182": {
+    "id": "ch10_0350",
+    "append_r": false,
+    "text": "Muy bien, juguemos, Osiris. ¡Aplastaré a ese diminuto muñeco mecánico como a una papa hervida!",
+    "cuts": []
+  },
+  "217": {
+    "id": "ch10_0389",
+    "append_r": false,
+    "text": "Mega-Sakura: «Je, je, je. ¡Qué pequeño, qué pequeñito!",
+    "cuts": []
+  },
+  "219": {
+    "id": "ch10_0391",
+    "append_r": false,
+    "text": "¡Si va a sacar un robot gigante, que sea\nal menos del tamaño de un Psycho G!»",
+    "cuts": []
+  },
+  "222": {
+    "id": "ch10_0396",
+    "append_r": false,
+    "text": "Osiris: «El tamaño no lo es todo.",
+    "cuts": []
+  },
+  "224": {
+    "id": "ch10_0398",
+    "append_r": false,
+    "text": "...Fusión paralela de tres motores de pseudoespiritrones.\nHermes, registra el tiempo en milenios».",
+    "cuts": []
+  },
+  "227": {
+    "id": "ch10_0403",
+    "append_r": false,
+    "text": "Osiris: «...Álzate, {armazón único|cuerpo}».",
+    "cuts": []
+  },
+  "230": {
+    "id": "ch10_0406",
+    "append_r": false,
+    "text": "Pero Hermes no se mueve.",
+    "cuts": []
+  },
+  "233": {
+    "id": "ch10_0409",
+    "append_r": false,
+    "text": "Mega-Sakura: «¡Ja, ja, ja! ¡Qué montón de chatarra!»",
+    "cuts": []
+  },
+  "236": {
+    "id": "ch10_0412",
+    "append_r": false,
+    "text": "¡Un golpe demoníaco capaz de aplastar una montaña!",
+    "cuts": []
+  },
+  "239": {
+    "id": "ch10_0415",
+    "append_r": false,
+    "text": "Osiris: «...Despliégate, {carta náutica bicéfala|par de alas}».",
+    "cuts": []
+  },
+  "242": {
+    "id": "ch10_0418",
+    "append_r": false,
+    "text": "Pero Hermes no bate las alas.",
+    "cuts": []
+  },
+  "245": {
+    "id": "ch10_0421",
+    "append_r": false,
+    "text": "Mega-Sakura: «Vaya, vaya. ¿Ve? ¡Así se levanta\nun vendaval!»",
+    "cuts": []
+  },
+  "248": {
+    "id": "ch10_0424",
+    "append_r": false,
+    "text": "¡Una ráfaga capaz de derribar un edificio!",
+    "cuts": []
+  },
+  "251": {
+    "id": "ch10_0427",
+    "append_r": false,
+    "text": "Osiris: «...Converge, {registro triple|alma}».",
+    "cuts": []
+  },
+  "254": {
+    "id": "ch10_0430",
+    "append_r": false,
+    "text": "Pero Hermes no responde.",
+    "cuts": []
+  },
+  "257": {
+    "id": "ch10_0433",
+    "append_r": false,
+    "text": "Mega-Sakura: «¿Eh? ¿De veras tiene ganas de pelear?»",
+    "cuts": []
+  },
+  "260": {
+    "id": "ch10_0436",
+    "append_r": false,
+    "text": "¡Un drible divino que hace temblar hasta la Luna!",
+    "cuts": []
+  },
+  "263": {
+    "id": "ch10_0439",
+    "append_r": false,
+    "text": "Hermes está a punto de hacerse pedazos.",
+    "cuts": []
+  },
+  "265": {
+    "id": "ch10_0441",
+    "append_r": false,
+    "text": "Osiris: «...»",
+    "cuts": []
+  },
+  "267": {
+    "id": "ch10_0443",
+    "append_r": false,
+    "text": "Hermes ha cumplido su misión.",
+    "cuts": []
+  },
+  "270": {
+    "id": "ch10_0446",
+    "append_r": false,
+    "text": "Mega-Sakura: «Se acabó la hora de jugar con muñequitos.",
+    "cuts": []
+  },
+  "272": {
+    "id": "ch10_0448",
+    "append_r": false,
+    "text": "Voy a aplastarla poco a poco. Como... sí, como...»",
+    "cuts": []
+  },
+  "275": {
+    "id": "ch10_0453",
+    "append_r": false,
+    "text": "Mega-Sakura: «(...Tengo que decir algo genial...\nUna metáfora ingeniosa... A-A ver... ¡Ya sé!)",
+    "cuts": []
+  },
+  "277": {
+    "id": "ch10_0457",
+    "append_r": false,
+    "text": "¡Sí! ¡La apretaré bien, como una bola de arroz!»",
+    "cuts": []
+  },
+  "281": {
+    "id": "ch10_0461",
+    "append_r": false,
+    "text": "¡El vocabulario de Sakura llegó a su límite!",
+    "cuts": []
+  },
+  "283": {
+    "id": "ch10_0463",
+    "append_r": false,
+    "text": "¡Pero el daño es tremendo!",
+    "cuts": []
+  },
+  "288": {
+    "id": "ch10_0468",
+    "append_r": false,
+    "text": "Osiris: «...»",
+    "cuts": []
+  },
+  "290": {
+    "id": "ch10_0470",
+    "append_r": false,
+    "text": "Mega-Sakura: «Je, je. Victoria aplastante para mí».",
+    "cuts": []
+  },
+  "293": {
+    "id": "ch10_0473",
+    "append_r": false,
+    "text": "Osiris: «...¿De veras? Perdiste en el instante\nen que adoptaste esa forma».",
+    "cuts": []
+  },
+  "295": {
+    "id": "ch10_0477",
+    "append_r": false,
+    "text": "¡A Mega-Sakura le dieron donde más le duele!",
+    "cuts": []
+  },
+  "298": {
+    "id": "ch10_0480",
+    "append_r": false,
+    "text": "Mega-Sakura: «¡A-Ay...! ¡E-Eso no es cierto!",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch10_0482",
+    "append_r": false,
+    "text": "¡Del juego de lucha a los cortos de EXTRA,\nse supone que he ido subiendo de nivel!»",
+    "cuts": []
+  },
+  "303": {
+    "id": "ch10_0487",
+    "append_r": false,
+    "text": "Osiris: «¿Como jefa de chiste? Tu poder de heroína\nno deja de caer, cosa llamada Sakura».",
+    "cuts": []
+  },
+  "305": {
+    "id": "ch10_0491",
+    "append_r": false,
+    "text": "Mega-Sakura: «¡Que use mi nombre! (Solloza)».",
+    "cuts": []
+  },
+  "308": {
+    "id": "ch10_0494",
+    "append_r": false,
+    "text": "Osiris: «...De una heroína caída a otra, un último consejo.",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch10_0496",
+    "append_r": false,
+    "text": "Que acabemos como jefas no se debe\na que los demás no nos entiendan».",
+    "cuts": []
+  },
+  "313": {
+    "id": "ch10_0501",
+    "append_r": false,
+    "text": "Osiris: «...Ante todo, fuimos débiles de corazón.",
+    "cuts": []
+  },
+  "315": {
+    "id": "ch10_0503",
+    "append_r": false,
+    "text": "Solo vimos esperanza en nuestra propia destrucción...",
+    "cuts": []
+  },
+  "317": {
+    "id": "ch10_0505",
+    "append_r": false,
+    "text": "Ese fue el motivo de nuestra derrota».",
+    "cuts": []
+  },
+  "320": {
+    "id": "ch10_0508",
+    "append_r": false,
+    "text": "Mega-Sakura: «¡Uf, cuánta razón tiene y cuánto duele...!",
+    "cuts": []
+  },
+  "322": {
+    "id": "ch10_0510",
+    "append_r": false,
+    "text": "¿E-Eh? ¿Por qué siento la mano tan... caliente...?",
+    "cuts": []
+  },
+  "324": {
+    "id": "ch10_0512",
+    "append_r": false,
+    "text": "¡Pero si me quemo de verdad! ¡Ay, ay, que me quemo!»",
+    "cuts": []
+  },
+  "328": {
+    "id": "ch10_0516",
+    "append_r": false,
+    "text": "¡La energía de Polvo de Osiris y Hermes\nalcanza el punto crítico!",
+    "cuts": []
+  },
+  "331": {
+    "id": "ch10_0519",
+    "append_r": false,
+    "text": "¡Ruge el viento del fin de la Tierra!",
+    "cuts": []
+  },
+  "334": {
+    "id": "ch10_0522",
+    "append_r": false,
+    "text": "¡Mega-Sakura sufre un daño colosal!",
+    "cuts": []
+  },
+  "337": {
+    "id": "ch10_0525",
+    "append_r": false,
+    "text": "Mega-Sakura: «¡Ay, ay, ay, cómo duele...!",
+    "cuts": []
+  },
+  "339": {
+    "id": "ch10_0527",
+    "append_r": false,
+    "text": "¡¿Detona un reactor de degeneración para atacarme?!\n¡¿Me toma por un monstruo espacial?! (Solloza)».",
+    "cuts": []
+  },
+  "342": {
+    "id": "ch10_0532",
+    "append_r": false,
+    "text": "¡Mega-Sakura sale volando al inframundo!\n¡Mega-Sakura ha sido derrotada!",
+    "cuts": [
+      [
+        344,
+        42
+      ]
+    ]
+  },
+  "348": {
+    "id": "ch10_0540",
+    "append_r": false,
+    "text": "Osiris: «...Tal como... calculé. Soy una heroína\ndestinada a acabar así algún día...\nAsí... está... bien...»",
+    "cuts": []
+  },
+  "351": {
+    "id": "ch10_0547",
+    "append_r": false,
+    "text": "Osiris: «...Adiós, Satsuki, Ries...",
+    "cuts": []
+  },
+  "353": {
+    "id": "ch10_0549",
+    "append_r": false,
+    "text": "...Siempre... desearé... su victoria...»",
+    "cuts": []
+  },
+  "357": {
+    "id": "ch10_0555",
+    "append_r": false,
+    "text": "Polvo de Osiris se vuelve polvo y se desvanece...",
+    "cuts": []
+  },
+  "1027": {
+    "id": "ch10_1225",
+    "append_r": false,
+    "text": "¡Puño Meteoro del Callejón de Satsuki!",
+    "cuts": []
+  },
+  "1104": {
+    "id": "ch10_1302",
+    "append_r": false,
+    "text": "¡Puño Meteoro del Callejón de Satsuki!",
+    "cuts": []
+  },
+  "1188": {
+    "id": "ch10_1386",
+    "append_r": false,
+    "text": "¡Lanzamiento de Cadáveres de Satsuki!",
+    "cuts": []
+  },
+  "1210": {
+    "id": "ch10_1408",
+    "append_r": false,
+    "text": "¡Lanzamiento de Cadáveres de Satsuki!",
+    "cuts": []
+  },
+  "1241": {
+    "id": "ch10_1439",
+    "append_r": false,
+    "text": "¡Succión de Sangre de Satsuki!",
+    "cuts": []
+  },
+  "1300": {
+    "id": "ch10_1498",
+    "append_r": false,
+    "text": "¡Etherlite de Sion!",
+    "cuts": []
+  },
+  "1314": {
+    "id": "ch10_1512",
+    "append_r": false,
+    "text": "¡Golpe alto de Sion!",
+    "cuts": []
+  },
+  "1332": {
+    "id": "ch10_1530",
+    "append_r": false,
+    "text": "¡Sigma Riser de Sion!",
+    "cuts": []
+  },
+  "1353": {
+    "id": "ch10_1551",
+    "append_r": false,
+    "text": "¡Barrel Replica de Sion!",
+    "cuts": []
+  },
+  "1391": {
+    "id": "ch10_1589",
+    "append_r": false,
+    "text": "Hermes acumula energía.",
+    "cuts": []
+  },
+  "1415": {
+    "id": "ch10_1613",
+    "append_r": false,
+    "text": "¡El Polvo de Osiris usa Tri-Hermes Black Land!",
+    "cuts": []
+  },
+  "1516": {
+    "id": "ch10_1714",
+    "append_r": false,
+    "text": "¡Puño de Hierro de Ries!",
+    "cuts": []
+  },
+  "1534": {
+    "id": "ch10_1732",
+    "append_r": false,
+    "text": "¡Melodía Sanadora de Ries!",
+    "cuts": []
+  },
+  "1548": {
+    "id": "ch10_1746",
+    "append_r": false,
+    "text": "¡Melodía Protectora de Ries!",
+    "cuts": []
+  },
+  "1583": {
+    "id": "ch10_1781",
+    "append_r": false,
+    "text": "¡Llave Negra de Ciel!",
+    "cuts": []
+  },
+  "1598": {
+    "id": "ch10_1796",
+    "append_r": false,
+    "text": "¡Ráfaga de Llaves Negras de Ciel!",
+    "cuts": []
+  },
+  "1632": {
+    "id": "ch10_1830",
+    "append_r": false,
+    "text": "¡Séptima Escritura de Ciel!",
+    "cuts": []
+  },
+  "1678": {
+    "id": "ch10_1876",
+    "append_r": false,
+    "text": "¡Tajo Descendente de Heroína X!",
+    "cuts": []
+  },
+  "1692": {
+    "id": "ch10_1890",
+    "append_r": false,
+    "text": "¡Excalibur de Heroína X!",
+    "cuts": []
+  },
+  "1725": {
+    "id": "ch10_1923",
+    "append_r": true,
+    "text": "¡Excalibur de Heroína X!",
+    "cuts": [
+      [
+        1744,
+        26
+      ]
+    ]
+  },
+  "1746": {
+    "id": "ch10_1945",
+    "append_r": true,
+    "text": "¡Protocalibur de Ayaka!",
+    "cuts": [
+      [
+        1754,
+        24
+      ]
+    ]
+  },
+  "1801": {
+    "id": "ch10_2001",
+    "append_r": false,
+    "text": "¡Brujería de Ayaka!",
+    "cuts": []
+  },
+  "1837": {
+    "id": "ch10_2037",
+    "append_r": false,
+    "text": "¡Protocalibur de Ayaka!",
+    "cuts": []
+  },
+  "1881": {
+    "id": "ch10_2081",
+    "append_r": false,
+    "text": "¡Saber roja usa «Escuchen mi canto»!",
+    "cuts": []
+  },
+  "1903": {
+    "id": "ch10_2103",
+    "append_r": false,
+    "text": "¡Resurrección de Saber roja!",
+    "cuts": []
+  },
+  "1934": {
+    "id": "ch10_2134",
+    "append_r": false,
+    "text": "¡Sin Compás, Un Compás de Ryougi!",
+    "cuts": []
+  },
+  "1986": {
+    "id": "ch10_2186",
+    "append_r": false,
+    "text": "¡Golpe Mágico de Aoko!",
+    "cuts": []
+  },
+  "2002": {
+    "id": "ch10_2202",
+    "append_r": false,
+    "text": "¡Desvío de Aoko!",
+    "cuts": []
+  },
+  "2015": {
+    "id": "ch10_2215",
+    "append_r": false,
+    "text": "¡Disparo Deslizante de Aoko!",
+    "cuts": []
+  },
+  "2080": {
+    "id": "ch10_2280",
+    "append_r": false,
+    "text": "¡Disparo Deslizante de Aoko!",
+    "cuts": []
+  },
+  "2082": {
+    "id": "ch10_2282",
+    "append_r": false,
+    "text": "¡Ries despliega a Gamaliel al máximo!",
+    "cuts": []
+  },
+  "2175": {
+    "id": "ch10_2375",
+    "append_r": false,
+    "text": "¡Megamanotazo de Mega-Sakura!",
+    "cuts": []
+  },
+  "2191": {
+    "id": "ch10_2391",
+    "append_r": false,
+    "text": "¡Megabofetada de Mega-Sakura!",
+    "cuts": []
+  },
+  "2207": {
+    "id": "ch10_2407",
+    "append_r": false,
+    "text": "¡Doble Megabofetada de Mega-Sakura!",
+    "cuts": []
+  },
+  "2232": {
+    "id": "ch10_2432",
+    "append_r": false,
+    "text": "¡Megapinza de Mega-Sakura!",
+    "cuts": []
+  },
+  "2286": {
+    "id": "ch10_2486",
+    "append_r": false,
+    "text": "¡Sacchin la diosa irradia pesimismo!",
+    "cuts": []
+  },
+  "2317": {
+    "id": "ch10_2517",
+    "append_r": false,
+    "text": "¡Sacchin la diosa te pone por los suelos!",
+    "cuts": []
+  },
+  "2348": {
+    "id": "ch10_2548",
+    "append_r": false,
+    "text": "¡Sacchin la diosa te bloquea!",
+    "cuts": []
+  }
+}

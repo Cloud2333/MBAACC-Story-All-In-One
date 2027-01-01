@@ -1,0 +1,828 @@
+{
+  "11": {
+    "id": "ch12_0011",
+    "append_r": false,
+    "text": "Enfin le dernier palais... Quand j'y repense, il s'en est passé, des choses...",
+    "cuts": []
+  },
+  "13": {
+    "id": "ch12_0015",
+    "append_r": false,
+    "text": "Ayaka, Lancer rouge, Homura, Hibiki, Chikagi, et même Mlle Astolfa qui pointait le bout de son nez derrière Jeanne...",
+    "cuts": []
+  },
+  "15": {
+    "id": "ch12_0021",
+    "append_r": false,
+    "text": "Quel gâchis d'avoir dû vaincre ces filles ! Nous portons toutes TYPE-MOON sur nos épaules. Pourquoi a-t-il fallu qu'on s'affronte... ?",
+    "cuts": [
+      [
+        17,
+        94
+      ]
+    ]
+  },
+  "19": {
+    "id": "ch12_0029",
+    "append_r": false,
+    "text": "E-euh, Ries ? Pourquoi tu prends soudain cet air si grave pour parler toute seule ?",
+    "cuts": []
+  },
+  "21": {
+    "id": "ch12_0033",
+    "append_r": false,
+    "text": "On approche du grand final, non ? Je me suis dit qu'il était temps de boucler l'arc dramatique.",
+    "cuts": []
+  },
+  "23": {
+    "id": "ch12_0039",
+    "append_r": false,
+    "text": "Et puis j'ai cru entendre la voix de Sion (d'ailleurs, quand est-ce qu'elle a disparu ?) qui me demandait de veiller sur toi à sa place.",
+    "cuts": []
+  },
+  "26": {
+    "id": "ch12_0046",
+    "append_r": false,
+    "text": "(Un death flag... Ries, tu es en train de lever un énorme death flag... !)",
+    "cuts": []
+  },
+  "28": {
+    "id": "ch12_0050",
+    "append_r": false,
+    "text": "En tout cas, c'est bien le dernier palais. Le signe du Douzième Palais, c'est le Sanglier, hein ? Ça donne quoi, une idole sanglier ?",
+    "cuts": []
+  },
+  "31": {
+    "id": "ch12_0057",
+    "append_r": false,
+    "text": "Bah, tant pis si elle n'est pas à la hauteur. La dernière Héroïne d'or, laisse-la-moi ! C'est moi, Riesbyfe, qui m'en charge !",
+    "cuts": []
+  },
+  "41": {
+    "id": "ch12_0071",
+    "append_r": false,
+    "text": "À nous deux, COCHON ! ... Tiens, qu'est-ce que... ?",
+    "cuts": [
+      [
+        43,
+        23
+      ]
+    ]
+  },
+  "44": {
+    "id": "ch12_0076",
+    "append_r": false,
+    "text": "Hein ? Bizarre. C'est quoi cet endroit ?",
+    "cuts": []
+  },
+  "46": {
+    "id": "ch12_0080",
+    "append_r": false,
+    "text": "Voyons... Salle d'entretien de la famille Tohno ? Tohno... LA famille Tohno ?",
+    "cuts": []
+  },
+  "49": {
+    "id": "ch12_0085",
+    "append_r": false,
+    "text": "Bienvenue au Palais de la Sœur-Démon. Veuillez remplir ce CV sans tarder.",
+    "cuts": [
+      [
+        51,
+        40
+      ]
+    ]
+  },
+  "52": {
+    "id": "ch12_0096",
+    "append_r": false,
+    "text": "Hein ? Un CV ? Qu-qu'est-ce que c'est que cette histoire ?",
+    "cuts": []
+  },
+  "54": {
+    "id": "ch12_0100",
+    "append_r": false,
+    "text": "C'est le règlement, merci de votre compréhension. Sans ce formulaire rempli, nous ne pourrons pas vous laisser avancer.",
+    "cuts": []
+  },
+  "56": {
+    "id": "ch12_0106",
+    "append_r": true,
+    "text": "Hein ? Ah, d'accord... Euh, moi, j'ai abandonné le lycée en cours de route ?",
+    "cuts": []
+  },
+  "59": {
+    "id": "ch12_0110",
+    "append_r": false,
+    "text": "... Sans doute. Ça me fiche un petit coup au moral...",
+    "cuts": []
+  },
+  "61": {
+    "id": "ch12_0112",
+    "append_r": false,
+    "text": "Une fois le CV rempli, déposez-le à l'accueil et dirigez-vous vers le fond de la salle. Votre accompagnatrice a-t-elle terminé ?",
+    "cuts": []
+  },
+  "63": {
+    "id": "ch12_0118",
+    "append_r": false,
+    "text": "U-un instant, il faut remplir ça en japonais ? Je sais à peine le lire et l'écrire... En général, c'est Sion qui s'en charge pour moi...",
+    "cuts": []
+  },
+  "65": {
+    "id": "ch12_0124",
+    "append_r": false,
+    "text": "... Toutes mes excuses, mais veuillez patienter ici. Les personnes de nationalité étrangère relèvent d'une filière à part.",
+    "cuts": [
+      [
+        67,
+        4
+      ]
+    ]
+  },
+  "68": {
+    "id": "ch12_0131",
+    "append_r": false,
+    "text": "Mais je ne peux pas rester là... Vous ne pourriez pas me laisser accompagner Satsuki en tant que garde du corps ?",
+    "cuts": []
+  },
+  "70": {
+    "id": "ch12_0137",
+    "append_r": false,
+    "text": "Pardonnez-moi, êtes-vous de sa famille ? Seuls les proches parents sont admis.",
+    "cuts": []
+  },
+  "72": {
+    "id": "ch12_0143",
+    "append_r": true,
+    "text": "Hein ? C'est vrai ?",
+    "cuts": []
+  },
+  "75": {
+    "id": "ch12_0147",
+    "append_r": false,
+    "text": "Euh, oui... enfin, moi... pour S-Satsuki, je suis... son père !!",
+    "cuts": [
+      [
+        78,
+        53
+      ]
+    ]
+  },
+  "80": {
+    "id": "ch12_0155",
+    "append_r": false,
+    "text": "Pas ma mère ?!",
+    "cuts": []
+  },
+  "82": {
+    "id": "ch12_0157",
+    "append_r": false,
+    "text": "Quoi qu'il en soit, il est assez malvenu de se présenter à un entretien avec un parent. Je suis navrée, mais nous allons devoir confisquer le papa. À la trappe !",
+    "cuts": []
+  },
+  "85": {
+    "id": "ch12_0160",
+    "append_r": false,
+    "text": "Hein ? Mon rôle s'arrête là ?! Après tout ce chemin ?! C'était arrangé d'avance ou quoi ?! Hé... OUAAAAH ?!",
+    "cuts": []
+  },
+  "88": {
+    "id": "ch12_0167",
+    "append_r": false,
+    "text": "Satsukiii !! Papa est persuadé que tu pourrais peut-être y arriver si tu t'en donnais la peine !! La peine... peiiine...",
+    "cuts": []
+  },
+  "92": {
+    "id": "ch12_0175",
+    "append_r": false,
+    "text": "Papa Riiies ?! Au fait, ça veut dire que c'était vraiment Sion la maman depuis le début ?!",
+    "cuts": []
+  },
+  "94": {
+    "id": "ch12_0181",
+    "append_r": false,
+    "text": "... Si vous avez fini votre petit sketch, par ici, je vous prie.",
+    "cuts": []
+  },
+  "97": {
+    "id": "ch12_0186",
+    "append_r": false,
+    "text": "Oh... Oui, pardon... (Sueurs froides.)",
+    "cuts": []
+  },
+  "100": {
+    "id": "ch12_0189",
+    "append_r": false,
+    "text": "(Le rôle de Ries se termine vraiment comme ça... Il ne faut jamais, au grand jamais lever un death flag...)",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch12_0197",
+    "append_r": false,
+    "text": "Ouah... La pression ici est insoutenable... On est où, en enfer ? C'est vraiment l'enfer ?",
+    "cuts": []
+  },
+  "106": {
+    "id": "ch12_0203",
+    "append_r": false,
+    "text": "À la suivante, je vous prie.",
+    "cuts": []
+  },
+  "109": {
+    "id": "ch12_0206",
+    "append_r": false,
+    "text": "Oh... Oui. Merci de me recevoir.",
+    "cuts": []
+  },
+  "113": {
+    "id": "ch12_0210",
+    "append_r": false,
+    "text": "(C'est vraiment un sanglier... !) E-euh... Je suppose que la question ne se pose même pas, mais vous êtes la petite sœur de Tohno... c'est bien ça ?",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch12_0218",
+    "append_r": true,
+    "text": "... Croyez-moi, j'ai moi aussi bien des griefs à formuler.",
+    "cuts": []
+  },
+  "120": {
+    "id": "ch12_0222",
+    "append_r": false,
+    "text": "Mais avant toute chose ! J'exige une explication sur cette distribution !!",
+    "cuts": []
+  },
+  "122": {
+    "id": "ch12_0226",
+    "append_r": false,
+    "text": "Kohakuuu !! Montre-toi sur-le-champ !!",
+    "cuts": []
+  },
+  "126": {
+    "id": "ch12_0230",
+    "append_r": false,
+    "text": "Ah, donc c'est vraiment elle qui tire les ficelles depuis le début.",
+    "cuts": []
+  },
+  "128": {
+    "id": "ch12_0232",
+    "append_r": false,
+    "text": "... Laissons cela pour le moment. Mademoiselle Yumizuka, si je ne m'abuse ?",
+    "cuts": []
+  },
+  "130": {
+    "id": "ch12_0236",
+    "append_r": false,
+    "text": "Le temps presse, et je n'ai aucune intention de sympathiser avec vous. Commençons cet entretien sur-le-champ.",
+    "cuts": [
+      [
+        132,
+        71
+      ]
+    ]
+  },
+  "133": {
+    "id": "ch12_0243",
+    "append_r": false,
+    "text": "O-oui ! ... Euh, au fait, c'est un entretien pour quoi exactement ?",
+    "cuts": [
+      [
+        135,
+        8
+      ]
+    ]
+  },
+  "137": {
+    "id": "ch12_0249",
+    "append_r": false,
+    "text": "... Ne jouez pas les ingénues. Comme une certaine vampire blonde, vous êtes venue faire du charme à mon frère, n'est-ce pas ?",
+    "cuts": []
+  },
+  "140": {
+    "id": "ch12_0256",
+    "append_r": false,
+    "text": "Une chatte de gouttière qui vole les hommes ? Non, une chatte vampire. Les créatures qui se nourrissent de sang humain ne connaissent donc ni retenue ni pudeur.",
+    "cuts": []
+  },
+  "142": {
+    "id": "ch12_0262",
+    "append_r": false,
+    "text": "(Akiha n'est pas elle-même une vampire à la japonaise ?!)",
+    "cuts": []
+  },
+  "144": {
+    "id": "ch12_0264",
+    "append_r": false,
+    "text": "Mais tant que mes yeux resteront noirs, je ne vous laisserai pas agir à votre guise !",
+    "cuts": [
+      [
+        146,
+        40
+      ]
+    ]
+  },
+  "148": {
+    "id": "ch12_0271",
+    "append_r": false,
+    "text": "Mais vous avez les yeux tout rouges ! ... Enfin, pour ce qui est de lui faire du charme... comment dire... j'en ai envie et pas envie à la fois...",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch12_0278",
+    "append_r": false,
+    "text": "... (Agacée.) Écoutez-moi bien, Mlle Yumizuka.",
+    "cuts": []
+  },
+  "153": {
+    "id": "ch12_0282",
+    "append_r": false,
+    "text": "Mon frère a beau souffrir d'anémie chronique, persister dans son habitude antisociale de porter un couteau et n'être au fond qu'un rustre sans cœur,",
+    "cuts": []
+  },
+  "155": {
+    "id": "ch12_0294",
+    "append_r": false,
+    "text": "il a beau refuser d'étudier l'économie malgré mon insistance et avoir été déclaré inapte à la succession, mon frère {reste|·} {tout|·} {de|·} {même|·} le précieux héritier des Tohno.",
+    "cuts": [
+      [
+        158,
+        136
+      ],
+      [
+        160,
+        146
+      ],
+      [
+        162,
+        154
+      ],
+      [
+        164,
+        165
+      ]
+    ]
+  },
+  "165": {
+    "id": "ch12_0317",
+    "append_r": false,
+    "text": "(Ouah, sa petite sœur est encore plus impitoyable que ce que Sion m'avait raconté... ! Survis, Tohno !!)",
+    "cuts": []
+  },
+  "167": {
+    "id": "ch12_0323",
+    "append_r": false,
+    "text": "Veiller sur l'héritier est aussi le devoir du chef de famille. Autrement dit, l'avenir de Tohno Shiki est entre mes mains !",
+    "cuts": [
+      [
+        169,
+        103
+      ]
+    ]
+  },
+  "170": {
+    "id": "ch12_0331",
+    "append_r": false,
+    "text": "Moi, Tohno Akiha, chef de la famille Tohno, laisser quelqu'un voir mon frère sans mon accord ? Jamais !!",
+    "cuts": [
+      [
+        172,
+        96
+      ]
+    ]
+  },
+  "174": {
+    "id": "ch12_0340",
+    "append_r": true,
+    "text": "Oh, voilà pourquoi l'entretien...",
+    "cuts": []
+  },
+  "177": {
+    "id": "ch12_0344",
+    "append_r": false,
+    "text": "E-euh, juste à titre indicatif, si je peux me permettre... Quelqu'un a-t-il déjà réussi cet entretien ?",
+    "cuts": []
+  },
+  "179": {
+    "id": "ch12_0348",
+    "append_r": false,
+    "text": "...",
+    "cuts": []
+  },
+  "182": {
+    "id": "ch12_0351",
+    "append_r": false,
+    "text": "... (Sourire radieux.)",
+    "cuts": []
+  },
+  "184": {
+    "id": "ch12_0353",
+    "append_r": false,
+    "text": "... (Hi hi.)",
+    "cuts": []
+  },
+  "187": {
+    "id": "ch12_0356",
+    "append_r": false,
+    "text": "Que l'entretien commence !!",
+    "cuts": []
+  },
+  "190": {
+    "id": "ch12_0359",
+    "append_r": false,
+    "text": "Pourquoi j'ai l'impression de n'avoir aucune chance ?!",
+    "cuts": []
+  },
+  "197": {
+    "id": "ch12_0366",
+    "append_r": false,
+    "text": "C-c'était moins une... Un mystérieux balai surgi de nulle part a frappé la sœur de Tohno de plein fouet. Ouf, je suis sauvée...",
+    "cuts": []
+  },
+  "199": {
+    "id": "ch12_0374",
+    "append_r": false,
+    "text": "C'est signé Kohaku, ça... Merci... infinim... (S'écroule.)",
+    "cuts": [
+      [
+        201,
+        48
+      ]
+    ]
+  },
+  "204": {
+    "id": "ch12_0382",
+    "append_r": false,
+    "text": "Mademoiselle Tohno !! Si... si c'est pour souffrir autant, alors l'amour, je crois que je peux m'en passer... Enfin, peut-être pas.",
+    "cuts": []
+  },
+  "206": {
+    "id": "ch12_0388",
+    "append_r": false,
+    "text": "... Q-quoi qu'il en soit, je dois mettre fin à ce combat... au plus vite !!",
+    "cuts": []
+  },
+  "234": {
+    "id": "ch12_0418",
+    "append_r": false,
+    "text": "Akiha : « Pourquoi avez-vous postulé chez nous ? »",
+    "cuts": []
+  },
+  "236": {
+    "id": "ch12_0420",
+    "append_r": false,
+    "text": "Dame Akiha frappe la première !!",
+    "cuts": []
+  },
+  "240": {
+    "id": "ch12_0424",
+    "append_r": false,
+    "text": "Satsuki : « Hein ? E-euh, on est dans la même classe\ndepuis le collège. Il a fini par me plaire... I-il m'a sauvée\nquand j'étais enfermée dans la réserve du gymnase. »",
+    "cuts": []
+  },
+  "247": {
+    "id": "ch12_0431",
+    "append_r": false,
+    "text": "Akiha : « Ghh... ! »",
+    "cuts": []
+  },
+  "249": {
+    "id": "ch12_0433",
+    "append_r": false,
+    "text": "C'est quoi, ça ?! Je suis trop jalouse !\nDame Akiha s'agace et subit de légers dégâts !!",
+    "cuts": []
+  },
+  "254": {
+    "id": "ch12_0440",
+    "append_r": false,
+    "text": "Akiha : « (Agacée.) D'après votre CV, vous avez quitté\nle lycée en cours d'études. Depuis, aucun emploi.\nComment expliquez-vous cela ? »",
+    "cuts": []
+  },
+  "260": {
+    "id": "ch12_0448",
+    "append_r": false,
+    "text": "Dame Akiha la confronte à la dure réalité !\nSatsuki subit 30 dégâts !!",
+    "cuts": []
+  },
+  "264": {
+    "id": "ch12_0454",
+    "append_r": false,
+    "text": "Satsuki : « E-euh, eh bien, à ce sujet... comment dire...\nDisons que Kinoko ne se met pas au travail...\nD'ailleurs, il sort quand, ce remake ? »",
+    "cuts": []
+  },
+  "276": {
+    "id": "ch12_0470",
+    "append_r": false,
+    "text": "Satsuki dit un mot de trop !\nKinoko subit 97 dégâts !!",
+    "cuts": []
+  },
+  "281": {
+    "id": "ch12_0477",
+    "append_r": false,
+    "text": "Akiha : « Je vois. Depuis votre départ du lycée,\nvous assurez donc la “sécurité de votre domicile”. »",
+    "cuts": []
+  },
+  "283": {
+    "id": "ch12_0479",
+    "append_r": false,
+    "text": "Dame Akiha lance l'attaque « N'en rajoutez pas » !!",
+    "cuts": []
+  },
+  "287": {
+    "id": "ch12_0483",
+    "append_r": false,
+    "text": "Satsuki : « Ha ha... Si seulement j'avais un domicile... »",
+    "cuts": []
+  },
+  "293": {
+    "id": "ch12_0489",
+    "append_r": false,
+    "text": "Satsuki subit des dégâts plutôt déprimants !!",
+    "cuts": []
+  },
+  "298": {
+    "id": "ch12_0494",
+    "append_r": false,
+    "text": "Akiha : « B-bon, passons sur les études.\nAvez-vous un rêve à réaliser dans notre maison ? »",
+    "cuts": []
+  },
+  "301": {
+    "id": "ch12_0499",
+    "append_r": false,
+    "text": "Aurait-elle des remords ?\nLa bonté de Dame Akiha éclate au grand jour !!",
+    "cuts": []
+  },
+  "304": {
+    "id": "ch12_0504",
+    "append_r": false,
+    "text": "À force de supporter les facéties quotidiennes\nde ses domestiques, Dame Akiha a acquis\nune grandeur d'âme démesurée !!",
+    "cuts": []
+  },
+  "308": {
+    "id": "ch12_0512",
+    "append_r": false,
+    "text": "Satsuki : « E-euh, dans ce cas... Tohno...\nEnfin... A-accordez-moi la main de votre frère !! »",
+    "cuts": []
+  },
+  "312": {
+    "id": "ch12_0518",
+    "append_r": false,
+    "text": "Et voilà !! Satsuki déclare sa flamme sans détour !!\nJamais elle n'oserait lui dire ça en face !!",
+    "cuts": []
+  },
+  "316": {
+    "id": "ch12_0524",
+    "append_r": false,
+    "text": "Akiha : « MEUUUUUUUUUUURS !!!!! »",
+    "cuts": []
+  },
+  "319": {
+    "id": "ch12_0527",
+    "append_r": false,
+    "text": "L'attaque ultime de Dame Akiha !\nVous la croyiez magnanime ? Pas le moins du monde !",
+    "cuts": []
+  },
+  "323": {
+    "id": "ch12_0533",
+    "append_r": false,
+    "text": "Satsuki : « QUOOOOOIIIIII ?! »",
+    "cuts": []
+  },
+  "993": {
+    "id": "ch12_1203",
+    "append_r": false,
+    "text": "Satsuki utilise Poing météore de la Ruelle !",
+    "cuts": []
+  },
+  "1070": {
+    "id": "ch12_1280",
+    "append_r": false,
+    "text": "Satsuki utilise Poing météore de la Ruelle !",
+    "cuts": []
+  },
+  "1154": {
+    "id": "ch12_1364",
+    "append_r": false,
+    "text": "Satsuki utilise Lancer de cadavre !",
+    "cuts": []
+  },
+  "1176": {
+    "id": "ch12_1386",
+    "append_r": false,
+    "text": "Satsuki utilise Lancer de cadavre !",
+    "cuts": []
+  },
+  "1207": {
+    "id": "ch12_1417",
+    "append_r": false,
+    "text": "Satsuki utilise Succion de sang !",
+    "cuts": []
+  },
+  "1266": {
+    "id": "ch12_1476",
+    "append_r": false,
+    "text": "Sion utilise Etherlite !",
+    "cuts": []
+  },
+  "1280": {
+    "id": "ch12_1490",
+    "append_r": false,
+    "text": "Sion utilise Frappe haute !",
+    "cuts": []
+  },
+  "1298": {
+    "id": "ch12_1508",
+    "append_r": false,
+    "text": "Sion utilise Sigma Riser !",
+    "cuts": []
+  },
+  "1319": {
+    "id": "ch12_1529",
+    "append_r": false,
+    "text": "Sion utilise Barrel Replica !",
+    "cuts": []
+  },
+  "1357": {
+    "id": "ch12_1567",
+    "append_r": false,
+    "text": "Hermès accumule de l'énergie.",
+    "cuts": []
+  },
+  "1381": {
+    "id": "ch12_1591",
+    "append_r": false,
+    "text": "Poussière d'Osiris utilise Tri-Hermès : Terre Noire !",
+    "cuts": []
+  },
+  "1482": {
+    "id": "ch12_1692",
+    "append_r": false,
+    "text": "Ries utilise Poing de fer !",
+    "cuts": []
+  },
+  "1500": {
+    "id": "ch12_1710",
+    "append_r": false,
+    "text": "Ries utilise Mélodie de soin !",
+    "cuts": []
+  },
+  "1514": {
+    "id": "ch12_1724",
+    "append_r": false,
+    "text": "Ries utilise Mélodie bouclier !",
+    "cuts": []
+  },
+  "1549": {
+    "id": "ch12_1759",
+    "append_r": false,
+    "text": "Ciel utilise Clé Noire !",
+    "cuts": []
+  },
+  "1564": {
+    "id": "ch12_1774",
+    "append_r": false,
+    "text": "Ciel utilise Rafale de Clés Noires !",
+    "cuts": []
+  },
+  "1598": {
+    "id": "ch12_1808",
+    "append_r": false,
+    "text": "Ciel utilise Septième Écriture !",
+    "cuts": []
+  },
+  "1644": {
+    "id": "ch12_1854",
+    "append_r": false,
+    "text": "Héroïne X utilise Coup plongeant !",
+    "cuts": []
+  },
+  "1658": {
+    "id": "ch12_1868",
+    "append_r": false,
+    "text": "Héroïne X utilise Excalibur !",
+    "cuts": []
+  },
+  "1691": {
+    "id": "ch12_1901",
+    "append_r": true,
+    "text": "Héroïne X utilise Excalibur !",
+    "cuts": [
+      [
+        1710,
+        31
+      ]
+    ]
+  },
+  "1712": {
+    "id": "ch12_1923",
+    "append_r": true,
+    "text": "Ayaka utilise Protocalibur !",
+    "cuts": [
+      [
+        1720,
+        28
+      ]
+    ]
+  },
+  "1767": {
+    "id": "ch12_1979",
+    "append_r": false,
+    "text": "Ayaka utilise Sorcellerie !",
+    "cuts": []
+  },
+  "1803": {
+    "id": "ch12_2015",
+    "append_r": false,
+    "text": "Ayaka utilise Protocalibur !",
+    "cuts": []
+  },
+  "1847": {
+    "id": "ch12_2059",
+    "append_r": false,
+    "text": "Saber rouge utilise « Écoutez mon chant ! »",
+    "cuts": []
+  },
+  "1869": {
+    "id": "ch12_2081",
+    "append_r": false,
+    "text": "Saber rouge utilise Résurrection !",
+    "cuts": []
+  },
+  "1900": {
+    "id": "ch12_2112",
+    "append_r": false,
+    "text": "Shiki utilise « Zéro temps, un temps » !",
+    "cuts": []
+  },
+  "1952": {
+    "id": "ch12_2164",
+    "append_r": false,
+    "text": "Aoko utilise Coup magique !",
+    "cuts": []
+  },
+  "1968": {
+    "id": "ch12_2180",
+    "append_r": false,
+    "text": "Aoko utilise Parade !",
+    "cuts": []
+  },
+  "1981": {
+    "id": "ch12_2193",
+    "append_r": false,
+    "text": "Aoko utilise Slider !",
+    "cuts": []
+  },
+  "2046": {
+    "id": "ch12_2258",
+    "append_r": false,
+    "text": "Aoko utilise Slider !",
+    "cuts": []
+  },
+  "2048": {
+    "id": "ch12_2260",
+    "append_r": false,
+    "text": "Ries déploie Gamaliel au maximum !",
+    "cuts": []
+  },
+  "2141": {
+    "id": "ch12_2353",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Méga-tape !",
+    "cuts": []
+  },
+  "2157": {
+    "id": "ch12_2369",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Méga-gifle !",
+    "cuts": []
+  },
+  "2173": {
+    "id": "ch12_2385",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Double méga-gifle !",
+    "cuts": []
+  },
+  "2198": {
+    "id": "ch12_2410",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Méga-pince !",
+    "cuts": []
+  },
+  "2252": {
+    "id": "ch12_2464",
+    "append_r": false,
+    "text": "Sacchin la déesse utilise Déprime !",
+    "cuts": []
+  },
+  "2283": {
+    "id": "ch12_2495",
+    "append_r": false,
+    "text": "Sacchin la déesse utilise Clash !",
+    "cuts": []
+  },
+  "2314": {
+    "id": "ch12_2526",
+    "append_r": false,
+    "text": "Sacchin la déesse utilise Blocage !",
+    "cuts": []
+  }
+}

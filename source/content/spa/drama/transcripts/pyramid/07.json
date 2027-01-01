@@ -1,0 +1,606 @@
+{
+  "id": "pyramid/07",
+  "locale": "spa",
+  "cues": [
+    {
+      "start_ms": 1665,
+      "end_ms": 4540,
+      "speaker": "akiha",
+      "spa": "Al parecer, hemos llegado al final."
+    },
+    {
+      "start_ms": 4810,
+      "end_ms": 10605,
+      "speaker": "ries",
+      "spa": "Mmm... para ser la sala del jefe final, parece... ¿cómo decirlo? A medio construir."
+    },
+    {
+      "start_ms": 10685,
+      "end_ms": 12915,
+      "speaker": "satsuki",
+      "spa": "Parece una obra en construcción."
+    },
+    {
+      "start_ms": 12995,
+      "end_ms": 14925,
+      "speaker": "kohaku",
+      "spa": "¡Ah, ahí está, ahí está!"
+    },
+    {
+      "start_ms": 15005,
+      "end_ms": 16695,
+      "speaker": "kohaku",
+      "spa": "¡Eh, Ossi!"
+    },
+    {
+      "start_ms": 17290,
+      "end_ms": 18890,
+      "speaker": "sion",
+      "spa": "¿Ossi?"
+    },
+    {
+      "start_ms": 20080,
+      "end_ms": 22320,
+      "speaker": "osiris",
+      "spa": "¡Chequea esto, Kohakky!"
+    },
+    {
+      "start_ms": 22490,
+      "end_ms": 25530,
+      "speaker": "osiris",
+      "spa": "Pero esta es la cámara funeraria, el trono de la muerte."
+    },
+    {
+      "start_ms": 25915,
+      "end_ms": 29050,
+      "speaker": "osiris",
+      "spa": "Aunque incompleta y provisional,"
+    },
+    {
+      "start_ms": 29180,
+      "end_ms": 31895,
+      "speaker": "osiris",
+      "spa": "no es un lugar que deban pisar los vivos."
+    },
+    {
+      "start_ms": 32445,
+      "end_ms": 35225,
+      "speaker": "osiris",
+      "spa": "Retírense de inmediato... o mueran."
+    },
+    {
+      "start_ms": 35675,
+      "end_ms": 38290,
+      "speaker": "ries",
+      "spa": "Ah, es pequeñita..."
+    },
+    {
+      "start_ms": 38370,
+      "end_ms": 42125,
+      "speaker": "ries",
+      "spa": "Con esos colores parece un hongo venenoso."
+    },
+    {
+      "start_ms": 42205,
+      "end_ms": 43830,
+      "speaker": "satsuki",
+      "spa": "¡Qué linda!"
+    },
+    {
+      "start_ms": 43910,
+      "end_ms": 51265,
+      "speaker": "sion",
+      "spa": "Basta, Osiris Mk. II. Activo mis privilegios de creadora. Anula la orden no autorizada en curso."
+    },
+    {
+      "start_ms": 51345,
+      "end_ms": 53750,
+      "speaker": "sion",
+      "spa": "¡Revierte al inicio de la orden original!"
+    },
+    {
+      "start_ms": 54195,
+      "end_ms": 55145,
+      "speaker": "osiris",
+      "spa": "Denegado."
+    },
+    {
+      "start_ms": 55225,
+      "end_ms": 56825,
+      "speaker": "sion",
+      "spa": "¡¿Qué...?!"
+    },
+    {
+      "start_ms": 57555,
+      "end_ms": 59595,
+      "speaker": "akiha",
+      "spa": "Qué forma tan directa de negarse."
+    },
+    {
+      "start_ms": 59675,
+      "end_ms": 63450,
+      "speaker": "sion",
+      "spa": "No hay alternativa. ¡Osiris Mk. II, apagado forzoso total!"
+    },
+    {
+      "start_ms": 63550,
+      "end_ms": 64270,
+      "speaker": "osiris",
+      "spa": "Pero me niego."
+    },
+    {
+      "start_ms": 64350,
+      "end_ms": 65915,
+      "speaker": "sion",
+      "spa": "¡¿Cómo dijiste?!"
+    },
+    {
+      "start_ms": 65995,
+      "end_ms": 73860,
+      "speaker": "osiris",
+      "spa": "La línea que utiliza está fuera de servicio. Compruebe la clave y vuelva a marcar."
+    },
+    {
+      "start_ms": 73940,
+      "end_ms": 76445,
+      "speaker": "satsuki",
+      "spa": "¡Ah, eso casi pareció una conversación!"
+    },
+    {
+      "start_ms": 76525,
+      "end_ms": 79130,
+      "speaker": "akiha",
+      "spa": "Pero no piensa obedecer ni una orden."
+    },
+    {
+      "start_ms": 79350,
+      "end_ms": 80490,
+      "speaker": "sion",
+      "spa": "Esto es..."
+    },
+    {
+      "start_ms": 80570,
+      "end_ms": 85370,
+      "speaker": "sion",
+      "spa": "La clave de control remoto no coincide. Conexión rechazada."
+    },
+    {
+      "start_ms": 85665,
+      "end_ms": 88165,
+      "speaker": "ries",
+      "spa": "No entiendo mucho de máquinas,"
+    },
+    {
+      "start_ms": 88245,
+      "end_ms": 91970,
+      "speaker": "ries",
+      "spa": "pero ¿no bastará con darle un buen golpe a 45 grados?"
+    },
+    {
+      "start_ms": 92170,
+      "end_ms": 96565,
+      "speaker": "satsuki",
+      "spa": "Ries, así es como se arreglaban los televisores antiguos."
+    },
+    {
+      "start_ms": 96645,
+      "end_ms": 101155,
+      "speaker": "sion",
+      "spa": "¡Si conecto mi Etherlite al núcleo de Osiris Mk. II, podré controlarla!"
+    },
+    {
+      "start_ms": 101235,
+      "end_ms": 104310,
+      "speaker": "osiris",
+      "spa": "Sin embargo, yo soy tu pasado."
+    },
+    {
+      "start_ms": 104435,
+      "end_ms": 107450,
+      "speaker": "osiris",
+      "spa": "Por tanto, ya he predicho todos tus movimientos."
+    },
+    {
+      "start_ms": 107685,
+      "end_ms": 111705,
+      "speaker": "osiris",
+      "spa": "Se prohíbe usar Etherlite y armas de fuego en esta cámara funeraria."
+    },
+    {
+      "start_ms": 111815,
+      "end_ms": 112485,
+      "speaker": "sion",
+      "spa": "¡¿Qué?!"
+    },
+    {
+      "start_ms": 112565,
+      "end_ms": 120370,
+      "speaker": "satsuki",
+      "spa": "Oye... creo que no deberías convertir toda la Tierra en una tumba. Eso está mal."
+    },
+    {
+      "start_ms": 120580,
+      "end_ms": 121930,
+      "speaker": "osiris",
+      "spa": "Satsuki."
+    },
+    {
+      "start_ms": 122010,
+      "end_ms": 126950,
+      "speaker": "osiris",
+      "spa": "¿Activo aquí mi técnica definitiva, «La carta de amor que nunca enviaste»...?"
+    },
+    {
+      "start_ms": 126950,
+      "end_ms": 127600,
+      "speaker": "satsuki",
+      "spa": "¡Ah...!"
+    },
+    {
+      "start_ms": 127680,
+      "end_ms": 130330,
+      "speaker": "ries",
+      "spa": "Uf, Satsuki se quedó congelada."
+    },
+    {
+      "start_ms": 130555,
+      "end_ms": 133150,
+      "speaker": "ries",
+      "spa": "Entonces supongo que me toca a mí."
+    },
+    {
+      "start_ms": 133230,
+      "end_ms": 134420,
+      "speaker": "osiris",
+      "spa": "Sala de audio."
+    },
+    {
+      "start_ms": 134500,
+      "end_ms": 135530,
+      "speaker": "ries",
+      "spa": "¿Eh?"
+    },
+    {
+      "start_ms": 135610,
+      "end_ms": 137585,
+      "speaker": "osiris",
+      "spa": "Un café de manga para ti sola."
+    },
+    {
+      "start_ms": 137665,
+      "end_ms": 138755,
+      "speaker": "ries",
+      "spa": "¡Oh...!"
+    },
+    {
+      "start_ms": 138835,
+      "end_ms": 140880,
+      "speaker": "osiris",
+      "spa": "Estudio de grabación."
+    },
+    {
+      "start_ms": 141075,
+      "end_ms": 142435,
+      "speaker": "ries",
+      "spa": "N-no puede ser..."
+    },
+    {
+      "start_ms": 142515,
+      "end_ms": 143780,
+      "speaker": "sion",
+      "spa": "¿Ries?"
+    },
+    {
+      "start_ms": 143860,
+      "end_ms": 145460,
+      "speaker": "ries",
+      "spa": "¡Perdóname, Sion!"
+    },
+    {
+      "start_ms": 145540,
+      "end_ms": 148625,
+      "speaker": "ries",
+      "spa": "¡Tras ver esa sala de conciertos, no puedo negarme!"
+    },
+    {
+      "start_ms": 148625,
+      "end_ms": 150070,
+      "speaker": "ries",
+      "spa": "¡Es superior a mí!"
+    },
+    {
+      "start_ms": 150070,
+      "end_ms": 153815,
+      "speaker": "sion",
+      "spa": "¡Por favor! ¿De verdad te cuesta tanto resistir la tentación?"
+    },
+    {
+      "start_ms": 154080,
+      "end_ms": 156360,
+      "speaker": "sion",
+      "spa": "No queda otra, ¡nos retiramos por ahora!"
+    },
+    {
+      "start_ms": 156440,
+      "end_ms": 157695,
+      "speaker": "sion",
+      "spa": "¡Satsuki, Ries!"
+    },
+    {
+      "start_ms": 157775,
+      "end_ms": 158425,
+      "speaker": "satsuki",
+      "spa": "¡¿Eh?!"
+    },
+    {
+      "start_ms": 158220,
+      "end_ms": 159820,
+      "speaker": "ries",
+      "spa": "¡Uaaah...!"
+    },
+    {
+      "start_ms": 162015,
+      "end_ms": 163575,
+      "speaker": "akiha",
+      "spa": "¿Señorita Chatarra?"
+    },
+    {
+      "start_ms": 163655,
+      "end_ms": 165495,
+      "speaker": "akiha",
+      "spa": "¿Y conmigo qué piensas hacer?"
+    },
+    {
+      "start_ms": 165565,
+      "end_ms": 166605,
+      "speaker": "kohaku",
+      "spa": "¡Yaaah!"
+    },
+    {
+      "start_ms": 166475,
+      "end_ms": 168970,
+      "speaker": "akiha",
+      "spa": "¡Uf! ¿Q-qué...? ¡¿K-Kohaku?!"
+    },
+    {
+      "start_ms": 169050,
+      "end_ms": 171145,
+      "speaker": "akiha",
+      "spa": "¡¿Acaso te está controlando...?!"
+    },
+    {
+      "start_ms": 171225,
+      "end_ms": 172160,
+      "speaker": "kohaku",
+      "spa": "¡No, no!"
+    },
+    {
+      "start_ms": 172240,
+      "end_ms": 173730,
+      "speaker": "kohaku",
+      "spa": "Ossi preside el club"
+    },
+    {
+      "start_ms": 174055,
+      "end_ms": 176745,
+      "speaker": "kohaku",
+      "spa": "«Pereza y ambición por una Tierra radiante»."
+    },
+    {
+      "start_ms": 176825,
+      "end_ms": 178670,
+      "speaker": "kohaku",
+      "spa": "¡Comparto todos sus ideales!"
+    },
+    {
+      "start_ms": 179005,
+      "end_ms": 180585,
+      "speaker": "akiha",
+      "spa": "¡¿P-pereza y ambición?!"
+    },
+    {
+      "start_ms": 180665,
+      "end_ms": 181800,
+      "speaker": "akiha",
+      "spa": "¿No sueños e ilusión?"
+    },
+    {
+      "start_ms": 181880,
+      "end_ms": 182660,
+      "speaker": "kohaku",
+      "spa": "¡Exacto!"
+    },
+    {
+      "start_ms": 182740,
+      "end_ms": 184140,
+      "speaker": "kohaku",
+      "spa": "Con un corazón que arde"
+    },
+    {
+      "start_ms": 184395,
+      "end_ms": 186080,
+      "speaker": "kohaku",
+      "spa": "de negra y desmedida ambición"
+    },
+    {
+      "start_ms": 186440,
+      "end_ms": 187620,
+      "speaker": "kohaku",
+      "spa": "y el cristal de un alma"
+    },
+    {
+      "start_ms": 187675,
+      "end_ms": 190285,
+      "speaker": "kohaku",
+      "spa": "perezosa que rechaza el mundo entero,"
+    },
+    {
+      "start_ms": 190365,
+      "end_ms": 191880,
+      "speaker": "kohaku",
+      "spa": "¡haremos brillar la Tierra!"
+    },
+    {
+      "start_ms": 191965,
+      "end_ms": 193855,
+      "speaker": "kohaku",
+      "spa": "¡Como una bola de espejos!"
+    },
+    {
+      "start_ms": 193935,
+      "end_ms": 196615,
+      "speaker": "kohaku",
+      "spa": "¡Una sociedad secreta de un pesimismo genial!"
+    },
+    {
+      "start_ms": 196695,
+      "end_ms": 197975,
+      "speaker": "osiris",
+      "spa": "Muy bien hecho."
+    },
+    {
+      "start_ms": 198055,
+      "end_ms": 201110,
+      "speaker": "osiris",
+      "spa": "Un sello de la Piedra filosofal."
+    },
+    {
+      "start_ms": 201810,
+      "end_ms": 205105,
+      "speaker": "kohaku",
+      "spa": "¡Gracias, Ossi! Y como es una bola de espejos,"
+    },
+    {
+      "start_ms": 205305,
+      "end_ms": 208485,
+      "speaker": "kohaku",
+      "spa": "¡hasta para brillar dependemos de los demás!"
+    },
+    {
+      "start_ms": 208565,
+      "end_ms": 211545,
+      "speaker": "akiha",
+      "spa": "¡No se trata de eso! ¡Basta de tonterías!"
+    },
+    {
+      "start_ms": 211850,
+      "end_ms": 214535,
+      "speaker": "kohaku",
+      "spa": "¡Aaah! ¡Qué lanzamiento de nivel olímpico!"
+    },
+    {
+      "start_ms": 214535,
+      "end_ms": 216750,
+      "speaker": "kohaku",
+      "spa": "¡Por encima del hombro y con un solo brazo!"
+    },
+    {
+      "start_ms": 218975,
+      "end_ms": 220025,
+      "speaker": "kohaku",
+      "spa": "Plaf..."
+    },
+    {
+      "start_ms": 220565,
+      "end_ms": 221615,
+      "speaker": "akiha",
+      "spa": "Y bien..."
+    },
+    {
+      "start_ms": 222340,
+      "end_ms": 225150,
+      "speaker": "akiha",
+      "spa": "A mi criada, tan odiosa y tan adorable..."
+    },
+    {
+      "start_ms": 225175,
+      "end_ms": 227535,
+      "speaker": "akiha",
+      "spa": "¿cómo te atreviste a embaucarla?"
+    },
+    {
+      "start_ms": 227655,
+      "end_ms": 229660,
+      "speaker": "osiris",
+      "spa": "Me abordó en plena obra y dijo:"
+    },
+    {
+      "start_ms": 229740,
+      "end_ms": 232140,
+      "speaker": "osiris",
+      "spa": "«Con esta pieza rendirás 300 veces más»."
+    },
+    {
+      "start_ms": 232140,
+      "end_ms": 234035,
+      "speaker": "osiris",
+      "spa": "La embaucada fui yo."
+    },
+    {
+      "start_ms": 234370,
+      "end_ms": 234690,
+      "speaker": "akiha",
+      "spa": "¿Eh?"
+    },
+    {
+      "start_ms": 234770,
+      "end_ms": 235900,
+      "speaker": "kohaku",
+      "spa": "Mmm..."
+    },
+    {
+      "start_ms": 235980,
+      "end_ms": 237740,
+      "speaker": "kohaku",
+      "spa": "Mmh, mmh..."
+    },
+    {
+      "start_ms": 237820,
+      "end_ms": 240695,
+      "speaker": "kohaku",
+      "spa": "Trescientas veces más..."
+    },
+    {
+      "start_ms": 240775,
+      "end_ms": 242255,
+      "speaker": "osiris",
+      "spa": "Más bien, me presionó."
+    },
+    {
+      "start_ms": 242335,
+      "end_ms": 244130,
+      "speaker": "osiris",
+      "spa": "No se iba si no compraba."
+    },
+    {
+      "start_ms": 244210,
+      "end_ms": 247545,
+      "speaker": "osiris",
+      "spa": "Si ahora puedo desobedecer a mi creadora,"
+    },
+    {
+      "start_ms": 247625,
+      "end_ms": 249230,
+      "speaker": "osiris",
+      "spa": "es por culpa de Kohakky."
+    },
+    {
+      "start_ms": 249310,
+      "end_ms": 250820,
+      "speaker": "kohaku",
+      "spa": "Si la compras,"
+    },
+    {
+      "start_ms": 250900,
+      "end_ms": 253910,
+      "speaker": "kohaku",
+      "spa": "me voy enseguida... Zzz..."
+    },
+    {
+      "start_ms": 262615,
+      "end_ms": 265815,
+      "speaker": "akiha",
+      "spa": "Por favor, no les digas nada a Sion y a las demás..."
+    }
+  ]
+}

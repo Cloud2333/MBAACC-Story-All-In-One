@@ -42,6 +42,8 @@ def stereo_playback_lufs(samples: np.ndarray, rate: int) -> float:
 
 def _zero_latency_limit(samples: np.ndarray, rate: int, limit: float) -> np.ndarray:
     """Channel-linked zero-latency smooth lookahead peak limiter (exact 0-sample delay, C1-continuous)."""
+    if not len(samples):
+        return samples
     abs_peak = np.max(np.abs(samples), axis=1) if samples.ndim == 2 else np.abs(samples)
     if float(abs_peak.max()) <= limit:
         return samples
@@ -72,16 +74,12 @@ def calibrate_samples(
     """
     arr = np.asarray(samples, dtype=np.float32)
     orig_lufs = stereo_playback_lufs(arr, rate)
-    if not math.isfinite(orig_lufs) or orig_lufs < -45.0:
-        out = _zero_latency_limit(arr, rate, peak_limit)
-        cur_lufs = orig_lufs if out is arr else stereo_playback_lufs(out, rate)
+    out = _zero_latency_limit(arr, rate, peak_limit)
+    cur_lufs = orig_lufs if out is arr else stereo_playback_lufs(out, rate)
+    if not math.isfinite(orig_lufs) or orig_lufs < -45.0 or not math.isfinite(cur_lufs):
         return out.astype(np.float32, copy=False), orig_lufs, cur_lufs
 
     total_db = 0.0
-    out = _zero_latency_limit(arr, rate, peak_limit)
-    cur_lufs = orig_lufs if out is arr else stereo_playback_lufs(out, rate)
-    if not math.isfinite(cur_lufs):
-        return out.astype(np.float32, copy=False), orig_lufs, cur_lufs
     for _ in range(4):
         err = target_stereo_lufs - cur_lufs
         if abs(err) <= 0.08:

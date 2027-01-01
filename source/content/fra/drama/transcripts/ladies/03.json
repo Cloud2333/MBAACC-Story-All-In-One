@@ -1,0 +1,168 @@
+{
+  "source_sha256": "32e30f51950fd6d0d81b5fe560a5f657aa4956291835d7b19621105ed3e58d06",
+  "duration_ms": 121267,
+  "cues": [
+    {
+      "start_ms": 9090,
+      "end_ms": 16150,
+      "speaker": "ries",
+      "fra": "Nous voilà sous la plaque d'égout... On est dans les égouts ? C'est bien propre."
+    },
+    {
+      "start_ms": 16230,
+      "end_ms": 22140,
+      "speaker": "sion",
+      "fra": "Nous allons marcher dans le noir un moment. Vous n'avez pas besoin de lumière ?"
+    },
+    {
+      "start_ms": 22220,
+      "end_ms": 27030,
+      "speaker": "arc",
+      "fra": "Oh, c'est ici ! Je comprends mieux."
+    },
+    {
+      "start_ms": 27140,
+      "end_ms": 32115,
+      "speaker": "satsuki",
+      "fra": "Waouh ! Je ne savais pas qu'il y avait un tel tunnel sous la ville !"
+    },
+    {
+      "start_ms": 32195,
+      "end_ms": 41050,
+      "speaker": "sion",
+      "fra": "J'ai trouvé ce tunnel en inspectant la ville. On dirait un égout, mais rien n'atteste son usage."
+    },
+    {
+      "start_ms": 41130,
+      "end_ms": 42630,
+      "speaker": "sion",
+      "fra": "Rien sur les plans officiels."
+    },
+    {
+      "start_ms": 43030,
+      "end_ms": 44625,
+      "speaker": "arc",
+      "fra": "Tu m'étonnes."
+    },
+    {
+      "start_ms": 44705,
+      "end_ms": 49305,
+      "speaker": "sion",
+      "fra": "De plus, pour un égout, sa conception défie toute logique."
+    },
+    {
+      "start_ms": 49395,
+      "end_ms": 50980,
+      "speaker": "ries",
+      "fra": "Comment ça ?"
+    },
+    {
+      "start_ms": 51060,
+      "end_ms": 57095,
+      "speaker": "sion",
+      "fra": "À plusieurs égards. Un égout ordinaire comporte de nombreuses entrées pour une seule sortie."
+    },
+    {
+      "start_ms": 57175,
+      "end_ms": 61675,
+      "speaker": "sion",
+      "fra": "Celui-ci n'a qu'une seule entrée et une multitude de sorties."
+    },
+    {
+      "start_ms": 61755,
+      "end_ms": 65745,
+      "speaker": "arc",
+      "fra": "Et puis regardez : depuis quand un égout est-il aussi sec ?"
+    },
+    {
+      "start_ms": 65825,
+      "end_ms": 67710,
+      "speaker": "arc",
+      "fra": "Il n'y coule même pas d'eau."
+    },
+    {
+      "start_ms": 67790,
+      "end_ms": 70775,
+      "speaker": "ries",
+      "fra": "En plus, les parois sont insonorisées."
+    },
+    {
+      "start_ms": 71225,
+      "end_ms": 73615,
+      "speaker": "ries",
+      "fra": "C'est manifestement un passage secret."
+    },
+    {
+      "start_ms": 74945,
+      "end_ms": 77390,
+      "speaker": "ries",
+      "fra": "Un vestige du temps de la guerre, peut-être ?"
+    },
+    {
+      "start_ms": 77470,
+      "end_ms": 79630,
+      "speaker": "arc",
+      "fra": "Un vestige, hein..."
+    },
+    {
+      "start_ms": 79710,
+      "end_ms": 84615,
+      "speaker": "arc",
+      "fra": "Si seulement on pouvait se dire que c'est de l'histoire ancienne... Ouais."
+    },
+    {
+      "start_ms": 87460,
+      "end_ms": 91575,
+      "speaker": "sion",
+      "fra": "Restez bien dans mes pas et ne vous aventurez surtout pas ailleurs."
+    },
+    {
+      "start_ms": 92015,
+      "end_ms": 94670,
+      "speaker": "sion",
+      "fra": "Les galeries annexes sont truffées de pièges."
+    },
+    {
+      "start_ms": 94750,
+      "end_ms": 96600,
+      "speaker": "satsuki",
+      "fra": "J'en ai la chair de poule..."
+    },
+    {
+      "start_ms": 97290,
+      "end_ms": 98420,
+      "speaker": "arc",
+      "fra": "Ah bon ?"
+    },
+    {
+      "start_ms": 98500,
+      "end_ms": 102645,
+      "speaker": "arc",
+      "fra": "Qu'on aime ou pas, c'est l'endroit rêvé pour une embuscade."
+    },
+    {
+      "start_ms": 102725,
+      "end_ms": 105390,
+      "speaker": "arc",
+      "fra": "Il serait temps de t'habituer, Sacchin..."
+    },
+    {
+      "start_ms": 105525,
+      "end_ms": 107480,
+      "speaker": "arc",
+      "fra": "à ce genre d'endroits !"
+    },
+    {
+      "start_ms": 107560,
+      "end_ms": 110090,
+      "speaker": "satsuki",
+      "fra": "Ah, ahahaha..."
+    },
+    {
+      "start_ms": 110550,
+      "end_ms": 115760,
+      "speaker": "satsuki",
+      "fra": "Ouuuh... Mettre autant de zèle à vivre ma vie de vampire, très peu pour moi !"
+    }
+  ]
+}

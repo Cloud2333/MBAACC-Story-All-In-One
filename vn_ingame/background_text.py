@@ -1,4 +1,4 @@
-"""Bake Simplified Chinese lettering into the Re-ACT story textures at export."""
+"""Bake localized lettering into Re-ACT story background cards (v1 ZH export and v2 EN/JP cards)."""
 from functools import lru_cache
 from pathlib import Path
 import os
@@ -6,9 +6,13 @@ import os
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 
+# --- Constants & Chinese Card Tables ---
+
 WHITE = (255, 255, 255)
 BLACK_SHADOW = (1, 1, 1)
 RED = (255, 1, 1)
+_DIFF_GT3_LUT_RGB = ([0] * 4 + list(range(4, 256))) * 3
+_DIM_SHADE_LUT_RGB = [max(1, round(v * 0.216)) for v in range(256)] * 3
 
 
 OPENING = {
@@ -124,7 +128,10 @@ STATUS = (
 )
 
 
-@lru_cache(maxsize=64)
+# --- Font Cache & Region Geometry ---
+
+
+@lru_cache(maxsize=256)
 def _face(path, size, weight):
     face = ImageFont.truetype(str(path), size)
     if weight is not None:
@@ -161,6 +168,9 @@ def shadow_text(draw, position, text, face, fill=WHITE, shadow=BLACK_SHADOW, anc
     draw.text((x, y), text, font=face, fill=fill, anchor=anchor)
 
 
+# --- Chapter Frame & Glyph Mask Helpers ---
+
+
 def _ink_box(image, box, paper):
     crop = image.crop(box)
     blank = Image.new("RGB", crop.size, paper)
@@ -171,14 +181,14 @@ def _chapter_frame(source, rect, paper):
     """Read the original subtitle frame without depending on title glyphs."""
     # The top border uses a stable anti-aliased gray row on the stock cards.
     # BG93 has no frame, while the two light cards use the darker variant.
-    row = [source.getpixel((x, 251))[0] for x in range(640)]
-    candidates = [x for x, value in enumerate(row) if value in (69, 188)]
+    pixels = source.load()
     runs = []
-    for x in candidates:
-        if not runs or x > runs[-1][1] + 1:
-            runs.append([x, x])
-        else:
-            runs[-1][1] = x
+    for x in range(640):
+        if pixels[x, 251][0] in (69, 188):
+            if not runs or x > runs[-1][1] + 1:
+                runs.append([x, x])
+            else:
+                runs[-1][1] = x
     runs = [run for run in runs if run[1] - run[0] >= 40]
     if not runs:
         return None
@@ -188,10 +198,8 @@ def _chapter_frame(source, rect, paper):
     # Use the actual paper sampled from the editable title area.  Sampling the
     # left edge is wrong for BG77, whose outer side rule is on the right and
     # whose background has a slightly different edge value.
-    flat_paper = paper
     for y in (271, 275, 280):
-        xs = [x for x in range(max(0, left - 100), left)
-              if source.getpixel((x, y)) != flat_paper]
+        xs = [x for x in range(max(0, left - 100), left) if pixels[x, y] != paper]
         if xs:
             line = round(sum(xs) / len(xs))
             break
@@ -210,14 +218,14 @@ def _render_title_mask(text, face):
     return mask, top, bottom
 
 
+@lru_cache(maxsize=16)
 def _chapter_face(name, target_cap):
     """Choose a face size from its rendered uppercase cap metric."""
     choices = []
     for size in range(18, 80):
         face = font(name, size)
         bbox = face.getbbox("H", anchor="ls")
-        top, bottom = bbox[1], bbox[3]
-        choices.append((abs((bottom - top) - target_cap), size, face))
+        choices.append((abs((bbox[3] - bbox[1]) - target_cap), size, face))
     return min(choices, key=lambda choice: (choice[0], choice[1]))[2]
 
 
@@ -255,8 +263,10 @@ def _mech_hisui_title(face):
 def _stock_five_prefix(index):
     # The localized package painted over the slash on these two cards.
     from io import BytesIO
-    from mb2002_catalog import Pack
-    from unpack_mb2002 import decode_llif
+    try:
+        from research.mb2002_catalog import Pack, decode_llif
+    except ImportError:
+        from mb2002_catalog import Pack, decode_llif
 
     stock = Path(os.environ.get("MB2002_DATA02", Path(__file__).resolve().parents[1] /
                                 ".build/mb2002_iso/MeltyBlood/data02.p"))
@@ -268,7 +278,7 @@ def _stock_five_prefix(index):
 
 def _paste_subtitle(image, inner, paper, new_left, new_right):
     diff = ImageChops.difference(inner, Image.new("RGB", inner.size, paper))
-    bbox = diff.point(lambda v: v if v > 3 else 0).getbbox()
+    bbox = diff.point(_DIFF_GT3_LUT_RGB).getbbox()
     if not bbox:
         return
     ink = inner.crop(bbox)
@@ -279,14 +289,15 @@ def _paste_subtitle(image, inner, paper, new_left, new_right):
 
 def _draw_extended_frame(image, source, paper, old_left, old_right, new_left, new_right, old_line, new_line):
     draw = ImageDraw.Draw(image)
+    src_pixels = source.load()
     if new_line is not None:
         # Locate the actual lower L-corner in the full source frame and clear
         # the old vertical leg FIRST so erasing never punches a notch into the
         # widened subtitle box border when new_left <= old_line + 2.
+        probe_x = min(639, old_line + 20)
         leg_rows = [
             y for y in range(300, min(source.height, 420))
-            if source.getpixel((min(639, old_line + 20), y)) != paper
-            and source.getpixel((639, y)) != paper
+            if src_pixels[probe_x, y] != paper and src_pixels[639, y] != paper
         ]
         top, end = (min(leg_rows), max(leg_rows) + 1) if leg_rows else (369, 371)
         if old_line != new_line:
@@ -297,16 +308,16 @@ def _draw_extended_frame(image, source, paper, old_left, old_right, new_left, ne
             image.paste(corner, (new_line - 2, 261))
             if new_line < old_line:
                 for y in range(top, end):
-                    color = source.getpixel((min(639, old_line + 20), y))
-                    draw.line((new_line + 3, y, old_line + 2, y), fill=color)
+                    draw.line((new_line + 3, y, old_line + 2, y), fill=src_pixels[probe_x, y])
 
     # The stock cards do not all have both outer horizontal rules.  Restore
     # only the side rules that are present in the full source frame, using the
     # source colors instead of manufacturing a line across an absent side.
     if old_left is not None:
+        lx, rx = max(0, old_left - 1), min(639, old_right + 1)
         for y in (259, 260):
-            left_color = source.getpixel((max(0, old_left - 1), y))
-            right_color = source.getpixel((min(639, old_right + 1), y))
+            left_color = src_pixels[lx, y]
+            right_color = src_pixels[rx, y]
             if left_color != paper:
                 draw.line((0, y, new_left - 1, y), fill=left_color)
             if right_color != paper:
@@ -327,13 +338,15 @@ def _draw_extended_frame(image, source, paper, old_left, old_right, new_left, ne
     draw.line((new_left + 1, 269, new_right - 1, 269), fill=colors[5])
     # The five-column left cap and the five-pixel right cap include the
     # antialiased corner pixels at both ends of the subtitle box.
-    for target_x, source_x in (
-        *[(new_left + offset, old_left + offset) for offset in range(5)],
-        *[(new_right + offset, old_right + offset) for offset in range(-3, 2)],
-    ):
-        for y in range(250, 270):
-            if 0 <= target_x < image.width and 0 <= source_x < source.width:
-                image.putpixel((target_x, y), source.getpixel((source_x, y)))
+    dst_pixels = image.load()
+    cap_columns = (
+        *((new_left + offset, old_left + offset) for offset in range(5)),
+        *((new_right + offset, old_right + offset) for offset in range(-3, 2)),
+    )
+    for target_x, source_x in cap_columns:
+        if 0 <= target_x < image.width and 0 <= source_x < source.width:
+            for y in range(250, 270):
+                dst_pixels[target_x, y] = src_pixels[source_x, y]
 
     if new_line is not None:
         image.paste(source.crop((old_line - 1, 259, old_line + 2, 261)), (new_line - 1, 259))
@@ -376,6 +389,9 @@ def fighting_chapter_ring(size=(22, 33)):
     return ink.resize(size, Image.Resampling.LANCZOS)
 
 
+# --- v1 Simplified Chinese Card Renderer ---
+
+
 def location_label(image, index, picture, label=None):
     donor, rect, text = LOCATIONS[index]
     left, top, right, _ = rect
@@ -388,7 +404,7 @@ def location_label(image, index, picture, label=None):
     clean = source.crop(rect)
     shade = clean.crop((0, border - top, clean.width, clean.height))
     if shaded_scene:
-        shade = shade.point(lambda channel: max(1, round(channel * 0.216)))
+        shade = shade.point(_DIM_SHADE_LUT_RGB)
     else:
         shade = Image.new("RGB", shade.size, BLACK_SHADOW)
     clean.paste(shade, (0, border - top))
@@ -396,10 +412,11 @@ def location_label(image, index, picture, label=None):
     ImageDraw.Draw(blend).rectangle((4, 4, clean.width - 5, clean.height - 5), fill=255)
     image.paste(clean, (left, top), blend.filter(ImageFilter.GaussianBlur(1.6)))
 
-    face = font("NotoSerifSC-VF.ttf", 114, 740)
     if label:
         text = label
         face = font("timesbd.ttf" if text.isascii() else "msgothic.ttc", 114)
+    else:
+        face = font("NotoSerifSC-VF.ttf", 114, 740)
     x0, y0, x1, y1 = face.getbbox(text)
     ink = Image.new("L", (x1 - x0, y1 - y0))
     ImageDraw.Draw(ink).text((-x0, -y0), text, font=face, fill=255)
@@ -456,6 +473,8 @@ def localize(index, original, picture):
                 image.paste(WHITE, (x, 216), ring)
             return image
         original_ink = ImageChops.difference(Image.composite(crop, blank, editable), blank).getbbox()
+        if not original_ink:
+            raise ValueError(f"Missing original chapter title ink on BG{index:02}")
         left, top, right, bottom = original_ink
         image.paste((paper,) * 3, rect, editable)
         _, text = CHAPTER[index]
@@ -499,6 +518,7 @@ def localize(index, original, picture):
     return image
 
 
+# --- v2 English & Japanese Card Tables & Renderer ---
 # V2 keeps the shipped Chinese PNGs byte-for-byte. Reuse their clean donor
 # panels and the original title geometry for the other lettering passes.
 EN_LOCATIONS = dict(zip(LOCATIONS, (
@@ -576,26 +596,27 @@ def letter_card(index, source, picture, lang, ui):
     if index in LOCATIONS:
         location_label(image, index, picture, (EN_LOCATIONS if eng else JP_LOCATIONS)[index])
     elif index in OPENING:
-        if eng:
-            # data02.p already contains the English artwork. The package
-            # source adds a redundant subtitle in this band.
-            image.paste(source.getpixel((0, 280)), rect)
-        else:
+        # Clear the Chinese subtitle band in the package source before drawing (or omitting for EN).
+        image.paste(source.getpixel((0, 280)), rect)
+        if not eng:
             titles = ("月姫", "狂夢であるなら", "幻影の夏、血の嘘の夜", "第六プログラム異常")
             face = font("YuGothR.ttc", 18)
             step = 7
             text = titles[index - 120]
-            x = 320 - (sum(face.getlength(c) for c in text) + step * (len(text)-1)) / 2
-            for c in text:
+            widths = [face.getlength(c) for c in text]
+            x = 320 - (sum(widths) + step * (len(text) - 1)) / 2
+            for c, width in zip(text, widths):
                 draw.text((x, 281), c, font=face, fill=WHITE, anchor="lm")
-                x += face.getlength(c) + step
+                x += width + step
     elif index in CHAPTER:
         title = ui["chapter.mb" + TITLE_KEYS[index-77]].split(" · ")[1]
         paper = source.getpixel(rect[:2])
         if index == 90:
             rect = (362, 210, 583, 250)
         if not eng:
-            area = ImageChops.difference(source.crop(rect), Image.new("RGB", source.crop(rect).size, paper)).getbbox()
+            area = _ink_box(source, rect, paper)
+            if not area:
+                raise ValueError(f"Missing original chapter title ink on BG{index:02}")
             image.paste(paper, rect)
             x, y, right, bottom = area
             face = font("YuGothB.ttc", 100)
@@ -623,18 +644,15 @@ def letter_card(index, source, picture, lang, ui):
             prefix_width = prefix.width if prefix else 0
             gap = 12 if index in (94, 97) else 8
             box_right = 444 if index == 91 else 580
-            target_cap = 27
-            if index == 83:
-                face = _chapter_face("segoesc.ttf", 27)
-                mask, top, bottom = _render_title_mask(title, face)
-            elif index == 90:
+            if index == 90:
                 face = _chapter_face("arialbi.ttf", 30)
                 mask, top, bottom = _mech_hisui_title(face)
-            elif index == 98:
-                face = _chapter_face("timesbd.ttf", 28)
-                mask, top, bottom = _render_title_mask(title, face)
             else:
-                face = _chapter_face("arial.ttf", target_cap)
+                font_name, target_cap = {
+                    83: ("segoesc.ttf", 27),
+                    98: ("timesbd.ttf", 28),
+                }.get(index, ("arial.ttf", 27))
+                face = _chapter_face(font_name, target_cap)
                 mask, top, bottom = _render_title_mask(title, face)
 
             # Keep the lower L-leg at or beyond its established safe point.
@@ -699,8 +717,8 @@ def letter_card(index, source, picture, lang, ui):
         for first, box, number in STATUS:
             if index < first:
                 break
-            l, t, r, b = box
-            image.paste(source.crop((l,b,r,b+4)).resize((r-l,b-t)), box)
+            left, top, right, bottom = box
+            image.paste(source.crop((left, bottom, right, bottom + 4)).resize((right - left, bottom - top)), box)
             text = f"No. {'3726'[first-73]} halt." if eng else f"{number}号停止。"
-            shadow_text(draw, (l+1,t+10), text, face, anchor="lm")
+            shadow_text(draw, (left + 1, top + 10), text, face, anchor="lm")
     return image

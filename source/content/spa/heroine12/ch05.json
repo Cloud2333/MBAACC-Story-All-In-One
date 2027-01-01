@@ -1,0 +1,442 @@
+{
+  "11": {
+    "id": "ch05_0011",
+    "append_r": false,
+    "text": "Uf, qué mal lo pasamos. Así que ese es el poder de una verdadera protagonista, de una idol que lleva a sus espaldas toda una película.",
+    "cuts": []
+  },
+  "13": {
+    "id": "ch05_0017",
+    "append_r": false,
+    "text": "Ni siquiera necesita competir con otras heroínas. Será el orgullo de ser única e irrepetible. A decir verdad, la envidio un poco.",
+    "cuts": []
+  },
+  "16": {
+    "id": "ch05_0028",
+    "append_r": false,
+    "text": "A eso se le llama «no dar juego». Qué suerte tienen en Kara no Kyoukai. Como ahí no hay varias heroínas entre las que elegir...",
+    "cuts": []
+  },
+  "19": {
+    "id": "ch05_0035",
+    "append_r": false,
+    "text": "Cierto. Tiene una rival, Azaka, pero al fin y al cabo es una hermana menor condenada a la derrota. Ni cuenta. Qué suerte tiene Ryougi. Tampoco tiene imitadoras.",
+    "cuts": []
+  },
+  "22": {
+    "id": "ch05_0046",
+    "append_r": false,
+    "text": "Aunque Ryougi se parecía un poco a Ries, ¿verdad? ¡Tan directa, tan genial!",
+    "cuts": []
+  },
+  "25": {
+    "id": "ch05_0053",
+    "append_r": false,
+    "text": "¿T-Tú crees? Esa chica no era de mi tipo, pero si lo dices así, me haces sonrojar...",
+    "cuts": []
+  },
+  "28": {
+    "id": "ch05_0060",
+    "append_r": false,
+    "text": "Ustedes dos, basta de charla. ¡Ya se ve el Quinto Palacio, la Prisión de la Princesa Dragón...!",
+    "cuts": []
+  },
+  "34": {
+    "id": "ch05_0074",
+    "append_r": false,
+    "text": "¿«Dragón» como un dragón de verdad? Entonces la siguiente Heroína de oro es...",
+    "cuts": []
+  },
+  "37": {
+    "id": "ch05_0079",
+    "append_r": false,
+    "text": "Sí. En TYPE-MOON, hablar de dragones es hablar de ella. La mina de oro de TM, con película y todo. El Dragón Rojo de Britania. Su nombre es...",
+    "cuts": []
+  },
+  "40": {
+    "id": "ch05_0086",
+    "append_r": false,
+    "text": "¡Mi admirada Saber, el Rey de los Caballeros! ¡Como caballera, siempre he querido conocerla! ¡Qué emoción!",
+    "cuts": []
+  },
+  "43": {
+    "id": "ch05_0093",
+    "append_r": false,
+    "text": "¡La Saber que todas conocemos por Fate/Zero! ¡Me da la impresión de que si hay alguien con quien podría entenderme, es con Saber!",
+    "cuts": []
+  },
+  "45": {
+    "id": "ch05_0099",
+    "append_r": false,
+    "text": "Eh... ¿Disculpen? Pero si yo estoy aquí... ¿Hay otra heroína con el atributo de dragón?",
+    "cuts": [
+      [
+        47,
+        6
+      ]
+    ]
+  },
+  "54": {
+    "id": "ch05_0113",
+    "append_r": false,
+    "text": "¿Oyeron «dragón» y pensaron que vendría Saber? ¡El dragón soy {yo|la diva}! ¡Hace su entrada la gran Lancer, la idol número uno de la crueldad!",
+    "cuts": [
+      [
+        56,
+        69
+      ]
+    ]
+  },
+  "59": {
+    "id": "ch05_0124",
+    "append_r": false,
+    "text": "¡De rodillas, cerditos y ardillitas! ¡A los chicos les permito hacer «oinc, oinc» y a las chicas, «miau, miau»!",
+    "cuts": []
+  },
+  "62": {
+    "id": "ch05_0131",
+    "append_r": false,
+    "text": "¿Trajeron suficientes barras luminosas? ¿Compraron en el puesto las camisetas y el papel de carta que diseñé {yo|la diva}? ¿Y mi pulpo marinado casero?",
+    "cuts": []
+  },
+  "65": {
+    "id": "ch05_0140",
+    "append_r": false,
+    "text": "Ah, no se hagan ilusiones. ¡Cuando {yo|la diva} miro a mis fans, solo veo billeteras con patas!",
+    "cuts": []
+  },
+  "69": {
+    "id": "ch05_0149",
+    "append_r": false,
+    "text": "¡Uoooooh! ¡Eli-chaaaan!",
+    "cuts": []
+  },
+  "72": {
+    "id": "ch05_0154",
+    "append_r": false,
+    "text": "¡Hoy también estás tontamente linda, jajajaja! ¡Y no digo que estés linda a lo tonto! ¡Digo que eres tan TONTA que das ternura!",
+    "cuts": []
+  },
+  "75": {
+    "id": "ch05_0161",
+    "append_r": false,
+    "text": "¡Fiuuu! ¡Que nuestras billeteras te hagan cada vez más rica! Ah, pero de pecho puedes seguir igual de pobre.",
+    "cuts": []
+  },
+  "77": {
+    "id": "ch05_0167",
+    "append_r": true,
+    "text": "E-Eh, bueno...",
+    "cuts": []
+  },
+  "80": {
+    "id": "ch05_0171",
+    "append_r": false,
+    "text": "Con tanto ruido no oigo bien, pero la que se lleva todos los elogios soy {yo|la diva}, ¿verdad?",
+    "cuts": []
+  },
+  "83": {
+    "id": "ch05_0178",
+    "append_r": false,
+    "text": "¡Eso es! ¡Qué chillidos tan irresistibles, cerdos idiotas! ¡Voy a exprimirlos más y más!",
+    "cuts": []
+  },
+  "87": {
+    "id": "ch05_0186",
+    "append_r": false,
+    "text": "Ya veo... Ahora toca una heroína que da vergüenza ajena. Al menos se las arreglan para no caer en la monotonía.",
+    "cuts": []
+  },
+  "89": {
+    "id": "ch05_0192",
+    "append_r": false,
+    "text": "Muy bien, por mi parte está todo listo. El público ya entró en calor, así que voy a matarlas rápido y sin complicaciones.",
+    "cuts": []
+  },
+  "92": {
+    "id": "ch05_0199",
+    "append_r": false,
+    "text": "¡A luchar, Saber! ¡Las demás Heroínas de bronce me dan igual, pero tú y yo tenemos una cuenta pendiente!",
+    "cuts": []
+  },
+  "95": {
+    "id": "ch05_0206",
+    "append_r": false,
+    "text": "...Disculpe. ¿Quién es usted? ¿Seguro que no se equivocó de compañía de videojuegos?",
+    "cuts": []
+  },
+  "98": {
+    "id": "ch05_0213",
+    "append_r": false,
+    "text": "¡¿Cómo que quién?! ¡{Yo|La diva} soy una Servant hecha y derecha, se mire por donde se mire!",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch05_0221",
+    "append_r": false,
+    "text": "¡Escucha bien! Los dragones clásicos ya pasaron de moda. ¿Pechos planos? ¡Back al basurero! ¡No, thank you!",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch05_0228",
+    "append_r": false,
+    "text": "¡Lo de hoy es ser easy y noisy! ¿Quién quiere un restaurante de lujo si puede ir a uno familiar?",
+    "cuts": []
+  },
+  "107": {
+    "id": "ch05_0233",
+    "append_r": false,
+    "text": "¡O sea, el {dragón mestizo|semidragón} es el {máximo manjar|filete de hamburguesa} del pueblo! ¡{Yo|La diva} conquistaré el mundo con ese {eslogan|anuncio}!",
+    "cuts": []
+  },
+  "110": {
+    "id": "ch05_0261",
+    "append_r": false,
+    "text": "......",
+    "cuts": []
+  },
+  "112": {
+    "id": "ch05_0263",
+    "append_r": false,
+    "text": "......",
+    "cuts": []
+  },
+  "114": {
+    "id": "ch05_0265",
+    "append_r": false,
+    "text": "...¿Lou Oshiba?",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch05_0268",
+    "append_r": false,
+    "text": "Oigan... ¿A qué viene esa reacción? ¿Saben que {yo|la diva} soy una Heroína de oro?",
+    "cuts": []
+  },
+  "120": {
+    "id": "ch05_0274",
+    "append_r": false,
+    "text": "Esperaba algo como «¡Imposible!», «¡¿Y tú quién demonios eres?!» o «¡Por favooor, perdóname la vida!»...",
+    "cuts": []
+  },
+  "123": {
+    "id": "ch05_0281",
+    "append_r": false,
+    "text": "¿No se les ocurre nada bonito de ese estilo? ¡¿Por qué me miran como si fuera un animalito mojado por la lluvia?!",
+    "cuts": []
+  },
+  "125": {
+    "id": "ch05_0287",
+    "append_r": false,
+    "text": "Bueno, la descripción es exacta. Ya pasó de dar vergüenza ajena a dar lástima.",
+    "cuts": []
+  },
+  "128": {
+    "id": "ch05_0292",
+    "append_r": false,
+    "text": "...Sí. Qué decepción que no sea Saber...",
+    "cuts": []
+  },
+  "131": {
+    "id": "ch05_0297",
+    "append_r": false,
+    "text": "Desde luego. No tenemos tiempo para jugar con una heroína recién salida de la nada. Ignorémosla y sigamos.",
+    "cuts": []
+  },
+  "134": {
+    "id": "ch05_0304",
+    "append_r": false,
+    "text": "Tampoco parece que le sobre {inteligencia|materia gris}. Es del mismo tipo que Rin.",
+    "cuts": []
+  },
+  "138": {
+    "id": "ch05_0313",
+    "append_r": false,
+    "text": "¿Eh...? Yo quería quedarme un poco más...",
+    "cuts": []
+  },
+  "142": {
+    "id": "ch05_0319",
+    "append_r": false,
+    "text": "Será como sea por dentro, pero tiene una cara preciosa.",
+    "cuts": []
+  },
+  "146": {
+    "id": "ch05_0323",
+    "append_r": false,
+    "text": "¡¿Q-Qué les pasa?! ¡¿Qué les pasa?! ¡Me tomé la molestia de venir a jugar con ustedes! ¿No tienen ni una pizca de corazón?",
+    "cuts": []
+  },
+  "149": {
+    "id": "ch05_0330",
+    "append_r": false,
+    "text": "¡{Yo|La diva} soy la verdadera heroína de CCC, la jefa que se interpone una y otra vez en el camino del protagonista! ¿No merezco un poco más de respeto?",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch05_0337",
+    "append_r": false,
+    "text": "Pero, Lancer, si en CCC te derrotan {X|piii} veces... Más que una jefa, ¿no serás una de esas escenas de paso obligatorio?",
+    "cuts": []
+  },
+  "153": {
+    "id": "ch05_0345",
+    "append_r": false,
+    "text": "Je. ¿Una jefa a la que derrotan {X|piii} veces en un solo juego? Ja, ja.",
+    "cuts": [
+      [
+        155,
+        4
+      ]
+    ]
+  },
+  "156": {
+    "id": "ch05_0352",
+    "append_r": false,
+    "text": "Al final hasta el protagonista la compadece.",
+    "cuts": []
+  },
+  "159": {
+    "id": "ch05_0355",
+    "append_r": false,
+    "text": "¡¿E-Estas ardillitas ya se terminaron el juego como si nada?! ¡Pero si salió hace apenas cuatro días!",
+    "cuts": []
+  },
+  "163": {
+    "id": "ch05_0363",
+    "append_r": false,
+    "text": "Conseguimos una copia antes del lanzamiento. La única ventaja de vivir en los bajos fondos del Callejón. Tal como calculé.",
+    "cuts": []
+  },
+  "165": {
+    "id": "ch05_0369",
+    "append_r": false,
+    "text": "Y tras terminarlo cuatro veces, puedo afirmarlo. Lancer roja, usted es, a lo sumo, una Heroína de plata. ¿De oro? No me haga reír.",
+    "cuts": []
+  },
+  "168": {
+    "id": "ch05_0376",
+    "append_r": false,
+    "text": "Es una pobre víctima que solo existe para recibir palizas. Eso sí, la recibiré con gusto en la Alianza del Callejón. Se llevará bien con Len blanca.",
+    "cuts": []
+  },
+  "171": {
+    "id": "ch05_0383",
+    "append_r": false,
+    "text": "¡Me niego! ¡Ni muerta voy con ustedes!",
+    "cuts": []
+  },
+  "173": {
+    "id": "ch05_0387",
+    "append_r": false,
+    "text": "¡Pues a competir cantando! ¡Luces! ¡Música! ¡Que decidan los {espectadores|cerdos}!",
+    "cuts": []
+  },
+  "175": {
+    "id": "ch05_0397",
+    "append_r": false,
+    "text": "¡Abriré con este tema, por supuesto! ¡Quedó a años luz de la lista de éxitos de SE.RA.PH! ¡Deliren con «La doncella demoníaca de sangre fresca»!",
+    "cuts": []
+  },
+  "177": {
+    "id": "ch05_0403",
+    "append_r": false,
+    "text": "Aquí es donde se supone que dices «número uno indiscutible»...",
+    "cuts": []
+  },
+  "297": {
+    "id": "ch05_0523",
+    "append_r": false,
+    "text": "Ganamos {cinco a cero|cinco seguidas}.",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch05_0530",
+    "append_r": false,
+    "text": "Je. El resultado era evidente. Le faltan cien años para poder desafiarme a cantar.",
+    "cuts": []
+  },
+  "303": {
+    "id": "ch05_0535",
+    "append_r": false,
+    "text": "Qué desperdicio de voz. ¿Cómo puede ser de oro alguien que desafina tanto?",
+    "cuts": []
+  },
+  "306": {
+    "id": "ch05_0540",
+    "append_r": false,
+    "text": "¡Porque llené de oro a los jueces! ¿Por qué crees que me llaman «de oro»?",
+    "cuts": []
+  },
+  "308": {
+    "id": "ch05_0544",
+    "append_r": false,
+    "text": "Jamás imaginé que alguien cantara peor que Saber roja... ¿Qué está pasando en {su mundo|EXTRA}?",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch05_0557",
+    "append_r": false,
+    "text": "¿Que qué pasa? ¡Es un infierno lleno de cerdos sin gusto!",
+    "cuts": []
+  },
+  "312": {
+    "id": "ch05_0561",
+    "append_r": false,
+    "text": "¡Lo sabía! ¡El único que se queda embelesado cuando canto {yo|la diva} es ese cerdo blanco!",
+    "cuts": []
+  },
+  "315": {
+    "id": "ch05_0568",
+    "append_r": false,
+    "text": "¿El señor Cerdo Blanco?",
+    "cuts": []
+  },
+  "318": {
+    "id": "ch05_0571",
+    "append_r": false,
+    "text": "¡Se acabó! ¡Encima el curry picaba demasiado! ¡Me voy a casa! ¡Para empezar, nunca quise participar en este proyecto tan estúpido!",
+    "cuts": []
+  },
+  "320": {
+    "id": "ch05_0577",
+    "append_r": false,
+    "text": "¡Adulen al público todo lo que quieran! De todas formas, a la octava Heroína de oro, ¡no la vencerán NUNCA JAMÁS!",
+    "cuts": [
+      [
+        322,
+        88
+      ]
+    ]
+  },
+  "326": {
+    "id": "ch05_0587",
+    "append_r": false,
+    "text": "¿Eh? ¿Se quedó todo a oscuras? ¿También se esfumaron todos los fans que había aquí...?",
+    "cuts": []
+  },
+  "328": {
+    "id": "ch05_0591",
+    "append_r": true,
+    "text": "Hasta el público debía de venir de serie con ella.",
+    "cuts": []
+  },
+  "331": {
+    "id": "ch05_0595",
+    "append_r": false,
+    "text": "En fin, otra victoria para nosotras, Satsuki.",
+    "cuts": []
+  },
+  "334": {
+    "id": "ch05_0598",
+    "append_r": false,
+    "text": "Sí, fue una buena fase de bonificación. ¿Pasamos al siguiente palacio?",
+    "cuts": []
+  },
+  "336": {
+    "id": "ch05_0602",
+    "append_r": false,
+    "text": "... (Me tranquiliza verlas tan seguras, pero... Esa octava Heroína de oro a la que nunca podremos vencer... Es ella, ¿verdad?)",
+    "cuts": []
+  }
+}

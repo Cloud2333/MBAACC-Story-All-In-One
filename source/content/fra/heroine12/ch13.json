@@ -1,0 +1,1046 @@
+{
+  "10": {
+    "id": "ch13_0010",
+    "append_r": false,
+    "text": "J'y suis arrivée... J'ai franchi les Douze Palais. Même toute seule, je suis allée jusqu'au bout, les filles.",
+    "cuts": []
+  },
+  "12": {
+    "id": "ch13_0016",
+    "append_r": false,
+    "text": "Cette journée va bientôt se terminer. Si j'atteins le dernier étage avant minuit, je deviendrai une Héroïne d'or moi aussi...",
+    "cuts": []
+  },
+  "15": {
+    "id": "ch13_0023",
+    "append_r": false,
+    "text": "Non, c'est pas ça. Je vais briser le Graal qui régit le monde du spectacle, sauver Tohno qui, allez savoir pourquoi, lui sert de combustible,",
+    "cuts": []
+  },
+  "17": {
+    "id": "ch13_0029",
+    "append_r": false,
+    "text": "battre Kohaku, qui tire forcément les ficelles, et rentrer dans notre ruelle !",
+    "cuts": []
+  },
+  "27": {
+    "id": "ch13_0041",
+    "append_r": true,
+    "text": "Enfin... ! C'est ici que je devrais trouver le Saint Graal et Kohaku...",
+    "cuts": []
+  },
+  "30": {
+    "id": "ch13_0047",
+    "append_r": false,
+    "text": "Kohaku... Hein ?",
+    "cuts": []
+  },
+  "34": {
+    "id": "ch13_0051",
+    "append_r": true,
+    "text": "Kohaku est déjà vaincue... ?! Que s'est-il passé ?! Kohaku est-elle vivante ou morte ?!",
+    "cuts": []
+  },
+  "38": {
+    "id": "ch13_0058",
+    "append_r": false,
+    "text": "Non, Satsuki, ce n'est pas ça qui compte ici... !",
+    "cuts": [
+      [
+        40,
+        14
+      ]
+    ]
+  },
+  "42": {
+    "id": "ch13_0063",
+    "append_r": false,
+    "text": "(Comment ça, ce n'est pas ça qui compte ?!) (Snif.)",
+    "cuts": []
+  },
+  "49": {
+    "id": "ch13_0070",
+    "append_r": false,
+    "text": "Le Saint Graal a disparu... Ça veut dire qu'une autre Héroïne de bronze est arrivée ici avant nous... !",
+    "cuts": []
+  },
+  "52": {
+    "id": "ch13_0077",
+    "append_r": false,
+    "text": "Exactement, Satsuki. Vous avez fait tout ce chemin ! Je me réjouis de vos exploits comme si c'étaient les miens.",
+    "cuts": []
+  },
+  "59": {
+    "id": "ch13_0088",
+    "append_r": false,
+    "text": "Qu-qui est là... ?! Cette lumière m'empêche d'ouvrir les yeux ! Mais cette voix... Je l'ai déjà entendue quelque part, non ?",
+    "cuts": []
+  },
+  "62": {
+    "id": "ch13_0095",
+    "append_r": false,
+    "text": "J'ai vaincu Kohaku, qui abusait du Graal... Désormais, mon règne commence...",
+    "cuts": []
+  },
+  "64": {
+    "id": "ch13_0099",
+    "append_r": false,
+    "text": "Ouvrez les yeux, Satsuki. Exceptionnellement, vous seule pourrez contempler le visage de la nouvelle déesse...",
+    "cuts": []
+  },
+  "70": {
+    "id": "ch13_0109",
+    "append_r": true,
+    "text": "(Ouah, elle se prend carrément pour une déesse. Quel malaise...",
+    "cuts": []
+  },
+  "73": {
+    "id": "ch13_0113",
+    "append_r": false,
+    "text": "C'est forcément Tohsaka, la reine autoproclamée de la Lune. Hi hi !)",
+    "cuts": []
+  },
+  "77": {
+    "id": "ch13_0119",
+    "append_r": false,
+    "text": "Enfin, mes yeux s'habituent à la lumière... ! Je vais pouvoir la voir distinctement...",
+    "cuts": []
+  },
+  "81": {
+    "id": "ch13_0125",
+    "append_r": false,
+    "text": "Qu... QUOOOIII ?! C-c'est vous... ?!",
+    "cuts": []
+  },
+  "84": {
+    "id": "ch13_0130",
+    "append_r": false,
+    "text": "« Satsuki ultime »... QUOI ?! M-mais c'est moi qui viens de descendre du ciel ?!",
+    "cuts": []
+  },
+  "86": {
+    "id": "ch13_0134",
+    "append_r": true,
+    "text": "Oui. Je suis Yumizuka Satsuki.",
+    "cuts": []
+  },
+  "89": {
+    "id": "ch13_0138",
+    "append_r": false,
+    "text": "« Je veux changer le système qui hiérarchise les héroïnes. » « Je veux que toutes les héroïnes soient égales. »",
+    "cuts": []
+  },
+  "91": {
+    "id": "ch13_0142",
+    "append_r": false,
+    "text": "J'ai jeté ce vœu dans le brasier du Graal et je suis devenue l'unique idole sacrée.",
+    "cuts": []
+  },
+  "93": {
+    "id": "ch13_0146",
+    "append_r": false,
+    "text": "Il suffit qu'il ne reste qu'une idole au monde pour que s'effacent toutes les inégalités et que guérissent toutes les blessures.",
+    "cuts": []
+  },
+  "95": {
+    "id": "ch13_0150",
+    "append_r": false,
+    "text": "Comprenez-vous ? Je suis Yumizuka Satsuki, celle qui a surpassé les douze Héroïnes d'or pour devenir l'« Idole ultime ».",
+    "cuts": []
+  },
+  "97": {
+    "id": "ch13_0156",
+    "append_r": false,
+    "text": "Autrement dit... l'Ultimate One.",
+    "cuts": []
+  },
+  "99": {
+    "id": "ch13_0158",
+    "append_r": false,
+    "text": "E-euh... En clair, ça veut dire quoi ?",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch13_0162",
+    "append_r": true,
+    "text": "......",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch13_0166",
+    "append_r": false,
+    "text": "Pour faire simple, je suis une déesse. Je suis vous, devenue déesse.",
+    "cuts": []
+  },
+  "106": {
+    "id": "ch13_0170",
+    "append_r": false,
+    "text": "À vrai dire, j'espérais faire jouer toutes mes relations pour me faire dessiner par Ume Aoki, mais c'était impossible pour diverses raisons, alors j'ai renoncé. Je suis Sacchin la déesse.",
+    "cuts": []
+  },
+  "108": {
+    "id": "ch13_0176",
+    "append_r": false,
+    "text": "Ah, oui... j'ai l'impression que si je commente ça, on va avoir de gros ennuis, alors je vais laisser tomber.",
+    "cuts": []
+  },
+  "110": {
+    "id": "ch13_0180",
+    "append_r": false,
+    "text": "Mais surtout, pourquoi est-ce que j'existe en double ?! Qui êtes-vous au juste ?! L'une de nous deux serait une copie ?!",
+    "cuts": []
+  },
+  "112": {
+    "id": "ch13_0186",
+    "append_r": false,
+    "text": "Oui. Hélas, vous êtes la fausse... Enfin, la Yumizuka Satsuki des histoires dérivées.",
+    "cuts": []
+  },
+  "114": {
+    "id": "ch13_0192",
+    "append_r": false,
+    "text": "Nous ne venons pas de la même œuvre. Vous êtes la Yumizuka Satsuki de Melty Blood. Moi, celle de Tsukihime.",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch13_0199",
+    "append_r": false,
+    "text": "Hein ? Oui, je représente bien Melty Blood, mais... on a le droit de faire ça ?!",
+    "cuts": []
+  },
+  "119": {
+    "id": "ch13_0205",
+    "append_r": false,
+    "text": "Oui. Tout ce qui relève de la comédie appartient à Melty Blood... Vous êtes la fausse Yumizuka Satsuki.",
+    "cuts": []
+  },
+  "121": {
+    "id": "ch13_0211",
+    "append_r": false,
+    "text": "Car il n'y a que dans Melty Blood que Yumizuka Satsuki peut garder le sourire.",
+    "cuts": []
+  },
+  "124": {
+    "id": "ch13_0218",
+    "append_r": false,
+    "text": "J-je viens de me prendre un double choc, là !",
+    "cuts": []
+  },
+  "126": {
+    "id": "ch13_0220",
+    "append_r": false,
+    "text": "Assez parlé. Mon autre moi de Melty Blood, il est temps de retourner en moi.",
+    "cuts": []
+  },
+  "128": {
+    "id": "ch13_0224",
+    "append_r": false,
+    "text": "Venez ne faire qu'une avec moi. Ensemble, bâtissons un nouveau système d'héroïnes. Le salut pour chacune. L'égalité pour toutes.",
+    "cuts": []
+  },
+  "130": {
+    "id": "ch13_0230",
+    "append_r": false,
+    "text": "Bien sûr, pour cela, toutes les autres héroïnes devront disparaître. Oh, je leur demanderai simplement d'en rire et de me pardonner.",
+    "cuts": []
+  },
+  "133": {
+    "id": "ch13_0237",
+    "append_r": false,
+    "text": "V-vous venez bien de dire quelque chose d'horrible ?! C'est quoi, cette égalité ?!",
+    "cuts": []
+  },
+  "136": {
+    "id": "ch13_0242",
+    "append_r": false,
+    "text": "Je refuse de vous reconnaître... ! Ce n'est pas pour un système pareil qu'on s'est battues jusqu'ici... !",
+    "cuts": [
+      [
+        138,
+        36
+      ]
+    ]
+  },
+  "139": {
+    "id": "ch13_0249",
+    "append_r": true,
+    "text": "Très bien. Battons-nous donc. (Sourire.)",
+    "cuts": []
+  },
+  "142": {
+    "id": "ch13_0253",
+    "append_r": false,
+    "text": "Veuillez mourir, à présent. (Sourire.)",
+    "cuts": []
+  },
+  "145": {
+    "id": "ch13_0256",
+    "append_r": false,
+    "text": "Hein ? E-euh, dites, Sacchin la déesse ? V-vous n'avez pas un peu trop envie d'en découdre pour quelqu'un au visage aussi angélique... ?",
+    "cuts": []
+  },
+  "147": {
+    "id": "ch13_0262",
+    "append_r": false,
+    "text": "Oui. Il suffit qu'il ne reste qu'une seule Satsuki. Si je vous efface au lieu de vous absorber, le résultat sera le même.",
+    "cuts": []
+  },
+  "150": {
+    "id": "ch13_0269",
+    "append_r": false,
+    "text": "\n(Sourire.)",
+    "cuts": []
+  },
+  "152": {
+    "id": "ch13_0271",
+    "append_r": false,
+    "text": "M-mais c'est complètement fou !! Pourquoi les dieux voient-ils toujours tout en noir ou blanc ?!",
+    "cuts": []
+  },
+  "163": {
+    "id": "ch13_0286",
+    "append_r": false,
+    "text": "Tiens... je suis vivante... ? Et puis... on dirait... que des voix m'appellent... ?",
+    "cuts": []
+  },
+  "165": {
+    "id": "ch13_0290",
+    "append_r": false,
+    "text": "Que faites-vous, Yumizuka ? Vous vous reposerez plus tard. Vous allez être en retard en cours.",
+    "cuts": []
+  },
+  "167": {
+    "id": "ch13_0296",
+    "append_r": true,
+    "text": "Pff. Tu fais honte aux buveurs de sang.",
+    "cuts": []
+  },
+  "170": {
+    "id": "ch13_0300",
+    "append_r": false,
+    "text": "Et ça prétend rivaliser avec {moi|votre diva} ?!",
+    "cuts": []
+  },
+  "173": {
+    "id": "ch13_0305",
+    "append_r": false,
+    "text": "H-hein ? Moi aussi ? Vous voulez que je dise un mot, entre buveuses de sang ? Euh... courage, Sacchin !",
+    "cuts": []
+  },
+  "176": {
+    "id": "ch13_0312",
+    "append_r": false,
+    "text": "Debout, vite ! Ce qui t'arrive à toi, Satsuki, je m'en fiche un peu, mais si Mlle Alice disparaît, on est dans de beaux draps !",
+    "cuts": []
+  },
+  "181": {
+    "id": "ch13_0321",
+    "append_r": false,
+    "text": "Hein ? Comment ça, tu perds ? Toute faiblarde que tu es, avec tes airs de petit chiot, pour moi, c'est la Sacchin de Melty Blood la plus forte !",
+    "cuts": []
+  },
+  "184": {
+    "id": "ch13_0328",
+    "append_r": false,
+    "text": "Debout, Satsuki ! Vous possédez une force qui n'appartient qu'à vous ! Où sont ces mains qui saisissent même les rêves inaccessibles ?!",
+    "cuts": []
+  },
+  "187": {
+    "id": "ch13_0335",
+    "append_r": false,
+    "text": "Hop ! Entrée fracassante du beau gosse à la tignasse d'algues !",
+    "cuts": [
+      [
+        189,
+        6
+      ]
+    ]
+  },
+  "190": {
+    "id": "ch13_0342",
+    "append_r": false,
+    "text": "Allez, fais quelque chose, Mlle quelconque ! S'il ne reste qu'une seule héroïne, comment je fais pour bâtir mon harem, moi ?!",
+    "cuts": []
+  },
+  "194": {
+    "id": "ch13_0350",
+    "append_r": false,
+    "text": "Oui. Je suis contente d'avoir vu cette jolie Satsuki, mais celle que je préfère, c'est la Satsuki qui s'accroche. Laisse-nous le soin de baisser les bras.",
+    "cuts": []
+  },
+  "196": {
+    "id": "ch13_0356",
+    "append_r": false,
+    "text": "Ries...",
+    "cuts": []
+  },
+  "198": {
+    "id": "ch13_0358",
+    "append_r": false,
+    "text": "Pourquoi te décourager ? On a toujours su qu'il n'y avait pas de salut pour nous, non ?",
+    "cuts": []
+  },
+  "200": {
+    "id": "ch13_0364",
+    "append_r": false,
+    "text": "Pourtant, même en le sachant, même en tremblant de peur, tu n'as jamais cessé de rêver. C'est parce que tu es ainsi, Satsuki, que tu nous as sauvées.",
+    "cuts": []
+  },
+  "202": {
+    "id": "ch13_0370",
+    "append_r": false,
+    "text": "Prends une grande inspiration. Donne-toi une tape sur les joues. C'est tout ce qu'il te faut pour te relever. Voilà ta véritable force.",
+    "cuts": []
+  },
+  "204": {
+    "id": "ch13_0376",
+    "append_r": false,
+    "text": "Sion... !",
+    "cuts": []
+  },
+  "207": {
+    "id": "ch13_0379",
+    "append_r": false,
+    "text": "C'est vrai... Oui, c'est ça ! Mon rôle, c'est d'être la fille qui n'a jamais de fin heureuse ? Si je trouve le bonheur, je ne vaux plus rien ?",
+    "cuts": []
+  },
+  "209": {
+    "id": "ch13_0385",
+    "append_r": false,
+    "text": "Et alors ?! Ça voudra dire que j'ai enfin eu droit à ma fin, pas vrai ?!",
+    "cuts": []
+  },
+  "211": {
+    "id": "ch13_0391",
+    "append_r": false,
+    "text": "Même si tout le monde m'oublie dès l'instant où je trouve le bonheur...",
+    "cuts": []
+  },
+  "213": {
+    "id": "ch13_0395",
+    "append_r": false,
+    "text": "Même si un jour, tant d'héroïnes ne sont plus que des souvenirs qui s'effacent...",
+    "cuts": []
+  },
+  "215": {
+    "id": "ch13_0399",
+    "append_r": false,
+    "text": "Je continuerai quand même à me battre de toutes mes forces pour mon bonheur ! C'est ça, une vraie héroïne !!",
+    "cuts": []
+  },
+  "219": {
+    "id": "ch13_0405",
+    "append_r": false,
+    "text": "... Tout était calculé. J'étais sûre que tu donnerais cette réponse, Satsuki.",
+    "cuts": []
+  },
+  "230": {
+    "id": "ch13_0418",
+    "append_r": false,
+    "text": "J-j'ai gagné... Youpi ! J'ai vraiment gagné !!",
+    "cuts": []
+  },
+  "232": {
+    "id": "ch13_0422",
+    "append_r": false,
+    "text": "Oui, vous avez gagné, Satsuki. Je vais disparaître sagement. Savoir entendre raison fait partie de mes qualités.",
+    "cuts": []
+  },
+  "234": {
+    "id": "ch13_0428",
+    "append_r": false,
+    "text": "Mais auparavant, je vais vous accorder votre dû. Comme je ne fais qu'une avec le Saint Graal, je peux exaucer un dernier vœu pour vous.",
+    "cuts": []
+  },
+  "236": {
+    "id": "ch13_0434",
+    "append_r": false,
+    "text": "Hein ?! A-attendez une seconde ! Comme ça, sans prévenir ? Je ne sais pas quoi dire, moi... !",
+    "cuts": []
+  },
+  "238": {
+    "id": "ch13_0438",
+    "append_r": false,
+    "text": "Non. Pas le temps. Il est presque minuit.",
+    "cuts": []
+  },
+  "240": {
+    "id": "ch13_0442",
+    "append_r": false,
+    "text": "Formulez votre vœu. Voulez-vous devenir une Héroïne d'or et détruire le système des héroïnes ?",
+    "cuts": []
+  },
+  "242": {
+    "id": "ch13_0448",
+    "append_r": false,
+    "text": "Ou bien utiliser le pouvoir du Saint Graal pour ressusciter vos amies mortes ? Choisissez ce qui vous plaît.",
+    "cuts": []
+  },
+  "244": {
+    "id": "ch13_0454",
+    "append_r": false,
+    "text": "Mes amies mortes... ? Vous pouvez vraiment ramener Sion à la vie ?!",
+    "cuts": []
+  },
+  "246": {
+    "id": "ch13_0458",
+    "append_r": false,
+    "text": "Je suis une déesse, après tout. (Sourire.)",
+    "cuts": []
+  },
+  "248": {
+    "id": "ch13_0460",
+    "append_r": false,
+    "text": "Moi... je veux...",
+    "cuts": []
+  },
+  "251": {
+    "id": "ch13_0463",
+    "append_r": false,
+    "text": "... Mais pourquoi j'hésite ? S'il vous plaît, ramenez Sion et les autres à la vie. À quoi bon devenir Héroïne d'or toute seule ?",
+    "cuts": []
+  },
+  "255": {
+    "id": "ch13_0471",
+    "append_r": false,
+    "text": "C'est la bonne réponse. (Sourire divin.) Qu'il en soit donc fait selon votre souhait.",
+    "cuts": []
+  },
+  "257": {
+    "id": "ch13_0475",
+    "append_r": false,
+    "text": "Rentrez dans votre ruelle. J'y ai déjà renvoyé vos amies.",
+    "cuts": []
+  },
+  "259": {
+    "id": "ch13_0479",
+    "append_r": false,
+    "text": "Quant au producteur Tohno, il sortait avec cinq filles à la fois. Pour le punir, je l'ai envoyé dans un camp de travail souterrain. On n'a jamais vu le mal triompher.",
+    "cuts": []
+  },
+  "263": {
+    "id": "ch13_0489",
+    "append_r": false,
+    "text": "Et souvenez-vous, Satsuki. Les rangs d'Or et d'Argent ne sont que des chiffres fixés par les médias.",
+    "cuts": []
+  },
+  "265": {
+    "id": "ch13_0495",
+    "append_r": false,
+    "text": "Les chiffres ne disent rien des sentiments. En choisissant Sion et les autres, vous êtes devenue par votre seul mérite une Héroïne d'or de nom comme de fait.",
+    "cuts": []
+  },
+  "267": {
+    "id": "ch13_0501",
+    "append_r": false,
+    "text": "Restez fidèle à vous-même. Enfin, entre nous, j'ai toujours préféré les œuvres confidentielles aux grands succès.",
+    "cuts": []
+  },
+  "269": {
+    "id": "ch13_0507",
+    "append_r": false,
+    "text": "E-elle a fini son grand discours en nous racontant ses goûts, l'autre moi ?!",
+    "cuts": []
+  },
+  "279": {
+    "id": "ch13_0519",
+    "append_r": false,
+    "text": "Elle a disparu... Mais c'est bien ainsi, non ?",
+    "cuts": []
+  },
+  "281": {
+    "id": "ch13_0523",
+    "append_r": false,
+    "text": "On n'a pas pu changer le système, mais on a un avenir... Un avenir tout ce qu'il y a de plus certain, le remake !",
+    "cuts": []
+  },
+  "283": {
+    "id": "ch13_0529",
+    "append_r": false,
+    "text": "Je vais continuer d'y croire. En attendant, poursuivons notre campagne sur le terrain !",
+    "cuts": []
+  },
+  "285": {
+    "id": "ch13_0533",
+    "append_r": false,
+    "text": "Oui, rentrons à la maison ! Là où Sion et les autres m'attendent !",
+    "cuts": []
+  },
+  "288": {
+    "id": "ch13_0538",
+    "append_r": false,
+    "text": "Adieu, 1er avril 2013. Merci à tous ceux qui m'ont encouragée ! Moi, Yumizuka Satsuki, je continuerai à me battre en tant qu'héroïne !",
+    "cuts": []
+  },
+  "297": {
+    "id": "ch13_0551",
+    "append_r": false,
+    "text": "Le sourire plein d'espoir, une jeune fille s'éloigna en courant. Ainsi s'acheva le combat de Yumizuka Satsuki.",
+    "cuts": []
+  },
+  "299": {
+    "id": "ch13_0555",
+    "append_r": false,
+    "text": "La déesse le lui avait promis. Yumizuka Satsuki n'aurait plus à jouer les seconds rôles. Elle était désormais une héroïne principale à part entière.",
+    "cuts": []
+  },
+  "301": {
+    "id": "ch13_0561",
+    "append_r": false,
+    "text": "Un avenir radieux attendait sans doute la nouvelle Héroïne d'or.",
+    "cuts": []
+  },
+  "303": {
+    "id": "ch13_0565",
+    "append_r": false,
+    "text": "... Mais nous ne devons jamais oublier...",
+    "cuts": []
+  },
+  "305": {
+    "id": "ch13_0567",
+    "append_r": false,
+    "text": "... les larmes de tant d'héroïnes sans nom, sacrifiées les unes après les autres sans même avoir pu prendre part au combat.",
+    "cuts": []
+  },
+  "307": {
+    "id": "ch13_0573",
+    "append_r": false,
+    "text": "Ni les héroïnes en titre qui ont vu leur cote dégringoler. Ni les créateurs qui se sont prêtés à cette folie.",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch13_0580",
+    "append_r": false,
+    "text": "Et par-dessus tout, n'oublions pas... que nous sommes le 1er avril !",
+    "cuts": []
+  },
+  "343": {
+    "id": "ch13_0613",
+    "append_r": false,
+    "text": "Satsuki : « O-ouah ! C'est quoi, cet écran incroyable ?!\nOn dirait un de ces RPG cultes\ndes débuts de la PlayStation ! »",
+    "cuts": []
+  },
+  "346": {
+    "id": "ch13_0620",
+    "append_r": false,
+    "text": "Satsuki : « M-mais je ne peux pas perdre ! Même face\nà mon double en 3D, je dois gagner... !\nEn avant, Poing météore de la Ruelle !! »",
+    "cuts": []
+  },
+  "350": {
+    "id": "ch13_0628",
+    "append_r": false,
+    "text": "Sacchin la déesse subit 0 dégât !",
+    "cuts": []
+  },
+  "353": {
+    "id": "ch13_0631",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Ah...\nQuelle héroïne pitoyable... »",
+    "cuts": []
+  },
+  "357": {
+    "id": "ch13_0637",
+    "append_r": false,
+    "text": "Les PM de Satsuki tombent à 1 !",
+    "cuts": []
+  },
+  "360": {
+    "id": "ch13_0640",
+    "append_r": false,
+    "text": "Satsuki : « Pas vrai... Ce n'étaient pas des dégâts... ?\nJe ne sais pas ce qu'elle me fait...\nmais je me sens... tellement... »",
+    "cuts": []
+  },
+  "363": {
+    "id": "ch13_0647",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Abandonnez. Vous faites erreur.\nIl ne vous est pas permis de me vaincre. »",
+    "cuts": []
+  },
+  "366": {
+    "id": "ch13_0654",
+    "append_r": false,
+    "text": "Satsuki : « Ghh... !\nAllez... hyaaaah ! »",
+    "cuts": []
+  },
+  "370": {
+    "id": "ch13_0660",
+    "append_r": false,
+    "text": "Sacchin la déesse subit 0 dégât !",
+    "cuts": []
+  },
+  "372": {
+    "id": "ch13_0662",
+    "append_r": false,
+    "text": "Kohaku disparaît entre les dimensions !",
+    "cuts": []
+  },
+  "375": {
+    "id": "ch13_0665",
+    "append_r": false,
+    "text": "Satsuki : « A-ah, Kohaku est passée\ndans une autre dimension... ! Ah, mais en fait,\nça lui arrive tout le temps. Pas de quoi s'affoler ! »",
+    "cuts": []
+  },
+  "378": {
+    "id": "ch13_0672",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Ah...\nQuel monde absolument sans valeur... »",
+    "cuts": []
+  },
+  "383": {
+    "id": "ch13_0679",
+    "append_r": false,
+    "text": "Les PV de Satsuki tombent à 1 !",
+    "cuts": []
+  },
+  "386": {
+    "id": "ch13_0682",
+    "append_r": false,
+    "text": "Satsuki : « E-encore... mon corps...\nÇa va mal... si ça continue, ça va mal finir... mais...\nmes mains et mes pieds sont... si froids... »",
+    "cuts": []
+  },
+  "389": {
+    "id": "ch13_0689",
+    "append_r": false,
+    "text": "Satsuki ne peut plus bouger !",
+    "cuts": []
+  },
+  "392": {
+    "id": "ch13_0692",
+    "append_r": false,
+    "text": "Sacchin la déesse : « ... C'est fini. Votre souhait\nde faire d'une héroïne secondaire l'héroïne principale\nétait une erreur depuis le début. »",
+    "cuts": []
+  },
+  "395": {
+    "id": "ch13_0699",
+    "append_r": false,
+    "text": "Satsuki : « C... C'est... faux...\nJe voulais juste qu'on soit toutes heureuses...\nqu'on soit toutes des héroïnes que quelqu'un aime... »",
+    "cuts": []
+  },
+  "398": {
+    "id": "ch13_0706",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Oui. Une héroïne est aimée.\nEn restant elle-même, elle répond à l'amour de ceux\nqui l'acceptent telle qu'elle est. »",
+    "cuts": []
+  },
+  "401": {
+    "id": "ch13_0713",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Vous êtes l'héroïne sans fin heureuse.\nC'est votre seule arme. Trouvez le bonheur,\net vous voilà réduite au rang de figurante. »",
+    "cuts": []
+  },
+  "404": {
+    "id": "ch13_0720",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Comment espérer une fin heureuse\nquand votre rôle consiste à en être privée ?\nVous n'auriez alors plus aucune valeur. »",
+    "cuts": []
+  },
+  "407": {
+    "id": "ch13_0727",
+    "append_r": false,
+    "text": "Satsuki : « Ah... Aaah, ah... »",
+    "cuts": []
+  },
+  "410": {
+    "id": "ch13_0730",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Oui. Vous comprenez enfin.\nPour qu'une héroïne reste heureuse à jamais,\ntoute autre héroïne de valeur doit disparaître. »",
+    "cuts": []
+  },
+  "413": {
+    "id": "ch13_0737",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Disparaissez ici et maintenant.\nToutes vos souffrances sont déjà terminées. »",
+    "cuts": []
+  },
+  "418": {
+    "id": "ch13_0744",
+    "append_r": false,
+    "text": "{Toute l'Amérique|La galaxie entière} a pleuré ! Les {trophées|étoiles} volent en éclats !",
+    "cuts": []
+  },
+  "420": {
+    "id": "ch13_0751",
+    "append_r": false,
+    "text": "Satsuki disparaît du monde !",
+    "cuts": []
+  },
+  "458": {
+    "id": "ch13_0789",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Ah... !\nImpossible... Cette aura... ! »",
+    "cuts": []
+  },
+  "461": {
+    "id": "ch13_0794",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Le domaine de la Vraie Magie... !\nLe septième sens réservé aux vraies héroïnes...\nSerait-ce le Sevens Feel... ?! »",
+    "cuts": []
+  },
+  "464": {
+    "id": "ch13_0801",
+    "append_r": false,
+    "text": "Satsuki : « Ouaaaaaah !!\nEnflamme-toi, ma puissance toute douce ! »",
+    "cuts": []
+  },
+  "486": {
+    "id": "ch13_0827",
+    "append_r": false,
+    "text": "Satsuki : « En garde, jolie Satsuki !\nVoilà la lumière des rêves et des espoirs\nde Yumizuka Satsuki et de l'Alliance de la Ruelle !! »",
+    "cuts": []
+  },
+  "489": {
+    "id": "ch13_0834",
+    "append_r": false,
+    "text": "Satsuki lance le Poing mété-or de la Ruelle !\nSa lumière triomphante dissipe le faux éclat !",
+    "cuts": [
+      [
+        492,
+        48
+      ]
+    ]
+  },
+  "494": {
+    "id": "ch13_0842",
+    "append_r": false,
+    "text": "Sacchin la déesse : « Impossible...\nCe n'est pas juste !\nAaaaah, kyaaaaaaaaaah !! »",
+    "cuts": []
+  },
+  "1166": {
+    "id": "ch13_1518",
+    "append_r": false,
+    "text": "Satsuki utilise Poing météore de la Ruelle !",
+    "cuts": []
+  },
+  "1243": {
+    "id": "ch13_1595",
+    "append_r": false,
+    "text": "Satsuki utilise Poing météore de la Ruelle !",
+    "cuts": []
+  },
+  "1327": {
+    "id": "ch13_1679",
+    "append_r": false,
+    "text": "Satsuki utilise Lancer de cadavre !",
+    "cuts": []
+  },
+  "1349": {
+    "id": "ch13_1701",
+    "append_r": false,
+    "text": "Satsuki utilise Lancer de cadavre !",
+    "cuts": []
+  },
+  "1380": {
+    "id": "ch13_1732",
+    "append_r": false,
+    "text": "Satsuki utilise Succion de sang !",
+    "cuts": []
+  },
+  "1439": {
+    "id": "ch13_1791",
+    "append_r": false,
+    "text": "Sion utilise Etherlite !",
+    "cuts": []
+  },
+  "1453": {
+    "id": "ch13_1805",
+    "append_r": false,
+    "text": "Sion utilise Frappe haute !",
+    "cuts": []
+  },
+  "1471": {
+    "id": "ch13_1823",
+    "append_r": false,
+    "text": "Sion utilise Sigma Riser !",
+    "cuts": []
+  },
+  "1492": {
+    "id": "ch13_1844",
+    "append_r": false,
+    "text": "Sion utilise Barrel Replica !",
+    "cuts": []
+  },
+  "1530": {
+    "id": "ch13_1882",
+    "append_r": false,
+    "text": "Hermès accumule de l'énergie.",
+    "cuts": []
+  },
+  "1554": {
+    "id": "ch13_1906",
+    "append_r": false,
+    "text": "Poussière d'Osiris utilise Tri-Hermès : Terre Noire !",
+    "cuts": []
+  },
+  "1655": {
+    "id": "ch13_2007",
+    "append_r": false,
+    "text": "Ries utilise Poing de fer !",
+    "cuts": []
+  },
+  "1673": {
+    "id": "ch13_2025",
+    "append_r": false,
+    "text": "Ries utilise Mélodie de soin !",
+    "cuts": []
+  },
+  "1687": {
+    "id": "ch13_2039",
+    "append_r": false,
+    "text": "Ries utilise Mélodie bouclier !",
+    "cuts": []
+  },
+  "1722": {
+    "id": "ch13_2074",
+    "append_r": false,
+    "text": "Ciel utilise Clé Noire !",
+    "cuts": []
+  },
+  "1737": {
+    "id": "ch13_2089",
+    "append_r": false,
+    "text": "Ciel utilise Rafale de Clés Noires !",
+    "cuts": []
+  },
+  "1771": {
+    "id": "ch13_2123",
+    "append_r": false,
+    "text": "Ciel utilise Septième Écriture !",
+    "cuts": []
+  },
+  "1817": {
+    "id": "ch13_2169",
+    "append_r": false,
+    "text": "Héroïne X utilise Coup plongeant !",
+    "cuts": []
+  },
+  "1831": {
+    "id": "ch13_2183",
+    "append_r": false,
+    "text": "Héroïne X utilise Excalibur !",
+    "cuts": []
+  },
+  "1864": {
+    "id": "ch13_2216",
+    "append_r": true,
+    "text": "Héroïne X utilise Excalibur !",
+    "cuts": [
+      [
+        1883,
+        31
+      ]
+    ]
+  },
+  "1885": {
+    "id": "ch13_2238",
+    "append_r": true,
+    "text": "Ayaka utilise Protocalibur !",
+    "cuts": [
+      [
+        1893,
+        28
+      ]
+    ]
+  },
+  "1940": {
+    "id": "ch13_2294",
+    "append_r": false,
+    "text": "Ayaka utilise Sorcellerie !",
+    "cuts": []
+  },
+  "1976": {
+    "id": "ch13_2330",
+    "append_r": false,
+    "text": "Ayaka utilise Protocalibur !",
+    "cuts": []
+  },
+  "2020": {
+    "id": "ch13_2374",
+    "append_r": false,
+    "text": "Saber rouge utilise « Écoutez mon chant ! »",
+    "cuts": []
+  },
+  "2042": {
+    "id": "ch13_2396",
+    "append_r": false,
+    "text": "Saber rouge utilise Résurrection !",
+    "cuts": []
+  },
+  "2073": {
+    "id": "ch13_2427",
+    "append_r": false,
+    "text": "Shiki utilise « Zéro temps, un temps » !",
+    "cuts": []
+  },
+  "2125": {
+    "id": "ch13_2479",
+    "append_r": false,
+    "text": "Aoko utilise Coup magique !",
+    "cuts": []
+  },
+  "2141": {
+    "id": "ch13_2495",
+    "append_r": false,
+    "text": "Aoko utilise Parade !",
+    "cuts": []
+  },
+  "2154": {
+    "id": "ch13_2508",
+    "append_r": false,
+    "text": "Aoko utilise Slider !",
+    "cuts": []
+  },
+  "2219": {
+    "id": "ch13_2573",
+    "append_r": false,
+    "text": "Aoko utilise Slider !",
+    "cuts": []
+  },
+  "2221": {
+    "id": "ch13_2575",
+    "append_r": false,
+    "text": "Ries déploie Gamaliel au maximum !",
+    "cuts": []
+  },
+  "2314": {
+    "id": "ch13_2668",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Méga-tape !",
+    "cuts": []
+  },
+  "2330": {
+    "id": "ch13_2684",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Méga-gifle !",
+    "cuts": []
+  },
+  "2346": {
+    "id": "ch13_2700",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Double méga-gifle !",
+    "cuts": []
+  },
+  "2371": {
+    "id": "ch13_2725",
+    "append_r": false,
+    "text": "Méga-Sakura utilise Méga-pince !",
+    "cuts": []
+  },
+  "2425": {
+    "id": "ch13_2779",
+    "append_r": false,
+    "text": "Sacchin la déesse utilise Déprime !",
+    "cuts": []
+  },
+  "2456": {
+    "id": "ch13_2810",
+    "append_r": false,
+    "text": "Sacchin la déesse utilise Clash !",
+    "cuts": []
+  },
+  "2487": {
+    "id": "ch13_2841",
+    "append_r": false,
+    "text": "Sacchin la déesse utilise Blocage !",
+    "cuts": []
+  }
+}

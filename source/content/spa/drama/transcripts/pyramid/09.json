@@ -1,0 +1,354 @@
+{
+  "id": "pyramid/09",
+  "locale": "spa",
+  "cues": [
+    {
+      "start_ms": 470,
+      "end_ms": 2165,
+      "speaker": "akiha",
+      "spa": "Bien, haremos lo siguiente."
+    },
+    {
+      "start_ms": 2245,
+      "end_ms": 4365,
+      "speaker": "akiha",
+      "spa": "Sion, ya que no puedes usar armas,"
+    },
+    {
+      "start_ms": 4445,
+      "end_ms": 6325,
+      "speaker": "akiha",
+      "spa": "ubica los cables y avísanos."
+    },
+    {
+      "start_ms": 6405,
+      "end_ms": 7265,
+      "speaker": "sion",
+      "spa": "Entendido."
+    },
+    {
+      "start_ms": 7345,
+      "end_ms": 10200,
+      "speaker": "akiha",
+      "spa": "Las señoritas Yumizuka y Ries los cortarán"
+    },
+    {
+      "start_ms": 10280,
+      "end_ms": 11870,
+      "speaker": "akiha",
+      "spa": "y yo quitaré la batería."
+    },
+    {
+      "start_ms": 11950,
+      "end_ms": 12710,
+      "speaker": "ries",
+      "spa": "Entendido."
+    },
+    {
+      "start_ms": 12790,
+      "end_ms": 13840,
+      "speaker": "satsuki",
+      "spa": "¡Ah, sí!"
+    },
+    {
+      "start_ms": 14065,
+      "end_ms": 15980,
+      "speaker": "akiha",
+      "spa": "¿Listas?"
+    },
+    {
+      "start_ms": 16355,
+      "end_ms": 17650,
+      "speaker": "akiha",
+      "spa": "¡Basta de desmanes!"
+    },
+    {
+      "start_ms": 17890,
+      "end_ms": 19420,
+      "speaker": "akiha",
+      "spa": "¡Osiris Mk. II!"
+    },
+    {
+      "start_ms": 19500,
+      "end_ms": 20400,
+      "speaker": "osiris",
+      "spa": "Oh."
+    },
+    {
+      "start_ms": 20480,
+      "end_ms": 22425,
+      "speaker": "akiha",
+      "spa": "Has sumido este mundo en el caos."
+    },
+    {
+      "start_ms": 22505,
+      "end_ms": 24580,
+      "speaker": "akiha",
+      "spa": "¡Restáuralo y lo dejaré pasar!"
+    },
+    {
+      "start_ms": 24660,
+      "end_ms": 25700,
+      "speaker": "akiha",
+      "spa": "De lo contrario,"
+    },
+    {
+      "start_ms": 25780,
+      "end_ms": 27380,
+      "speaker": "akiha",
+      "spa": "como legítima señora de la urbe"
+    },
+    {
+      "start_ms": 27675,
+      "end_ms": 28855,
+      "speaker": "akiha",
+      "spa": "y jefa de los Tohno,"
+    },
+    {
+      "start_ms": 28935,
+      "end_ms": 30810,
+      "speaker": "akiha",
+      "spa": "¡haré caer el mazo de la justicia!"
+    },
+    {
+      "start_ms": 30975,
+      "end_ms": 31990,
+      "speaker": "sion",
+      "spa": "¿Qué ocurre?"
+    },
+    {
+      "start_ms": 32070,
+      "end_ms": 32725,
+      "speaker": "sion",
+      "spa": "Akiha,"
+    },
+    {
+      "start_ms": 32805,
+      "end_ms": 33620,
+      "speaker": "sion",
+      "spa": "¿y eso...?"
+    },
+    {
+      "start_ms": 33700,
+      "end_ms": 35600,
+      "speaker": "akiha",
+      "spa": "Ejem, ejem..."
+    },
+    {
+      "start_ms": 36045,
+      "end_ms": 39930,
+      "speaker": "akiha",
+      "spa": "¿Y bien, Osiris Mk. II? ¿Tienes algo que decir en tu defensa?"
+    },
+    {
+      "start_ms": 40390,
+      "end_ms": 41335,
+      "speaker": "osiris",
+      "spa": "Eh..."
+    },
+    {
+      "start_ms": 41415,
+      "end_ms": 47245,
+      "speaker": "akiha",
+      "spa": "Mmm... Si insistes en resistirte, no me dejas elección. ¡Todas a sus puestos!"
+    },
+    {
+      "start_ms": 47325,
+      "end_ms": 53830,
+      "speaker": "ries",
+      "spa": "Satsuki, ¿qué le pasa a Akiha? Qué entusiasmo tan raro... Antes no tenía tantas ganas..."
+    },
+    {
+      "start_ms": 53915,
+      "end_ms": 57815,
+      "speaker": "satsuki",
+      "spa": "Mmm, ni idea. ¿Qué le habrá dado?"
+    },
+    {
+      "start_ms": 58000,
+      "end_ms": 63095,
+      "speaker": "kohaku",
+      "spa": "Mmm... Señorita Akiha, piedad... Mmh..."
+    },
+    {
+      "start_ms": 63860,
+      "end_ms": 65805,
+      "speaker": "akiha",
+      "spa": "Sion, ¿cómo va el escaneo?"
+    },
+    {
+      "start_ms": 65885,
+      "end_ms": 71350,
+      "speaker": "sion",
+      "spa": "Qué extraño. Un cable detrás y otro suspendido junto a su cabeza... ¿Solo dos?"
+    },
+    {
+      "start_ms": 71430,
+      "end_ms": 72290,
+      "speaker": "sion",
+      "spa": "Imposible..."
+    },
+    {
+      "start_ms": 72340,
+      "end_ms": 73460,
+      "speaker": "ries",
+      "spa": "¿Dónde, Sion?"
+    },
+    {
+      "start_ms": 73540,
+      "end_ms": 76045,
+      "speaker": "sion",
+      "spa": "Un momento, aún estoy escaneando..."
+    },
+    {
+      "start_ms": 76395,
+      "end_ms": 78245,
+      "speaker": "satsuki",
+      "spa": "Ah, Sion, ¿qué pasa?"
+    },
+    {
+      "start_ms": 78670,
+      "end_ms": 82620,
+      "speaker": "sion",
+      "spa": "¡Todo el suelo de esta sala es una plataforma de carga inalámbrica!"
+    },
+    {
+      "start_ms": 82700,
+      "end_ms": 87180,
+      "speaker": "ries",
+      "spa": "Ya veo. Entonces no pasa nada si destrozamos un poco el lugar."
+    },
+    {
+      "start_ms": 87260,
+      "end_ms": 89705,
+      "speaker": "satsuki",
+      "spa": "¡Ah! ¡Podemos darlo todo!"
+    },
+    {
+      "start_ms": 90010,
+      "end_ms": 91515,
+      "speaker": "osiris",
+      "spa": "¿Eh? ¿Qué?"
+    },
+    {
+      "start_ms": 91250,
+      "end_ms": 95590,
+      "speaker": "sion",
+      "spa": "¡U-uno en el suelo, a su espalda! ¡Otro sobre su sien izquierda!"
+    },
+    {
+      "start_ms": 95670,
+      "end_ms": 96905,
+      "speaker": "satsuki",
+      "spa": "¡Allá voy!"
+    },
+    {
+      "start_ms": 98740,
+      "end_ms": 100735,
+      "speaker": "ries",
+      "spa": "¡Ahí va!"
+    },
+    {
+      "start_ms": 100815,
+      "end_ms": 101865,
+      "speaker": "satsuki",
+      "spa": "¡Yaaah!"
+    },
+    {
+      "start_ms": 102545,
+      "end_ms": 104370,
+      "speaker": "satsuki",
+      "spa": "¡Uaaah! ¡Demasiado fuerte! ¡Ay!"
+    },
+    {
+      "start_ms": 103125,
+      "end_ms": 104460,
+      "speaker": "ries",
+      "spa": "¡Esto apenas empieza!"
+    },
+    {
+      "start_ms": 105195,
+      "end_ms": 108775,
+      "speaker": "osiris",
+      "spa": "Suministro directo cortado. Modo de ahorro activado."
+    },
+    {
+      "start_ms": 106105,
+      "end_ms": 109400,
+      "speaker": "satsuki",
+      "spa": "¡Con fuerza...! ¡Aaah!"
+    },
+    {
+      "start_ms": 109945,
+      "end_ms": 111630,
+      "speaker": "satsuki",
+      "spa": "¡Toma!"
+    },
+    {
+      "start_ms": 111710,
+      "end_ms": 114325,
+      "speaker": "ries",
+      "spa": "¡Esto sí que no lo tenías calculado!"
+    },
+    {
+      "start_ms": 114405,
+      "end_ms": 118870,
+      "speaker": "osiris",
+      "spa": "Si destruyen esta cámara funeraria, la pirámide caerá con ella."
+    },
+    {
+      "start_ms": 119420,
+      "end_ms": 121720,
+      "speaker": "osiris",
+      "spa": "La probabilidad de que lo hagan es..."
+    },
+    {
+      "start_ms": 121930,
+      "end_ms": 127070,
+      "speaker": "ries",
+      "spa": "¡Yo no me guío precisamente por la eficiencia!"
+    },
+    {
+      "start_ms": 127310,
+      "end_ms": 129580,
+      "speaker": "osiris",
+      "spa": "Sin zona de carga."
+    },
+    {
+      "start_ms": 129055,
+      "end_ms": 129815,
+      "speaker": "ries",
+      "spa": "¡Aún hay más!"
+    },
+    {
+      "start_ms": 129545,
+      "end_ms": 131880,
+      "speaker": "sion",
+      "spa": "¡Akiha, ahora!"
+    },
+    {
+      "start_ms": 132310,
+      "end_ms": 136845,
+      "speaker": "osiris",
+      "spa": "Velocidad de búsqueda de mi yo interior... multiplicada por... 300..."
+    },
+    {
+      "start_ms": 136875,
+      "end_ms": 138085,
+      "speaker": "akiha",
+      "spa": "¡Cállate!"
+    },
+    {
+      "start_ms": 138165,
+      "end_ms": 139970,
+      "speaker": "osiris",
+      "spa": "Uf..."
+    },
+    {
+      "start_ms": 143960,
+      "end_ms": 148000,
+      "speaker": "akiha",
+      "spa": "Bien... La vergüenza de la familia, a buen recaudo."
+    }
+  ]
+}

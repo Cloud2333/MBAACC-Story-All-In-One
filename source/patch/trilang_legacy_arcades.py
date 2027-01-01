@@ -7,10 +7,11 @@ No builder, stock archive or installed loose file is updated here.
 import argparse
 from collections import Counter
 from contextlib import redirect_stdout
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
+import struct
 import sys
 from tempfile import TemporaryDirectory
 
@@ -20,15 +21,19 @@ import legacy_stories as legacy
 import prepare_stage_titles
 import react_endings
 import story
-from asset_io import DATA, MOD, default_game_dir, read_json, require, sha256_bytes as digest, sha256_file
-from build_react_ending_subtitles import encoding_session, installed_encoding
+from asset_io import (
+    DATA, MOD, default_game_dir, read_json, relative_files, require, sha256_bytes as digest,
+    sha256_file,
+)
+from encoding_session import encoding_session, installed_encoding, session_packs
 from catalog import LOCALES
-from filepac import FilePac
 from font_cn import english_layout, index
 from latin_text import DialogueLatin
 from textures import CHINESE_FACE, opening
 
-sys.path.insert(0, str(MOD / "tools/builders"))
+_BUILDERS = str(MOD / "tools/builders")
+if _BUILDERS not in sys.path:
+    sys.path.insert(0, _BUILDERS)
 import build_eng_extra_art
 import build_jpn_extra_art
 import ex_cutscene_texture
@@ -38,8 +43,8 @@ OUTPUT = MOD / ".build/work/legacy_arcades_v2"
 PACK = MOD / "packs/8eed505cef594c3d1c01"
 EXTRA = MOD / "extra"
 LANGS = LOCALES
-SUFFIX = dict(jpn="jp", eng="en", zh="zh", kor="ko", rus="ru")
-NEW_LANGS = ("kor", "rus")
+SUFFIX = dict(jpn="jp", eng="en", zh="zh", kor="ko", rus="ru", fra="fr", spa="es")
+NEW_LANGS = ("kor", "rus", "fra", "spa")
 CONTENT = MOD / "source/content"
 ART = MOD / ".build/work/i18n_5lang_art"
 FONTS = ("font.fnt", "fontl.fnt", "fonts.fnt")
@@ -56,6 +61,24 @@ BREAK = "■".encode("cp932")
 SILENT = {"silent.adx", "dammy.adx", "null.adx"}
 ALIASES = {3: 29, 6: 35, 20: 34}
 WIN_ALIASES = {("mbac", "nechaosex"): "xnechaos", ("react", "f_ciel"): "p_ciel"}
+
+_ST_FACE_RE = re.compile(r"story/st_face/st_face(\d+)_(\d+)\.dds$")
+_MBAC_NUM_RE = re.compile(r"(\d\d)\.txt$")
+_REACT_SRC_RE = re.compile(r"([A-Z_&]+?)(\d\d|_START|_TABLE)\.EX3")
+_FULLWIDTH_QUOTE_RE = re.compile("＂")
+_FORBIDDEN_PAGE_RE = re.compile(r"[\\<>\0■\r\t]")
+_SPEAKER_FIND_RE = re.compile(r"[①-⑤]")
+_REACT_RUBY_RE = re.compile(r"<([^,<>]+),([^<>]+)>")
+_JP_CELL_RE = re.compile(r"[^<>](?:<[^<>]+>)?")
+_ED_STAFF_RE = re.compile(r"ed_staff\d+.png")
+_ASCII_PRINTABLE = frozenset(map(chr, range(32, 126)))
+_ASCII_MASK_TABLE = bytes(range(128)) + b"?" * 128
+_MD_HANGING_PUNCT = frozenset(("...", "--", "!", "?"))
+_MD_ARTICLES = frozenset(("a", "an", "the", "my", "your", "our", "their", "to", "in", "of", "for", "with", "at"))
+_MD_KEEP_PAIRS = frozenset((("playing", "human"), ("qualifying", "round")))
+
+
+# --- Translation Loading & Script Graph Adaptation ---
 
 
 def read_hashed_json(path, inputs):
@@ -123,7 +146,7 @@ def adapt(stock, templates, sources=None):
     sources = sources or {}
     faces = {tuple(map(int, m.groups())) for name in
              [*stock.entries, *(p.as_posix() for p in (EXTRA / "story/st_face").glob("*.dds"))]
-             if (m := re.search(r"story/st_face/st_face(\d+)_(\d+)\.dds$", name))}
+             if (m := _ST_FACE_RE.search(name))}
     require(faces, "stock portraits")
     routes, scripts = {}, {}
     for mode, templates_in_mode in templates.items():
@@ -131,9 +154,9 @@ def adapt(stock, templates, sources=None):
         for src, raw in sorted(templates_in_mode.items()):
             slots = Slots()
             if mbac:
-                name = re.sub(r"(\d\d)\.txt$", lambda m: f"{int(m[1])+1:02}.txt", src.lower())
+                name = _MBAC_NUM_RE.sub(lambda m: f"{int(m[1])+1:02}.txt", src.lower())
             else:
-                actor, suffix = re.fullmatch(r"([A-Z_&]+?)(\d\d|_START|_TABLE)\.EX3", src).groups()
+                actor, suffix = _REACT_SRC_RE.fullmatch(src).groups()
                 stem = legacy.REACT_CHARS[actor][0]
                 name = stem + (f"{int(suffix)+1:02}" if suffix.isdigit() else suffix.lower()) + ".txt"
             if name.endswith("_table.txt"):
@@ -177,10 +200,13 @@ def adapt(stock, templates, sources=None):
     return routes, scripts
 
 
+# --- Stock English / CP932 Metrics & WinFont Verification ---
+
+
 def english(text):
     # CP932 EEFB/EEFC (stock straight quotes) have no fontl_eng glyph.
     text = story.to_fullwidth_dialogue(text).replace("＇", "’")
-    return re.sub("＂", lambda m: "“" if not m.start() or text[m.start()-1] in "　（■\n①②③④⑤" else "”", text)
+    return _FULLWIDTH_QUOTE_RE.sub(lambda m: "“" if not m.start() or text[m.start()-1] in "　（■\n①②③④⑤" else "”", text)
 
 
 # MBAA.exe 514098..5140F2 sets x=64 for all five windows. English
@@ -209,6 +235,7 @@ def md_advances(font, *, win=False):
 WIN_WIDTH = 640 - 2 * 60 - 4
 SPEAKERS = "①②③④⑤"
 SPEAKER_BYTES = {c.encode("cp932") for c in SPEAKERS}
+_SPEAKER_SPLIT_RE = re.compile(f"(?=[{SPEAKERS}])")
 # MBAA.exe 0x572EA0 (97 words -> 0xF040..0xF0A0), used by 0x50D520 for stock EN WIN/MD.
 STOCK_ENG_REMAP = {
     word: 0xF040 + i for i, word in enumerate((
@@ -253,10 +280,14 @@ def strip_raw_win_tail(raw: bytes) -> bytes:
     return b"".join(tokens)
 
 
+def _word_index(word: int) -> int:
+    return (word + 0x7F00) & 0xFFFF
+
+
 class WinFont:
     def __init__(self, game, font=None):
         if font is None:
-            font = FilePac(game / "0004.p").read("fontl_eng.fnt")
+            font = session_packs().open(game / "0004.p").read("fontl_eng.fnt")
         self.count, self.table, self.advance = english_layout(font)
 
     def width(self, line):
@@ -265,7 +296,7 @@ class WinFont:
             raw = c.encode("cp932")
             require(len(raw) == 2, (line, c))
             word = int.from_bytes(raw, "big")
-            slot = index(STOCK_ENG_REMAP.get(word, word).to_bytes(2, "big"))
+            slot = _word_index(STOCK_ENG_REMAP.get(word, word))
             require(self.table[slot] < self.count and self.advance[slot], (line, raw.hex()))
             total += self.advance[slot]
         return total
@@ -298,7 +329,7 @@ class WinFont:
                     # Stock straight double quote: 0x50D560 returns cleanly as a 0px no-op.
                     continue
                 mapped = STOCK_ENG_REMAP.get(word, word)
-                slot = index(mapped.to_bytes(2, "big"))
+                slot = _word_index(mapped)
                 require(self.table[slot] < self.count and self.advance[slot],
                         (key, tok.hex(), hex(mapped)))
                 tex_px += self.advance[slot]
@@ -308,19 +339,23 @@ class WinFont:
         return max_draw
 
 
+# --- Localized Art & BitmapText Codec ---
+
+
 def localized_art(inputs, groups):
     """Read only verified, fully localized rows of the shared art inventory."""
     root = ART / "apm_vs_eboss_legacy"
     manifest = read_hashed_json(root / "manifest.json", inputs)
     require(manifest["schema"] == 2 and not manifest["samples"] and
-            manifest["asset_count"] == len(manifest["files"]) == 726, "incomplete APM art")
+            manifest["asset_count"] == len(manifest["files"]) == 363 * len(NEW_LANGS), "incomplete APM art")
     for lang in NEW_LANGS:
         checked = manifest["verification"][lang]
         require(checked["command_status"] == "complete" and not checked["missing_moves"], lang)
         for rel, source in (("mbac/art_names.json", "mbac/art_names.json"), ("eboss.json", "base/eboss.json")):
             path = CONTENT / lang / source
-            inputs[path.relative_to(MOD).as_posix()] = sha256_file(path)
-            require(checked["inputs"][rel] == sha256_file(path), f"stale art for {lang}/{source}")
+            file_sha = sha256_file(path)
+            inputs[path.relative_to(MOD).as_posix()] = file_sha
+            require(checked["inputs"][rel] == file_sha, f"stale art for {lang}/{source}")
     counts = Counter()
     for row in manifest["files"]:
         if row["group"] not in groups:
@@ -335,6 +370,28 @@ def localized_art(inputs, groups):
         yield row, data
     require(counts == {(lang, group): count for lang in NEW_LANGS for group, count in groups.items()},
             ("art inventory", counts))
+
+
+# Honorifics/ordinals and 2-word Japanese character names should stay unbroken in FR/ES.
+_WRAP_HONORIFICS = frozenset({
+    "m.", "mme", "mlle", "dr", "dra.", "sr.", "sra.", "srta.",
+    "n°", "n.°", "st", "ste",
+})
+_WRAP_NAME_PAIRS = frozenset({
+    ("tohno", "shiki"), ("tohno", "akiha"), ("tohno", "makihisa"),
+    ("arima", "miyako"), ("nanaya", "shiki"), ("nanaya", "kiri"),
+    ("yumizuka", "satsuki"), ("aozaki", "aoko"), ("aozaki", "touko"),
+    ("kishima", "kouma"), ("ryougi", "shiki"), ("sajyou", "ayaka"),
+    ("hinooka", "homura"), ("ishizue", "kanata"), ("megabayashi", "sakurako"),
+    ("dr", "ambre"), ("dra.", "ámbar"),
+})
+_WRAP_SHORT_FN = frozenset({
+    "le", "la", "les", "un", "une", "des", "du", "de", "au", "aux",
+    "à", "en", "et", "ou", "ce", "sa", "ma", "ta", "se", "ne", "je",
+    "tu", "il", "on", "el", "los", "las", "una", "del", "al", "a",
+    "y", "o", "e", "u", "con", "sin", "por", "mi", "su", "no", "me",
+    "te", "lo",
+})
 
 
 class BitmapText:
@@ -365,17 +422,26 @@ class BitmapText:
                 require(all(f.table[index(code)] < f.count for code in self.codes.values()), name)
             self.advances = {c: 24 for c in self.codes}
         else:
-            raw = load("rus/base/fontl_eng.fnt")
+            raw = load(f"{lang}/base/fontl_eng.fnt")
             fonts.check_font(raw, 24, True)
             self.font = WinFont(None, raw)
-            require(len(self.font.advance) == 32511 and self.codes["Ы"] == b"\x84\x92", "Russian font")
-            self.normalize = lambda text: text.replace("　", " ").replace("\xa0", " ")
+            require(len(self.font.advance) == 32511, f"{lang} extended font")
+            if lang == "rus":
+                encoder = fonts.encode_rus_bitmap
+                private_codes = fonts.RUS_CODES
+                self.normalize = lambda text: text.replace("　", " ").replace("\xa0", " ")
+            else:
+                encoder = fonts.encode_latin_bitmap
+                private_codes = fonts.LATIN_CODES
+                self.normalize = str
+            require(self.codes.keys() == private_codes.keys() | _ASCII_PRINTABLE,
+                    f"{lang} incomplete bitmap alphabet")
             self.advances = {}
             for c, code in self.codes.items():
                 word = int.from_bytes(code, "big")
-                slot = index(STOCK_ENG_REMAP.get(word, word).to_bytes(2, "big"))
-                require(code == fonts.encode_rus_bitmap(c) and code not in (b"\xee\xfb", b"\xee\xfc")
-                        and (c not in fonts.RUS_CODES or slot == index(code))
+                slot = _word_index(STOCK_ENG_REMAP.get(word, word))
+                require(code == encoder(c) and code not in (b"\xee\xfb", b"\xee\xfc")
+                        and (c not in private_codes or slot == index(code))
                         and slot == fonts.rus_slot(code) and self.font.table[slot] < self.font.count
                         and self.font.advance[slot] == spec["advances"][c] > 0, (lang, c, code.hex()))
                 self.advances[c] = self.font.advance[slot]
@@ -383,27 +449,32 @@ class BitmapText:
             require(self.codes.setdefault(c, c.encode("cp932")) == c.encode("cp932"), (lang, c))
         self.reverse = {v: c for c, v in self.codes.items()}
         require(len(self.reverse) == len(self.codes), lang + " control collision")
+        self._reverse_words = {int.from_bytes(v, "big"): c for c, v in self.codes.items()}
+        self._win_advances = {c: adv * 4 // 5 for c, adv in self.advances.items()}
         self.max_width = Counter()
         self.rows = Counter()
 
     def encode(self, text):
-        return b"".join(self.codes[c] for c in self.normalize(text))
+        return b"".join(map(self.codes.__getitem__, self.normalize(text)))
 
     def decode(self, raw):
         require(len(raw) % 2 == 0, "unaligned script text")
-        return "".join(self.reverse[raw[i:i+2]] for i in range(0, len(raw), 2))
+        if not raw:
+            return ""
+        return "".join(map(self._reverse_words.__getitem__, struct.unpack(f">{len(raw) >> 1}H", raw)))
 
     def width(self, text, kind):
         visible = text[1:] if text and text[0] in SPEAKERS else text
         if self.lang == "kor":
             return 24 * len(visible)
         if kind == "WIN":
-            return sum(self.advances[c] * 4 // 5 for c in visible)
+            return sum(map(self._win_advances.__getitem__, visible))
         if not visible:
             return 0
         # rus_steps rounds the last quad's origin and its own width separately.
-        prefix = sum(self.advances[c] for c in visible[:-1])
-        last = self.advances[visible[-1]]
+        advances = self.advances
+        last = advances[visible[-1]]
+        prefix = sum(map(advances.__getitem__, visible)) - last
         return (prefix * 85 + 99) // 100 + (last * 85 + 99) // 100
 
     def limit(self, kind, last):
@@ -415,40 +486,73 @@ class BitmapText:
 
     def _wrap(self, text, kind, max_rows):
         """Prefer whole words. Allow Korean syllable breaks only if needed to fit the page."""
-        cuts = {0, len(text)}
-        for i, ch in enumerate(text[1:], 1):
-            if ch != " " and (text[i-1] == " " or self.lang == "kor" or text[i-1] == "—"):
-                cuts.add(i)
-        cuts = sorted(cuts)
-        best = {len(text): {0: (0, [])}}
-        for start in reversed(cuts[:-1]):
-            for end in cuts:
-                if end <= start:
-                    continue
+        n = len(text)
+        if not n:
+            return []
+        is_kor = self.lang == "kor"
+        cuts = [0]
+        for i in range(1, n):
+            if text[i] != " " and (text[i - 1] == " " or is_kor or text[i - 1] == "—"):
+                cuts.append(i)
+        cuts.append(n)
+        latin_polish = self.lang in ("fra", "spa")
+        limit_mid = self.limit(kind, False)
+        limit_last = self.limit(kind, True)
+        best = {n: {0: (0, [])}}
+        for start_idx in range(len(cuts) - 2, -1, -1):
+            start = cuts[start_idx]
+            for end in cuts[start_idx + 1:]:
                 line = text[start:end].rstrip()
                 width = self.width(line, kind)
-                limit = self.limit(kind, end == len(text))
+                limit = limit_last if end == n else limit_mid
                 if width > limit:
                     break
-                penalty = 100 + ((limit-width) / limit) ** 2
-                if end < len(text) and text[end-1] != " ":
+                # A spaced punctuation mark must stay with its word, even next to a dash.
+                if end < n and latin_polish and (
+                        text[end] in "!?:;»" or line[-1] in "«¡¿"):
+                    continue
+                penalty = 100 + ((limit - width) / limit) ** 2
+                if end < n and text[end - 1] != " ":
                     # Preserve punctuation pairs and avoid mid-word Latin breaks.
                     penalty += 1000
-                    if text[end] in ".,!?…:;)]»”’、。" or line[-1] in "([«“‘":
+                    if text[end] in ".,!?…:;)]»”’、。" or line[-1] in "([«“‘¡¿":
                         penalty += 10000
                     if line[-1].isascii() and line[-1].isalnum() and text[end].isascii() and text[end].isalnum():
                         penalty += 10000
+                elif end < n and (text[end] in "!?:;»" or line[-1] == "«"):
+                    penalty += 10000
+                elif latin_polish:
+                    if end < n:
+                        last_low = line.rsplit(" ", 1)[-1].lstrip("«¡¿(\"'").lower()
+                        next_low = text[end:].split(" ", 1)[0].rstrip(".,!?:;»\"')…").lower()
+                        if last_low in _WRAP_HONORIFICS:
+                            penalty += 40.0
+                        if (last_low, next_low) in _WRAP_NAME_PAIRS:
+                            penalty += 25.0
+                        if last_low in _WRAP_SHORT_FN:
+                            penalty += 0.25
+                        if line[-1] in ".!?,;:»":
+                            penalty -= 0.12
+                    elif start > 0:
+                        # Avoid stranding a tiny single-word stub on the final line
+                        # without ever adding an extra line (row cost = 100).
+                        if " " not in line and width < limit * 0.20:
+                            penalty += 12.0
+                        elif width < limit * 0.15:
+                            penalty += 4.0
                 for rows, (cost, rest) in best.get(end, {}).items():
                     if rows < max_rows:
                         candidates = best.setdefault(start, {})
-                        if rows+1 not in candidates or cost + penalty < candidates[rows+1][0]:
-                            candidates[rows+1] = cost + penalty, [line, *rest]
+                        if rows + 1 not in candidates or cost + penalty < candidates[rows + 1][0]:
+                            candidates[rows + 1] = cost + penalty, [line, *rest]
         return min(best.get(0, {}).values(), default=(0, []))[1]
 
     def page(self, key, text, kind, *, max_rows=None):
         text = self.normalize(text)
         require(kind in ("WIN", "XM", "MD") and text.strip() and
-                not re.search(r"[\\<>\0■\r\t]", text), (key, text))
+                not _FORBIDDEN_PAGE_RE.search(text), (key, text))
+        if self.lang in ("fra", "spa"):
+            require(text.replace("\n", "").isprintable(), (key, "non-printing character"))
         win = kind == "WIN"
         count = max_rows or (3 if kind == "XM" else 4)
         if self.lang == "kor":
@@ -456,7 +560,7 @@ class BitmapText:
             count = min(count, 4 if win or test_page else 3)
         require(win or not any(c in SPEAKERS for c in text), key)
         lines = []
-        for turn in re.split(f"(?=[{SPEAKERS}])", text):
+        for turn in _SPEAKER_SPLIT_RE.split(text):
             if not turn.strip():
                 continue
             turn = turn.strip()
@@ -477,7 +581,7 @@ class BitmapText:
         require(0 < len(payload) < 512 and all(self.decode(b) == s for b, s in
                 zip(payload.split(sep), lines, strict=True)), (key, "bitmap roundtrip"))
         require("".join("".join(lines).split()) == "".join(text.split()), (key, "text drift"))
-        if win and self.lang == "rus":
+        if win and self.lang != "kor":
             self.font.check_stock_bytes(key, payload, allow_trailing_space=False)
         self.rows[kind] += 1
         return payload
@@ -485,17 +589,19 @@ class BitmapText:
     def scan(self, name, raw):
         # Some custom words (including 8492) cannot be decoded by CP932. Mask
         # high bytes in-place for the stock parser, then read the untouched spans.
-        masked = raw.translate(bytes(range(128)) + b"?" * 128)
+        masked = raw.translate(_ASCII_MASK_TABLE)
+        decode = self.decode
+        Text = story.Text
         for p in story.scan(name, masked):
             sep = BREAK if p.kind == "WIN" else b"\r\n"
-            text = "\n".join(self.decode(line) for line in raw[p.begin:p.end].split(sep))
-            yield replace(p, source=text)
+            text = "\n".join(map(decode, raw[p.begin:p.end].split(sep)))
+            yield Text(p.entry, p.kind, p.ordinal, p.begin, p.end, text, p.line_limit, p.voice)
 
     def script(self, name, source, translations, *, max_rows=None):
         spans = []
         for p in story.scan(name, source):
             value = translations[p.key]
-            require(re.findall("[①-⑤]", value) == re.findall("[①-⑤]", p.source), (p.key, "speaker drift"))
+            require(_SPEAKER_FIND_RE.findall(value) == _SPEAKER_FIND_RE.findall(p.source), (p.key, "speaker drift"))
             rows = max_rows
             if self.lang == "kor" and rows is None and p.kind == "MD" and p.line_limit == 4:
                 # Only the four-line scrtest99 donor pages may exceed the normal MD grid.
@@ -512,22 +618,27 @@ def localized_aacc(stock, codec, inputs):
     lang = codec.lang
     values = read_hashed_json(CONTENT / lang / "base" / f"story_{SUFFIX[lang]}.json", inputs)
     seen, files = set(), {}
-    for key, jp in story.read_scripts(stock).items():
-        name = key.rsplit("/", 1)[-1]
-        pages = list(story.scan(name, jp))
-        if not pages:
-            continue
-        # JP owns WIN controls, including the malformed Steam EN f_ciel prefix.
-        # Non-WIN Russian scenes keep the native English script instructions.
-        source = jp
-        if lang == "rus" and not name.endswith("_win.txt"):
-            source = stock.read("story/battle/eng/" + name)
-            require([(p.key, p.voice) for p in story.scan(name, source)] ==
-                    [(p.key, p.voice) for p in pages], name)
-        files[name] = codec.script(name, source, values)
-        seen.update(p.key for p in pages)
+    scripts = story.read_scripts(stock)
+    with stock.batch_reader() as get:
+        for key, jp in scripts.items():
+            name = key.rsplit("/", 1)[-1]
+            pages = list(story.scan(name, jp))
+            if not pages:
+                continue
+            # JP owns WIN controls, including the malformed Steam EN f_ciel prefix.
+            # Non-WIN extended-bitmap scenes keep the native English script instructions.
+            source = jp
+            if lang in ("rus", "fra", "spa") and not name.endswith("_win.txt"):
+                source = get("story/battle/eng/" + name)
+                require([(p.key, p.voice) for p in story.scan(name, source)] ==
+                        [(p.key, p.voice) for p in pages], name)
+            files[name] = codec.script(name, source, values)
+            seen.update(p.key for p in pages)
     require(len(files) == 224 and len(seen) == 3095 and seen == values.keys(), lang + " AACC coverage")
     return files
+
+
+# --- Language-Specific Line Wrapping ---
 
 
 def _chosen_lines(words, best, separator):
@@ -540,13 +651,15 @@ def _chosen_lines(words, best, separator):
 
 def wrap_md(text, advances, limit=MD_WIDTH, *, max_rows=3, last=MD_LAST):
     words = text.replace("\n", " ").split(" ")
+    lower_words = [w.lower() for w in words]
     widths = [sum(advances[c] for c in word) for word in words]
+    space_w = advances[" "]
     # Minimize line count first, then protect phrases and avoid isolated words.
     best = {len(words): (0, 0, None)}
     for i in reversed(range(len(words))):
         width = 0
         for j in range(i, len(words)):
-            width += widths[j] + (advances[" "] if j > i else 0)
+            width += widths[j] + (space_w if j > i else 0)
             if width > limit + 1e-6:
                 break
             rows, cost, _ = best[j + 1]
@@ -556,15 +669,13 @@ def wrap_md(text, advances, limit=MD_WIDTH, *, max_rows=3, last=MD_LAST):
             cost += (limit - width) ** 2
             if tail and words[j].endswith((".", "?", "!", ",")):
                 cost -= 6400
-            if tail and words[j+1] in {"...", "--", "!", "?"}:
+            if tail and words[j + 1] in _MD_HANGING_PUNCT:
                 cost += 100000
             if i and j == i:
                 cost += 1_000_000
-            if tail and words[j].lower() in {
-                    "a", "an", "the", "my", "your", "our", "their", "to", "in", "of", "for", "with", "at"}:
+            if tail and lower_words[j] in _MD_ARTICLES:
                 cost += 30000
-            if tail and (words[j].lower(), words[j+1].lower().rstrip(".?!,")) in {
-                    ("playing", "human"), ("qualifying", "round")}:
+            if tail and (lower_words[j], lower_words[j + 1].rstrip(".?!,")) in _MD_KEEP_PAIRS:
                 cost += 500_000
             if not tail and i and width < 125:
                 cost += (125 - width) ** 2 * 2
@@ -579,7 +690,7 @@ def wrap_md(text, advances, limit=MD_WIDTH, *, max_rows=3, last=MD_LAST):
 def wrap_win(text, advances):
     # A speaker change is a hard boundary. Continuations do not repeat
     # the marker, which would change the native portrait control stream.
-    groups = re.split(f"(?=[{SPEAKERS}])", text.replace("■", "\n"))
+    groups = _SPEAKER_SPLIT_RE.split(text.replace("■", "\n"))
     lines = []
     for group in groups:
         if not group.strip():
@@ -594,16 +705,19 @@ def wrap_win(text, advances):
 
 def japanese(text, win, ending):
     # Re-ACT's <base,reading> becomes the AACC postfix ruby syntax.
-    text = re.sub(r"<([^,<>]+),([^<>]+)>", r"\1<\2>", text)
+    text = _REACT_RUBY_RE.sub(r"\1<\2>", text)
     lines = [s for s in text.replace("■", "\n").splitlines() if s.strip()]
     limit = 25 if win else 23
     # Native MD accepts four lines. Preserve the donor's indentation and
     # authored breaks there. XM captions have a three-line window.
     if len(lines) > (3 if ending else 4) or any(len(story.RUBY.sub("", s)) > limit for s in lines):
-        cells = re.findall(r"[^<>](?:<[^<>]+>)?", "".join(lines))
+        cells = _JP_CELL_RE.findall("".join(lines))
         require("".join(cells) == "".join(lines), text)
         lines = ["".join(line) for line in story.wrap_glyphs(cells, limit, lambda _: 1)]
     return lines
+
+
+# --- Script Compiler, Stock Repairs & Win Banks ---
 
 
 class Renderer:
@@ -713,6 +827,17 @@ def repair(jp, en, rules):
         require(b"\xee\xfb" not in en[name] and b"\xee\xfc" not in en[name], name)
 
 
+def win_bank(pack, prefix, overrides=None):
+    """Read WIN scripts in archive order. Localized entries never read the donor twice."""
+    overrides = {} if overrides is None else overrides
+    with pack.batch_reader() as get:
+        return {
+            name[len(prefix):]: overrides[name] if name in overrides else get(name)
+            for name in pack.entries
+            if name.startswith(prefix) and name.endswith("_win.txt")
+        }
+
+
 def aacc(stock, inputs, game=GAME, font=None, rules=None, *, localized=None):
     from base_zh_updates import build_zh_story_overrides
     for name in ("story_corrections.json", "story_lore_review.json"):
@@ -724,11 +849,9 @@ def aacc(stock, inputs, game=GAME, font=None, rules=None, *, localized=None):
             compiled = localized[lang] if localized is not None else localized_aacc(stock, BitmapText(lang, inputs), inputs)
             banks[lang] = {name: compiled.get(name, raw) for name, raw in banks["jpn"].items()}
             continue
-        source = FilePac(PACK / "0007.p") if lang == "zh" else stock
+        source = session_packs().open(PACK / "0007.p") if lang == "zh" else stock
         prefix = "story/battle/" + ("eng" if lang == "eng" else "jpn") + "/"
-        banks[lang] = {n[len(prefix):]: zh_overrides[n] if lang == "zh" and n in zh_overrides else source.read(n)
-                       for n in source.entries
-                       if n.startswith(prefix) and n.endswith("_win.txt")}
+        banks[lang] = win_bank(source, prefix, zh_overrides if lang == "zh" else None)
         for name, raw in banks[lang].items():
             inputs[f"{lang}/0007.p/{prefix}{name}"] = digest(raw)
     require(len(banks["jpn"]) == 38 and all(b.keys() == banks["jpn"].keys() for b in banks.values()),
@@ -767,6 +890,9 @@ def aacc(stock, inputs, game=GAME, font=None, rules=None, *, localized=None):
                 wins[actor].append((*control, text))
         require(sum(map(len, wins.values())) == 864, lang)
     return result
+
+
+# --- Versus Roster Builder ---
 
 
 @dataclass(frozen=True)
@@ -819,23 +945,27 @@ def build_vs(banks, files):
                 for mode, bank in banks.items()}
 
     jp = controls("jpn")
-    require(all(controls(lang) == jp for lang in LANGS), "unaligned source win rows")
+    require(all(controls(lang) == jp for lang in LANGS if lang != "jpn"), "unaligned source win rows")
     tables, dropped = roster(jp)
     for actor, events in tables.items():
+        prefixes = [f"{e.opponent:3} {e.condition:2} {e.flag:2}\t{e.cue} ".encode("ascii") for e in events]
+        expected_controls = [(e.opponent, e.condition, e.flag, e.cue.encode("ascii")) for e in events]
         for lang in LANGS:
-            lines = []
-            for e in events:
-                text = banks[e.source][lang][e.actor][e.ordinal - 1][4]
-                prefix = f"{e.opponent:3} {e.condition:2} {e.flag:2}\t{e.cue} ".encode("ascii")
-                lines.append(prefix + text)
-            files[f"{lang}/vs/{actor}_win.txt"] = b"\r\n".join([*lines, b"END", b""])
-            parsed = legacy._parse_win_entries(files[f"{lang}/vs/{actor}_win.txt"])
-            require([r[:4] for r in parsed] == [(e.opponent, e.condition, e.flag, e.cue.encode("ascii"))
-                    for e in events], (actor, lang, "VS control mismatch"))
+            lines = [
+                prefix + banks[e.source][lang][e.actor][e.ordinal - 1][4]
+                for e, prefix in zip(events, prefixes)
+            ]
+            content = b"\r\n".join([*lines, b"END", b""])
+            files[f"{lang}/vs/{actor}_win.txt"] = content
+            parsed = legacy._parse_win_entries(content)
+            require([r[:4] for r in parsed] == expected_controls, (actor, lang, "VS control mismatch"))
     old = PACK / "loose/story/battle/vs"
     previous = {k: len(legacy._parse_win_entries((old / (k + "_win.txt")).read_bytes())) for k in tables}
     return {"previous_zh_rows": previous, "tables": {k: [vars(e) for e in v] for k, v in tables.items()},
             "trimmed_generic": dropped, "rows": sum(map(len, tables.values()))}
+
+
+# --- Extra Art, G-Chaos PAT & Stage Titles ---
 
 
 def extra_art(files, game, output, inputs):
@@ -858,13 +988,13 @@ def extra_art(files, game, output, inputs):
                                          ("eng", build_eng_extra_art, labels)):
             script = Path(builder.__file__).resolve()
             source = script.relative_to(MOD).as_posix()
-            inputs[source] = digest(script.read_bytes())
+            inputs[source] = sha256_file(script)
             with redirect_stdout(sys.stderr):
-                builder.build(game, root)
+                builder.build(game, root, packs=session_packs())
             review = f"review_{lang}_extra_art.png"
             files[review] = (root / review).read_bytes()
             folder = root / lang / "mbac/art"
-            actual = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}
+            actual = relative_files(folder)
             require(actual == expected, (lang, "art inventory", actual ^ expected))
             for name in sorted(actual):
                 key = f"{lang}/mbac/art/{name}"
@@ -908,6 +1038,11 @@ def stage_titles(files, graphics, inputs):
     source = script.relative_to(MOD).as_posix()
     inputs[source] = sha256_file(script)
     inputs["source/patch/ui_textures.py"] = sha256_file(MOD / "source/patch/ui_textures.py")
+    with graphics.batch() as batch:
+        return _stage_titles(files, batch, source)
+
+
+def _stage_titles(files, graphics, source):
     labels = {}
     shared = dict(prepare_stage_titles.roundcall_titles(graphics))
     for stage in sorted(prepare_stage_titles.TITLES):
@@ -959,14 +1094,14 @@ def art(files, stock, graphics, game, output, inputs):
                                             region=region))
     for path in sorted((EXTRA / "grp/bgselect/stsel_view").glob("*")):
         audit["previews"].append(dict(source=path.relative_to(EXTRA).as_posix(),
-                                      sha256=digest(path.read_bytes()), category="stage preview"))
+                                      sha256=sha256_file(path), category="stage preview"))
     for mode in ("mbac", "react"):
         for path in sorted((EXTRA / f"ui_{mode}").glob("*")):
             data = path.read_bytes()
             region = None
             if path.name == "staffroll.txt":
                 category = "staff roll layout"
-            elif re.fullmatch(r"ed_staff\d+.png", path.name):
+            elif _ED_STAFF_RE.fullmatch(path.name):
                 category = "Japanese staff credits, retain original attribution"
                 region = opening(data).getbbox()
             elif path.name == "ed_stafflogo.bmp":
@@ -1010,9 +1145,13 @@ def art(files, stock, graphics, game, output, inputs):
     return audit
 
 
+# --- Main Build Entry Point ---
+
+
 @encoding_session()
 def build(game, output):
-    stock = FilePac(game / "0007.p")
+    packs = session_packs()
+    stock = packs.open(game / "0007.p")
     inputs, sources = {}, {}
     templates = sources[legacy.TEMPLATES_PATH] = read_hashed_json(legacy.TEMPLATES_PATH, inputs)
     rules = read_hashed_json(DATA / "boss_rush_fixes.json", inputs)["wins"]
@@ -1069,7 +1208,7 @@ def build(game, output):
         require(len(list(story.scan("test.txt", encoded))) == len(tests), "test text coverage")
         test_hashes[lang] = digest(encoded)
     vs = build_vs(banks, files)
-    files["art_audit.json"] = dump(art(files, stock, FilePac(game / "0003.p"), game, output, inputs))
+    files["art_audit.json"] = dump(art(files, stock, packs.open(game / "0003.p"), game, output, inputs))
     g_chaos_pats(files, inputs)
     counts = Counter(key.rsplit("/", 1)[0] for key in files if key.endswith(".txt"))
     revised = sorted(p.name for p in (EXTRA / "arcade_revised/story/battle/react").glob("*.txt"))
@@ -1085,7 +1224,7 @@ def build(game, output):
     files[MANIFEST] = dump(manifest)
     unexpected = [p for p in output.rglob("*") if p.is_file() and p.relative_to(output).as_posix() not in files
                   and not (p.parent == output and p.name in REVIEWS and not p.is_symlink()
-                           and digest(p.read_bytes()) == REVIEWS[p.name])]
+                           and sha256_file(p) == REVIEWS[p.name])]
     require(not unexpected, f"unmanaged output files: {unexpected[:3]}")
     for key, raw in files.items():
         dest = output / key

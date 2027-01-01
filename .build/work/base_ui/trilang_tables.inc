@@ -3,7 +3,7 @@
 #include "i18n/gametext.h"
 #include "i18n/windows_text.h"
 namespace i18n::base_ui {
-static_assert(int(AppLang::Jpn)==0 && int(AppLang::Eng)==1 && int(AppLang::Zh)==2 && int(AppLang::Kor)==3 && int(AppLang::Rus)==4);
+static_assert(int(AppLang::Jpn)==0 && int(AppLang::Eng)==1 && int(AppLang::Zh)==2 && int(AppLang::Kor)==3 && int(AppLang::Rus)==4 && int(AppLang::Fra)==5 && int(AppLang::Spa)==6);
 inline constexpr auto& labels = kLabels;
 inline constexpr auto& gameText = zhGameText;
 inline constexpr auto& windowsText = textSites;
@@ -547,129 +547,397 @@ static_assert(rusGameText[130] == "\xCE\xF2\xEF\xF0\xE0\xE2\xEA\xE0\x20\xEE\xF7\
 static_assert(rusGameText[131] == "\xCD\xE5\x20\xF3\xE4\xE0\xEB\xEE\xF1\xFC\x20\xEE\xF2\xEF\xF0\xE0\xE2\xE8\xF2\xFC\x20\xEE\xF7\xEA\xE8\x2E"); // NET_MESSAGE_SCOREUP_ERROR_UPLOAD
 static_assert(rusGameText[132] == "\xC7\xE0\xE3\xF0\xF3\xE7\xEA\xE0\x2E\x2E\x2E"); // NET_MESSAGE_RANKING_GET
 static_assert(rusGameText[133] == "\xCF\xF0\xEE\xE2\xE5\xF0\xEA\xE0\x20\xF1\xE2\xFF\xE7\xE8\x20\xF1\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xEE\xEC\x2E\x20\xCF\xEE\xE6\xE0\xEB\xF3\xE9\xF1\xF2\xE0\x2C\x20\xEF\xEE\xE4\xEE\xE6\xE4\xE8\xF2\xE5"); // NET_MESSAGE_CONNECT_CHECK
-struct TextRow { std::string_view value[5]; };
+static_assert(fraGameText[0] == "\x43\x6F\x75\x70\x73\x20\x64\x75\x20\x63\x6F\x6D\x62\x6F"); // TRAINING_COMBO
+static_assert(fraGameText[1] == "\x44\xE9\x67\xE2\x74\x73"); // TRAINING_DAMAGE
+static_assert(fraGameText[2] == "\x44\xE9\x67\xE2\x74\x73\x20\x56\x53"); // TRAINING_VS_DAMAGE
+static_assert(fraGameText[3] == "\x43\x6F\x72\x72\x65\x63\x74\x69\x6F\x6E\x20\x64\x65\x73\x20\x64\xE9\x67\xE2\x74\x73"); // TRAINING_HOSEI
+static_assert(fraGameText[4] == "\x4D\x61\x6C\x75\x73\x20\x52\x65\x76\x65\x72\x73\x65\x20\x42\x65\x61\x74"); // TRAINING_PENALTY
+static_assert(fraGameText[5] == "\x49\x6E\x76\x75\x6C\x6E\x2E\x20\x61\x75\x78\x20\x63\x6F\x75\x70\x73"); // TRAINING_DAGEKI_MUTEKI
+static_assert(fraGameText[6] == "\x49\x6E\x76\x75\x6C\x6E\x2E\x20\x61\x75\x78\x20\x70\x72\x69\x73\x65\x73"); // TRAINING_NAGE_MUTEKI
+static_assert(fraGameText[7] == "\x53\x61\x6E\x73\x20\x7A\x6F\x6E\x65\x20\x76\x75\x6C\x6E\xE9\x72\x61\x62\x6C\x65"); // TRAINING_YARARE
+static_assert(fraGameText[8] == "\x53\x75\x70\x65\x72\x20\x61\x72\x6D\x75\x72\x65"); // TRAINING_ARMOR
+static_assert(fraGameText[9] == "\x53\x75\x70\x65\x72\x20\x61\x72\x6D\x75\x72\x65\x20\x61\x63\x74\x69\x76\x65"); // TRAINING_ARMOR_ON
+static_assert(fraGameText[10] == "\x45\x66\x66\x61\x63\x65\x72\x20\x6C\x27\x65\x6E\x72\x65\x67\x69\x73\x74\x72\x65\x6D\x65\x6E\x74\x20\x64\x75\x20\x6D\x61\x6E\x6E\x65\x71\x75\x69\x6E\x20\x64\x61\x6E\x73\x20\x6C\x61\x20\x63\x61\x73\x65\x20\x25\x64\x20\x3F"); // TRAINING_REPLAY_INIT
+static_assert(fraGameText[11] == "\x4C\x61\x20\x63\x61\x73\x65\x20\x25\x64\x20\x63\x6F\x6E\x74\x69\x65\x6E\x74\x20\x75\x6E\x20\x65\x6E\x72\x65\x67\x69\x73\x74\x72\x65\x6D\x65\x6E\x74\x2E\x20\x4C\x27\xE9\x63\x72\x61\x73\x65\x72\x20\x3F"); // TRAINING_REPLAY_WRITE
+static_assert(fraGameText[12] == "\x52\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x63\x68\x6F\x69\x78\x20\x64\x75\x20\x70\x65\x72\x73\x6F\x6E\x6E\x61\x67\x65\x20\x3F"); // TRAINING_RETURN_CHARA
+static_assert(fraGameText[13] == "\x52\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x6D\x65\x6E\x75\x20\x70\x72\x69\x6E\x63\x69\x70\x61\x6C\x20\x3F"); // TRAINING_RETURN_MAIN
+static_assert(fraGameText[14] == "\x52\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x6D\x65\x6E\x75\x20\x64\x65\x73\x20\x63\x6F\x6D\x62\x61\x74\x73\x20\x65\x6E\x20\x6C\x69\x67\x6E\x65\x20\x3F"); // BATTLE_RETURN_NET
+static_assert(fraGameText[15] == "\x52\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x6D\x65\x6E\x75\x20\x70\x72\x69\x6E\x63\x69\x70\x61\x6C\x20\x3F"); // BATTLE_RETURN_MAIN
+static_assert(fraGameText[16] == "\x52\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x63\x68\x6F\x69\x78\x20\x64\x75\x20\x70\x65\x72\x73\x6F\x6E\x6E\x61\x67\x65\x20\x3F"); // BATTLE_RETURN_CHARA
+static_assert(fraGameText[17] == "\x52\x65\x76\x65\x6E\x69\x72\x20\xE0\x20\x6C\x61\x20\x6C\x69\x73\x74\x65\x20\x64\x65\x73\x20\x72\x65\x70\x6C\x61\x79\x73\x20\x3F"); // BATTLE_RETURN_REPLAY
+static_assert(fraGameText[18] == "\x52\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x6D\x65\x6E\x75\x20\x65\x6E\x20\x6C\x69\x67\x6E\x65\x20\x3F"); // BATTLE_RETURN_RANK
+static_assert(fraGameText[19] == "\x52\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x73\x61\x6C\x6F\x6E\x20\x3F"); // BATTLE_RETURN_PLAYER
+static_assert(fraGameText[20] == "\x46\x61\x6D\x69\x6C\x6C\x65\x20\x64\x27\x61\x64\x72\x65\x73\x73\x65\x73\x20\x6E\x6F\x6E\x20\x70\x72\x69\x73\x65\x20\x65\x6E\x20\x63\x68\x61\x72\x67\x65\x2E"); // NETWORK_ERROR1
+static_assert(fraGameText[21] == "\x41\x70\x70\x6C\x69\x63\x61\x74\x69\x6F\x6E\x20\x64\x69\x73\x74\x61\x6E\x74\x65\x20\x69\x6E\x74\x72\x6F\x75\x76\x61\x62\x6C\x65\x2E"); // NETWORK_ERROR2
+static_assert(fraGameText[22] == "\x45\x6E\x76\x6F\x69\x20\x64\x65\x73\x20\x64\x6F\x6E\x6E\xE9\x65\x73\x20\x61\x75\x20\x73\x65\x72\x76\x65\x75\x72\x20\x69\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x2E"); // NETWORK_ERROR3
+static_assert(fraGameText[23] == "\x5A\x6F\x6E\x65\x20\x74\x61\x6D\x70\x6F\x6E\x20\x6E\x6F\x6E\x20\x76\x61\x6C\x69\x64\x65\x2E"); // NETWORK_ERROR4
+static_assert(fraGameText[24] == "\x50\x61\x72\x61\x6D\xE8\x74\x72\x65\x73\x20\x6E\x6F\x6E\x20\x72\x65\x63\x6F\x6E\x6E\x75\x73\x2E"); // NETWORK_ERROR5
+static_assert(fraGameText[25] == "\x43\x65\x20\x70\x6F\x69\x6E\x74\x20\x64\x65\x20\x63\x6F\x6D\x6D\x75\x6E\x69\x63\x61\x74\x69\x6F\x6E\x20\x65\x73\x74\x20\x64\xE9\x6A\xE0\x20\x75\x74\x69\x6C\x69\x73\xE9\x2E"); // NETWORK_ERROR6
+static_assert(fraGameText[26] == "\x54\x72\x6F\x70\x20\x64\x65\x20\x70\x6F\x69\x6E\x74\x73\x20\x64\x65\x20\x63\x6F\x6D\x6D\x75\x6E\x69\x63\x61\x74\x69\x6F\x6E\x20\x6F\x75\x76\x65\x72\x74\x73\x2E"); // NETWORK_ERROR7
+static_assert(fraGameText[27] == "\x4D\xE9\x6D\x6F\x69\x72\x65\x20\x69\x6E\x73\x75\x66\x66\x69\x73\x61\x6E\x74\x65\x2E"); // NETWORK_ERROR8
+static_assert(fraGameText[28] == "\x4C\x65\x20\x70\x6F\x69\x6E\x74\x20\x64\x65\x20\x63\x6F\x6D\x6D\x75\x6E\x69\x63\x61\x74\x69\x6F\x6E\x20\x75\x74\x69\x6C\x69\x73\xE9\x20\x6E\x27\xE9\x74\x61\x69\x74\x20\x70\x61\x73\x20\x63\x6F\x6E\x6E\x65\x63\x74\xE9\x2E"); // NETWORK_ERROR9
+static_assert(fraGameText[29] == "\x44\xE9\x6C\x61\x69\x20\x64\x27\x61\x74\x74\x65\x6E\x74\x65\x20\x64\xE9\x70\x61\x73\x73\xE9\x2E"); // NETWORK_ERROR10
+static_assert(fraGameText[30] == "\x55\x6E\x65\x20\x70\x61\x72\x74\x69\x65\x20\x64\x65\x20\x6C\x27\x61\x64\x72\x65\x73\x73\x65\x20\x65\x73\x74\x20\x69\x6E\x63\x6F\x72\x72\x65\x63\x74\x65\x2E"); // NETWORK_ERROR11
+static_assert(fraGameText[31] == "\x43\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x69\x6E\x74\x65\x72\x72\x6F\x6D\x70\x75\x65\x2E"); // NETWORK_ERROR12
+static_assert(fraGameText[32] == "\x45\x72\x72\x65\x75\x72\x20\x69\x6E\x63\x6F\x6E\x6E\x75\x65\x2E"); // NETWORK_ERROR13
+static_assert(fraGameText[33] == "\x46\x69\x63\x68\x69\x65\x72\x20\x74\x65\x78\x74\x65\x20\x6E\x6F\x6E\x20\x63\x68\x61\x72\x67\xE9\x2E"); // SCRIPT_ERROR
+static_assert(fraGameText[34] == "\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x65\x20\x63\x72\xE9\x65\x72\x20\x6C\x65\x20\x66\x69\x6C\x20\x64\x27\x65\x78\xE9\x63\x75\x74\x69\x6F\x6E\x2E"); // CHARADATA_ERROR
+static_assert(fraGameText[35] == "\x41\x73\x73\x69\x67\x6E\x65\x7A\x20\x75\x6E\x65\x20\x74\x6F\x75\x63\x68\x65\x20\xE0\x20\x6C\x61\x20\x64\x69\x72\x65\x63\x74\x69\x6F\x6E\x20\xAB\x20\x48\x61\x75\x74\x20\xBB\x2E"); // KEYCONFIG_UP
+static_assert(fraGameText[36] == "\x41\x73\x73\x69\x67\x6E\x65\x7A\x20\x75\x6E\x65\x20\x74\x6F\x75\x63\x68\x65\x20\xE0\x20\x6C\x61\x20\x64\x69\x72\x65\x63\x74\x69\x6F\x6E\x20\xAB\x20\x42\x61\x73\x20\xBB\x2E"); // KEYCONFIG_DOWN
+static_assert(fraGameText[37] == "\x41\x73\x73\x69\x67\x6E\x65\x7A\x20\x75\x6E\x65\x20\x74\x6F\x75\x63\x68\x65\x20\xE0\x20\x6C\x61\x20\x64\x69\x72\x65\x63\x74\x69\x6F\x6E\x20\xAB\x20\x47\x61\x75\x63\x68\x65\x20\xBB\x2E"); // KEYCONFIG_LEFT
+static_assert(fraGameText[38] == "\x41\x73\x73\x69\x67\x6E\x65\x7A\x20\x75\x6E\x65\x20\x74\x6F\x75\x63\x68\x65\x20\xE0\x20\x6C\x61\x20\x64\x69\x72\x65\x63\x74\x69\x6F\x6E\x20\xAB\x20\x44\x72\x6F\x69\x74\x65\x20\xBB\x2E"); // KEYCONFIG_RIGHT
+static_assert(fraGameText[39] == "\x4F\x75\x76\x72\x65\x20\x6C\x65\x20\x6D\x65\x6E\x75\x20\x6F\x75\x20\x6D\x65\x74\x20\x6C\x65\x20\x6A\x65\x75\x20\x65\x6E\x20\x70\x61\x75\x73\x65\x2E"); // KEYCONFIG_PAUSE
+static_assert(fraGameText[40] == "\x56\x61\x6C\x69\x64\x65\x20\x75\x6E\x20\x63\x68\x6F\x69\x78\x20\x64\x61\x6E\x73\x20\x6C\x65\x73\x20\x6D\x65\x6E\x75\x73\x2E\x5C\x6E\x55\x74\x69\x6C\x69\x73\x65\x7A\x20\x64\x65\x20\x70\x72\xE9\x66\xE9\x72\x65\x6E\x63\x65\x20\x6C\x61\x20\x6D\xEA\x6D\x65\x20\x74\x6F\x75\x63\x68\x65\x20\x71\x75\x65\x20\x70\x6F\x75\x72\x20\x41\x2E"); // KEYCONFIG_ENTER
+static_assert(fraGameText[41] == "\x41\x6E\x6E\x75\x6C\x65\x20\x75\x6E\x20\x63\x68\x6F\x69\x78\x20\x64\x61\x6E\x73\x20\x6C\x65\x73\x20\x6D\x65\x6E\x75\x73\x2E\x5C\x6E\x55\x74\x69\x6C\x69\x73\x65\x7A\x20\x64\x65\x20\x70\x72\xE9\x66\xE9\x72\x65\x6E\x63\x65\x20\x6C\x61\x20\x6D\xEA\x6D\x65\x20\x74\x6F\x75\x63\x68\x65\x20\x71\x75\x65\x20\x70\x6F\x75\x72\x20\x42\x2E"); // KEYCONFIG_CANCEL
+static_assert(fraGameText[42] == "\x44\xE9\x63\x6C\x65\x6E\x63\x68\x65\x20\x75\x6E\x65\x20\x61\x74\x74\x61\x71\x75\x65\x20\x66\x61\x69\x62\x6C\x65\x2E"); // KEYCONFIG_A
+static_assert(fraGameText[43] == "\x44\xE9\x63\x6C\x65\x6E\x63\x68\x65\x20\x75\x6E\x65\x20\x61\x74\x74\x61\x71\x75\x65\x20\x6D\x6F\x79\x65\x6E\x6E\x65\x2E"); // KEYCONFIG_B
+static_assert(fraGameText[44] == "\x44\xE9\x63\x6C\x65\x6E\x63\x68\x65\x20\x75\x6E\x65\x20\x61\x74\x74\x61\x71\x75\x65\x20\x66\x6F\x72\x74\x65\x2E"); // KEYCONFIG_C
+static_assert(fraGameText[45] == "\x41\x63\x74\x69\x76\x65\x20\x6C\x65\x20\x53\x68\x69\x65\x6C\x64\x2E"); // KEYCONFIG_D
+static_assert(fraGameText[46] == "\x44\xE9\x63\x6C\x65\x6E\x63\x68\x65\x20\x75\x6E\x65\x20\x61\x63\x74\x69\x6F\x6E\x20\x72\x61\x70\x69\x64\x65\x2E"); // KEYCONFIG_QA
+static_assert(fraGameText[47] == "\x54\x6F\x75\x63\x68\x65\x20\x64\x65\x20\x66\x6F\x6E\x63\x74\x69\x6F\x6E\x20\x31\x2E\x5C\x6E\x43\x65\x74\x74\x65\x20\x74\x6F\x75\x63\x68\x65\x20\x65\x73\x74\x20\x66\x61\x63\x75\x6C\x74\x61\x74\x69\x76\x65\x2E\x5C\x6E\x4E\x65\x20\x6C\x75\x69\x20\x61\x74\x74\x72\x69\x62\x75\x65\x7A\x20\x61\x75\x63\x75\x6E\x65\x20\x61\x75\x74\x72\x65\x20\x63\x6F\x6D\x6D\x61\x6E\x64\x65\x2E"); // KEYCONFIG_FC1
+static_assert(fraGameText[48] == "\x54\x6F\x75\x63\x68\x65\x20\x64\x65\x20\x66\x6F\x6E\x63\x74\x69\x6F\x6E\x20\x32\x2E\x5C\x6E\x43\x65\x74\x74\x65\x20\x74\x6F\x75\x63\x68\x65\x20\x65\x73\x74\x20\x66\x61\x63\x75\x6C\x74\x61\x74\x69\x76\x65\x2E\x5C\x6E\x4E\x65\x20\x6C\x75\x69\x20\x61\x74\x74\x72\x69\x62\x75\x65\x7A\x20\x61\x75\x63\x75\x6E\x65\x20\x61\x75\x74\x72\x65\x20\x63\x6F\x6D\x6D\x61\x6E\x64\x65\x2E"); // KEYCONFIG_FC2
+static_assert(fraGameText[49] == "\x53\x69\x6D\x75\x6C\x65\x20\x75\x6E\x20\x61\x70\x70\x75\x69\x20\x73\x69\x6D\x75\x6C\x74\x61\x6E\xE9\x20\x73\x75\x72\x20\x41\x20\x65\x74\x20\x42\x2E\x5C\x6E\x43\x65\x74\x74\x65\x20\x74\x6F\x75\x63\x68\x65\x20\x65\x73\x74\x20\x66\x61\x63\x75\x6C\x74\x61\x74\x69\x76\x65\x2E\x5C\x6E\x4E\x65\x20\x6C\x75\x69\x20\x61\x74\x74\x72\x69\x62\x75\x65\x7A\x20\x61\x75\x63\x75\x6E\x65\x20\x61\x75\x74\x72\x65\x20\x63\x6F\x6D\x6D\x61\x6E\x64\x65\x2E"); // KEYCONFIG_EX
+static_assert(fraGameText[50] == "\x45\x72\x72\x65\x75\x72\x20\x64\x27\x69\x64\x65\x6E\x74\x69\x66\x69\x61\x6E\x74\x20\x64\x65\x20\x6C\x69\x63\x65\x6E\x63\x65"); // LICENSE_ERROR
+static_assert(fraGameText[51] == "\x4C\x65\x63\x74\x75\x72\x65\x20\x64\x65\x20\x6C\x27\x69\x64\x65\x6E\x74\x69\x66\x69\x61\x6E\x74\x20\x64\x65\x20\x6C\x69\x63\x65\x6E\x63\x65\x20\x69\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x2E\x20\x4C\x65\x20\x6A\x65\x75\x20\x76\x61\x20\x73\x65\x20\x66\x65\x72\x6D\x65\x72\x2E"); // LICENSE_ERROR_FINISH
+static_assert(fraGameText[52] == "\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x27\x69\x6E\x69\x74\x69\x61\x6C\x69\x73\x65\x72\x20\x44\x69\x72\x65\x63\x74\x33\x44\x2E"); // STARTUP_ERROR1
+static_assert(fraGameText[53] == "\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x65\x20\x63\x68\x61\x72\x67\x65\x72\x20\x6C\x65\x20\x66\x69\x63\x68\x69\x65\x72\x20\x64\x65\x20\x64\x6F\x6E\x6E\xE9\x65\x73\x2E\x5C\x6E\x56\x65\x75\x69\x6C\x6C\x65\x7A\x20\x72\xE9\x69\x6E\x73\x74\x61\x6C\x6C\x65\x72\x20\x6C\x65\x20\x6A\x65\x75\x2E"); // STARTUP_ERROR2
+static_assert(fraGameText[54] == "\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x65\x20\x63\x72\xE9\x65\x72\x20\x6C\x65\x20\x70\xE9\x72\x69\x70\x68\xE9\x72\x69\x71\x75\x65\x20\x44\x69\x72\x65\x63\x74\x33\x44\x2E"); // STARTUP_ERROR3
+static_assert(fraGameText[55] == "\x43\x65\x20\x6A\x65\x75\x20\x6E\xE9\x63\x65\x73\x73\x69\x74\x65\x20\x75\x6E\x65\x20\x63\x61\x72\x74\x65\x20\x67\x72\x61\x70\x68\x69\x71\x75\x65\x20\x70\x72\x65\x6E\x61\x6E\x74\x20\x65\x6E\x20\x63\x68\x61\x72\x67\x65\x20\x53\x68\x61\x64\x65\x72\x20\x4D\x6F\x64\x65\x6C\x20\x33\x2E\x30\x20\x6F\x75\x20\x70\x6C\x75\x73\x20\x72\xE9\x63\x65\x6E\x74\x2E\x5C\x6E\x56\x6F\x74\x72\x65\x20\x63\x61\x72\x74\x65\x20\x6E\x65\x20\x72\x65\x6D\x70\x6C\x69\x74\x20\x70\x61\x73\x20\x63\x65\x74\x74\x65\x20\x63\x6F\x6E\x64\x69\x74\x69\x6F\x6E\x2E\x5C\x6E\x56\x6F\x75\x73\x20\x72\x69\x73\x71\x75\x65\x7A\x20\x64\x65\x73\x20\xE9\x63\x72\x61\x6E\x73\x20\x6E\x6F\x69\x72\x73\x2C\x20\x64\x65\x73\x20\x64\xE9\x66\x61\x75\x74\x73\x20\x64\x65\x20\x74\x72\x61\x6E\x73\x70\x61\x72\x65\x6E\x63\x65\x20\x65\x74\x20\x64\x65\x73\x20\x62\x6C\x6F\x63\x61\x67\x65\x73\x2E\x5C\x6E\x28\x43\x61\x72\x74\x65\x20\x67\x72\x61\x70\x68\x69\x71\x75\x65\x20\x3A\x20\x25\x73\x29\x5C\x6E\x5C\x6E\x43\x6F\x6E\x74\x69\x6E\x75\x65\x72\x20\x3F"); // STARTUP_ERROR4
+static_assert(fraGameText[56] == "\x56\xE9\x72\x69\x66\x69\x63\x61\x74\x69\x6F\x6E\x20\x64\x65\x20\x6C\x61\x20\x63\x61\x72\x74\x65\x20\x67\x72\x61\x70\x68\x69\x71\x75\x65"); // STARTUP_ERROR5
+static_assert(fraGameText[57] == "\x4C\x65\x20\x63\x6F\x6D\x62\x61\x74\x20\x61\x20\x64\x75\x72\xE9\x20\x74\x72\x6F\x70\x20\x6C\x6F\x6E\x67\x74\x65\x6D\x70\x73\x20\x70\x6F\x75\x72\x20\x65\x6E\x72\x65\x67\x69\x73\x74\x72\x65\x72\x20\x6C\x65\x20\x72\x65\x70\x6C\x61\x79\x2E"); // WINNERDEMO_MENU1
+static_assert(fraGameText[58] == "\x52\x65\x70\x6C\x61\x79\x20\xAB\x20\x25\x73\x20\xBB\x20\x73\x61\x75\x76\x65\x67\x61\x72\x64\xE9\x2E"); // WINNERDEMO_MENU2
+static_assert(fraGameText[59] == "\xC9\x63\x68\x65\x63\x20\x64\x65\x20\x6C\x61\x20\x73\x61\x75\x76\x65\x67\x61\x72\x64\x65\x20\x64\x75\x20\x72\x65\x70\x6C\x61\x79\x2E"); // WINNERDEMO_MENU3
+static_assert(fraGameText[60] == "\x52\x65\x70\x6C\x61\x79\x20\x73\x61\x75\x76\x65\x67\x61\x72\x64\xE9\x20\x64\x61\x6E\x73\x20\xAB\x20\x25\x73\x20\xBB\x2E"); // WINNERDEMO_MENU4
+static_assert(fraGameText[61] == "\x54\x65\x72\x6D\x69\x6E\x65\x72\x20\x6C\x65\x20\x63\x6F\x6D\x62\x61\x74\x20\x65\x74\x20\x72\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x6D\x65\x6E\x75\x20\x64\x65\x73\x20\x63\x6F\x6D\x62\x61\x74\x73\x20\x65\x6E\x20\x6C\x69\x67\x6E\x65\x20\x3F"); // WINNERDEMO_MENU5
+static_assert(fraGameText[62] == "\x52\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x6D\x65\x6E\x75\x20\x64\x65\x73\x20\x63\x6F\x6D\x62\x61\x74\x73\x20\x65\x6E\x20\x6C\x69\x67\x6E\x65\x20\x3F"); // WINNERDEMO_MENU6
+static_assert(fraGameText[63] == "\x52\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x6D\x65\x6E\x75\x20\x70\x72\x69\x6E\x63\x69\x70\x61\x6C\x20\x3F"); // CHARASELECT_RETURN_MAIN
+static_assert(fraGameText[64] == "\x52\x65\x76\x65\x6E\x69\x72\x20\xE0\x20\x6C\x27\xE9\x63\x72\x61\x6E\x20\x74\x69\x74\x72\x65\x20\x3F"); // GAMEMENU_RETURN_TITLE
+static_assert(fraGameText[65] == "\x51\x75\x69\x74\x74\x65\x72\x20\x6C\x65\x20\x6A\x65\x75\x20\x3F"); // GAMEMENU_RETURN_END
+static_assert(fraGameText[66] == "\x41\x70\x70\x75\x79\x65\x7A\x20\x73\x75\x72\x20\x75\x6E\x65\x20\x74\x6F\x75\x63\x68\x65"); // KEYSETTING_PRESS_KEY
+static_assert(fraGameText[67] == "\x5C\x40\x43\x4F\x4C\x4F\x52\x40\x3C\x32\x35\x35\x2C\x32\x35\x35\x2C\x32\x35\x35\x2C\x30\x3E\x61\x61\x61\x61\x5C\x40\x43\x4F\x4C\x4F\x52\x40\x3C\x32\x35\x35\x2C\x32\x35\x35\x2C\x32\x35\x35\x2C\x32\x35\x35\x3E\x41\x70\x70\x75\x79\x65\x7A\x20\x73\x75\x72\x20\x75\x6E\x65\x20\x74\x6F\x75\x63\x68\x65\x5C\x6E\x5B\x42\x41\x43\x4B\x5D\x20\x70\x6F\x75\x72\x20\x65\x66\x66\x61\x63\x65\x72\x20\x6C\x27\x61\x66\x66\x65\x63\x74\x61\x74\x69\x6F\x6E"); // KEYSETTING_PRESS_BUTTON
+static_assert(fraGameText[68] == "\x53\x75\x70\x70\x72\x69\x6D\x65\x72\x20\x63\x65\x20\x72\x65\x70\x6C\x61\x79\x20\x3F"); // REPLAYLIST_DELETE
+static_assert(fraGameText[69] == "\x56\x61\x6C\x69\x64\x65\x72\x20\x3A\x20\x6C\x69\x72\x65\x20\x2F\x20\x41\x6E\x6E\x75\x6C\x65\x72\x20\x3A\x20\x72\x65\x74\x6F\x75\x72\x20\x2F\x20\x53\x54\x41\x52\x54\x20\x3A\x20\x73\x75\x70\x70\x72\x69\x6D\x65\x72"); // REPLAYLIST_GUIDE
+static_assert(fraGameText[70] == "\x49\x6E\x69\x74\x69\x61\x6C\x69\x73\x61\x74\x69\x6F\x6E\x2E\x2E\x2E"); // NET_MESSAGE_INIT
+static_assert(fraGameText[71] == "\x54\xE9\x6C\xE9\x63\x68\x61\x72\x67\x65\x6D\x65\x6E\x74\x2E\x2E\x2E"); // NET_MESSAGE_INITDOWNLOAD
+static_assert(fraGameText[72] == "\x45\x6E\x76\x6F\x69\x2E\x2E\x2E"); // NET_MESSAGE_INITUPLOAD
+static_assert(fraGameText[73] == "\x52\x65\x63\x68\x65\x72\x63\x68\x65\x2E\x2E\x2E"); // NET_MESSAGE_SEARCH
+static_assert(fraGameText[74] == "\x4D\x65\x73\x75\x72\x65\x20\x64\x65\x20\x6C\x61\x20\x6C\x61\x74\x65\x6E\x63\x65\x2E\x2E\x2E"); // NET_MESSAGE_RTTCHECKING
+static_assert(fraGameText[75] == "\x43\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x2E\x2E\x2E"); // NET_MESSAGE_CONNECT
+static_assert(fraGameText[76] == "\x43\x72\xE9\x61\x74\x69\x6F\x6E\x20\x64\x75\x20\x73\x61\x6C\x6F\x6E\x2E\x2E\x2E"); // NET_MESSAGE_CREATE
+static_assert(fraGameText[77] == "\x52\x65\x63\x68\x65\x72\x63\x68\x65\x20\x64\x27\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x2E\x2E\x2E"); // NET_MESSAGE_MATCHING
+static_assert(fraGameText[78] == "\x41\x6E\x6E\x75\x6C\x61\x74\x69\x6F\x6E\x2E\x2E\x2E"); // NET_MESSAGE_CANCEL
+static_assert(fraGameText[79] == "\x53\x79\x6E\x63\x68\x72\x6F\x6E\x69\x73\x61\x74\x69\x6F\x6E\x2E\x2E\x2E"); // NET_MESSAGE_SYNC
+static_assert(fraGameText[80] == "\x43\x6F\x6D\x6D\x75\x6E\x69\x63\x61\x74\x69\x6F\x6E\x2E\x2E\x2E"); // NET_MESSAGE_SERVERCONNECT
+static_assert(fraGameText[81] == "\x45\x6E\x76\x6F\x69\x20\x64\x75\x20\x72\x65\x70\x6C\x61\x79\x2E\x2E\x2E"); // NET_MESSAGE_REPLAYUPLOADING
+static_assert(fraGameText[82] == "\x54\xE9\x6C\xE9\x63\x68\x61\x72\x67\x65\x6D\x65\x6E\x74\x20\x64\x75\x20\x72\x65\x70\x6C\x61\x79\x2E\x2E\x2E"); // NET_MESSAGE_REPLAYDOWNLOADING
+static_assert(fraGameText[83] == "\x41\x64\x76\x65\x72\x73\x61\x69\x72\x65\x20\x74\x72\x6F\x75\x76\xE9\x2E"); // NET_MESSAGE_MATCHING_SUCCESS
+static_assert(fraGameText[84] == "\xC9\x63\x68\x65\x63\x20\x64\x65\x20\x6C\x27\x69\x6E\x69\x74\x69\x61\x6C\x69\x73\x61\x74\x69\x6F\x6E\x20\x64\x75\x20\x72\xE9\x73\x65\x61\x75\x2E"); // NET_MESSAGE_ERROR_INIT
+static_assert(fraGameText[85] == "\x43\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x61\x75\x20\x73\x65\x72\x76\x65\x75\x72\x20\x53\x74\x65\x61\x6D\x20\x70\x65\x72\x64\x75\x65\x2E\x5C\x6E\x52\x65\x74\x6F\x75\x72\x20\x61\x75\x20\x6D\x65\x6E\x75\x20\x70\x72\x69\x6E\x63\x69\x70\x61\x6C\x2E"); // NET_MESSAGE_ERROR_DISCONNECT
+static_assert(fraGameText[86] == "\x4C\x65\x20\x63\x6F\x6E\x74\x72\xF4\x6C\x65\x20\x70\x61\x72\x65\x6E\x74\x61\x6C\x20\x64\x65\x20\x76\x6F\x74\x72\x65\x20\x63\x6F\x6D\x70\x74\x65\x5C\x6E\x62\x6C\x6F\x71\x75\x65\x20\x6C\x27\x61\x63\x63\xE8\x73\x20\x61\x75\x78\x20\x73\x65\x72\x76\x69\x63\x65\x73\x20\x65\x6E\x20\x6C\x69\x67\x6E\x65\x2E"); // NET_MESSAGE_ERROR_RATING_AGE
+static_assert(fraGameText[87] == "\x45\x72\x72\x65\x75\x72\x20\xE0\x20\x6C\x61\x20\x63\x72\xE9\x61\x74\x69\x6F\x6E\x20\x64\x75\x20\x73\x61\x6C\x6F\x6E\x2E"); // NET_MESSAGE_ERROR_CREATE
+static_assert(fraGameText[88] == "\x4E\x6F\x6D\x20\x64\x65\x20\x73\x61\x6C\x6F\x6E\x20\x69\x6E\x61\x70\x70\x72\x6F\x70\x72\x69\xE9\x2E"); // NET_MESSAGE_ERROR_SESSIONNAME
+static_assert(fraGameText[89] == "\x41\x75\x63\x75\x6E\x20\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x20\x74\x72\x6F\x75\x76\xE9\x2E"); // NET_MESSAGE_ERROR_MATCHING
+static_assert(fraGameText[90] == "\x45\x72\x72\x65\x75\x72\x20\x6C\x6F\x72\x73\x20\x64\x65\x20\x6C\x61\x20\x72\x65\x63\x68\x65\x72\x63\x68\x65\x20\x64\x65\x20\x73\x61\x6C\x6F\x6E\x73\x2E"); // NET_MESSAGE_ERROR_SEARCH
+static_assert(fraGameText[91] == "\x4C\x61\x20\x71\x75\x61\x6C\x69\x74\xE9\x20\x64\x65\x20\x76\x6F\x74\x72\x65\x20\x63\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x65\x73\x74\x20\x69\x6E\x73\x75\x66\x66\x69\x73\x61\x6E\x74\x65\x20\x70\x6F\x75\x72\x20\x63\x65\x20\x73\x61\x6C\x6F\x6E\x2E"); // NET_MESSAGE_ERROR_RTTFILTER
+static_assert(fraGameText[92] == "\x43\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x61\x75\x20\x73\x61\x6C\x6F\x6E\x20\x69\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x2E"); // NET_MESSAGE_ERROR_CONNECT
+static_assert(fraGameText[93] == "\x43\x65\x20\x73\x61\x6C\x6F\x6E\x20\x65\x73\x74\x20\x63\x6F\x6D\x70\x6C\x65\x74\x2E"); // NET_MESSAGE_ERROR_OVER
+static_assert(fraGameText[94] == "\x56\x65\x72\x73\x69\x6F\x6E\x73\x20\x64\x75\x20\x6A\x65\x75\x20\x69\x6E\x63\x6F\x6D\x70\x61\x74\x69\x62\x6C\x65\x73\x2E\x20\x43\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x69\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x2E"); // NET_MESSAGE_ERROR_VERSION
+static_assert(fraGameText[95] == "\x56\x65\x72\x73\x69\x6F\x6E\x20\x69\x6E\x63\x6F\x6D\x70\x61\x74\x69\x62\x6C\x65\x2E\x20\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x65\x20\x6C\x69\x72\x65\x20\x63\x65\x20\x72\x65\x70\x6C\x61\x79\x2E"); // NET_MESSAGE_ERROR_REPLAYVERSION
+static_assert(fraGameText[96] == "\x43\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x70\x65\x72\x64\x75\x65\x20\x6F\x75\x20\x61\x75\x63\x75\x6E\x65\x20\x72\xE9\x70\x6F\x6E\x73\x65\x20\x64\x65\x20\x6C\x27\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x2E"); // NET_MESSAGE_ERROR_RANKMATCH_LOSTBATTELER
+static_assert(fraGameText[97] == "\x43\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x61\x76\x65\x63\x20\x6C\x27\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x20\x70\x65\x72\x64\x75\x65\x2E"); // NET_MESSAGE_ERROR_RANKMATCH_LEAVEBATTELER
+static_assert(fraGameText[98] == "\x43\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x70\x65\x72\x64\x75\x65\x20\x6F\x75\x20\x61\x75\x63\x75\x6E\x65\x20\x72\xE9\x70\x6F\x6E\x73\x65\x20\x64\x65\x20\x6C\x27\x68\xF4\x74\x65\x2E"); // NET_MESSAGE_ERROR_PLAYERMATCH_HOSTLOST
+static_assert(fraGameText[99] == "\x4C\x27\x68\xF4\x74\x65\x20\x76\x6F\x75\x73\x20\x61\x20\x65\x78\x63\x6C\x75\x20\x64\x75\x20\x73\x61\x6C\x6F\x6E\x2E"); // NET_MESSAGE_ERROR_PLAYERMATCH_KICKED
+static_assert(fraGameText[100] == "\x4C\x65\x20\x73\x61\x6C\x6F\x6E\x20\x61\x20\xE9\x74\xE9\x20\x66\x65\x72\x6D\xE9\x2E"); // NET_MESSAGE_ERROR_PLAYERMATCH_BREAKUP
+static_assert(fraGameText[101] == "\x43\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x61\x76\x65\x63\x20\x6C\x27\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x20\x70\x65\x72\x64\x75\x65\x2E"); // NET_MESSAGE_ERROR_PLAYERMATCH_LEAVEBATTELER
+static_assert(fraGameText[102] == "\x4C\x61\x74\x65\x6E\x63\x65\x20\x65\x78\x63\x65\x73\x73\x69\x76\x65\x2E\x20\x43\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\xE0\x20\x6C\x27\x68\xF4\x74\x65\x20\x70\x65\x72\x64\x75\x65\x2E\x5C\x6E\x46\x69\x6E\x20\x64\x75\x20\x6D\x6F\x64\x65\x20\x73\x70\x65\x63\x74\x61\x74\x65\x75\x72\x2E\x20\x52\x65\x74\x6F\x75\x72\x20\x61\x75\x20\x6D\x65\x6E\x75\x20\x65\x6E\x20\x6C\x69\x67\x6E\x65\x2E"); // NET_MESSAGE_ERROR_PLAYERMATCH_SPECTATE_OVER
+static_assert(fraGameText[103] == "\x4C\x27\xE9\x74\x61\x74\x20\x64\x65\x20\x63\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x64\x75\x20\x6A\x6F\x75\x65\x75\x72\x20\x61\x20\x63\x68\x61\x6E\x67\xE9\x2E\x5C\x6E\x52\x65\x74\x6F\x75\x72\x20\xE0\x20\x6C\x27\xE9\x63\x72\x61\x6E\x20\x74\x69\x74\x72\x65\x2E"); // NET_MESSAGE_ERROR_SIGNCHANGE
+static_assert(fraGameText[104] == "\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x65\x20\x63\x68\x61\x72\x67\x65\x72\x20\x6C\x65\x20\x63\x6C\x61\x73\x73\x65\x6D\x65\x6E\x74\x2E"); // NET_MESSAGE_ERROR_WEEKRANK
+static_assert(fraGameText[105] == "\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x20\x65\x73\x74\x20\x64\xE9\x73\x61\x63\x74\x69\x76\xE9\x2E"); // NET_MESSAGE_CLOUD_ERROR_00
+static_assert(fraGameText[106] == "\x43\x65\x20\x6A\x6F\x75\x65\x75\x72\x20\x6E\x27\x61\x20\x70\x61\x73\x20\x61\x63\x74\x69\x76\xE9\x20\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x2E"); // NET_MESSAGE_CLOUD_ERROR_01
+static_assert(fraGameText[107] == "\x53\x69\x20\x76\x6F\x75\x73\x20\x6D\x6F\x64\x69\x66\x69\x65\x7A\x20\x6C\x65\x73\x20\x70\x61\x72\x61\x6D\xE8\x74\x72\x65\x73\x20\x64\x65\x20\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x2C\x5C\x6E\x71\x75\x69\x74\x74\x65\x7A\x20\x6C\x65\x20\x6D\x6F\x64\x65\x20\x65\x6E\x20\x6C\x69\x67\x6E\x65\x2C\x20\x70\x75\x69\x73\x20\x72\x65\x6C\x61\x6E\x63\x65\x7A\x2D\x6C\x65\x2E"); // NET_MESSAGE_CLOUD
+static_assert(fraGameText[108] == "\x41\x63\x74\x69\x76\x65\x7A\x20\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x20\x64\x61\x6E\x73\x20\x6C\x65\x73\x20\x70\x61\x72\x61\x6D\xE8\x74\x72\x65\x73\x2E"); // NET_MESSAGE_RANK_CLOUD
+static_assert(fraGameText[109] == "\x49\x6C\x20\x65\x73\x74\x20\x63\x6F\x6E\x73\x65\x69\x6C\x6C\xE9\x20\x64\x27\x61\x63\x74\x69\x76\x65\x72\x20\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x20\x64\x61\x6E\x73\x20\x6C\x65\x73\x20\x70\x61\x72\x61\x6D\xE8\x74\x72\x65\x73\x2E"); // NET_MESSAGE_PLAYER_CLOUD
+static_assert(fraGameText[110] == "\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x20\x64\xE9\x73\x61\x63\x74\x69\x76\xE9\x2E\x20\x52\xE9\x73\x75\x6C\x74\x61\x74\x73\x20\x6E\x6F\x6E\x20\x65\x6E\x72\x65\x67\x69\x73\x74\x72\xE9\x73\x2E"); // NET_MESSAGE_RESULT_CLOUD
+static_assert(fraGameText[111] == "\x50\x72\x6F\x66\x69\x6C\x20\x69\x6E\x74\x72\x6F\x75\x76\x61\x62\x6C\x65\x2E\x20\x45\x6E\x20\x63\x72\xE9\x65\x72\x20\x75\x6E\x20\x3F"); // NET_MESSAGE_ASK_INFO_CREATE
+static_assert(fraGameText[112] == "\x43\x68\x61\x72\x67\x65\x6D\x65\x6E\x74\x20\x64\x75\x20\x70\x72\x6F\x66\x69\x6C\x20\x69\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x2E\x20\x52\xE9\x65\x73\x73\x61\x79\x65\x72\x20\x3F"); // NET_MESSAGE_ASK_INFO_RETRY
+static_assert(fraGameText[113] == "\x43\x72\xE9\x65\x72\x20\x75\x6E\x20\x6E\x6F\x75\x76\x65\x61\x75\x20\x70\x72\x6F\x66\x69\x6C\x20\x65\x66\x66\x61\x63\x65\x72\x61\x20\x76\x6F\x73\x20\x64\x6F\x6E\x6E\xE9\x65\x73\x20\x61\x63\x74\x75\x65\x6C\x6C\x65\x73\x2E\x20\x43\x6F\x6E\x74\x69\x6E\x75\x65\x72\x20\x3F"); // NET_MESSAGE_ASK_INFO_RECREATE
+static_assert(fraGameText[114] == "\x50\x72\x6F\x66\x69\x6C\x20\x74\x72\x6F\x75\x76\xE9\x20\x73\x75\x72\x20\x6C\x65\x20\x73\x65\x72\x76\x65\x75\x72\x2E\x20\x4C\x65\x20\x72\x65\x73\x74\x61\x75\x72\x65\x72\x20\x3F"); // NET_MESSAGE_ASK_INFO_RESTORE
+static_assert(fraGameText[115] == "\x52\x65\x76\x65\x6E\x69\x72\x20\x61\x75\x20\x6D\x65\x6E\x75\x20\x70\x72\x69\x6E\x63\x69\x70\x61\x6C\x20\x3F"); // NET_MESSAGE_ASK_INFO_RETURN
+static_assert(fraGameText[116] == "\x53\x61\x75\x76\x65\x67\x61\x72\x64\x65\x72\x20\x63\x65\x20\x72\x65\x70\x6C\x61\x79\x20\x3F"); // NET_MESSAGE_ASK_REPLAYSAVE
+static_assert(fraGameText[117] == "\x54\xE9\x6C\xE9\x63\x68\x61\x72\x67\x65\x72\x20\x6C\x65\x20\x72\x65\x70\x6C\x61\x79\x20\x64\x65\x20\x63\x65\x20\x6A\x6F\x75\x65\x75\x72\x20\x3F"); // NET_MESSAGE_ASK_REPLAYDOWNLOAD
+static_assert(fraGameText[118] == "\x51\x75\x69\x74\x74\x65\x72\x20\x6C\x65\x20\x73\x61\x6C\x6F\x6E\x20\x3F"); // NET_MESSAGE_ASK_OUTROOM
+static_assert(fraGameText[119] == "\x46\x65\x72\x6D\x65\x72\x20\x6C\x65\x20\x73\x61\x6C\x6F\x6E\x20\x3F"); // NET_MESSAGE_ASK_OUTROOMFORHOST
+static_assert(fraGameText[120] == "\x45\x78\x63\x6C\x75\x72\x65\x20\x63\x65\x20\x6A\x6F\x75\x65\x75\x72\x20\x64\x75\x20\x73\x61\x6C\x6F\x6E\x20\x3F"); // NET_MESSAGE_ASK_KICK
+static_assert(fraGameText[121] == "\x41\x74\x74\x65\x6E\x64\x72\x65\x20\x75\x6E\x20\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x20\x65\x6E\x20\x6D\x6F\x64\x65\x20\x65\x6E\x74\x72\x61\xEE\x6E\x65\x6D\x65\x6E\x74\x20\x3F"); // NET_MESSAGE_ASK_TRAININGWAIT
+static_assert(fraGameText[122] == "\x55\x6E\x20\x6A\x6F\x75\x65\x75\x72\x20\x76\x6F\x75\x73\x20\x61\x20\x72\x65\x6A\x6F\x69\x6E\x74\x2E\x20\x52\x65\x76\x65\x6E\x65\x7A\x20\x61\x75\x20\x73\x61\x6C\x6F\x6E\x2E"); // NET_MESSAGE_PLAYERCOMING
+static_assert(fraGameText[123] == "\x41\x75\x63\x75\x6E\x20\x73\x61\x6C\x6F\x6E\x20\x74\x72\x6F\x75\x76\xE9\x2E"); // NET_MESSAGE_ROOMZERO
+static_assert(fraGameText[124] == "\x56\x6F\x75\x73\x20\x61\x6C\x6C\x65\x7A\x20\x71\x75\x69\x74\x74\x65\x72\x20\x6C\x61\x20\x70\x61\x72\x74\x69\x65\x20\x70\x6F\x75\x72\x20\x72\x65\x6A\x6F\x69\x6E\x64\x72\x65\x20\x6C\x65\x20\x73\x61\x6C\x6F\x6E\x20\x6F\xF9\x20\x6C\x27\x6F\x6E\x20\x76\x6F\x75\x73\x20\x69\x6E\x76\x69\x74\x65\x2E\x5C\x6E\x56\x6F\x74\x72\x65\x20\x70\x72\x6F\x67\x72\x65\x73\x73\x69\x6F\x6E\x20\x6E\x65\x20\x73\x65\x72\x61\x20\x70\x61\x73\x20\x73\x61\x75\x76\x65\x67\x61\x72\x64\xE9\x65\x2E"); // NET_MESSAGE_INVITE
+static_assert(fraGameText[125] == "\x4F\x70\xE9\x72\x61\x74\x69\x6F\x6E\x20\x65\x6E\x20\x63\x6F\x75\x72\x73\x2E\x20\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x27\x61\x63\x63\x65\x70\x74\x65\x72\x20\x6C\x27\x69\x6E\x76\x69\x74\x61\x74\x69\x6F\x6E\x2E"); // NET_MESSAGE_INVITE_ERROR
+static_assert(fraGameText[126] == "\x56\x6F\x75\x73\x20\xEA\x74\x65\x73\x20\x64\xE9\x6A\xE0\x20\x65\x6E\x20\x73\x65\x73\x73\x69\x6F\x6E\x2E\x20\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x27\x61\x63\x63\x65\x70\x74\x65\x72\x20\x6C\x27\x69\x6E\x76\x69\x74\x61\x74\x69\x6F\x6E\x2E"); // NET_MESSAGE_INVITE_SESSIONDOING
+static_assert(fraGameText[127] == "\x4D\x69\x73\x65\x20\xE0\x20\x6A\x6F\x75\x72\x20\x64\x75\x20\x70\x72\x6F\x66\x69\x6C\x20\x69\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x2E"); // NET_MESSAGE_ERROR_INFOUPDATE
+static_assert(fraGameText[128] == "\x52\xE9\x65\x73\x73\x61\x79\x65\x72\x20\x3F"); // NET_MESSAGE_SCOREUP_ASK_RETRY
+static_assert(fraGameText[129] == "\x45\x6E\x76\x6F\x79\x65\x72\x20\x76\x6F\x74\x72\x65\x20\x73\x63\x6F\x72\x65\x20\x61\x75\x20\x73\x65\x72\x76\x65\x75\x72\x20\x3F\x5C\x6E\x28\x53\x65\x75\x6C\x73\x20\x6C\x65\x73\x20\x6E\x6F\x75\x76\x65\x61\x75\x78\x20\x72\x65\x63\x6F\x72\x64\x73\x20\x70\x65\x72\x73\x6F\x6E\x6E\x65\x6C\x73\x20\x73\x6F\x6E\x74\x20\x63\x6C\x61\x73\x73\xE9\x73\x2E\x29"); // NET_MESSAGE_SCOREUP_UPLOAD
+static_assert(fraGameText[130] == "\x45\x6E\x76\x6F\x69\x20\x64\x75\x20\x73\x63\x6F\x72\x65\x2E\x2E\x2E"); // NET_MESSAGE_SCOREUP_SERVER_ACCESS
+static_assert(fraGameText[131] == "\xC9\x63\x68\x65\x63\x20\x64\x65\x20\x6C\x27\x65\x6E\x76\x6F\x69\x20\x64\x75\x20\x73\x63\x6F\x72\x65\x2E"); // NET_MESSAGE_SCOREUP_ERROR_UPLOAD
+static_assert(fraGameText[132] == "\x43\x68\x61\x72\x67\x65\x6D\x65\x6E\x74\x2E\x2E\x2E"); // NET_MESSAGE_RANKING_GET
+static_assert(fraGameText[133] == "\x54\x65\x73\x74\x20\x64\x65\x20\x63\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x61\x76\x65\x63\x20\x6C\x27\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x2E\x20\x56\x65\x75\x69\x6C\x6C\x65\x7A\x20\x70\x61\x74\x69\x65\x6E\x74\x65\x72\x2E"); // NET_MESSAGE_CONNECT_CHECK
+static_assert(spaGameText[0] == "\x43\x6F\x6D\x62\x6F"); // TRAINING_COMBO
+static_assert(spaGameText[1] == "\x44\x61\xF1\x6F"); // TRAINING_DAMAGE
+static_assert(spaGameText[2] == "\x44\x61\xF1\x6F\x20\x56\x53"); // TRAINING_VS_DAMAGE
+static_assert(spaGameText[3] == "\x45\x73\x63\x61\x6C\x61\x64\x6F"); // TRAINING_HOSEI
+static_assert(spaGameText[4] == "\x50\x65\x6E\x61\x6C\x2E\x20\x64\x65\x20\x52\x65\x76\x65\x72\x73\x65\x20\x42\x65\x61\x74"); // TRAINING_PENALTY
+static_assert(spaGameText[5] == "\x49\x6E\x76\x75\x6C\x6E\x2E\x20\x61\x20\x67\x6F\x6C\x70\x65\x73"); // TRAINING_DAGEKI_MUTEKI
+static_assert(spaGameText[6] == "\x49\x6E\x76\x75\x6C\x6E\x2E\x20\x61\x20\x61\x67\x61\x72\x72\x65\x73"); // TRAINING_NAGE_MUTEKI
+static_assert(spaGameText[7] == "\x53\x69\x6E\x20\x7A\x6F\x6E\x61\x20\x76\x75\x6C\x6E\x65\x72\x61\x62\x6C\x65"); // TRAINING_YARARE
+static_assert(spaGameText[8] == "\x53\x75\x70\x65\x72\x61\x72\x6D\x61\x64\x75\x72\x61"); // TRAINING_ARMOR
+static_assert(spaGameText[9] == "\x53\x75\x70\x65\x72\x61\x72\x6D\x61\x64\x75\x72\x61\x20\x61\x63\x74\x69\x76\x61"); // TRAINING_ARMOR_ON
+static_assert(spaGameText[10] == "\xBF\x42\x6F\x72\x72\x61\x72\x20\x6C\x61\x20\x67\x72\x61\x62\x61\x63\x69\xF3\x6E\x20\x64\x65\x20\x6C\x61\x20\x72\x61\x6E\x75\x72\x61\x20\x25\x64\x3F"); // TRAINING_REPLAY_INIT
+static_assert(spaGameText[11] == "\x4C\x61\x20\x72\x61\x6E\x75\x72\x61\x20\x25\x64\x20\x79\x61\x20\x74\x69\x65\x6E\x65\x20\x75\x6E\x61\x20\x67\x72\x61\x62\x61\x63\x69\xF3\x6E\x2E\x20\xBF\x53\x6F\x62\x72\x65\x73\x63\x72\x69\x62\x69\x72\x6C\x61\x3F"); // TRAINING_REPLAY_WRITE
+static_assert(spaGameText[12] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x20\x65\x6C\x65\x67\x69\x72\x20\x70\x65\x72\x73\x6F\x6E\x61\x6A\x65\x3F"); // TRAINING_RETURN_CHARA
+static_assert(spaGameText[13] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x6C\x20\x6D\x65\x6E\xFA\x20\x70\x72\x69\x6E\x63\x69\x70\x61\x6C\x3F"); // TRAINING_RETURN_MAIN
+static_assert(spaGameText[14] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x6C\x20\x6D\x65\x6E\xFA\x20\x64\x65\x20\x63\x6F\x6D\x62\x61\x74\x65\x20\x65\x6E\x20\x6C\xED\x6E\x65\x61\x3F"); // BATTLE_RETURN_NET
+static_assert(spaGameText[15] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x6C\x20\x6D\x65\x6E\xFA\x20\x70\x72\x69\x6E\x63\x69\x70\x61\x6C\x3F"); // BATTLE_RETURN_MAIN
+static_assert(spaGameText[16] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x20\x65\x6C\x65\x67\x69\x72\x20\x70\x65\x72\x73\x6F\x6E\x61\x6A\x65\x3F"); // BATTLE_RETURN_CHARA
+static_assert(spaGameText[17] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x20\x6C\x61\x20\x73\x65\x6C\x65\x63\x63\x69\xF3\x6E\x20\x64\x65\x20\x72\x65\x70\x65\x74\x69\x63\x69\x6F\x6E\x65\x73\x3F"); // BATTLE_RETURN_REPLAY
+static_assert(spaGameText[18] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x6C\x20\x6D\x65\x6E\xFA\x20\x65\x6E\x20\x6C\xED\x6E\x65\x61\x3F"); // BATTLE_RETURN_RANK
+static_assert(spaGameText[19] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x20\x6C\x61\x20\x73\x61\x6C\x61\x3F"); // BATTLE_RETURN_PLAYER
+static_assert(spaGameText[20] == "\x46\x61\x6D\x69\x6C\x69\x61\x20\x64\x65\x20\x64\x69\x72\x65\x63\x63\x69\x6F\x6E\x65\x73\x20\x6E\x6F\x20\x63\x6F\x6D\x70\x61\x74\x69\x62\x6C\x65\x2E"); // NETWORK_ERROR1
+static_assert(spaGameText[21] == "\x4E\x6F\x20\x73\x65\x20\x65\x6E\x63\x6F\x6E\x74\x72\xF3\x20\x6C\x61\x20\x61\x70\x6C\x69\x63\x61\x63\x69\xF3\x6E\x20\x72\x65\x6D\x6F\x74\x61\x2E"); // NETWORK_ERROR2
+static_assert(spaGameText[22] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x69\x65\x72\x6F\x6E\x20\x65\x6E\x76\x69\x61\x72\x20\x64\x61\x74\x6F\x73\x20\x61\x6C\x20\x73\x65\x72\x76\x69\x64\x6F\x72\x2E"); // NETWORK_ERROR3
+static_assert(spaGameText[23] == "\x53\x65\x20\x65\x6E\x76\x69\xF3\x20\x75\x6E\x20\x62\xFA\x66\x65\x72\x20\x6E\x6F\x20\x76\xE1\x6C\x69\x64\x6F\x2E"); // NETWORK_ERROR4
+static_assert(spaGameText[24] == "\x4E\x6F\x20\x73\x65\x20\x72\x65\x63\x6F\x6E\x6F\x63\x69\x65\x72\x6F\x6E\x20\x6C\x6F\x73\x20\x70\x61\x72\xE1\x6D\x65\x74\x72\x6F\x73\x2E"); // NETWORK_ERROR5
+static_assert(spaGameText[25] == "\x45\x6C\x20\x73\x6F\x63\x6B\x65\x74\x20\x69\x6E\x64\x69\x63\x61\x64\x6F\x20\x79\x61\x20\x65\x73\x74\xE1\x20\x65\x6E\x20\x75\x73\x6F\x2E"); // NETWORK_ERROR6
+static_assert(spaGameText[26] == "\x44\x65\x6D\x61\x73\x69\x61\x64\x6F\x73\x20\x73\x6F\x63\x6B\x65\x74\x73\x20\x61\x62\x69\x65\x72\x74\x6F\x73\x2E"); // NETWORK_ERROR7
+static_assert(spaGameText[27] == "\x4D\x65\x6D\x6F\x72\x69\x61\x20\x69\x6E\x73\x75\x66\x69\x63\x69\x65\x6E\x74\x65\x2E"); // NETWORK_ERROR8
+static_assert(spaGameText[28] == "\x53\x65\x20\x75\x73\xF3\x20\x75\x6E\x20\x73\x6F\x63\x6B\x65\x74\x20\x71\x75\x65\x20\x6E\x6F\x20\x65\x73\x74\xE1\x20\x63\x6F\x6E\x65\x63\x74\x61\x64\x6F\x2E"); // NETWORK_ERROR9
+static_assert(spaGameText[29] == "\x53\x65\x20\x61\x67\x6F\x74\xF3\x20\x65\x6C\x20\x74\x69\x65\x6D\x70\x6F\x20\x64\x65\x20\x65\x73\x70\x65\x72\x61\x2E"); // NETWORK_ERROR10
+static_assert(spaGameText[30] == "\x4C\x61\x20\x64\x69\x72\x65\x63\x63\x69\xF3\x6E\x20\x63\x6F\x6E\x74\x69\x65\x6E\x65\x20\x75\x6E\x61\x20\x70\x61\x72\x74\x65\x20\x6E\x6F\x20\x76\xE1\x6C\x69\x64\x61\x2E"); // NETWORK_ERROR11
+static_assert(spaGameText[31] == "\x53\x65\x20\x69\x6E\x74\x65\x72\x72\x75\x6D\x70\x69\xF3\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x2E"); // NETWORK_ERROR12
+static_assert(spaGameText[32] == "\x45\x72\x72\x6F\x72\x20\x64\x65\x73\x63\x6F\x6E\x6F\x63\x69\x64\x6F\x2E"); // NETWORK_ERROR13
+static_assert(spaGameText[33] == "\x41\x72\x63\x68\x69\x76\x6F\x20\x64\x65\x20\x74\x65\x78\x74\x6F\x20\x6E\x6F\x20\x63\x61\x72\x67\x61\x64\x6F\x2E"); // SCRIPT_ERROR
+static_assert(spaGameText[34] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x63\x72\x65\x61\x72\x20\x65\x6C\x20\x68\x69\x6C\x6F\x20\x64\x65\x20\x65\x6A\x65\x63\x75\x63\x69\xF3\x6E\x2E"); // CHARADATA_ERROR
+static_assert(spaGameText[35] == "\x42\x6F\x74\xF3\x6E\x20\x70\x61\x72\x61\x20\x6D\x6F\x76\x65\x72\x73\x65\x20\x68\x61\x63\x69\x61\x20\x61\x72\x72\x69\x62\x61\x2E"); // KEYCONFIG_UP
+static_assert(spaGameText[36] == "\x42\x6F\x74\xF3\x6E\x20\x70\x61\x72\x61\x20\x6D\x6F\x76\x65\x72\x73\x65\x20\x68\x61\x63\x69\x61\x20\x61\x62\x61\x6A\x6F\x2E"); // KEYCONFIG_DOWN
+static_assert(spaGameText[37] == "\x42\x6F\x74\xF3\x6E\x20\x70\x61\x72\x61\x20\x6D\x6F\x76\x65\x72\x73\x65\x20\x68\x61\x63\x69\x61\x20\x6C\x61\x20\x69\x7A\x71\x75\x69\x65\x72\x64\x61\x2E"); // KEYCONFIG_LEFT
+static_assert(spaGameText[38] == "\x42\x6F\x74\xF3\x6E\x20\x70\x61\x72\x61\x20\x6D\x6F\x76\x65\x72\x73\x65\x20\x68\x61\x63\x69\x61\x20\x6C\x61\x20\x64\x65\x72\x65\x63\x68\x61\x2E"); // KEYCONFIG_RIGHT
+static_assert(spaGameText[39] == "\x42\x6F\x74\xF3\x6E\x20\x70\x61\x72\x61\x20\x61\x62\x72\x69\x72\x20\x65\x6C\x20\x6D\x65\x6E\xFA\x20\x6F\x20\x70\x61\x75\x73\x61\x72\x2E"); // KEYCONFIG_PAUSE
+static_assert(spaGameText[40] == "\x43\x6F\x6E\x66\x69\x72\x6D\x61\x20\x65\x6E\x20\x6C\x6F\x73\x20\x6D\x65\x6E\xFA\x73\x2E\x5C\x6E\x2A\x20\x53\x65\x20\x72\x65\x63\x6F\x6D\x69\x65\x6E\x64\x61\x20\x75\x73\x61\x72\x20\x65\x6C\x20\x6D\x69\x73\x6D\x6F\x20\x62\x6F\x74\xF3\x6E\x20\x71\x75\x65\x20\x70\x61\x72\x61\x20\x41\x2E"); // KEYCONFIG_ENTER
+static_assert(spaGameText[41] == "\x43\x61\x6E\x63\x65\x6C\x61\x20\x65\x6E\x20\x6C\x6F\x73\x20\x6D\x65\x6E\xFA\x73\x2E\x5C\x6E\x2A\x20\x53\x65\x20\x72\x65\x63\x6F\x6D\x69\x65\x6E\x64\x61\x20\x75\x73\x61\x72\x20\x65\x6C\x20\x6D\x69\x73\x6D\x6F\x20\x62\x6F\x74\xF3\x6E\x20\x71\x75\x65\x20\x70\x61\x72\x61\x20\x42\x2E"); // KEYCONFIG_CANCEL
+static_assert(spaGameText[42] == "\x42\x6F\x74\xF3\x6E\x20\x64\x65\x20\x61\x74\x61\x71\x75\x65\x20\x64\xE9\x62\x69\x6C\x2E"); // KEYCONFIG_A
+static_assert(spaGameText[43] == "\x42\x6F\x74\xF3\x6E\x20\x64\x65\x20\x61\x74\x61\x71\x75\x65\x20\x6D\x65\x64\x69\x6F\x2E"); // KEYCONFIG_B
+static_assert(spaGameText[44] == "\x42\x6F\x74\xF3\x6E\x20\x64\x65\x20\x61\x74\x61\x71\x75\x65\x20\x66\x75\x65\x72\x74\x65\x2E"); // KEYCONFIG_C
+static_assert(spaGameText[45] == "\x42\x6F\x74\xF3\x6E\x20\x64\x65\x20\x53\x68\x69\x65\x6C\x64\x2E"); // KEYCONFIG_D
+static_assert(spaGameText[46] == "\x42\x6F\x74\xF3\x6E\x20\x64\x65\x20\x61\x63\x63\x69\xF3\x6E\x20\x72\xE1\x70\x69\x64\x61\x2E"); // KEYCONFIG_QA
+static_assert(spaGameText[47] == "\x42\x6F\x74\xF3\x6E\x20\x64\x65\x20\x66\x75\x6E\x63\x69\xF3\x6E\x20\x31\x2E\x5C\x6E\x2A\x20\x50\x75\x65\x64\x65\x73\x20\x64\x65\x6A\x61\x72\x6C\x6F\x20\x73\x69\x6E\x20\x61\x73\x69\x67\x6E\x61\x72\x2E\x5C\x6E\x2A\x20\x4E\x6F\x20\x75\x73\x65\x73\x20\x75\x6E\x20\x62\x6F\x74\xF3\x6E\x20\x61\x73\x69\x67\x6E\x61\x64\x6F\x20\x61\x20\x6F\x74\x72\x61\x20\x66\x75\x6E\x63\x69\xF3\x6E\x2E"); // KEYCONFIG_FC1
+static_assert(spaGameText[48] == "\x42\x6F\x74\xF3\x6E\x20\x64\x65\x20\x66\x75\x6E\x63\x69\xF3\x6E\x20\x32\x2E\x5C\x6E\x2A\x20\x50\x75\x65\x64\x65\x73\x20\x64\x65\x6A\x61\x72\x6C\x6F\x20\x73\x69\x6E\x20\x61\x73\x69\x67\x6E\x61\x72\x2E\x5C\x6E\x2A\x20\x4E\x6F\x20\x75\x73\x65\x73\x20\x75\x6E\x20\x62\x6F\x74\xF3\x6E\x20\x61\x73\x69\x67\x6E\x61\x64\x6F\x20\x61\x20\x6F\x74\x72\x61\x20\x66\x75\x6E\x63\x69\xF3\x6E\x2E"); // KEYCONFIG_FC2
+static_assert(spaGameText[49] == "\x45\x71\x75\x69\x76\x61\x6C\x65\x20\x61\x20\x70\x75\x6C\x73\x61\x72\x20\x41\x20\x79\x20\x42\x20\x61\x20\x6C\x61\x20\x76\x65\x7A\x2E\x5C\x6E\x2A\x20\x50\x75\x65\x64\x65\x73\x20\x64\x65\x6A\x61\x72\x6C\x6F\x20\x73\x69\x6E\x20\x61\x73\x69\x67\x6E\x61\x72\x2E\x5C\x6E\x2A\x20\x4E\x6F\x20\x75\x73\x65\x73\x20\x75\x6E\x20\x62\x6F\x74\xF3\x6E\x20\x61\x73\x69\x67\x6E\x61\x64\x6F\x20\x61\x20\x6F\x74\x72\x61\x20\x66\x75\x6E\x63\x69\xF3\x6E\x2E"); // KEYCONFIG_EX
+static_assert(spaGameText[50] == "\x45\x72\x72\x6F\x72\x20\x64\x65\x20\x49\x44\x20\x64\x65\x20\x6C\x69\x63\x65\x6E\x63\x69\x61\x2E"); // LICENSE_ERROR
+static_assert(spaGameText[51] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x6C\x65\x65\x72\x20\x65\x6C\x20\x49\x44\x20\x64\x65\x20\x6C\x69\x63\x65\x6E\x63\x69\x61\x2E\x20\x45\x6C\x20\x6A\x75\x65\x67\x6F\x20\x73\x65\x20\x63\x65\x72\x72\x61\x72\xE1\x2E"); // LICENSE_ERROR_FINISH
+static_assert(spaGameText[52] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x69\x6E\x69\x63\x69\x61\x6C\x69\x7A\x61\x72\x20\x44\x69\x72\x65\x63\x74\x33\x44\x2E"); // STARTUP_ERROR1
+static_assert(spaGameText[53] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x63\x61\x72\x67\x61\x72\x20\x65\x6C\x20\x61\x72\x63\x68\x69\x76\x6F\x20\x64\x65\x20\x64\x61\x74\x6F\x73\x2E\x5C\x6E\x56\x75\x65\x6C\x76\x65\x20\x61\x20\x69\x6E\x73\x74\x61\x6C\x61\x72\x20\x65\x6C\x20\x6A\x75\x65\x67\x6F\x2E"); // STARTUP_ERROR2
+static_assert(spaGameText[54] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x63\x72\x65\x61\x72\x20\x65\x6C\x20\x64\x69\x73\x70\x6F\x73\x69\x74\x69\x76\x6F\x20\x44\x69\x72\x65\x63\x74\x33\x44\x2E"); // STARTUP_ERROR3
+static_assert(spaGameText[55] == "\x45\x6C\x20\x6A\x75\x65\x67\x6F\x20\x72\x65\x71\x75\x69\x65\x72\x65\x20\x53\x68\x61\x64\x65\x72\x20\x4D\x6F\x64\x65\x6C\x20\x33\x2E\x30\x20\x6F\x20\x73\x75\x70\x65\x72\x69\x6F\x72\x2E\x5C\x6E\x54\x75\x20\x74\x61\x72\x6A\x65\x74\x61\x20\x67\x72\xE1\x66\x69\x63\x61\x20\x6E\x6F\x20\x63\x75\x6D\x70\x6C\x65\x20\x65\x73\x74\x65\x20\x72\x65\x71\x75\x69\x73\x69\x74\x6F\x2E\x5C\x6E\x50\x6F\x64\x72\xED\x61\x73\x20\x73\x75\x66\x72\x69\x72\x20\x62\x6C\x6F\x71\x75\x65\x6F\x73\x2C\x20\x66\x61\x6C\x6C\x6F\x73\x20\x64\x65\x20\x74\x72\x61\x6E\x73\x70\x61\x72\x65\x6E\x63\x69\x61\x20\x6F\x20\x75\x6E\x61\x20\x70\x61\x6E\x74\x61\x6C\x6C\x61\x20\x6E\x65\x67\x72\x61\x2E\x5C\x6E\x28\x54\x61\x72\x6A\x65\x74\x61\x20\x67\x72\xE1\x66\x69\x63\x61\x20\x61\x63\x74\x75\x61\x6C\x3A\x20\x25\x73\x29\x5C\x6E\x5C\x6E\xBF\x43\x6F\x6E\x74\x69\x6E\x75\x61\x72\x20\x64\x65\x20\x74\x6F\x64\x6F\x73\x20\x6D\x6F\x64\x6F\x73\x3F"); // STARTUP_ERROR4
+static_assert(spaGameText[56] == "\x43\x6F\x6D\x70\x72\x6F\x62\x61\x63\x69\xF3\x6E\x20\x64\x65\x20\x6C\x61\x20\x74\x61\x72\x6A\x65\x74\x61\x20\x67\x72\xE1\x66\x69\x63\x61"); // STARTUP_ERROR5
+static_assert(spaGameText[57] == "\x45\x6C\x20\x63\x6F\x6D\x62\x61\x74\x65\x20\x64\x75\x72\xF3\x20\x64\x65\x6D\x61\x73\x69\x61\x64\x6F\x20\x70\x61\x72\x61\x20\x67\x75\x61\x72\x64\x61\x72\x20\x6C\x61\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x2E"); // WINNERDEMO_MENU1
+static_assert(spaGameText[58] == "\x52\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x20\xAB\x25\x73\xBB\x20\x67\x75\x61\x72\x64\x61\x64\x61\x2E"); // WINNERDEMO_MENU2
+static_assert(spaGameText[59] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x67\x75\x61\x72\x64\x61\x72\x20\x6C\x61\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x2E"); // WINNERDEMO_MENU3
+static_assert(spaGameText[60] == "\x52\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x20\x67\x75\x61\x72\x64\x61\x64\x61\x20\x65\x6E\x20\xAB\x25\x73\xBB\x2E"); // WINNERDEMO_MENU4
+static_assert(spaGameText[61] == "\xBF\x54\x65\x72\x6D\x69\x6E\x61\x72\x20\x65\x6C\x20\x63\x6F\x6D\x62\x61\x74\x65\x20\x79\x20\x76\x6F\x6C\x76\x65\x72\x20\x61\x6C\x20\x6D\x65\x6E\xFA\x20\x65\x6E\x20\x6C\xED\x6E\x65\x61\x3F"); // WINNERDEMO_MENU5
+static_assert(spaGameText[62] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x6C\x20\x6D\x65\x6E\xFA\x20\x64\x65\x20\x63\x6F\x6D\x62\x61\x74\x65\x20\x65\x6E\x20\x6C\xED\x6E\x65\x61\x3F"); // WINNERDEMO_MENU6
+static_assert(spaGameText[63] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x6C\x20\x6D\x65\x6E\xFA\x20\x70\x72\x69\x6E\x63\x69\x70\x61\x6C\x3F"); // CHARASELECT_RETURN_MAIN
+static_assert(spaGameText[64] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x20\x6C\x61\x20\x70\x61\x6E\x74\x61\x6C\x6C\x61\x20\x64\x65\x20\x74\xED\x74\x75\x6C\x6F\x3F"); // GAMEMENU_RETURN_TITLE
+static_assert(spaGameText[65] == "\xBF\x53\x61\x6C\x69\x72\x20\x64\x65\x6C\x20\x6A\x75\x65\x67\x6F\x3F"); // GAMEMENU_RETURN_END
+static_assert(spaGameText[66] == "\x50\x75\x6C\x73\x61\x20\x6C\x61\x20\x74\x65\x63\x6C\x61\x20\x71\x75\x65\x20\x71\x75\x69\x65\x72\x61\x73\x20\x61\x73\x69\x67\x6E\x61\x72\x2E"); // KEYSETTING_PRESS_KEY
+static_assert(spaGameText[67] == "\x5C\x40\x43\x4F\x4C\x4F\x52\x40\x3C\x32\x35\x35\x2C\x32\x35\x35\x2C\x32\x35\x35\x2C\x30\x3E\x61\x61\x5C\x40\x43\x4F\x4C\x4F\x52\x40\x3C\x32\x35\x35\x2C\x32\x35\x35\x2C\x32\x35\x35\x2C\x32\x35\x35\x3E\x50\x75\x6C\x73\x61\x20\x65\x6C\x20\x62\x6F\x74\xF3\x6E\x20\x71\x75\x65\x20\x71\x75\x69\x65\x72\x61\x73\x20\x61\x73\x69\x67\x6E\x61\x72\x2E\x5C\x6E\x5B\x42\x41\x43\x4B\x5D\x20\x70\x61\x72\x61\x20\x62\x6F\x72\x72\x61\x72\x20\x6C\x61\x20\x61\x73\x69\x67\x6E\x61\x63\x69\xF3\x6E"); // KEYSETTING_PRESS_BUTTON
+static_assert(spaGameText[68] == "\xBF\x45\x6C\x69\x6D\x69\x6E\x61\x72\x20\x65\x73\x74\x65\x20\x61\x72\x63\x68\x69\x76\x6F\x20\x64\x65\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x3F"); // REPLAYLIST_DELETE
+static_assert(spaGameText[69] == "\x43\x6F\x6E\x66\x69\x72\x6D\x61\x72\x3A\x20\x56\x65\x72\x20\x20\x43\x61\x6E\x63\x65\x6C\x61\x72\x3A\x20\x56\x6F\x6C\x76\x65\x72\x20\x20\x53\x54\x41\x52\x54\x3A\x20\x45\x6C\x69\x6D\x69\x6E\x61\x72"); // REPLAYLIST_GUIDE
+static_assert(spaGameText[70] == "\x49\x6E\x69\x63\x69\x61\x6C\x69\x7A\x61\x6E\x64\x6F\x2E\x2E\x2E"); // NET_MESSAGE_INIT
+static_assert(spaGameText[71] == "\x44\x65\x73\x63\x61\x72\x67\x61\x6E\x64\x6F\x2E\x2E\x2E"); // NET_MESSAGE_INITDOWNLOAD
+static_assert(spaGameText[72] == "\x53\x75\x62\x69\x65\x6E\x64\x6F\x2E\x2E\x2E"); // NET_MESSAGE_INITUPLOAD
+static_assert(spaGameText[73] == "\x42\x75\x73\x63\x61\x6E\x64\x6F\x2E\x2E\x2E"); // NET_MESSAGE_SEARCH
+static_assert(spaGameText[74] == "\x4D\x69\x64\x69\x65\x6E\x64\x6F\x20\x6C\x61\x20\x6C\x61\x74\x65\x6E\x63\x69\x61\x2E\x2E\x2E"); // NET_MESSAGE_RTTCHECKING
+static_assert(spaGameText[75] == "\x43\x6F\x6E\x65\x63\x74\x61\x6E\x64\x6F\x2E\x2E\x2E"); // NET_MESSAGE_CONNECT
+static_assert(spaGameText[76] == "\x43\x72\x65\x61\x6E\x64\x6F\x20\x73\x61\x6C\x61\x2E\x2E\x2E"); // NET_MESSAGE_CREATE
+static_assert(spaGameText[77] == "\x42\x75\x73\x63\x61\x6E\x64\x6F\x20\x72\x69\x76\x61\x6C\x2E\x2E\x2E"); // NET_MESSAGE_MATCHING
+static_assert(spaGameText[78] == "\x43\x61\x6E\x63\x65\x6C\x61\x6E\x64\x6F\x2E\x2E\x2E"); // NET_MESSAGE_CANCEL
+static_assert(spaGameText[79] == "\x53\x69\x6E\x63\x72\x6F\x6E\x69\x7A\x61\x6E\x64\x6F\x2E\x2E\x2E"); // NET_MESSAGE_SYNC
+static_assert(spaGameText[80] == "\x43\x6F\x6D\x75\x6E\x69\x63\x61\x6E\x64\x6F\x2E\x2E\x2E"); // NET_MESSAGE_SERVERCONNECT
+static_assert(spaGameText[81] == "\x53\x75\x62\x69\x65\x6E\x64\x6F\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x2E\x2E\x2E"); // NET_MESSAGE_REPLAYUPLOADING
+static_assert(spaGameText[82] == "\x44\x65\x73\x63\x61\x72\x67\x61\x6E\x64\x6F\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x2E\x2E\x2E"); // NET_MESSAGE_REPLAYDOWNLOADING
+static_assert(spaGameText[83] == "\x52\x69\x76\x61\x6C\x20\x65\x6E\x63\x6F\x6E\x74\x72\x61\x64\x6F\x2E"); // NET_MESSAGE_MATCHING_SUCCESS
+static_assert(spaGameText[84] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x69\x6E\x69\x63\x69\x61\x6C\x69\x7A\x61\x72\x20\x6C\x61\x20\x72\x65\x64\x2E"); // NET_MESSAGE_ERROR_INIT
+static_assert(spaGameText[85] == "\x53\x65\x20\x70\x65\x72\x64\x69\xF3\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x63\x6F\x6E\x20\x65\x6C\x20\x73\x65\x72\x76\x69\x64\x6F\x72\x20\x64\x65\x20\x53\x74\x65\x61\x6D\x2E\x5C\x6E\x56\x6F\x6C\x76\x69\x65\x6E\x64\x6F\x20\x61\x6C\x20\x6D\x65\x6E\xFA\x20\x70\x72\x69\x6E\x63\x69\x70\x61\x6C\x2E"); // NET_MESSAGE_ERROR_DISCONNECT
+static_assert(spaGameText[86] == "\x54\x75\x20\x63\x75\x65\x6E\x74\x61\x20\x74\x69\x65\x6E\x65\x20\x65\x6C\x20\x63\x6F\x6E\x74\x72\x6F\x6C\x20\x70\x61\x72\x65\x6E\x74\x61\x6C\x20\x61\x63\x74\x69\x76\x61\x64\x6F\x2C\x5C\x6E\x70\x6F\x72\x20\x6C\x6F\x20\x71\x75\x65\x20\x6E\x6F\x20\x70\x75\x65\x64\x65\x73\x20\x75\x73\x61\x72\x20\x6C\x6F\x73\x20\x73\x65\x72\x76\x69\x63\x69\x6F\x73\x20\x65\x6E\x20\x6C\xED\x6E\x65\x61\x2E"); // NET_MESSAGE_ERROR_RATING_AGE
+static_assert(spaGameText[87] == "\x45\x72\x72\x6F\x72\x20\x61\x6C\x20\x63\x72\x65\x61\x72\x20\x6C\x61\x20\x73\x61\x6C\x61\x2E"); // NET_MESSAGE_ERROR_CREATE
+static_assert(spaGameText[88] == "\x4E\x6F\x6D\x62\x72\x65\x20\x64\x65\x20\x73\x61\x6C\x61\x20\x6E\x6F\x20\x76\xE1\x6C\x69\x64\x6F\x2E"); // NET_MESSAGE_ERROR_SESSIONNAME
+static_assert(spaGameText[89] == "\x45\x72\x72\x6F\x72\x20\x61\x6C\x20\x62\x75\x73\x63\x61\x72\x20\x72\x69\x76\x61\x6C\x2E"); // NET_MESSAGE_ERROR_MATCHING
+static_assert(spaGameText[90] == "\x45\x72\x72\x6F\x72\x20\x61\x6C\x20\x62\x75\x73\x63\x61\x72\x20\x73\x61\x6C\x61\x73\x2E"); // NET_MESSAGE_ERROR_SEARCH
+static_assert(spaGameText[91] == "\x4C\x61\x20\x6C\x61\x74\x65\x6E\x63\x69\x61\x20\x73\x75\x70\x65\x72\x61\x20\x65\x6C\x20\x6C\xED\x6D\x69\x74\x65\x20\x64\x65\x20\x6C\x61\x20\x73\x61\x6C\x61\x2E"); // NET_MESSAGE_ERROR_RTTFILTER
+static_assert(spaGameText[92] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x63\x6F\x6E\x65\x63\x74\x61\x72\x20\x63\x6F\x6E\x20\x6C\x61\x20\x73\x61\x6C\x61\x2E"); // NET_MESSAGE_ERROR_CONNECT
+static_assert(spaGameText[93] == "\x4C\x61\x20\x73\x61\x6C\x61\x20\x65\x73\x74\xE1\x20\x6C\x6C\x65\x6E\x61\x2E"); // NET_MESSAGE_ERROR_OVER
+static_assert(spaGameText[94] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x63\x6F\x6E\x65\x63\x74\x61\x72\x2E\x20\x4C\x61\x73\x20\x76\x65\x72\x73\x69\x6F\x6E\x65\x73\x20\x6E\x6F\x20\x63\x6F\x69\x6E\x63\x69\x64\x65\x6E\x2E"); // NET_MESSAGE_ERROR_VERSION
+static_assert(spaGameText[95] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x65\x64\x65\x20\x76\x65\x72\x20\x6C\x61\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x2E\x20\x4C\x61\x20\x76\x65\x72\x73\x69\xF3\x6E\x20\x6E\x6F\x20\x63\x6F\x69\x6E\x63\x69\x64\x65\x2E"); // NET_MESSAGE_ERROR_REPLAYVERSION
+static_assert(spaGameText[96] == "\x53\x65\x20\x70\x65\x72\x64\x69\xF3\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x6F\x20\x65\x6C\x20\x72\x69\x76\x61\x6C\x20\x6E\x6F\x20\x72\x65\x73\x70\x6F\x6E\x64\x65\x2E"); // NET_MESSAGE_ERROR_RANKMATCH_LOSTBATTELER
+static_assert(spaGameText[97] == "\x53\x65\x20\x70\x65\x72\x64\x69\xF3\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x63\x6F\x6E\x20\x65\x6C\x20\x72\x69\x76\x61\x6C\x2E"); // NET_MESSAGE_ERROR_RANKMATCH_LEAVEBATTELER
+static_assert(spaGameText[98] == "\x53\x65\x20\x70\x65\x72\x64\x69\xF3\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x6F\x20\x65\x6C\x20\x61\x6E\x66\x69\x74\x72\x69\xF3\x6E\x20\x6E\x6F\x20\x72\x65\x73\x70\x6F\x6E\x64\x65\x2E"); // NET_MESSAGE_ERROR_PLAYERMATCH_HOSTLOST
+static_assert(spaGameText[99] == "\x45\x6C\x20\x61\x6E\x66\x69\x74\x72\x69\xF3\x6E\x20\x74\x65\x20\x68\x61\x20\x65\x78\x70\x75\x6C\x73\x61\x64\x6F\x20\x64\x65\x20\x6C\x61\x20\x73\x61\x6C\x61\x2E"); // NET_MESSAGE_ERROR_PLAYERMATCH_KICKED
+static_assert(spaGameText[100] == "\x4C\x61\x20\x73\x61\x6C\x61\x20\x73\x65\x20\x68\x61\x20\x64\x69\x73\x75\x65\x6C\x74\x6F\x2E"); // NET_MESSAGE_ERROR_PLAYERMATCH_BREAKUP
+static_assert(spaGameText[101] == "\x53\x65\x20\x70\x65\x72\x64\x69\xF3\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x63\x6F\x6E\x20\x65\x6C\x20\x72\x69\x76\x61\x6C\x2E"); // NET_MESSAGE_ERROR_PLAYERMATCH_LEAVEBATTELER
+static_assert(spaGameText[102] == "\x4C\x61\x20\x6C\x61\x74\x65\x6E\x63\x69\x61\x20\x69\x6E\x74\x65\x72\x72\x75\x6D\x70\x69\xF3\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x63\x6F\x6E\x20\x65\x6C\x20\x61\x6E\x66\x69\x74\x72\x69\xF3\x6E\x2E\x5C\x6E\x46\x69\x6E\x20\x64\x65\x6C\x20\x6D\x6F\x64\x6F\x20\x65\x73\x70\x65\x63\x74\x61\x64\x6F\x72\x2E\x20\x56\x6F\x6C\x76\x69\x65\x6E\x64\x6F\x20\x61\x6C\x20\x6D\x65\x6E\xFA\x20\x65\x6E\x20\x6C\xED\x6E\x65\x61\x2E"); // NET_MESSAGE_ERROR_PLAYERMATCH_SPECTATE_OVER
+static_assert(spaGameText[103] == "\x43\x61\x6D\x62\x69\xF3\x20\x65\x6C\x20\x65\x73\x74\x61\x64\x6F\x20\x64\x65\x20\x74\x75\x20\x73\x65\x73\x69\xF3\x6E\x2E\x5C\x6E\x56\x6F\x6C\x76\x69\x65\x6E\x64\x6F\x20\x61\x20\x6C\x61\x20\x70\x61\x6E\x74\x61\x6C\x6C\x61\x20\x64\x65\x20\x74\xED\x74\x75\x6C\x6F\x2E"); // NET_MESSAGE_ERROR_SIGNCHANGE
+static_assert(spaGameText[104] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x63\x61\x72\x67\x61\x72\x20\x6C\x61\x20\x63\x6C\x61\x73\x69\x66\x69\x63\x61\x63\x69\xF3\x6E\x2E"); // NET_MESSAGE_ERROR_WEEKRANK
+static_assert(spaGameText[105] == "\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x20\x6E\x6F\x20\x65\x73\x74\xE1\x20\x61\x63\x74\x69\x76\x61\x64\x6F\x2E"); // NET_MESSAGE_CLOUD_ERROR_00
+static_assert(spaGameText[106] == "\x45\x73\x74\x65\x20\x6A\x75\x67\x61\x64\x6F\x72\x20\x6E\x6F\x20\x74\x69\x65\x6E\x65\x20\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x20\x61\x63\x74\x69\x76\x61\x64\x6F\x2E"); // NET_MESSAGE_CLOUD_ERROR_01
+static_assert(spaGameText[107] == "\x53\x69\x20\x63\x61\x6D\x62\x69\x61\x73\x20\x6C\x6F\x73\x20\x61\x6A\x75\x73\x74\x65\x73\x20\x64\x65\x20\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x20\x64\x75\x72\x61\x6E\x74\x65\x20\x6C\x61\x20\x73\x65\x73\x69\xF3\x6E\x2C\x5C\x6E\x73\x61\x6C\x20\x79\x20\x76\x75\x65\x6C\x76\x65\x20\x61\x20\x65\x6E\x74\x72\x61\x72\x20\x65\x6E\x20\x65\x6C\x20\x6D\x6F\x64\x6F\x20\x65\x6E\x20\x6C\xED\x6E\x65\x61\x2E"); // NET_MESSAGE_CLOUD
+static_assert(spaGameText[108] == "\x41\x63\x74\x69\x76\x61\x20\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x20\x65\x6E\x20\x6C\x6F\x73\x20\x61\x6A\x75\x73\x74\x65\x73\x2E"); // NET_MESSAGE_RANK_CLOUD
+static_assert(spaGameText[109] == "\x53\x65\x20\x72\x65\x63\x6F\x6D\x69\x65\x6E\x64\x61\x20\x61\x63\x74\x69\x76\x61\x72\x20\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x20\x65\x6E\x20\x6C\x6F\x73\x20\x61\x6A\x75\x73\x74\x65\x73\x2E"); // NET_MESSAGE_PLAYER_CLOUD
+static_assert(spaGameText[110] == "\x53\x74\x65\x61\x6D\x20\x43\x6C\x6F\x75\x64\x20\x65\x73\x74\xE1\x20\x64\x65\x73\x61\x63\x74\x69\x76\x61\x64\x6F\x2E\x20\x4E\x6F\x20\x73\x65\x20\x72\x65\x67\x69\x73\x74\x72\xF3\x20\x65\x6C\x20\x72\x65\x73\x75\x6C\x74\x61\x64\x6F\x2E"); // NET_MESSAGE_RESULT_CLOUD
+static_assert(spaGameText[111] == "\x4E\x6F\x20\x73\x65\x20\x65\x6E\x63\x6F\x6E\x74\x72\xF3\x20\x74\x75\x20\x70\x65\x72\x66\x69\x6C\x2E\x20\xBF\x43\x72\x65\x61\x72\x20\x75\x6E\x6F\x20\x6E\x75\x65\x76\x6F\x3F"); // NET_MESSAGE_ASK_INFO_CREATE
+static_assert(spaGameText[112] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x6F\x62\x74\x65\x6E\x65\x72\x20\x65\x6C\x20\x70\x65\x72\x66\x69\x6C\x20\x64\x65\x20\x6A\x75\x67\x61\x64\x6F\x72\x2E\x20\xBF\x52\x65\x69\x6E\x74\x65\x6E\x74\x61\x72\x3F"); // NET_MESSAGE_ASK_INFO_RETRY
+static_assert(spaGameText[113] == "\x43\x72\x65\x61\x72\x20\x75\x6E\x20\x70\x65\x72\x66\x69\x6C\x20\x6E\x75\x65\x76\x6F\x20\x72\x65\x69\x6E\x69\x63\x69\x61\x72\xE1\x20\x74\x75\x73\x20\x64\x61\x74\x6F\x73\x2E\x20\xBF\x43\x6F\x6E\x74\x69\x6E\x75\x61\x72\x3F"); // NET_MESSAGE_ASK_INFO_RECREATE
+static_assert(spaGameText[114] == "\x53\x65\x20\x65\x6E\x63\x6F\x6E\x74\x72\xF3\x20\x74\x75\x20\x70\x65\x72\x66\x69\x6C\x20\x65\x6E\x20\x65\x6C\x20\x73\x65\x72\x76\x69\x64\x6F\x72\x2E\x20\xBF\x52\x65\x73\x74\x61\x75\x72\x61\x72\x6C\x6F\x3F"); // NET_MESSAGE_ASK_INFO_RESTORE
+static_assert(spaGameText[115] == "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x6C\x20\x6D\x65\x6E\xFA\x20\x70\x72\x69\x6E\x63\x69\x70\x61\x6C\x3F"); // NET_MESSAGE_ASK_INFO_RETURN
+static_assert(spaGameText[116] == "\xBF\x47\x75\x61\x72\x64\x61\x72\x20\x65\x73\x74\x61\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x3F"); // NET_MESSAGE_ASK_REPLAYSAVE
+static_assert(spaGameText[117] == "\xBF\x44\x65\x73\x63\x61\x72\x67\x61\x72\x20\x6C\x61\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x20\x64\x65\x20\x65\x73\x74\x65\x20\x6A\x75\x67\x61\x64\x6F\x72\x3F"); // NET_MESSAGE_ASK_REPLAYDOWNLOAD
+static_assert(spaGameText[118] == "\xBF\x53\x61\x6C\x69\x72\x20\x64\x65\x20\x6C\x61\x20\x73\x61\x6C\x61\x3F"); // NET_MESSAGE_ASK_OUTROOM
+static_assert(spaGameText[119] == "\xBF\x44\x69\x73\x6F\x6C\x76\x65\x72\x20\x65\x73\x74\x61\x20\x73\x61\x6C\x61\x3F"); // NET_MESSAGE_ASK_OUTROOMFORHOST
+static_assert(spaGameText[120] == "\xBF\x45\x78\x70\x75\x6C\x73\x61\x72\x20\x61\x20\x65\x73\x74\x65\x20\x6D\x69\x65\x6D\x62\x72\x6F\x20\x64\x65\x20\x6C\x61\x20\x73\x61\x6C\x61\x3F"); // NET_MESSAGE_ASK_KICK
+static_assert(spaGameText[121] == "\xBF\x45\x6E\x74\x72\x65\x6E\x61\x72\x20\x6D\x69\x65\x6E\x74\x72\x61\x73\x20\x65\x73\x70\x65\x72\x61\x73\x20\x72\x69\x76\x61\x6C\x3F"); // NET_MESSAGE_ASK_TRAININGWAIT
+static_assert(spaGameText[122] == "\x53\x65\x20\x68\x61\x20\x75\x6E\x69\x64\x6F\x20\x75\x6E\x20\x6A\x75\x67\x61\x64\x6F\x72\x2E\x20\x56\x75\x65\x6C\x76\x65\x20\x61\x20\x6C\x61\x20\x73\x61\x6C\x61\x2E"); // NET_MESSAGE_PLAYERCOMING
+static_assert(spaGameText[123] == "\x4E\x6F\x20\x73\x65\x20\x65\x6E\x63\x6F\x6E\x74\x72\x61\x72\x6F\x6E\x20\x73\x61\x6C\x61\x73\x2E"); // NET_MESSAGE_ROOMZERO
+static_assert(spaGameText[124] == "\x53\x65\x20\x69\x6E\x74\x65\x72\x72\x75\x6D\x70\x69\x72\xE1\x20\x6C\x61\x20\x70\x61\x72\x74\x69\x64\x61\x20\x70\x61\x72\x61\x20\x61\x63\x65\x70\x74\x61\x72\x20\x6C\x61\x20\x69\x6E\x76\x69\x74\x61\x63\x69\xF3\x6E\x2E\x5C\x6E\x4E\x6F\x20\x73\x65\x20\x67\x75\x61\x72\x64\x61\x72\xE1\x20\x74\x75\x20\x70\x72\x6F\x67\x72\x65\x73\x6F\x2E"); // NET_MESSAGE_INVITE
+static_assert(spaGameText[125] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x65\x64\x65\x20\x61\x63\x65\x70\x74\x61\x72\x20\x6C\x61\x20\x69\x6E\x76\x69\x74\x61\x63\x69\xF3\x6E\x20\x64\x75\x72\x61\x6E\x74\x65\x20\x65\x73\x74\x61\x20\x6F\x70\x65\x72\x61\x63\x69\xF3\x6E\x2E"); // NET_MESSAGE_INVITE_ERROR
+static_assert(spaGameText[126] == "\x59\x61\x20\x65\x73\x74\xE1\x73\x20\x65\x6E\x20\x75\x6E\x61\x20\x73\x65\x73\x69\xF3\x6E\x2E\x20\x4E\x6F\x20\x70\x75\x65\x64\x65\x73\x20\x61\x63\x65\x70\x74\x61\x72\x20\x6C\x61\x20\x69\x6E\x76\x69\x74\x61\x63\x69\xF3\x6E\x2E"); // NET_MESSAGE_INVITE_SESSIONDOING
+static_assert(spaGameText[127] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x61\x63\x74\x75\x61\x6C\x69\x7A\x61\x72\x20\x65\x6C\x20\x70\x65\x72\x66\x69\x6C\x20\x64\x65\x20\x6A\x75\x67\x61\x64\x6F\x72\x2E"); // NET_MESSAGE_ERROR_INFOUPDATE
+static_assert(spaGameText[128] == "\xBF\x52\x65\x69\x6E\x74\x65\x6E\x74\x61\x72\x3F"); // NET_MESSAGE_SCOREUP_ASK_RETRY
+static_assert(spaGameText[129] == "\xBF\x53\x75\x62\x69\x72\x20\x74\x75\x20\x70\x75\x6E\x74\x75\x61\x63\x69\xF3\x6E\x3F\x5C\x6E\x28\x53\x6F\x6C\x6F\x20\x65\x6E\x74\x72\x61\x72\xE1\x20\x65\x6E\x20\x6C\x61\x20\x63\x6C\x61\x73\x69\x66\x69\x63\x61\x63\x69\xF3\x6E\x20\x73\x69\x20\x73\x75\x70\x65\x72\x61\x73\x20\x74\x75\x20\x72\xE9\x63\x6F\x72\x64\x2E\x29"); // NET_MESSAGE_SCOREUP_UPLOAD
+static_assert(spaGameText[130] == "\x53\x75\x62\x69\x65\x6E\x64\x6F\x20\x70\x75\x6E\x74\x75\x61\x63\x69\xF3\x6E\x2E\x2E\x2E"); // NET_MESSAGE_SCOREUP_SERVER_ACCESS
+static_assert(spaGameText[131] == "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x73\x75\x62\x69\x72\x20\x6C\x61\x20\x70\x75\x6E\x74\x75\x61\x63\x69\xF3\x6E\x2E"); // NET_MESSAGE_SCOREUP_ERROR_UPLOAD
+static_assert(spaGameText[132] == "\x43\x61\x72\x67\x61\x6E\x64\x6F\x2E\x2E\x2E"); // NET_MESSAGE_RANKING_GET
+static_assert(spaGameText[133] == "\x43\x6F\x6D\x70\x72\x6F\x62\x61\x6E\x64\x6F\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x63\x6F\x6E\x20\x65\x6C\x20\x72\x69\x76\x61\x6C\x2E\x20\x45\x73\x70\x65\x72\x61"); // NET_MESSAGE_CONNECT_CHECK
+struct TextRow { std::string_view value[7]; };
 inline constexpr TextRow strings[] = {
-    {{"\x25\x73\x0A\x0A\x91\xB1\x8D\x73\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48", "\x25\x73\x0A\x0A\x43\x6F\x6E\x74\x69\x6E\x75\x65\x3F", "\x25\x73\x0A\x0A\xCA\xC7\xB7\xF1\xBC\xCC\xD0\xF8\xA3\xBF", "\x25\x73\x0A\x0A\xB0\xE8\xBC\xD3\xC7\xCF\xBD\xC3\xB0\xDA\xBD\xC0\xB4\xCF\xB1\xEE\x3F", "\x25\x73\x0A\x0A\xCF\xF0\xEE\xE4\xEE\xEB\xE6\xE8\xF2\xFC\x3F"}},
-    {{"\x83\x47\x83\x89\x81\x5B", "\x45\x72\x72\x6F\x72", "\xB4\xED\xCE\xF3", "\xBF\xC0\xB7\xF9", "\xCE\xF8\xE8\xE1\xEA\xE0"}},
-    {{"\x83\x7D\x83\x62\x83\x60\x83\x93\x83\x4F\x92\x86", "\x4D\x61\x74\x63\x68\x69\x6E\x67", "\xD5\xFD\xD4\xDA\xC6\xA5\xC5\xE4", "\xB8\xC5\xC4\xAA\x20\xC1\xDF", "\xCF\xEE\xE4\xE1\xEE\xF0\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xE0"}},
-    {{"\x83\x7D\x83\x62\x83\x60\x83\x93\x83\x4F\x92\x86\x81\x45", "\x4D\x61\x74\x63\x68\x69\x6E\x67\x2E", "\xD5\xFD\xD4\xDA\xC6\xA5\xC5\xE4\x2E", "\xB8\xC5\xC4\xAA\x20\xC1\xDF\x2E", "\xCF\xEE\xE4\xE1\xEE\xF0\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xE0\x2E"}},
-    {{"\x83\x7D\x83\x62\x83\x60\x83\x93\x83\x4F\x92\x86\x81\x45\x81\x45", "\x4D\x61\x74\x63\x68\x69\x6E\x67\x2E\x2E", "\xD5\xFD\xD4\xDA\xC6\xA5\xC5\xE4\x2E\x2E", "\xB8\xC5\xC4\xAA\x20\xC1\xDF\x2E\x2E", "\xCF\xEE\xE4\xE1\xEE\xF0\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xE0\x2E\x2E"}},
-    {{"\x83\x7D\x83\x62\x83\x60\x83\x93\x83\x4F\x92\x86\x81\x45\x81\x45\x81\x45", "\x4D\x61\x74\x63\x68\x69\x6E\x67\x2E\x2E\x2E", "\xD5\xFD\xD4\xDA\xC6\xA5\xC5\xE4\x2E\x2E\x2E", "\xB8\xC5\xC4\xAA\x20\xC1\xDF\x2E\x2E\x2E", "\xCF\xEE\xE4\xE1\xEE\xF0\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xE0\x2E\x2E\x2E"}},
-    {{"\x91\x8A\x8E\xE8\x82\xC6\x82\xCC\x92\xCA\x90\x4D\x8F\xF3\x91\xD4\x82\xF0\x8A\x6D\x94\x46\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81\x42\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2", "\x43\x68\x65\x63\x6B\x69\x6E\x67\x20\x63\x6F\x6E\x6E\x65\x63\x74\x69\x6F\x6E\x20\x77\x69\x74\x68\x20\x6F\x70\x70\x6F\x6E\x65\x6E\x74\x2E\x20\x50\x6C\x65\x61\x73\x65\x20\x77\x61\x69\x74", "\xD5\xFD\xD4\xDA\xC8\xB7\xC8\xCF\xD3\xEB\xB6\xD4\xCA\xD6\xB5\xC4\xCD\xA8\xD0\xC5\xD7\xB4\xCC\xAC\xA3\xAC\xC7\xEB\xC9\xD4\xBA\xF2", "\xBB\xF3\xB4\xEB\xBF\xCD\xC0\xC7\x20\xC5\xEB\xBD\xC5\x20\xBB\xF3\xC5\xC2\xB8\xA6\x20\xC8\xAE\xC0\xCE\xC7\xCF\xB0\xED\x20\xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xC0\xE1\xBD\xC3\xB8\xB8\x20\xB1\xE2\xB4\xD9\xB7\xC1\x20\xC1\xD6\xBC\xBC\xBF\xE4", "\xCF\xF0\xEE\xE2\xE5\xF0\xEA\xE0\x20\xF1\xE2\xFF\xE7\xE8\x20\xF1\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xEE\xEC\x2E\x20\xCF\xEE\xE6\xE0\xEB\xF3\xE9\xF1\xF2\xE0\x2C\x20\xEF\xEE\xE4\xEE\xE6\xE4\xE8\xF2\xE5"}},
-    {{"\x91\x8A\x8E\xE8\x82\xC6\x82\xCC\x92\xCA\x90\x4D\x8F\xF3\x91\xD4\x82\xF0\x8A\x6D\x94\x46\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81\x42\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81\x45", "\x43\x68\x65\x63\x6B\x69\x6E\x67\x20\x63\x6F\x6E\x6E\x65\x63\x74\x69\x6F\x6E\x20\x77\x69\x74\x68\x20\x6F\x70\x70\x6F\x6E\x65\x6E\x74\x2E\x20\x50\x6C\x65\x61\x73\x65\x20\x77\x61\x69\x74\x2E", "\xD5\xFD\xD4\xDA\xC8\xB7\xC8\xCF\xD3\xEB\xB6\xD4\xCA\xD6\xB5\xC4\xCD\xA8\xD0\xC5\xD7\xB4\xCC\xAC\xA3\xAC\xC7\xEB\xC9\xD4\xBA\xF2\x2E", "\xBB\xF3\xB4\xEB\xBF\xCD\xC0\xC7\x20\xC5\xEB\xBD\xC5\x20\xBB\xF3\xC5\xC2\xB8\xA6\x20\xC8\xAE\xC0\xCE\xC7\xCF\xB0\xED\x20\xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xC0\xE1\xBD\xC3\xB8\xB8\x20\xB1\xE2\xB4\xD9\xB7\xC1\x20\xC1\xD6\xBC\xBC\xBF\xE4\x2E", "\xCF\xF0\xEE\xE2\xE5\xF0\xEA\xE0\x20\xF1\xE2\xFF\xE7\xE8\x20\xF1\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xEE\xEC\x2E\x20\xCF\xEE\xE6\xE0\xEB\xF3\xE9\xF1\xF2\xE0\x2C\x20\xEF\xEE\xE4\xEE\xE6\xE4\xE8\xF2\xE5\x2E"}},
-    {{"\x91\x8A\x8E\xE8\x82\xC6\x82\xCC\x92\xCA\x90\x4D\x8F\xF3\x91\xD4\x82\xF0\x8A\x6D\x94\x46\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81\x42\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81\x45\x81\x45", "\x43\x68\x65\x63\x6B\x69\x6E\x67\x20\x63\x6F\x6E\x6E\x65\x63\x74\x69\x6F\x6E\x20\x77\x69\x74\x68\x20\x6F\x70\x70\x6F\x6E\x65\x6E\x74\x2E\x20\x50\x6C\x65\x61\x73\x65\x20\x77\x61\x69\x74\x2E\x2E", "\xD5\xFD\xD4\xDA\xC8\xB7\xC8\xCF\xD3\xEB\xB6\xD4\xCA\xD6\xB5\xC4\xCD\xA8\xD0\xC5\xD7\xB4\xCC\xAC\xA3\xAC\xC7\xEB\xC9\xD4\xBA\xF2\x2E\x2E", "\xBB\xF3\xB4\xEB\xBF\xCD\xC0\xC7\x20\xC5\xEB\xBD\xC5\x20\xBB\xF3\xC5\xC2\xB8\xA6\x20\xC8\xAE\xC0\xCE\xC7\xCF\xB0\xED\x20\xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xC0\xE1\xBD\xC3\xB8\xB8\x20\xB1\xE2\xB4\xD9\xB7\xC1\x20\xC1\xD6\xBC\xBC\xBF\xE4\x2E\x2E", "\xCF\xF0\xEE\xE2\xE5\xF0\xEA\xE0\x20\xF1\xE2\xFF\xE7\xE8\x20\xF1\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xEE\xEC\x2E\x20\xCF\xEE\xE6\xE0\xEB\xF3\xE9\xF1\xF2\xE0\x2C\x20\xEF\xEE\xE4\xEE\xE6\xE4\xE8\xF2\xE5\x2E\x2E"}},
-    {{"\x91\x8A\x8E\xE8\x82\xC6\x82\xCC\x92\xCA\x90\x4D\x8F\xF3\x91\xD4\x82\xF0\x8A\x6D\x94\x46\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81\x42\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81\x45\x81\x45\x81\x45", "\x43\x68\x65\x63\x6B\x69\x6E\x67\x20\x63\x6F\x6E\x6E\x65\x63\x74\x69\x6F\x6E\x20\x77\x69\x74\x68\x20\x6F\x70\x70\x6F\x6E\x65\x6E\x74\x2E\x20\x50\x6C\x65\x61\x73\x65\x20\x77\x61\x69\x74\x2E\x2E\x2E", "\xD5\xFD\xD4\xDA\xC8\xB7\xC8\xCF\xD3\xEB\xB6\xD4\xCA\xD6\xB5\xC4\xCD\xA8\xD0\xC5\xD7\xB4\xCC\xAC\xA3\xAC\xC7\xEB\xC9\xD4\xBA\xF2\x2E\x2E\x2E", "\xBB\xF3\xB4\xEB\xBF\xCD\xC0\xC7\x20\xC5\xEB\xBD\xC5\x20\xBB\xF3\xC5\xC2\xB8\xA6\x20\xC8\xAE\xC0\xCE\xC7\xCF\xB0\xED\x20\xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xC0\xE1\xBD\xC3\xB8\xB8\x20\xB1\xE2\xB4\xD9\xB7\xC1\x20\xC1\xD6\xBC\xBC\xBF\xE4\x2E\x2E\x2E", "\xCF\xF0\xEE\xE2\xE5\xF0\xEA\xE0\x20\xF1\xE2\xFF\xE7\xE8\x20\xF1\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xEE\xEC\x2E\x20\xCF\xEE\xE6\xE0\xEB\xF3\xE9\xF1\xF2\xE0\x2C\x20\xEF\xEE\xE4\xEE\xE6\xE4\xE8\xF2\xE5\x2E\x2E\x2E"}},
-    {{"\x83\x51\x81\x5B\x83\x80\x82\xF0\x8F\x49\x97\xB9\x82\xB5\x82\xDC\x82\xB7\x81\x41\x82\xE6\x82\xEB\x82\xB5\x82\xA2\x82\xC5\x82\xB7\x82\xA9\x81\x48", "\x51\x75\x69\x74\x20\x74\x68\x65\x20\x67\x61\x6D\x65\x3F", "\xC8\xB7\xB6\xA8\xD2\xAA\xCD\xCB\xB3\xF6\xD3\xCE\xCF\xB7\xC2\xF0\xA3\xBF", "\xB0\xD4\xC0\xD3\xC0\xBB\x20\xC1\xBE\xB7\xE1\xC7\xD5\xB4\xCF\xB4\xD9\x2E\x20\xB0\xE8\xBC\xD3\xC7\xCF\xBD\xC3\xB0\xDA\xBD\xC0\xB4\xCF\xB1\xEE\x3F", "\xC2\xFB\xE9\xF2\xE8\x20\xE8\xE7\x20\xE8\xE3\xF0\xFB\x3F"}},
-    {{"\x83\x5E\x83\x43\x83\x67\x83\x8B\x89\xE6\x96\xCA\x82\xD6\x96\xDF\x82\xE8\x82\xDC\x82\xB7\x81\x41\x82\xE6\x82\xEB\x82\xB5\x82\xA2\x82\xC5\x82\xB7\x82\xA9\x81\x48", "\x52\x65\x74\x75\x72\x6E\x20\x74\x6F\x20\x74\x68\x65\x20\x74\x69\x74\x6C\x65\x20\x73\x63\x72\x65\x65\x6E\x3F", "\xC8\xB7\xB6\xA8\xD2\xAA\xB7\xB5\xBB\xD8\xB1\xEA\xCC\xE2\xBB\xAD\xC3\xE6\xC2\xF0\xA3\xBF", "\xC5\xB8\xC0\xCC\xC6\xB2\x20\xC8\xAD\xB8\xE9\xC0\xB8\xB7\xCE\x20\xB5\xB9\xBE\xC6\xB0\xA9\xB4\xCF\xB4\xD9\x2E\x20\xB0\xE8\xBC\xD3\xC7\xCF\xBD\xC3\xB0\xDA\xBD\xC0\xB4\xCF\xB1\xEE\x3F", "\xC2\xE5\xF0\xED\xF3\xF2\xFC\xF1\xFF\x20\xED\xE0\x20\xF2\xE8\xF2\xF3\xEB\xFC\xED\xFB\xE9\x20\xFD\xEA\xF0\xE0\xED\x3F"}},
-    {{"\x56\x2D\x53\x79\x6E\x63\x95\xCF\x8D\x58\x82\xCC\x94\xBD\x89\x66\x82\xCC\x82\xBD\x82\xDF\x82\xC9\x83\x51\x81\x5B\x83\x80\x82\xF0\x8D\xC4\x8B\x4E\x93\xAE\x82\xB5\x82\xC4\x82\xE6\x82\xEB\x82\xB5\x82\xA2\x82\xC5\x82\xB7\x82\xA9\x81\x48", "\x52\x65\x73\x74\x61\x72\x74\x20\x74\x68\x65\x20\x67\x61\x6D\x65\x20\x74\x6F\x20\x61\x70\x70\x6C\x79\x20\x74\x68\x65\x20\x56\x2D\x53\x79\x6E\x63\x20\x63\x68\x61\x6E\x67\x65\x3F", "\xCE\xAA\xCA\xB9\xB4\xB9\xD6\xB1\xCD\xAC\xB2\xBD\xC9\xE8\xD6\xC3\xC9\xFA\xD0\xA7\xA3\xAC\xCA\xC7\xB7\xF1\xD6\xD8\xC6\xF4\xD3\xCE\xCF\xB7\xA3\xBF", "\xBC\xF6\xC1\xF7\x20\xB5\xBF\xB1\xE2\xC8\xAD\x20\xBA\xAF\xB0\xE6\xC0\xBB\x20\xC0\xFB\xBF\xEB\xC7\xCF\xB1\xE2\x20\xC0\xA7\xC7\xD8\x20\xB0\xD4\xC0\xD3\xC0\xBB\x20\xC0\xE7\xBD\xC3\xC0\xDB\xC7\xCF\xBD\xC3\xB0\xDA\xBD\xC0\xB4\xCF\xB1\xEE\x3F", "\xCF\xE5\xF0\xE5\xE7\xE0\xEF\xF3\xF1\xF2\xE8\xF2\xFC\x20\xE8\xE3\xF0\xF3\x20\xE4\xEB\xFF\x20\xEF\xF0\xE8\xEC\xE5\xED\xE5\xED\xE8\xFF\x20\xED\xE0\xF1\xF2\xF0\xEE\xE5\xEA\x20\x56\x2D\x53\x79\x6E\x63\x3F"}},
-    {{"\x83\x51\x81\x5B\x83\x80\x82\xF0\x8F\x49\x97\xB9\x82\xB5\x82\xDC\x82\xB7\x81\x41\x82\xE6\x82\xEB\x82\xB5\x82\xA2\x82\xC5\x82\xB7\x82\xA9\x81\x48", "\x51\x75\x69\x74\x20\x74\x68\x65\x20\x67\x61\x6D\x65\x3F", "\xC8\xB7\xB6\xA8\xD2\xAA\xCD\xCB\xB3\xF6\xD3\xCE\xCF\xB7\xC2\xF0\xA3\xBF", "\xB0\xD4\xC0\xD3\xC0\xBB\x20\xC1\xBE\xB7\xE1\xC7\xD5\xB4\xCF\xB4\xD9\x2E\x20\xB0\xE8\xBC\xD3\xC7\xCF\xBD\xC3\xB0\xDA\xBD\xC0\xB4\xCF\xB1\xEE\x3F", "\xC2\xFB\xE9\xF2\xE8\x20\xE8\xE7\x20\xE8\xE3\xF0\xFB\x3F"}},
-    {{"\x20\x81\x75\x83\x74\x83\x48\x83\x8B\x83\x5F\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xDC\x82\xB9\x82\xF1\x81\x76", "\x20\x5B\x46\x6F\x6C\x64\x65\x72\x20\x6E\x6F\x74\x20\x66\x6F\x75\x6E\x64\x5D", "\x20\xA1\xB8\xCE\xC4\xBC\xFE\xBC\xD0\xB2\xBB\xB4\xE6\xD4\xDA\xA1\xB9", "\x20\xA1\xB8\xC6\xFA\xB4\xF5\xB0\xA1\x20\xC1\xB8\xC0\xE7\xC7\xCF\xC1\xF6\x20\xBE\xCA\xBD\xC0\xB4\xCF\xB4\xD9\xA1\xB9", "\x20\x5B\xCF\xE0\xEF\xEA\xE0\x20\xED\xE5\x20\xED\xE0\xE9\xE4\xE5\xED\xE0\x5D"}},
-    {{"\x20\x81\x75\x83\x8A\x83\x76\x83\x8C\x83\x43\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xDC\x82\xB9\x82\xF1\x81\x76", "\x20\x5B\x52\x65\x70\x6C\x61\x79\x20\x66\x69\x6C\x65\x20\x6E\x6F\x74\x20\x66\x6F\x75\x6E\x64\x5D", "\x20\xA1\xB8\xC2\xBC\xCF\xF1\xCE\xC4\xBC\xFE\xB2\xBB\xB4\xE6\xD4\xDA\xA1\xB9", "\x20\xA1\xB8\xB8\xAE\xC7\xC3\xB7\xB9\xC0\xCC\x20\xC6\xC4\xC0\xCF\xC0\xCC\x20\xC1\xB8\xC0\xE7\xC7\xCF\xC1\xF6\x20\xBE\xCA\xBD\xC0\xB4\xCF\xB4\xD9\xA1\xB9", "\x20\x5B\xD4\xE0\xE9\xEB\x20\xEF\xEE\xE2\xF2\xEE\xF0\xE0\x20\xED\xE5\x20\xED\xE0\xE9\xE4\xE5\xED\x5D"}},
-    {{"\x83\x56\x83\x49\x83\x93", "\x53\x69\x6F\x6E", "\xD7\xCF\xD4\xB7", "\xBD\xC3\xBF\xC2", "\xD1\xE8\xEE\xED"}},
-    {{"\x83\x41\x83\x8B\x83\x4E\x83\x46\x83\x43\x83\x68", "\x41\x72\x63\x75\x65\x69\x64", "\xB0\xAE\xB6\xFB\xBF\xFC\xCC\xD8", "\xBE\xCB\xC4\xF9\xC0\xCC\xB5\xE5", "\xC0\xF0\xEA\xE2\xE5\xE9\xE4"}},
-    {{"\x83\x56\x83\x47\x83\x8B", "\x43\x69\x65\x6C", "\xCF\xA3\xD2\xAE\xB6\xFB", "\xBD\xC3\xBF\xA4", "\xD1\xE8\xFD\xEB\xFC"}},
-    {{"\x89\x93\x96\xEC\x8F\x48\x97\x74", "\x54\x6F\x68\x6E\x6F\x20\x41\x6B\x69\x68\x61", "\xD4\xB6\xD2\xB0\xC7\xEF\xD2\xB6", "\xC5\xE4\xBF\xC0\xB3\xEB\x20\xBE\xC6\xC5\xB0\xC7\xCF", "\xD2\xEE\xED\xEE\x20\xC0\xEA\xE8\xF5\xE0"}},
-    {{"\xE3\xC5\x90\x89", "\x48\x69\x73\x75\x69", "\xF4\xE4\xB4\xE4", "\xC8\xF7\xBD\xBA\xC0\xCC", "\xD5\xE8\xF1\xF3\xE8"}},
-    {{"\xE0\xE6\xE0\xDF", "\x4B\x6F\x68\x61\x6B\x75", "\xE7\xFA\xE7\xEA", "\xC4\xDA\xC7\xCF\xC4\xED", "\xCA\xEE\xF5\xE0\xEA\xF3"}},
-    {{"\xE3\xC5\x90\x89\x81\x95\xE0\xE6\xE0\xDF", "\x48\x69\x73\x75\x69\x20\x26\x20\x4B\x6F\x68\x61\x6B\x75", "\xF4\xE4\xB4\xE4\xA3\xA6\xE7\xFA\xE7\xEA", "\xC8\xF7\xBD\xBA\xC0\xCC\x20\x26\x20\xC4\xDA\xC7\xCF\xC4\xED", "\xD5\xE8\xF1\xF3\xE8\x20\xE8\x20\xCA\xEE\xF5\xE0\xEA\xF3"}},
-    {{"\x89\x93\x96\xEC\x8E\x75\x8B\x4D", "\x54\x6F\x68\x6E\x6F\x20\x53\x68\x69\x6B\x69", "\xD4\xB6\xD2\xB0\xD6\xBE\xB9\xF3", "\xC5\xE4\xBF\xC0\xB3\xEB\x20\xBD\xC3\xC5\xB0", "\xD2\xEE\xED\xEE\x20\xD1\xE8\xEA\xE8"}},
-    {{"\x97\x4C\x8A\xD4\x93\x73\x8C\xC3", "\x41\x72\x69\x6D\x61\x20\x4D\x69\x79\x61\x6B\x6F", "\xD3\xD0\xBC\xE4\xB6\xBC\xB9\xC5", "\xBE\xC6\xB8\xAE\xB8\xB6\x20\xB9\xCC\xBE\xDF\xC4\xDA", "\xC0\xF0\xE8\xEC\xE0\x20\xCC\xE8\xFF\xEA\xEE"}},
-    {{"\x83\x8F\x83\x89\x83\x4C\x83\x41\x82\xCC\x96\xE9", "\x57\x61\x6C\x6C\x61\x63\x68\x69\x61", "\xCD\xDF\xC0\xAD\xC6\xEB\xD1\xC7\xD6\xAE\xD2\xB9", "\xBF\xD0\xB6\xF3\xC5\xB0\xBE\xC6\xC0\xC7\x20\xB9\xE3", "\xCD\xEE\xF7\xFC\x20\xC2\xE0\xEB\xE0\xF5\xE8\xE8"}},
-    {{"\x83\x6C\x83\x8D\x81\x45\x83\x4A\x83\x49\x83\x58", "\x4E\x72\x76\x6E\x71\x73\x72\x20\x43\x68\x61\x6F\x73", "\xC4\xE1\xC2\xBB\xA1\xA4\xBF\xA8\xB0\xC2\xCB\xB9", "\xB3\xD7\xB7\xCE\x20\xC4\xAB\xBF\xC0\xBD\xBA", "\xCD\xE5\xF0\xEE\x20\xD5\xE0\xEE\xF1"}},
-    {{"\x8B\x7A\x8C\x8C\x8B\x53\x83\x56\x83\x49\x83\x93", "\x56\x61\x6D\x70\x69\x72\x65\x20\x53\x69\x6F\x6E", "\xCE\xFC\xD1\xAA\xB9\xED\xD7\xCF\xD4\xB7", "\xC8\xED\xC7\xF7\xB1\xCD\x20\xBD\xC3\xBF\xC2", "\xC2\xE0\xEC\xEF\xE8\xF0\x20\xD1\xE8\xEE\xED"}},
-    {{"\x96\x5C\x91\x96\x83\x41\x83\x8B\x83\x4E\x83\x46\x83\x43\x83\x68", "\x52\x65\x64\x20\x41\x72\x63\x75\x65\x69\x64", "\xB1\xA9\xD7\xDF\xB0\xAE\xB6\xFB\xBF\xFC\xCC\xD8", "\xC6\xF8\xC1\xD6\x20\xBE\xCB\xC4\xF9\xC0\xCC\xB5\xE5", "\xCA\xF0\xE0\xF1\xED\xE0\xFF\x20\xC0\xF0\xEA\xE2\xE5\xE9\xE4"}},
-    {{"\x90\xD4\x8E\xE5\x8F\x48\x97\x74", "\x56\x65\x72\x6D\x69\x6C\x69\x6F\x6E\x20\x41\x6B\x69\x68\x61", "\xB3\xE0\xD6\xF7\xC7\xEF\xD2\xB6", "\xC0\xFB\xC1\xD6\x20\xBE\xC6\xC5\xB0\xC7\xCF", "\xC0\xEB\xE0\xFF\x20\xC0\xEA\xE8\xF5\xE0"}},
-    {{"\x83\x81\x83\x4A\x83\x71\x83\x58\x83\x43", "\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69", "\xBB\xFA\xD0\xB5\xF4\xE4\xB4\xE4", "\xB8\xDE\xC4\xAB\xC8\xF7\xBD\xBA\xC0\xCC", "\xCC\xE5\xF5\xE0\x2D\xD5\xE8\xF1\xF3\xE8"}},
-    {{"\x8E\xB5\x96\xE9\x8E\x75\x8B\x4D", "\x4E\x61\x6E\x61\x79\x61\x20\x53\x68\x69\x6B\x69", "\xC6\xDF\xD2\xB9\xD6\xBE\xB9\xF3", "\xB3\xAA\xB3\xAA\xBE\xDF\x20\xBD\xC3\xC5\xB0", "\xCD\xE0\xED\xE0\xFF\x20\xD1\xE8\xEA\xE8"}},
-    {{"\x8B\x7C\x92\xCB\x82\xB3\x82\xC2\x82\xAB", "\x59\x75\x6D\x69\x7A\x75\x6B\x61\x20\x53\x61\x74\x73\x75\x6B\x69", "\xB9\xAD\xDA\xA3\xCE\xE5\xD4\xC2", "\xC0\xAF\xB9\xCC\xC1\xEE\xC4\xAB\x20\xBB\xE7\xC3\xF7\xC5\xB0", "\xDE\xEC\xE8\xE4\xE7\xF3\xEA\xE0\x20\xD1\xE0\xF6\xF3\xEA\xE8"}},
-    {{"\x83\x8C\x83\x93", "\x4C\x65\x6E", "\xC1\xAB", "\xB7\xBB", "\xCB\xE5\xED"}},
-    {{"\x8A\xAE\x91\x53\x95\x90\x91\x95\x83\x56\x83\x47\x83\x8B", "\x50\x6F\x77\x65\x72\x65\x64\x20\x43\x69\x65\x6C", "\xCD\xEA\xC8\xAB\xCE\xE4\xD7\xB0\xCF\xA3\xD2\xAE\xB6\xFB", "\xBF\xCF\xC0\xFC\xB9\xAB\xC0\xE5\x20\xBD\xC3\xBF\xA4", "\xC2\xEE\xEE\xF0\xF3\xE6\xB8\xED\xED\xE0\xFF\x20\xD1\xE8\xFD\xEB\xFC"}},
-    {{"\x83\x6C\x83\x52\x83\x41\x83\x8B\x83\x4E", "\x4E\x65\x63\x6F\x2D\x41\x72\x63", "\xC3\xA8\xBC\xA7", "\xB3\xD7\xC4\xDA\xBE\xCB\xC5\xA9", "\xCD\xE5\xEA\xEE\x2D\xC0\xF0\xEA"}},
-    {{"\x91\x93\x8D\xE8\x90\xC2\x8E\x71", "\x41\x6F\x7A\x61\x6B\x69\x20\x41\x6F\x6B\x6F", "\xB2\xD4\xC6\xE9\xC7\xE0\xD7\xD3", "\xBE\xC6\xBF\xC0\xC0\xDA\xC5\xB0\x20\xBE\xC6\xBF\xC0\xC4\xDA", "\xC0\xEE\xE4\xE7\xE0\xEA\xE8\x20\xC0\xEE\xEA\xEE"}},
-    {{"\x94\x92\x83\x8C\x83\x93", "\x57\x68\x69\x74\x65\x20\x4C\x65\x6E", "\xB0\xD7\xC1\xAB", "\xC8\xAD\xC0\xCC\xC6\xAE\x20\xB7\xBB", "\xC1\xE5\xEB\xE0\xFF\x20\xCB\xE5\xED"}},
-    {{"\x83\x6C\x83\x52\x83\x41\x83\x8B\x83\x4E\x81\x45\x83\x4A\x83\x49\x83\x58", "\x4E\x65\x63\x6F\x2D\x41\x72\x63\x20\x43\x68\x61\x6F\x73", "\xBB\xEC\xE3\xE7\xC3\xA8\xBC\xA7", "\xB3\xD7\xC4\xDA\xBE\xCB\xC5\xA9\x20\xC4\xAB\xBF\xC0\xBD\xBA", "\xCD\xE5\xEA\xEE\x2D\xC0\xF0\xEA\x20\xD5\xE0\xEE\xF1"}},
-    {{"\xE7\x61\x8A\xD4\x8D\x67\x96\x80", "\x4B\x69\x73\x68\x69\x6D\x61\x20\x4B\x6F\x75\x6D\x61", "\xD4\xFE\xBC\xE4\xBA\xEC\xC4\xA6", "\xC5\xB0\xBD\xC3\xB8\xB6\x20\xC4\xDA\xBF\xEC\xB8\xB6", "\xCA\xE8\xF1\xE8\xEC\xE0\x20\xCA\xEE\xF3\xEC\xE0"}},
-    {{"\x89\x93\x96\xEC\x8F\x48\x97\x74\x81\x69\x90\xA7\x95\x9E\x81\x6A", "\x54\x6F\x68\x6E\x6F\x20\x41\x6B\x69\x68\x61\x20\x28\x55\x6E\x69\x66\x6F\x72\x6D\x29", "\xD4\xB6\xD2\xB0\xC7\xEF\xD2\xB6\xA3\xA8\xD6\xC6\xB7\xFE\xA3\xA9", "\xC5\xE4\xBF\xC0\xB3\xEB\x20\xBE\xC6\xC5\xB0\xC7\xCF\x28\xB1\xB3\xBA\xB9\x29", "\xD2\xEE\xED\xEE\x20\xC0\xEA\xE8\xF5\xE0\x20\x28\xF4\xEE\xF0\xEC\xE0\x29"}},
-    {{"\x83\x8A\x81\x5B\x83\x59\x83\x6F\x83\x43\x83\x74\x83\x46", "\x52\x69\x65\x73\x62\x79\x66\x65", "\xC0\xF2\xD7\xC8\xB0\xDD\xEC\xB3", "\xB8\xAE\xC1\xEE\xB9\xD9\xC0\xCC\xC6\xE4", "\xD0\xE8\xE7\xE1\xE0\xE9\xF4\xE5"}},
-    {{"\x83\x8D\x83\x41", "\x52\x6F\x61", "\xC2\xDE\xD1\xC7", "\xB7\xCE\xBE\xC6", "\xD0\xEE\xE0"}},
-    {{"\x83\x6C\x83\x52\x81\x95\x83\x81\x83\x4A\x83\x71\x83\x58\x83\x43", "\x4E\x65\x63\x6F\x20\x26\x20\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69", "\xC3\xA8\xBC\xA7\xA3\xA6\xBB\xFA\xD0\xB5\xF4\xE4\xB4\xE4", "\xB3\xD7\xC4\xDA\x20\x26\x20\xB8\xDE\xC4\xAB\xC8\xF7\xBD\xBA\xC0\xCC", "\xCD\xE5\xEA\xEE\x20\xE8\x20\xCC\xE5\xF5\xE0\x2D\xD5\xE8\xF1\xF3\xE8"}},
-    {{"\xE0\xE6\xE0\xDF\x81\x95\x83\x81\x83\x4A\x83\x71\x83\x58\x83\x43", "\x4B\x6F\x68\x61\x6B\x75\x20\x26\x20\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69", "\xE7\xFA\xE7\xEA\xA3\xA6\xBB\xFA\xD0\xB5\xF4\xE4\xB4\xE4", "\xC4\xDA\xC7\xCF\xC4\xED\x20\x26\x20\xB8\xDE\xC4\xAB\xC8\xF7\xBD\xBA\xC0\xCC", "\xCA\xEE\xF5\xE0\xEA\xF3\x20\xE8\x20\xCC\xE5\xF5\xE0\x2D\xD5\xE8\xF1\xF3\xE8"}},
-    {{"\x97\xBC\x8B\x56\x8E\xAE", "\x52\x79\x6F\x75\x67\x69\x20\x53\x68\x69\x6B\x69", "\xC1\xBD\xD2\xC7\xCA\xBD", "\xB7\xE1\xBF\xEC\xB1\xE2\x20\xBD\xC3\xC5\xB0", "\xD0\xB8\xE3\xE8\x20\xD1\xE8\xEA\xE8"}},
-    {{"\x90\x5E\x91\x63\x83\x41\x83\x8B\x83\x4E\x83\x46\x83\x43\x83\x68", "\x41\x72\x63\x68\x65\x74\x79\x70\x65\x3A\x20\x45\x61\x72\x74\x68", "\xD5\xE6\xD7\xE6\xB0\xAE\xB6\xFB\xBF\xFC\xCC\xD8", "\xBE\xC6\xC5\xB0\xC5\xB8\xC0\xD4\x3A\x20\xBE\xEE\xBD\xBA", "\xC0\xF0\xF5\xE5\xF2\xE8\xEF\x3A\x20\xC7\xE5\xEC\xEB\xFF"}},
-    {{"\x95\x73\x96\xBE\x82\xC8\x83\x4C\x83\x83\x83\x89\x83\x4E\x83\x5E\x81\x5B", "\x55\x6E\x6B\x6E\x6F\x77\x6E\x20\x63\x68\x61\x72\x61\x63\x74\x65\x72", "\xCE\xB4\xD6\xAA\xBD\xC7\xC9\xAB", "\xBE\xCB\x20\xBC\xF6\x20\xBE\xF8\xB4\xC2\x20\xC4\xB3\xB8\xAF\xC5\xCD", "\xCD\xE5\xE8\xE7\xE2\xE5\xF1\xF2\xED\xFB\xE9\x20\xEF\xE5\xF0\xF1\xEE\xED\xE0\xE6"}},
-    {{"\x95\x73\x96\xBE\x82\xC8\x83\x4C\x83\x83\x83\x89\x83\x4E\x83\x5E\x81\x5B", "\x55\x6E\x6B\x6E\x6F\x77\x6E\x20\x63\x68\x61\x72\x61\x63\x74\x65\x72", "\xCE\xB4\xD6\xAA\xBD\xC7\xC9\xAB", "\xBE\xCB\x20\xBC\xF6\x20\xBE\xF8\xB4\xC2\x20\xC4\xB3\xB8\xAF\xC5\xCD", "\xCD\xE5\xE8\xE7\xE2\xE5\xF1\xF2\xED\xFB\xE9\x20\xEF\xE5\xF0\xF1\xEE\xED\xE0\xE6"}},
-    {{"\x83\x8A\x83\x76\x83\x8C\x83\x43\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xCC\x83\x6F\x81\x5B\x83\x57\x83\x87\x83\x93\x82\xAA\x88\xE1\x82\xA2\x82\xDC\x82\xB7", "\x49\x6E\x63\x6F\x6D\x70\x61\x74\x69\x62\x6C\x65\x20\x72\x65\x70\x6C\x61\x79\x20\x76\x65\x72\x73\x69\x6F\x6E", "\xC2\xBC\xCF\xF1\xCE\xC4\xBC\xFE\xB0\xE6\xB1\xBE\xB2\xBB\xC6\xA5\xC5\xE4", "\xB8\xAE\xC7\xC3\xB7\xB9\xC0\xCC\x20\xC6\xC4\xC0\xCF\xC0\xC7\x20\xB9\xF6\xC0\xFC\xC0\xCC\x20\xB4\xD9\xB8\xA8\xB4\xCF\xB4\xD9", "\xCD\xE5\xF1\xEE\xE2\xEC\xE5\xF1\xF2\xE8\xEC\xE0\xFF\x20\xE2\xE5\xF0\xF1\xE8\xFF\x20\xF4\xE0\xE9\xEB\xE0\x20\xEF\xEE\xE2\xF2\xEE\xF0\xE0"}},
-    {{"\x90\x65\x83\x74\x83\x48\x83\x8B\x83\x5F\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xDC\x82\xB9\x82\xF1\x81\x41\x88\xEA\x93\x78\x83\x74\x83\x40\x83\x43\x83\x8B\x83\x81\x83\x6A\x83\x85\x81\x5B\x82\xF0\x8F\x49\x97\xB9\x82\xB3\x82\xB9\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2", "\x50\x61\x72\x65\x6E\x74\x20\x66\x6F\x6C\x64\x65\x72\x20\x6E\x6F\x74\x20\x66\x6F\x75\x6E\x64\x2E\x20\x43\x6C\x6F\x73\x65\x20\x74\x68\x65\x20\x66\x69\x6C\x65\x20\x6D\x65\x6E\x75\x20\x66\x69\x72\x73\x74\x2E", "\xC9\xCF\xBC\xB6\xCE\xC4\xBC\xFE\xBC\xD0\xB2\xBB\xB4\xE6\xD4\xDA\xA3\xAC\xC7\xEB\xCF\xC8\xB9\xD8\xB1\xD5\xCE\xC4\xBC\xFE\xB2\xCB\xB5\xA5", "\xBB\xF3\xC0\xA7\x20\xC6\xFA\xB4\xF5\xB0\xA1\x20\xC1\xB8\xC0\xE7\xC7\xCF\xC1\xF6\x20\xBE\xCA\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xC6\xC4\xC0\xCF\x20\xB8\xDE\xB4\xBA\xB8\xA6\x20\xC7\xD1\x20\xB9\xF8\x20\xB4\xDD\xBE\xC6\x20\xC1\xD6\xBC\xBC\xBF\xE4", "\xD0\xEE\xE4\xE8\xF2\xE5\xEB\xFC\xF1\xEA\xE0\xFF\x20\xEF\xE0\xEF\xEA\xE0\x20\xED\xE5\x20\xED\xE0\xE9\xE4\xE5\xED\xE0\x2E\x20\xC7\xE0\xEA\xF0\xEE\xE9\xF2\xE5\x20\xEC\xE5\xED\xFE\x20\xF4\xE0\xE9\xEB\xEE\xE2\x2E"}},
-    {{"\x83\x74\x83\x48\x83\x8B\x83\x5F\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xDC\x82\xB9\x82\xF1", "\x46\x6F\x6C\x64\x65\x72\x20\x6E\x6F\x74\x20\x66\x6F\x75\x6E\x64", "\xCE\xC4\xBC\xFE\xBC\xD0\xB2\xBB\xB4\xE6\xD4\xDA", "\xC6\xFA\xB4\xF5\xB0\xA1\x20\xC1\xB8\xC0\xE7\xC7\xCF\xC1\xF6\x20\xBE\xCA\xBD\xC0\xB4\xCF\xB4\xD9", "\xCF\xE0\xEF\xEA\xE0\x20\xED\xE5\x20\xED\xE0\xE9\xE4\xE5\xED\xE0"}},
-    {{"\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xC8\x82\xA2\x82\xA9\x81\x41\x95\x73\x96\xBE\x82\xC8\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xC5\x82\xB7", "\x4D\x69\x73\x73\x69\x6E\x67\x20\x6F\x72\x20\x75\x6E\x72\x65\x63\x6F\x67\x6E\x69\x7A\x65\x64\x20\x66\x69\x6C\x65", "\xCE\xC4\xBC\xFE\xB2\xBB\xB4\xE6\xD4\xDA\xBB\xF2\xCE\xAA\xCE\xB4\xD6\xAA\xCE\xC4\xBC\xFE", "\xC6\xC4\xC0\xCF\xC0\xCC\x20\xC1\xB8\xC0\xE7\xC7\xCF\xC1\xF6\x20\xBE\xCA\xB0\xC5\xB3\xAA\x20\xBE\xCB\x20\xBC\xF6\x20\xBE\xF8\xB4\xC2\x20\xC6\xC4\xC0\xCF\xC0\xD4\xB4\xCF\xB4\xD9", "\xD4\xE0\xE9\xEB\x20\xED\xE5\x20\xED\xE0\xE9\xE4\xE5\xED\x20\xE8\xEB\xE8\x20\xE8\xEC\xE5\xE5\xF2\x20\xED\xE5\xE8\xE7\xE2\xE5\xF1\xF2\xED\xFB\xE9\x20\xF4\xEE\xF0\xEC\xE0\xF2"}},
-    {{"\x88\xEA\x82\xC2\x8F\xE3\x82\xCC\x83\x74\x83\x48\x83\x8B\x83\x5F\x82\xD6", "\x47\x6F\x20\x75\x70\x20\x6F\x6E\x65\x20\x66\x6F\x6C\x64\x65\x72", "\xB7\xB5\xBB\xD8\xC9\xCF\xD2\xBB\xBC\xB6\xCE\xC4\xBC\xFE\xBC\xD0", "\xBB\xF3\xC0\xA7\x20\xC6\xFA\xB4\xF5\xB7\xCE", "\xCD\xE0\x20\xF3\xF0\xEE\xE2\xE5\xED\xFC\x20\xE2\xE2\xE5\xF0\xF5"}},
-    {{"\x83\x8A\x83\x76\x83\x8C\x83\x43\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xCC\x83\x54\x83\x43\x83\x59\x82\xAA\x91\xE5\x82\xAB\x82\xB7\x82\xAC\x82\xE9", "\x52\x65\x70\x6C\x61\x79\x20\x66\x69\x6C\x65\x20\x74\x6F\x6F\x20\x6C\x61\x72\x67\x65", "\xC2\xBC\xCF\xF1\xCE\xC4\xBC\xFE\xCC\xE5\xBB\xFD\xB9\xFD\xB4\xF3", "\xB8\xAE\xC7\xC3\xB7\xB9\xC0\xCC\x20\xC6\xC4\xC0\xCF\x20\xC5\xA9\xB1\xE2\xB0\xA1\x20\xB3\xCA\xB9\xAB\x20\xC5\xAE\xB4\xCF\xB4\xD9", "\xD4\xE0\xE9\xEB\x20\xEF\xEE\xE2\xF2\xEE\xF0\xE0\x20\xF1\xEB\xE8\xF8\xEA\xEE\xEC\x20\xE2\xE5\xEB\xE8\xEA"}},
-    {{"\x20\x8B\x4E\x93\xAE\x83\x81\x83\x6A\x83\x85\x81\x5B", "\x20\x53\x74\x61\x72\x74\x75\x70\x20\x4D\x65\x6E\x75", "\x20\xC6\xF4\xB6\xAF\xB2\xCB\xB5\xA5", "\x20\xBD\xC3\xC0\xDB\x20\xB8\xDE\xB4\xBA", "\x20\xCC\xE5\xED\xFE\x20\xE7\xE0\xEF\xF3\xF1\xEA\xE0"}},
-    {{"\x42\x47\x83\x66\x81\x5B\x83\x5E\x82\xAA\x90\xB3\x8F\xED\x82\xC9\x93\x57\x8A\x4A\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81\x41\x83\x66\x81\x5B\x83\x5E\x82\xCC\x83\x6F\x81\x5B\x83\x57\x83\x87\x83\x93\x82\xAA\x8C\xC3\x82\xA2\x89\xC2\x94\x5C\x90\xAB\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB7", "\x43\x6F\x75\x6C\x64\x20\x6E\x6F\x74\x20\x75\x6E\x70\x61\x63\x6B\x20\x62\x61\x63\x6B\x67\x72\x6F\x75\x6E\x64\x20\x64\x61\x74\x61\x2E\x20\x49\x74\x20\x6D\x61\x79\x20\x62\x65\x20\x6F\x75\x74\x20\x6F\x66\x20\x64\x61\x74\x65\x2E", "\xCE\xDE\xB7\xA8\xD5\xFD\xB3\xA3\xD5\xB9\xBF\xAA\xB1\xB3\xBE\xB0\xCA\xFD\xBE\xDD\xA3\xAC\xCA\xFD\xBE\xDD\xB0\xE6\xB1\xBE\xBF\xC9\xC4\xDC\xB9\xFD\xBE\xC9", "\xB9\xE8\xB0\xE6\x20\xB5\xA5\xC0\xCC\xC5\xCD\xB8\xA6\x20\xC1\xA4\xBB\xF3\xC0\xFB\xC0\xB8\xB7\xCE\x20\xC7\xAE\x20\xBC\xF6\x20\xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xB5\xA5\xC0\xCC\xC5\xCD\x20\xB9\xF6\xC0\xFC\xC0\xCC\x20\xBF\xC0\xB7\xA1\xB5\xC7\xBE\xFA\xC0\xBB\x20\xBC\xF6\x20\xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9", "\xCD\xE5\x20\xF3\xE4\xE0\xEB\xEE\xF1\xFC\x20\xF0\xE0\xF1\xEF\xE0\xEA\xEE\xE2\xE0\xF2\xFC\x20\xE4\xE0\xED\xED\xFB\xE5\x20\xF4\xEE\xED\xE0\x2E\x20\xC2\xEE\xE7\xEC\xEE\xE6\xED\xEE\x2C\x20\xE2\xE5\xF0\xF1\xE8\xFF\x20\xF3\xF1\xF2\xE0\xF0\xE5\xEB\xE0\x2E"}},
-    {{"\x44\x69\x72\x65\x63\x74\x33\x44\x83\x49\x83\x75\x83\x57\x83\x46\x83\x4E\x83\x67\x82\xAA\x8D\xEC\x90\xAC\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x82\xC5\x82\xB5\x82\xBD", "\x43\x6F\x75\x6C\x64\x20\x6E\x6F\x74\x20\x63\x72\x65\x61\x74\x65\x20\x61\x20\x44\x69\x72\x65\x63\x74\x33\x44\x20\x6F\x62\x6A\x65\x63\x74\x2E", "\xCE\xDE\xB7\xA8\xB4\xB4\xBD\xA8\x20\x44\x69\x72\x65\x63\x74\x33\x44\x20\xB6\xD4\xCF\xF3", "\x44\x69\x72\x65\x63\x74\x33\x44\x20\xB0\xB4\xC3\xBC\xB8\xA6\x20\xBB\xFD\xBC\xBA\xC7\xD2\x20\xBC\xF6\x20\xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9", "\xCD\xE5\x20\xF3\xE4\xE0\xEB\xEE\xF1\xFC\x20\xF1\xEE\xE7\xE4\xE0\xF2\xFC\x20\xEE\xE1\xFA\xE5\xEA\xF2\x20\x44\x69\x72\x65\x63\x74\x33\x44\x2E"}},
-    {{"\x83\x66\x83\x42\x83\x58\x83\x76\x83\x8C\x83\x43\x83\x41\x83\x5F\x83\x76\x83\x5E\x8F\xEE\x95\xF1\x82\xAA\x8E\xE6\x93\xBE\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1", "\x43\x6F\x75\x6C\x64\x20\x6E\x6F\x74\x20\x72\x65\x74\x72\x69\x65\x76\x65\x20\x64\x69\x73\x70\x6C\x61\x79\x20\x61\x64\x61\x70\x74\x65\x72\x20\x69\x6E\x66\x6F\x72\x6D\x61\x74\x69\x6F\x6E\x2E", "\xCE\xDE\xB7\xA8\xBB\xF1\xC8\xA1\xCF\xD4\xCA\xBE\xCA\xCA\xC5\xE4\xC6\xF7\xD0\xC5\xCF\xA2", "\xB5\xF0\xBD\xBA\xC7\xC3\xB7\xB9\xC0\xCC\x20\xBE\xEE\xB4\xF0\xC5\xCD\x20\xC1\xA4\xBA\xB8\xB8\xA6\x20\xB0\xA1\xC1\xAE\xBF\xC3\x20\xBC\xF6\x20\xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9", "\xCD\xE5\x20\xF3\xE4\xE0\xEB\xEE\xF1\xFC\x20\xEF\xEE\xEB\xF3\xF7\xE8\xF2\xFC\x20\xF1\xE2\xE5\xE4\xE5\xED\xE8\xFF\x20\xEE\x20\xE2\xE8\xE4\xE5\xEE\xE0\xE4\xE0\xEF\xF2\xE5\xF0\xE5\x2E"}},
-    {{"\x82\xB1\x82\xCC\x8A\xC2\x8B\xAB\x82\xC5\x82\xCD\x44\x69\x72\x65\x63\x74\x33\x44\x82\xAA\x8E\x67\x97\x70\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1", "\x44\x69\x72\x65\x63\x74\x33\x44\x20\x69\x73\x20\x75\x6E\x61\x76\x61\x69\x6C\x61\x62\x6C\x65\x20\x6F\x6E\x20\x74\x68\x69\x73\x20\x73\x79\x73\x74\x65\x6D\x2E", "\xB5\xB1\xC7\xB0\xBB\xB7\xBE\xB3\xCE\xDE\xB7\xA8\xCA\xB9\xD3\xC3\x20\x44\x69\x72\x65\x63\x74\x33\x44", "\xC0\xCC\x20\xC8\xAF\xB0\xE6\xBF\xA1\xBC\xAD\xB4\xC2\x20\x44\x69\x72\x65\x63\x74\x33\x44\xB8\xA6\x20\xBB\xE7\xBF\xEB\xC7\xD2\x20\xBC\xF6\x20\xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9", "\x44\x69\x72\x65\x63\x74\x33\x44\x20\xED\xE5\xE4\xEE\xF1\xF2\xF3\xEF\xE5\xED\x20\xE2\x20\xE4\xE0\xED\xED\xEE\xE9\x20\xF1\xE8\xF1\xF2\xE5\xEC\xE5\x2E"}},
+    {{"\x25\x73\x0A\x0A\x91\xB1\x8D\x73\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48", "\x25\x73\x0A\x0A\x43\x6F\x6E\x74\x69\x6E\x75\x65\x3F", "\x25\x73\x0A\x0A\xCA\xC7\xB7\xF1\xBC\xCC\xD0\xF8\xA3\xBF", "\x25\x73\x0A\x0A\xB0\xE8\xBC\xD3\xC7\xCF\xBD\xC3\xB0\xDA\xBD\xC0\xB4\xCF\xB1\xEE\x3F", "\x25\x73\x0A\x0A\xCF\xF0\xEE\xE4\xEE\xEB\xE6\xE8\xF2\xFC\x3F", "\x25\x73\x0A\x0A\x43\x6F\x6E\x74\x69\x6E\x75\x65\x72\x20\x3F", "\x25\x73\x0A\x0A\xBF\x43\x6F\x6E\x74\x69\x6E\x75\x61\x72\x3F"}},
+    {{"\x83\x47\x83\x89\x81\x5B", "\x45\x72\x72\x6F\x72", "\xB4\xED\xCE\xF3", "\xBF\xC0\xB7\xF9", "\xCE\xF8\xE8\xE1\xEA\xE0", "\x45\x72\x72\x65\x75\x72", "\x45\x72\x72\x6F\x72"}},
+    {{"\x83\x7D\x83\x62\x83\x60\x83\x93\x83\x4F\x92\x86", "\x4D\x61\x74\x63\x68\x69\x6E\x67", "\xD5\xFD\xD4\xDA\xC6\xA5\xC5\xE4", "\xB8\xC5\xC4\xAA\x20\xC1\xDF", "\xCF\xEE\xE4\xE1\xEE\xF0\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xE0", "\x52\x65\x63\x68\x65\x72\x63\x68\x65", "\x42\x75\x73\x63\x61\x6E\x64\x6F\x20\x72\x69\x76\x61\x6C"}},
+    {{"\x83\x7D\x83\x62\x83\x60\x83\x93\x83\x4F\x92\x86\x81\x45", "\x4D\x61\x74\x63\x68\x69\x6E\x67\x2E", "\xD5\xFD\xD4\xDA\xC6\xA5\xC5\xE4\x2E", "\xB8\xC5\xC4\xAA\x20\xC1\xDF\x2E", "\xCF\xEE\xE4\xE1\xEE\xF0\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xE0\x2E", "\x52\x65\x63\x68\x65\x72\x63\x68\x65\x2E", "\x42\x75\x73\x63\x61\x6E\x64\x6F\x20\x72\x69\x76\x61\x6C\x2E"}},
+    {{"\x83\x7D\x83\x62\x83\x60\x83\x93\x83\x4F\x92\x86\x81\x45\x81\x45", "\x4D\x61\x74\x63\x68\x69\x6E\x67\x2E\x2E", "\xD5\xFD\xD4\xDA\xC6\xA5\xC5\xE4\x2E\x2E", "\xB8\xC5\xC4\xAA\x20\xC1\xDF\x2E\x2E", "\xCF\xEE\xE4\xE1\xEE\xF0\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xE0\x2E\x2E", "\x52\x65\x63\x68\x65\x72\x63\x68\x65\x2E\x2E", "\x42\x75\x73\x63\x61\x6E\x64\x6F\x20\x72\x69\x76\x61\x6C\x2E\x2E"}},
+    {{"\x83\x7D\x83\x62\x83\x60\x83\x93\x83\x4F\x92\x86\x81\x45\x81\x45\x81\x45", "\x4D\x61\x74\x63\x68\x69\x6E\x67\x2E\x2E\x2E", "\xD5\xFD\xD4\xDA\xC6\xA5\xC5\xE4\x2E\x2E\x2E", "\xB8\xC5\xC4\xAA\x20\xC1\xDF\x2E\x2E\x2E", "\xCF\xEE\xE4\xE1\xEE\xF0\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xE0\x2E\x2E\x2E", "\x52\x65\x63\x68\x65\x72\x63\x68\x65\x2E\x2E\x2E", "\x42\x75\x73\x63\x61\x6E\x64\x6F\x20\x72\x69\x76\x61\x6C\x2E\x2E\x2E"}},
+    {{"\x91\x8A\x8E\xE8\x82\xC6\x82\xCC\x92\xCA\x90\x4D\x8F\xF3\x91\xD4\x82\xF0\x8A\x6D\x94\x46\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81\x42\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2", "\x43\x68\x65\x63\x6B\x69\x6E\x67\x20\x63\x6F\x6E\x6E\x65\x63\x74\x69\x6F\x6E\x20\x77\x69\x74\x68\x20\x6F\x70\x70\x6F\x6E\x65\x6E\x74\x2E\x20\x50\x6C\x65\x61\x73\x65\x20\x77\x61\x69\x74", "\xD5\xFD\xD4\xDA\xC8\xB7\xC8\xCF\xD3\xEB\xB6\xD4\xCA\xD6\xB5\xC4\xCD\xA8\xD0\xC5\xD7\xB4\xCC\xAC\xA3\xAC\xC7\xEB\xC9\xD4\xBA\xF2", "\xBB\xF3\xB4\xEB\xBF\xCD\xC0\xC7\x20\xC5\xEB\xBD\xC5\x20\xBB\xF3\xC5\xC2\xB8\xA6\x20\xC8\xAE\xC0\xCE\xC7\xCF\xB0\xED\x20\xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xC0\xE1\xBD\xC3\xB8\xB8\x20\xB1\xE2\xB4\xD9\xB7\xC1\x20\xC1\xD6\xBC\xBC\xBF\xE4", "\xCF\xF0\xEE\xE2\xE5\xF0\xEA\xE0\x20\xF1\xE2\xFF\xE7\xE8\x20\xF1\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xEE\xEC\x2E\x20\xCF\xEE\xE6\xE0\xEB\xF3\xE9\xF1\xF2\xE0\x2C\x20\xEF\xEE\xE4\xEE\xE6\xE4\xE8\xF2\xE5", "\x54\x65\x73\x74\x20\x64\x65\x20\x63\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x61\x76\x65\x63\x20\x6C\x27\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x2E\x20\x50\x61\x74\x69\x65\x6E\x74\x65\x7A", "\x43\x6F\x6D\x70\x72\x6F\x62\x61\x6E\x64\x6F\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x63\x6F\x6E\x20\x65\x6C\x20\x72\x69\x76\x61\x6C\x2E\x20\x45\x73\x70\x65\x72\x61"}},
+    {{"\x91\x8A\x8E\xE8\x82\xC6\x82\xCC\x92\xCA\x90\x4D\x8F\xF3\x91\xD4\x82\xF0\x8A\x6D\x94\x46\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81\x42\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81\x45", "\x43\x68\x65\x63\x6B\x69\x6E\x67\x20\x63\x6F\x6E\x6E\x65\x63\x74\x69\x6F\x6E\x20\x77\x69\x74\x68\x20\x6F\x70\x70\x6F\x6E\x65\x6E\x74\x2E\x20\x50\x6C\x65\x61\x73\x65\x20\x77\x61\x69\x74\x2E", "\xD5\xFD\xD4\xDA\xC8\xB7\xC8\xCF\xD3\xEB\xB6\xD4\xCA\xD6\xB5\xC4\xCD\xA8\xD0\xC5\xD7\xB4\xCC\xAC\xA3\xAC\xC7\xEB\xC9\xD4\xBA\xF2\x2E", "\xBB\xF3\xB4\xEB\xBF\xCD\xC0\xC7\x20\xC5\xEB\xBD\xC5\x20\xBB\xF3\xC5\xC2\xB8\xA6\x20\xC8\xAE\xC0\xCE\xC7\xCF\xB0\xED\x20\xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xC0\xE1\xBD\xC3\xB8\xB8\x20\xB1\xE2\xB4\xD9\xB7\xC1\x20\xC1\xD6\xBC\xBC\xBF\xE4\x2E", "\xCF\xF0\xEE\xE2\xE5\xF0\xEA\xE0\x20\xF1\xE2\xFF\xE7\xE8\x20\xF1\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xEE\xEC\x2E\x20\xCF\xEE\xE6\xE0\xEB\xF3\xE9\xF1\xF2\xE0\x2C\x20\xEF\xEE\xE4\xEE\xE6\xE4\xE8\xF2\xE5\x2E", "\x54\x65\x73\x74\x20\x64\x65\x20\x63\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x61\x76\x65\x63\x20\x6C\x27\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x2E\x20\x50\x61\x74\x69\x65\x6E\x74\x65\x7A\x2E", "\x43\x6F\x6D\x70\x72\x6F\x62\x61\x6E\x64\x6F\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x63\x6F\x6E\x20\x65\x6C\x20\x72\x69\x76\x61\x6C\x2E\x20\x45\x73\x70\x65\x72\x61\x2E"}},
+    {{"\x91\x8A\x8E\xE8\x82\xC6\x82\xCC\x92\xCA\x90\x4D\x8F\xF3\x91\xD4\x82\xF0\x8A\x6D\x94\x46\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81\x42\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81\x45\x81\x45", "\x43\x68\x65\x63\x6B\x69\x6E\x67\x20\x63\x6F\x6E\x6E\x65\x63\x74\x69\x6F\x6E\x20\x77\x69\x74\x68\x20\x6F\x70\x70\x6F\x6E\x65\x6E\x74\x2E\x20\x50\x6C\x65\x61\x73\x65\x20\x77\x61\x69\x74\x2E\x2E", "\xD5\xFD\xD4\xDA\xC8\xB7\xC8\xCF\xD3\xEB\xB6\xD4\xCA\xD6\xB5\xC4\xCD\xA8\xD0\xC5\xD7\xB4\xCC\xAC\xA3\xAC\xC7\xEB\xC9\xD4\xBA\xF2\x2E\x2E", "\xBB\xF3\xB4\xEB\xBF\xCD\xC0\xC7\x20\xC5\xEB\xBD\xC5\x20\xBB\xF3\xC5\xC2\xB8\xA6\x20\xC8\xAE\xC0\xCE\xC7\xCF\xB0\xED\x20\xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xC0\xE1\xBD\xC3\xB8\xB8\x20\xB1\xE2\xB4\xD9\xB7\xC1\x20\xC1\xD6\xBC\xBC\xBF\xE4\x2E\x2E", "\xCF\xF0\xEE\xE2\xE5\xF0\xEA\xE0\x20\xF1\xE2\xFF\xE7\xE8\x20\xF1\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xEE\xEC\x2E\x20\xCF\xEE\xE6\xE0\xEB\xF3\xE9\xF1\xF2\xE0\x2C\x20\xEF\xEE\xE4\xEE\xE6\xE4\xE8\xF2\xE5\x2E\x2E", "\x54\x65\x73\x74\x20\x64\x65\x20\x63\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x61\x76\x65\x63\x20\x6C\x27\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x2E\x20\x50\x61\x74\x69\x65\x6E\x74\x65\x7A\x2E\x2E", "\x43\x6F\x6D\x70\x72\x6F\x62\x61\x6E\x64\x6F\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x63\x6F\x6E\x20\x65\x6C\x20\x72\x69\x76\x61\x6C\x2E\x20\x45\x73\x70\x65\x72\x61\x2E\x2E"}},
+    {{"\x91\x8A\x8E\xE8\x82\xC6\x82\xCC\x92\xCA\x90\x4D\x8F\xF3\x91\xD4\x82\xF0\x8A\x6D\x94\x46\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81\x42\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81\x45\x81\x45\x81\x45", "\x43\x68\x65\x63\x6B\x69\x6E\x67\x20\x63\x6F\x6E\x6E\x65\x63\x74\x69\x6F\x6E\x20\x77\x69\x74\x68\x20\x6F\x70\x70\x6F\x6E\x65\x6E\x74\x2E\x20\x50\x6C\x65\x61\x73\x65\x20\x77\x61\x69\x74\x2E\x2E\x2E", "\xD5\xFD\xD4\xDA\xC8\xB7\xC8\xCF\xD3\xEB\xB6\xD4\xCA\xD6\xB5\xC4\xCD\xA8\xD0\xC5\xD7\xB4\xCC\xAC\xA3\xAC\xC7\xEB\xC9\xD4\xBA\xF2\x2E\x2E\x2E", "\xBB\xF3\xB4\xEB\xBF\xCD\xC0\xC7\x20\xC5\xEB\xBD\xC5\x20\xBB\xF3\xC5\xC2\xB8\xA6\x20\xC8\xAE\xC0\xCE\xC7\xCF\xB0\xED\x20\xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xC0\xE1\xBD\xC3\xB8\xB8\x20\xB1\xE2\xB4\xD9\xB7\xC1\x20\xC1\xD6\xBC\xBC\xBF\xE4\x2E\x2E\x2E", "\xCF\xF0\xEE\xE2\xE5\xF0\xEA\xE0\x20\xF1\xE2\xFF\xE7\xE8\x20\xF1\x20\xF1\xEE\xEF\xE5\xF0\xED\xE8\xEA\xEE\xEC\x2E\x20\xCF\xEE\xE6\xE0\xEB\xF3\xE9\xF1\xF2\xE0\x2C\x20\xEF\xEE\xE4\xEE\xE6\xE4\xE8\xF2\xE5\x2E\x2E\x2E", "\x54\x65\x73\x74\x20\x64\x65\x20\x63\x6F\x6E\x6E\x65\x78\x69\x6F\x6E\x20\x61\x76\x65\x63\x20\x6C\x27\x61\x64\x76\x65\x72\x73\x61\x69\x72\x65\x2E\x20\x50\x61\x74\x69\x65\x6E\x74\x65\x7A\x2E\x2E\x2E", "\x43\x6F\x6D\x70\x72\x6F\x62\x61\x6E\x64\x6F\x20\x6C\x61\x20\x63\x6F\x6E\x65\x78\x69\xF3\x6E\x20\x63\x6F\x6E\x20\x65\x6C\x20\x72\x69\x76\x61\x6C\x2E\x20\x45\x73\x70\x65\x72\x61\x2E\x2E\x2E"}},
+    {{"\x83\x51\x81\x5B\x83\x80\x82\xF0\x8F\x49\x97\xB9\x82\xB5\x82\xDC\x82\xB7\x81\x41\x82\xE6\x82\xEB\x82\xB5\x82\xA2\x82\xC5\x82\xB7\x82\xA9\x81\x48", "\x51\x75\x69\x74\x20\x74\x68\x65\x20\x67\x61\x6D\x65\x3F", "\xC8\xB7\xB6\xA8\xD2\xAA\xCD\xCB\xB3\xF6\xD3\xCE\xCF\xB7\xC2\xF0\xA3\xBF", "\xB0\xD4\xC0\xD3\xC0\xBB\x20\xC1\xBE\xB7\xE1\xC7\xD5\xB4\xCF\xB4\xD9\x2E\x20\xB0\xE8\xBC\xD3\xC7\xCF\xBD\xC3\xB0\xDA\xBD\xC0\xB4\xCF\xB1\xEE\x3F", "\xC2\xFB\xE9\xF2\xE8\x20\xE8\xE7\x20\xE8\xE3\xF0\xFB\x3F", "\x51\x75\x69\x74\x74\x65\x72\x20\x6C\x65\x20\x6A\x65\x75\x20\x3F", "\xBF\x53\x61\x6C\x69\x72\x20\x64\x65\x6C\x20\x6A\x75\x65\x67\x6F\x3F"}},
+    {{"\x83\x5E\x83\x43\x83\x67\x83\x8B\x89\xE6\x96\xCA\x82\xD6\x96\xDF\x82\xE8\x82\xDC\x82\xB7\x81\x41\x82\xE6\x82\xEB\x82\xB5\x82\xA2\x82\xC5\x82\xB7\x82\xA9\x81\x48", "\x52\x65\x74\x75\x72\x6E\x20\x74\x6F\x20\x74\x68\x65\x20\x74\x69\x74\x6C\x65\x20\x73\x63\x72\x65\x65\x6E\x3F", "\xC8\xB7\xB6\xA8\xD2\xAA\xB7\xB5\xBB\xD8\xB1\xEA\xCC\xE2\xBB\xAD\xC3\xE6\xC2\xF0\xA3\xBF", "\xC5\xB8\xC0\xCC\xC6\xB2\x20\xC8\xAD\xB8\xE9\xC0\xB8\xB7\xCE\x20\xB5\xB9\xBE\xC6\xB0\xA9\xB4\xCF\xB4\xD9\x2E\x20\xB0\xE8\xBC\xD3\xC7\xCF\xBD\xC3\xB0\xDA\xBD\xC0\xB4\xCF\xB1\xEE\x3F", "\xC2\xE5\xF0\xED\xF3\xF2\xFC\xF1\xFF\x20\xED\xE0\x20\xF2\xE8\xF2\xF3\xEB\xFC\xED\xFB\xE9\x20\xFD\xEA\xF0\xE0\xED\x3F", "\x52\x65\x76\x65\x6E\x69\x72\x20\xE0\x20\x6C\x27\xE9\x63\x72\x61\x6E\x20\x74\x69\x74\x72\x65\x20\x3F", "\xBF\x56\x6F\x6C\x76\x65\x72\x20\x61\x20\x6C\x61\x20\x70\x61\x6E\x74\x61\x6C\x6C\x61\x20\x64\x65\x20\x74\xED\x74\x75\x6C\x6F\x3F"}},
+    {{"\x56\x2D\x53\x79\x6E\x63\x95\xCF\x8D\x58\x82\xCC\x94\xBD\x89\x66\x82\xCC\x82\xBD\x82\xDF\x82\xC9\x83\x51\x81\x5B\x83\x80\x82\xF0\x8D\xC4\x8B\x4E\x93\xAE\x82\xB5\x82\xC4\x82\xE6\x82\xEB\x82\xB5\x82\xA2\x82\xC5\x82\xB7\x82\xA9\x81\x48", "\x52\x65\x73\x74\x61\x72\x74\x20\x74\x68\x65\x20\x67\x61\x6D\x65\x20\x74\x6F\x20\x61\x70\x70\x6C\x79\x20\x74\x68\x65\x20\x56\x2D\x53\x79\x6E\x63\x20\x63\x68\x61\x6E\x67\x65\x3F", "\xCE\xAA\xCA\xB9\xB4\xB9\xD6\xB1\xCD\xAC\xB2\xBD\xC9\xE8\xD6\xC3\xC9\xFA\xD0\xA7\xA3\xAC\xCA\xC7\xB7\xF1\xD6\xD8\xC6\xF4\xD3\xCE\xCF\xB7\xA3\xBF", "\xBC\xF6\xC1\xF7\x20\xB5\xBF\xB1\xE2\xC8\xAD\x20\xBA\xAF\xB0\xE6\xC0\xBB\x20\xC0\xFB\xBF\xEB\xC7\xCF\xB1\xE2\x20\xC0\xA7\xC7\xD8\x20\xB0\xD4\xC0\xD3\xC0\xBB\x20\xC0\xE7\xBD\xC3\xC0\xDB\xC7\xCF\xBD\xC3\xB0\xDA\xBD\xC0\xB4\xCF\xB1\xEE\x3F", "\xCF\xE5\xF0\xE5\xE7\xE0\xEF\xF3\xF1\xF2\xE8\xF2\xFC\x20\xE8\xE3\xF0\xF3\x20\xE4\xEB\xFF\x20\xEF\xF0\xE8\xEC\xE5\xED\xE5\xED\xE8\xFF\x20\xED\xE0\xF1\xF2\xF0\xEE\xE5\xEA\x20\x56\x2D\x53\x79\x6E\x63\x3F", "\x52\x65\x6C\x61\x6E\x63\x65\x72\x20\x6C\x65\x20\x6A\x65\x75\x20\x70\x6F\x75\x72\x20\x61\x70\x70\x6C\x69\x71\x75\x65\x72\x20\x6C\x65\x20\x72\xE9\x67\x6C\x61\x67\x65\x20\x64\x65\x20\x73\x79\x6E\x63\x68\x72\x6F\x6E\x69\x73\x61\x74\x69\x6F\x6E\x20\x76\x65\x72\x74\x69\x63\x61\x6C\x65\x20\x3F", "\xBF\x52\x65\x69\x6E\x69\x63\x69\x61\x72\x20\x65\x6C\x20\x6A\x75\x65\x67\x6F\x20\x70\x61\x72\x61\x20\x61\x70\x6C\x69\x63\x61\x72\x20\x65\x6C\x20\x61\x6A\x75\x73\x74\x65\x20\x64\x65\x20\x56\x2D\x53\x79\x6E\x63\x3F"}},
+    {{"\x83\x51\x81\x5B\x83\x80\x82\xF0\x8F\x49\x97\xB9\x82\xB5\x82\xDC\x82\xB7\x81\x41\x82\xE6\x82\xEB\x82\xB5\x82\xA2\x82\xC5\x82\xB7\x82\xA9\x81\x48", "\x51\x75\x69\x74\x20\x74\x68\x65\x20\x67\x61\x6D\x65\x3F", "\xC8\xB7\xB6\xA8\xD2\xAA\xCD\xCB\xB3\xF6\xD3\xCE\xCF\xB7\xC2\xF0\xA3\xBF", "\xB0\xD4\xC0\xD3\xC0\xBB\x20\xC1\xBE\xB7\xE1\xC7\xD5\xB4\xCF\xB4\xD9\x2E\x20\xB0\xE8\xBC\xD3\xC7\xCF\xBD\xC3\xB0\xDA\xBD\xC0\xB4\xCF\xB1\xEE\x3F", "\xC2\xFB\xE9\xF2\xE8\x20\xE8\xE7\x20\xE8\xE3\xF0\xFB\x3F", "\x51\x75\x69\x74\x74\x65\x72\x20\x6C\x65\x20\x6A\x65\x75\x20\x3F", "\xBF\x53\x61\x6C\x69\x72\x20\x64\x65\x6C\x20\x6A\x75\x65\x67\x6F\x3F"}},
+    {{"\x20\x81\x75\x83\x74\x83\x48\x83\x8B\x83\x5F\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xDC\x82\xB9\x82\xF1\x81\x76", "\x20\x5B\x46\x6F\x6C\x64\x65\x72\x20\x6E\x6F\x74\x20\x66\x6F\x75\x6E\x64\x5D", "\x20\xA1\xB8\xCE\xC4\xBC\xFE\xBC\xD0\xB2\xBB\xB4\xE6\xD4\xDA\xA1\xB9", "\x20\xA1\xB8\xC6\xFA\xB4\xF5\xB0\xA1\x20\xC1\xB8\xC0\xE7\xC7\xCF\xC1\xF6\x20\xBE\xCA\xBD\xC0\xB4\xCF\xB4\xD9\xA1\xB9", "\x20\x5B\xCF\xE0\xEF\xEA\xE0\x20\xED\xE5\x20\xED\xE0\xE9\xE4\xE5\xED\xE0\x5D", "\x20\x5B\x44\x6F\x73\x73\x69\x65\x72\x20\x69\x6E\x74\x72\x6F\x75\x76\x61\x62\x6C\x65\x5D", "\x20\x5B\x43\x61\x72\x70\x65\x74\x61\x20\x6E\x6F\x20\x65\x6E\x63\x6F\x6E\x74\x72\x61\x64\x61\x5D"}},
+    {{"\x20\x81\x75\x83\x8A\x83\x76\x83\x8C\x83\x43\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xDC\x82\xB9\x82\xF1\x81\x76", "\x20\x5B\x52\x65\x70\x6C\x61\x79\x20\x66\x69\x6C\x65\x20\x6E\x6F\x74\x20\x66\x6F\x75\x6E\x64\x5D", "\x20\xA1\xB8\xC2\xBC\xCF\xF1\xCE\xC4\xBC\xFE\xB2\xBB\xB4\xE6\xD4\xDA\xA1\xB9", "\x20\xA1\xB8\xB8\xAE\xC7\xC3\xB7\xB9\xC0\xCC\x20\xC6\xC4\xC0\xCF\xC0\xCC\x20\xC1\xB8\xC0\xE7\xC7\xCF\xC1\xF6\x20\xBE\xCA\xBD\xC0\xB4\xCF\xB4\xD9\xA1\xB9", "\x20\x5B\xD4\xE0\xE9\xEB\x20\xEF\xEE\xE2\xF2\xEE\xF0\xE0\x20\xED\xE5\x20\xED\xE0\xE9\xE4\xE5\xED\x5D", "\x20\x5B\x52\x65\x70\x6C\x61\x79\x20\x69\x6E\x74\x72\x6F\x75\x76\x61\x62\x6C\x65\x5D", "\x20\x5B\x41\x72\x63\x68\x69\x76\x6F\x20\x64\x65\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x20\x6E\x6F\x20\x65\x6E\x63\x6F\x6E\x74\x72\x61\x64\x6F\x5D"}},
+    {{"\x83\x56\x83\x49\x83\x93", "\x53\x69\x6F\x6E", "\xD7\xCF\xD4\xB7", "\xBD\xC3\xBF\xC2", "\xD1\xE8\xEE\xED", "\x53\x69\x6F\x6E", "\x53\x69\x6F\x6E"}},
+    {{"\x83\x41\x83\x8B\x83\x4E\x83\x46\x83\x43\x83\x68", "\x41\x72\x63\x75\x65\x69\x64", "\xB0\xAE\xB6\xFB\xBF\xFC\xCC\xD8", "\xBE\xCB\xC4\xF9\xC0\xCC\xB5\xE5", "\xC0\xF0\xEA\xE2\xE5\xE9\xE4", "\x41\x72\x63\x75\x65\x69\x64", "\x41\x72\x63\x75\x65\x69\x64"}},
+    {{"\x83\x56\x83\x47\x83\x8B", "\x43\x69\x65\x6C", "\xCF\xA3\xD2\xAE\xB6\xFB", "\xBD\xC3\xBF\xA4", "\xD1\xE8\xFD\xEB\xFC", "\x43\x69\x65\x6C", "\x43\x69\x65\x6C"}},
+    {{"\x89\x93\x96\xEC\x8F\x48\x97\x74", "\x54\x6F\x68\x6E\x6F\x20\x41\x6B\x69\x68\x61", "\xD4\xB6\xD2\xB0\xC7\xEF\xD2\xB6", "\xC5\xE4\xBF\xC0\xB3\xEB\x20\xBE\xC6\xC5\xB0\xC7\xCF", "\xD2\xEE\xED\xEE\x20\xC0\xEA\xE8\xF5\xE0", "\x54\x6F\x68\x6E\x6F\x20\x41\x6B\x69\x68\x61", "\x54\x6F\x68\x6E\x6F\x20\x41\x6B\x69\x68\x61"}},
+    {{"\xE3\xC5\x90\x89", "\x48\x69\x73\x75\x69", "\xF4\xE4\xB4\xE4", "\xC8\xF7\xBD\xBA\xC0\xCC", "\xD5\xE8\xF1\xF3\xE8", "\x48\x69\x73\x75\x69", "\x48\x69\x73\x75\x69"}},
+    {{"\xE0\xE6\xE0\xDF", "\x4B\x6F\x68\x61\x6B\x75", "\xE7\xFA\xE7\xEA", "\xC4\xDA\xC7\xCF\xC4\xED", "\xCA\xEE\xF5\xE0\xEA\xF3", "\x4B\x6F\x68\x61\x6B\x75", "\x4B\x6F\x68\x61\x6B\x75"}},
+    {{"\xE3\xC5\x90\x89\x81\x95\xE0\xE6\xE0\xDF", "\x48\x69\x73\x75\x69\x20\x26\x20\x4B\x6F\x68\x61\x6B\x75", "\xF4\xE4\xB4\xE4\xA3\xA6\xE7\xFA\xE7\xEA", "\xC8\xF7\xBD\xBA\xC0\xCC\x20\x26\x20\xC4\xDA\xC7\xCF\xC4\xED", "\xD5\xE8\xF1\xF3\xE8\x20\xE8\x20\xCA\xEE\xF5\xE0\xEA\xF3", "\x48\x69\x73\x75\x69\x20\x65\x74\x20\x4B\x6F\x68\x61\x6B\x75", "\x48\x69\x73\x75\x69\x20\x79\x20\x4B\x6F\x68\x61\x6B\x75"}},
+    {{"\x89\x93\x96\xEC\x8E\x75\x8B\x4D", "\x54\x6F\x68\x6E\x6F\x20\x53\x68\x69\x6B\x69", "\xD4\xB6\xD2\xB0\xD6\xBE\xB9\xF3", "\xC5\xE4\xBF\xC0\xB3\xEB\x20\xBD\xC3\xC5\xB0", "\xD2\xEE\xED\xEE\x20\xD1\xE8\xEA\xE8", "\x54\x6F\x68\x6E\x6F\x20\x53\x68\x69\x6B\x69", "\x54\x6F\x68\x6E\x6F\x20\x53\x68\x69\x6B\x69"}},
+    {{"\x97\x4C\x8A\xD4\x93\x73\x8C\xC3", "\x41\x72\x69\x6D\x61\x20\x4D\x69\x79\x61\x6B\x6F", "\xD3\xD0\xBC\xE4\xB6\xBC\xB9\xC5", "\xBE\xC6\xB8\xAE\xB8\xB6\x20\xB9\xCC\xBE\xDF\xC4\xDA", "\xC0\xF0\xE8\xEC\xE0\x20\xCC\xE8\xFF\xEA\xEE", "\x41\x72\x69\x6D\x61\x20\x4D\x69\x79\x61\x6B\x6F", "\x41\x72\x69\x6D\x61\x20\x4D\x69\x79\x61\x6B\x6F"}},
+    {{"\x83\x8F\x83\x89\x83\x4C\x83\x41\x82\xCC\x96\xE9", "\x57\x61\x6C\x6C\x61\x63\x68\x69\x61", "\xCD\xDF\xC0\xAD\xC6\xEB\xD1\xC7\xD6\xAE\xD2\xB9", "\xBF\xD0\xB6\xF3\xC5\xB0\xBE\xC6\xC0\xC7\x20\xB9\xE3", "\xCD\xEE\xF7\xFC\x20\xC2\xE0\xEB\xE0\xF5\xE8\xE8", "\x4E\x75\x69\x74\x20\x64\x65\x20\x56\x61\x6C\x61\x63\x68\x69\x65", "\x4E\x6F\x63\x68\x65\x20\x64\x65\x20\x56\x61\x6C\x61\x71\x75\x69\x61"}},
+    {{"\x83\x6C\x83\x8D\x81\x45\x83\x4A\x83\x49\x83\x58", "\x4E\x72\x76\x6E\x71\x73\x72\x20\x43\x68\x61\x6F\x73", "\xC4\xE1\xC2\xBB\xA1\xA4\xBF\xA8\xB0\xC2\xCB\xB9", "\xB3\xD7\xB7\xCE\x20\xC4\xAB\xBF\xC0\xBD\xBA", "\xCD\xE5\xF0\xEE\x20\xD5\xE0\xEE\xF1", "\x4E\x72\x76\x6E\x71\x73\x72\x20\x43\x68\x61\x6F\x73", "\x4E\x72\x76\x6E\x71\x73\x72\x20\x43\x68\x61\x6F\x73"}},
+    {{"\x8B\x7A\x8C\x8C\x8B\x53\x83\x56\x83\x49\x83\x93", "\x53\x69\x6F\x6E\x20\x54\x41\x54\x41\x52\x49", "\xCE\xFC\xD1\xAA\xB9\xED\xD7\xCF\xD4\xB7", "\xC8\xED\xC7\xF7\xB1\xCD\x20\xBD\xC3\xBF\xC2", "\xC2\xE0\xEC\xEF\xE8\xF0\x20\xD1\xE8\xEE\xED", "\x53\x69\x6F\x6E\x20\x76\x61\x6D\x70\x69\x72\x65", "\x53\x69\x6F\x6E\x20\x76\x61\x6D\x70\x69\x72\x61"}},
+    {{"\x96\x5C\x91\x96\x83\x41\x83\x8B\x83\x4E\x83\x46\x83\x43\x83\x68", "\x52\x65\x64\x20\x41\x72\x63\x75\x65\x69\x64", "\xB1\xA9\xD7\xDF\xB0\xAE\xB6\xFB\xBF\xFC\xCC\xD8", "\xC6\xF8\xC1\xD6\x20\xBE\xCB\xC4\xF9\xC0\xCC\xB5\xE5", "\xCA\xF0\xE0\xF1\xED\xE0\xFF\x20\xC0\xF0\xEA\xE2\xE5\xE9\xE4", "\x41\x72\x63\x75\x65\x69\x64\x20\x72\x6F\x75\x67\x65", "\x41\x72\x63\x75\x65\x69\x64\x20\x72\x6F\x6A\x61"}},
+    {{"\x90\xD4\x8E\xE5\x8F\x48\x97\x74", "\x41\x6B\x69\x68\x61\x20\x56\x65\x72\x6D\x69\x6C\x69\x6F\x6E", "\xB3\xE0\xD6\xF7\xC7\xEF\xD2\xB6", "\xC0\xFB\xC1\xD6\x20\xBE\xC6\xC5\xB0\xC7\xCF", "\xC0\xEB\xE0\xFF\x20\xC0\xEA\xE8\xF5\xE0", "\x41\x6B\x69\x68\x61\x20\x76\x65\x72\x6D\x69\x6C\x6C\x6F\x6E", "\x41\x6B\x69\x68\x61\x20\x62\x65\x72\x6D\x65\x6C\x6C\xF3\x6E"}},
+    {{"\x83\x81\x83\x4A\x83\x71\x83\x58\x83\x43", "\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69", "\xBB\xFA\xD0\xB5\xF4\xE4\xB4\xE4", "\xB8\xDE\xC4\xAB\xC8\xF7\xBD\xBA\xC0\xCC", "\xCC\xE5\xF5\xE0\x2D\xD5\xE8\xF1\xF3\xE8", "\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69", "\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69"}},
+    {{"\x8E\xB5\x96\xE9\x8E\x75\x8B\x4D", "\x4E\x61\x6E\x61\x79\x61\x20\x53\x68\x69\x6B\x69", "\xC6\xDF\xD2\xB9\xD6\xBE\xB9\xF3", "\xB3\xAA\xB3\xAA\xBE\xDF\x20\xBD\xC3\xC5\xB0", "\xCD\xE0\xED\xE0\xFF\x20\xD1\xE8\xEA\xE8", "\x4E\x61\x6E\x61\x79\x61\x20\x53\x68\x69\x6B\x69", "\x4E\x61\x6E\x61\x79\x61\x20\x53\x68\x69\x6B\x69"}},
+    {{"\x8B\x7C\x92\xCB\x82\xB3\x82\xC2\x82\xAB", "\x59\x75\x6D\x69\x7A\x75\x6B\x61\x20\x53\x61\x74\x73\x75\x6B\x69", "\xB9\xAD\xDA\xA3\xCE\xE5\xD4\xC2", "\xC0\xAF\xB9\xCC\xC1\xEE\xC4\xAB\x20\xBB\xE7\xC3\xF7\xC5\xB0", "\xDE\xEC\xE8\xE4\xE7\xF3\xEA\xE0\x20\xD1\xE0\xF6\xF3\xEA\xE8", "\x59\x75\x6D\x69\x7A\x75\x6B\x61\x20\x53\x61\x74\x73\x75\x6B\x69", "\x59\x75\x6D\x69\x7A\x75\x6B\x61\x20\x53\x61\x74\x73\x75\x6B\x69"}},
+    {{"\x83\x8C\x83\x93", "\x4C\x65\x6E", "\xC1\xAB", "\xB7\xBB", "\xCB\xE5\xED", "\x4C\x65\x6E", "\x4C\x65\x6E"}},
+    {{"\x8A\xAE\x91\x53\x95\x90\x91\x95\x83\x56\x83\x47\x83\x8B", "\x50\x6F\x77\x65\x72\x65\x64\x20\x43\x69\x65\x6C", "\xCD\xEA\xC8\xAB\xCE\xE4\xD7\xB0\xCF\xA3\xD2\xAE\xB6\xFB", "\xBF\xCF\xC0\xFC\xB9\xAB\xC0\xE5\x20\xBD\xC3\xBF\xA4", "\xC2\xEE\xEE\xF0\xF3\xE6\xB8\xED\xED\xE0\xFF\x20\xD1\xE8\xFD\xEB\xFC", "\x43\x69\x65\x6C\x20\x65\x6E\x20\x61\x72\x6D\x65\x73", "\x43\x69\x65\x6C\x20\x61\x72\x6D\x61\x64\x61"}},
+    {{"\x83\x6C\x83\x52\x83\x41\x83\x8B\x83\x4E", "\x4E\x65\x63\x6F\x2D\x41\x72\x63", "\xC3\xA8\xBC\xA7", "\xB3\xD7\xC4\xDA\xBE\xCB\xC5\xA9", "\xCD\xE5\xEA\xEE\x2D\xC0\xF0\xEA", "\x4E\x65\x63\x6F\x2D\x41\x72\x63", "\x4E\x65\x63\x6F\x2D\x41\x72\x63"}},
+    {{"\x91\x93\x8D\xE8\x90\xC2\x8E\x71", "\x41\x6F\x7A\x61\x6B\x69\x20\x41\x6F\x6B\x6F", "\xB2\xD4\xC6\xE9\xC7\xE0\xD7\xD3", "\xBE\xC6\xBF\xC0\xC0\xDA\xC5\xB0\x20\xBE\xC6\xBF\xC0\xC4\xDA", "\xC0\xEE\xE4\xE7\xE0\xEA\xE8\x20\xC0\xEE\xEA\xEE", "\x41\x6F\x7A\x61\x6B\x69\x20\x41\x6F\x6B\x6F", "\x41\x6F\x7A\x61\x6B\x69\x20\x41\x6F\x6B\x6F"}},
+    {{"\x94\x92\x83\x8C\x83\x93", "\x57\x68\x69\x74\x65\x20\x4C\x65\x6E", "\xB0\xD7\xC1\xAB", "\xC8\xAD\xC0\xCC\xC6\xAE\x20\xB7\xBB", "\xC1\xE5\xEB\xE0\xFF\x20\xCB\xE5\xED", "\x4C\x65\x6E\x20\x62\x6C\x61\x6E\x63\x68\x65", "\x4C\x65\x6E\x20\x62\x6C\x61\x6E\x63\x61"}},
+    {{"\x83\x6C\x83\x52\x83\x41\x83\x8B\x83\x4E\x81\x45\x83\x4A\x83\x49\x83\x58", "\x4E\x65\x63\x6F\x2D\x41\x72\x63\x20\x43\x68\x61\x6F\x73", "\xBB\xEC\xE3\xE7\xC3\xA8\xBC\xA7", "\xB3\xD7\xC4\xDA\xBE\xCB\xC5\xA9\x20\xC4\xAB\xBF\xC0\xBD\xBA", "\xCD\xE5\xEA\xEE\x2D\xC0\xF0\xEA\x20\xD5\xE0\xEE\xF1", "\x4E\x65\x63\x6F\x2D\x41\x72\x63\x20\x43\x68\x61\x6F\x73", "\x4E\x65\x63\x6F\x2D\x41\x72\x63\x20\x43\x68\x61\x6F\x73"}},
+    {{"\xE7\x61\x8A\xD4\x8D\x67\x96\x80", "\x4B\x69\x73\x68\x69\x6D\x61\x20\x4B\x6F\x75\x6D\x61", "\xD4\xFE\xBC\xE4\xBA\xEC\xC4\xA6", "\xC5\xB0\xBD\xC3\xB8\xB6\x20\xC4\xDA\xBF\xEC\xB8\xB6", "\xCA\xE8\xF1\xE8\xEC\xE0\x20\xCA\xEE\xF3\xEC\xE0", "\x4B\x69\x73\x68\x69\x6D\x61\x20\x4B\x6F\x75\x6D\x61", "\x4B\x69\x73\x68\x69\x6D\x61\x20\x4B\x6F\x75\x6D\x61"}},
+    {{"\x89\x93\x96\xEC\x8F\x48\x97\x74\x81\x69\x90\xA7\x95\x9E\x81\x6A", "\x54\x6F\x68\x6E\x6F\x20\x41\x6B\x69\x68\x61\x20\x28\x55\x6E\x69\x66\x6F\x72\x6D\x29", "\xD4\xB6\xD2\xB0\xC7\xEF\xD2\xB6\xA3\xA8\xD6\xC6\xB7\xFE\xA3\xA9", "\xC5\xE4\xBF\xC0\xB3\xEB\x20\xBE\xC6\xC5\xB0\xC7\xCF\x28\xB1\xB3\xBA\xB9\x29", "\xD2\xEE\xED\xEE\x20\xC0\xEA\xE8\xF5\xE0\x20\x28\xF4\xEE\xF0\xEC\xE0\x29", "\x54\x6F\x68\x6E\x6F\x20\x41\x6B\x69\x68\x61\x20\x28\x75\x6E\x69\x66\x6F\x72\x6D\x65\x29", "\x54\x6F\x68\x6E\x6F\x20\x41\x6B\x69\x68\x61\x20\x28\x75\x6E\x69\x66\x6F\x72\x6D\x65\x29"}},
+    {{"\x83\x8A\x81\x5B\x83\x59\x83\x6F\x83\x43\x83\x74\x83\x46", "\x52\x69\x65\x73\x62\x79\x66\x65", "\xC0\xF2\xD7\xC8\xB0\xDD\xEC\xB3", "\xB8\xAE\xC1\xEE\xB9\xD9\xC0\xCC\xC6\xE4", "\xD0\xE8\xE7\xE1\xE0\xE9\xF4\xE5", "\x52\x69\x65\x73\x62\x79\x66\x65", "\x52\x69\x65\x73\x62\x79\x66\x65"}},
+    {{"\x83\x8D\x83\x41", "\x52\x6F\x61", "\xC2\xDE\xD1\xC7", "\xB7\xCE\xBE\xC6", "\xD0\xEE\xE0", "\x52\x6F\x61", "\x52\x6F\x61"}},
+    {{"\x83\x6C\x83\x52\x81\x95\x83\x81\x83\x4A\x83\x71\x83\x58\x83\x43", "\x4E\x65\x63\x6F\x20\x26\x20\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69", "\xC3\xA8\xBC\xA7\xA3\xA6\xBB\xFA\xD0\xB5\xF4\xE4\xB4\xE4", "\xB3\xD7\xC4\xDA\x20\x26\x20\xB8\xDE\xC4\xAB\xC8\xF7\xBD\xBA\xC0\xCC", "\xCD\xE5\xEA\xEE\x20\xE8\x20\xCC\xE5\xF5\xE0\x2D\xD5\xE8\xF1\xF3\xE8", "\x4E\x65\x63\x6F\x20\x65\x74\x20\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69", "\x4E\x65\x63\x6F\x20\x79\x20\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69"}},
+    {{"\xE0\xE6\xE0\xDF\x81\x95\x83\x81\x83\x4A\x83\x71\x83\x58\x83\x43", "\x4B\x6F\x68\x61\x6B\x75\x20\x26\x20\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69", "\xE7\xFA\xE7\xEA\xA3\xA6\xBB\xFA\xD0\xB5\xF4\xE4\xB4\xE4", "\xC4\xDA\xC7\xCF\xC4\xED\x20\x26\x20\xB8\xDE\xC4\xAB\xC8\xF7\xBD\xBA\xC0\xCC", "\xCA\xEE\xF5\xE0\xEA\xF3\x20\xE8\x20\xCC\xE5\xF5\xE0\x2D\xD5\xE8\xF1\xF3\xE8", "\x4B\x6F\x68\x61\x6B\x75\x20\x65\x74\x20\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69", "\x4B\x6F\x68\x61\x6B\x75\x20\x79\x20\x4D\x65\x63\x68\x2D\x48\x69\x73\x75\x69"}},
+    {{"\x97\xBC\x8B\x56\x8E\xAE", "\x52\x79\x6F\x75\x67\x69\x20\x53\x68\x69\x6B\x69", "\xC1\xBD\xD2\xC7\xCA\xBD", "\xB7\xE1\xBF\xEC\xB1\xE2\x20\xBD\xC3\xC5\xB0", "\xD0\xB8\xE3\xE8\x20\xD1\xE8\xEA\xE8", "\x52\x79\x6F\x75\x67\x69\x20\x53\x68\x69\x6B\x69", "\x52\x79\x6F\x75\x67\x69\x20\x53\x68\x69\x6B\x69"}},
+    {{"\x90\x5E\x91\x63\x83\x41\x83\x8B\x83\x4E\x83\x46\x83\x43\x83\x68", "\x41\x72\x63\x68\x65\x74\x79\x70\x65\x3A\x20\x45\x61\x72\x74\x68", "\xD5\xE6\xD7\xE6\xB0\xAE\xB6\xFB\xBF\xFC\xCC\xD8", "\xBE\xC6\xC5\xB0\xC5\xB8\xC0\xD4\x3A\x20\xBE\xEE\xBD\xBA", "\xC0\xF0\xF5\xE5\xF2\xE8\xEF\x3A\x20\xC7\xE5\xEC\xEB\xFF", "\x41\x72\x63\x68\xE9\x74\x79\x70\x65\x20\x3A\x20\x54\x65\x72\x72\x65", "\x41\x72\x71\x75\x65\x74\x69\x70\x6F\x3A\x20\x54\x69\x65\x72\x72\x61"}},
+    {{"\x95\x73\x96\xBE\x82\xC8\x83\x4C\x83\x83\x83\x89\x83\x4E\x83\x5E\x81\x5B", "\x55\x6E\x6B\x6E\x6F\x77\x6E\x20\x63\x68\x61\x72\x61\x63\x74\x65\x72", "\xCE\xB4\xD6\xAA\xBD\xC7\xC9\xAB", "\xBE\xCB\x20\xBC\xF6\x20\xBE\xF8\xB4\xC2\x20\xC4\xB3\xB8\xAF\xC5\xCD", "\xCD\xE5\xE8\xE7\xE2\xE5\xF1\xF2\xED\xFB\xE9\x20\xEF\xE5\xF0\xF1\xEE\xED\xE0\xE6", "\x50\x65\x72\x73\x6F\x6E\x6E\x61\x67\x65\x20\x69\x6E\x63\x6F\x6E\x6E\x75", "\x50\x65\x72\x73\x6F\x6E\x61\x6A\x65\x20\x64\x65\x73\x63\x6F\x6E\x6F\x63\x69\x64\x6F"}},
+    {{"\x95\x73\x96\xBE\x82\xC8\x83\x4C\x83\x83\x83\x89\x83\x4E\x83\x5E\x81\x5B", "\x55\x6E\x6B\x6E\x6F\x77\x6E\x20\x63\x68\x61\x72\x61\x63\x74\x65\x72", "\xCE\xB4\xD6\xAA\xBD\xC7\xC9\xAB", "\xBE\xCB\x20\xBC\xF6\x20\xBE\xF8\xB4\xC2\x20\xC4\xB3\xB8\xAF\xC5\xCD", "\xCD\xE5\xE8\xE7\xE2\xE5\xF1\xF2\xED\xFB\xE9\x20\xEF\xE5\xF0\xF1\xEE\xED\xE0\xE6", "\x50\x65\x72\x73\x6F\x6E\x6E\x61\x67\x65\x20\x69\x6E\x63\x6F\x6E\x6E\x75", "\x50\x65\x72\x73\x6F\x6E\x61\x6A\x65\x20\x64\x65\x73\x63\x6F\x6E\x6F\x63\x69\x64\x6F"}},
+    {{"\x83\x8A\x83\x76\x83\x8C\x83\x43\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xCC\x83\x6F\x81\x5B\x83\x57\x83\x87\x83\x93\x82\xAA\x88\xE1\x82\xA2\x82\xDC\x82\xB7", "\x49\x6E\x63\x6F\x6D\x70\x61\x74\x69\x62\x6C\x65\x20\x72\x65\x70\x6C\x61\x79\x20\x76\x65\x72\x73\x69\x6F\x6E", "\xC2\xBC\xCF\xF1\xCE\xC4\xBC\xFE\xB0\xE6\xB1\xBE\xB2\xBB\xC6\xA5\xC5\xE4", "\xB8\xAE\xC7\xC3\xB7\xB9\xC0\xCC\x20\xC6\xC4\xC0\xCF\xC0\xC7\x20\xB9\xF6\xC0\xFC\xC0\xCC\x20\xB4\xD9\xB8\xA8\xB4\xCF\xB4\xD9", "\xCD\xE5\xF1\xEE\xE2\xEC\xE5\xF1\xF2\xE8\xEC\xE0\xFF\x20\xE2\xE5\xF0\xF1\xE8\xFF\x20\xF4\xE0\xE9\xEB\xE0\x20\xEF\xEE\xE2\xF2\xEE\xF0\xE0", "\x56\x65\x72\x73\x69\x6F\x6E\x20\x64\x75\x20\x72\x65\x70\x6C\x61\x79\x20\x69\x6E\x63\x6F\x6D\x70\x61\x74\x69\x62\x6C\x65", "\x56\x65\x72\x73\x69\xF3\x6E\x20\x64\x65\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x20\x69\x6E\x63\x6F\x6D\x70\x61\x74\x69\x62\x6C\x65"}},
+    {{"\x90\x65\x83\x74\x83\x48\x83\x8B\x83\x5F\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xDC\x82\xB9\x82\xF1\x81\x41\x88\xEA\x93\x78\x83\x74\x83\x40\x83\x43\x83\x8B\x83\x81\x83\x6A\x83\x85\x81\x5B\x82\xF0\x8F\x49\x97\xB9\x82\xB3\x82\xB9\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2", "\x50\x61\x72\x65\x6E\x74\x20\x66\x6F\x6C\x64\x65\x72\x20\x6E\x6F\x74\x20\x66\x6F\x75\x6E\x64\x2E\x20\x43\x6C\x6F\x73\x65\x20\x74\x68\x65\x20\x66\x69\x6C\x65\x20\x6D\x65\x6E\x75\x20\x66\x69\x72\x73\x74\x2E", "\xC9\xCF\xBC\xB6\xCE\xC4\xBC\xFE\xBC\xD0\xB2\xBB\xB4\xE6\xD4\xDA\xA3\xAC\xC7\xEB\xCF\xC8\xB9\xD8\xB1\xD5\xCE\xC4\xBC\xFE\xB2\xCB\xB5\xA5", "\xBB\xF3\xC0\xA7\x20\xC6\xFA\xB4\xF5\xB0\xA1\x20\xC1\xB8\xC0\xE7\xC7\xCF\xC1\xF6\x20\xBE\xCA\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xC6\xC4\xC0\xCF\x20\xB8\xDE\xB4\xBA\xB8\xA6\x20\xC7\xD1\x20\xB9\xF8\x20\xB4\xDD\xBE\xC6\x20\xC1\xD6\xBC\xBC\xBF\xE4", "\xD0\xEE\xE4\xE8\xF2\xE5\xEB\xFC\xF1\xEA\xE0\xFF\x20\xEF\xE0\xEF\xEA\xE0\x20\xED\xE5\x20\xED\xE0\xE9\xE4\xE5\xED\xE0\x2E\x20\xC7\xE0\xEA\xF0\xEE\xE9\xF2\xE5\x20\xEC\xE5\xED\xFE\x20\xF4\xE0\xE9\xEB\xEE\xE2\x2E", "\x44\x6F\x73\x73\x69\x65\x72\x20\x70\x61\x72\x65\x6E\x74\x20\x69\x6E\x74\x72\x6F\x75\x76\x61\x62\x6C\x65\x2E\x20\x46\x65\x72\x6D\x65\x7A\x20\x64\x27\x61\x62\x6F\x72\x64\x20\x6C\x65\x20\x6D\x65\x6E\x75\x20\x64\x65\x73\x20\x66\x69\x63\x68\x69\x65\x72\x73\x2E", "\x4E\x6F\x20\x73\x65\x20\x65\x6E\x63\x6F\x6E\x74\x72\xF3\x20\x6C\x61\x20\x63\x61\x72\x70\x65\x74\x61\x20\x73\x75\x70\x65\x72\x69\x6F\x72\x2E\x20\x43\x69\x65\x72\x72\x61\x20\x65\x6C\x20\x6D\x65\x6E\xFA\x20\x64\x65\x20\x61\x72\x63\x68\x69\x76\x6F\x73\x2E"}},
+    {{"\x83\x74\x83\x48\x83\x8B\x83\x5F\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xDC\x82\xB9\x82\xF1", "\x46\x6F\x6C\x64\x65\x72\x20\x6E\x6F\x74\x20\x66\x6F\x75\x6E\x64", "\xCE\xC4\xBC\xFE\xBC\xD0\xB2\xBB\xB4\xE6\xD4\xDA", "\xC6\xFA\xB4\xF5\xB0\xA1\x20\xC1\xB8\xC0\xE7\xC7\xCF\xC1\xF6\x20\xBE\xCA\xBD\xC0\xB4\xCF\xB4\xD9", "\xCF\xE0\xEF\xEA\xE0\x20\xED\xE5\x20\xED\xE0\xE9\xE4\xE5\xED\xE0", "\x44\x6F\x73\x73\x69\x65\x72\x20\x69\x6E\x74\x72\x6F\x75\x76\x61\x62\x6C\x65", "\x43\x61\x72\x70\x65\x74\x61\x20\x6E\x6F\x20\x65\x6E\x63\x6F\x6E\x74\x72\x61\x64\x61"}},
+    {{"\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xAA\x91\xB6\x8D\xDD\x82\xB5\x82\xC8\x82\xA2\x82\xA9\x81\x41\x95\x73\x96\xBE\x82\xC8\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xC5\x82\xB7", "\x4D\x69\x73\x73\x69\x6E\x67\x20\x6F\x72\x20\x75\x6E\x72\x65\x63\x6F\x67\x6E\x69\x7A\x65\x64\x20\x66\x69\x6C\x65", "\xCE\xC4\xBC\xFE\xB2\xBB\xB4\xE6\xD4\xDA\xBB\xF2\xCE\xAA\xCE\xB4\xD6\xAA\xCE\xC4\xBC\xFE", "\xC6\xC4\xC0\xCF\xC0\xCC\x20\xC1\xB8\xC0\xE7\xC7\xCF\xC1\xF6\x20\xBE\xCA\xB0\xC5\xB3\xAA\x20\xBE\xCB\x20\xBC\xF6\x20\xBE\xF8\xB4\xC2\x20\xC6\xC4\xC0\xCF\xC0\xD4\xB4\xCF\xB4\xD9", "\xD4\xE0\xE9\xEB\x20\xED\xE5\x20\xED\xE0\xE9\xE4\xE5\xED\x20\xE8\xEB\xE8\x20\xE8\xEC\xE5\xE5\xF2\x20\xED\xE5\xE8\xE7\xE2\xE5\xF1\xF2\xED\xFB\xE9\x20\xF4\xEE\xF0\xEC\xE0\xF2", "\x46\x69\x63\x68\x69\x65\x72\x20\x61\x62\x73\x65\x6E\x74\x20\x6F\x75\x20\x6E\x6F\x6E\x20\x72\x65\x63\x6F\x6E\x6E\x75", "\x41\x72\x63\x68\x69\x76\x6F\x20\x69\x6E\x65\x78\x69\x73\x74\x65\x6E\x74\x65\x20\x6F\x20\x64\x65\x73\x63\x6F\x6E\x6F\x63\x69\x64\x6F"}},
+    {{"\x88\xEA\x82\xC2\x8F\xE3\x82\xCC\x83\x74\x83\x48\x83\x8B\x83\x5F\x82\xD6", "\x47\x6F\x20\x75\x70\x20\x6F\x6E\x65\x20\x66\x6F\x6C\x64\x65\x72", "\xB7\xB5\xBB\xD8\xC9\xCF\xD2\xBB\xBC\xB6\xCE\xC4\xBC\xFE\xBC\xD0", "\xBB\xF3\xC0\xA7\x20\xC6\xFA\xB4\xF5\xB7\xCE", "\xCD\xE0\x20\xF3\xF0\xEE\xE2\xE5\xED\xFC\x20\xE2\xE2\xE5\xF0\xF5", "\x52\x65\x6D\x6F\x6E\x74\x65\x72\x20\x61\x75\x20\x64\x6F\x73\x73\x69\x65\x72\x20\x70\x61\x72\x65\x6E\x74", "\x53\x75\x62\x69\x72\x20\x75\x6E\x20\x6E\x69\x76\x65\x6C"}},
+    {{"\x83\x8A\x83\x76\x83\x8C\x83\x43\x83\x74\x83\x40\x83\x43\x83\x8B\x82\xCC\x83\x54\x83\x43\x83\x59\x82\xAA\x91\xE5\x82\xAB\x82\xB7\x82\xAC\x82\xE9", "\x52\x65\x70\x6C\x61\x79\x20\x66\x69\x6C\x65\x20\x74\x6F\x6F\x20\x6C\x61\x72\x67\x65", "\xC2\xBC\xCF\xF1\xCE\xC4\xBC\xFE\xCC\xE5\xBB\xFD\xB9\xFD\xB4\xF3", "\xB8\xAE\xC7\xC3\xB7\xB9\xC0\xCC\x20\xC6\xC4\xC0\xCF\x20\xC5\xA9\xB1\xE2\xB0\xA1\x20\xB3\xCA\xB9\xAB\x20\xC5\xAE\xB4\xCF\xB4\xD9", "\xD4\xE0\xE9\xEB\x20\xEF\xEE\xE2\xF2\xEE\xF0\xE0\x20\xF1\xEB\xE8\xF8\xEA\xEE\xEC\x20\xE2\xE5\xEB\xE8\xEA", "\x46\x69\x63\x68\x69\x65\x72\x20\x64\x65\x20\x72\x65\x70\x6C\x61\x79\x20\x74\x72\x6F\x70\x20\x76\x6F\x6C\x75\x6D\x69\x6E\x65\x75\x78", "\x45\x6C\x20\x61\x72\x63\x68\x69\x76\x6F\x20\x64\x65\x20\x72\x65\x70\x65\x74\x69\x63\x69\xF3\x6E\x20\x65\x73\x20\x64\x65\x6D\x61\x73\x69\x61\x64\x6F\x20\x67\x72\x61\x6E\x64\x65"}},
+    {{"\x20\x8B\x4E\x93\xAE\x83\x81\x83\x6A\x83\x85\x81\x5B", "\x20\x53\x74\x61\x72\x74\x75\x70\x20\x4D\x65\x6E\x75", "\x20\xC6\xF4\xB6\xAF\xB2\xCB\xB5\xA5", "\x20\xBD\xC3\xC0\xDB\x20\xB8\xDE\xB4\xBA", "\x20\xCC\xE5\xED\xFE\x20\xE7\xE0\xEF\xF3\xF1\xEA\xE0", "\x20\x4D\x65\x6E\x75\x20\x64\x65\x20\x64\xE9\x6D\x61\x72\x72\x61\x67\x65", "\x20\x4D\x65\x6E\xFA\x20\x64\x65\x20\x69\x6E\x69\x63\x69\x6F"}},
+    {{"\x42\x47\x83\x66\x81\x5B\x83\x5E\x82\xAA\x90\xB3\x8F\xED\x82\xC9\x93\x57\x8A\x4A\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x81\x41\x83\x66\x81\x5B\x83\x5E\x82\xCC\x83\x6F\x81\x5B\x83\x57\x83\x87\x83\x93\x82\xAA\x8C\xC3\x82\xA2\x89\xC2\x94\x5C\x90\xAB\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB7", "\x43\x6F\x75\x6C\x64\x20\x6E\x6F\x74\x20\x75\x6E\x70\x61\x63\x6B\x20\x62\x61\x63\x6B\x67\x72\x6F\x75\x6E\x64\x20\x64\x61\x74\x61\x2E\x20\x49\x74\x20\x6D\x61\x79\x20\x62\x65\x20\x6F\x75\x74\x20\x6F\x66\x20\x64\x61\x74\x65\x2E", "\xCE\xDE\xB7\xA8\xD5\xFD\xB3\xA3\xD5\xB9\xBF\xAA\xB1\xB3\xBE\xB0\xCA\xFD\xBE\xDD\xA3\xAC\xCA\xFD\xBE\xDD\xB0\xE6\xB1\xBE\xBF\xC9\xC4\xDC\xB9\xFD\xBE\xC9", "\xB9\xE8\xB0\xE6\x20\xB5\xA5\xC0\xCC\xC5\xCD\xB8\xA6\x20\xC1\xA4\xBB\xF3\xC0\xFB\xC0\xB8\xB7\xCE\x20\xC7\xAE\x20\xBC\xF6\x20\xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9\x2E\x20\xB5\xA5\xC0\xCC\xC5\xCD\x20\xB9\xF6\xC0\xFC\xC0\xCC\x20\xBF\xC0\xB7\xA1\xB5\xC7\xBE\xFA\xC0\xBB\x20\xBC\xF6\x20\xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9", "\xCD\xE5\x20\xF3\xE4\xE0\xEB\xEE\xF1\xFC\x20\xF0\xE0\xF1\xEF\xE0\xEA\xEE\xE2\xE0\xF2\xFC\x20\xE4\xE0\xED\xED\xFB\xE5\x20\xF4\xEE\xED\xE0\x2E\x20\xC2\xEE\xE7\xEC\xEE\xE6\xED\xEE\x2C\x20\xE2\xE5\xF0\xF1\xE8\xFF\x20\xF3\xF1\xF2\xE0\xF0\xE5\xEB\xE0\x2E", "\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x65\x20\x64\xE9\x63\x6F\x6D\x70\x72\x65\x73\x73\x65\x72\x20\x6C\x65\x73\x20\x64\x6F\x6E\x6E\xE9\x65\x73\x20\x64\x75\x20\x64\xE9\x63\x6F\x72\x2E\x20\x45\x6C\x6C\x65\x73\x20\x73\x6F\x6E\x74\x20\x70\x65\x75\x74\x2D\xEA\x74\x72\x65\x20\x6F\x62\x73\x6F\x6C\xE8\x74\x65\x73\x2E", "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x69\x65\x72\x6F\x6E\x20\x65\x78\x74\x72\x61\x65\x72\x20\x6C\x6F\x73\x20\x66\x6F\x6E\x64\x6F\x73\x2E\x20\x4C\x6F\x73\x20\x64\x61\x74\x6F\x73\x20\x70\x6F\x64\x72\xED\x61\x6E\x20\x65\x73\x74\x61\x72\x20\x64\x65\x73\x61\x63\x74\x75\x61\x6C\x69\x7A\x61\x64\x6F\x73\x2E"}},
+    {{"\x44\x69\x72\x65\x63\x74\x33\x44\x83\x49\x83\x75\x83\x57\x83\x46\x83\x4E\x83\x67\x82\xAA\x8D\xEC\x90\xAC\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\x82\xC5\x82\xB5\x82\xBD", "\x43\x6F\x75\x6C\x64\x20\x6E\x6F\x74\x20\x63\x72\x65\x61\x74\x65\x20\x61\x20\x44\x69\x72\x65\x63\x74\x33\x44\x20\x6F\x62\x6A\x65\x63\x74\x2E", "\xCE\xDE\xB7\xA8\xB4\xB4\xBD\xA8\x20\x44\x69\x72\x65\x63\x74\x33\x44\x20\xB6\xD4\xCF\xF3", "\x44\x69\x72\x65\x63\x74\x33\x44\x20\xB0\xB4\xC3\xBC\xB8\xA6\x20\xBB\xFD\xBC\xBA\xC7\xD2\x20\xBC\xF6\x20\xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9", "\xCD\xE5\x20\xF3\xE4\xE0\xEB\xEE\xF1\xFC\x20\xF1\xEE\xE7\xE4\xE0\xF2\xFC\x20\xEE\xE1\xFA\xE5\xEA\xF2\x20\x44\x69\x72\x65\x63\x74\x33\x44\x2E", "\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x65\x20\x63\x72\xE9\x65\x72\x20\x75\x6E\x20\x6F\x62\x6A\x65\x74\x20\x44\x69\x72\x65\x63\x74\x33\x44\x2E", "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x63\x72\x65\x61\x72\x20\x65\x6C\x20\x6F\x62\x6A\x65\x74\x6F\x20\x44\x69\x72\x65\x63\x74\x33\x44\x2E"}},
+    {{"\x83\x66\x83\x42\x83\x58\x83\x76\x83\x8C\x83\x43\x83\x41\x83\x5F\x83\x76\x83\x5E\x8F\xEE\x95\xF1\x82\xAA\x8E\xE6\x93\xBE\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1", "\x43\x6F\x75\x6C\x64\x20\x6E\x6F\x74\x20\x72\x65\x74\x72\x69\x65\x76\x65\x20\x64\x69\x73\x70\x6C\x61\x79\x20\x61\x64\x61\x70\x74\x65\x72\x20\x69\x6E\x66\x6F\x72\x6D\x61\x74\x69\x6F\x6E\x2E", "\xCE\xDE\xB7\xA8\xBB\xF1\xC8\xA1\xCF\xD4\xCA\xBE\xCA\xCA\xC5\xE4\xC6\xF7\xD0\xC5\xCF\xA2", "\xB5\xF0\xBD\xBA\xC7\xC3\xB7\xB9\xC0\xCC\x20\xBE\xEE\xB4\xF0\xC5\xCD\x20\xC1\xA4\xBA\xB8\xB8\xA6\x20\xB0\xA1\xC1\xAE\xBF\xC3\x20\xBC\xF6\x20\xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9", "\xCD\xE5\x20\xF3\xE4\xE0\xEB\xEE\xF1\xFC\x20\xEF\xEE\xEB\xF3\xF7\xE8\xF2\xFC\x20\xF1\xE2\xE5\xE4\xE5\xED\xE8\xFF\x20\xEE\x20\xE2\xE8\xE4\xE5\xEE\xE0\xE4\xE0\xEF\xF2\xE5\xF0\xE5\x2E", "\x49\x6D\x70\x6F\x73\x73\x69\x62\x6C\x65\x20\x64\x65\x20\x6C\x69\x72\x65\x20\x6C\x65\x73\x20\x69\x6E\x66\x6F\x72\x6D\x61\x74\x69\x6F\x6E\x73\x20\x64\x65\x20\x6C\x61\x20\x63\x61\x72\x74\x65\x20\x67\x72\x61\x70\x68\x69\x71\x75\x65\x2E", "\x4E\x6F\x20\x73\x65\x20\x70\x75\x64\x6F\x20\x6F\x62\x74\x65\x6E\x65\x72\x20\x6C\x61\x20\x69\x6E\x66\x6F\x72\x6D\x61\x63\x69\xF3\x6E\x20\x64\x65\x6C\x20\x61\x64\x61\x70\x74\x61\x64\x6F\x72\x20\x64\x65\x20\x70\x61\x6E\x74\x61\x6C\x6C\x61\x2E"}},
+    {{"\x82\xB1\x82\xCC\x8A\xC2\x8B\xAB\x82\xC5\x82\xCD\x44\x69\x72\x65\x63\x74\x33\x44\x82\xAA\x8E\x67\x97\x70\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1", "\x44\x69\x72\x65\x63\x74\x33\x44\x20\x69\x73\x20\x75\x6E\x61\x76\x61\x69\x6C\x61\x62\x6C\x65\x20\x6F\x6E\x20\x74\x68\x69\x73\x20\x73\x79\x73\x74\x65\x6D\x2E", "\xB5\xB1\xC7\xB0\xBB\xB7\xBE\xB3\xCE\xDE\xB7\xA8\xCA\xB9\xD3\xC3\x20\x44\x69\x72\x65\x63\x74\x33\x44", "\xC0\xCC\x20\xC8\xAF\xB0\xE6\xBF\xA1\xBC\xAD\xB4\xC2\x20\x44\x69\x72\x65\x63\x74\x33\x44\xB8\xA6\x20\xBB\xE7\xBF\xEB\xC7\xD2\x20\xBC\xF6\x20\xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9", "\x44\x69\x72\x65\x63\x74\x33\x44\x20\xED\xE5\xE4\xEE\xF1\xF2\xF3\xEF\xE5\xED\x20\xE2\x20\xE4\xE0\xED\xED\xEE\xE9\x20\xF1\xE8\xF1\xF2\xE5\xEC\xE5\x2E", "\x44\x69\x72\x65\x63\x74\x33\x44\x20\x6E\x27\x65\x73\x74\x20\x70\x61\x73\x20\x64\x69\x73\x70\x6F\x6E\x69\x62\x6C\x65\x20\x73\x75\x72\x20\x63\x65\x20\x73\x79\x73\x74\xE8\x6D\x65\x2E", "\x44\x69\x72\x65\x63\x74\x33\x44\x20\x6E\x6F\x20\x65\x73\x74\xE1\x20\x64\x69\x73\x70\x6F\x6E\x69\x62\x6C\x65\x20\x65\x6E\x20\x65\x73\x74\x65\x20\x73\x69\x73\x74\x65\x6D\x61\x2E"}},
 };
-static_assert(windowsText[0].operand == 0x005A45 && windowsText[0].literal == 0x181F1C && windowsText[0].use == TextUse::Format && windowsText[0].stockLength == 0 && strings[0].value[1] == windowsText[0].eng && strings[0].value[2] == windowsText[0].zh && strings[0].value[3] == windowsText[0].kor && strings[0].value[4] == windowsText[0].rus);
-static_assert(windowsText[1].operand == 0x005A69 && windowsText[1].literal == 0x181F30 && windowsText[1].use == TextUse::Caption && windowsText[1].stockLength == 0 && strings[1].value[1] == windowsText[1].eng && strings[1].value[2] == windowsText[1].zh && strings[1].value[3] == windowsText[1].kor && strings[1].value[4] == windowsText[1].rus);
-static_assert(windowsText[2].operand == 0x05EF36 && windowsText[2].literal == 0x185654 && windowsText[2].use == TextUse::Counted && windowsText[2].stockLength == 12 && strings[2].value[1] == windowsText[2].eng && strings[2].value[2] == windowsText[2].zh && strings[2].value[3] == windowsText[2].kor && strings[2].value[4] == windowsText[2].rus);
-static_assert(windowsText[3].operand == 0x05EF42 && windowsText[3].literal == 0x185644 && windowsText[3].use == TextUse::Counted && windowsText[3].stockLength == 14 && strings[3].value[1] == windowsText[3].eng && strings[3].value[2] == windowsText[3].zh && strings[3].value[3] == windowsText[3].kor && strings[3].value[4] == windowsText[3].rus);
-static_assert(windowsText[4].operand == 0x05EF54 && windowsText[4].literal == 0x185630 && windowsText[4].use == TextUse::Counted && windowsText[4].stockLength == 16 && strings[4].value[1] == windowsText[4].eng && strings[4].value[2] == windowsText[4].zh && strings[4].value[3] == windowsText[4].kor && strings[4].value[4] == windowsText[4].rus);
-static_assert(windowsText[5].operand == 0x05EF66 && windowsText[5].literal == 0x185670 && windowsText[5].use == TextUse::Counted && windowsText[5].stockLength == 18 && strings[5].value[1] == windowsText[5].eng && strings[5].value[2] == windowsText[5].zh && strings[5].value[3] == windowsText[5].kor && strings[5].value[4] == windowsText[5].rus);
-static_assert(windowsText[6].operand == 0x07E9DD && windowsText[6].literal == 0x1865B8 && windowsText[6].use == TextUse::Counted && windowsText[6].stockLength == 56 && strings[6].value[1] == windowsText[6].eng && strings[6].value[2] == windowsText[6].zh && strings[6].value[3] == windowsText[6].kor && strings[6].value[4] == windowsText[6].rus);
-static_assert(windowsText[7].operand == 0x07E9E9 && windowsText[7].literal == 0x1865F4 && windowsText[7].use == TextUse::Counted && windowsText[7].stockLength == 58 && strings[7].value[1] == windowsText[7].eng && strings[7].value[2] == windowsText[7].zh && strings[7].value[3] == windowsText[7].kor && strings[7].value[4] == windowsText[7].rus);
-static_assert(windowsText[8].operand == 0x07E9F8 && windowsText[8].literal == 0x186630 && windowsText[8].use == TextUse::Counted && windowsText[8].stockLength == 60 && strings[8].value[1] == windowsText[8].eng && strings[8].value[2] == windowsText[8].zh && strings[8].value[3] == windowsText[8].kor && strings[8].value[4] == windowsText[8].rus);
-static_assert(windowsText[9].operand == 0x07EA0A && windowsText[9].literal == 0x186670 && windowsText[9].use == TextUse::Counted && windowsText[9].stockLength == 62 && strings[9].value[1] == windowsText[9].eng && strings[9].value[2] == windowsText[9].zh && strings[9].value[3] == windowsText[9].kor && strings[9].value[4] == windowsText[9].rus);
-static_assert(windowsText[10].operand == 0x085084 && windowsText[10].literal == 0x1869A8 && windowsText[10].use == TextUse::Prompt && windowsText[10].stockLength == 0 && strings[10].value[1] == windowsText[10].eng && strings[10].value[2] == windowsText[10].zh && strings[10].value[3] == windowsText[10].kor && strings[10].value[4] == windowsText[10].rus);
-static_assert(windowsText[11].operand == 0x0850A7 && windowsText[11].literal == 0x186930 && windowsText[11].use == TextUse::Prompt && windowsText[11].stockLength == 0 && strings[11].value[1] == windowsText[11].eng && strings[11].value[2] == windowsText[11].zh && strings[11].value[3] == windowsText[11].kor && strings[11].value[4] == windowsText[11].rus);
-static_assert(windowsText[12].operand == 0x089B30 && windowsText[12].literal == 0x186EEC && windowsText[12].use == TextUse::Prompt && windowsText[12].stockLength == 0 && strings[12].value[1] == windowsText[12].eng && strings[12].value[2] == windowsText[12].zh && strings[12].value[3] == windowsText[12].kor && strings[12].value[4] == windowsText[12].rus);
-static_assert(windowsText[13].operand == 0x091499 && windowsText[13].literal == 0x1869A8 && windowsText[13].use == TextUse::Prompt && windowsText[13].stockLength == 0 && strings[13].value[1] == windowsText[13].eng && strings[13].value[2] == windowsText[13].zh && strings[13].value[3] == windowsText[13].kor && strings[13].value[4] == windowsText[13].rus);
-static_assert(windowsText[14].operand == 0x096962 && windowsText[14].literal == 0x187450 && windowsText[14].use == TextUse::Counted && windowsText[14].stockLength == 27 && strings[14].value[1] == windowsText[14].eng && strings[14].value[2] == windowsText[14].zh && strings[14].value[3] == windowsText[14].kor && strings[14].value[4] == windowsText[14].rus);
-static_assert(windowsText[15].operand == 0x096970 && windowsText[15].literal == 0x187404 && windowsText[15].use == TextUse::Counted && windowsText[15].stockLength == 35 && strings[15].value[1] == windowsText[15].eng && strings[15].value[2] == windowsText[15].zh && strings[15].value[3] == windowsText[15].kor && strings[15].value[4] == windowsText[15].rus);
-static_assert(windowsText[16].operand == 0x096AFF && windowsText[16].literal == 0x18742C && windowsText[16].use == TextUse::Counted && windowsText[16].stockLength == 6 && strings[16].value[1] == windowsText[16].eng && strings[16].value[2] == windowsText[16].zh && strings[16].value[3] == windowsText[16].kor && strings[16].value[4] == windowsText[16].rus);
-static_assert(windowsText[17].operand == 0x096B64 && windowsText[17].literal == 0x1874AC && windowsText[17].use == TextUse::Counted && windowsText[17].stockLength == 12 && strings[17].value[1] == windowsText[17].eng && strings[17].value[2] == windowsText[17].zh && strings[17].value[3] == windowsText[17].kor && strings[17].value[4] == windowsText[17].rus);
-static_assert(windowsText[18].operand == 0x096BC6 && windowsText[18].literal == 0x1874A4 && windowsText[18].use == TextUse::Counted && windowsText[18].stockLength == 6 && strings[18].value[1] == windowsText[18].eng && strings[18].value[2] == windowsText[18].zh && strings[18].value[3] == windowsText[18].kor && strings[18].value[4] == windowsText[18].rus);
-static_assert(windowsText[19].operand == 0x096C28 && windowsText[19].literal == 0x1874BC && windowsText[19].use == TextUse::Counted && windowsText[19].stockLength == 8 && strings[19].value[1] == windowsText[19].eng && strings[19].value[2] == windowsText[19].zh && strings[19].value[3] == windowsText[19].kor && strings[19].value[4] == windowsText[19].rus);
-static_assert(windowsText[20].operand == 0x096C8A && windowsText[20].literal == 0x18747C && windowsText[20].use == TextUse::Counted && windowsText[20].stockLength == 4 && strings[20].value[1] == windowsText[20].eng && strings[20].value[2] == windowsText[20].zh && strings[20].value[3] == windowsText[20].kor && strings[20].value[4] == windowsText[20].rus);
-static_assert(windowsText[21].operand == 0x096CEC && windowsText[21].literal == 0x187474 && windowsText[21].use == TextUse::Counted && windowsText[21].stockLength == 4 && strings[21].value[1] == windowsText[21].eng && strings[21].value[2] == windowsText[21].zh && strings[21].value[3] == windowsText[21].kor && strings[21].value[4] == windowsText[21].rus);
-static_assert(windowsText[22].operand == 0x096D4E && windowsText[22].literal == 0x187484 && windowsText[22].use == TextUse::Counted && windowsText[22].stockLength == 10 && strings[22].value[1] == windowsText[22].eng && strings[22].value[2] == windowsText[22].zh && strings[22].value[3] == windowsText[22].kor && strings[22].value[4] == windowsText[22].rus);
-static_assert(windowsText[23].operand == 0x096DB0 && windowsText[23].literal == 0x187500 && windowsText[23].use == TextUse::Counted && windowsText[23].stockLength == 8 && strings[23].value[1] == windowsText[23].eng && strings[23].value[2] == windowsText[23].zh && strings[23].value[3] == windowsText[23].kor && strings[23].value[4] == windowsText[23].rus);
-static_assert(windowsText[24].operand == 0x096E12 && windowsText[24].literal == 0x187514 && windowsText[24].use == TextUse::Counted && windowsText[24].stockLength == 8 && strings[24].value[1] == windowsText[24].eng && strings[24].value[2] == windowsText[24].zh && strings[24].value[3] == windowsText[24].kor && strings[24].value[4] == windowsText[24].rus);
-static_assert(windowsText[25].operand == 0x096E74 && windowsText[25].literal == 0x1874D0 && windowsText[25].use == TextUse::Counted && windowsText[25].stockLength == 12 && strings[25].value[1] == windowsText[25].eng && strings[25].value[2] == windowsText[25].zh && strings[25].value[3] == windowsText[25].kor && strings[25].value[4] == windowsText[25].rus);
-static_assert(windowsText[26].operand == 0x096ED6 && windowsText[26].literal == 0x1874E8 && windowsText[26].use == TextUse::Counted && windowsText[26].stockLength == 12 && strings[26].value[1] == windowsText[26].eng && strings[26].value[2] == windowsText[26].zh && strings[26].value[3] == windowsText[26].kor && strings[26].value[4] == windowsText[26].rus);
-static_assert(windowsText[27].operand == 0x096F38 && windowsText[27].literal == 0x187554 && windowsText[27].use == TextUse::Counted && windowsText[27].stockLength == 12 && strings[27].value[1] == windowsText[27].eng && strings[27].value[2] == windowsText[27].zh && strings[27].value[3] == windowsText[27].kor && strings[27].value[4] == windowsText[27].rus);
-static_assert(windowsText[28].operand == 0x096F9A && windowsText[28].literal == 0x18756C && windowsText[28].use == TextUse::Counted && windowsText[28].stockLength == 16 && strings[28].value[1] == windowsText[28].eng && strings[28].value[2] == windowsText[28].zh && strings[28].value[3] == windowsText[28].kor && strings[28].value[4] == windowsText[28].rus);
-static_assert(windowsText[29].operand == 0x096FFC && windowsText[29].literal == 0x187528 && windowsText[29].use == TextUse::Counted && windowsText[29].stockLength == 8 && strings[29].value[1] == windowsText[29].eng && strings[29].value[2] == windowsText[29].zh && strings[29].value[3] == windowsText[29].kor && strings[29].value[4] == windowsText[29].rus);
-static_assert(windowsText[30].operand == 0x09705E && windowsText[30].literal == 0x187540 && windowsText[30].use == TextUse::Counted && windowsText[30].stockLength == 10 && strings[30].value[1] == windowsText[30].eng && strings[30].value[2] == windowsText[30].zh && strings[30].value[3] == windowsText[30].kor && strings[30].value[4] == windowsText[30].rus);
-static_assert(windowsText[31].operand == 0x0970C0 && windowsText[31].literal == 0x1875B0 && windowsText[31].use == TextUse::Counted && windowsText[31].stockLength == 8 && strings[31].value[1] == windowsText[31].eng && strings[31].value[2] == windowsText[31].zh && strings[31].value[3] == windowsText[31].kor && strings[31].value[4] == windowsText[31].rus);
-static_assert(windowsText[32].operand == 0x097116 && windowsText[32].literal == 0x1875C4 && windowsText[32].use == TextUse::CString && windowsText[32].stockLength == 0 && strings[32].value[1] == windowsText[32].eng && strings[32].value[2] == windowsText[32].zh && strings[32].value[3] == windowsText[32].kor && strings[32].value[4] == windowsText[32].rus);
-static_assert(windowsText[33].operand == 0x09713E && windowsText[33].literal == 0x187590 && windowsText[33].use == TextUse::CString && windowsText[33].stockLength == 0 && strings[33].value[1] == windowsText[33].eng && strings[33].value[2] == windowsText[33].zh && strings[33].value[3] == windowsText[33].kor && strings[33].value[4] == windowsText[33].rus);
-static_assert(windowsText[34].operand == 0x097166 && windowsText[34].literal == 0x1875A0 && windowsText[34].use == TextUse::CString && windowsText[34].stockLength == 0 && strings[34].value[1] == windowsText[34].eng && strings[34].value[2] == windowsText[34].zh && strings[34].value[3] == windowsText[34].kor && strings[34].value[4] == windowsText[34].rus);
-static_assert(windowsText[35].operand == 0x09718E && windowsText[35].literal == 0x18760C && windowsText[35].use == TextUse::CString && windowsText[35].stockLength == 0 && strings[35].value[1] == windowsText[35].eng && strings[35].value[2] == windowsText[35].zh && strings[35].value[3] == windowsText[35].kor && strings[35].value[4] == windowsText[35].rus);
-static_assert(windowsText[36].operand == 0x0971B6 && windowsText[36].literal == 0x187620 && windowsText[36].use == TextUse::CString && windowsText[36].stockLength == 0 && strings[36].value[1] == windowsText[36].eng && strings[36].value[2] == windowsText[36].zh && strings[36].value[3] == windowsText[36].kor && strings[36].value[4] == windowsText[36].rus);
-static_assert(windowsText[37].operand == 0x0971DE && windowsText[37].literal == 0x1875E0 && windowsText[37].use == TextUse::CString && windowsText[37].stockLength == 0 && strings[37].value[1] == windowsText[37].eng && strings[37].value[2] == windowsText[37].zh && strings[37].value[3] == windowsText[37].kor && strings[37].value[4] == windowsText[37].rus);
-static_assert(windowsText[38].operand == 0x097206 && windowsText[38].literal == 0x1875F0 && windowsText[38].use == TextUse::CString && windowsText[38].stockLength == 0 && strings[38].value[1] == windowsText[38].eng && strings[38].value[2] == windowsText[38].zh && strings[38].value[3] == windowsText[38].kor && strings[38].value[4] == windowsText[38].rus);
-static_assert(windowsText[39].operand == 0x09722E && windowsText[39].literal == 0x187660 && windowsText[39].use == TextUse::CString && windowsText[39].stockLength == 0 && strings[39].value[1] == windowsText[39].eng && strings[39].value[2] == windowsText[39].zh && strings[39].value[3] == windowsText[39].kor && strings[39].value[4] == windowsText[39].rus);
-static_assert(windowsText[40].operand == 0x097256 && windowsText[40].literal == 0x187674 && windowsText[40].use == TextUse::CString && windowsText[40].stockLength == 0 && strings[40].value[1] == windowsText[40].eng && strings[40].value[2] == windowsText[40].zh && strings[40].value[3] == windowsText[40].kor && strings[40].value[4] == windowsText[40].rus);
-static_assert(windowsText[41].operand == 0x09727E && windowsText[41].literal == 0x187630 && windowsText[41].use == TextUse::CString && windowsText[41].stockLength == 0 && strings[41].value[1] == windowsText[41].eng && strings[41].value[2] == windowsText[41].zh && strings[41].value[3] == windowsText[41].kor && strings[41].value[4] == windowsText[41].rus);
-static_assert(windowsText[42].operand == 0x0972A6 && windowsText[42].literal == 0x187650 && windowsText[42].use == TextUse::CString && windowsText[42].stockLength == 0 && strings[42].value[1] == windowsText[42].eng && strings[42].value[2] == windowsText[42].zh && strings[42].value[3] == windowsText[42].kor && strings[42].value[4] == windowsText[42].rus);
-static_assert(windowsText[43].operand == 0x0972CE && windowsText[43].literal == 0x1876D0 && windowsText[43].use == TextUse::CString && windowsText[43].stockLength == 0 && strings[43].value[1] == windowsText[43].eng && strings[43].value[2] == windowsText[43].zh && strings[43].value[3] == windowsText[43].kor && strings[43].value[4] == windowsText[43].rus);
-static_assert(windowsText[44].operand == 0x0972F6 && windowsText[44].literal == 0x1876EC && windowsText[44].use == TextUse::CString && windowsText[44].stockLength == 0 && strings[44].value[1] == windowsText[44].eng && strings[44].value[2] == windowsText[44].zh && strings[44].value[3] == windowsText[44].kor && strings[44].value[4] == windowsText[44].rus);
-static_assert(windowsText[45].operand == 0x09731E && windowsText[45].literal == 0x187690 && windowsText[45].use == TextUse::CString && windowsText[45].stockLength == 0 && strings[45].value[1] == windowsText[45].eng && strings[45].value[2] == windowsText[45].zh && strings[45].value[3] == windowsText[45].kor && strings[45].value[4] == windowsText[45].rus);
-static_assert(windowsText[46].operand == 0x097343 && windowsText[46].literal == 0x1876AC && windowsText[46].use == TextUse::CString && windowsText[46].stockLength == 0 && strings[46].value[1] == windowsText[46].eng && strings[46].value[2] == windowsText[46].zh && strings[46].value[3] == windowsText[46].kor && strings[46].value[4] == windowsText[46].rus);
-static_assert(windowsText[47].operand == 0x097365 && windowsText[47].literal == 0x187698 && windowsText[47].use == TextUse::CString && windowsText[47].stockLength == 0 && strings[47].value[1] == windowsText[47].eng && strings[47].value[2] == windowsText[47].zh && strings[47].value[3] == windowsText[47].kor && strings[47].value[4] == windowsText[47].rus);
-static_assert(windowsText[48].operand == 0x097865 && windowsText[48].literal == 0x187698 && windowsText[48].use == TextUse::CString && windowsText[48].stockLength == 0 && strings[48].value[1] == windowsText[48].eng && strings[48].value[2] == windowsText[48].zh && strings[48].value[3] == windowsText[48].kor && strings[48].value[4] == windowsText[48].rus);
-static_assert(windowsText[49].operand == 0x097E13 && windowsText[49].literal == 0x187830 && windowsText[49].use == TextUse::ReplayError && windowsText[49].stockLength == 255 && strings[49].value[1] == windowsText[49].eng && strings[49].value[2] == windowsText[49].zh && strings[49].value[3] == windowsText[49].kor && strings[49].value[4] == windowsText[49].rus);
-static_assert(windowsText[50].operand == 0x097E3E && windowsText[50].literal == 0x187890 && windowsText[50].use == TextUse::ReplayError && windowsText[50].stockLength == 0 && strings[50].value[1] == windowsText[50].eng && strings[50].value[2] == windowsText[50].zh && strings[50].value[3] == windowsText[50].kor && strings[50].value[4] == windowsText[50].rus);
-static_assert(windowsText[51].operand == 0x097E45 && windowsText[51].literal == 0x187870 && windowsText[51].use == TextUse::ReplayError && windowsText[51].stockLength == 0 && strings[51].value[1] == windowsText[51].eng && strings[51].value[2] == windowsText[51].zh && strings[51].value[3] == windowsText[51].kor && strings[51].value[4] == windowsText[51].rus);
-static_assert(windowsText[52].operand == 0x097E52 && windowsText[52].literal == 0x1877E0 && windowsText[52].use == TextUse::ReplayError && windowsText[52].stockLength == 255 && strings[52].value[1] == windowsText[52].eng && strings[52].value[2] == windowsText[52].zh && strings[52].value[3] == windowsText[52].kor && strings[52].value[4] == windowsText[52].rus);
-static_assert(windowsText[53].operand == 0x098862 && windowsText[53].literal == 0x187900 && windowsText[53].use == TextUse::ReplayError && windowsText[53].stockLength == 0 && strings[53].value[1] == windowsText[53].eng && strings[53].value[2] == windowsText[53].zh && strings[53].value[3] == windowsText[53].kor && strings[53].value[4] == windowsText[53].rus);
-static_assert(windowsText[54].operand == 0x09DE23 && windowsText[54].literal == 0x187AE4 && windowsText[54].use == TextUse::ReplayError && windowsText[54].stockLength == 0 && strings[54].value[1] == windowsText[54].eng && strings[54].value[2] == windowsText[54].zh && strings[54].value[3] == windowsText[54].kor && strings[54].value[4] == windowsText[54].rus);
-static_assert(windowsText[55].operand == 0x0F0A7D && windowsText[55].literal == 0x18A0A4 && windowsText[55].use == TextUse::Title && windowsText[55].stockLength == 13 && strings[55].value[1] == windowsText[55].eng && strings[55].value[2] == windowsText[55].zh && strings[55].value[3] == windowsText[55].kor && strings[55].value[4] == windowsText[55].rus);
-static_assert(windowsText[56].operand == 0x107786 && windowsText[56].literal == 0x18AF08 && windowsText[56].use == TextUse::Error && windowsText[56].stockLength == 0 && strings[56].value[1] == windowsText[56].eng && strings[56].value[2] == windowsText[56].zh && strings[56].value[3] == windowsText[56].kor && strings[56].value[4] == windowsText[56].rus);
-static_assert(windowsText[57].operand == 0x10EAE6 && windowsText[57].literal == 0x18B14C && windowsText[57].use == TextUse::Error && windowsText[57].stockLength == 0 && strings[57].value[1] == windowsText[57].eng && strings[57].value[2] == windowsText[57].zh && strings[57].value[3] == windowsText[57].kor && strings[57].value[4] == windowsText[57].rus);
-static_assert(windowsText[58].operand == 0x10EC57 && windowsText[58].literal == 0x18B178 && windowsText[58].use == TextUse::Error && windowsText[58].stockLength == 0 && strings[58].value[1] == windowsText[58].eng && strings[58].value[2] == windowsText[58].zh && strings[58].value[3] == windowsText[58].kor && strings[58].value[4] == windowsText[58].rus);
-static_assert(windowsText[59].operand == 0x10ED1E && windowsText[59].literal == 0x18B1A4 && windowsText[59].use == TextUse::Error && windowsText[59].stockLength == 0 && strings[59].value[1] == windowsText[59].eng && strings[59].value[2] == windowsText[59].zh && strings[59].value[3] == windowsText[59].kor && strings[59].value[4] == windowsText[59].rus);
+static_assert(windowsText[0].operand == 0x005A45 && windowsText[0].literal == 0x181F1C && windowsText[0].use == TextUse::Format && windowsText[0].stockLength == 0 && strings[0].value[1] == windowsText[0].eng && strings[0].value[2] == windowsText[0].zh && strings[0].value[3] == windowsText[0].kor && strings[0].value[4] == windowsText[0].rus && strings[0].value[5] == windowsText[0].fra && strings[0].value[6] == windowsText[0].spa);
+static_assert(windowsText[1].operand == 0x005A69 && windowsText[1].literal == 0x181F30 && windowsText[1].use == TextUse::Caption && windowsText[1].stockLength == 0 && strings[1].value[1] == windowsText[1].eng && strings[1].value[2] == windowsText[1].zh && strings[1].value[3] == windowsText[1].kor && strings[1].value[4] == windowsText[1].rus && strings[1].value[5] == windowsText[1].fra && strings[1].value[6] == windowsText[1].spa);
+static_assert(windowsText[2].operand == 0x05EF36 && windowsText[2].literal == 0x185654 && windowsText[2].use == TextUse::Counted && windowsText[2].stockLength == 12 && strings[2].value[1] == windowsText[2].eng && strings[2].value[2] == windowsText[2].zh && strings[2].value[3] == windowsText[2].kor && strings[2].value[4] == windowsText[2].rus && strings[2].value[5] == windowsText[2].fra && strings[2].value[6] == windowsText[2].spa);
+static_assert(windowsText[3].operand == 0x05EF42 && windowsText[3].literal == 0x185644 && windowsText[3].use == TextUse::Counted && windowsText[3].stockLength == 14 && strings[3].value[1] == windowsText[3].eng && strings[3].value[2] == windowsText[3].zh && strings[3].value[3] == windowsText[3].kor && strings[3].value[4] == windowsText[3].rus && strings[3].value[5] == windowsText[3].fra && strings[3].value[6] == windowsText[3].spa);
+static_assert(windowsText[4].operand == 0x05EF54 && windowsText[4].literal == 0x185630 && windowsText[4].use == TextUse::Counted && windowsText[4].stockLength == 16 && strings[4].value[1] == windowsText[4].eng && strings[4].value[2] == windowsText[4].zh && strings[4].value[3] == windowsText[4].kor && strings[4].value[4] == windowsText[4].rus && strings[4].value[5] == windowsText[4].fra && strings[4].value[6] == windowsText[4].spa);
+static_assert(windowsText[5].operand == 0x05EF66 && windowsText[5].literal == 0x185670 && windowsText[5].use == TextUse::Counted && windowsText[5].stockLength == 18 && strings[5].value[1] == windowsText[5].eng && strings[5].value[2] == windowsText[5].zh && strings[5].value[3] == windowsText[5].kor && strings[5].value[4] == windowsText[5].rus && strings[5].value[5] == windowsText[5].fra && strings[5].value[6] == windowsText[5].spa);
+static_assert(windowsText[6].operand == 0x07E9DD && windowsText[6].literal == 0x1865B8 && windowsText[6].use == TextUse::Counted && windowsText[6].stockLength == 56 && strings[6].value[1] == windowsText[6].eng && strings[6].value[2] == windowsText[6].zh && strings[6].value[3] == windowsText[6].kor && strings[6].value[4] == windowsText[6].rus && strings[6].value[5] == windowsText[6].fra && strings[6].value[6] == windowsText[6].spa);
+static_assert(windowsText[7].operand == 0x07E9E9 && windowsText[7].literal == 0x1865F4 && windowsText[7].use == TextUse::Counted && windowsText[7].stockLength == 58 && strings[7].value[1] == windowsText[7].eng && strings[7].value[2] == windowsText[7].zh && strings[7].value[3] == windowsText[7].kor && strings[7].value[4] == windowsText[7].rus && strings[7].value[5] == windowsText[7].fra && strings[7].value[6] == windowsText[7].spa);
+static_assert(windowsText[8].operand == 0x07E9F8 && windowsText[8].literal == 0x186630 && windowsText[8].use == TextUse::Counted && windowsText[8].stockLength == 60 && strings[8].value[1] == windowsText[8].eng && strings[8].value[2] == windowsText[8].zh && strings[8].value[3] == windowsText[8].kor && strings[8].value[4] == windowsText[8].rus && strings[8].value[5] == windowsText[8].fra && strings[8].value[6] == windowsText[8].spa);
+static_assert(windowsText[9].operand == 0x07EA0A && windowsText[9].literal == 0x186670 && windowsText[9].use == TextUse::Counted && windowsText[9].stockLength == 62 && strings[9].value[1] == windowsText[9].eng && strings[9].value[2] == windowsText[9].zh && strings[9].value[3] == windowsText[9].kor && strings[9].value[4] == windowsText[9].rus && strings[9].value[5] == windowsText[9].fra && strings[9].value[6] == windowsText[9].spa);
+static_assert(windowsText[10].operand == 0x085084 && windowsText[10].literal == 0x1869A8 && windowsText[10].use == TextUse::Prompt && windowsText[10].stockLength == 0 && strings[10].value[1] == windowsText[10].eng && strings[10].value[2] == windowsText[10].zh && strings[10].value[3] == windowsText[10].kor && strings[10].value[4] == windowsText[10].rus && strings[10].value[5] == windowsText[10].fra && strings[10].value[6] == windowsText[10].spa);
+static_assert(windowsText[11].operand == 0x0850A7 && windowsText[11].literal == 0x186930 && windowsText[11].use == TextUse::Prompt && windowsText[11].stockLength == 0 && strings[11].value[1] == windowsText[11].eng && strings[11].value[2] == windowsText[11].zh && strings[11].value[3] == windowsText[11].kor && strings[11].value[4] == windowsText[11].rus && strings[11].value[5] == windowsText[11].fra && strings[11].value[6] == windowsText[11].spa);
+static_assert(windowsText[12].operand == 0x089B30 && windowsText[12].literal == 0x186EEC && windowsText[12].use == TextUse::Prompt && windowsText[12].stockLength == 0 && strings[12].value[1] == windowsText[12].eng && strings[12].value[2] == windowsText[12].zh && strings[12].value[3] == windowsText[12].kor && strings[12].value[4] == windowsText[12].rus && strings[12].value[5] == windowsText[12].fra && strings[12].value[6] == windowsText[12].spa);
+static_assert(windowsText[13].operand == 0x091499 && windowsText[13].literal == 0x1869A8 && windowsText[13].use == TextUse::Prompt && windowsText[13].stockLength == 0 && strings[13].value[1] == windowsText[13].eng && strings[13].value[2] == windowsText[13].zh && strings[13].value[3] == windowsText[13].kor && strings[13].value[4] == windowsText[13].rus && strings[13].value[5] == windowsText[13].fra && strings[13].value[6] == windowsText[13].spa);
+static_assert(windowsText[14].operand == 0x096962 && windowsText[14].literal == 0x187450 && windowsText[14].use == TextUse::Counted && windowsText[14].stockLength == 27 && strings[14].value[1] == windowsText[14].eng && strings[14].value[2] == windowsText[14].zh && strings[14].value[3] == windowsText[14].kor && strings[14].value[4] == windowsText[14].rus && strings[14].value[5] == windowsText[14].fra && strings[14].value[6] == windowsText[14].spa);
+static_assert(windowsText[15].operand == 0x096970 && windowsText[15].literal == 0x187404 && windowsText[15].use == TextUse::Counted && windowsText[15].stockLength == 35 && strings[15].value[1] == windowsText[15].eng && strings[15].value[2] == windowsText[15].zh && strings[15].value[3] == windowsText[15].kor && strings[15].value[4] == windowsText[15].rus && strings[15].value[5] == windowsText[15].fra && strings[15].value[6] == windowsText[15].spa);
+static_assert(windowsText[16].operand == 0x096AFF && windowsText[16].literal == 0x18742C && windowsText[16].use == TextUse::Counted && windowsText[16].stockLength == 6 && strings[16].value[1] == windowsText[16].eng && strings[16].value[2] == windowsText[16].zh && strings[16].value[3] == windowsText[16].kor && strings[16].value[4] == windowsText[16].rus && strings[16].value[5] == windowsText[16].fra && strings[16].value[6] == windowsText[16].spa);
+static_assert(windowsText[17].operand == 0x096B64 && windowsText[17].literal == 0x1874AC && windowsText[17].use == TextUse::Counted && windowsText[17].stockLength == 12 && strings[17].value[1] == windowsText[17].eng && strings[17].value[2] == windowsText[17].zh && strings[17].value[3] == windowsText[17].kor && strings[17].value[4] == windowsText[17].rus && strings[17].value[5] == windowsText[17].fra && strings[17].value[6] == windowsText[17].spa);
+static_assert(windowsText[18].operand == 0x096BC6 && windowsText[18].literal == 0x1874A4 && windowsText[18].use == TextUse::Counted && windowsText[18].stockLength == 6 && strings[18].value[1] == windowsText[18].eng && strings[18].value[2] == windowsText[18].zh && strings[18].value[3] == windowsText[18].kor && strings[18].value[4] == windowsText[18].rus && strings[18].value[5] == windowsText[18].fra && strings[18].value[6] == windowsText[18].spa);
+static_assert(windowsText[19].operand == 0x096C28 && windowsText[19].literal == 0x1874BC && windowsText[19].use == TextUse::Counted && windowsText[19].stockLength == 8 && strings[19].value[1] == windowsText[19].eng && strings[19].value[2] == windowsText[19].zh && strings[19].value[3] == windowsText[19].kor && strings[19].value[4] == windowsText[19].rus && strings[19].value[5] == windowsText[19].fra && strings[19].value[6] == windowsText[19].spa);
+static_assert(windowsText[20].operand == 0x096C8A && windowsText[20].literal == 0x18747C && windowsText[20].use == TextUse::Counted && windowsText[20].stockLength == 4 && strings[20].value[1] == windowsText[20].eng && strings[20].value[2] == windowsText[20].zh && strings[20].value[3] == windowsText[20].kor && strings[20].value[4] == windowsText[20].rus && strings[20].value[5] == windowsText[20].fra && strings[20].value[6] == windowsText[20].spa);
+static_assert(windowsText[21].operand == 0x096CEC && windowsText[21].literal == 0x187474 && windowsText[21].use == TextUse::Counted && windowsText[21].stockLength == 4 && strings[21].value[1] == windowsText[21].eng && strings[21].value[2] == windowsText[21].zh && strings[21].value[3] == windowsText[21].kor && strings[21].value[4] == windowsText[21].rus && strings[21].value[5] == windowsText[21].fra && strings[21].value[6] == windowsText[21].spa);
+static_assert(windowsText[22].operand == 0x096D4E && windowsText[22].literal == 0x187484 && windowsText[22].use == TextUse::Counted && windowsText[22].stockLength == 10 && strings[22].value[1] == windowsText[22].eng && strings[22].value[2] == windowsText[22].zh && strings[22].value[3] == windowsText[22].kor && strings[22].value[4] == windowsText[22].rus && strings[22].value[5] == windowsText[22].fra && strings[22].value[6] == windowsText[22].spa);
+static_assert(windowsText[23].operand == 0x096DB0 && windowsText[23].literal == 0x187500 && windowsText[23].use == TextUse::Counted && windowsText[23].stockLength == 8 && strings[23].value[1] == windowsText[23].eng && strings[23].value[2] == windowsText[23].zh && strings[23].value[3] == windowsText[23].kor && strings[23].value[4] == windowsText[23].rus && strings[23].value[5] == windowsText[23].fra && strings[23].value[6] == windowsText[23].spa);
+static_assert(windowsText[24].operand == 0x096E12 && windowsText[24].literal == 0x187514 && windowsText[24].use == TextUse::Counted && windowsText[24].stockLength == 8 && strings[24].value[1] == windowsText[24].eng && strings[24].value[2] == windowsText[24].zh && strings[24].value[3] == windowsText[24].kor && strings[24].value[4] == windowsText[24].rus && strings[24].value[5] == windowsText[24].fra && strings[24].value[6] == windowsText[24].spa);
+static_assert(windowsText[25].operand == 0x096E74 && windowsText[25].literal == 0x1874D0 && windowsText[25].use == TextUse::Counted && windowsText[25].stockLength == 12 && strings[25].value[1] == windowsText[25].eng && strings[25].value[2] == windowsText[25].zh && strings[25].value[3] == windowsText[25].kor && strings[25].value[4] == windowsText[25].rus && strings[25].value[5] == windowsText[25].fra && strings[25].value[6] == windowsText[25].spa);
+static_assert(windowsText[26].operand == 0x096ED6 && windowsText[26].literal == 0x1874E8 && windowsText[26].use == TextUse::Counted && windowsText[26].stockLength == 12 && strings[26].value[1] == windowsText[26].eng && strings[26].value[2] == windowsText[26].zh && strings[26].value[3] == windowsText[26].kor && strings[26].value[4] == windowsText[26].rus && strings[26].value[5] == windowsText[26].fra && strings[26].value[6] == windowsText[26].spa);
+static_assert(windowsText[27].operand == 0x096F38 && windowsText[27].literal == 0x187554 && windowsText[27].use == TextUse::Counted && windowsText[27].stockLength == 12 && strings[27].value[1] == windowsText[27].eng && strings[27].value[2] == windowsText[27].zh && strings[27].value[3] == windowsText[27].kor && strings[27].value[4] == windowsText[27].rus && strings[27].value[5] == windowsText[27].fra && strings[27].value[6] == windowsText[27].spa);
+static_assert(windowsText[28].operand == 0x096F9A && windowsText[28].literal == 0x18756C && windowsText[28].use == TextUse::Counted && windowsText[28].stockLength == 16 && strings[28].value[1] == windowsText[28].eng && strings[28].value[2] == windowsText[28].zh && strings[28].value[3] == windowsText[28].kor && strings[28].value[4] == windowsText[28].rus && strings[28].value[5] == windowsText[28].fra && strings[28].value[6] == windowsText[28].spa);
+static_assert(windowsText[29].operand == 0x096FFC && windowsText[29].literal == 0x187528 && windowsText[29].use == TextUse::Counted && windowsText[29].stockLength == 8 && strings[29].value[1] == windowsText[29].eng && strings[29].value[2] == windowsText[29].zh && strings[29].value[3] == windowsText[29].kor && strings[29].value[4] == windowsText[29].rus && strings[29].value[5] == windowsText[29].fra && strings[29].value[6] == windowsText[29].spa);
+static_assert(windowsText[30].operand == 0x09705E && windowsText[30].literal == 0x187540 && windowsText[30].use == TextUse::Counted && windowsText[30].stockLength == 10 && strings[30].value[1] == windowsText[30].eng && strings[30].value[2] == windowsText[30].zh && strings[30].value[3] == windowsText[30].kor && strings[30].value[4] == windowsText[30].rus && strings[30].value[5] == windowsText[30].fra && strings[30].value[6] == windowsText[30].spa);
+static_assert(windowsText[31].operand == 0x0970C0 && windowsText[31].literal == 0x1875B0 && windowsText[31].use == TextUse::Counted && windowsText[31].stockLength == 8 && strings[31].value[1] == windowsText[31].eng && strings[31].value[2] == windowsText[31].zh && strings[31].value[3] == windowsText[31].kor && strings[31].value[4] == windowsText[31].rus && strings[31].value[5] == windowsText[31].fra && strings[31].value[6] == windowsText[31].spa);
+static_assert(windowsText[32].operand == 0x097116 && windowsText[32].literal == 0x1875C4 && windowsText[32].use == TextUse::CString && windowsText[32].stockLength == 0 && strings[32].value[1] == windowsText[32].eng && strings[32].value[2] == windowsText[32].zh && strings[32].value[3] == windowsText[32].kor && strings[32].value[4] == windowsText[32].rus && strings[32].value[5] == windowsText[32].fra && strings[32].value[6] == windowsText[32].spa);
+static_assert(windowsText[33].operand == 0x09713E && windowsText[33].literal == 0x187590 && windowsText[33].use == TextUse::CString && windowsText[33].stockLength == 0 && strings[33].value[1] == windowsText[33].eng && strings[33].value[2] == windowsText[33].zh && strings[33].value[3] == windowsText[33].kor && strings[33].value[4] == windowsText[33].rus && strings[33].value[5] == windowsText[33].fra && strings[33].value[6] == windowsText[33].spa);
+static_assert(windowsText[34].operand == 0x097166 && windowsText[34].literal == 0x1875A0 && windowsText[34].use == TextUse::CString && windowsText[34].stockLength == 0 && strings[34].value[1] == windowsText[34].eng && strings[34].value[2] == windowsText[34].zh && strings[34].value[3] == windowsText[34].kor && strings[34].value[4] == windowsText[34].rus && strings[34].value[5] == windowsText[34].fra && strings[34].value[6] == windowsText[34].spa);
+static_assert(windowsText[35].operand == 0x09718E && windowsText[35].literal == 0x18760C && windowsText[35].use == TextUse::CString && windowsText[35].stockLength == 0 && strings[35].value[1] == windowsText[35].eng && strings[35].value[2] == windowsText[35].zh && strings[35].value[3] == windowsText[35].kor && strings[35].value[4] == windowsText[35].rus && strings[35].value[5] == windowsText[35].fra && strings[35].value[6] == windowsText[35].spa);
+static_assert(windowsText[36].operand == 0x0971B6 && windowsText[36].literal == 0x187620 && windowsText[36].use == TextUse::CString && windowsText[36].stockLength == 0 && strings[36].value[1] == windowsText[36].eng && strings[36].value[2] == windowsText[36].zh && strings[36].value[3] == windowsText[36].kor && strings[36].value[4] == windowsText[36].rus && strings[36].value[5] == windowsText[36].fra && strings[36].value[6] == windowsText[36].spa);
+static_assert(windowsText[37].operand == 0x0971DE && windowsText[37].literal == 0x1875E0 && windowsText[37].use == TextUse::CString && windowsText[37].stockLength == 0 && strings[37].value[1] == windowsText[37].eng && strings[37].value[2] == windowsText[37].zh && strings[37].value[3] == windowsText[37].kor && strings[37].value[4] == windowsText[37].rus && strings[37].value[5] == windowsText[37].fra && strings[37].value[6] == windowsText[37].spa);
+static_assert(windowsText[38].operand == 0x097206 && windowsText[38].literal == 0x1875F0 && windowsText[38].use == TextUse::CString && windowsText[38].stockLength == 0 && strings[38].value[1] == windowsText[38].eng && strings[38].value[2] == windowsText[38].zh && strings[38].value[3] == windowsText[38].kor && strings[38].value[4] == windowsText[38].rus && strings[38].value[5] == windowsText[38].fra && strings[38].value[6] == windowsText[38].spa);
+static_assert(windowsText[39].operand == 0x09722E && windowsText[39].literal == 0x187660 && windowsText[39].use == TextUse::CString && windowsText[39].stockLength == 0 && strings[39].value[1] == windowsText[39].eng && strings[39].value[2] == windowsText[39].zh && strings[39].value[3] == windowsText[39].kor && strings[39].value[4] == windowsText[39].rus && strings[39].value[5] == windowsText[39].fra && strings[39].value[6] == windowsText[39].spa);
+static_assert(windowsText[40].operand == 0x097256 && windowsText[40].literal == 0x187674 && windowsText[40].use == TextUse::CString && windowsText[40].stockLength == 0 && strings[40].value[1] == windowsText[40].eng && strings[40].value[2] == windowsText[40].zh && strings[40].value[3] == windowsText[40].kor && strings[40].value[4] == windowsText[40].rus && strings[40].value[5] == windowsText[40].fra && strings[40].value[6] == windowsText[40].spa);
+static_assert(windowsText[41].operand == 0x09727E && windowsText[41].literal == 0x187630 && windowsText[41].use == TextUse::CString && windowsText[41].stockLength == 0 && strings[41].value[1] == windowsText[41].eng && strings[41].value[2] == windowsText[41].zh && strings[41].value[3] == windowsText[41].kor && strings[41].value[4] == windowsText[41].rus && strings[41].value[5] == windowsText[41].fra && strings[41].value[6] == windowsText[41].spa);
+static_assert(windowsText[42].operand == 0x0972A6 && windowsText[42].literal == 0x187650 && windowsText[42].use == TextUse::CString && windowsText[42].stockLength == 0 && strings[42].value[1] == windowsText[42].eng && strings[42].value[2] == windowsText[42].zh && strings[42].value[3] == windowsText[42].kor && strings[42].value[4] == windowsText[42].rus && strings[42].value[5] == windowsText[42].fra && strings[42].value[6] == windowsText[42].spa);
+static_assert(windowsText[43].operand == 0x0972CE && windowsText[43].literal == 0x1876D0 && windowsText[43].use == TextUse::CString && windowsText[43].stockLength == 0 && strings[43].value[1] == windowsText[43].eng && strings[43].value[2] == windowsText[43].zh && strings[43].value[3] == windowsText[43].kor && strings[43].value[4] == windowsText[43].rus && strings[43].value[5] == windowsText[43].fra && strings[43].value[6] == windowsText[43].spa);
+static_assert(windowsText[44].operand == 0x0972F6 && windowsText[44].literal == 0x1876EC && windowsText[44].use == TextUse::CString && windowsText[44].stockLength == 0 && strings[44].value[1] == windowsText[44].eng && strings[44].value[2] == windowsText[44].zh && strings[44].value[3] == windowsText[44].kor && strings[44].value[4] == windowsText[44].rus && strings[44].value[5] == windowsText[44].fra && strings[44].value[6] == windowsText[44].spa);
+static_assert(windowsText[45].operand == 0x09731E && windowsText[45].literal == 0x187690 && windowsText[45].use == TextUse::CString && windowsText[45].stockLength == 0 && strings[45].value[1] == windowsText[45].eng && strings[45].value[2] == windowsText[45].zh && strings[45].value[3] == windowsText[45].kor && strings[45].value[4] == windowsText[45].rus && strings[45].value[5] == windowsText[45].fra && strings[45].value[6] == windowsText[45].spa);
+static_assert(windowsText[46].operand == 0x097343 && windowsText[46].literal == 0x1876AC && windowsText[46].use == TextUse::CString && windowsText[46].stockLength == 0 && strings[46].value[1] == windowsText[46].eng && strings[46].value[2] == windowsText[46].zh && strings[46].value[3] == windowsText[46].kor && strings[46].value[4] == windowsText[46].rus && strings[46].value[5] == windowsText[46].fra && strings[46].value[6] == windowsText[46].spa);
+static_assert(windowsText[47].operand == 0x097365 && windowsText[47].literal == 0x187698 && windowsText[47].use == TextUse::CString && windowsText[47].stockLength == 0 && strings[47].value[1] == windowsText[47].eng && strings[47].value[2] == windowsText[47].zh && strings[47].value[3] == windowsText[47].kor && strings[47].value[4] == windowsText[47].rus && strings[47].value[5] == windowsText[47].fra && strings[47].value[6] == windowsText[47].spa);
+static_assert(windowsText[48].operand == 0x097865 && windowsText[48].literal == 0x187698 && windowsText[48].use == TextUse::CString && windowsText[48].stockLength == 0 && strings[48].value[1] == windowsText[48].eng && strings[48].value[2] == windowsText[48].zh && strings[48].value[3] == windowsText[48].kor && strings[48].value[4] == windowsText[48].rus && strings[48].value[5] == windowsText[48].fra && strings[48].value[6] == windowsText[48].spa);
+static_assert(windowsText[49].operand == 0x097E13 && windowsText[49].literal == 0x187830 && windowsText[49].use == TextUse::ReplayError && windowsText[49].stockLength == 255 && strings[49].value[1] == windowsText[49].eng && strings[49].value[2] == windowsText[49].zh && strings[49].value[3] == windowsText[49].kor && strings[49].value[4] == windowsText[49].rus && strings[49].value[5] == windowsText[49].fra && strings[49].value[6] == windowsText[49].spa);
+static_assert(windowsText[50].operand == 0x097E3E && windowsText[50].literal == 0x187890 && windowsText[50].use == TextUse::ReplayError && windowsText[50].stockLength == 0 && strings[50].value[1] == windowsText[50].eng && strings[50].value[2] == windowsText[50].zh && strings[50].value[3] == windowsText[50].kor && strings[50].value[4] == windowsText[50].rus && strings[50].value[5] == windowsText[50].fra && strings[50].value[6] == windowsText[50].spa);
+static_assert(windowsText[51].operand == 0x097E45 && windowsText[51].literal == 0x187870 && windowsText[51].use == TextUse::ReplayError && windowsText[51].stockLength == 0 && strings[51].value[1] == windowsText[51].eng && strings[51].value[2] == windowsText[51].zh && strings[51].value[3] == windowsText[51].kor && strings[51].value[4] == windowsText[51].rus && strings[51].value[5] == windowsText[51].fra && strings[51].value[6] == windowsText[51].spa);
+static_assert(windowsText[52].operand == 0x097E52 && windowsText[52].literal == 0x1877E0 && windowsText[52].use == TextUse::ReplayError && windowsText[52].stockLength == 255 && strings[52].value[1] == windowsText[52].eng && strings[52].value[2] == windowsText[52].zh && strings[52].value[3] == windowsText[52].kor && strings[52].value[4] == windowsText[52].rus && strings[52].value[5] == windowsText[52].fra && strings[52].value[6] == windowsText[52].spa);
+static_assert(windowsText[53].operand == 0x098862 && windowsText[53].literal == 0x187900 && windowsText[53].use == TextUse::ReplayError && windowsText[53].stockLength == 0 && strings[53].value[1] == windowsText[53].eng && strings[53].value[2] == windowsText[53].zh && strings[53].value[3] == windowsText[53].kor && strings[53].value[4] == windowsText[53].rus && strings[53].value[5] == windowsText[53].fra && strings[53].value[6] == windowsText[53].spa);
+static_assert(windowsText[54].operand == 0x09DE23 && windowsText[54].literal == 0x187AE4 && windowsText[54].use == TextUse::ReplayError && windowsText[54].stockLength == 0 && strings[54].value[1] == windowsText[54].eng && strings[54].value[2] == windowsText[54].zh && strings[54].value[3] == windowsText[54].kor && strings[54].value[4] == windowsText[54].rus && strings[54].value[5] == windowsText[54].fra && strings[54].value[6] == windowsText[54].spa);
+static_assert(windowsText[55].operand == 0x0F0A7D && windowsText[55].literal == 0x18A0A4 && windowsText[55].use == TextUse::Title && windowsText[55].stockLength == 13 && strings[55].value[1] == windowsText[55].eng && strings[55].value[2] == windowsText[55].zh && strings[55].value[3] == windowsText[55].kor && strings[55].value[4] == windowsText[55].rus && strings[55].value[5] == windowsText[55].fra && strings[55].value[6] == windowsText[55].spa);
+static_assert(windowsText[56].operand == 0x107786 && windowsText[56].literal == 0x18AF08 && windowsText[56].use == TextUse::Error && windowsText[56].stockLength == 0 && strings[56].value[1] == windowsText[56].eng && strings[56].value[2] == windowsText[56].zh && strings[56].value[3] == windowsText[56].kor && strings[56].value[4] == windowsText[56].rus && strings[56].value[5] == windowsText[56].fra && strings[56].value[6] == windowsText[56].spa);
+static_assert(windowsText[57].operand == 0x10EAE6 && windowsText[57].literal == 0x18B14C && windowsText[57].use == TextUse::Error && windowsText[57].stockLength == 0 && strings[57].value[1] == windowsText[57].eng && strings[57].value[2] == windowsText[57].zh && strings[57].value[3] == windowsText[57].kor && strings[57].value[4] == windowsText[57].rus && strings[57].value[5] == windowsText[57].fra && strings[57].value[6] == windowsText[57].spa);
+static_assert(windowsText[58].operand == 0x10EC57 && windowsText[58].literal == 0x18B178 && windowsText[58].use == TextUse::Error && windowsText[58].stockLength == 0 && strings[58].value[1] == windowsText[58].eng && strings[58].value[2] == windowsText[58].zh && strings[58].value[3] == windowsText[58].kor && strings[58].value[4] == windowsText[58].rus && strings[58].value[5] == windowsText[58].fra && strings[58].value[6] == windowsText[58].spa);
+static_assert(windowsText[59].operand == 0x10ED1E && windowsText[59].literal == 0x18B1A4 && windowsText[59].use == TextUse::Error && windowsText[59].stockLength == 0 && strings[59].value[1] == windowsText[59].eng && strings[59].value[2] == windowsText[59].zh && strings[59].value[3] == windowsText[59].kor && strings[59].value[4] == windowsText[59].rus && strings[59].value[5] == windowsText[59].fra && strings[59].value[6] == windowsText[59].spa);
 // Metadata for the installer. 052140 appends to the existing string, 003F50 assigns.
 struct CountedSite { unsigned index; DWORD operand, callRva, targetRva; };
 inline constexpr CountedSite countedSites[] = {
@@ -766,6 +1034,34 @@ inline constexpr MenuItem items[] = {
     {351, "TEAM_MARKERS_ALWAYS", "TEAM_MARKERS_ALWAYS", "base"},
     {352, "KOREAN", "KOREAN", "base"},
     {353, "RUSSIAN", "RUSSIAN", "base"},
+    {354, "SYSTEM_VOICE", "SYSTEM_VOICE", "base"},
+    {355, "VOICE_DEFAULT", "VOICE_DEFAULT", "base"},
+    {356, "VOICE_MB2002_WARAKIA", "VOICE_MB2002_WARAKIA", "base"},
+    {357, "VOICE_MBAC_WLEN", "VOICE_MBAC_WLEN", "base"},
+    {358, "VOICE_MBAC_ARC", "VOICE_MBAC_ARC", "base"},
+    {359, "VOICE_MBAC_CIEL", "VOICE_MBAC_CIEL", "base"},
+    {360, "VOICE_MBAC_AKIHA", "VOICE_MBAC_AKIHA", "base"},
+    {361, "VOICE_MBAC_HISUI", "VOICE_MBAC_HISUI", "base"},
+    {362, "VOICE_MBAC_KOHAKU", "VOICE_MBAC_KOHAKU", "base"},
+    {363, "VOICE_MBAC_MIYAKO", "VOICE_MBAC_MIYAKO", "base"},
+    {364, "VOICE_MBAC_SION", "VOICE_MBAC_SION", "base"},
+    {365, "VOICE_MBAC_SATSUKI", "VOICE_MBAC_SATSUKI", "base"},
+    {366, "VOICE_MBAC_AOKO", "VOICE_MBAC_AOKO", "base"},
+    {367, "VOICE_MBAC_NECO", "VOICE_MBAC_NECO", "base"},
+    {368, "MENU_EXTRA", "MENU_EXTRA", "base"},
+    {369, "MENU_SPECIAL", "MENU_SPECIAL", "base"},
+    {370, "MENU_GIANT_ATTACK", "MENU_GIANT_ATTACK", "base"},
+    {371, "GIANT_ATTACK_START", "GIANT_ATTACK_START", "base"},
+    {372, "GIANT_ATTACK_RANKING", "GIANT_ATTACK_RANKING", "base"},
+    {373, "SPECIAL_SCENARIO", "SPECIAL_SCENARIO", "base"},
+    {374, "SPECIAL_CG", "SPECIAL_CG", "base"},
+    {375, "SPECIAL_MOVIES", "SPECIAL_MOVIES", "base"},
+    {376, "SPECIAL_ART", "SPECIAL_ART", "base"},
+    {377, "SPECIAL_MUSIC", "SPECIAL_MUSIC", "base"},
+    {378, "SPECIAL_WIN_QUOTES", "SPECIAL_WIN_QUOTES", "base"},
+    {379, "MENU_CUSTOM_ONLINE", "MENU_CUSTOM_ONLINE", "base"},
+    {380, "FRENCH", "FRENCH", "base"},
+    {381, "SPANISH", "SPANISH", "base"},
 };
 inline constexpr unsigned SELECT_LANGUAGEId = 65;
 inline constexpr unsigned VS_RETURNId = 36;
@@ -957,15 +1253,17 @@ static_assert(kTrainingAliases[65].id == 289 && std::string_view(kTrainingAliase
 static_assert(kTrainingAliases[66].id == 290 && std::string_view(kTrainingAliases[66].original) == "TRAINING MENU");
 static_assert(kTrainingAliases[67].id == 291 && std::string_view(kTrainingAliases[67].original) == "UNLIMITED");
 static_assert(kTrainingAliases[68].id == 292 && std::string_view(kTrainingAliases[68].original) == "WAIT");
-inline constexpr MenuAliases aliases[5][3] = {
+inline constexpr MenuAliases aliases[7][3] = {
     {aliasesFor(AppLang::Jpn, MenuContext::Settings), aliasesFor(AppLang::Jpn, MenuContext::Binding), aliasesFor(AppLang::Jpn, MenuContext::Training)},
     {aliasesFor(AppLang::Eng, MenuContext::Settings), aliasesFor(AppLang::Eng, MenuContext::Binding), aliasesFor(AppLang::Eng, MenuContext::Training)},
     {aliasesFor(AppLang::Zh, MenuContext::Settings), aliasesFor(AppLang::Zh, MenuContext::Binding), aliasesFor(AppLang::Zh, MenuContext::Training)},
     {aliasesFor(AppLang::Kor, MenuContext::Settings), aliasesFor(AppLang::Kor, MenuContext::Binding), aliasesFor(AppLang::Kor, MenuContext::Training)},
     {aliasesFor(AppLang::Rus, MenuContext::Settings), aliasesFor(AppLang::Rus, MenuContext::Binding), aliasesFor(AppLang::Rus, MenuContext::Training)},
+    {aliasesFor(AppLang::Fra, MenuContext::Settings), aliasesFor(AppLang::Fra, MenuContext::Binding), aliasesFor(AppLang::Fra, MenuContext::Training)},
+    {aliasesFor(AppLang::Spa, MenuContext::Settings), aliasesFor(AppLang::Spa, MenuContext::Binding), aliasesFor(AppLang::Spa, MenuContext::Training)},
 };
-inline constexpr unsigned count = 354;
-inline constexpr SpritePlacement sprites[5][count] = {
+inline constexpr unsigned count = 382;
+inline constexpr SpritePlacement sprites[7][count] = {
     { // jpn
         {}, // 0
         {}, // 1
@@ -1105,7 +1403,7 @@ inline constexpr SpritePlacement sprites[5][count] = {
         {}, // 135
         {}, // 136
         {}, // 137
-        {0, 326, 402, 152, 48, 0, 76}, // 138
+        {0, 1890, 352, 156, 48, 0, 52}, // 138
         {}, // 139
         {}, // 140
         {}, // 141
@@ -1128,7 +1426,7 @@ inline constexpr SpritePlacement sprites[5][count] = {
         {}, // 158
         {}, // 159
         {}, // 160
-        {0, 2, 402, 160, 16, 0, 134}, // 161
+        {0, 172, 452, 160, 16, 0, 134}, // 161
         {}, // 162
         {}, // 163
         {}, // 164
@@ -1260,7 +1558,7 @@ inline constexpr SpritePlacement sprites[5][count] = {
         {}, // 290
         {}, // 291
         {}, // 292
-        {0, 632, 402, 144, 16, 0, 131}, // 293
+        {0, 1290, 452, 144, 16, 0, 131}, // 293
         {0, 1128, 2, 522, 48, 0, 174}, // 294
         {0, 924, 52, 432, 48, 0, 144}, // 295
         {0, 2, 52, 477, 48, 0, 159}, // 296
@@ -1271,15 +1569,15 @@ inline constexpr SpritePlacement sprites[5][count] = {
         {0, 481, 52, 441, 48, 0, 147}, // 301
         {0, 1358, 52, 417, 48, 0, 139}, // 302
         {0, 2, 102, 417, 48, 0, 139}, // 303
-        {0, 2, 302, 300, 48, 0, 100}, // 304
+        {0, 1366, 252, 300, 48, 0, 100}, // 304
         {0, 819, 152, 378, 48, 0, 126}, // 305
         {0, 1118, 202, 339, 48, 0, 113}, // 306
         {0, 1459, 202, 339, 48, 0, 113}, // 307
-        {0, 304, 302, 300, 48, 0, 100}, // 308
+        {0, 1668, 252, 300, 48, 0, 100}, // 308
         {0, 592, 2, 534, 48, 0, 178}, // 309
         {0, 421, 102, 417, 48, 0, 139}, // 310
         {0, 1678, 102, 360, 48, 0, 120}, // 311
-        {0, 1165, 302, 256, 16, 0, 188}, // 312
+        {0, 1777, 52, 256, 16, 0, 188}, // 312
         {0, 840, 102, 417, 48, 0, 139}, // 313
         {0, 1259, 102, 417, 48, 0, 139}, // 314
         {0, 1199, 152, 378, 48, 0, 126}, // 315
@@ -1292,35 +1590,63 @@ inline constexpr SpritePlacement sprites[5][count] = {
         {0, 1800, 202, 246, 48, 0, 82}, // 322
         {0, 2, 202, 378, 48, 0, 126}, // 323
         {0, 382, 202, 378, 48, 0, 126}, // 324
-        {0, 1087, 352, 192, 16, 0, 162}, // 325
-        {0, 606, 302, 285, 48, 0, 95}, // 326
-        {0, 460, 352, 207, 48, 0, 69}, // 327
-        {0, 778, 402, 144, 16, 0, 125}, // 328
-        {0, 1831, 352, 168, 48, 0, 56}, // 329
-        {0, 1054, 402, 112, 16, 0, 107}, // 330
-        {0, 1168, 402, 96, 16, 0, 91}, // 331
-        {0, 924, 402, 128, 16, 0, 124}, // 332
-        {0, 669, 352, 207, 48, 0, 69}, // 333
-        {0, 1777, 52, 264, 48, 0, 88}, // 334
-        {0, 893, 302, 270, 48, 0, 90}, // 335
-        {0, 1681, 302, 246, 48, 0, 82}, // 336
-        {0, 1366, 252, 324, 48, 0, 108}, // 337
-        {0, 164, 402, 160, 16, 0, 139}, // 338
-        {0, 1831, 352, 168, 48, 0, 56}, // 339
-        {0, 1475, 352, 176, 16, 0, 155}, // 340
-        {0, 1653, 352, 176, 16, 0, 147}, // 341
-        {0, 1281, 352, 192, 16, 0, 139}, // 342
-        {0, 924, 402, 128, 16, 0, 124}, // 343
-        {0, 250, 352, 208, 16, 0, 166}, // 344
-        {0, 1423, 302, 256, 16, 0, 199}, // 345
-        {0, 669, 352, 207, 48, 0, 69}, // 346
-        {0, 2, 352, 246, 48, 0, 82}, // 347
-        {0, 878, 352, 207, 48, 0, 69}, // 348
+        {0, 1502, 352, 192, 16, 0, 162}, // 325
+        {0, 454, 352, 208, 16, 0, 170}, // 326
+        {0, 1246, 302, 224, 16, 0, 193}, // 327
+        {0, 1436, 452, 144, 16, 0, 125}, // 328
+        {0, 654, 502, 112, 16, 0, 94}, // 329
+        {0, 768, 502, 112, 16, 0, 107}, // 330
+        {0, 1110, 502, 96, 16, 0, 91}, // 331
+        {0, 264, 502, 128, 16, 0, 124}, // 332
+        {0, 778, 402, 176, 16, 0, 156}, // 333
+        {0, 394, 502, 128, 16, 0, 117}, // 334
+        {0, 524, 502, 128, 16, 0, 119}, // 335
+        {0, 956, 402, 176, 16, 0, 132}, // 336
+        {0, 1472, 302, 224, 16, 0, 196}, // 337
+        {0, 334, 452, 160, 16, 0, 139}, // 338
+        {0, 654, 502, 112, 16, 0, 94}, // 339
+        {0, 1134, 402, 176, 16, 0, 155}, // 340
+        {0, 1312, 402, 176, 16, 0, 147}, // 341
+        {0, 1696, 352, 192, 16, 0, 139}, // 342
+        {0, 264, 502, 128, 16, 0, 124}, // 343
+        {0, 664, 352, 208, 16, 0, 166}, // 344
+        {0, 2, 302, 256, 16, 0, 199}, // 345
+        {0, 778, 402, 176, 16, 0, 156}, // 346
+        {0, 496, 452, 160, 16, 0, 140}, // 347
+        {0, 2, 402, 192, 16, 0, 161}, // 348
         {0, 1959, 152, 64, 16, 0, 55}, // 349
-        {0, 1692, 252, 324, 48, 0, 108}, // 350
-        {0, 1266, 402, 96, 16, 0, 77}, // 351
-        {0, 1929, 302, 116, 48, 0, 58}, // 352
-        {0, 480, 402, 150, 48, 0, 75}, // 353
+        {0, 1004, 302, 240, 16, 0, 210}, // 350
+        {0, 1208, 502, 96, 16, 0, 77}, // 351
+        {0, 1924, 302, 113, 48, 0, 38}, // 352
+        {0, 979, 452, 156, 48, 0, 52}, // 353
+        {0, 1490, 402, 176, 16, 0, 146}, // 354
+        {0, 260, 302, 246, 48, 0, 82}, // 355
+        {0, 508, 302, 246, 48, 0, 82}, // 356
+        {0, 1874, 452, 129, 48, 0, 43}, // 357
+        {0, 756, 302, 246, 48, 0, 82}, // 358
+        {0, 2, 502, 129, 48, 0, 43}, // 359
+        {0, 1668, 402, 168, 48, 0, 56}, // 360
+        {0, 1306, 502, 90, 48, 0, 30}, // 361
+        {0, 1398, 502, 90, 48, 0, 30}, // 362
+        {0, 1838, 402, 168, 48, 0, 56}, // 363
+        {0, 133, 502, 129, 48, 0, 43}, // 364
+        {0, 1084, 352, 207, 48, 0, 69}, // 365
+        {0, 2, 452, 168, 48, 0, 56}, // 366
+        {0, 1293, 352, 207, 48, 0, 69}, // 367
+        {0, 658, 452, 160, 16, 0, 144}, // 368
+        {0, 882, 502, 112, 16, 0, 91}, // 369
+        {0, 1698, 302, 224, 16, 0, 191}, // 370
+        {0, 2, 352, 224, 16, 0, 190}, // 371
+        {0, 996, 502, 112, 16, 0, 91}, // 372
+        {0, 196, 402, 192, 16, 0, 160}, // 373
+        {0, 1582, 452, 144, 16, 0, 127}, // 374
+        {0, 874, 352, 208, 16, 0, 170}, // 375
+        {0, 390, 402, 192, 16, 0, 169}, // 376
+        {0, 1728, 452, 144, 16, 0, 119}, // 377
+        {0, 228, 352, 224, 16, 0, 194}, // 378
+        {0, 584, 402, 192, 16, 0, 161}, // 379
+        {0, 820, 452, 157, 48, 0, 52}, // 380
+        {0, 1137, 452, 151, 48, 0, 50}, // 381
     },
     { // eng
         {}, // 0
@@ -1461,7 +1787,7 @@ inline constexpr SpritePlacement sprites[5][count] = {
         {}, // 135
         {}, // 136
         {}, // 137
-        {0, 990, 302, 152, 48, 0, 76}, // 138
+        {0, 164, 402, 156, 48, 0, 52}, // 138
         {}, // 139
         {}, // 140
         {}, // 141
@@ -1484,7 +1810,7 @@ inline constexpr SpritePlacement sprites[5][count] = {
         {}, // 158
         {}, // 159
         {}, // 160
-        {0, 180, 302, 160, 16, 0, 134}, // 161
+        {0, 892, 352, 160, 16, 0, 134}, // 161
         {}, // 162
         {}, // 163
         {}, // 164
@@ -1616,13 +1942,13 @@ inline constexpr SpritePlacement sprites[5][count] = {
         {}, // 290
         {}, // 291
         {}, // 292
-        {0, 1296, 302, 144, 16, 0, 131}, // 293
-        {0, 1146, 202, 240, 16, 0, 211}, // 294
-        {0, 842, 252, 192, 16, 0, 160}, // 295
-        {0, 2, 252, 208, 16, 0, 174}, // 296
-        {0, 342, 302, 160, 16, 0, 153}, // 297
-        {0, 504, 302, 160, 16, 0, 148}, // 298
-        {0, 212, 252, 208, 16, 0, 197}, // 299
+        {0, 633, 402, 144, 16, 0, 131}, // 293
+        {0, 1404, 202, 240, 16, 0, 211}, // 294
+        {0, 212, 302, 192, 16, 0, 160}, // 295
+        {0, 1148, 252, 208, 16, 0, 174}, // 296
+        {0, 1054, 352, 160, 16, 0, 153}, // 297
+        {0, 1216, 352, 160, 16, 0, 148}, // 298
+        {0, 1358, 252, 208, 16, 0, 197}, // 299
         {0, 1408, 102, 345, 16, 0, 320}, // 300
         {0, 2, 152, 336, 16, 0, 243}, // 301
         {0, 1602, 2, 368, 16, 0, 289}, // 302
@@ -1648,1122 +1974,2028 @@ inline constexpr SpritePlacement sprites[5][count] = {
         {0, 356, 102, 352, 16, 0, 243}, // 322
         {0, 1060, 102, 346, 16, 0, 320}, // 323
         {0, 710, 102, 348, 16, 0, 320}, // 324
-        {0, 1036, 252, 192, 16, 0, 162}, // 325
-        {0, 422, 252, 208, 16, 0, 170}, // 326
+        {0, 406, 302, 192, 16, 0, 162}, // 325
+        {0, 1568, 252, 208, 16, 0, 170}, // 326
         {0, 1820, 52, 224, 16, 0, 193}, // 327
-        {0, 1442, 302, 144, 16, 0, 125}, // 328
-        {0, 120, 352, 112, 16, 0, 94}, // 329
-        {0, 234, 352, 112, 16, 0, 107}, // 330
-        {0, 348, 352, 96, 16, 0, 91}, // 331
-        {0, 1588, 302, 128, 16, 0, 124}, // 332
-        {0, 1856, 202, 176, 16, 0, 156}, // 333
-        {0, 1718, 302, 128, 16, 0, 117}, // 334
-        {0, 1848, 302, 128, 16, 0, 119}, // 335
-        {0, 1618, 252, 176, 16, 0, 132}, // 336
-        {0, 1630, 202, 224, 16, 0, 196}, // 337
-        {0, 666, 302, 160, 16, 0, 139}, // 338
-        {0, 120, 352, 112, 16, 0, 94}, // 339
-        {0, 1796, 252, 176, 16, 0, 155}, // 340
-        {0, 2, 302, 176, 16, 0, 147}, // 341
-        {0, 1230, 252, 192, 16, 0, 139}, // 342
-        {0, 1588, 302, 128, 16, 0, 124}, // 343
-        {0, 632, 252, 208, 16, 0, 166}, // 344
+        {0, 779, 402, 144, 16, 0, 125}, // 328
+        {0, 1867, 402, 112, 16, 0, 94}, // 329
+        {0, 2, 452, 112, 16, 0, 107}, // 330
+        {0, 458, 452, 96, 16, 0, 91}, // 331
+        {0, 1217, 402, 128, 16, 0, 124}, // 332
+        {0, 1570, 302, 176, 16, 0, 156}, // 333
+        {0, 1347, 402, 128, 16, 0, 117}, // 334
+        {0, 1477, 402, 128, 16, 0, 119}, // 335
+        {0, 1748, 302, 176, 16, 0, 132}, // 336
+        {0, 244, 252, 224, 16, 0, 196}, // 337
+        {0, 1378, 352, 160, 16, 0, 139}, // 338
+        {0, 1867, 402, 112, 16, 0, 94}, // 339
+        {0, 2, 352, 176, 16, 0, 155}, // 340
+        {0, 180, 352, 176, 16, 0, 147}, // 341
+        {0, 600, 302, 192, 16, 0, 139}, // 342
+        {0, 1217, 402, 128, 16, 0, 124}, // 343
+        {0, 1778, 252, 208, 16, 0, 166}, // 344
         {0, 888, 202, 256, 16, 0, 199}, // 345
-        {0, 1856, 202, 176, 16, 0, 156}, // 346
-        {0, 828, 302, 160, 16, 0, 140}, // 347
-        {0, 1424, 252, 192, 16, 0, 161}, // 348
+        {0, 1570, 302, 176, 16, 0, 156}, // 346
+        {0, 1540, 352, 160, 16, 0, 140}, // 347
+        {0, 794, 302, 192, 16, 0, 161}, // 348
         {0, 1972, 2, 64, 16, 0, 55}, // 349
-        {0, 1388, 202, 240, 16, 0, 210}, // 350
-        {0, 446, 352, 96, 16, 0, 77}, // 351
-        {0, 2, 352, 116, 48, 0, 58}, // 352
-        {0, 1144, 302, 150, 48, 0, 75}, // 353
+        {0, 1646, 202, 240, 16, 0, 210}, // 350
+        {0, 556, 452, 96, 16, 0, 77}, // 351
+        {0, 1926, 302, 113, 48, 0, 38}, // 352
+        {0, 322, 402, 156, 48, 0, 52}, // 353
+        {0, 358, 352, 176, 16, 0, 146}, // 354
+        {0, 988, 302, 192, 16, 0, 135}, // 355
+        {0, 1146, 202, 256, 16, 0, 171}, // 356
+        {0, 1607, 402, 128, 16, 0, 92}, // 357
+        {0, 116, 452, 112, 16, 0, 74}, // 358
+        {0, 1981, 402, 64, 16, 0, 42}, // 359
+        {0, 1702, 352, 160, 16, 0, 119}, // 360
+        {0, 752, 452, 80, 16, 0, 51}, // 361
+        {0, 654, 452, 96, 16, 0, 70}, // 362
+        {0, 536, 352, 176, 16, 0, 126}, // 363
+        {0, 834, 452, 64, 16, 0, 44}, // 364
+        {0, 2, 252, 240, 16, 0, 164}, // 365
+        {0, 1864, 352, 160, 16, 0, 121}, // 366
+        {0, 1737, 402, 128, 16, 0, 87}, // 367
+        {0, 2, 402, 160, 16, 0, 144}, // 368
+        {0, 230, 452, 112, 16, 0, 91}, // 369
+        {0, 470, 252, 224, 16, 0, 191}, // 370
+        {0, 696, 252, 224, 16, 0, 190}, // 371
+        {0, 344, 452, 112, 16, 0, 91}, // 372
+        {0, 714, 352, 176, 16, 0, 154}, // 373
+        {0, 925, 402, 144, 16, 0, 127}, // 374
+        {0, 2, 302, 208, 16, 0, 170}, // 375
+        {0, 1182, 302, 192, 16, 0, 169}, // 376
+        {0, 1071, 402, 144, 16, 0, 119}, // 377
+        {0, 922, 252, 224, 16, 0, 194}, // 378
+        {0, 1376, 302, 192, 16, 0, 161}, // 379
+        {0, 1888, 202, 157, 48, 0, 52}, // 380
+        {0, 480, 402, 151, 48, 0, 50}, // 381
     },
     { // zh
-        {0, 1020, 502, 152, 48, 0, 76}, // 0
-        {0, 196, 1102, 80, 48, 0, 40}, // 1
-        {0, 1020, 502, 152, 48, 0, 76}, // 2
-        {0, 196, 1102, 80, 48, 0, 40}, // 3
-        {0, 1174, 502, 152, 48, 0, 76}, // 4
-        {0, 1328, 502, 152, 48, 0, 76}, // 5
-        {0, 1482, 502, 152, 48, 0, 76}, // 6
-        {0, 1636, 502, 152, 48, 0, 76}, // 7
-        {0, 1434, 402, 188, 48, 0, 94}, // 8
-        {0, 1790, 502, 152, 48, 0, 76}, // 9
-        {0, 2, 552, 152, 48, 0, 76}, // 10
-        {0, 156, 552, 152, 48, 0, 76}, // 11
-        {0, 310, 552, 152, 48, 0, 76}, // 12
-        {0, 464, 552, 152, 48, 0, 76}, // 13
-        {0, 1434, 402, 188, 48, 0, 94}, // 14
-        {0, 1790, 502, 152, 48, 0, 76}, // 15
-        {0, 156, 552, 152, 48, 0, 76}, // 16
-        {0, 618, 552, 152, 48, 0, 76}, // 17
-        {0, 772, 552, 152, 48, 0, 76}, // 18
-        {0, 926, 552, 152, 48, 0, 76}, // 19
-        {0, 1816, 152, 224, 48, 0, 112}, // 20
-        {0, 1080, 552, 152, 48, 0, 76}, // 21
-        {0, 1786, 1002, 116, 48, 0, 58}, // 22
-        {0, 1624, 402, 188, 48, 0, 94}, // 23
-        {0, 1234, 552, 152, 48, 0, 76}, // 24
-        {0, 1388, 552, 152, 48, 0, 76}, // 25
-        {0, 1542, 552, 152, 48, 0, 76}, // 26
-        {0, 278, 1102, 80, 48, 0, 40}, // 27
-        {0, 1904, 1002, 116, 48, 0, 58}, // 28
-        {0, 1696, 552, 152, 48, 0, 76}, // 29
-        {0, 1850, 552, 152, 48, 0, 76}, // 30
-        {0, 2, 602, 152, 48, 0, 76}, // 31
-        {0, 156, 602, 152, 48, 0, 76}, // 32
-        {0, 310, 602, 152, 48, 0, 76}, // 33
-        {0, 464, 602, 152, 48, 0, 76}, // 34
-        {0, 618, 602, 152, 48, 0, 76}, // 35
-        {0, 196, 1102, 80, 48, 0, 40}, // 36
-        {0, 2, 1052, 116, 48, 0, 58}, // 37
-        {0, 360, 1102, 80, 48, 0, 40}, // 38
-        {0, 442, 1102, 80, 48, 0, 40}, // 39
-        {0, 524, 1102, 80, 48, 0, 40}, // 40
-        {0, 606, 1102, 80, 48, 0, 40}, // 41
-        {0, 688, 1102, 80, 48, 0, 40}, // 42
-        {0, 770, 1102, 80, 48, 0, 40}, // 43
-        {0, 772, 602, 152, 48, 0, 76}, // 44
-        {0, 852, 1102, 80, 48, 0, 40}, // 45
-        {0, 1970, 2, 44, 48, 0, 22}, // 46
-        {0, 1992, 102, 44, 48, 0, 22}, // 47
-        {0, 934, 1102, 80, 48, 0, 40}, // 48
-        {0, 1730, 102, 260, 48, 0, 130}, // 49
-        {0, 2, 152, 260, 48, 0, 130}, // 50
-        {0, 1790, 502, 152, 48, 0, 76}, // 51
-        {0, 1016, 1102, 80, 48, 0, 40}, // 52
-        {0, 926, 602, 152, 48, 0, 76}, // 53
-        {0, 1098, 1102, 80, 48, 0, 40}, // 54
-        {0, 1814, 402, 188, 48, 0, 94}, // 55
-        {0, 1098, 1102, 80, 48, 0, 40}, // 56
-        {0, 1080, 602, 152, 48, 0, 76}, // 57
-        {0, 1234, 602, 152, 48, 0, 76}, // 58
-        {0, 1388, 602, 152, 48, 0, 76}, // 59
-        {0, 1180, 1102, 80, 48, 0, 40}, // 60
-        {0, 1262, 1102, 80, 48, 0, 40}, // 61
-        {0, 1542, 602, 152, 48, 0, 76}, // 62
-        {0, 1344, 1102, 80, 48, 0, 40}, // 63
-        {0, 1696, 602, 152, 48, 0, 76}, // 64
-        {0, 1850, 602, 152, 48, 0, 76}, // 65
+        {0, 156, 952, 151, 48, 0, 50}, // 0
+        {0, 88, 1202, 83, 48, 0, 28}, // 1
+        {0, 156, 952, 151, 48, 0, 50}, // 2
+        {0, 88, 1202, 83, 48, 0, 28}, // 3
+        {0, 160, 802, 155, 48, 0, 52}, // 4
+        {0, 177, 552, 158, 48, 0, 53}, // 5
+        {0, 337, 552, 158, 48, 0, 53}, // 6
+        {0, 479, 652, 156, 48, 0, 52}, // 7
+        {0, 2, 502, 193, 48, 0, 64}, // 8
+        {0, 317, 802, 155, 48, 0, 52}, // 9
+        {0, 637, 652, 156, 48, 0, 52}, // 10
+        {0, 795, 652, 156, 48, 0, 52}, // 11
+        {0, 953, 652, 156, 48, 0, 52}, // 12
+        {0, 1111, 652, 156, 48, 0, 52}, // 13
+        {0, 2, 502, 193, 48, 0, 64}, // 14
+        {0, 317, 802, 155, 48, 0, 52}, // 15
+        {0, 795, 652, 156, 48, 0, 52}, // 16
+        {0, 1269, 652, 156, 48, 0, 52}, // 17
+        {0, 1457, 552, 157, 48, 0, 52}, // 18
+        {0, 474, 802, 155, 48, 0, 52}, // 19
+        {0, 468, 302, 230, 48, 0, 77}, // 20
+        {0, 1616, 552, 157, 48, 0, 52}, // 21
+        {0, 647, 1102, 120, 48, 0, 40}, // 22
+        {0, 1172, 502, 192, 48, 0, 64}, // 23
+        {0, 1775, 552, 157, 48, 0, 52}, // 24
+        {0, 1427, 652, 156, 48, 0, 52}, // 25
+        {0, 631, 802, 155, 48, 0, 52}, // 26
+        {0, 1845, 1152, 84, 48, 0, 28}, // 27
+        {0, 1501, 1102, 119, 48, 0, 40}, // 28
+        {0, 1585, 652, 156, 48, 0, 52}, // 29
+        {0, 497, 552, 158, 48, 0, 53}, // 30
+        {0, 1743, 652, 156, 48, 0, 52}, // 31
+        {0, 2, 702, 156, 48, 0, 52}, // 32
+        {0, 2, 602, 157, 48, 0, 52}, // 33
+        {0, 158, 902, 153, 48, 0, 51}, // 34
+        {0, 160, 702, 156, 48, 0, 52}, // 35
+        {0, 88, 1202, 83, 48, 0, 28}, // 36
+        {0, 364, 1152, 117, 48, 0, 39}, // 37
+        {0, 1931, 1152, 84, 48, 0, 28}, // 38
+        {0, 1236, 1252, 79, 48, 0, 26}, // 39
+        {0, 1560, 1252, 78, 48, 0, 26}, // 40
+        {0, 1317, 1252, 79, 48, 0, 26}, // 41
+        {0, 513, 1202, 82, 48, 0, 27}, // 42
+        {0, 597, 1202, 82, 48, 0, 27}, // 43
+        {0, 788, 802, 155, 48, 0, 52}, // 44
+        {0, 681, 1202, 82, 48, 0, 27}, // 45
+        {0, 94, 1302, 43, 48, 0, 14}, // 46
+        {0, 1959, 1252, 44, 48, 0, 15}, // 47
+        {0, 765, 1202, 82, 48, 0, 27}, // 48
+        {0, 543, 152, 267, 48, 0, 89}, // 49
+        {0, 1771, 102, 269, 48, 0, 90}, // 50
+        {0, 317, 802, 155, 48, 0, 52}, // 51
+        {0, 1521, 1202, 81, 48, 0, 27}, // 52
+        {0, 313, 902, 153, 48, 0, 51}, // 53
+        {0, 334, 1252, 80, 48, 0, 27}, // 54
+        {0, 1560, 502, 190, 48, 0, 63}, // 55
+        {0, 334, 1252, 80, 48, 0, 27}, // 56
+        {0, 161, 602, 157, 48, 0, 52}, // 57
+        {0, 318, 702, 156, 48, 0, 52}, // 58
+        {0, 476, 702, 156, 48, 0, 52}, // 59
+        {0, 416, 1252, 80, 48, 0, 27}, // 60
+        {0, 1640, 1252, 78, 48, 0, 26}, // 61
+        {0, 320, 602, 157, 48, 0, 52}, // 62
+        {0, 1604, 1202, 81, 48, 0, 27}, // 63
+        {0, 634, 702, 156, 48, 0, 52}, // 64
+        {0, 479, 602, 157, 48, 0, 52}, // 65
         {}, // 66
         {}, // 67
-        {0, 2, 652, 152, 48, 0, 76}, // 68
-        {0, 156, 652, 152, 48, 0, 76}, // 69
-        {0, 120, 1052, 116, 48, 0, 58}, // 70
-        {0, 310, 652, 152, 48, 0, 76}, // 71
-        {0, 1426, 1102, 80, 48, 0, 40}, // 72
-        {0, 464, 652, 152, 48, 0, 76}, // 73
-        {0, 1776, 202, 224, 48, 0, 112}, // 74
-        {0, 1020, 502, 152, 48, 0, 76}, // 75
-        {0, 196, 1102, 80, 48, 0, 40}, // 76
-        {0, 1508, 1102, 80, 48, 0, 40}, // 77
-        {0, 238, 1052, 116, 48, 0, 58}, // 78
-        {0, 618, 652, 152, 48, 0, 76}, // 79
-        {0, 2, 652, 152, 48, 0, 76}, // 80
-        {0, 156, 652, 152, 48, 0, 76}, // 81
-        {0, 2, 452, 188, 48, 0, 94}, // 82
-        {0, 772, 652, 152, 48, 0, 76}, // 83
-        {0, 926, 652, 152, 48, 0, 76}, // 84
-        {0, 2, 252, 224, 48, 0, 112}, // 85
-        {0, 1080, 652, 152, 48, 0, 76}, // 86
-        {0, 192, 452, 188, 48, 0, 94}, // 87
-        {0, 228, 252, 224, 48, 0, 112}, // 88
-        {0, 1234, 652, 152, 48, 0, 76}, // 89
-        {0, 1388, 652, 152, 48, 0, 76}, // 90
-        {0, 1020, 502, 152, 48, 0, 76}, // 91
-        {0, 196, 1102, 80, 48, 0, 40}, // 92
-        {0, 1542, 652, 152, 48, 0, 76}, // 93
-        {0, 1696, 652, 152, 48, 0, 76}, // 94
-        {0, 1850, 652, 152, 48, 0, 76}, // 95
-        {0, 2, 702, 152, 48, 0, 76}, // 96
-        {0, 156, 702, 152, 48, 0, 76}, // 97
-        {0, 1590, 1102, 80, 48, 0, 40}, // 98
-        {0, 310, 702, 152, 48, 0, 76}, // 99
-        {0, 1020, 502, 152, 48, 0, 76}, // 100
-        {0, 196, 1102, 80, 48, 0, 40}, // 101
-        {0, 464, 702, 152, 48, 0, 76}, // 102
-        {0, 618, 702, 152, 48, 0, 76}, // 103
-        {0, 772, 702, 152, 48, 0, 76}, // 104
-        {0, 454, 252, 224, 48, 0, 112}, // 105
-        {0, 680, 252, 224, 48, 0, 112}, // 106
-        {0, 906, 252, 224, 48, 0, 112}, // 107
-        {0, 1132, 252, 224, 48, 0, 112}, // 108
-        {0, 238, 1052, 116, 48, 0, 58}, // 109
-        {0, 2, 652, 152, 48, 0, 76}, // 110
-        {0, 156, 652, 152, 48, 0, 76}, // 111
-        {0, 618, 652, 152, 48, 0, 76}, // 112
-        {0, 1080, 652, 152, 48, 0, 76}, // 113
-        {0, 192, 452, 188, 48, 0, 94}, // 114
-        {0, 1358, 252, 224, 48, 0, 112}, // 115
-        {0, 926, 702, 152, 48, 0, 76}, // 116
-        {0, 1080, 702, 152, 48, 0, 76}, // 117
-        {0, 1508, 1102, 80, 48, 0, 40}, // 118
-        {0, 1672, 1102, 80, 48, 0, 40}, // 119
-        {0, 1234, 702, 152, 48, 0, 76}, // 120
-        {0, 356, 1052, 116, 48, 0, 58}, // 121
-        {0, 1388, 702, 152, 48, 0, 76}, // 122
-        {0, 1542, 702, 152, 48, 0, 76}, // 123
-        {0, 1696, 702, 152, 48, 0, 76}, // 124
-        {0, 1020, 502, 152, 48, 0, 76}, // 125
-        {0, 196, 1102, 80, 48, 0, 40}, // 126
-        {0, 1850, 702, 152, 48, 0, 76}, // 127
-        {0, 2, 752, 152, 48, 0, 76}, // 128
-        {0, 1020, 502, 152, 48, 0, 76}, // 129
-        {0, 196, 1102, 80, 48, 0, 40}, // 130
-        {0, 156, 752, 152, 48, 0, 76}, // 131
-        {0, 1080, 652, 152, 48, 0, 76}, // 132
-        {0, 310, 752, 152, 48, 0, 76}, // 133
-        {0, 192, 452, 188, 48, 0, 94}, // 134
-        {0, 2002, 202, 44, 48, 0, 22}, // 135
-        {0, 1978, 852, 44, 48, 0, 22}, // 136
-        {0, 1754, 1102, 80, 48, 0, 40}, // 137
-        {0, 464, 752, 152, 48, 0, 76}, // 138
-        {0, 474, 1052, 116, 48, 0, 58}, // 139
-        {0, 1836, 1102, 80, 48, 0, 40}, // 140
-        {0, 898, 352, 206, 48, 0, 103}, // 141
-        {0, 1106, 352, 206, 48, 0, 103}, // 142
-        {0, 1314, 352, 206, 48, 0, 103}, // 143
-        {0, 1522, 352, 206, 48, 0, 103}, // 144
-        {0, 1730, 352, 206, 48, 0, 103}, // 145
-        {0, 2, 402, 206, 48, 0, 103}, // 146
-        {0, 210, 402, 206, 48, 0, 103}, // 147
-        {0, 418, 402, 206, 48, 0, 103}, // 148
-        {0, 682, 1002, 126, 48, 0, 63}, // 149
-        {0, 936, 1002, 122, 48, 0, 61}, // 150
-        {0, 810, 1002, 124, 48, 0, 62}, // 151
-        {0, 1184, 1002, 120, 48, 0, 60}, // 152
-        {0, 1060, 1002, 122, 48, 0, 61}, // 153
-        {0, 1306, 1002, 118, 48, 0, 59}, // 154
-        {0, 1536, 1052, 100, 48, 0, 50}, // 155
-        {0, 1740, 1052, 98, 48, 0, 49}, // 156
-        {0, 1638, 1052, 100, 48, 0, 50}, // 157
-        {0, 1940, 1052, 96, 48, 0, 48}, // 158
-        {0, 2, 1102, 96, 48, 0, 48}, // 159
-        {0, 100, 1102, 94, 48, 0, 47}, // 160
-        {0, 382, 452, 188, 48, 0, 94}, // 161
-        {0, 1580, 952, 134, 48, 0, 67}, // 162
-        {0, 1716, 952, 134, 48, 0, 67}, // 163
-        {0, 1852, 952, 134, 48, 0, 67}, // 164
-        {0, 2, 1002, 134, 48, 0, 67}, // 165
-        {0, 138, 1002, 134, 48, 0, 67}, // 166
-        {0, 274, 1002, 134, 48, 0, 67}, // 167
-        {0, 1988, 952, 44, 48, 0, 22}, // 168
-        {0, 1918, 1102, 80, 48, 0, 40}, // 169
-        {0, 2000, 1102, 44, 48, 0, 22}, // 170
-        {0, 2, 1152, 80, 48, 0, 40}, // 171
-        {0, 84, 1152, 80, 48, 0, 40}, // 172
-        {0, 166, 1152, 80, 48, 0, 40}, // 173
-        {0, 1724, 1152, 44, 48, 0, 22}, // 174
-        {0, 248, 1152, 80, 48, 0, 40}, // 175
-        {0, 1938, 352, 104, 48, 0, 52}, // 176
-        {0, 1426, 1002, 118, 48, 0, 59}, // 177
-        {0, 410, 1002, 134, 48, 0, 67}, // 178
-        {0, 330, 1152, 80, 48, 0, 40}, // 179
-        {0, 1648, 902, 142, 48, 0, 71}, // 180
-        {0, 1528, 852, 148, 48, 0, 74}, // 181
-        {0, 1902, 452, 144, 48, 0, 72}, // 182
-        {0, 1442, 952, 136, 48, 0, 68}, // 183
-        {0, 1792, 902, 142, 48, 0, 71}, // 184
-        {0, 1678, 852, 148, 48, 0, 74}, // 185
-        {0, 1828, 852, 148, 48, 0, 74}, // 186
-        {0, 2, 902, 148, 48, 0, 74}, // 187
-        {0, 152, 902, 148, 48, 0, 74}, // 188
-        {0, 302, 902, 148, 48, 0, 74}, // 189
-        {0, 452, 902, 148, 48, 0, 74}, // 190
-        {0, 602, 902, 148, 48, 0, 74}, // 191
-        {0, 752, 902, 148, 48, 0, 74}, // 192
-        {0, 902, 902, 148, 48, 0, 74}, // 193
-        {0, 1052, 902, 148, 48, 0, 74}, // 194
-        {0, 572, 452, 188, 48, 0, 94}, // 195
-        {0, 1770, 1152, 44, 48, 0, 22}, // 196
-        {0, 1816, 1152, 44, 48, 0, 22}, // 197
-        {0, 278, 1102, 80, 48, 0, 40}, // 198
-        {0, 618, 752, 152, 48, 0, 76}, // 199
-        {0, 772, 752, 152, 48, 0, 76}, // 200
-        {0, 926, 752, 152, 48, 0, 76}, // 201
-        {0, 1080, 752, 152, 48, 0, 76}, // 202
-        {0, 1862, 1152, 44, 48, 0, 22}, // 203
-        {0, 1936, 902, 104, 48, 0, 52}, // 204
-        {0, 1546, 1002, 118, 48, 0, 59}, // 205
-        {0, 546, 1002, 134, 48, 0, 67}, // 206
-        {0, 1908, 1152, 44, 48, 0, 22}, // 207
-        {0, 1944, 502, 102, 48, 0, 51}, // 208
-        {0, 1840, 1052, 98, 48, 0, 49}, // 209
-        {0, 412, 1152, 80, 48, 0, 40}, // 210
-        {0, 1954, 1152, 44, 48, 0, 22}, // 211
-        {0, 1234, 752, 152, 48, 0, 76}, // 212
-        {0, 1540, 202, 234, 48, 0, 117}, // 213
-        {0, 464, 852, 150, 48, 0, 75}, // 214
-        {0, 616, 852, 150, 48, 0, 75}, // 215
-        {0, 1666, 1002, 118, 48, 0, 59}, // 216
-        {0, 494, 1152, 80, 48, 0, 40}, // 217
-        {0, 1202, 902, 148, 48, 0, 74}, // 218
-        {0, 1352, 902, 148, 48, 0, 74}, // 219
-        {0, 576, 1152, 80, 48, 0, 40}, // 220
-        {0, 1388, 752, 152, 48, 0, 76}, // 221
-        {0, 658, 1152, 80, 48, 0, 40}, // 222
-        {0, 740, 1152, 80, 48, 0, 40}, // 223
-        {0, 592, 1052, 116, 48, 0, 58}, // 224
-        {0, 1542, 752, 152, 48, 0, 76}, // 225
-        {0, 768, 852, 150, 48, 0, 75}, // 226
-        {0, 920, 852, 150, 48, 0, 75}, // 227
-        {0, 708, 502, 154, 48, 0, 77}, // 228
-        {0, 822, 1152, 80, 48, 0, 40}, // 229
-        {0, 710, 1052, 116, 48, 0, 58}, // 230
-        {0, 828, 1052, 116, 48, 0, 58}, // 231
-        {0, 1696, 752, 152, 48, 0, 76}, // 232
-        {0, 1850, 752, 152, 48, 0, 76}, // 233
-        {0, 1584, 252, 224, 48, 0, 112}, // 234
-        {0, 904, 1152, 80, 48, 0, 40}, // 235
-        {0, 464, 702, 152, 48, 0, 76}, // 236
-        {0, 946, 1052, 116, 48, 0, 58}, // 237
-        {0, 2, 802, 152, 48, 0, 76}, // 238
-        {0, 986, 1152, 80, 48, 0, 40}, // 239
-        {0, 1068, 1152, 80, 48, 0, 40}, // 240
-        {0, 1150, 1152, 80, 48, 0, 40}, // 241
-        {0, 156, 802, 152, 48, 0, 76}, // 242
-        {0, 454, 252, 224, 48, 0, 112}, // 243
-        {0, 772, 702, 152, 48, 0, 76}, // 244
-        {0, 310, 802, 152, 48, 0, 76}, // 245
-        {0, 1232, 1152, 80, 48, 0, 40}, // 246
-        {0, 1064, 1052, 116, 48, 0, 58}, // 247
-        {0, 762, 452, 188, 48, 0, 94}, // 248
-        {0, 1314, 1152, 80, 48, 0, 40}, // 249
-        {0, 1182, 1052, 116, 48, 0, 58}, // 250
-        {0, 464, 802, 152, 48, 0, 76}, // 251
-        {0, 952, 452, 188, 48, 0, 94}, // 252
-        {0, 1396, 1152, 80, 48, 0, 40}, // 253
-        {0, 1300, 1052, 116, 48, 0, 58}, // 254
-        {0, 606, 1102, 80, 48, 0, 40}, // 255
-        {0, 1770, 1152, 44, 48, 0, 22}, // 256
-        {0, 1816, 1152, 44, 48, 0, 22}, // 257
-        {0, 1478, 1152, 80, 48, 0, 40}, // 258
-        {0, 1142, 452, 188, 48, 0, 94}, // 259
-        {0, 1332, 452, 188, 48, 0, 94}, // 260
-        {0, 1810, 252, 224, 48, 0, 112}, // 261
-        {0, 2, 302, 224, 48, 0, 112}, // 262
-        {0, 264, 152, 260, 48, 0, 130}, // 263
-        {0, 618, 802, 152, 48, 0, 76}, // 264
-        {0, 228, 302, 224, 48, 0, 112}, // 265
-        {0, 454, 302, 224, 48, 0, 112}, // 266
-        {0, 834, 402, 198, 48, 0, 99}, // 267
-        {0, 1034, 402, 198, 48, 0, 99}, // 268
-        {0, 1234, 402, 198, 48, 0, 99}, // 269
-        {0, 454, 352, 220, 48, 0, 110}, // 270
-        {0, 772, 802, 152, 48, 0, 76}, // 271
-        {0, 1072, 852, 150, 48, 0, 75}, // 272
-        {0, 1224, 852, 150, 48, 0, 75}, // 273
-        {0, 864, 502, 154, 48, 0, 77}, // 274
-        {0, 926, 802, 152, 48, 0, 76}, // 275
-        {0, 2, 952, 142, 48, 0, 71}, // 276
-        {0, 146, 952, 142, 48, 0, 71}, // 277
-        {0, 290, 952, 142, 48, 0, 71}, // 278
-        {0, 434, 952, 142, 48, 0, 71}, // 279
-        {0, 578, 952, 142, 48, 0, 71}, // 280
-        {0, 722, 952, 142, 48, 0, 71}, // 281
-        {0, 866, 952, 142, 48, 0, 71}, // 282
-        {0, 1010, 952, 142, 48, 0, 71}, // 283
-        {0, 1154, 952, 142, 48, 0, 71}, // 284
-        {0, 1298, 952, 142, 48, 0, 71}, // 285
-        {0, 1560, 1152, 80, 48, 0, 40}, // 286
-        {0, 1522, 452, 188, 48, 0, 94}, // 287
-        {0, 1712, 452, 188, 48, 0, 94}, // 288
-        {0, 1132, 252, 224, 48, 0, 112}, // 289
-        {0, 1080, 802, 152, 48, 0, 76}, // 290
-        {0, 1234, 802, 152, 48, 0, 76}, // 291
-        {0, 680, 302, 224, 48, 0, 112}, // 292
-        {0, 1388, 552, 152, 48, 0, 76}, // 293
-        {0, 1388, 802, 152, 48, 0, 76}, // 294
-        {0, 1176, 102, 286, 48, 0, 143}, // 295
-        {0, 1364, 2, 304, 48, 0, 152}, // 296
-        {0, 1770, 52, 276, 48, 0, 138}, // 297
-        {0, 1034, 202, 252, 48, 0, 126}, // 298
-        {0, 906, 302, 224, 48, 0, 112}, // 299
-        {0, 360, 2, 342, 48, 0, 171}, // 300
-        {0, 2, 52, 296, 48, 0, 148}, // 301
-        {0, 704, 2, 328, 48, 0, 164}, // 302
-        {0, 300, 52, 292, 48, 0, 146}, // 303
-        {0, 526, 152, 256, 48, 0, 128}, // 304
-        {0, 594, 52, 292, 48, 0, 146}, // 305
-        {0, 676, 352, 220, 48, 0, 110}, // 306
-        {0, 888, 52, 292, 48, 0, 146}, // 307
-        {0, 1182, 52, 292, 48, 0, 146}, // 308
-        {0, 1034, 2, 328, 48, 0, 164}, // 309
-        {0, 784, 152, 256, 48, 0, 128}, // 310
-        {0, 626, 402, 206, 48, 0, 103}, // 311
-        {0, 1132, 302, 224, 48, 0, 112}, // 312
-        {0, 1042, 152, 256, 48, 0, 128}, // 313
-        {0, 1300, 152, 256, 48, 0, 128}, // 314
-        {0, 1558, 152, 256, 48, 0, 128}, // 315
-        {0, 1476, 52, 292, 48, 0, 146}, // 316
-        {0, 2, 202, 256, 48, 0, 128}, // 317
-        {0, 2, 102, 292, 48, 0, 146}, // 318
-        {0, 260, 202, 256, 48, 0, 128}, // 319
-        {0, 518, 202, 256, 48, 0, 128}, // 320
-        {0, 776, 202, 256, 48, 0, 128}, // 321
-        {0, 2, 502, 188, 48, 0, 94}, // 322
-        {0, 296, 102, 292, 48, 0, 146}, // 323
-        {0, 590, 102, 292, 48, 0, 146}, // 324
-        {0, 1542, 802, 152, 48, 0, 76}, // 325
-        {0, 1358, 302, 224, 48, 0, 112}, // 326
-        {0, 1904, 1002, 116, 48, 0, 58}, // 327
-        {0, 1696, 802, 152, 48, 0, 76}, // 328
-        {0, 1850, 802, 152, 48, 0, 76}, // 329
-        {0, 192, 502, 170, 48, 0, 85}, // 330
-        {0, 2, 852, 152, 48, 0, 76}, // 331
-        {0, 464, 602, 152, 48, 0, 76}, // 332
-        {0, 1584, 302, 224, 48, 0, 112}, // 333
-        {0, 364, 502, 170, 48, 0, 85}, // 334
-        {0, 536, 502, 170, 48, 0, 85}, // 335
-        {0, 1502, 902, 144, 48, 0, 72}, // 336
-        {0, 1810, 302, 224, 48, 0, 112}, // 337
-        {0, 156, 852, 152, 48, 0, 76}, // 338
-        {0, 1850, 802, 152, 48, 0, 76}, // 339
-        {0, 1464, 102, 264, 48, 0, 132}, // 340
-        {0, 1288, 202, 250, 48, 0, 125}, // 341
-        {0, 1670, 2, 298, 48, 0, 149}, // 342
-        {0, 464, 602, 152, 48, 0, 76}, // 343
-        {0, 884, 102, 290, 48, 0, 145}, // 344
-        {0, 2, 2, 356, 48, 0, 178}, // 345
-        {0, 1584, 302, 224, 48, 0, 112}, // 346
-        {0, 2, 352, 224, 48, 0, 112}, // 347
-        {0, 310, 852, 152, 48, 0, 76}, // 348
-        {0, 1262, 1102, 80, 48, 0, 40}, // 349
-        {0, 228, 352, 224, 48, 0, 112}, // 350
-        {0, 1642, 1152, 80, 48, 0, 40}, // 351
-        {0, 1418, 1052, 116, 48, 0, 58}, // 352
-        {0, 1376, 852, 150, 48, 0, 75}, // 353
+        {0, 787, 852, 154, 48, 0, 51}, // 68
+        {0, 943, 852, 154, 48, 0, 51}, // 69
+        {0, 1622, 1102, 119, 48, 0, 40}, // 70
+        {0, 638, 602, 157, 48, 0, 52}, // 71
+        {0, 1720, 1252, 78, 48, 0, 26}, // 72
+        {0, 1099, 852, 154, 48, 0, 51}, // 73
+        {0, 981, 252, 231, 48, 0, 77}, // 74
+        {0, 156, 952, 151, 48, 0, 50}, // 75
+        {0, 88, 1202, 83, 48, 0, 28}, // 76
+        {0, 849, 1202, 82, 48, 0, 27}, // 77
+        {0, 483, 1152, 117, 48, 0, 39}, // 78
+        {0, 797, 602, 157, 48, 0, 52}, // 79
+        {0, 787, 852, 154, 48, 0, 51}, // 80
+        {0, 943, 852, 154, 48, 0, 51}, // 81
+        {0, 1847, 352, 194, 48, 0, 65}, // 82
+        {0, 1398, 902, 152, 48, 0, 51}, // 83
+        {0, 792, 702, 156, 48, 0, 52}, // 84
+        {0, 1214, 252, 231, 48, 0, 77}, // 85
+        {0, 950, 702, 156, 48, 0, 52}, // 86
+        {0, 1366, 502, 192, 48, 0, 64}, // 87
+        {0, 700, 302, 230, 48, 0, 77}, // 88
+        {0, 1255, 852, 154, 48, 0, 51}, // 89
+        {0, 945, 802, 155, 48, 0, 52}, // 90
+        {0, 156, 952, 151, 48, 0, 50}, // 91
+        {0, 88, 1202, 83, 48, 0, 28}, // 92
+        {0, 657, 552, 158, 48, 0, 53}, // 93
+        {0, 817, 552, 158, 48, 0, 53}, // 94
+        {0, 1102, 802, 155, 48, 0, 52}, // 95
+        {0, 1259, 802, 155, 48, 0, 52}, // 96
+        {0, 1416, 802, 155, 48, 0, 52}, // 97
+        {0, 498, 1252, 80, 48, 0, 27}, // 98
+        {0, 1411, 852, 154, 48, 0, 51}, // 99
+        {0, 156, 952, 151, 48, 0, 50}, // 100
+        {0, 88, 1202, 83, 48, 0, 28}, // 101
+        {0, 1108, 702, 156, 48, 0, 52}, // 102
+        {0, 956, 602, 157, 48, 0, 52}, // 103
+        {0, 1266, 702, 156, 48, 0, 52}, // 104
+        {0, 1157, 352, 228, 48, 0, 76}, // 105
+        {0, 1387, 352, 228, 48, 0, 76}, // 106
+        {0, 513, 252, 232, 48, 0, 77}, // 107
+        {0, 1617, 352, 228, 48, 0, 76}, // 108
+        {0, 483, 1152, 117, 48, 0, 39}, // 109
+        {0, 787, 852, 154, 48, 0, 51}, // 110
+        {0, 943, 852, 154, 48, 0, 51}, // 111
+        {0, 797, 602, 157, 48, 0, 52}, // 112
+        {0, 950, 702, 156, 48, 0, 52}, // 113
+        {0, 1366, 502, 192, 48, 0, 64}, // 114
+        {0, 1628, 302, 229, 48, 0, 76}, // 115
+        {0, 977, 552, 158, 48, 0, 53}, // 116
+        {0, 1115, 602, 157, 48, 0, 52}, // 117
+        {0, 849, 1202, 82, 48, 0, 27}, // 118
+        {0, 1398, 1252, 79, 48, 0, 26}, // 119
+        {0, 1274, 602, 157, 48, 0, 52}, // 120
+        {0, 769, 1102, 120, 48, 0, 40}, // 121
+        {0, 1433, 602, 157, 48, 0, 52}, // 122
+        {0, 1567, 852, 154, 48, 0, 51}, // 123
+        {0, 1573, 802, 155, 48, 0, 52}, // 124
+        {0, 156, 952, 151, 48, 0, 50}, // 125
+        {0, 88, 1202, 83, 48, 0, 28}, // 126
+        {0, 1424, 702, 156, 48, 0, 52}, // 127
+        {0, 1730, 802, 155, 48, 0, 52}, // 128
+        {0, 156, 952, 151, 48, 0, 50}, // 129
+        {0, 88, 1202, 83, 48, 0, 28}, // 130
+        {0, 1582, 702, 156, 48, 0, 52}, // 131
+        {0, 950, 702, 156, 48, 0, 52}, // 132
+        {0, 468, 902, 153, 48, 0, 51}, // 133
+        {0, 1366, 502, 192, 48, 0, 64}, // 134
+        {0, 2, 1302, 44, 48, 0, 15}, // 135
+        {0, 139, 1302, 43, 48, 0, 14}, // 136
+        {0, 580, 1252, 80, 48, 0, 27}, // 137
+        {0, 1740, 702, 156, 48, 0, 52}, // 138
+        {0, 891, 1102, 120, 48, 0, 40}, // 139
+        {0, 662, 1252, 80, 48, 0, 27}, // 140
+        {0, 2, 452, 209, 48, 0, 70}, // 141
+        {0, 213, 452, 209, 48, 0, 70}, // 142
+        {0, 1127, 402, 210, 48, 0, 70}, // 143
+        {0, 1339, 402, 210, 48, 0, 70}, // 144
+        {0, 1831, 202, 211, 48, 0, 70}, // 145
+        {0, 914, 402, 211, 48, 0, 70}, // 146
+        {0, 1551, 402, 210, 48, 0, 70}, // 147
+        {0, 1763, 402, 210, 48, 0, 70}, // 148
+        {0, 1013, 1102, 120, 48, 0, 40}, // 149
+        {0, 1934, 552, 112, 48, 0, 37}, // 150
+        {0, 1743, 1102, 119, 48, 0, 40}, // 151
+        {0, 953, 1152, 110, 48, 0, 37}, // 152
+        {0, 1135, 1102, 120, 48, 0, 40}, // 153
+        {0, 1935, 1002, 111, 48, 0, 37}, // 154
+        {0, 1276, 1152, 98, 48, 0, 33}, // 155
+        {0, 1664, 1152, 89, 48, 0, 30}, // 156
+        {0, 1474, 1152, 93, 48, 0, 31}, // 157
+        {0, 2, 1202, 84, 48, 0, 28}, // 158
+        {0, 1376, 1152, 96, 48, 0, 32}, // 159
+        {0, 1755, 1152, 88, 48, 0, 29}, // 160
+        {0, 197, 502, 193, 48, 0, 64}, // 161
+        {0, 136, 1102, 130, 48, 0, 43}, // 162
+        {0, 1510, 1052, 132, 48, 0, 44}, // 163
+        {0, 1913, 252, 133, 48, 0, 44}, // 164
+        {0, 835, 1052, 133, 48, 0, 44}, // 165
+        {0, 970, 1052, 133, 48, 0, 44}, // 166
+        {0, 427, 1052, 134, 48, 0, 45}, // 167
+        {0, 2005, 1252, 41, 48, 0, 14}, // 168
+        {0, 173, 1202, 83, 48, 0, 28}, // 169
+        {0, 229, 1302, 42, 48, 0, 14}, // 170
+        {0, 1687, 1202, 81, 48, 0, 27}, // 171
+        {0, 258, 1202, 83, 48, 0, 28}, // 172
+        {0, 1770, 1202, 81, 48, 0, 27}, // 173
+        {0, 1984, 952, 45, 48, 0, 15}, // 174
+        {0, 1853, 1202, 81, 48, 0, 27}, // 175
+        {0, 1065, 1152, 105, 48, 0, 35}, // 176
+        {0, 400, 1102, 122, 48, 0, 41}, // 177
+        {0, 1792, 1002, 141, 48, 0, 47}, // 178
+        {0, 933, 1202, 82, 48, 0, 27}, // 179
+        {0, 1352, 1002, 146, 48, 0, 49}, // 180
+        {0, 1898, 702, 148, 48, 0, 49}, // 181
+        {0, 286, 1052, 139, 48, 0, 46}, // 182
+        {0, 1910, 602, 135, 48, 0, 45}, // 183
+        {0, 1647, 1002, 143, 48, 0, 48}, // 184
+        {0, 1898, 752, 148, 48, 0, 49}, // 185
+        {0, 1901, 652, 145, 48, 0, 48}, // 186
+        {0, 1054, 1002, 147, 48, 0, 49}, // 187
+        {0, 304, 1002, 148, 48, 0, 49}, // 188
+        {0, 454, 1002, 148, 48, 0, 49}, // 189
+        {0, 604, 1002, 148, 48, 0, 49}, // 190
+        {0, 1682, 952, 149, 48, 0, 50}, // 191
+        {0, 1074, 952, 150, 48, 0, 50}, // 192
+        {0, 754, 1002, 148, 48, 0, 49}, // 193
+        {0, 904, 1002, 148, 48, 0, 49}, // 194
+        {0, 392, 502, 193, 48, 0, 64}, // 195
+        {0, 184, 1302, 43, 48, 0, 14}, // 196
+        {0, 1985, 1102, 45, 48, 0, 15}, // 197
+        {0, 1845, 1152, 84, 48, 0, 28}, // 198
+        {0, 309, 952, 151, 48, 0, 50}, // 199
+        {0, 1887, 802, 155, 48, 0, 52}, // 200
+        {0, 1723, 852, 154, 48, 0, 51}, // 201
+        {0, 1879, 852, 154, 48, 0, 51}, // 202
+        {0, 48, 1302, 44, 48, 0, 15}, // 203
+        {0, 1942, 502, 104, 48, 0, 35}, // 204
+        {0, 524, 1102, 121, 48, 0, 40}, // 205
+        {0, 2, 1052, 140, 48, 0, 47}, // 206
+        {0, 273, 1302, 42, 48, 0, 14}, // 207
+        {0, 1172, 1152, 102, 48, 0, 34}, // 208
+        {0, 1569, 1152, 93, 48, 0, 31}, // 209
+        {0, 744, 1252, 80, 48, 0, 27}, // 210
+        {0, 317, 1302, 42, 48, 0, 14}, // 211
+        {0, 1552, 902, 152, 48, 0, 51}, // 212
+        {0, 1811, 52, 235, 48, 0, 78}, // 213
+        {0, 1226, 952, 150, 48, 0, 50}, // 214
+        {0, 1833, 952, 149, 48, 0, 50}, // 215
+        {0, 721, 1152, 115, 48, 0, 38}, // 216
+        {0, 1936, 1202, 81, 48, 0, 27}, // 217
+        {0, 1500, 1002, 145, 48, 0, 48}, // 218
+        {0, 1203, 1002, 147, 48, 0, 49}, // 219
+        {0, 826, 1252, 80, 48, 0, 27}, // 220
+        {0, 2, 752, 156, 48, 0, 52}, // 221
+        {0, 908, 1252, 80, 48, 0, 27}, // 222
+        {0, 1800, 1252, 78, 48, 0, 26}, // 223
+        {0, 1975, 402, 71, 48, 0, 24}, // 224
+        {0, 2, 852, 155, 48, 0, 52}, // 225
+        {0, 1706, 902, 152, 48, 0, 51}, // 226
+        {0, 462, 952, 151, 48, 0, 50}, // 227
+        {0, 623, 902, 153, 48, 0, 51}, // 228
+        {0, 1017, 1202, 82, 48, 0, 27}, // 229
+        {0, 1257, 1102, 120, 48, 0, 40}, // 230
+        {0, 1864, 1102, 119, 48, 0, 40}, // 231
+        {0, 160, 752, 156, 48, 0, 52}, // 232
+        {0, 318, 752, 156, 48, 0, 52}, // 233
+        {0, 2, 352, 229, 48, 0, 76}, // 234
+        {0, 2, 1252, 81, 48, 0, 27}, // 235
+        {0, 1108, 702, 156, 48, 0, 52}, // 236
+        {0, 1379, 1102, 120, 48, 0, 40}, // 237
+        {0, 2, 902, 154, 48, 0, 51}, // 238
+        {0, 343, 1202, 83, 48, 0, 28}, // 239
+        {0, 1880, 1252, 77, 48, 0, 26}, // 240
+        {0, 1101, 1202, 82, 48, 0, 27}, // 241
+        {0, 615, 952, 151, 48, 0, 50}, // 242
+        {0, 1157, 352, 228, 48, 0, 76}, // 243
+        {0, 1266, 702, 156, 48, 0, 52}, // 244
+        {0, 778, 902, 153, 48, 0, 51}, // 245
+        {0, 85, 1252, 81, 48, 0, 27}, // 246
+        {0, 244, 1152, 118, 48, 0, 39}, // 247
+        {0, 1253, 452, 194, 48, 0, 65}, // 248
+        {0, 1185, 1202, 82, 48, 0, 27}, // 249
+        {0, 2, 1152, 119, 48, 0, 40}, // 250
+        {0, 476, 752, 156, 48, 0, 52}, // 251
+        {0, 1449, 452, 194, 48, 0, 65}, // 252
+        {0, 1269, 1202, 82, 48, 0, 27}, // 253
+        {0, 602, 1152, 117, 48, 0, 39}, // 254
+        {0, 1317, 1252, 79, 48, 0, 26}, // 255
+        {0, 184, 1302, 43, 48, 0, 14}, // 256
+        {0, 1985, 1102, 45, 48, 0, 15}, // 257
+        {0, 990, 1252, 80, 48, 0, 27}, // 258
+        {0, 587, 502, 193, 48, 0, 64}, // 259
+        {0, 782, 502, 193, 48, 0, 64}, // 260
+        {0, 233, 352, 229, 48, 0, 76}, // 261
+        {0, 464, 352, 229, 48, 0, 76}, // 262
+        {0, 812, 152, 266, 48, 0, 89}, // 263
+        {0, 159, 852, 155, 48, 0, 52}, // 264
+        {0, 695, 352, 229, 48, 0, 76}, // 265
+        {0, 2, 402, 228, 48, 0, 76}, // 266
+        {0, 635, 452, 204, 48, 0, 68}, // 267
+        {0, 841, 452, 204, 48, 0, 68}, // 268
+        {0, 1047, 452, 204, 48, 0, 68}, // 269
+        {0, 232, 402, 226, 48, 0, 75}, // 270
+        {0, 1860, 902, 152, 48, 0, 51}, // 271
+        {0, 1378, 952, 150, 48, 0, 50}, // 272
+        {0, 2, 1002, 149, 48, 0, 50}, // 273
+        {0, 768, 952, 151, 48, 0, 50}, // 274
+        {0, 316, 852, 155, 48, 0, 52}, // 275
+        {0, 268, 1102, 130, 48, 0, 43}, // 276
+        {0, 1644, 1052, 132, 48, 0, 44}, // 277
+        {0, 1778, 1052, 132, 48, 0, 44}, // 278
+        {0, 1912, 1052, 132, 48, 0, 44}, // 279
+        {0, 1105, 1052, 133, 48, 0, 44}, // 280
+        {0, 563, 1052, 134, 48, 0, 45}, // 281
+        {0, 699, 1052, 134, 48, 0, 45}, // 282
+        {0, 2, 1102, 132, 48, 0, 44}, // 283
+        {0, 1240, 1052, 133, 48, 0, 44}, // 284
+        {0, 1375, 1052, 133, 48, 0, 44}, // 285
+        {0, 1072, 1252, 80, 48, 0, 27}, // 286
+        {0, 1645, 452, 194, 48, 0, 65}, // 287
+        {0, 1841, 452, 194, 48, 0, 65}, // 288
+        {0, 1617, 352, 228, 48, 0, 76}, // 289
+        {0, 2, 952, 152, 48, 0, 51}, // 290
+        {0, 473, 852, 155, 48, 0, 52}, // 291
+        {0, 932, 302, 230, 48, 0, 77}, // 292
+        {0, 1427, 652, 156, 48, 0, 52}, // 293
+        {0, 634, 752, 156, 48, 0, 52}, // 294
+        {0, 1198, 102, 288, 48, 0, 96}, // 295
+        {0, 1397, 2, 314, 48, 0, 105}, // 296
+        {0, 1488, 102, 281, 48, 0, 94}, // 297
+        {0, 1573, 202, 256, 48, 0, 85}, // 298
+        {0, 1447, 252, 231, 48, 0, 77}, // 299
+        {0, 372, 2, 351, 48, 0, 117}, // 300
+        {0, 2, 52, 305, 48, 0, 102}, // 301
+        {0, 1062, 2, 333, 48, 0, 111}, // 302
+        {0, 302, 102, 297, 48, 0, 99}, // 303
+        {0, 2, 202, 260, 48, 0, 87}, // 304
+        {0, 611, 52, 298, 48, 0, 99}, // 305
+        {0, 688, 402, 224, 48, 0, 75}, // 306
+        {0, 911, 52, 298, 48, 0, 99}, // 307
+        {0, 601, 102, 297, 48, 0, 99}, // 308
+        {0, 725, 2, 335, 48, 0, 112}, // 309
+        {0, 264, 202, 260, 48, 0, 87}, // 310
+        {0, 424, 452, 209, 48, 0, 70}, // 311
+        {0, 747, 252, 232, 48, 0, 77}, // 312
+        {0, 526, 202, 260, 48, 0, 87}, // 313
+        {0, 1344, 152, 261, 48, 0, 87}, // 314
+        {0, 1607, 152, 261, 48, 0, 87}, // 315
+        {0, 1211, 52, 298, 48, 0, 99}, // 316
+        {0, 788, 202, 260, 48, 0, 87}, // 317
+        {0, 900, 102, 296, 48, 0, 99}, // 318
+        {0, 1080, 152, 262, 48, 0, 87}, // 319
+        {0, 1050, 202, 260, 48, 0, 87}, // 320
+        {0, 1312, 202, 259, 48, 0, 86}, // 321
+        {0, 977, 502, 193, 48, 0, 64}, // 322
+        {0, 1511, 52, 298, 48, 0, 99}, // 323
+        {0, 2, 102, 298, 48, 0, 99}, // 324
+        {0, 1592, 602, 157, 48, 0, 52}, // 325
+        {0, 1680, 252, 231, 48, 0, 77}, // 326
+        {0, 1501, 1102, 119, 48, 0, 40}, // 327
+        {0, 792, 752, 156, 48, 0, 52}, // 328
+        {0, 1751, 602, 157, 48, 0, 52}, // 329
+        {0, 1859, 302, 173, 48, 0, 58}, // 330
+        {0, 933, 902, 153, 48, 0, 51}, // 331
+        {0, 158, 902, 153, 48, 0, 51}, // 332
+        {0, 460, 402, 226, 48, 0, 75}, // 333
+        {0, 2, 552, 173, 48, 0, 58}, // 334
+        {0, 1870, 152, 174, 48, 0, 58}, // 335
+        {0, 1530, 952, 150, 48, 0, 50}, // 336
+        {0, 2, 302, 231, 48, 0, 77}, // 337
+        {0, 950, 752, 156, 48, 0, 52}, // 338
+        {0, 1751, 602, 157, 48, 0, 52}, // 339
+        {0, 2, 152, 269, 48, 0, 90}, // 340
+        {0, 259, 252, 252, 48, 0, 84}, // 341
+        {0, 1713, 2, 306, 48, 0, 102}, // 342
+        {0, 158, 902, 153, 48, 0, 51}, // 343
+        {0, 309, 52, 300, 48, 0, 100}, // 344
+        {0, 2, 2, 368, 48, 0, 123}, // 345
+        {0, 460, 402, 226, 48, 0, 75}, // 346
+        {0, 1164, 302, 230, 48, 0, 77}, // 347
+        {0, 630, 852, 155, 48, 0, 52}, // 348
+        {0, 1640, 1252, 78, 48, 0, 26}, // 349
+        {0, 235, 302, 231, 48, 0, 77}, // 350
+        {0, 1479, 1252, 79, 48, 0, 26}, // 351
+        {0, 838, 1152, 113, 48, 0, 38}, // 352
+        {0, 1108, 752, 156, 48, 0, 52}, // 353
+        {0, 1266, 752, 156, 48, 0, 52}, // 354
+        {0, 1396, 302, 230, 48, 0, 77}, // 355
+        {0, 926, 352, 229, 48, 0, 76}, // 356
+        {0, 1154, 1252, 80, 48, 0, 27}, // 357
+        {0, 2, 652, 157, 48, 0, 52}, // 358
+        {0, 123, 1152, 119, 48, 0, 40}, // 359
+        {0, 161, 652, 157, 48, 0, 52}, // 360
+        {0, 168, 1252, 81, 48, 0, 27}, // 361
+        {0, 251, 1252, 81, 48, 0, 27}, // 362
+        {0, 1424, 752, 156, 48, 0, 52}, // 363
+        {0, 428, 1202, 83, 48, 0, 28}, // 364
+        {0, 153, 1002, 149, 48, 0, 50}, // 365
+        {0, 1088, 902, 153, 48, 0, 51}, // 366
+        {0, 1353, 1202, 82, 48, 0, 27}, // 367
+        {0, 1582, 752, 156, 48, 0, 52}, // 368
+        {0, 1437, 1202, 82, 48, 0, 27}, // 369
+        {0, 2, 252, 255, 48, 0, 85}, // 370
+        {0, 1740, 752, 156, 48, 0, 52}, // 371
+        {0, 1501, 1102, 119, 48, 0, 40}, // 372
+        {0, 1137, 552, 158, 48, 0, 53}, // 373
+        {0, 144, 1052, 140, 48, 0, 47}, // 374
+        {0, 1297, 552, 158, 48, 0, 53}, // 375
+        {0, 2, 802, 156, 48, 0, 52}, // 376
+        {0, 1243, 902, 153, 48, 0, 51}, // 377
+        {0, 273, 152, 268, 48, 0, 89}, // 378
+        {0, 1752, 502, 188, 48, 0, 63}, // 379
+        {0, 320, 652, 157, 48, 0, 52}, // 380
+        {0, 921, 952, 151, 48, 0, 50}, // 381
     },
     { // kor
-        {0, 242, 1252, 116, 48, 0, 58}, // 0
-        {0, 1894, 802, 152, 48, 0, 76}, // 1
-        {0, 242, 1252, 116, 48, 0, 58}, // 2
-        {0, 1894, 802, 152, 48, 0, 76}, // 3
-        {0, 518, 852, 166, 48, 0, 83}, // 4
-        {0, 1914, 1052, 130, 48, 0, 65}, // 5
-        {0, 686, 852, 166, 48, 0, 83}, // 6
-        {0, 1742, 652, 202, 48, 0, 101}, // 7
-        {0, 1036, 402, 250, 48, 0, 125}, // 8
-        {0, 2, 702, 202, 48, 0, 101}, // 9
-        {0, 854, 852, 166, 48, 0, 83}, // 10
-        {0, 750, 502, 238, 48, 0, 119}, // 11
-        {0, 1022, 852, 166, 48, 0, 83}, // 12
-        {0, 1190, 852, 166, 48, 0, 83}, // 13
-        {0, 1036, 402, 250, 48, 0, 125}, // 14
-        {0, 2, 702, 202, 48, 0, 101}, // 15
-        {0, 750, 502, 238, 48, 0, 119}, // 16
-        {0, 1358, 852, 166, 48, 0, 83}, // 17
-        {0, 1526, 852, 166, 48, 0, 83}, // 18
-        {0, 1694, 852, 166, 48, 0, 83}, // 19
-        {0, 1906, 52, 140, 48, 0, 70}, // 20
-        {0, 1358, 852, 166, 48, 0, 83}, // 21
-        {0, 206, 702, 202, 48, 0, 101}, // 22
-        {0, 990, 502, 238, 48, 0, 119}, // 23
-        {0, 1862, 852, 166, 48, 0, 83}, // 24
-        {0, 1144, 1052, 152, 48, 0, 76}, // 25
-        {0, 1298, 1052, 152, 48, 0, 76}, // 26
-        {0, 1166, 1302, 80, 48, 0, 40}, // 27
-        {0, 1248, 1302, 80, 48, 0, 40}, // 28
-        {0, 1230, 502, 238, 48, 0, 119}, // 29
-        {0, 1736, 102, 310, 48, 0, 155}, // 30
-        {0, 2, 902, 166, 48, 0, 83}, // 31
-        {0, 1470, 502, 238, 48, 0, 119}, // 32
-        {0, 170, 902, 166, 48, 0, 83}, // 33
-        {0, 338, 902, 166, 48, 0, 83}, // 34
-        {0, 1452, 1052, 152, 48, 0, 76}, // 35
-        {0, 1894, 802, 152, 48, 0, 76}, // 36
-        {0, 506, 902, 166, 48, 0, 83}, // 37
-        {0, 360, 1252, 116, 48, 0, 58}, // 38
-        {0, 674, 902, 166, 48, 0, 83}, // 39
-        {0, 1330, 1302, 80, 48, 0, 40}, // 40
-        {0, 1412, 1302, 80, 48, 0, 40}, // 41
-        {0, 478, 1252, 116, 48, 0, 58}, // 42
-        {0, 410, 702, 202, 48, 0, 101}, // 43
-        {0, 614, 702, 202, 48, 0, 101}, // 44
-        {0, 1494, 1302, 80, 48, 0, 40}, // 45
-        {0, 1576, 1302, 80, 48, 0, 40}, // 46
-        {0, 1658, 1302, 80, 48, 0, 40}, // 47
-        {0, 1740, 1302, 80, 48, 0, 40}, // 48
-        {0, 1036, 402, 250, 48, 0, 125}, // 49
-        {0, 1034, 152, 322, 48, 0, 161}, // 50
-        {0, 2, 702, 202, 48, 0, 101}, // 51
-        {0, 596, 1252, 116, 48, 0, 58}, // 52
-        {0, 1864, 202, 178, 48, 0, 89}, // 53
-        {0, 1822, 1302, 80, 48, 0, 40}, // 54
-        {0, 818, 702, 202, 48, 0, 101}, // 55
-        {0, 1822, 1302, 80, 48, 0, 40}, // 56
-        {0, 2, 102, 346, 48, 0, 173}, // 57
-        {0, 1022, 702, 202, 48, 0, 101}, // 58
-        {0, 1710, 502, 238, 48, 0, 119}, // 59
-        {0, 1904, 1302, 80, 48, 0, 40}, // 60
-        {0, 2, 1352, 80, 48, 0, 40}, // 61
-        {0, 1890, 352, 156, 48, 0, 78}, // 62
-        {0, 2, 552, 238, 48, 0, 119}, // 63
-        {0, 842, 902, 166, 48, 0, 83}, // 64
-        {0, 1010, 902, 166, 48, 0, 83}, // 65
+        {0, 1007, 1352, 119, 48, 0, 40}, // 0
+        {0, 467, 1202, 152, 48, 0, 51}, // 1
+        {0, 1007, 1352, 119, 48, 0, 40}, // 2
+        {0, 467, 1202, 152, 48, 0, 51}, // 3
+        {0, 168, 1152, 163, 48, 0, 54}, // 4
+        {0, 261, 1352, 126, 48, 0, 42}, // 5
+        {0, 1362, 952, 167, 48, 0, 56}, // 6
+        {0, 1234, 802, 202, 48, 0, 67}, // 7
+        {0, 1027, 502, 253, 48, 0, 84}, // 8
+        {0, 1846, 802, 200, 48, 0, 67}, // 9
+        {0, 1531, 952, 167, 48, 0, 56}, // 10
+        {0, 1221, 602, 240, 48, 0, 80}, // 11
+        {0, 2, 952, 168, 48, 0, 56}, // 12
+        {0, 1700, 952, 167, 48, 0, 56}, // 13
+        {0, 1027, 502, 253, 48, 0, 84}, // 14
+        {0, 1846, 802, 200, 48, 0, 67}, // 15
+        {0, 1221, 602, 240, 48, 0, 80}, // 16
+        {0, 172, 952, 168, 48, 0, 56}, // 17
+        {0, 1869, 952, 167, 48, 0, 56}, // 18
+        {0, 2, 1002, 167, 48, 0, 56}, // 19
+        {0, 1772, 1252, 139, 48, 0, 46}, // 20
+        {0, 172, 952, 168, 48, 0, 56}, // 21
+        {0, 1438, 802, 202, 48, 0, 67}, // 22
+        {0, 735, 602, 241, 48, 0, 80}, // 23
+        {0, 333, 1152, 163, 48, 0, 54}, // 24
+        {0, 1079, 1202, 149, 48, 0, 50}, // 25
+        {0, 1892, 752, 153, 48, 0, 51}, // 26
+        {0, 1328, 1452, 78, 48, 0, 26}, // 27
+        {0, 796, 1502, 76, 48, 0, 25}, // 28
+        {0, 482, 702, 237, 48, 0, 79}, // 29
+        {0, 1595, 202, 313, 48, 0, 104}, // 30
+        {0, 674, 1052, 165, 48, 0, 55}, // 31
+        {0, 1463, 602, 240, 48, 0, 80}, // 32
+        {0, 1016, 1002, 166, 48, 0, 55}, // 33
+        {0, 1184, 1002, 166, 48, 0, 55}, // 34
+        {0, 621, 1202, 151, 48, 0, 50}, // 35
+        {0, 467, 1202, 152, 48, 0, 51}, // 36
+        {0, 841, 1052, 165, 48, 0, 55}, // 37
+        {0, 1511, 1402, 110, 48, 0, 37}, // 38
+        {0, 1008, 1052, 165, 48, 0, 55}, // 39
+        {0, 1408, 1452, 78, 48, 0, 26}, // 40
+        {0, 191, 1452, 80, 48, 0, 27}, // 41
+        {0, 591, 1402, 114, 48, 0, 38}, // 42
+        {0, 1642, 802, 202, 48, 0, 67}, // 43
+        {0, 414, 802, 203, 48, 0, 68}, // 44
+        {0, 273, 1452, 80, 48, 0, 27}, // 45
+        {0, 1488, 1452, 78, 48, 0, 26}, // 46
+        {0, 1568, 1452, 78, 48, 0, 26}, // 47
+        {0, 1648, 1452, 78, 48, 0, 26}, // 48
+        {0, 1027, 502, 253, 48, 0, 84}, // 49
+        {0, 1053, 152, 325, 48, 0, 108}, // 50
+        {0, 1846, 802, 200, 48, 0, 67}, // 51
+        {0, 1128, 1352, 118, 48, 0, 39}, // 52
+        {0, 767, 902, 182, 48, 0, 61}, // 53
+        {0, 437, 1452, 79, 48, 0, 26}, // 54
+        {0, 1839, 252, 207, 48, 0, 69}, // 55
+        {0, 437, 1452, 79, 48, 0, 26}, // 56
+        {0, 2, 102, 354, 48, 0, 118}, // 57
+        {0, 1274, 752, 204, 48, 0, 68}, // 58
+        {0, 978, 602, 241, 48, 0, 80}, // 59
+        {0, 1728, 1452, 78, 48, 0, 26}, // 60
+        {0, 518, 1452, 79, 48, 0, 26}, // 61
+        {0, 1621, 1152, 155, 48, 0, 52}, // 62
+        {0, 1705, 602, 240, 48, 0, 80}, // 63
+        {0, 342, 952, 168, 48, 0, 56}, // 64
+        {0, 498, 1152, 163, 48, 0, 54}, // 65
         {}, // 66
         {}, // 67
-        {0, 1226, 702, 202, 48, 0, 101}, // 68
-        {0, 242, 552, 238, 48, 0, 119}, // 69
-        {0, 714, 1252, 116, 48, 0, 58}, // 70
-        {0, 1178, 902, 166, 48, 0, 83}, // 71
-        {0, 1118, 1202, 130, 48, 0, 65}, // 72
-        {0, 1430, 702, 202, 48, 0, 101}, // 73
-        {0, 1288, 402, 250, 48, 0, 125}, // 74
-        {0, 242, 1252, 116, 48, 0, 58}, // 75
-        {0, 1894, 802, 152, 48, 0, 76}, // 76
-        {0, 1606, 1052, 152, 48, 0, 76}, // 77
-        {0, 482, 552, 238, 48, 0, 119}, // 78
-        {0, 1346, 902, 166, 48, 0, 83}, // 79
-        {0, 1226, 702, 202, 48, 0, 101}, // 80
-        {0, 242, 552, 238, 48, 0, 119}, // 81
-        {0, 2, 352, 274, 48, 0, 137}, // 82
-        {0, 1634, 702, 202, 48, 0, 101}, // 83
-        {0, 1838, 702, 202, 48, 0, 101}, // 84
-        {0, 2, 202, 310, 48, 0, 155}, // 85
-        {0, 2, 752, 202, 48, 0, 101}, // 86
-        {0, 206, 752, 202, 48, 0, 101}, // 87
-        {0, 1540, 402, 250, 48, 0, 125}, // 88
-        {0, 410, 752, 202, 48, 0, 101}, // 89
-        {0, 1514, 902, 166, 48, 0, 83}, // 90
-        {0, 242, 1252, 116, 48, 0, 58}, // 91
-        {0, 1894, 802, 152, 48, 0, 76}, // 92
-        {0, 1682, 902, 166, 48, 0, 83}, // 93
-        {0, 1850, 902, 166, 48, 0, 83}, // 94
-        {0, 1176, 302, 286, 48, 0, 143}, // 95
-        {0, 2, 952, 166, 48, 0, 83}, // 96
-        {0, 170, 952, 166, 48, 0, 83}, // 97
-        {0, 338, 952, 166, 48, 0, 83}, // 98
-        {0, 722, 552, 238, 48, 0, 119}, // 99
-        {0, 242, 1252, 116, 48, 0, 58}, // 100
-        {0, 1894, 802, 152, 48, 0, 76}, // 101
-        {0, 506, 952, 166, 48, 0, 83}, // 102
-        {0, 674, 952, 166, 48, 0, 83}, // 103
-        {0, 842, 952, 166, 48, 0, 83}, // 104
-        {0, 1010, 952, 166, 48, 0, 83}, // 105
-        {0, 1792, 402, 250, 48, 0, 125}, // 106
-        {0, 2, 452, 250, 48, 0, 125}, // 107
-        {0, 254, 452, 250, 48, 0, 125}, // 108
-        {0, 482, 552, 238, 48, 0, 119}, // 109
-        {0, 1226, 702, 202, 48, 0, 101}, // 110
-        {0, 242, 552, 238, 48, 0, 119}, // 111
-        {0, 1346, 902, 166, 48, 0, 83}, // 112
-        {0, 2, 752, 202, 48, 0, 101}, // 113
-        {0, 206, 752, 202, 48, 0, 101}, // 114
-        {0, 278, 352, 274, 48, 0, 137}, // 115
-        {0, 554, 352, 274, 48, 0, 137}, // 116
-        {0, 1178, 952, 166, 48, 0, 83}, // 117
-        {0, 1606, 1052, 152, 48, 0, 76}, // 118
-        {0, 84, 1352, 80, 48, 0, 40}, // 119
-        {0, 1346, 952, 166, 48, 0, 83}, // 120
-        {0, 614, 752, 202, 48, 0, 101}, // 121
-        {0, 818, 752, 202, 48, 0, 101}, // 122
-        {0, 1022, 752, 202, 48, 0, 101}, // 123
-        {0, 962, 552, 238, 48, 0, 119}, // 124
-        {0, 242, 1252, 116, 48, 0, 58}, // 125
-        {0, 1894, 802, 152, 48, 0, 76}, // 126
-        {0, 506, 452, 250, 48, 0, 125}, // 127
-        {0, 758, 452, 250, 48, 0, 125}, // 128
-        {0, 242, 1252, 116, 48, 0, 58}, // 129
-        {0, 1894, 802, 152, 48, 0, 76}, // 130
-        {0, 832, 1252, 116, 48, 0, 58}, // 131
-        {0, 2, 752, 202, 48, 0, 101}, // 132
-        {0, 1710, 502, 238, 48, 0, 119}, // 133
-        {0, 206, 752, 202, 48, 0, 101}, // 134
-        {0, 1996, 152, 44, 48, 0, 22}, // 135
-        {0, 950, 1252, 116, 48, 0, 58}, // 136
-        {0, 166, 1352, 80, 48, 0, 40}, // 137
-        {0, 1760, 1052, 152, 48, 0, 76}, // 138
-        {0, 1068, 1252, 116, 48, 0, 58}, // 139
-        {0, 248, 1352, 80, 48, 0, 40}, // 140
-        {0, 300, 252, 294, 48, 0, 147}, // 141
-        {0, 1630, 352, 258, 48, 0, 129}, // 142
-        {0, 596, 252, 294, 48, 0, 147}, // 143
-        {0, 2, 402, 258, 48, 0, 129}, // 144
-        {0, 892, 252, 294, 48, 0, 147}, // 145
-        {0, 262, 402, 258, 48, 0, 129}, // 146
-        {0, 1188, 252, 294, 48, 0, 147}, // 147
-        {0, 522, 402, 258, 48, 0, 129}, // 148
-        {0, 1890, 1202, 118, 48, 0, 59}, // 149
-        {0, 588, 1302, 106, 48, 0, 53}, // 150
-        {0, 1186, 1252, 116, 48, 0, 58}, // 151
-        {0, 696, 1302, 106, 48, 0, 53}, // 152
-        {0, 1304, 1252, 116, 48, 0, 58}, // 153
-        {0, 804, 1302, 106, 48, 0, 53}, // 154
-        {0, 1950, 502, 94, 48, 0, 47}, // 155
-        {0, 912, 1302, 84, 48, 0, 42}, // 156
-        {0, 1946, 652, 92, 48, 0, 46}, // 157
-        {0, 998, 1302, 82, 48, 0, 41}, // 158
-        {0, 1950, 1152, 92, 48, 0, 46}, // 159
-        {0, 1082, 1302, 82, 48, 0, 41}, // 160
-        {0, 1010, 452, 250, 48, 0, 125}, // 161
-        {0, 290, 1202, 136, 48, 0, 68}, // 162
-        {0, 428, 1202, 136, 48, 0, 68}, // 163
-        {0, 566, 1202, 136, 48, 0, 68}, // 164
-        {0, 704, 1202, 136, 48, 0, 68}, // 165
-        {0, 842, 1202, 136, 48, 0, 68}, // 166
-        {0, 980, 1202, 136, 48, 0, 68}, // 167
-        {0, 330, 1352, 80, 48, 0, 40}, // 168
-        {0, 1422, 1252, 116, 48, 0, 58}, // 169
-        {0, 412, 1352, 80, 48, 0, 40}, // 170
-        {0, 1514, 952, 166, 48, 0, 83}, // 171
-        {0, 494, 1352, 80, 48, 0, 40}, // 172
-        {0, 1682, 952, 166, 48, 0, 83}, // 173
-        {0, 576, 1352, 80, 48, 0, 40}, // 174
-        {0, 658, 1352, 80, 48, 0, 40}, // 175
-        {0, 1904, 602, 142, 48, 0, 71}, // 176
-        {0, 832, 1052, 154, 48, 0, 77}, // 177
-        {0, 2, 852, 174, 48, 0, 87}, // 178
-        {0, 1412, 1302, 80, 48, 0, 40}, // 179
-        {0, 1654, 1152, 146, 48, 0, 73}, // 180
-        {0, 674, 1052, 156, 48, 0, 78}, // 181
-        {0, 2, 1202, 144, 48, 0, 72}, // 182
-        {0, 148, 1202, 140, 48, 0, 70}, // 183
-        {0, 1802, 1152, 146, 48, 0, 73}, // 184
-        {0, 464, 1102, 150, 48, 0, 75}, // 185
-        {0, 616, 1102, 150, 48, 0, 75}, // 186
-        {0, 768, 1102, 150, 48, 0, 75}, // 187
-        {0, 920, 1102, 150, 48, 0, 75}, // 188
-        {0, 1072, 1102, 150, 48, 0, 75}, // 189
-        {0, 1224, 1102, 150, 48, 0, 75}, // 190
-        {0, 1376, 1102, 150, 48, 0, 75}, // 191
-        {0, 1528, 1102, 150, 48, 0, 75}, // 192
-        {0, 1680, 1102, 150, 48, 0, 75}, // 193
-        {0, 1832, 1102, 150, 48, 0, 75}, // 194
-        {0, 456, 652, 218, 48, 0, 109}, // 195
-        {0, 1822, 1302, 80, 48, 0, 40}, // 196
-        {0, 740, 1352, 80, 48, 0, 40}, // 197
-        {0, 1166, 1302, 80, 48, 0, 40}, // 198
-        {0, 1850, 952, 166, 48, 0, 83}, // 199
-        {0, 1226, 752, 202, 48, 0, 101}, // 200
-        {0, 1430, 752, 202, 48, 0, 101}, // 201
-        {0, 1202, 552, 238, 48, 0, 119}, // 202
-        {0, 1540, 1252, 116, 48, 0, 58}, // 203
-        {0, 1174, 802, 178, 48, 0, 89}, // 204
-        {0, 606, 802, 190, 48, 0, 95}, // 205
-        {0, 1324, 652, 210, 48, 0, 105}, // 206
-        {0, 822, 1352, 80, 48, 0, 40}, // 207
-        {0, 1354, 802, 178, 48, 0, 89}, // 208
-        {0, 178, 852, 168, 48, 0, 84}, // 209
-        {0, 2, 1102, 152, 48, 0, 76}, // 210
-        {0, 1984, 1102, 44, 48, 0, 22}, // 211
-        {0, 988, 1052, 154, 48, 0, 77}, // 212
-        {0, 782, 402, 252, 48, 0, 126}, // 213
-        {0, 156, 1102, 152, 48, 0, 76}, // 214
-        {0, 310, 1102, 152, 48, 0, 76}, // 215
-        {0, 1922, 552, 120, 48, 0, 60}, // 216
-        {0, 330, 1352, 80, 48, 0, 40}, // 217
-        {0, 356, 1302, 114, 48, 0, 57}, // 218
-        {0, 472, 1302, 114, 48, 0, 57}, // 219
-        {0, 576, 1352, 80, 48, 0, 40}, // 220
-        {0, 1250, 1202, 130, 48, 0, 65}, // 221
-        {0, 1540, 1252, 116, 48, 0, 58}, // 222
-        {0, 1984, 1102, 44, 48, 0, 22}, // 223
-        {0, 1674, 602, 228, 48, 0, 114}, // 224
-        {0, 2, 1252, 118, 48, 0, 59}, // 225
-        {0, 1658, 1252, 116, 48, 0, 58}, // 226
-        {0, 1776, 1252, 116, 48, 0, 58}, // 227
-        {0, 1646, 1202, 120, 48, 0, 60}, // 228
-        {0, 904, 1352, 80, 48, 0, 40}, // 229
-        {0, 2, 1002, 166, 48, 0, 83}, // 230
-        {0, 170, 1002, 166, 48, 0, 83}, // 231
-        {0, 1634, 752, 202, 48, 0, 101}, // 232
-        {0, 338, 1002, 166, 48, 0, 83}, // 233
-        {0, 1464, 302, 286, 48, 0, 143}, // 234
-        {0, 986, 1352, 80, 48, 0, 40}, // 235
-        {0, 506, 952, 166, 48, 0, 83}, // 236
-        {0, 1382, 1202, 130, 48, 0, 65}, // 237
-        {0, 1068, 1352, 80, 48, 0, 40}, // 238
-        {0, 1150, 1352, 80, 48, 0, 40}, // 239
-        {0, 166, 1352, 80, 48, 0, 40}, // 240
-        {0, 1232, 1352, 80, 48, 0, 40}, // 241
-        {0, 1314, 1352, 80, 48, 0, 40}, // 242
-        {0, 1010, 952, 166, 48, 0, 83}, // 243
-        {0, 842, 952, 166, 48, 0, 83}, // 244
-        {0, 676, 652, 214, 48, 0, 107}, // 245
-        {0, 1894, 1252, 116, 48, 0, 58}, // 246
-        {0, 506, 1002, 166, 48, 0, 83}, // 247
-        {0, 1262, 452, 250, 48, 0, 125}, // 248
-        {0, 1396, 1352, 80, 48, 0, 40}, // 249
-        {0, 674, 1002, 166, 48, 0, 83}, // 250
-        {0, 842, 1002, 166, 48, 0, 83}, // 251
-        {0, 1514, 452, 250, 48, 0, 125}, // 252
-        {0, 1478, 1352, 80, 48, 0, 40}, // 253
-        {0, 1534, 802, 178, 48, 0, 89}, // 254
-        {0, 1412, 1302, 80, 48, 0, 40}, // 255
-        {0, 1822, 1302, 80, 48, 0, 40}, // 256
-        {0, 740, 1352, 80, 48, 0, 40}, // 257
-        {0, 1560, 1352, 80, 48, 0, 40}, // 258
-        {0, 1766, 452, 250, 48, 0, 125}, // 259
-        {0, 2, 502, 250, 48, 0, 125}, // 260
-        {0, 1536, 652, 204, 48, 0, 102}, // 261
-        {0, 348, 852, 168, 48, 0, 84}, // 262
-        {0, 592, 302, 290, 48, 0, 145}, // 263
-        {0, 1010, 1002, 166, 48, 0, 83}, // 264
-        {0, 884, 302, 290, 48, 0, 145}, // 265
-        {0, 892, 652, 214, 48, 0, 107}, // 266
-        {0, 1442, 552, 238, 48, 0, 119}, // 267
-        {0, 1682, 552, 238, 48, 0, 119}, // 268
-        {0, 2, 602, 238, 48, 0, 119}, // 269
-        {0, 1368, 352, 260, 48, 0, 130}, // 270
-        {0, 122, 1252, 118, 48, 0, 59}, // 271
-        {0, 2, 1302, 116, 48, 0, 58}, // 272
-        {0, 120, 1302, 116, 48, 0, 58}, // 273
-        {0, 1768, 1202, 120, 48, 0, 60}, // 274
-        {0, 1178, 1002, 166, 48, 0, 83}, // 275
-        {0, 154, 1152, 148, 48, 0, 74}, // 276
-        {0, 304, 1152, 148, 48, 0, 74}, // 277
-        {0, 454, 1152, 148, 48, 0, 74}, // 278
-        {0, 604, 1152, 148, 48, 0, 74}, // 279
-        {0, 754, 1152, 148, 48, 0, 74}, // 280
-        {0, 904, 1152, 148, 48, 0, 74}, // 281
-        {0, 1054, 1152, 148, 48, 0, 74}, // 282
-        {0, 1204, 1152, 148, 48, 0, 74}, // 283
-        {0, 1354, 1152, 148, 48, 0, 74}, // 284
-        {0, 1504, 1152, 148, 48, 0, 74}, // 285
-        {0, 1642, 1352, 80, 48, 0, 40}, // 286
-        {0, 1838, 752, 202, 48, 0, 101}, // 287
-        {0, 2, 802, 202, 48, 0, 101}, // 288
-        {0, 254, 452, 250, 48, 0, 125}, // 289
-        {0, 242, 602, 238, 48, 0, 119}, // 290
-        {0, 1714, 802, 178, 48, 0, 89}, // 291
-        {0, 1346, 1002, 166, 48, 0, 83}, // 292
-        {0, 206, 802, 202, 48, 0, 101}, // 293
-        {0, 350, 102, 346, 48, 0, 173}, // 294
-        {0, 1484, 252, 294, 48, 0, 147}, // 295
-        {0, 1358, 152, 318, 48, 0, 159}, // 296
-        {0, 2, 652, 228, 48, 0, 114}, // 297
-        {0, 1104, 352, 262, 48, 0, 131}, // 298
-        {0, 2, 252, 296, 48, 0, 148}, // 299
-        {0, 2, 2, 516, 48, 0, 258}, // 300
-        {0, 2, 52, 394, 48, 0, 197}, // 301
-        {0, 950, 2, 416, 48, 0, 208}, // 302
-        {0, 698, 102, 344, 48, 0, 172}, // 303
-        {0, 1774, 2, 272, 48, 0, 136}, // 304
-        {0, 314, 202, 308, 48, 0, 154}, // 305
-        {0, 1202, 602, 236, 48, 0, 118}, // 306
-        {0, 1044, 102, 344, 48, 0, 172}, // 307
-        {0, 2, 302, 294, 48, 0, 147}, // 308
-        {0, 1548, 52, 356, 48, 0, 178}, // 309
-        {0, 784, 52, 380, 48, 0, 190}, // 310
-        {0, 1752, 302, 280, 48, 0, 140}, // 311
-        {0, 694, 152, 338, 48, 0, 169}, // 312
-        {0, 520, 2, 428, 48, 0, 214}, // 313
-        {0, 1166, 52, 380, 48, 0, 190}, // 314
-        {0, 830, 352, 272, 48, 0, 136}, // 315
-        {0, 624, 202, 308, 48, 0, 154}, // 316
-        {0, 934, 202, 308, 48, 0, 154}, // 317
-        {0, 1368, 2, 404, 48, 0, 202}, // 318
-        {0, 1244, 202, 308, 48, 0, 154}, // 319
-        {0, 1554, 202, 308, 48, 0, 154}, // 320
-        {0, 1390, 102, 344, 48, 0, 172}, // 321
-        {0, 482, 602, 238, 48, 0, 119}, // 322
-        {0, 2, 152, 344, 48, 0, 172}, // 323
-        {0, 348, 152, 344, 48, 0, 172}, // 324
-        {0, 722, 602, 238, 48, 0, 119}, // 325
-        {0, 962, 602, 238, 48, 0, 119}, // 326
-        {0, 1514, 1002, 166, 48, 0, 83}, // 327
-        {0, 1682, 1002, 166, 48, 0, 83}, // 328
-        {0, 1850, 1002, 166, 48, 0, 83}, // 329
-        {0, 410, 802, 194, 48, 0, 97}, // 330
-        {0, 2, 1052, 166, 48, 0, 83}, // 331
-        {0, 232, 652, 222, 48, 0, 111}, // 332
-        {0, 170, 1052, 166, 48, 0, 83}, // 333
-        {0, 798, 802, 186, 48, 0, 93}, // 334
-        {0, 986, 802, 186, 48, 0, 93}, // 335
-        {0, 506, 502, 242, 48, 0, 121}, // 336
-        {0, 254, 502, 250, 48, 0, 125}, // 337
-        {0, 1514, 1202, 130, 48, 0, 65}, // 338
-        {0, 1850, 1002, 166, 48, 0, 83}, // 339
-        {0, 298, 302, 292, 48, 0, 146}, // 340
-        {0, 1780, 252, 264, 48, 0, 132}, // 341
-        {0, 1440, 602, 232, 48, 0, 116}, // 342
-        {0, 232, 652, 222, 48, 0, 111}, // 343
-        {0, 1678, 152, 316, 48, 0, 158}, // 344
-        {0, 398, 52, 384, 48, 0, 192}, // 345
-        {0, 170, 1052, 166, 48, 0, 83}, // 346
-        {0, 338, 1052, 166, 48, 0, 83}, // 347
-        {0, 506, 1052, 166, 48, 0, 83}, // 348
-        {0, 2, 1352, 80, 48, 0, 40}, // 349
-        {0, 1108, 652, 214, 48, 0, 107}, // 350
-        {0, 904, 1352, 80, 48, 0, 40}, // 351
-        {0, 238, 1302, 116, 48, 0, 58}, // 352
-        {0, 2, 1152, 150, 48, 0, 75}, // 353
+        {0, 1480, 752, 204, 48, 0, 68}, // 68
+        {0, 2, 652, 240, 48, 0, 80}, // 69
+        {0, 1933, 1152, 113, 48, 0, 38}, // 70
+        {0, 171, 1002, 167, 48, 0, 56}, // 71
+        {0, 132, 1352, 127, 48, 0, 42}, // 72
+        {0, 860, 752, 205, 48, 0, 68}, // 73
+        {0, 1049, 452, 256, 48, 0, 85}, // 74
+        {0, 1007, 1352, 119, 48, 0, 40}, // 75
+        {0, 467, 1202, 152, 48, 0, 51}, // 76
+        {0, 1778, 1152, 153, 48, 0, 51}, // 77
+        {0, 1212, 652, 239, 48, 0, 80}, // 78
+        {0, 512, 952, 168, 48, 0, 56}, // 79
+        {0, 1480, 752, 204, 48, 0, 68}, // 80
+        {0, 2, 652, 240, 48, 0, 80}, // 81
+        {0, 1431, 352, 277, 48, 0, 92}, // 82
+        {0, 1424, 852, 200, 48, 0, 67}, // 83
+        {0, 1828, 852, 199, 48, 0, 66}, // 84
+        {0, 317, 252, 312, 48, 0, 104}, // 85
+        {0, 1686, 752, 204, 48, 0, 68}, // 86
+        {0, 1626, 852, 200, 48, 0, 67}, // 87
+        {0, 259, 502, 254, 48, 0, 85}, // 88
+        {0, 2, 802, 204, 48, 0, 68}, // 89
+        {0, 340, 1002, 167, 48, 0, 56}, // 90
+        {0, 1007, 1352, 119, 48, 0, 40}, // 91
+        {0, 467, 1202, 152, 48, 0, 51}, // 92
+        {0, 1352, 1002, 166, 48, 0, 55}, // 93
+        {0, 1520, 1002, 166, 48, 0, 55}, // 94
+        {0, 2, 352, 290, 48, 0, 97}, // 95
+        {0, 1688, 1002, 166, 48, 0, 55}, // 96
+        {0, 509, 1002, 167, 48, 0, 56}, // 97
+        {0, 1175, 1052, 165, 48, 0, 55}, // 98
+        {0, 1453, 652, 239, 48, 0, 80}, // 99
+        {0, 1007, 1352, 119, 48, 0, 40}, // 100
+        {0, 467, 1202, 152, 48, 0, 51}, // 101
+        {0, 1342, 1052, 165, 48, 0, 55}, // 102
+        {0, 1856, 1002, 166, 48, 0, 55}, // 103
+        {0, 2, 1052, 166, 48, 0, 55}, // 104
+        {0, 1509, 1052, 165, 48, 0, 55}, // 105
+        {0, 1792, 502, 252, 48, 0, 84}, // 106
+        {0, 515, 502, 254, 48, 0, 85}, // 107
+        {0, 1307, 452, 255, 48, 0, 85}, // 108
+        {0, 1212, 652, 239, 48, 0, 80}, // 109
+        {0, 1480, 752, 204, 48, 0, 68}, // 110
+        {0, 2, 652, 240, 48, 0, 80}, // 111
+        {0, 512, 952, 168, 48, 0, 56}, // 112
+        {0, 1686, 752, 204, 48, 0, 68}, // 113
+        {0, 1626, 852, 200, 48, 0, 67}, // 114
+        {0, 558, 402, 274, 48, 0, 91}, // 115
+        {0, 1771, 102, 275, 48, 0, 92}, // 116
+        {0, 678, 1002, 167, 48, 0, 56}, // 117
+        {0, 1778, 1152, 153, 48, 0, 51}, // 118
+        {0, 599, 1452, 79, 48, 0, 26}, // 119
+        {0, 336, 1102, 164, 48, 0, 55}, // 120
+        {0, 619, 802, 203, 48, 0, 68}, // 121
+        {0, 824, 802, 203, 48, 0, 68}, // 122
+        {0, 2, 852, 202, 48, 0, 67}, // 123
+        {0, 244, 652, 240, 48, 0, 80}, // 124
+        {0, 1007, 1352, 119, 48, 0, 40}, // 125
+        {0, 467, 1202, 152, 48, 0, 51}, // 126
+        {0, 1282, 502, 253, 48, 0, 84}, // 127
+        {0, 764, 552, 250, 48, 0, 83}, // 128
+        {0, 1007, 1352, 119, 48, 0, 40}, // 129
+        {0, 467, 1202, 152, 48, 0, 51}, // 130
+        {0, 1368, 1352, 117, 48, 0, 39}, // 131
+        {0, 1686, 752, 204, 48, 0, 68}, // 132
+        {0, 978, 602, 241, 48, 0, 80}, // 133
+        {0, 1626, 852, 200, 48, 0, 67}, // 134
+        {0, 1989, 352, 41, 48, 0, 14}, // 135
+        {0, 1283, 1402, 112, 48, 0, 37}, // 136
+        {0, 1808, 1452, 78, 48, 0, 26}, // 137
+        {0, 1147, 1152, 156, 48, 0, 52}, // 138
+        {0, 1725, 1352, 116, 48, 0, 39}, // 139
+        {0, 680, 1452, 79, 48, 0, 26}, // 140
+        {0, 601, 302, 295, 48, 0, 98}, // 141
+        {0, 789, 452, 258, 48, 0, 86}, // 142
+        {0, 934, 252, 300, 48, 0, 100}, // 143
+        {0, 1644, 402, 262, 48, 0, 87}, // 144
+        {0, 1538, 252, 299, 48, 0, 100}, // 145
+        {0, 2, 452, 262, 48, 0, 87}, // 146
+        {0, 1236, 252, 300, 48, 0, 100}, // 147
+        {0, 1379, 402, 263, 48, 0, 88}, // 148
+        {0, 707, 1402, 114, 48, 0, 38}, // 149
+        {0, 1735, 1402, 105, 48, 0, 35}, // 150
+        {0, 1397, 1402, 112, 48, 0, 37}, // 151
+        {0, 1842, 1402, 103, 48, 0, 34}, // 152
+        {0, 823, 1402, 113, 48, 0, 38}, // 153
+        {0, 2, 1452, 103, 48, 0, 34}, // 154
+        {0, 1948, 52, 93, 48, 0, 31}, // 155
+        {0, 1961, 1352, 84, 48, 0, 28}, // 156
+        {0, 1947, 1402, 87, 48, 0, 29}, // 157
+        {0, 1888, 1452, 78, 48, 0, 26}, // 158
+        {0, 1947, 602, 91, 48, 0, 30}, // 159
+        {0, 107, 1452, 82, 48, 0, 27}, // 160
+        {0, 1564, 452, 255, 48, 0, 85}, // 161
+        {0, 1773, 1302, 131, 48, 0, 44}, // 162
+        {0, 687, 1302, 134, 48, 0, 45}, // 163
+        {0, 823, 1302, 134, 48, 0, 45}, // 164
+        {0, 959, 1302, 134, 48, 0, 45}, // 165
+        {0, 1095, 1302, 134, 48, 0, 45}, // 166
+        {0, 1910, 202, 135, 48, 0, 45}, // 167
+        {0, 322, 1502, 77, 48, 0, 26}, // 168
+        {0, 1843, 1352, 116, 48, 0, 39}, // 169
+        {0, 761, 1452, 79, 48, 0, 26}, // 170
+        {0, 1676, 1052, 165, 48, 0, 55}, // 171
+        {0, 842, 1452, 79, 48, 0, 26}, // 172
+        {0, 170, 1052, 166, 48, 0, 55}, // 173
+        {0, 1968, 1452, 78, 48, 0, 26}, // 174
+        {0, 2, 1502, 78, 48, 0, 26}, // 175
+        {0, 1192, 1252, 144, 48, 0, 48}, // 176
+        {0, 1305, 1152, 156, 48, 0, 52}, // 177
+        {0, 1493, 902, 175, 48, 0, 58}, // 178
+        {0, 191, 1452, 80, 48, 0, 27}, // 179
+        {0, 1338, 1252, 144, 48, 0, 48}, // 180
+        {0, 1230, 1202, 149, 48, 0, 50}, // 181
+        {0, 1630, 1252, 140, 48, 0, 47}, // 182
+        {0, 1913, 1252, 133, 48, 0, 44}, // 183
+        {0, 897, 1252, 146, 48, 0, 49}, // 184
+        {0, 1532, 1202, 148, 48, 0, 49}, // 185
+        {0, 1484, 1252, 144, 48, 0, 48}, // 186
+        {0, 152, 1252, 147, 48, 0, 49}, // 187
+        {0, 301, 1252, 147, 48, 0, 49}, // 188
+        {0, 450, 1252, 147, 48, 0, 49}, // 189
+        {0, 599, 1252, 147, 48, 0, 49}, // 190
+        {0, 1682, 1202, 148, 48, 0, 49}, // 191
+        {0, 1381, 1202, 149, 48, 0, 50}, // 192
+        {0, 1832, 1202, 148, 48, 0, 49}, // 193
+        {0, 748, 1252, 147, 48, 0, 49}, // 194
+        {0, 1423, 702, 220, 48, 0, 73}, // 195
+        {0, 437, 1452, 79, 48, 0, 26}, // 196
+        {0, 82, 1502, 78, 48, 0, 26}, // 197
+        {0, 1328, 1452, 78, 48, 0, 26}, // 198
+        {0, 502, 1102, 164, 48, 0, 55}, // 199
+        {0, 206, 852, 201, 48, 0, 67}, // 200
+        {0, 409, 852, 201, 48, 0, 67}, // 201
+        {0, 2, 702, 238, 48, 0, 79}, // 202
+        {0, 1487, 1352, 117, 48, 0, 39}, // 203
+        {0, 1863, 702, 183, 48, 0, 61}, // 204
+        {0, 2, 902, 195, 48, 0, 65}, // 205
+        {0, 219, 752, 214, 48, 0, 71}, // 206
+        {0, 923, 1452, 79, 48, 0, 26}, // 207
+        {0, 1315, 902, 176, 48, 0, 59}, // 208
+        {0, 847, 1002, 167, 48, 0, 56}, // 209
+        {0, 2, 1202, 153, 48, 0, 51}, // 210
+        {0, 1998, 552, 41, 48, 0, 14}, // 211
+        {0, 828, 1152, 158, 48, 0, 53}, // 212
+        {0, 528, 452, 259, 48, 0, 86}, // 213
+        {0, 157, 1202, 153, 48, 0, 51}, // 214
+        {0, 312, 1202, 153, 48, 0, 51}, // 215
+        {0, 1248, 1352, 118, 48, 0, 39}, // 216
+        {0, 322, 1502, 77, 48, 0, 26}, // 217
+        {0, 1623, 1402, 110, 48, 0, 37}, // 218
+        {0, 938, 1402, 113, 48, 0, 38}, // 219
+        {0, 1968, 1452, 78, 48, 0, 26}, // 220
+        {0, 1906, 1302, 128, 48, 0, 43}, // 221
+        {0, 1487, 1352, 117, 48, 0, 39}, // 222
+        {0, 1998, 552, 41, 48, 0, 14}, // 223
+        {0, 1192, 702, 229, 48, 0, 76}, // 224
+        {0, 517, 1352, 121, 48, 0, 40}, // 225
+        {0, 2, 1402, 116, 48, 0, 39}, // 226
+        {0, 120, 1402, 116, 48, 0, 39}, // 227
+        {0, 763, 1352, 120, 48, 0, 40}, // 228
+        {0, 162, 1502, 78, 48, 0, 26}, // 229
+        {0, 668, 1102, 164, 48, 0, 55}, // 230
+        {0, 834, 1102, 164, 48, 0, 55}, // 231
+        {0, 612, 852, 201, 48, 0, 67}, // 232
+        {0, 1000, 1102, 164, 48, 0, 55}, // 233
+        {0, 294, 352, 288, 48, 0, 96}, // 234
+        {0, 401, 1502, 77, 48, 0, 26}, // 235
+        {0, 1342, 1052, 165, 48, 0, 55}, // 236
+        {0, 2, 1352, 128, 48, 0, 43}, // 237
+        {0, 1004, 1452, 79, 48, 0, 26}, // 238
+        {0, 480, 1502, 77, 48, 0, 26}, // 239
+        {0, 1808, 1452, 78, 48, 0, 26}, // 240
+        {0, 355, 1452, 80, 48, 0, 27}, // 241
+        {0, 559, 1502, 77, 48, 0, 26}, // 242
+        {0, 1509, 1052, 165, 48, 0, 55}, // 243
+        {0, 2, 1052, 166, 48, 0, 55}, // 244
+        {0, 2, 752, 215, 48, 0, 72}, // 245
+        {0, 1935, 652, 111, 48, 0, 37}, // 246
+        {0, 1843, 1052, 165, 48, 0, 55}, // 247
+        {0, 2, 552, 252, 48, 0, 84}, // 248
+        {0, 638, 1502, 77, 48, 0, 26}, // 249
+        {0, 1166, 1102, 164, 48, 0, 55}, // 250
+        {0, 682, 952, 168, 48, 0, 56}, // 251
+        {0, 1537, 502, 253, 48, 0, 84}, // 252
+        {0, 242, 1502, 78, 48, 0, 26}, // 253
+        {0, 582, 902, 183, 48, 0, 61}, // 254
+        {0, 191, 1452, 80, 48, 0, 27}, // 255
+        {0, 437, 1452, 79, 48, 0, 26}, // 256
+        {0, 82, 1502, 78, 48, 0, 26}, // 257
+        {0, 717, 1502, 77, 48, 0, 26}, // 258
+        {0, 256, 552, 252, 48, 0, 84}, // 259
+        {0, 510, 552, 252, 48, 0, 84}, // 260
+        {0, 1067, 752, 205, 48, 0, 68}, // 261
+        {0, 852, 952, 168, 48, 0, 56}, // 262
+        {0, 1193, 302, 292, 48, 0, 97}, // 263
+        {0, 1332, 1102, 164, 48, 0, 55}, // 264
+        {0, 1487, 302, 291, 48, 0, 97}, // 265
+        {0, 435, 752, 214, 48, 0, 71}, // 266
+        {0, 1508, 552, 243, 48, 0, 81}, // 267
+        {0, 1753, 552, 243, 48, 0, 81}, // 268
+        {0, 486, 652, 240, 48, 0, 80}, // 269
+        {0, 266, 452, 260, 48, 0, 87}, // 270
+        {0, 640, 1352, 121, 48, 0, 40}, // 271
+        {0, 238, 1402, 116, 48, 0, 39}, // 272
+        {0, 356, 1402, 116, 48, 0, 39}, // 273
+        {0, 885, 1352, 120, 48, 0, 40}, // 274
+        {0, 338, 1052, 166, 48, 0, 55}, // 275
+        {0, 1639, 1302, 132, 48, 0, 44}, // 276
+        {0, 2, 1302, 135, 48, 0, 45}, // 277
+        {0, 1231, 1302, 134, 48, 0, 45}, // 278
+        {0, 1367, 1302, 134, 48, 0, 45}, // 279
+        {0, 1503, 1302, 134, 48, 0, 45}, // 280
+        {0, 139, 1302, 135, 48, 0, 45}, // 281
+        {0, 1908, 402, 137, 48, 0, 46}, // 282
+        {0, 276, 1302, 135, 48, 0, 45}, // 283
+        {0, 413, 1302, 135, 48, 0, 45}, // 284
+        {0, 550, 1302, 135, 48, 0, 45}, // 285
+        {0, 1085, 1452, 79, 48, 0, 26}, // 286
+        {0, 815, 852, 201, 48, 0, 67}, // 287
+        {0, 1018, 852, 201, 48, 0, 67}, // 288
+        {0, 1307, 452, 255, 48, 0, 85}, // 289
+        {0, 247, 602, 242, 48, 0, 81}, // 290
+        {0, 1135, 902, 178, 48, 0, 59}, // 291
+        {0, 2, 1102, 165, 48, 0, 55}, // 292
+        {0, 1029, 802, 203, 48, 0, 68}, // 293
+        {0, 358, 102, 353, 48, 0, 118}, // 294
+        {0, 303, 302, 296, 48, 0, 99}, // 295
+        {0, 1380, 152, 324, 48, 0, 108}, // 296
+        {0, 1812, 2, 234, 48, 0, 78}, // 297
+        {0, 1110, 402, 267, 48, 0, 89}, // 298
+        {0, 631, 252, 301, 48, 0, 100}, // 299
+        {0, 2, 2, 526, 48, 0, 175}, // 300
+        {0, 2, 52, 400, 48, 0, 133}, // 301
+        {0, 970, 2, 425, 48, 0, 142}, // 302
+        {0, 713, 102, 351, 48, 0, 117}, // 303
+        {0, 1151, 352, 278, 48, 0, 93}, // 304
+        {0, 324, 202, 316, 48, 0, 105}, // 305
+        {0, 1694, 652, 239, 48, 0, 80}, // 306
+        {0, 1419, 102, 350, 48, 0, 117}, // 307
+        {0, 2, 302, 299, 48, 0, 100}, // 308
+        {0, 1582, 52, 364, 48, 0, 121}, // 309
+        {0, 798, 52, 390, 48, 0, 130}, // 310
+        {0, 584, 352, 283, 48, 0, 94}, // 311
+        {0, 704, 152, 347, 48, 0, 116}, // 312
+        {0, 530, 2, 438, 48, 0, 146}, // 313
+        {0, 1190, 52, 390, 48, 0, 130}, // 314
+        {0, 2, 402, 276, 48, 0, 92}, // 315
+        {0, 2, 252, 313, 48, 0, 104}, // 316
+        {0, 642, 202, 316, 48, 0, 105}, // 317
+        {0, 1397, 2, 413, 48, 0, 138}, // 318
+        {0, 1278, 202, 315, 48, 0, 105}, // 319
+        {0, 960, 202, 316, 48, 0, 105}, // 320
+        {0, 1066, 102, 351, 48, 0, 117}, // 321
+        {0, 242, 702, 238, 48, 0, 79}, // 322
+        {0, 2, 152, 349, 48, 0, 116}, // 323
+        {0, 353, 152, 349, 48, 0, 116}, // 324
+        {0, 728, 652, 240, 48, 0, 80}, // 325
+        {0, 1016, 552, 244, 48, 0, 81}, // 326
+        {0, 1498, 1102, 164, 48, 0, 55}, // 327
+        {0, 169, 1102, 165, 48, 0, 55}, // 328
+        {0, 1664, 1102, 164, 48, 0, 55}, // 329
+        {0, 199, 902, 192, 48, 0, 64}, // 330
+        {0, 1830, 1102, 164, 48, 0, 55}, // 331
+        {0, 1821, 452, 225, 48, 0, 75}, // 332
+        {0, 506, 1052, 166, 48, 0, 55}, // 333
+        {0, 951, 902, 182, 48, 0, 61}, // 334
+        {0, 393, 902, 187, 48, 0, 62}, // 335
+        {0, 1262, 552, 244, 48, 0, 81}, // 336
+        {0, 2, 502, 255, 48, 0, 85}, // 337
+        {0, 389, 1352, 126, 48, 0, 42}, // 338
+        {0, 1664, 1102, 164, 48, 0, 55}, // 339
+        {0, 898, 302, 293, 48, 0, 98}, // 340
+        {0, 1780, 302, 264, 48, 0, 88}, // 341
+        {0, 960, 702, 230, 48, 0, 77}, // 342
+        {0, 1821, 452, 225, 48, 0, 75}, // 343
+        {0, 1706, 152, 320, 48, 0, 107}, // 344
+        {0, 404, 52, 392, 48, 0, 131}, // 345
+        {0, 506, 1052, 166, 48, 0, 55}, // 346
+        {0, 1022, 952, 168, 48, 0, 56}, // 347
+        {0, 663, 1152, 163, 48, 0, 54}, // 348
+        {0, 518, 1452, 79, 48, 0, 26}, // 349
+        {0, 1645, 702, 216, 48, 0, 72}, // 350
+        {0, 162, 1502, 78, 48, 0, 26}, // 351
+        {0, 1053, 1402, 113, 48, 0, 38}, // 352
+        {0, 1463, 1152, 156, 48, 0, 52}, // 353
+        {0, 970, 652, 240, 48, 0, 80}, // 354
+        {0, 869, 352, 280, 48, 0, 93}, // 355
+        {0, 491, 602, 242, 48, 0, 81}, // 356
+        {0, 1842, 902, 169, 48, 0, 56}, // 357
+        {0, 2, 1252, 148, 48, 0, 49}, // 358
+        {0, 1166, 1452, 79, 48, 0, 26}, // 359
+        {0, 2, 602, 243, 48, 0, 81}, // 360
+        {0, 1168, 1402, 113, 48, 0, 38}, // 361
+        {0, 1606, 1352, 117, 48, 0, 39}, // 362
+        {0, 721, 702, 237, 48, 0, 79}, // 363
+        {0, 1247, 1452, 79, 48, 0, 26}, // 364
+        {0, 1710, 352, 277, 48, 0, 92}, // 365
+        {0, 834, 402, 274, 48, 0, 91}, // 366
+        {0, 927, 1202, 150, 48, 0, 50}, // 367
+        {0, 2, 1152, 164, 48, 0, 55}, // 368
+        {0, 474, 1402, 115, 48, 0, 38}, // 369
+        {0, 2, 202, 320, 48, 0, 107}, // 370
+        {0, 1670, 902, 170, 48, 0, 57}, // 371
+        {0, 796, 1502, 76, 48, 0, 25}, // 372
+        {0, 1221, 852, 201, 48, 0, 67}, // 373
+        {0, 1045, 1252, 145, 48, 0, 48}, // 374
+        {0, 651, 752, 207, 48, 0, 69}, // 375
+        {0, 280, 402, 276, 48, 0, 92}, // 376
+        {0, 1192, 952, 168, 48, 0, 56}, // 377
+        {0, 771, 502, 254, 48, 0, 85}, // 378
+        {0, 208, 802, 204, 48, 0, 68}, // 379
+        {0, 988, 1152, 157, 48, 0, 52}, // 380
+        {0, 774, 1202, 151, 48, 0, 50}, // 381
     },
     { // rus
-        {0, 1134, 1002, 276, 48, 0, 138}, // 0
-        {0, 1086, 1852, 114, 48, 0, 57}, // 1
-        {0, 1134, 1002, 276, 48, 0, 138}, // 2
-        {0, 1086, 1852, 114, 48, 0, 57}, // 3
-        {0, 1246, 802, 306, 48, 0, 153}, // 4
-        {0, 1794, 902, 252, 48, 0, 126}, // 5
-        {0, 1762, 352, 284, 48, 0, 142}, // 6
-        {0, 1086, 1102, 266, 48, 0, 133}, // 7
-        {0, 364, 602, 358, 48, 0, 179}, // 8
-        {0, 1718, 652, 328, 48, 0, 164}, // 9
-        {0, 2, 952, 292, 48, 0, 146}, // 10
-        {0, 1592, 752, 312, 48, 0, 156}, // 11
-        {0, 1412, 1002, 276, 48, 0, 138}, // 12
-        {0, 2, 1302, 248, 48, 0, 124}, // 13
-        {0, 364, 602, 358, 48, 0, 179}, // 14
-        {0, 1718, 652, 328, 48, 0, 164}, // 15
-        {0, 1592, 752, 312, 48, 0, 156}, // 16
-        {0, 1796, 602, 250, 48, 0, 125}, // 17
-        {0, 1690, 1002, 276, 48, 0, 138}, // 18
-        {0, 1582, 1752, 132, 48, 0, 66}, // 19
-        {0, 792, 1252, 254, 48, 0, 127}, // 20
-        {0, 1796, 602, 250, 48, 0, 125}, // 21
-        {0, 1142, 552, 362, 48, 0, 181}, // 22
-        {0, 450, 352, 442, 48, 0, 221}, // 23
-        {0, 1440, 602, 354, 48, 0, 177}, // 24
-        {0, 1022, 1752, 138, 48, 0, 69}, // 25
-        {0, 252, 1302, 248, 48, 0, 124}, // 26
-        {0, 240, 1402, 234, 48, 0, 117}, // 27
-        {0, 400, 502, 390, 48, 0, 195}, // 28
-        {0, 1354, 1102, 266, 48, 0, 133}, // 29
-        {0, 894, 352, 432, 48, 0, 216}, // 30
-        {0, 2, 802, 312, 48, 0, 156}, // 31
-        {0, 1182, 502, 384, 48, 0, 192}, // 32
-        {0, 1384, 652, 332, 48, 0, 166}, // 33
-        {0, 606, 902, 296, 48, 0, 148}, // 34
-        {0, 2, 1652, 168, 48, 0, 84}, // 35
-        {0, 1086, 1852, 114, 48, 0, 57}, // 36
-        {0, 1074, 1152, 264, 48, 0, 132}, // 37
-        {0, 1488, 1502, 204, 48, 0, 102}, // 38
-        {0, 1818, 302, 228, 48, 0, 114}, // 39
-        {0, 1318, 1852, 112, 48, 0, 56}, // 40
-        {0, 1830, 852, 214, 48, 0, 107}, // 41
-        {0, 1542, 1702, 150, 48, 0, 75}, // 42
-        {0, 1340, 1152, 264, 48, 0, 132}, // 43
-        {0, 832, 1052, 272, 48, 0, 136}, // 44
-        {0, 1772, 1852, 98, 48, 0, 49}, // 45
-        {0, 878, 1752, 142, 48, 0, 71}, // 46
-        {0, 512, 1652, 166, 48, 0, 83}, // 47
-        {0, 1660, 1852, 110, 48, 0, 55}, // 48
-        {0, 316, 802, 308, 48, 0, 154}, // 49
-        {0, 942, 1402, 224, 48, 0, 112}, // 50
-        {0, 1718, 652, 328, 48, 0, 164}, // 51
-        {0, 898, 1452, 218, 48, 0, 109}, // 52
-        {0, 1700, 102, 342, 48, 0, 171}, // 53
-        {0, 1432, 1852, 112, 48, 0, 56}, // 54
-        {0, 2, 552, 378, 48, 0, 189}, // 55
-        {0, 1432, 1852, 112, 48, 0, 56}, // 56
-        {0, 1174, 952, 286, 48, 0, 143}, // 57
-        {0, 960, 752, 314, 48, 0, 157}, // 58
-        {0, 626, 802, 308, 48, 0, 154}, // 59
-        {0, 172, 1652, 168, 48, 0, 84}, // 60
-        {0, 1872, 1852, 94, 48, 0, 47}, // 61
-        {0, 296, 952, 292, 48, 0, 146}, // 62
-        {0, 1750, 952, 282, 48, 0, 141}, // 63
-        {0, 1106, 1052, 272, 48, 0, 136}, // 64
-        {0, 1246, 1302, 244, 48, 0, 122}, // 65
+        {0, 475, 822, 233, 40, 0, 93}, // 0
+        {0, 1532, 1396, 96, 40, 0, 38}, // 1
+        {0, 475, 822, 233, 40, 0, 93}, // 2
+        {0, 1532, 1396, 96, 40, 0, 38}, // 3
+        {0, 1650, 576, 268, 40, 0, 107}, // 4
+        {0, 648, 986, 212, 40, 0, 85}, // 5
+        {0, 494, 740, 242, 40, 0, 97}, // 6
+        {0, 239, 822, 234, 40, 0, 94}, // 7
+        {0, 318, 453, 313, 40, 0, 125}, // 8
+        {0, 1751, 494, 286, 40, 0, 114}, // 9
+        {0, 759, 699, 248, 40, 0, 99}, // 10
+        {0, 1779, 2, 267, 40, 0, 107}, // 11
+        {0, 1756, 699, 244, 40, 0, 98}, // 12
+        {0, 1537, 945, 214, 40, 0, 86}, // 13
+        {0, 318, 453, 313, 40, 0, 125}, // 14
+        {0, 1751, 494, 286, 40, 0, 114}, // 15
+        {0, 1779, 2, 267, 40, 0, 107}, // 16
+        {0, 1826, 125, 220, 40, 0, 88}, // 17
+        {0, 722, 781, 237, 40, 0, 95}, // 18
+        {0, 1933, 1150, 112, 40, 0, 45}, // 19
+        {0, 1140, 904, 221, 40, 0, 88}, // 20
+        {0, 1826, 125, 220, 40, 0, 88}, // 21
+        {0, 1309, 412, 314, 40, 0, 126}, // 22
+        {0, 766, 248, 376, 40, 0, 150}, // 23
+        {0, 1625, 412, 314, 40, 0, 126}, // 24
+        {0, 245, 1355, 118, 40, 0, 47}, // 25
+        {0, 665, 945, 216, 40, 0, 86}, // 26
+        {0, 1661, 1027, 200, 40, 0, 80}, // 27
+        {0, 344, 371, 338, 40, 0, 135}, // 28
+        {0, 1509, 699, 245, 40, 0, 98}, // 29
+        {0, 1144, 248, 372, 40, 0, 149}, // 30
+        {0, 279, 576, 274, 40, 0, 110}, // 31
+        {0, 660, 412, 323, 40, 0, 129}, // 32
+        {0, 1173, 494, 287, 40, 0, 115}, // 33
+        {0, 1337, 617, 263, 40, 0, 105}, // 34
+        {0, 1239, 1232, 145, 40, 0, 58}, // 35
+        {0, 1532, 1396, 96, 40, 0, 38}, // 36
+        {0, 2, 904, 227, 40, 0, 91}, // 37
+        {0, 368, 1150, 176, 40, 0, 70}, // 38
+        {0, 793, 1068, 194, 40, 0, 78}, // 39
+        {0, 98, 1437, 93, 40, 0, 37}, // 40
+        {0, 1864, 453, 182, 40, 0, 73}, // 41
+        {0, 1921, 986, 125, 40, 0, 50}, // 42
+        {0, 688, 904, 225, 40, 0, 90}, // 43
+        {0, 1438, 781, 235, 40, 0, 94}, // 44
+        {0, 1969, 945, 75, 40, 0, 30}, // 45
+        {0, 602, 1355, 115, 40, 0, 46}, // 46
+        {0, 1386, 1232, 144, 40, 0, 58}, // 47
+        {0, 1958, 1191, 87, 40, 0, 35}, // 48
+        {0, 270, 617, 265, 40, 0, 106}, // 49
+        {0, 202, 1068, 195, 40, 0, 78}, // 50
+        {0, 1751, 494, 286, 40, 0, 114}, // 51
+        {0, 2, 1109, 188, 40, 0, 75}, // 52
+        {0, 1743, 166, 294, 40, 0, 118}, // 53
+        {0, 1630, 1396, 96, 40, 0, 38}, // 54
+        {0, 1024, 371, 335, 40, 0, 134}, // 55
+        {0, 1630, 1396, 96, 40, 0, 38}, // 56
+        {0, 2, 740, 244, 40, 0, 98}, // 57
+        {0, 2, 576, 275, 40, 0, 110}, // 58
+        {0, 831, 576, 272, 40, 0, 109}, // 59
+        {0, 1532, 1232, 144, 40, 0, 58}, // 60
+        {0, 369, 1437, 82, 40, 0, 33}, // 61
+        {0, 265, 658, 260, 40, 0, 104}, // 62
+        {0, 248, 740, 244, 40, 0, 98}, // 63
+        {0, 1675, 781, 235, 40, 0, 94}, // 64
+        {0, 862, 986, 212, 40, 0, 85}, // 65
         {}, // 66
         {}, // 67
-        {0, 218, 1502, 212, 48, 0, 106}, // 68
-        {0, 1182, 1652, 160, 48, 0, 80}, // 69
-        {0, 1168, 1402, 224, 48, 0, 112}, // 70
-        {0, 1332, 1202, 262, 48, 0, 131}, // 71
-        {0, 396, 1802, 126, 48, 0, 63}, // 72
-        {0, 1394, 1402, 224, 48, 0, 112}, // 73
-        {0, 2, 452, 404, 48, 0, 202}, // 74
-        {0, 1134, 1002, 276, 48, 0, 138}, // 75
-        {0, 524, 1802, 126, 48, 0, 63}, // 76
-        {0, 1712, 1352, 236, 48, 0, 118}, // 77
-        {0, 922, 852, 302, 48, 0, 151}, // 78
-        {0, 2, 1002, 282, 48, 0, 141}, // 79
-        {0, 218, 1502, 212, 48, 0, 106}, // 80
-        {0, 1182, 1652, 160, 48, 0, 80}, // 81
-        {0, 280, 1052, 274, 48, 0, 137}, // 82
-        {0, 676, 1452, 220, 48, 0, 110}, // 83
-        {0, 1820, 52, 226, 48, 0, 113}, // 84
-        {0, 724, 602, 356, 48, 0, 178}, // 85
-        {0, 2, 702, 332, 48, 0, 166}, // 86
-        {0, 1202, 902, 294, 48, 0, 147}, // 87
-        {0, 2, 1052, 276, 48, 0, 138}, // 88
-        {0, 712, 1402, 228, 48, 0, 114}, // 89
-        {0, 502, 1302, 246, 48, 0, 123}, // 90
-        {0, 1134, 1002, 276, 48, 0, 138}, // 91
-        {0, 1086, 1852, 114, 48, 0, 57}, // 92
-        {0, 286, 1002, 282, 48, 0, 141}, // 93
-        {0, 1492, 1302, 244, 48, 0, 122}, // 94
-        {0, 228, 1452, 222, 48, 0, 111}, // 95
-        {0, 904, 902, 296, 48, 0, 148}, // 96
-        {0, 570, 1002, 282, 48, 0, 141}, // 97
-        {0, 1380, 1052, 272, 48, 0, 136}, // 98
-        {0, 310, 852, 304, 48, 0, 152}, // 99
-        {0, 1134, 1002, 276, 48, 0, 138}, // 100
-        {0, 1086, 1852, 114, 48, 0, 57}, // 101
-        {0, 556, 1052, 274, 48, 0, 137}, // 102
-        {0, 1226, 852, 300, 48, 0, 150}, // 103
-        {0, 616, 852, 304, 48, 0, 152}, // 104
-        {0, 382, 552, 378, 48, 0, 189}, // 105
-        {0, 452, 1452, 222, 48, 0, 111}, // 106
-        {0, 1596, 1202, 262, 48, 0, 131}, // 107
-        {0, 814, 452, 396, 48, 0, 198}, // 108
-        {0, 922, 852, 302, 48, 0, 151}, // 109
-        {0, 218, 1502, 212, 48, 0, 106}, // 110
-        {0, 1182, 1652, 160, 48, 0, 80}, // 111
-        {0, 2, 1002, 282, 48, 0, 141}, // 112
-        {0, 2, 702, 332, 48, 0, 166}, // 113
-        {0, 1202, 902, 294, 48, 0, 147}, // 114
-        {0, 884, 952, 288, 48, 0, 144}, // 115
-        {0, 762, 552, 378, 48, 0, 189}, // 116
-        {0, 1622, 1102, 266, 48, 0, 133}, // 117
-        {0, 1712, 1352, 236, 48, 0, 118}, // 118
-        {0, 1710, 1602, 178, 48, 0, 89}, // 119
-        {0, 1276, 752, 314, 48, 0, 157}, // 120
-        {0, 494, 1352, 242, 48, 0, 121}, // 121
-        {0, 324, 752, 316, 48, 0, 158}, // 122
-        {0, 1694, 1502, 198, 48, 0, 99}, // 123
-        {0, 1002, 1552, 196, 48, 0, 98}, // 124
-        {0, 1134, 1002, 276, 48, 0, 138}, // 125
-        {0, 1086, 1852, 114, 48, 0, 57}, // 126
-        {0, 476, 1402, 234, 48, 0, 117}, // 127
-        {0, 1674, 402, 366, 48, 0, 183}, // 128
-        {0, 1134, 1002, 276, 48, 0, 138}, // 129
-        {0, 1086, 1852, 114, 48, 0, 57}, // 130
-        {0, 2, 1752, 144, 48, 0, 72}, // 131
-        {0, 2, 702, 332, 48, 0, 166}, // 132
-        {0, 336, 702, 332, 48, 0, 166}, // 133
-        {0, 1202, 902, 294, 48, 0, 147}, // 134
-        {0, 1986, 702, 56, 48, 0, 28}, // 135
-        {0, 1968, 1002, 72, 48, 0, 36}, // 136
-        {0, 1982, 252, 60, 48, 0, 30}, // 137
-        {0, 1894, 1502, 152, 48, 0, 76}, // 138
-        {0, 778, 1802, 122, 48, 0, 61}, // 139
-        {0, 1974, 1652, 66, 48, 0, 33}, // 140
-        {0, 1338, 1452, 214, 48, 0, 107}, // 141
-        {0, 2, 1152, 266, 48, 0, 133}, // 142
-        {0, 1554, 1452, 214, 48, 0, 107}, // 143
-        {0, 270, 1152, 266, 48, 0, 133}, // 144
-        {0, 1770, 1452, 214, 48, 0, 107}, // 145
-        {0, 538, 1152, 266, 48, 0, 133}, // 146
-        {0, 2, 1502, 214, 48, 0, 107}, // 147
-        {0, 806, 1152, 266, 48, 0, 133}, // 148
-        {0, 1890, 1102, 156, 48, 0, 78}, // 149
-        {0, 1846, 1702, 146, 48, 0, 73}, // 150
-        {0, 1506, 1652, 154, 48, 0, 77}, // 151
-        {0, 148, 1752, 144, 48, 0, 72}, // 152
-        {0, 1662, 1652, 154, 48, 0, 77}, // 153
-        {0, 294, 1752, 144, 48, 0, 72}, // 154
-        {0, 1716, 1752, 132, 48, 0, 66}, // 155
-        {0, 902, 1802, 122, 48, 0, 61}, // 156
-        {0, 2, 1802, 130, 48, 0, 65}, // 157
-        {0, 250, 1852, 120, 48, 0, 60}, // 158
-        {0, 134, 1802, 130, 48, 0, 65}, // 159
-        {0, 372, 1852, 120, 48, 0, 60}, // 160
-        {0, 1790, 1552, 190, 48, 0, 95}, // 161
-        {0, 2, 1602, 190, 48, 0, 95}, // 162
-        {0, 194, 1602, 190, 48, 0, 95}, // 163
-        {0, 386, 1602, 190, 48, 0, 95}, // 164
-        {0, 578, 1602, 190, 48, 0, 95}, // 165
-        {0, 770, 1602, 190, 48, 0, 95}, // 166
-        {0, 962, 1602, 190, 48, 0, 95}, // 167
-        {0, 2, 1902, 94, 48, 0, 47}, // 168
-        {0, 98, 1902, 94, 48, 0, 47}, // 169
-        {0, 1162, 1752, 138, 48, 0, 69}, // 170
-        {0, 1660, 1852, 110, 48, 0, 55}, // 171
-        {0, 1818, 1652, 154, 48, 0, 77}, // 172
-        {0, 1606, 1152, 264, 48, 0, 132}, // 173
-        {0, 614, 1852, 116, 48, 0, 58}, // 174
-        {0, 1200, 1552, 196, 48, 0, 98}, // 175
-        {0, 440, 1752, 144, 48, 0, 72}, // 176
-        {0, 1890, 1602, 156, 48, 0, 78}, // 177
-        {0, 1870, 552, 176, 48, 0, 88}, // 178
-        {0, 1906, 752, 140, 48, 0, 70}, // 179
-        {0, 1928, 1052, 118, 48, 0, 59}, // 180
-        {0, 266, 1802, 128, 48, 0, 64}, // 181
-        {0, 732, 1852, 116, 48, 0, 58}, // 182
-        {0, 1546, 1852, 112, 48, 0, 56}, // 183
-        {0, 494, 1852, 118, 48, 0, 59}, // 184
-        {0, 1026, 1802, 122, 48, 0, 61}, // 185
-        {0, 1150, 1802, 122, 48, 0, 61}, // 186
-        {0, 1274, 1802, 122, 48, 0, 61}, // 187
-        {0, 1398, 1802, 122, 48, 0, 61}, // 188
-        {0, 1522, 1802, 122, 48, 0, 61}, // 189
-        {0, 1646, 1802, 122, 48, 0, 61}, // 190
-        {0, 1770, 1802, 122, 48, 0, 61}, // 191
-        {0, 1894, 1802, 122, 48, 0, 61}, // 192
-        {0, 2, 1852, 122, 48, 0, 61}, // 193
-        {0, 126, 1852, 122, 48, 0, 61}, // 194
-        {0, 1154, 1602, 190, 48, 0, 95}, // 195
-        {0, 1432, 1852, 112, 48, 0, 56}, // 196
-        {0, 194, 1902, 84, 48, 0, 42}, // 197
-        {0, 2, 1552, 198, 48, 0, 99}, // 198
-        {0, 670, 702, 328, 48, 0, 164}, // 199
-        {0, 1554, 802, 306, 48, 0, 153}, // 200
-        {0, 1000, 702, 328, 48, 0, 164}, // 201
-        {0, 356, 652, 350, 48, 0, 175}, // 202
-        {0, 1302, 1752, 138, 48, 0, 69}, // 203
-        {0, 342, 1652, 168, 48, 0, 84}, // 204
-        {0, 1346, 1602, 180, 48, 0, 90}, // 205
-        {0, 202, 1552, 198, 48, 0, 99}, // 206
-        {0, 850, 1852, 116, 48, 0, 58}, // 207
-        {0, 1862, 802, 184, 48, 0, 92}, // 208
-        {0, 1872, 1152, 174, 48, 0, 87}, // 209
-        {0, 586, 1752, 144, 48, 0, 72}, // 210
-        {0, 1202, 1852, 114, 48, 0, 57}, // 211
-        {0, 2, 1202, 264, 48, 0, 132}, // 212
-        {0, 1082, 602, 356, 48, 0, 178}, // 213
-        {0, 268, 1202, 264, 48, 0, 132}, // 214
-        {0, 1462, 952, 286, 48, 0, 143}, // 215
-        {0, 732, 1752, 144, 48, 0, 72}, // 216
-        {0, 2, 1902, 94, 48, 0, 47}, // 217
-        {0, 1528, 852, 300, 48, 0, 150}, // 218
-        {0, 2, 902, 300, 48, 0, 150}, // 219
-        {0, 614, 1852, 116, 48, 0, 58}, // 220
-        {0, 1330, 702, 328, 48, 0, 164}, // 221
-        {0, 1302, 1752, 138, 48, 0, 69}, // 222
-        {0, 1202, 1852, 114, 48, 0, 57}, // 223
-        {0, 1850, 1752, 132, 48, 0, 66}, // 224
-        {0, 646, 1502, 210, 48, 0, 105}, // 225
-        {0, 858, 1502, 208, 48, 0, 104}, // 226
-        {0, 1068, 1502, 208, 48, 0, 104}, // 227
-        {0, 432, 1502, 212, 48, 0, 106}, // 228
-        {0, 652, 1802, 124, 48, 0, 62}, // 229
-        {0, 1556, 1252, 250, 48, 0, 125}, // 230
-        {0, 2, 1402, 236, 48, 0, 118}, // 231
-        {0, 546, 1102, 268, 48, 0, 134}, // 232
-        {0, 2, 1102, 270, 48, 0, 135}, // 233
-        {0, 1620, 1402, 224, 48, 0, 112}, // 234
-        {0, 1086, 1852, 114, 48, 0, 57}, // 235
-        {0, 556, 1052, 274, 48, 0, 137}, // 236
-        {0, 738, 1352, 242, 48, 0, 121}, // 237
-        {0, 280, 1902, 80, 48, 0, 40}, // 238
-        {0, 1950, 1352, 96, 48, 0, 48}, // 239
-        {0, 1470, 1352, 240, 48, 0, 120}, // 240
-        {0, 1846, 1402, 200, 48, 0, 100}, // 241
-        {0, 680, 1652, 166, 48, 0, 83}, // 242
-        {0, 382, 552, 378, 48, 0, 189}, // 243
-        {0, 616, 852, 304, 48, 0, 152}, // 244
-        {0, 1738, 1302, 244, 48, 0, 122}, // 245
-        {0, 1442, 1752, 138, 48, 0, 69}, // 246
-        {0, 1660, 702, 324, 48, 0, 162}, // 247
-        {0, 2, 1452, 224, 48, 0, 112}, // 248
-        {0, 1344, 1652, 160, 48, 0, 80}, // 249
-        {0, 304, 902, 300, 48, 0, 150}, // 250
-        {0, 172, 1652, 168, 48, 0, 84}, // 251
-        {0, 1016, 1652, 164, 48, 0, 82}, // 252
-        {0, 848, 1652, 166, 48, 0, 83}, // 253
-        {0, 1860, 1202, 182, 48, 0, 91}, // 254
-        {0, 1906, 752, 140, 48, 0, 70}, // 255
-        {0, 1432, 1852, 112, 48, 0, 56}, // 256
-        {0, 194, 1902, 84, 48, 0, 42}, // 257
-        {0, 1528, 1602, 180, 48, 0, 90}, // 258
-        {0, 274, 1102, 270, 48, 0, 135}, // 259
-        {0, 750, 1302, 246, 48, 0, 123}, // 260
-        {0, 1654, 1052, 272, 48, 0, 136}, // 261
-        {0, 534, 1202, 264, 48, 0, 132}, // 262
-        {0, 2, 1352, 244, 48, 0, 122}, // 263
-        {0, 1278, 1502, 208, 48, 0, 104}, // 264
-        {0, 708, 652, 336, 48, 0, 168}, // 265
-        {0, 1398, 1552, 194, 48, 0, 97}, // 266
-        {0, 402, 1552, 198, 48, 0, 99}, // 267
-        {0, 602, 1552, 198, 48, 0, 99}, // 268
-        {0, 802, 1552, 198, 48, 0, 99}, // 269
-        {0, 1118, 1452, 218, 48, 0, 109}, // 270
-        {0, 248, 1352, 244, 48, 0, 122}, // 271
-        {0, 982, 1352, 242, 48, 0, 121}, // 272
-        {0, 1226, 1352, 242, 48, 0, 121}, // 273
-        {0, 998, 1302, 246, 48, 0, 123}, // 274
-        {0, 936, 802, 308, 48, 0, 154}, // 275
-        {0, 2, 1702, 152, 48, 0, 76}, // 276
-        {0, 156, 1702, 152, 48, 0, 76}, // 277
-        {0, 310, 1702, 152, 48, 0, 76}, // 278
-        {0, 464, 1702, 152, 48, 0, 76}, // 279
-        {0, 618, 1702, 152, 48, 0, 76}, // 280
-        {0, 772, 1702, 152, 48, 0, 76}, // 281
-        {0, 926, 1702, 152, 48, 0, 76}, // 282
-        {0, 1080, 1702, 152, 48, 0, 76}, // 283
-        {0, 1234, 1702, 152, 48, 0, 76}, // 284
-        {0, 1388, 1702, 152, 48, 0, 76}, // 285
-        {0, 1954, 502, 90, 48, 0, 45}, // 286
-        {0, 854, 1002, 278, 48, 0, 139}, // 287
-        {0, 816, 1102, 268, 48, 0, 134}, // 288
-        {0, 814, 452, 396, 48, 0, 198}, // 289
-        {0, 1046, 652, 336, 48, 0, 168}, // 290
-        {0, 898, 1452, 218, 48, 0, 109}, // 291
-        {0, 1594, 1552, 194, 48, 0, 97}, // 292
-        {0, 1568, 502, 384, 48, 0, 192}, // 293
-        {0, 408, 452, 404, 48, 0, 202}, // 294
-        {0, 1498, 902, 294, 48, 0, 147}, // 295
-        {0, 642, 752, 316, 48, 0, 158}, // 296
-        {0, 2, 1252, 262, 48, 0, 131}, // 297
-        {0, 800, 1202, 264, 48, 0, 132}, // 298
-        {0, 462, 302, 454, 48, 0, 227}, // 299
-        {0, 2, 2, 744, 48, 0, 320}, // 300
-        {0, 2, 152, 550, 48, 0, 275}, // 301
-        {0, 1556, 202, 488, 48, 0, 244}, // 302
-        {0, 1146, 102, 552, 48, 0, 276}, // 303
-        {0, 506, 252, 498, 48, 0, 249}, // 304
-        {0, 1370, 302, 446, 48, 0, 223}, // 305
-        {0, 918, 302, 450, 48, 0, 225}, // 306
-        {0, 1212, 452, 396, 48, 0, 198}, // 307
-        {0, 2, 302, 458, 48, 0, 229}, // 308
-        {0, 1238, 52, 580, 48, 0, 290}, // 309
-        {0, 2, 202, 520, 48, 0, 260}, // 310
-        {0, 2, 852, 306, 48, 0, 153}, // 311
-        {0, 1808, 1252, 238, 48, 0, 119}, // 312
-        {0, 1006, 252, 492, 48, 0, 246}, // 313
-        {0, 554, 152, 546, 48, 0, 273}, // 314
-        {0, 1102, 152, 522, 48, 0, 261}, // 315
-        {0, 638, 52, 598, 48, 0, 299}, // 316
-        {0, 578, 102, 566, 48, 0, 283}, // 317
-        {0, 748, 2, 654, 48, 0, 320}, // 318
-        {0, 524, 202, 518, 48, 0, 259}, // 319
-        {0, 2, 352, 446, 48, 0, 223}, // 320
-        {0, 2, 102, 574, 48, 0, 287}, // 321
-        {0, 2, 252, 502, 48, 0, 251}, // 322
-        {0, 1404, 2, 634, 48, 0, 317}, // 323
-        {0, 2, 52, 634, 48, 0, 317}, // 324
-        {0, 1048, 1252, 252, 48, 0, 126}, // 325
-        {0, 1262, 402, 410, 48, 0, 205}, // 326
-        {0, 400, 502, 390, 48, 0, 195}, // 327
-        {0, 530, 1252, 260, 48, 0, 130}, // 328
-        {0, 1302, 1252, 252, 48, 0, 126}, // 329
-        {0, 590, 952, 292, 48, 0, 146}, // 330
-        {0, 1066, 1202, 264, 48, 0, 132}, // 331
-        {0, 2, 752, 320, 48, 0, 160}, // 332
-        {0, 1626, 152, 420, 48, 0, 210}, // 333
-        {0, 1610, 452, 396, 48, 0, 198}, // 334
-        {0, 2, 502, 396, 48, 0, 198}, // 335
-        {0, 2, 402, 424, 48, 0, 212}, // 336
-        {0, 428, 402, 418, 48, 0, 209}, // 337
-        {0, 2, 652, 352, 48, 0, 176}, // 338
-        {0, 1302, 1252, 252, 48, 0, 126}, // 339
-        {0, 792, 502, 388, 48, 0, 194}, // 340
-        {0, 1506, 552, 362, 48, 0, 181}, // 341
-        {0, 266, 1252, 262, 48, 0, 131}, // 342
-        {0, 2, 752, 320, 48, 0, 160}, // 343
-        {0, 848, 402, 412, 48, 0, 206}, // 344
-        {0, 1500, 252, 480, 48, 0, 240}, // 345
-        {0, 1626, 152, 420, 48, 0, 210}, // 346
-        {0, 1328, 352, 432, 48, 0, 216}, // 347
-        {0, 2, 602, 360, 48, 0, 180}, // 348
-        {0, 1872, 1852, 94, 48, 0, 47}, // 349
-        {0, 1044, 202, 510, 48, 0, 255}, // 350
-        {0, 652, 1802, 124, 48, 0, 62}, // 351
-        {0, 968, 1852, 116, 48, 0, 58}, // 352
-        {0, 1694, 1702, 150, 48, 0, 75}, // 353
+        {0, 1131, 1109, 184, 40, 0, 74}, // 68
+        {0, 423, 1273, 136, 40, 0, 54}, // 69
+        {0, 1185, 1068, 192, 40, 0, 77}, // 70
+        {0, 1586, 904, 220, 40, 0, 88}, // 71
+        {0, 1623, 1355, 106, 40, 0, 42}, // 72
+        {0, 989, 1068, 194, 40, 0, 78}, // 73
+        {0, 352, 330, 346, 40, 0, 138}, // 74
+        {0, 475, 822, 233, 40, 0, 93}, // 75
+        {0, 1512, 1355, 109, 40, 0, 44}, // 76
+        {0, 2, 1068, 198, 40, 0, 79}, // 77
+        {0, 789, 658, 259, 40, 0, 104}, // 78
+        {0, 738, 740, 242, 40, 0, 97}, // 79
+        {0, 1131, 1109, 184, 40, 0, 74}, // 80
+        {0, 423, 1273, 136, 40, 0, 54}, // 81
+        {0, 1200, 781, 236, 40, 0, 94}, // 82
+        {0, 1379, 1068, 192, 40, 0, 77}, // 83
+        {0, 1573, 1068, 192, 40, 0, 77}, // 84
+        {0, 1734, 330, 308, 40, 0, 123}, // 85
+        {0, 2, 535, 286, 40, 0, 114}, // 86
+        {0, 1310, 658, 254, 40, 0, 102}, // 87
+        {0, 1469, 740, 240, 40, 0, 96}, // 88
+        {0, 399, 1068, 195, 40, 0, 78}, // 89
+        {0, 883, 945, 216, 40, 0, 86}, // 90
+        {0, 475, 822, 233, 40, 0, 93}, // 91
+        {0, 1532, 1396, 96, 40, 0, 38}, // 92
+        {0, 1009, 699, 248, 40, 0, 99}, // 93
+        {0, 1753, 945, 214, 40, 0, 86}, // 94
+        {0, 192, 1109, 188, 40, 0, 75}, // 95
+        {0, 537, 617, 265, 40, 0, 106}, // 96
+        {0, 256, 699, 250, 40, 0, 100}, // 97
+        {0, 2, 781, 238, 40, 0, 95}, // 98
+        {0, 1050, 658, 258, 40, 0, 103}, // 99
+        {0, 475, 822, 233, 40, 0, 93}, // 100
+        {0, 1532, 1396, 96, 40, 0, 38}, // 101
+        {0, 710, 822, 233, 40, 0, 93}, // 102
+        {0, 1071, 617, 264, 40, 0, 106}, // 103
+        {0, 1602, 617, 262, 40, 0, 105}, // 104
+        {0, 985, 412, 322, 40, 0, 129}, // 105
+        {0, 1850, 863, 196, 40, 0, 78}, // 106
+        {0, 700, 863, 228, 40, 0, 91}, // 107
+        {0, 1392, 330, 340, 40, 0, 136}, // 108
+        {0, 789, 658, 259, 40, 0, 104}, // 109
+        {0, 1131, 1109, 184, 40, 0, 74}, // 110
+        {0, 423, 1273, 136, 40, 0, 54}, // 111
+        {0, 738, 740, 242, 40, 0, 97}, // 112
+        {0, 2, 535, 286, 40, 0, 114}, // 113
+        {0, 1310, 658, 254, 40, 0, 102}, // 114
+        {0, 2, 699, 252, 40, 0, 101}, // 115
+        {0, 1698, 371, 332, 40, 0, 133}, // 116
+        {0, 1648, 822, 231, 40, 0, 92}, // 117
+        {0, 2, 1068, 198, 40, 0, 79}, // 118
+        {0, 1163, 1191, 157, 40, 0, 63}, // 119
+        {0, 804, 617, 265, 40, 0, 106}, // 120
+        {0, 840, 1027, 204, 40, 0, 82}, // 121
+        {0, 1105, 576, 271, 40, 0, 108}, // 122
+        {0, 1252, 1150, 169, 40, 0, 68}, // 123
+        {0, 2, 1191, 167, 40, 0, 67}, // 124
+        {0, 475, 822, 233, 40, 0, 93}, // 125
+        {0, 1532, 1396, 96, 40, 0, 38}, // 126
+        {0, 1046, 1027, 204, 40, 0, 82}, // 127
+        {0, 2, 453, 314, 40, 0, 126}, // 128
+        {0, 475, 822, 233, 40, 0, 93}, // 129
+        {0, 1532, 1396, 96, 40, 0, 38}, // 130
+        {0, 384, 1314, 124, 40, 0, 50}, // 131
+        {0, 2, 535, 286, 40, 0, 114}, // 132
+        {0, 592, 494, 289, 40, 0, 116}, // 133
+        {0, 1310, 658, 254, 40, 0, 102}, // 134
+        {0, 1996, 535, 47, 40, 0, 19}, // 135
+        {0, 1980, 84, 62, 40, 0, 25}, // 136
+        {0, 1989, 207, 50, 40, 0, 20}, // 137
+        {0, 1378, 1273, 130, 40, 0, 52}, // 138
+        {0, 1332, 1396, 98, 40, 0, 39}, // 139
+        {0, 758, 1437, 46, 40, 0, 18}, // 140
+        {0, 1863, 1027, 181, 40, 0, 72}, // 141
+        {0, 930, 863, 228, 40, 0, 91}, // 142
+        {0, 570, 1109, 185, 40, 0, 74}, // 143
+        {0, 1180, 822, 232, 40, 0, 93}, // 144
+        {0, 1317, 1109, 184, 40, 0, 74}, // 145
+        {0, 2, 863, 231, 40, 0, 92}, // 146
+        {0, 1503, 1109, 184, 40, 0, 74}, // 147
+        {0, 1414, 822, 232, 40, 0, 93}, // 148
+        {0, 837, 1273, 135, 40, 0, 54}, // 149
+        {0, 1774, 1273, 128, 40, 0, 51}, // 150
+        {0, 974, 1273, 135, 40, 0, 54}, // 151
+        {0, 1904, 1273, 128, 40, 0, 51}, // 152
+        {0, 1912, 781, 133, 40, 0, 53}, // 153
+        {0, 1920, 576, 126, 40, 0, 50}, // 154
+        {0, 719, 1355, 112, 40, 0, 45}, // 155
+        {0, 1941, 412, 105, 40, 0, 42}, // 156
+        {0, 833, 1355, 112, 40, 0, 45}, // 157
+        {0, 1731, 1355, 105, 40, 0, 42}, // 158
+        {0, 1288, 1355, 110, 40, 0, 44}, // 159
+        {0, 1838, 1355, 103, 40, 0, 41}, // 160
+        {0, 1881, 822, 164, 40, 0, 66}, // 161
+        {0, 317, 1232, 154, 40, 0, 62}, // 162
+        {0, 1322, 1191, 157, 40, 0, 63}, // 163
+        {0, 1890, 248, 156, 40, 0, 62}, // 164
+        {0, 2, 1232, 156, 40, 0, 62}, // 165
+        {0, 1481, 1191, 157, 40, 0, 63}, // 166
+        {0, 1640, 1191, 157, 40, 0, 63}, // 167
+        {0, 453, 1437, 80, 40, 0, 32}, // 168
+        {0, 535, 1437, 78, 40, 0, 31}, // 169
+        {0, 510, 1314, 124, 40, 0, 50}, // 170
+        {0, 1958, 1191, 87, 40, 0, 35}, // 171
+        {0, 1510, 1273, 130, 40, 0, 52}, // 172
+        {0, 460, 904, 226, 40, 0, 90}, // 173
+        {0, 1943, 1355, 102, 40, 0, 41}, // 174
+        {0, 171, 1191, 166, 40, 0, 66}, // 175
+        {0, 636, 1314, 124, 40, 0, 50}, // 176
+        {0, 561, 1273, 136, 40, 0, 54}, // 177
+        {0, 629, 1232, 152, 40, 0, 61}, // 178
+        {0, 365, 1355, 117, 40, 0, 47}, // 179
+        {0, 1728, 1396, 96, 40, 0, 38}, // 180
+        {0, 2, 1396, 101, 40, 0, 40}, // 181
+        {0, 1952, 740, 94, 40, 0, 38}, // 182
+        {0, 193, 1437, 89, 40, 0, 36}, // 183
+        {0, 1923, 1396, 94, 40, 0, 38}, // 184
+        {0, 414, 1396, 100, 40, 0, 40}, // 185
+        {0, 1432, 1396, 98, 40, 0, 39}, // 186
+        {0, 516, 1396, 100, 40, 0, 40}, // 187
+        {0, 618, 1396, 100, 40, 0, 40}, // 188
+        {0, 720, 1396, 100, 40, 0, 40}, // 189
+        {0, 105, 1396, 101, 40, 0, 40}, // 190
+        {0, 822, 1396, 100, 40, 0, 40}, // 191
+        {0, 208, 1396, 101, 40, 0, 40}, // 192
+        {0, 924, 1396, 100, 40, 0, 40}, // 193
+        {0, 1026, 1396, 100, 40, 0, 40}, // 194
+        {0, 507, 1191, 164, 40, 0, 66}, // 195
+        {0, 1630, 1396, 96, 40, 0, 38}, // 196
+        {0, 687, 1437, 69, 40, 0, 28}, // 197
+        {0, 1423, 1150, 168, 40, 0, 67}, // 198
+        {0, 1462, 494, 287, 40, 0, 115}, // 199
+        {0, 2, 617, 266, 40, 0, 106}, // 200
+        {0, 883, 494, 288, 40, 0, 115}, // 201
+        {0, 942, 453, 306, 40, 0, 122}, // 202
+        {0, 2, 1355, 120, 40, 0, 48}, // 203
+        {0, 1823, 1232, 142, 40, 0, 57}, // 204
+        {0, 473, 1232, 154, 40, 0, 62}, // 205
+        {0, 1875, 1109, 170, 40, 0, 68}, // 206
+        {0, 2, 1437, 94, 40, 0, 38}, // 207
+        {0, 1799, 1191, 157, 40, 0, 63}, // 208
+        {0, 937, 1232, 150, 40, 0, 60}, // 209
+        {0, 1894, 1314, 121, 40, 0, 48}, // 210
+        {0, 311, 1396, 101, 40, 0, 40}, // 211
+        {0, 235, 863, 231, 40, 0, 92}, // 212
+        {0, 633, 453, 307, 40, 0, 123}, // 213
+        {0, 1160, 863, 228, 40, 0, 91}, // 214
+        {0, 1259, 699, 248, 40, 0, 99}, // 215
+        {0, 484, 1355, 116, 40, 0, 46}, // 216
+        {0, 453, 1437, 80, 40, 0, 32}, // 217
+        {0, 1799, 289, 246, 40, 0, 98}, // 218
+        {0, 508, 699, 249, 40, 0, 100}, // 219
+        {0, 1943, 1355, 102, 40, 0, 41}, // 220
+        {0, 2, 494, 293, 40, 0, 117}, // 221
+        {0, 2, 1355, 120, 40, 0, 48}, // 222
+        {0, 311, 1396, 101, 40, 0, 40}, // 223
+        {0, 947, 1355, 112, 40, 0, 45}, // 224
+        {0, 1689, 1109, 184, 40, 0, 74}, // 225
+        {0, 2, 1150, 184, 40, 0, 74}, // 226
+        {0, 757, 1109, 185, 40, 0, 74}, // 227
+        {0, 944, 1109, 185, 40, 0, 74}, // 228
+        {0, 1175, 1355, 111, 40, 0, 44}, // 229
+        {0, 2, 986, 214, 40, 0, 86}, // 230
+        {0, 1458, 1027, 201, 40, 0, 80}, // 231
+        {0, 242, 781, 238, 40, 0, 95}, // 232
+        {0, 945, 822, 233, 40, 0, 93}, // 233
+        {0, 596, 1068, 195, 40, 0, 78}, // 234
+        {0, 1532, 1396, 96, 40, 0, 38}, // 235
+        {0, 710, 822, 233, 40, 0, 93}, // 236
+        {0, 1252, 1027, 204, 40, 0, 82}, // 237
+        {0, 615, 1437, 70, 40, 0, 28}, // 238
+        {0, 1960, 1068, 83, 40, 0, 33}, // 239
+        {0, 2, 1027, 208, 40, 0, 83}, // 240
+        {0, 1593, 1150, 168, 40, 0, 67}, // 241
+        {0, 699, 1273, 136, 40, 0, 54}, // 242
+        {0, 985, 412, 322, 40, 0, 129}, // 243
+        {0, 1602, 617, 262, 40, 0, 105}, // 244
+        {0, 1288, 986, 209, 40, 0, 84}, // 245
+        {0, 124, 1355, 119, 40, 0, 48}, // 246
+        {0, 1433, 535, 280, 40, 0, 112}, // 247
+        {0, 382, 1109, 186, 40, 0, 74}, // 248
+        {0, 1642, 1273, 130, 40, 0, 52}, // 249
+        {0, 527, 658, 260, 40, 0, 104}, // 250
+        {0, 1532, 1232, 144, 40, 0, 58}, // 251
+        {0, 284, 1273, 137, 40, 0, 55}, // 252
+        {0, 1678, 1232, 143, 40, 0, 57}, // 253
+        {0, 838, 1191, 162, 40, 0, 65}, // 254
+        {0, 365, 1355, 117, 40, 0, 47}, // 255
+        {0, 1630, 1396, 96, 40, 0, 38}, // 256
+        {0, 687, 1437, 69, 40, 0, 28}, // 257
+        {0, 160, 1232, 155, 40, 0, 62}, // 258
+        {0, 482, 781, 238, 40, 0, 95}, // 259
+        {0, 445, 945, 218, 40, 0, 87}, // 260
+        {0, 1226, 740, 241, 40, 0, 96}, // 261
+        {0, 1390, 863, 228, 40, 0, 91}, // 262
+        {0, 1101, 945, 216, 40, 0, 86}, // 263
+        {0, 1866, 617, 179, 40, 0, 72}, // 264
+        {0, 290, 535, 286, 40, 0, 114}, // 265
+        {0, 1763, 1150, 168, 40, 0, 67}, // 266
+        {0, 724, 1150, 174, 40, 0, 70}, // 267
+        {0, 900, 1150, 174, 40, 0, 70}, // 268
+        {0, 1076, 1150, 174, 40, 0, 70}, // 269
+        {0, 1767, 1068, 191, 40, 0, 76}, // 270
+        {0, 212, 1027, 208, 40, 0, 83}, // 271
+        {0, 1499, 986, 209, 40, 0, 84}, // 272
+        {0, 1076, 986, 210, 40, 0, 84}, // 273
+        {0, 1710, 986, 209, 40, 0, 84}, // 274
+        {0, 555, 576, 274, 40, 0, 110}, // 275
+        {0, 1770, 1314, 122, 40, 0, 49}, // 276
+        {0, 762, 1314, 124, 40, 0, 50}, // 277
+        {0, 888, 1314, 124, 40, 0, 50}, // 278
+        {0, 1014, 1314, 124, 40, 0, 50}, // 279
+        {0, 130, 1314, 125, 40, 0, 50}, // 280
+        {0, 1140, 1314, 124, 40, 0, 50}, // 281
+        {0, 257, 1314, 125, 40, 0, 50}, // 282
+        {0, 1266, 1314, 124, 40, 0, 50}, // 283
+        {0, 1392, 1314, 124, 40, 0, 50}, // 284
+        {0, 1518, 1314, 124, 40, 0, 50}, // 285
+        {0, 1967, 1232, 79, 40, 0, 32}, // 286
+        {0, 1711, 740, 239, 40, 0, 96}, // 287
+        {0, 1620, 863, 228, 40, 0, 91}, // 288
+        {0, 1392, 330, 340, 40, 0, 136}, // 289
+        {0, 1149, 535, 282, 40, 0, 113}, // 290
+        {0, 2, 1109, 188, 40, 0, 75}, // 291
+        {0, 1002, 1191, 159, 40, 0, 64}, // 292
+        {0, 2, 412, 328, 40, 0, 131}, // 293
+        {0, 366, 289, 360, 40, 0, 144}, // 294
+        {0, 2, 658, 261, 40, 0, 104}, // 295
+        {0, 1715, 535, 279, 40, 0, 112}, // 296
+        {0, 961, 781, 237, 40, 0, 95}, // 297
+        {0, 2, 822, 235, 40, 0, 94}, // 298
+        {0, 2, 248, 382, 40, 0, 153}, // 299
+        {0, 2, 2, 646, 40, 0, 258}, // 300
+        {0, 2, 125, 474, 40, 0, 190}, // 301
+        {0, 1317, 166, 424, 40, 0, 170}, // 302
+        {0, 1015, 84, 481, 40, 0, 192}, // 303
+        {0, 1384, 125, 440, 40, 0, 176}, // 304
+        {0, 1599, 207, 388, 40, 0, 155}, // 305
+        {0, 813, 207, 392, 40, 0, 157}, // 306
+        {0, 2, 371, 340, 40, 0, 136}, // 307
+        {0, 412, 207, 399, 40, 0, 160}, // 308
+        {0, 1081, 43, 507, 40, 0, 203}, // 309
+        {0, 478, 125, 452, 40, 0, 181}, // 310
+        {0, 1378, 576, 270, 40, 0, 108}, // 311
+        {0, 422, 1027, 208, 40, 0, 83}, // 312
+        {0, 444, 166, 437, 40, 0, 175}, // 313
+        {0, 1498, 84, 480, 40, 0, 192}, // 314
+        {0, 1590, 43, 456, 40, 0, 182}, // 315
+        {0, 558, 43, 521, 40, 0, 208}, // 316
+        {0, 511, 84, 502, 40, 0, 201}, // 317
+        {0, 650, 2, 569, 40, 0, 228}, // 318
+        {0, 932, 125, 450, 40, 0, 180}, // 319
+        {0, 1207, 207, 390, 40, 0, 156}, // 320
+        {0, 2, 84, 507, 40, 0, 203}, // 321
+        {0, 2, 166, 440, 40, 0, 176}, // 322
+        {0, 2, 43, 554, 40, 0, 222}, // 323
+        {0, 1221, 2, 556, 40, 0, 222}, // 324
+        {0, 224, 945, 219, 40, 0, 88}, // 325
+        {0, 728, 289, 358, 40, 0, 143}, // 326
+        {0, 344, 371, 338, 40, 0, 135}, // 327
+        {0, 915, 904, 223, 40, 0, 89}, // 328
+        {0, 1808, 904, 220, 40, 0, 88}, // 329
+        {0, 1566, 658, 254, 40, 0, 102}, // 330
+        {0, 231, 904, 227, 40, 0, 91}, // 331
+        {0, 578, 535, 284, 40, 0, 114}, // 332
+        {0, 1518, 248, 370, 40, 0, 148}, // 333
+        {0, 700, 330, 344, 40, 0, 138}, // 334
+        {0, 1046, 330, 344, 40, 0, 138}, // 335
+        {0, 1088, 289, 356, 40, 0, 142}, // 336
+        {0, 2, 289, 362, 40, 0, 145}, // 337
+        {0, 297, 494, 293, 40, 0, 117}, // 338
+        {0, 1808, 904, 220, 40, 0, 88}, // 339
+        {0, 684, 371, 338, 40, 0, 135}, // 340
+        {0, 1250, 453, 306, 40, 0, 122}, // 341
+        {0, 1319, 945, 216, 40, 0, 86}, // 342
+        {0, 578, 535, 284, 40, 0, 114}, // 343
+        {0, 1446, 289, 351, 40, 0, 140}, // 344
+        {0, 2, 207, 408, 40, 0, 163}, // 345
+        {0, 1518, 248, 370, 40, 0, 148}, // 346
+        {0, 386, 248, 378, 40, 0, 151}, // 347
+        {0, 1558, 453, 304, 40, 0, 122}, // 348
+        {0, 369, 1437, 82, 40, 0, 33}, // 349
+        {0, 883, 166, 432, 40, 0, 173}, // 350
+        {0, 1175, 1355, 111, 40, 0, 44}, // 351
+        {0, 1826, 1396, 95, 40, 0, 38}, // 352
+        {0, 1245, 1273, 131, 40, 0, 52}, // 353
+        {0, 468, 863, 230, 40, 0, 92}, // 354
+        {0, 1363, 904, 221, 40, 0, 88}, // 355
+        {0, 1822, 658, 224, 40, 0, 90}, // 356
+        {0, 339, 1191, 166, 40, 0, 66}, // 357
+        {0, 144, 1273, 138, 40, 0, 55}, // 358
+        {0, 1128, 1396, 100, 40, 0, 40}, // 359
+        {0, 188, 1150, 178, 40, 0, 71}, // 360
+        {0, 1230, 1396, 100, 40, 0, 40}, // 361
+        {0, 1061, 1355, 112, 40, 0, 45}, // 362
+        {0, 218, 986, 213, 40, 0, 85}, // 363
+        {0, 284, 1437, 83, 40, 0, 33}, // 364
+        {0, 864, 535, 283, 40, 0, 113}, // 365
+        {0, 2, 945, 220, 40, 0, 88}, // 366
+        {0, 1089, 1232, 148, 40, 0, 59}, // 367
+        {0, 982, 740, 242, 40, 0, 97}, // 368
+        {0, 783, 1232, 152, 40, 0, 61}, // 369
+        {0, 332, 412, 326, 40, 0, 130}, // 370
+        {0, 433, 986, 213, 40, 0, 85}, // 371
+        {0, 673, 1191, 163, 40, 0, 65}, // 372
+        {0, 1644, 1314, 124, 40, 0, 50}, // 373
+        {0, 632, 1027, 206, 40, 0, 82}, // 374
+        {0, 546, 1150, 176, 40, 0, 70}, // 375
+        {0, 1400, 1355, 110, 40, 0, 44}, // 376
+        {0, 2, 1273, 140, 40, 0, 56}, // 377
+        {0, 2, 330, 348, 40, 0, 139}, // 378
+        {0, 1361, 371, 335, 40, 0, 134}, // 379
+        {0, 1111, 1273, 132, 40, 0, 53}, // 380
+        {0, 2, 1314, 126, 40, 0, 50}, // 381
+    },
+    { // fra
+        {0, 813, 986, 158, 40, 0, 63}, // 0
+        {0, 1749, 1232, 107, 40, 0, 43}, // 1
+        {0, 813, 986, 158, 40, 0, 63}, // 2
+        {0, 1749, 1232, 107, 40, 0, 43}, // 3
+        {0, 2, 781, 220, 40, 0, 88}, // 4
+        {0, 2, 822, 209, 40, 0, 84}, // 5
+        {0, 138, 1150, 133, 40, 0, 53}, // 6
+        {0, 2, 617, 256, 40, 0, 102}, // 7
+        {0, 1767, 43, 278, 40, 0, 111}, // 8
+        {0, 2, 535, 272, 40, 0, 109}, // 9
+        {0, 807, 1150, 130, 40, 0, 52}, // 10
+        {0, 837, 822, 204, 40, 0, 82}, // 11
+        {0, 756, 1191, 122, 40, 0, 49}, // 12
+        {0, 1865, 822, 178, 40, 0, 71}, // 13
+        {0, 1767, 43, 278, 40, 0, 111}, // 14
+        {0, 2, 535, 272, 40, 0, 109}, // 15
+        {0, 837, 822, 204, 40, 0, 82}, // 16
+        {0, 1242, 658, 240, 40, 0, 96}, // 17
+        {0, 337, 330, 328, 40, 0, 131}, // 18
+        {0, 1937, 1109, 109, 40, 0, 44}, // 19
+        {0, 224, 781, 220, 40, 0, 88}, // 20
+        {0, 1301, 371, 317, 40, 0, 127}, // 21
+        {0, 1562, 412, 305, 40, 0, 122}, // 22
+        {0, 367, 207, 360, 40, 0, 144}, // 23
+        {0, 541, 1150, 131, 40, 0, 52}, // 24
+        {0, 2, 1109, 141, 40, 0, 56}, // 25
+        {0, 775, 617, 254, 40, 0, 102}, // 26
+        {0, 1900, 2, 144, 40, 0, 58}, // 27
+        {0, 1825, 576, 221, 40, 0, 88}, // 28
+        {0, 1375, 740, 222, 40, 0, 89}, // 29
+        {0, 2, 494, 289, 40, 0, 116}, // 30
+        {0, 525, 576, 258, 40, 0, 103}, // 31
+        {0, 1257, 1109, 134, 40, 0, 54}, // 32
+        {0, 851, 945, 165, 40, 0, 66}, // 33
+        {0, 603, 863, 194, 40, 0, 78}, // 34
+        {0, 381, 1191, 123, 40, 0, 49}, // 35
+        {0, 1749, 1232, 107, 40, 0, 43}, // 36
+        {0, 923, 740, 224, 40, 0, 90}, // 37
+        {0, 1908, 699, 137, 40, 0, 55}, // 38
+        {0, 2, 1027, 156, 40, 0, 62}, // 39
+        {0, 1953, 863, 92, 40, 0, 37}, // 40
+        {0, 1074, 1232, 112, 40, 0, 45}, // 41
+        {0, 1929, 986, 116, 40, 0, 46}, // 42
+        {0, 1766, 863, 185, 40, 0, 74}, // 43
+        {0, 264, 576, 259, 40, 0, 104}, // 44
+        {0, 2, 1232, 121, 40, 0, 48}, // 45
+        {0, 2, 1314, 94, 40, 0, 38}, // 46
+        {0, 380, 1314, 86, 40, 0, 34}, // 47
+        {0, 1335, 1150, 128, 40, 0, 51}, // 48
+        {0, 424, 84, 409, 40, 0, 164}, // 49
+        {0, 706, 248, 346, 40, 0, 138}, // 50
+        {0, 2, 535, 272, 40, 0, 109}, // 51
+        {0, 1965, 781, 80, 40, 0, 32}, // 52
+        {0, 939, 1150, 130, 40, 0, 52}, // 53
+        {0, 1965, 1232, 79, 40, 0, 32}, // 54
+        {0, 204, 863, 198, 40, 0, 79}, // 55
+        {0, 1965, 1232, 79, 40, 0, 32}, // 56
+        {0, 1149, 740, 224, 40, 0, 90}, // 57
+        {0, 2, 289, 343, 40, 0, 137}, // 58
+        {0, 729, 207, 359, 40, 0, 144}, // 59
+        {0, 429, 1109, 137, 40, 0, 55}, // 60
+        {0, 1968, 658, 78, 40, 0, 31}, // 61
+        {0, 1620, 371, 316, 40, 0, 126}, // 62
+        {0, 2, 453, 303, 40, 0, 121}, // 63
+        {0, 1043, 822, 204, 40, 0, 82}, // 64
+        {0, 568, 1109, 137, 40, 0, 55}, // 65
+        {}, // 66
+        {}, // 67
+        {0, 1936, 125, 110, 40, 0, 44}, // 68
+        {0, 880, 1191, 122, 40, 0, 49}, // 69
+        {0, 1519, 945, 164, 40, 0, 66}, // 70
+        {0, 260, 617, 256, 40, 0, 102}, // 71
+        {0, 1098, 1027, 151, 40, 0, 60}, // 72
+        {0, 1168, 125, 382, 40, 0, 153}, // 73
+        {0, 318, 1027, 154, 40, 0, 62}, // 74
+        {0, 813, 986, 158, 40, 0, 63}, // 75
+        {0, 1749, 1232, 107, 40, 0, 43}, // 76
+        {0, 166, 986, 160, 40, 0, 64}, // 77
+        {0, 243, 699, 238, 40, 0, 95}, // 78
+        {0, 785, 576, 258, 40, 0, 103}, // 79
+        {0, 1936, 125, 110, 40, 0, 44}, // 80
+        {0, 880, 1191, 122, 40, 0, 49}, // 81
+        {0, 1615, 535, 261, 40, 0, 104}, // 82
+        {0, 1031, 617, 254, 40, 0, 102}, // 83
+        {0, 1210, 453, 294, 40, 0, 118}, // 84
+        {0, 518, 617, 255, 40, 0, 102}, // 85
+        {0, 658, 371, 321, 40, 0, 128}, // 86
+        {0, 923, 740, 224, 40, 0, 90}, // 87
+        {0, 1045, 576, 258, 40, 0, 103}, // 88
+        {0, 1484, 658, 240, 40, 0, 96}, // 89
+        {0, 1438, 699, 233, 40, 0, 93}, // 90
+        {0, 813, 986, 158, 40, 0, 63}, // 91
+        {0, 1749, 1232, 107, 40, 0, 43}, // 92
+        {0, 1327, 330, 327, 40, 0, 131}, // 93
+        {0, 355, 248, 349, 40, 0, 140}, // 94
+        {0, 667, 330, 328, 40, 0, 131}, // 95
+        {0, 1704, 289, 333, 40, 0, 133}, // 96
+        {0, 2, 330, 333, 40, 0, 133}, // 97
+        {0, 707, 1109, 136, 40, 0, 54}, // 98
+        {0, 2, 371, 326, 40, 0, 130}, // 99
+        {0, 813, 986, 158, 40, 0, 63}, // 100
+        {0, 1749, 1232, 107, 40, 0, 43}, // 101
+        {0, 629, 412, 310, 40, 0, 124}, // 102
+        {0, 695, 740, 226, 40, 0, 90}, // 103
+        {0, 346, 945, 167, 40, 0, 67}, // 104
+        {0, 1878, 535, 168, 40, 0, 67}, // 105
+        {0, 688, 289, 338, 40, 0, 135}, // 106
+        {0, 1081, 904, 172, 40, 0, 69}, // 107
+        {0, 609, 1068, 148, 40, 0, 59}, // 108
+        {0, 243, 699, 238, 40, 0, 95}, // 109
+        {0, 1936, 125, 110, 40, 0, 44}, // 110
+        {0, 880, 1191, 122, 40, 0, 49}, // 111
+        {0, 785, 576, 258, 40, 0, 103}, // 112
+        {0, 658, 371, 321, 40, 0, 128}, // 113
+        {0, 923, 740, 224, 40, 0, 90}, // 114
+        {0, 1539, 781, 211, 40, 0, 84}, // 115
+        {0, 483, 699, 238, 40, 0, 95}, // 116
+        {0, 1599, 740, 221, 40, 0, 88}, // 117
+        {0, 166, 986, 160, 40, 0, 64}, // 118
+        {0, 1992, 494, 50, 40, 0, 20}, // 119
+        {0, 723, 699, 238, 40, 0, 95}, // 120
+        {0, 1673, 699, 233, 40, 0, 93}, // 121
+        {0, 293, 494, 288, 40, 0, 115}, // 122
+        {0, 2, 1273, 104, 40, 0, 42}, // 123
+        {0, 1249, 822, 204, 40, 0, 82}, // 124
+        {0, 813, 986, 158, 40, 0, 63}, // 125
+        {0, 1749, 1232, 107, 40, 0, 43}, // 126
+        {0, 1157, 494, 281, 40, 0, 112}, // 127
+        {0, 307, 453, 301, 40, 0, 120}, // 128
+        {0, 813, 986, 158, 40, 0, 63}, // 129
+        {0, 1749, 1232, 107, 40, 0, 43}, // 130
+        {0, 1251, 1027, 151, 40, 0, 60}, // 131
+        {0, 658, 371, 321, 40, 0, 128}, // 132
+        {0, 997, 330, 328, 40, 0, 131}, // 133
+        {0, 923, 740, 224, 40, 0, 90}, // 134
+        {0, 1000, 1314, 60, 40, 0, 24}, // 135
+        {0, 629, 1314, 74, 40, 0, 30}, // 136
+        {0, 1528, 1232, 109, 40, 0, 44}, // 137
+        {0, 1071, 1150, 130, 40, 0, 52}, // 138
+        {0, 1293, 986, 157, 40, 0, 63}, // 139
+        {0, 1996, 1191, 46, 40, 0, 18}, // 140
+        {0, 1685, 945, 163, 40, 0, 65}, // 141
+        {0, 759, 1068, 148, 40, 0, 59}, // 142
+        {0, 515, 945, 166, 40, 0, 66}, // 143
+        {0, 1404, 1027, 151, 40, 0, 60}, // 144
+        {0, 1018, 945, 165, 40, 0, 66}, // 145
+        {0, 1710, 1027, 150, 40, 0, 60}, // 146
+        {0, 1185, 945, 165, 40, 0, 66}, // 147
+        {0, 1862, 1027, 150, 40, 0, 60}, // 148
+        {0, 1393, 1109, 134, 40, 0, 54}, // 149
+        {0, 1465, 1150, 127, 40, 0, 51}, // 150
+        {0, 1529, 1109, 134, 40, 0, 54}, // 151
+        {0, 1594, 1150, 127, 40, 0, 51}, // 152
+        {0, 273, 1150, 132, 40, 0, 53}, // 153
+        {0, 2, 1191, 125, 40, 0, 50}, // 154
+        {0, 1188, 1232, 112, 40, 0, 45}, // 155
+        {0, 108, 1273, 104, 40, 0, 42}, // 156
+        {0, 1302, 1232, 112, 40, 0, 45}, // 157
+        {0, 214, 1273, 104, 40, 0, 42}, // 158
+        {0, 1416, 1232, 110, 40, 0, 44}, // 159
+        {0, 744, 1273, 103, 40, 0, 41}, // 160
+        {0, 1305, 576, 258, 40, 0, 103}, // 161
+        {0, 474, 1027, 154, 40, 0, 62}, // 162
+        {0, 1452, 986, 157, 40, 0, 63}, // 163
+        {0, 160, 1027, 156, 40, 0, 62}, // 164
+        {0, 1611, 986, 157, 40, 0, 63}, // 165
+        {0, 973, 986, 158, 40, 0, 63}, // 166
+        {0, 1770, 986, 157, 40, 0, 63}, // 167
+        {0, 1985, 330, 61, 40, 0, 24}, // 168
+        {0, 145, 1109, 141, 40, 0, 56}, // 169
+        {0, 1938, 371, 108, 40, 0, 43}, // 170
+        {0, 1776, 904, 170, 40, 0, 68}, // 171
+        {0, 369, 1232, 118, 40, 0, 47}, // 172
+        {0, 890, 781, 216, 40, 0, 86}, // 173
+        {0, 489, 1232, 118, 40, 0, 47}, // 174
+        {0, 506, 1191, 123, 40, 0, 49}, // 175
+        {0, 1352, 945, 165, 40, 0, 66}, // 176
+        {0, 729, 904, 174, 40, 0, 70}, // 177
+        {0, 905, 904, 174, 40, 0, 70}, // 178
+        {0, 1074, 1232, 112, 40, 0, 45}, // 179
+        {0, 1477, 1273, 100, 40, 0, 40}, // 180
+        {0, 320, 1273, 104, 40, 0, 42}, // 181
+        {0, 1579, 1273, 97, 40, 0, 39}, // 182
+        {0, 194, 1314, 92, 40, 0, 37}, // 183
+        {0, 1948, 904, 98, 40, 0, 39}, // 184
+        {0, 849, 1273, 103, 40, 0, 41}, // 185
+        {0, 1374, 1273, 101, 40, 0, 40}, // 186
+        {0, 426, 1273, 104, 40, 0, 42}, // 187
+        {0, 954, 1273, 103, 40, 0, 41}, // 188
+        {0, 1059, 1273, 103, 40, 0, 41}, // 189
+        {0, 532, 1273, 104, 40, 0, 42}, // 190
+        {0, 638, 1273, 104, 40, 0, 42}, // 191
+        {0, 1858, 1232, 105, 40, 0, 42}, // 192
+        {0, 1164, 1273, 103, 40, 0, 41}, // 193
+        {0, 1269, 1273, 103, 40, 0, 41}, // 194
+        {0, 466, 740, 227, 40, 0, 91}, // 195
+        {0, 629, 1314, 74, 40, 0, 30}, // 196
+        {0, 1000, 1314, 60, 40, 0, 24}, // 197
+        {0, 1900, 2, 144, 40, 0, 58}, // 198
+        {0, 652, 986, 159, 40, 0, 64}, // 199
+        {0, 1059, 1068, 144, 40, 0, 58}, // 200
+        {0, 2, 863, 200, 40, 0, 80}, // 201
+        {0, 372, 904, 178, 40, 0, 71}, // 202
+        {0, 98, 1314, 94, 40, 0, 38}, // 203
+        {0, 1723, 1150, 127, 40, 0, 51}, // 204
+        {0, 845, 1109, 136, 40, 0, 54}, // 205
+        {0, 1557, 1027, 151, 40, 0, 60}, // 206
+        {0, 781, 1314, 72, 40, 0, 29}, // 207
+        {0, 2, 1068, 150, 40, 0, 60}, // 208
+        {0, 1351, 1068, 143, 40, 0, 57}, // 209
+        {0, 1930, 1068, 113, 40, 0, 45}, // 210
+        {0, 552, 1314, 75, 40, 0, 30}, // 211
+        {0, 1803, 207, 242, 40, 0, 97}, // 212
+        {0, 1726, 658, 240, 40, 0, 96}, // 213
+        {0, 1748, 248, 296, 40, 0, 118}, // 214
+        {0, 236, 740, 228, 40, 0, 91}, // 215
+        {0, 1203, 1150, 130, 40, 0, 52}, // 216
+        {0, 1985, 330, 61, 40, 0, 24}, // 217
+        {0, 328, 986, 160, 40, 0, 64}, // 218
+        {0, 1850, 945, 162, 40, 0, 65}, // 219
+        {0, 489, 1232, 118, 40, 0, 47}, // 220
+        {0, 423, 822, 205, 40, 0, 82}, // 221
+        {0, 98, 1314, 94, 40, 0, 38}, // 222
+        {0, 552, 1314, 75, 40, 0, 30}, // 223
+        {0, 288, 1314, 90, 40, 0, 36}, // 224
+        {0, 1665, 1109, 134, 40, 0, 54}, // 225
+        {0, 1801, 1109, 134, 40, 0, 54}, // 226
+        {0, 983, 1109, 135, 40, 0, 54}, // 227
+        {0, 2, 1150, 134, 40, 0, 54}, // 228
+        {0, 1120, 1109, 135, 40, 0, 54}, // 229
+        {0, 2, 904, 184, 40, 0, 74}, // 230
+        {0, 1255, 904, 172, 40, 0, 69}, // 231
+        {0, 1133, 986, 158, 40, 0, 63}, // 232
+        {0, 729, 1232, 113, 40, 0, 45}, // 233
+        {0, 1108, 781, 214, 40, 0, 86}, // 234
+        {0, 1639, 1232, 108, 40, 0, 43}, // 235
+        {0, 629, 412, 310, 40, 0, 124}, // 236
+        {0, 630, 822, 205, 40, 0, 82}, // 237
+        {0, 928, 1314, 70, 40, 0, 28}, // 238
+        {0, 1786, 1068, 142, 40, 0, 57}, // 239
+        {0, 1528, 1232, 109, 40, 0, 44}, // 240
+        {0, 129, 1191, 124, 40, 0, 50}, // 241
+        {0, 1878, 535, 168, 40, 0, 67}, // 242
+        {0, 1878, 535, 168, 40, 0, 67}, // 243
+        {0, 346, 945, 167, 40, 0, 67}, // 244
+        {0, 1661, 822, 202, 40, 0, 81}, // 245
+        {0, 1776, 1273, 95, 40, 0, 38}, // 246
+        {0, 683, 945, 166, 40, 0, 66}, // 247
+        {0, 1429, 904, 172, 40, 0, 69}, // 248
+        {0, 705, 1314, 74, 40, 0, 30}, // 249
+        {0, 799, 863, 193, 40, 0, 77}, // 250
+        {0, 844, 1232, 113, 40, 0, 45}, // 251
+        {0, 1970, 1273, 76, 40, 0, 30}, // 252
+        {0, 1205, 1068, 144, 40, 0, 58}, // 253
+        {0, 1440, 494, 274, 40, 0, 110}, // 254
+        {0, 1074, 1232, 112, 40, 0, 45}, // 255
+        {0, 629, 1314, 74, 40, 0, 30}, // 256
+        {0, 1000, 1314, 60, 40, 0, 24}, // 257
+        {0, 288, 1109, 139, 40, 0, 56}, // 258
+        {0, 1822, 740, 221, 40, 0, 88}, // 259
+        {0, 2, 658, 250, 40, 0, 100}, // 260
+        {0, 276, 535, 271, 40, 0, 108}, // 261
+        {0, 446, 781, 220, 40, 0, 88}, // 262
+        {0, 835, 84, 407, 40, 0, 163}, // 263
+        {0, 913, 453, 295, 40, 0, 118}, // 264
+        {0, 1054, 248, 346, 40, 0, 138}, // 265
+        {0, 2, 576, 260, 40, 0, 104}, // 266
+        {0, 630, 1027, 154, 40, 0, 62}, // 267
+        {0, 786, 1027, 154, 40, 0, 62}, // 268
+        {0, 942, 1027, 154, 40, 0, 62}, // 269
+        {0, 1603, 904, 171, 40, 0, 68}, // 270
+        {0, 909, 1068, 148, 40, 0, 59}, // 271
+        {0, 458, 1068, 149, 40, 0, 60}, // 272
+        {0, 154, 1068, 150, 40, 0, 60}, // 273
+        {0, 306, 1068, 150, 40, 0, 60}, // 274
+        {0, 994, 863, 193, 40, 0, 77}, // 275
+        {0, 248, 1232, 119, 40, 0, 48}, // 276
+        {0, 1004, 1191, 122, 40, 0, 49}, // 277
+        {0, 125, 1232, 121, 40, 0, 48}, // 278
+        {0, 1128, 1191, 122, 40, 0, 49}, // 279
+        {0, 1252, 1191, 122, 40, 0, 49}, // 280
+        {0, 1376, 1191, 122, 40, 0, 49}, // 281
+        {0, 631, 1191, 123, 40, 0, 49}, // 282
+        {0, 1500, 1191, 122, 40, 0, 49}, // 283
+        {0, 1624, 1191, 122, 40, 0, 49}, // 284
+        {0, 1748, 1191, 122, 40, 0, 49}, // 285
+        {0, 959, 1232, 113, 40, 0, 45}, // 286
+        {0, 347, 289, 339, 40, 0, 136}, // 287
+        {0, 1402, 248, 344, 40, 0, 138}, // 288
+        {0, 609, 1068, 148, 40, 0, 59}, // 289
+        {0, 1455, 822, 204, 40, 0, 82}, // 290
+        {0, 1799, 617, 242, 40, 0, 97}, // 291
+        {0, 188, 904, 182, 40, 0, 73}, // 292
+        {0, 1287, 617, 254, 40, 0, 102}, // 293
+        {0, 393, 125, 386, 40, 0, 154}, // 294
+        {0, 819, 535, 265, 40, 0, 106}, // 295
+        {0, 872, 494, 283, 40, 0, 113}, // 296
+        {0, 754, 658, 242, 40, 0, 97}, // 297
+        {0, 2, 699, 239, 40, 0, 96}, // 298
+        {0, 1253, 412, 307, 40, 0, 123}, // 299
+        {0, 2, 2, 947, 40, 0, 320}, // 300
+        {0, 2, 43, 452, 40, 0, 181}, // 301
+        {0, 2, 84, 420, 40, 0, 168}, // 302
+        {0, 951, 2, 479, 40, 0, 192}, // 303
+        {0, 900, 43, 436, 40, 0, 174}, // 304
+        {0, 1338, 43, 427, 40, 0, 171}, // 305
+        {0, 380, 166, 368, 40, 0, 147}, // 306
+        {0, 1351, 535, 262, 40, 0, 105}, // 307
+        {0, 1244, 84, 392, 40, 0, 157}, // 308
+        {0, 1656, 330, 327, 40, 0, 131}, // 309
+        {0, 2, 166, 376, 40, 0, 150}, // 310
+        {0, 963, 699, 236, 40, 0, 94}, // 311
+        {0, 330, 371, 326, 40, 0, 130}, // 312
+        {0, 316, 412, 311, 40, 0, 124}, // 313
+        {0, 1368, 289, 334, 40, 0, 134}, // 314
+        {0, 781, 125, 385, 40, 0, 154}, // 315
+        {0, 1090, 207, 356, 40, 0, 142}, // 316
+        {0, 1552, 125, 382, 40, 0, 153}, // 317
+        {0, 456, 43, 442, 40, 0, 177}, // 318
+        {0, 1638, 84, 391, 40, 0, 156}, // 319
+        {0, 2, 248, 351, 40, 0, 140}, // 320
+        {0, 1448, 207, 353, 40, 0, 141}, // 321
+        {0, 1384, 863, 192, 40, 0, 77}, // 322
+        {0, 1489, 166, 364, 40, 0, 146}, // 323
+        {0, 1120, 166, 367, 40, 0, 147}, // 324
+        {0, 1872, 1191, 122, 40, 0, 49}, // 325
+        {0, 941, 412, 310, 40, 0, 124}, // 326
+        {0, 1825, 576, 221, 40, 0, 88}, // 327
+        {0, 2, 945, 170, 40, 0, 68}, // 328
+        {0, 1565, 576, 258, 40, 0, 103}, // 329
+        {0, 851, 945, 165, 40, 0, 66}, // 330
+        {0, 1257, 1109, 134, 40, 0, 54}, // 331
+        {0, 603, 863, 194, 40, 0, 78}, // 332
+        {0, 668, 781, 220, 40, 0, 88}, // 333
+        {0, 490, 986, 160, 40, 0, 64}, // 334
+        {0, 2, 986, 162, 40, 0, 65}, // 335
+        {0, 1432, 2, 466, 40, 0, 186}, // 336
+        {0, 583, 494, 287, 40, 0, 115}, // 337
+        {0, 552, 904, 175, 40, 0, 70}, // 338
+        {0, 1565, 576, 258, 40, 0, 103}, // 339
+        {0, 254, 658, 248, 40, 0, 99}, // 340
+        {0, 1324, 781, 213, 40, 0, 85}, // 341
+        {0, 1752, 781, 211, 40, 0, 84}, // 342
+        {0, 603, 863, 194, 40, 0, 78}, // 343
+        {0, 504, 658, 248, 40, 0, 99}, // 344
+        {0, 610, 453, 301, 40, 0, 120}, // 345
+        {0, 668, 781, 220, 40, 0, 88}, // 346
+        {0, 2, 412, 312, 40, 0, 125}, // 347
+        {0, 1028, 289, 338, 40, 0, 135}, // 348
+        {0, 1678, 1273, 96, 40, 0, 38}, // 349
+        {0, 1506, 453, 291, 40, 0, 116}, // 350
+        {0, 1869, 412, 176, 40, 0, 70}, // 351
+        {0, 1873, 1273, 95, 40, 0, 38}, // 352
+        {0, 674, 1150, 131, 40, 0, 52}, // 353
+        {0, 1201, 699, 235, 40, 0, 94}, // 354
+        {0, 1716, 494, 274, 40, 0, 110}, // 355
+        {0, 1799, 453, 244, 40, 0, 98}, // 356
+        {0, 1578, 863, 186, 40, 0, 74}, // 357
+        {0, 255, 1191, 124, 40, 0, 50}, // 358
+        {0, 1980, 1150, 62, 40, 0, 25}, // 359
+        {0, 1855, 166, 191, 40, 0, 76}, // 360
+        {0, 468, 1314, 82, 40, 0, 33}, // 361
+        {0, 609, 1232, 118, 40, 0, 47}, // 362
+        {0, 213, 822, 208, 40, 0, 83}, // 363
+        {0, 855, 1314, 71, 40, 0, 28}, // 364
+        {0, 549, 535, 268, 40, 0, 107}, // 365
+        {0, 1189, 863, 193, 40, 0, 77}, // 366
+        {0, 1496, 1068, 143, 40, 0, 57}, // 367
+        {0, 2, 740, 232, 40, 0, 93}, // 368
+        {0, 1641, 1068, 143, 40, 0, 57}, // 369
+        {0, 2, 125, 389, 40, 0, 156}, // 370
+        {0, 1086, 535, 263, 40, 0, 105}, // 371
+        {0, 1825, 576, 221, 40, 0, 88}, // 372
+        {0, 981, 371, 318, 40, 0, 127}, // 373
+        {0, 404, 863, 197, 40, 0, 79}, // 374
+        {0, 998, 658, 242, 40, 0, 97}, // 375
+        {0, 1543, 617, 254, 40, 0, 102}, // 376
+        {0, 174, 945, 170, 40, 0, 68}, // 377
+        {0, 2, 207, 363, 40, 0, 145}, // 378
+        {0, 750, 166, 368, 40, 0, 147}, // 379
+        {0, 407, 1150, 132, 40, 0, 53}, // 380
+        {0, 1852, 1150, 126, 40, 0, 50}, // 381
+    },
+    { // spa
+        {0, 1861, 494, 183, 40, 0, 73}, // 0
+        {0, 747, 1273, 100, 40, 0, 40}, // 1
+        {0, 1861, 494, 183, 40, 0, 73}, // 2
+        {0, 747, 1273, 100, 40, 0, 40}, // 3
+        {0, 785, 1068, 153, 40, 0, 61}, // 4
+        {0, 1196, 699, 235, 40, 0, 94}, // 5
+        {0, 2, 1027, 162, 40, 0, 65}, // 6
+        {0, 720, 699, 236, 40, 0, 94}, // 7
+        {0, 1757, 43, 288, 40, 0, 115}, // 8
+        {0, 1131, 412, 278, 40, 0, 111}, // 9
+        {0, 249, 658, 244, 40, 0, 98}, // 10
+        {0, 1771, 576, 248, 40, 0, 99}, // 11
+        {0, 536, 1191, 130, 40, 0, 52}, // 12
+        {0, 510, 576, 251, 40, 0, 100}, // 13
+        {0, 1757, 43, 288, 40, 0, 115}, // 14
+        {0, 1131, 412, 278, 40, 0, 111}, // 15
+        {0, 1771, 576, 248, 40, 0, 99}, // 16
+        {0, 763, 576, 250, 40, 0, 100}, // 17
+        {0, 570, 945, 183, 40, 0, 73}, // 18
+        {0, 1937, 1109, 109, 40, 0, 44}, // 19
+        {0, 1343, 781, 216, 40, 0, 86}, // 20
+        {0, 280, 453, 271, 40, 0, 108}, // 21
+        {0, 904, 371, 295, 40, 0, 118}, // 22
+        {0, 304, 371, 298, 40, 0, 119}, // 23
+        {0, 270, 1191, 131, 40, 0, 52}, // 24
+        {0, 290, 1150, 141, 40, 0, 56}, // 25
+        {0, 1691, 412, 276, 40, 0, 110}, // 26
+        {0, 864, 986, 168, 40, 0, 67}, // 27
+        {0, 2, 617, 248, 40, 0, 99}, // 28
+        {0, 1863, 1068, 149, 40, 0, 60}, // 29
+        {0, 309, 330, 302, 40, 0, 121}, // 30
+        {0, 1753, 248, 286, 40, 0, 114}, // 31
+        {0, 1463, 207, 356, 40, 0, 142}, // 32
+        {0, 1347, 289, 306, 40, 0, 122}, // 33
+        {0, 252, 617, 248, 40, 0, 99}, // 34
+        {0, 1441, 863, 197, 40, 0, 79}, // 35
+        {0, 747, 1273, 100, 40, 0, 40}, // 36
+        {0, 1821, 207, 224, 40, 0, 90}, // 37
+        {0, 906, 1109, 147, 40, 0, 59}, // 38
+        {0, 1907, 699, 138, 40, 0, 55}, // 39
+        {0, 1969, 412, 76, 40, 0, 30}, // 40
+        {0, 1442, 1232, 112, 40, 0, 45}, // 41
+        {0, 872, 1314, 90, 40, 0, 36}, // 42
+        {0, 656, 1027, 157, 40, 0, 63}, // 43
+        {0, 420, 863, 206, 40, 0, 82}, // 44
+        {0, 1981, 1150, 65, 40, 0, 26}, // 45
+        {0, 1406, 1314, 72, 40, 0, 29}, // 46
+        {0, 1699, 1314, 67, 40, 0, 27}, // 47
+        {0, 1480, 1314, 72, 40, 0, 29}, // 48
+        {0, 1297, 535, 252, 40, 0, 101}, // 49
+        {0, 1756, 904, 189, 40, 0, 76}, // 50
+        {0, 1131, 412, 278, 40, 0, 111}, // 51
+        {0, 113, 1273, 108, 40, 0, 43}, // 52
+        {0, 681, 781, 220, 40, 0, 88}, // 53
+        {0, 1689, 1191, 123, 40, 0, 49}, // 54
+        {0, 458, 781, 221, 40, 0, 88}, // 55
+        {0, 1689, 1191, 123, 40, 0, 49}, // 56
+        {0, 2, 330, 305, 40, 0, 122}, // 57
+        {0, 604, 371, 298, 40, 0, 119}, // 58
+        {0, 285, 412, 280, 40, 0, 112}, // 59
+        {0, 1327, 1232, 113, 40, 0, 45}, // 60
+        {0, 1964, 1273, 78, 40, 0, 31}, // 61
+        {0, 2, 945, 188, 40, 0, 75}, // 62
+        {0, 2, 863, 207, 40, 0, 83}, // 63
+        {0, 1551, 535, 252, 40, 0, 101}, // 64
+        {0, 860, 1232, 116, 40, 0, 46}, // 65
+        {}, // 66
+        {}, // 67
+        {0, 374, 1232, 120, 40, 0, 48}, // 68
+        {0, 331, 1273, 105, 40, 0, 42}, // 69
+        {0, 176, 986, 171, 40, 0, 68}, // 70
+        {0, 2, 535, 258, 40, 0, 103}, // 71
+        {0, 1311, 1191, 124, 40, 0, 50}, // 72
+        {0, 2, 1273, 109, 40, 0, 44}, // 73
+        {0, 1002, 617, 246, 40, 0, 98}, // 74
+        {0, 1861, 494, 183, 40, 0, 73}, // 75
+        {0, 1330, 1314, 74, 40, 0, 30}, // 76
+        {0, 940, 1068, 153, 40, 0, 61}, // 77
+        {0, 199, 904, 194, 40, 0, 78}, // 78
+        {0, 1118, 945, 178, 40, 0, 71}, // 79
+        {0, 374, 1232, 120, 40, 0, 48}, // 80
+        {0, 331, 1273, 105, 40, 0, 42}, // 81
+        {0, 947, 740, 230, 40, 0, 92}, // 82
+        {0, 1250, 617, 246, 40, 0, 98}, // 83
+        {0, 1641, 740, 228, 40, 0, 91}, // 84
+        {0, 1441, 863, 197, 40, 0, 79}, // 85
+        {0, 1498, 617, 246, 40, 0, 98}, // 86
+        {0, 1821, 207, 224, 40, 0, 90}, // 87
+        {0, 1771, 371, 272, 40, 0, 109}, // 88
+        {0, 495, 658, 244, 40, 0, 98}, // 89
+        {0, 553, 453, 270, 40, 0, 108}, // 90
+        {0, 1861, 494, 183, 40, 0, 73}, // 91
+        {0, 747, 1273, 100, 40, 0, 40}, // 92
+        {0, 242, 699, 237, 40, 0, 95}, // 93
+        {0, 2, 576, 252, 40, 0, 101}, // 94
+        {0, 1805, 535, 239, 40, 0, 96}, // 95
+        {0, 1640, 863, 197, 40, 0, 79}, // 96
+        {0, 2, 453, 276, 40, 0, 110}, // 97
+        {0, 1073, 494, 261, 40, 0, 104}, // 98
+        {0, 835, 863, 203, 40, 0, 81}, // 99
+        {0, 1861, 494, 183, 40, 0, 73}, // 100
+        {0, 747, 1273, 100, 40, 0, 40}, // 101
+        {0, 1522, 330, 300, 40, 0, 120}, // 102
+        {0, 239, 740, 234, 40, 0, 94}, // 103
+        {0, 2, 658, 245, 40, 0, 98}, // 104
+        {0, 2, 371, 300, 40, 0, 120}, // 105
+        {0, 1231, 658, 239, 40, 0, 96}, // 106
+        {0, 256, 576, 252, 40, 0, 101}, // 107
+        {0, 1336, 494, 261, 40, 0, 104}, // 108
+        {0, 199, 904, 194, 40, 0, 78}, // 109
+        {0, 374, 1232, 120, 40, 0, 48}, // 110
+        {0, 331, 1273, 105, 40, 0, 42}, // 111
+        {0, 1118, 945, 178, 40, 0, 71}, // 112
+        {0, 1498, 617, 246, 40, 0, 98}, // 113
+        {0, 1821, 207, 224, 40, 0, 90}, // 114
+        {0, 860, 822, 209, 40, 0, 84}, // 115
+        {0, 2, 781, 226, 40, 0, 90}, // 116
+        {0, 1003, 1150, 138, 40, 0, 55}, // 117
+        {0, 940, 1068, 153, 40, 0, 61}, // 118
+        {0, 964, 1314, 90, 40, 0, 36}, // 119
+        {0, 2, 699, 238, 40, 0, 95}, // 120
+        {0, 1015, 576, 250, 40, 0, 100}, // 121
+        {0, 825, 453, 270, 40, 0, 108}, // 122
+        {0, 382, 945, 186, 40, 0, 74}, // 123
+        {0, 787, 904, 193, 40, 0, 77}, // 124
+        {0, 1861, 494, 183, 40, 0, 73}, // 125
+        {0, 747, 1273, 100, 40, 0, 40}, // 126
+        {0, 741, 658, 244, 40, 0, 98}, // 127
+        {0, 781, 535, 256, 40, 0, 102}, // 128
+        {0, 1861, 494, 183, 40, 0, 73}, // 129
+        {0, 747, 1273, 100, 40, 0, 40}, // 130
+        {0, 1558, 1068, 151, 40, 0, 60}, // 131
+        {0, 1498, 617, 246, 40, 0, 98}, // 132
+        {0, 285, 412, 280, 40, 0, 112}, // 133
+        {0, 1821, 207, 224, 40, 0, 90}, // 134
+        {0, 1997, 781, 37, 40, 0, 15}, // 135
+        {0, 1985, 125, 46, 40, 0, 18}, // 136
+        {0, 1057, 1191, 125, 40, 0, 50}, // 137
+        {0, 668, 1191, 130, 40, 0, 52}, // 138
+        {0, 522, 986, 169, 40, 0, 68}, // 139
+        {0, 1994, 617, 46, 40, 0, 18}, // 140
+        {0, 1204, 1109, 146, 40, 0, 58}, // 141
+        {0, 166, 1027, 162, 40, 0, 65}, // 142
+        {0, 2, 1109, 149, 40, 0, 60}, // 143
+        {0, 1536, 986, 164, 40, 0, 66}, // 144
+        {0, 606, 1109, 148, 40, 0, 59}, // 145
+        {0, 1702, 986, 164, 40, 0, 66}, // 146
+        {0, 756, 1109, 148, 40, 0, 59}, // 147
+        {0, 1868, 986, 164, 40, 0, 66}, // 148
+        {0, 2, 1232, 122, 40, 0, 49}, // 149
+        {0, 1095, 1232, 114, 40, 0, 46}, // 150
+        {0, 126, 1232, 122, 40, 0, 49}, // 151
+        {0, 1211, 1232, 114, 40, 0, 46}, // 152
+        {0, 496, 1232, 120, 40, 0, 48}, // 153
+        {0, 1556, 1232, 112, 40, 0, 45}, // 154
+        {0, 1947, 904, 99, 40, 0, 40}, // 155
+        {0, 1954, 658, 92, 40, 0, 37}, // 156
+        {0, 1563, 1273, 99, 40, 0, 40}, // 157
+        {0, 778, 1314, 92, 40, 0, 37}, // 158
+        {0, 2, 1314, 97, 40, 0, 39}, // 159
+        {0, 1056, 1314, 90, 40, 0, 36}, // 160
+        {0, 1241, 863, 198, 40, 0, 79}, // 161
+        {0, 1843, 1150, 136, 40, 0, 54}, // 162
+        {0, 1143, 1150, 138, 40, 0, 55}, // 163
+        {0, 1283, 1150, 138, 40, 0, 55}, // 164
+        {0, 1423, 1150, 138, 40, 0, 55}, // 165
+        {0, 1907, 453, 139, 40, 0, 56}, // 166
+        {0, 1563, 1150, 138, 40, 0, 55}, // 167
+        {0, 683, 1314, 93, 40, 0, 37}, // 168
+        {0, 1784, 1232, 111, 40, 0, 44}, // 169
+        {0, 1897, 1232, 110, 40, 0, 44}, // 170
+        {0, 1480, 1314, 72, 40, 0, 29}, // 171
+        {0, 1055, 1109, 147, 40, 0, 59}, // 172
+        {0, 1097, 453, 268, 40, 0, 107}, // 173
+        {0, 719, 1150, 140, 40, 0, 56}, // 174
+        {0, 297, 1314, 95, 40, 0, 38}, // 175
+        {0, 223, 1273, 106, 40, 0, 42}, // 176
+        {0, 978, 1232, 115, 40, 0, 46}, // 177
+        {0, 494, 1027, 160, 40, 0, 64}, // 178
+        {0, 1442, 1232, 112, 40, 0, 45}, // 179
+        {0, 101, 1314, 96, 40, 0, 38}, // 180
+        {0, 438, 1273, 101, 40, 0, 40}, // 181
+        {0, 491, 1314, 94, 40, 0, 38}, // 182
+        {0, 1148, 1314, 89, 40, 0, 36}, // 183
+        {0, 587, 1314, 94, 40, 0, 38}, // 184
+        {0, 849, 1273, 100, 40, 0, 40}, // 185
+        {0, 1664, 1273, 98, 40, 0, 39}, // 186
+        {0, 951, 1273, 100, 40, 0, 40}, // 187
+        {0, 1053, 1273, 100, 40, 0, 40}, // 188
+        {0, 1155, 1273, 100, 40, 0, 40}, // 189
+        {0, 541, 1273, 101, 40, 0, 40}, // 190
+        {0, 1257, 1273, 100, 40, 0, 40}, // 191
+        {0, 644, 1273, 101, 40, 0, 40}, // 192
+        {0, 1359, 1273, 100, 40, 0, 40}, // 193
+        {0, 1461, 1273, 100, 40, 0, 40}, // 194
+        {0, 473, 1068, 154, 40, 0, 62}, // 195
+        {0, 1985, 125, 46, 40, 0, 18}, // 196
+        {0, 1997, 781, 37, 40, 0, 15}, // 197
+        {0, 1500, 1109, 145, 40, 0, 58}, // 198
+        {0, 2, 822, 214, 40, 0, 86}, // 199
+        {0, 1071, 822, 209, 40, 0, 84}, // 200
+        {0, 807, 494, 264, 40, 0, 106}, // 201
+        {0, 1746, 617, 246, 40, 0, 98}, // 202
+        {0, 1918, 166, 127, 40, 0, 51}, // 203
+        {0, 1670, 1232, 112, 40, 0, 45}, // 204
+        {0, 618, 1232, 120, 40, 0, 48}, // 205
+        {0, 1202, 986, 165, 40, 0, 66}, // 206
+        {0, 1239, 1314, 89, 40, 0, 36}, // 207
+        {0, 755, 945, 180, 40, 0, 72}, // 208
+        {0, 1838, 945, 173, 40, 0, 69}, // 209
+        {0, 1437, 1191, 124, 40, 0, 50}, // 210
+        {0, 1764, 1273, 98, 40, 0, 39}, // 211
+        {0, 1472, 658, 239, 40, 0, 96}, // 212
+        {0, 1564, 904, 190, 40, 0, 76}, // 213
+        {0, 1039, 535, 256, 40, 0, 102}, // 214
+        {0, 1267, 576, 250, 40, 0, 100}, // 215
+        {0, 153, 1109, 149, 40, 0, 60}, // 216
+        {0, 683, 1314, 93, 40, 0, 37}, // 217
+        {0, 304, 1109, 149, 40, 0, 60}, // 218
+        {0, 1250, 1068, 152, 40, 0, 61}, // 219
+        {0, 719, 1150, 140, 40, 0, 56}, // 220
+        {0, 433, 822, 212, 40, 0, 85}, // 221
+        {0, 1918, 166, 127, 40, 0, 51}, // 222
+        {0, 1764, 1273, 98, 40, 0, 39}, // 223
+        {0, 1939, 1191, 107, 40, 0, 43}, // 224
+        {0, 861, 1150, 140, 40, 0, 56}, // 225
+        {0, 433, 1150, 141, 40, 0, 56}, // 226
+        {0, 2, 1150, 142, 40, 0, 57}, // 227
+        {0, 146, 1150, 142, 40, 0, 57}, // 228
+        {0, 800, 1191, 127, 40, 0, 51}, // 229
+        {0, 1839, 863, 196, 40, 0, 78}, // 230
+        {0, 2, 986, 172, 40, 0, 69}, // 231
+        {0, 1561, 781, 216, 40, 0, 86}, // 232
+        {0, 1282, 822, 208, 40, 0, 83}, // 233
+        {0, 1519, 576, 250, 40, 0, 100}, // 234
+        {0, 1960, 2, 86, 40, 0, 34}, // 235
+        {0, 1522, 330, 300, 40, 0, 120}, // 236
+        {0, 937, 945, 179, 40, 0, 72}, // 237
+        {0, 1627, 1314, 70, 40, 0, 28}, // 238
+        {0, 815, 1027, 157, 40, 0, 63}, // 239
+        {0, 629, 1068, 154, 40, 0, 62}, // 240
+        {0, 1814, 1191, 123, 40, 0, 49}, // 241
+        {0, 250, 1232, 122, 40, 0, 49}, // 242
+        {0, 2, 371, 300, 40, 0, 120}, // 243
+        {0, 2, 658, 245, 40, 0, 98}, // 244
+        {0, 395, 904, 194, 40, 0, 78}, // 245
+        {0, 1703, 1150, 138, 40, 0, 55}, // 246
+        {0, 2, 412, 281, 40, 0, 112}, // 247
+        {0, 455, 1109, 149, 40, 0, 60}, // 248
+        {0, 1184, 1191, 125, 40, 0, 50}, // 249
+        {0, 1367, 453, 268, 40, 0, 107}, // 250
+        {0, 1327, 1232, 113, 40, 0, 45}, // 251
+        {0, 693, 986, 169, 40, 0, 68}, // 252
+        {0, 1711, 1068, 150, 40, 0, 60}, // 253
+        {0, 1404, 1068, 152, 40, 0, 61}, // 254
+        {0, 1442, 1232, 112, 40, 0, 45}, // 255
+        {0, 1985, 125, 46, 40, 0, 18}, // 256
+        {0, 1997, 781, 37, 40, 0, 15}, // 257
+        {0, 576, 1150, 141, 40, 0, 56}, // 258
+        {0, 211, 863, 207, 40, 0, 83}, // 259
+        {0, 192, 945, 188, 40, 0, 75}, // 260
+        {0, 1124, 781, 217, 40, 0, 87}, // 261
+        {0, 628, 863, 205, 40, 0, 82}, // 262
+        {0, 1779, 781, 216, 40, 0, 86}, // 263
+        {0, 1177, 904, 192, 40, 0, 77}, // 264
+        {0, 684, 289, 337, 40, 0, 135}, // 265
+        {0, 481, 699, 237, 40, 0, 95}, // 266
+        {0, 1298, 945, 178, 40, 0, 71}, // 267
+        {0, 1478, 945, 178, 40, 0, 71}, // 268
+        {0, 1658, 945, 178, 40, 0, 71}, // 269
+        {0, 2, 904, 195, 40, 0, 78}, // 270
+        {0, 475, 740, 234, 40, 0, 94}, // 271
+        {0, 711, 740, 234, 40, 0, 94}, // 272
+        {0, 1433, 699, 235, 40, 0, 94}, // 273
+        {0, 1670, 699, 235, 40, 0, 94}, // 274
+        {0, 230, 781, 226, 40, 0, 90}, // 275
+        {0, 1095, 1068, 153, 40, 0, 61}, // 276
+        {0, 974, 1027, 156, 40, 0, 62}, // 277
+        {0, 1606, 1027, 155, 40, 0, 62}, // 278
+        {0, 1763, 1027, 155, 40, 0, 62}, // 279
+        {0, 1132, 1027, 156, 40, 0, 62}, // 280
+        {0, 1290, 1027, 156, 40, 0, 62}, // 281
+        {0, 1448, 1027, 156, 40, 0, 62}, // 282
+        {0, 2, 1068, 155, 40, 0, 62}, // 283
+        {0, 159, 1068, 155, 40, 0, 62}, // 284
+        {0, 316, 1068, 155, 40, 0, 62}, // 285
+        {0, 1864, 1273, 98, 40, 0, 39}, // 286
+        {0, 613, 330, 301, 40, 0, 120}, // 287
+        {0, 1411, 412, 278, 40, 0, 111}, // 288
+        {0, 1336, 494, 261, 40, 0, 104}, // 289
+        {0, 357, 248, 352, 40, 0, 141}, // 290
+        {0, 2, 1191, 132, 40, 0, 53}, // 291
+        {0, 1492, 822, 208, 40, 0, 83}, // 292
+        {0, 522, 535, 257, 40, 0, 103}, // 293
+        {0, 1654, 84, 387, 40, 0, 155}, // 294
+        {0, 540, 494, 265, 40, 0, 106}, // 295
+        {0, 1201, 371, 283, 40, 0, 113}, // 296
+        {0, 987, 658, 242, 40, 0, 97}, // 297
+        {0, 1713, 658, 239, 40, 0, 96}, // 298
+        {0, 388, 166, 382, 40, 0, 153}, // 299
+        {0, 2, 2, 962, 40, 0, 320}, // 300
+        {0, 966, 2, 498, 40, 0, 199}, // 301
+        {0, 2, 43, 444, 40, 0, 178}, // 302
+        {0, 1326, 43, 429, 40, 0, 172}, // 303
+        {0, 448, 43, 437, 40, 0, 175}, // 304
+        {0, 2, 125, 402, 40, 0, 161}, // 305
+        {0, 2, 84, 420, 40, 0, 168}, // 306
+        {0, 567, 412, 280, 40, 0, 112}, // 307
+        {0, 916, 330, 301, 40, 0, 120}, // 308
+        {0, 1100, 207, 361, 40, 0, 144}, // 309
+        {0, 1599, 125, 384, 40, 0, 154}, // 310
+        {0, 958, 699, 236, 40, 0, 94}, // 311
+        {0, 272, 494, 266, 40, 0, 106}, // 312
+        {0, 1411, 248, 340, 40, 0, 136}, // 313
+        {0, 887, 43, 437, 40, 0, 175}, // 314
+        {0, 840, 84, 405, 40, 0, 162}, // 315
+        {0, 1466, 2, 492, 40, 0, 197}, // 316
+        {0, 1538, 166, 378, 40, 0, 151}, // 317
+        {0, 424, 84, 414, 40, 0, 166}, // 318
+        {0, 1156, 166, 380, 40, 0, 152}, // 319
+        {0, 810, 125, 398, 40, 0, 159}, // 320
+        {0, 2, 166, 384, 40, 0, 154}, // 321
+        {0, 903, 781, 219, 40, 0, 88}, // 322
+        {0, 406, 125, 402, 40, 0, 161}, // 323
+        {0, 1247, 84, 405, 40, 0, 162}, // 324
+        {0, 262, 535, 258, 40, 0, 103}, // 325
+        {0, 772, 166, 382, 40, 0, 153}, // 326
+        {0, 2, 617, 248, 40, 0, 99}, // 327
+        {0, 1179, 740, 229, 40, 0, 92}, // 328
+        {0, 330, 1027, 162, 40, 0, 65}, // 329
+        {0, 1369, 986, 165, 40, 0, 66}, // 330
+        {0, 1912, 822, 134, 40, 0, 54}, // 331
+        {0, 591, 904, 194, 40, 0, 78}, // 332
+        {0, 1599, 494, 260, 40, 0, 104}, // 333
+        {0, 349, 986, 171, 40, 0, 68}, // 334
+        {0, 1871, 740, 174, 40, 0, 70}, // 335
+        {0, 1023, 289, 322, 40, 0, 129}, // 336
+        {0, 1062, 248, 347, 40, 0, 139}, // 337
+        {0, 1824, 330, 222, 40, 0, 89}, // 338
+        {0, 330, 1027, 162, 40, 0, 65}, // 339
+        {0, 502, 617, 248, 40, 0, 99}, // 340
+        {0, 218, 822, 213, 40, 0, 85}, // 341
+        {0, 647, 822, 211, 40, 0, 84}, // 342
+        {0, 591, 904, 194, 40, 0, 78}, // 343
+        {0, 752, 617, 248, 40, 0, 99}, // 344
+        {0, 1219, 330, 301, 40, 0, 120}, // 345
+        {0, 1599, 494, 260, 40, 0, 104}, // 346
+        {0, 1655, 289, 306, 40, 0, 122}, // 347
+        {0, 1210, 125, 387, 40, 0, 155}, // 348
+        {0, 199, 1314, 96, 40, 0, 38}, // 349
+        {0, 2, 289, 340, 40, 0, 136}, // 350
+        {0, 1352, 1109, 146, 40, 0, 58}, // 351
+        {0, 394, 1314, 95, 40, 0, 38}, // 352
+        {0, 403, 1191, 131, 40, 0, 52}, // 353
+        {0, 1486, 371, 283, 40, 0, 113}, // 354
+        {0, 1410, 740, 229, 40, 0, 92}, // 355
+        {0, 849, 412, 280, 40, 0, 112}, // 356
+        {0, 1034, 986, 166, 40, 0, 66}, // 357
+        {0, 1563, 1191, 124, 40, 0, 50}, // 358
+        {0, 1768, 1314, 62, 40, 0, 25}, // 359
+        {0, 1371, 904, 191, 40, 0, 76}, // 360
+        {0, 1963, 289, 82, 40, 0, 33}, // 361
+        {0, 740, 1232, 118, 40, 0, 47}, // 362
+        {0, 1702, 822, 208, 40, 0, 83}, // 363
+        {0, 1554, 1314, 71, 40, 0, 28}, // 364
+        {0, 1637, 453, 268, 40, 0, 107}, // 365
+        {0, 982, 904, 193, 40, 0, 77}, // 366
+        {0, 1647, 1109, 143, 40, 0, 57}, // 367
+        {0, 2, 740, 235, 40, 0, 94}, // 368
+        {0, 1792, 1109, 143, 40, 0, 57}, // 369
+        {0, 711, 248, 349, 40, 0, 140}, // 370
+        {0, 2, 494, 268, 40, 0, 107}, // 371
+        {0, 2, 617, 248, 40, 0, 99}, // 372
+        {0, 735, 207, 363, 40, 0, 145}, // 373
+        {0, 1040, 863, 199, 40, 0, 80}, // 374
+        {0, 2, 248, 353, 40, 0, 141}, // 375
+        {0, 369, 207, 364, 40, 0, 146}, // 376
+        {0, 1920, 1027, 126, 40, 0, 50}, // 377
+        {0, 344, 289, 338, 40, 0, 135}, // 378
+        {0, 2, 207, 365, 40, 0, 146}, // 379
+        {0, 136, 1191, 132, 40, 0, 53}, // 380
+        {0, 929, 1191, 126, 40, 0, 50}, // 381
     },
 };
 inline constexpr uint16_t x_0_161[] = {0, 14, 28, 41, 55, 68, 80, 92, 105, 118};
 inline constexpr uint16_t x_0_293[] = {0, 11, 24, 38, 51, 73, 87, 101, 115};
 inline constexpr uint16_t x_0_312[] = {0, 11, 23, 31, 38, 49, 66, 74, 93, 101, 111, 133, 144, 154, 161, 172};
 inline constexpr uint16_t x_0_325[] = {0, 13, 26, 40, 49, 59, 70, 82, 104, 118, 132, 146};
+inline constexpr uint16_t x_0_326[] = {0, 11, 23, 37, 50, 72, 85, 98, 112, 121, 131, 142, 154};
+inline constexpr uint16_t x_0_327[] = {0, 13, 27, 41, 51, 61, 75, 97, 110, 122, 136, 150, 163, 177};
 inline constexpr uint16_t x_0_328[] = {0, 12, 26, 48, 61, 72, 85, 97, 109};
+inline constexpr uint16_t x_0_329[] = {0, 14, 25, 38, 51, 65, 78};
 inline constexpr uint16_t x_0_330[] = {0, 10, 31, 43, 64, 78, 91};
 inline constexpr uint16_t x_0_331[] = {0, 10, 31, 43, 63, 75};
 inline constexpr uint16_t x_0_332[] = {0, 14, 27, 48, 60, 81, 95, 108};
+inline constexpr uint16_t x_0_333[] = {0, 13, 26, 40, 54, 67, 89, 103, 116, 127, 140};
+inline constexpr uint16_t x_0_334[] = {0, 10, 28, 40, 54, 76, 89, 101};
+inline constexpr uint16_t x_0_335[] = {0, 10, 30, 42, 56, 78, 91, 103};
+inline constexpr uint16_t x_0_336[] = {0, 12, 25, 38, 51, 72, 85, 97, 106, 111, 116};
+inline constexpr uint16_t x_0_337[] = {0, 11, 23, 37, 50, 71, 83, 97, 119, 132, 143, 156, 168, 180};
 inline constexpr uint16_t x_0_338[] = {0, 13, 26, 40, 62, 75, 86, 99, 111, 123};
+inline constexpr uint16_t x_0_339[] = {0, 14, 25, 38, 51, 65, 78};
 inline constexpr uint16_t x_0_340[] = {0, 10, 19, 31, 45, 58, 79, 91, 112, 126, 139};
 inline constexpr uint16_t x_0_341[] = {0, 10, 31, 43, 63, 75, 94, 102, 114, 123, 131};
 inline constexpr uint16_t x_0_342[] = {0, 14, 24, 35, 49, 68, 75, 85, 94, 103, 115, 123};
 inline constexpr uint16_t x_0_343[] = {0, 14, 27, 48, 60, 81, 95, 108};
 inline constexpr uint16_t x_0_344[] = {0, 12, 31, 38, 48, 57, 66, 78, 99, 111, 130, 142, 150};
 inline constexpr uint16_t x_0_345[] = {0, 12, 31, 38, 48, 57, 66, 78, 99, 111, 130, 142, 151, 163, 175, 183};
+inline constexpr uint16_t x_0_346[] = {0, 13, 26, 40, 54, 67, 89, 103, 116, 127, 140};
+inline constexpr uint16_t x_0_347[] = {0, 13, 33, 45, 59, 72, 85, 99, 111, 124};
+inline constexpr uint16_t x_0_348[] = {0, 13, 26, 40, 62, 76, 88, 100, 109, 119, 132, 145};
 inline constexpr uint16_t x_0_349[] = {0, 14, 26, 39};
+inline constexpr uint16_t x_0_350[] = {0, 11, 23, 37, 50, 71, 84, 97, 111, 133, 146, 157, 170, 182, 194};
 inline constexpr uint16_t x_0_351[] = {0, 12, 25, 37, 48, 61};
+inline constexpr uint16_t x_0_354[] = {0, 11, 24, 35, 48, 62, 84, 96, 107, 117, 130};
+inline constexpr uint16_t x_0_368[] = {0, 13, 25, 38, 51, 73, 87, 101, 115, 128};
+inline constexpr uint16_t x_0_369[] = {0, 14, 26, 37, 49, 62, 75};
+inline constexpr uint16_t x_0_370[] = {0, 11, 21, 35, 48, 70, 81, 94, 106, 119, 133, 155, 165, 175};
+inline constexpr uint16_t x_0_371[] = {0, 11, 23, 37, 50, 72, 85, 98, 110, 121, 133, 146, 160, 174};
+inline constexpr uint16_t x_0_372[] = {0, 13, 27, 41, 51, 61, 75};
+inline constexpr uint16_t x_0_373[] = {0, 13, 26, 39, 52, 66, 76, 87, 109, 120, 133, 144};
+inline constexpr uint16_t x_0_374[] = {0, 14, 36, 50, 62, 73, 85, 98, 111};
+inline constexpr uint16_t x_0_375[] = {0, 14, 26, 39, 49, 59, 73, 95, 109, 123, 132, 141, 154};
+inline constexpr uint16_t x_0_376[] = {0, 13, 26, 40, 53, 66, 78, 91, 104, 126, 140, 153};
+inline constexpr uint16_t x_0_377[] = {0, 14, 27, 36, 46, 68, 79, 92, 103};
+inline constexpr uint16_t x_0_378[] = {0, 10, 20, 42, 56, 70, 82, 95, 117, 128, 141, 152, 165, 178};
+inline constexpr uint16_t x_0_379[] = {0, 14, 27, 38, 51, 65, 87, 101, 113, 122, 132, 145};
 inline constexpr uint16_t x_1_161[] = {0, 14, 28, 41, 55, 68, 80, 92, 105, 118};
 inline constexpr uint16_t x_1_293[] = {0, 11, 24, 38, 51, 73, 87, 101, 115};
 inline constexpr uint16_t x_1_294[] = {0, 14, 25, 34, 47, 69, 81, 94, 108, 122, 144, 155, 168, 182, 195};
@@ -2816,25 +4048,77 @@ inline constexpr uint16_t x_1_348[] = {0, 13, 26, 40, 62, 76, 88, 100, 109, 119,
 inline constexpr uint16_t x_1_349[] = {0, 14, 26, 39};
 inline constexpr uint16_t x_1_350[] = {0, 11, 23, 37, 50, 71, 84, 97, 111, 133, 146, 157, 170, 182, 194};
 inline constexpr uint16_t x_1_351[] = {0, 12, 25, 37, 48, 61};
+inline constexpr uint16_t x_1_354[] = {0, 11, 24, 35, 48, 62, 84, 96, 107, 117, 130};
+inline constexpr uint16_t x_1_355[] = {0, 12, 22, 31, 50, 58, 79, 91, 99, 106, 112, 119};
+inline constexpr uint16_t x_1_356[] = {0, 9, 17, 28, 38, 57, 65, 86, 97, 106, 111, 118, 129, 139, 148, 155};
+inline constexpr uint16_t x_1_357[] = {0, 12, 21, 28, 35, 55, 65, 76};
+inline constexpr uint16_t x_1_358[] = {0, 12, 20, 31, 41, 50, 58};
+inline constexpr uint16_t x_1_359[] = {0, 10, 17, 26};
+inline constexpr uint16_t x_1_360[] = {0, 12, 22, 33, 45, 65, 77, 85, 93, 103};
+inline constexpr uint16_t x_1_361[] = {0, 9, 16, 27, 35};
+inline constexpr uint16_t x_1_362[] = {0, 12, 22, 32, 43, 54};
+inline constexpr uint16_t x_1_363[] = {0, 12, 18, 27, 39, 61, 71, 79, 88, 99, 110};
+inline constexpr uint16_t x_1_364[] = {0, 9, 18, 28};
+inline constexpr uint16_t x_1_365[] = {0, 11, 23, 33, 40, 51, 61, 71, 92, 102, 112, 119, 130, 140, 148};
+inline constexpr uint16_t x_1_366[] = {0, 13, 23, 33, 44, 52, 71, 84, 94, 105};
+inline constexpr uint16_t x_1_367[] = {0, 11, 22, 34, 42, 51, 63, 71};
+inline constexpr uint16_t x_1_368[] = {0, 13, 25, 38, 51, 73, 87, 101, 115, 128};
+inline constexpr uint16_t x_1_369[] = {0, 14, 26, 37, 49, 62, 75};
+inline constexpr uint16_t x_1_370[] = {0, 11, 21, 35, 48, 70, 81, 94, 106, 119, 133, 155, 165, 175};
+inline constexpr uint16_t x_1_371[] = {0, 11, 23, 37, 50, 72, 85, 98, 110, 121, 133, 146, 160, 174};
+inline constexpr uint16_t x_1_372[] = {0, 13, 27, 41, 51, 61, 75};
+inline constexpr uint16_t x_1_373[] = {0, 11, 24, 38, 51, 73, 86, 99, 112, 125, 138};
+inline constexpr uint16_t x_1_374[] = {0, 14, 36, 50, 62, 73, 85, 98, 111};
+inline constexpr uint16_t x_1_375[] = {0, 14, 26, 39, 49, 59, 73, 95, 109, 123, 132, 141, 154};
+inline constexpr uint16_t x_1_376[] = {0, 13, 26, 40, 53, 66, 78, 91, 104, 126, 140, 153};
+inline constexpr uint16_t x_1_377[] = {0, 14, 27, 36, 46, 68, 79, 92, 103};
+inline constexpr uint16_t x_1_378[] = {0, 10, 20, 42, 56, 70, 82, 95, 117, 128, 141, 152, 165, 178};
+inline constexpr uint16_t x_1_379[] = {0, 14, 27, 38, 51, 65, 87, 101, 113, 122, 132, 145};
 inline constexpr auto glyphRuns = [] {
-    std::array<std::array<GlyphRun, count>, 5> runs{};
+    std::array<std::array<GlyphRun, count>, 7> runs{};
     runs[0][161] = {x_0_161, std::size(x_0_161)};
     runs[0][293] = {x_0_293, std::size(x_0_293)};
     runs[0][312] = {x_0_312, std::size(x_0_312)};
     runs[0][325] = {x_0_325, std::size(x_0_325)};
+    runs[0][326] = {x_0_326, std::size(x_0_326)};
+    runs[0][327] = {x_0_327, std::size(x_0_327)};
     runs[0][328] = {x_0_328, std::size(x_0_328)};
+    runs[0][329] = {x_0_329, std::size(x_0_329)};
     runs[0][330] = {x_0_330, std::size(x_0_330)};
     runs[0][331] = {x_0_331, std::size(x_0_331)};
     runs[0][332] = {x_0_332, std::size(x_0_332)};
+    runs[0][333] = {x_0_333, std::size(x_0_333)};
+    runs[0][334] = {x_0_334, std::size(x_0_334)};
+    runs[0][335] = {x_0_335, std::size(x_0_335)};
+    runs[0][336] = {x_0_336, std::size(x_0_336)};
+    runs[0][337] = {x_0_337, std::size(x_0_337)};
     runs[0][338] = {x_0_338, std::size(x_0_338)};
+    runs[0][339] = {x_0_339, std::size(x_0_339)};
     runs[0][340] = {x_0_340, std::size(x_0_340)};
     runs[0][341] = {x_0_341, std::size(x_0_341)};
     runs[0][342] = {x_0_342, std::size(x_0_342)};
     runs[0][343] = {x_0_343, std::size(x_0_343)};
     runs[0][344] = {x_0_344, std::size(x_0_344)};
     runs[0][345] = {x_0_345, std::size(x_0_345)};
+    runs[0][346] = {x_0_346, std::size(x_0_346)};
+    runs[0][347] = {x_0_347, std::size(x_0_347)};
+    runs[0][348] = {x_0_348, std::size(x_0_348)};
     runs[0][349] = {x_0_349, std::size(x_0_349)};
+    runs[0][350] = {x_0_350, std::size(x_0_350)};
     runs[0][351] = {x_0_351, std::size(x_0_351)};
+    runs[0][354] = {x_0_354, std::size(x_0_354)};
+    runs[0][368] = {x_0_368, std::size(x_0_368)};
+    runs[0][369] = {x_0_369, std::size(x_0_369)};
+    runs[0][370] = {x_0_370, std::size(x_0_370)};
+    runs[0][371] = {x_0_371, std::size(x_0_371)};
+    runs[0][372] = {x_0_372, std::size(x_0_372)};
+    runs[0][373] = {x_0_373, std::size(x_0_373)};
+    runs[0][374] = {x_0_374, std::size(x_0_374)};
+    runs[0][375] = {x_0_375, std::size(x_0_375)};
+    runs[0][376] = {x_0_376, std::size(x_0_376)};
+    runs[0][377] = {x_0_377, std::size(x_0_377)};
+    runs[0][378] = {x_0_378, std::size(x_0_378)};
+    runs[0][379] = {x_0_379, std::size(x_0_379)};
     runs[1][161] = {x_1_161, std::size(x_1_161)};
     runs[1][293] = {x_1_293, std::size(x_1_293)};
     runs[1][294] = {x_1_294, std::size(x_1_294)};
@@ -2887,6 +4171,32 @@ inline constexpr auto glyphRuns = [] {
     runs[1][349] = {x_1_349, std::size(x_1_349)};
     runs[1][350] = {x_1_350, std::size(x_1_350)};
     runs[1][351] = {x_1_351, std::size(x_1_351)};
+    runs[1][354] = {x_1_354, std::size(x_1_354)};
+    runs[1][355] = {x_1_355, std::size(x_1_355)};
+    runs[1][356] = {x_1_356, std::size(x_1_356)};
+    runs[1][357] = {x_1_357, std::size(x_1_357)};
+    runs[1][358] = {x_1_358, std::size(x_1_358)};
+    runs[1][359] = {x_1_359, std::size(x_1_359)};
+    runs[1][360] = {x_1_360, std::size(x_1_360)};
+    runs[1][361] = {x_1_361, std::size(x_1_361)};
+    runs[1][362] = {x_1_362, std::size(x_1_362)};
+    runs[1][363] = {x_1_363, std::size(x_1_363)};
+    runs[1][364] = {x_1_364, std::size(x_1_364)};
+    runs[1][365] = {x_1_365, std::size(x_1_365)};
+    runs[1][366] = {x_1_366, std::size(x_1_366)};
+    runs[1][367] = {x_1_367, std::size(x_1_367)};
+    runs[1][368] = {x_1_368, std::size(x_1_368)};
+    runs[1][369] = {x_1_369, std::size(x_1_369)};
+    runs[1][370] = {x_1_370, std::size(x_1_370)};
+    runs[1][371] = {x_1_371, std::size(x_1_371)};
+    runs[1][372] = {x_1_372, std::size(x_1_372)};
+    runs[1][373] = {x_1_373, std::size(x_1_373)};
+    runs[1][374] = {x_1_374, std::size(x_1_374)};
+    runs[1][375] = {x_1_375, std::size(x_1_375)};
+    runs[1][376] = {x_1_376, std::size(x_1_376)};
+    runs[1][377] = {x_1_377, std::size(x_1_377)};
+    runs[1][378] = {x_1_378, std::size(x_1_378)};
+    runs[1][379] = {x_1_379, std::size(x_1_379)};
     return runs;
 }();
 inline void bind(MenuCatalog& catalog, AppLang lang, void* page) {
@@ -2964,4 +4274,32 @@ inline constexpr unsigned TEAM_STARTId = 350;
 inline constexpr unsigned TEAM_MARKERS_ALWAYSId = 351;
 inline constexpr unsigned KOREANId = 352;
 inline constexpr unsigned RUSSIANId = 353;
+inline constexpr unsigned SYSTEM_VOICEId = 354;
+inline constexpr unsigned VOICE_DEFAULTId = 355;
+inline constexpr unsigned VOICE_MB2002_WARAKIAId = 356;
+inline constexpr unsigned VOICE_MBAC_WLENId = 357;
+inline constexpr unsigned VOICE_MBAC_ARCId = 358;
+inline constexpr unsigned VOICE_MBAC_CIELId = 359;
+inline constexpr unsigned VOICE_MBAC_AKIHAId = 360;
+inline constexpr unsigned VOICE_MBAC_HISUIId = 361;
+inline constexpr unsigned VOICE_MBAC_KOHAKUId = 362;
+inline constexpr unsigned VOICE_MBAC_MIYAKOId = 363;
+inline constexpr unsigned VOICE_MBAC_SIONId = 364;
+inline constexpr unsigned VOICE_MBAC_SATSUKIId = 365;
+inline constexpr unsigned VOICE_MBAC_AOKOId = 366;
+inline constexpr unsigned VOICE_MBAC_NECOId = 367;
+inline constexpr unsigned MENU_EXTRAId = 368;
+inline constexpr unsigned MENU_SPECIALId = 369;
+inline constexpr unsigned MENU_GIANT_ATTACKId = 370;
+inline constexpr unsigned GIANT_ATTACK_STARTId = 371;
+inline constexpr unsigned GIANT_ATTACK_RANKINGId = 372;
+inline constexpr unsigned SPECIAL_SCENARIOId = 373;
+inline constexpr unsigned SPECIAL_CGId = 374;
+inline constexpr unsigned SPECIAL_MOVIESId = 375;
+inline constexpr unsigned SPECIAL_ARTId = 376;
+inline constexpr unsigned SPECIAL_MUSICId = 377;
+inline constexpr unsigned SPECIAL_WIN_QUOTESId = 378;
+inline constexpr unsigned MENU_CUSTOM_ONLINEId = 379;
+inline constexpr unsigned FRENCHId = 380;
+inline constexpr unsigned SPANISHId = 381;
 } // namespace i18n::base_ui

@@ -10,12 +10,15 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
-from asset_io import MOD, require
 from arcade_stages import VARIANT_STAGES
+from asset_io import MOD, require
 from command_textures import open_bmp, save_bmp
 from filepac import FilePac
 from textures import CHINESE_FACE, STAGES, encoded, opening
-from ui_textures import reletter, fixed_font
+from ui_textures import fixed_font, reletter
+
+
+# --- Stage Title Tables ---
 
 
 TITLES = {
@@ -73,6 +76,10 @@ ROUNDCALL_TITLES = {
 
 SCALE = 8
 FONT_DIR = CHINESE_FACE.parent
+_VARIANT_CROP_Y = {77: 360, 81: 380}
+
+
+# --- BMP Cutter3 Stage Decoder & Scene Compositor ---
 
 
 class BgCg:
@@ -86,16 +93,16 @@ class BgCg:
         self.indices = struct.unpack_from("<3001I", buf, base + 12 * 4)
         self.n_images = struct.unpack_from("<I", buf, base + 12)[0]
         align_off = self.indices[3000]
-        n_align = (len(buf) - align_off) // 24
+        n_align = max(0, (len(buf) - align_off) // 24) if align_off <= len(buf) else 0
         self.aligns = [
             struct.unpack_from("<4i4h", buf, align_off + i * 24)
             for i in range(n_align)
         ]
-        max_img = max((a[6] for a in self.aligns), default=0) + 1
+        max_img = max((a[6] for a in self.aligns if a[6] >= 0), default=0) + 1
         self.image_table = [
             [[0, 0, 0, 0, 0, 0] for _ in range(256)] for _ in range(max_img)
         ]
-        for i in range(self.n_images):
+        for i in range(min(self.n_images, 3000)):
             info = self.image_info(i)
             if info is None:
                 continue
@@ -113,7 +120,7 @@ class BgCg:
                 if copy_flag != 0:
                     continue
                 w, h, x, y = aw // 16, ah // 16, sx // 16, sy // 16
-                if simg < len(self.image_table):
+                if 0 <= simg < len(self.image_table) and 0 <= x < 16 and 0 <= y < 16:
                     im = self.image_table[simg]
                     w = min(w, 16 - x)
                     h = min(h, 16 - y)
@@ -131,7 +138,7 @@ class BgCg:
                 addr += aw * ah * stride_mult
 
     def image_info(self, index):
-        if index < 0 or index >= self.n_images:
+        if index < 0 or index >= min(self.n_images, 3000):
             return None
         idx = self.indices[index]
         if idx + 76 > len(self.data):
@@ -165,6 +172,8 @@ class BgCg:
             pal[1:, 2] = (color >> 16) & 0xFF
             pal[1:, 3] = np.arange(1, 256, dtype=np.uint8)
         elif info["bpp"] == 32 and ty in (2, 4):
+            if info["data_off"] + 1024 > dlen:
+                return None
             raw_pal = np.frombuffer(data, dtype=np.uint8, count=1024, offset=info["data_off"]).reshape(256, 4)
             pal = raw_pal.copy()
             if ty == 2:
@@ -177,17 +186,23 @@ class BgCg:
 
         out = np.zeros((h, w, 4), dtype=np.uint8)
         a0, alen = info["align_start"], info["align_len"]
+        if a0 + alen > len(self.aligns):
+            return None
         for j in range(alen):
             ax, ay, aw, ah, sx, sy, simg, _cf = self.aligns[a0 + j]
-            if simg >= len(self.image_table):
+            if not (0 <= simg < len(self.image_table)):
                 continue
             im = self.image_table[simg]
             cw, ch, cx, cy = aw // 16, ah // 16, sx // 16, sy // 16
+            if not (0 <= cx < 16 and 0 <= cy < 16):
+                continue
+            cw = min(cw, 16 - cx)
+            ch = min(ch, 16 - cy)
             cell_n = cy * 16 + cx
             for row in range(ch):
                 base = cell_n + row * 16
                 for col in range(cw):
-                    start, cell_w, _cell_h, cell_off, _ctype, _cbpp = im[base + col]
+                    start, cell_w, cell_h, cell_off, _ctype, _cbpp = im[base + col]
                     if start == 0:
                         continue
                     dx = ax + col * 16 - bx1
@@ -199,23 +214,23 @@ class BgCg:
                         continue
                     sy0, sy1 = y0 - dy, y1 - dy
                     sx0, sx1 = x0 - dx, x1 - dx
+                    n = sx1 - sx0
                     if ty == 1:
+                        row_bytes = n * 4
                         for c in range(sy0, sy1):
                             so = src_off + c * cell_w * 4 + sx0 * 4
-                            n = sx1 - sx0
-                            if so + n * 4 > dlen:
+                            if so + row_bytes > dlen:
                                 continue
-                            px = np.frombuffer(data, dtype=np.uint8, count=n * 4, offset=so).reshape(n, 4)
+                            px = np.frombuffer(data, dtype=np.uint8, count=row_bytes, offset=so).reshape(n, 4)
                             out[dy + c, x0:x1, 0] = px[:, 2]
                             out[dy + c, x0:x1, 1] = px[:, 1]
                             out[dy + c, x0:x1, 2] = px[:, 0]
                             out[dy + c, x0:x1, 3] = px[:, 3]
                     elif ty == 4:
-                        alpha_delta = aw * ah
+                        alpha_delta = cell_w * cell_h
                         for c in range(sy0, sy1):
                             so = src_off + c * cell_w + sx0
                             ao = so + alpha_delta
-                            n = sx1 - sx0
                             if so + n > dlen:
                                 continue
                             idx_row = np.frombuffer(data, dtype=np.uint8, count=n, offset=so)
@@ -227,7 +242,6 @@ class BgCg:
                     else:
                         for c in range(sy0, sy1):
                             so = src_off + c * cell_w + sx0
-                            n = sx1 - sx0
                             if so + n > dlen:
                                 continue
                             idx_row = np.frombuffer(data, dtype=np.uint8, count=n, offset=so)
@@ -246,7 +260,11 @@ def load_stage_dat(stages, slot):
 
 def compose_stage_scene(raw):
     """Composite frame-0 bgmake CG layers in native Z-priority order onto a 1200x900 canvas."""
+    if len(raw) < 84 + 4 * 32:
+        raise ValueError("Truncated bgmake stage payload")
     cg_off = struct.unpack_from("<I", raw, 28)[0]
+    if cg_off >= len(raw):
+        raise ValueError("Invalid bgmake CG offset")
     cg = BgCg(raw[cg_off:])
     layers = []
     for slot in range(32):
@@ -291,7 +309,10 @@ def compose_stage_scene(raw):
                 arr = np.array(spr)
                 arr[:, :, 3] = np.clip(arr[:, :, 3].astype(np.float32) * (alpha / 512.0), 0, 255).astype(np.uint8)
                 spr = Image.fromarray(arr, "RGBA")
-            canvas.alpha_composite(spr, (px, py))
+            sx0, sy0 = max(0, -px), max(0, -py)
+            dx0, dy0 = max(0, px), max(0, py)
+            if sx0 < spr.width and sy0 < spr.height and dx0 < canvas.width and dy0 < canvas.height:
+                canvas.alpha_composite(spr, (dx0, dy0), (sx0, sy0))
     return cg, canvas
 
 
@@ -314,21 +335,15 @@ def variant_previews(stages, slot):
         info = bg0.crop((412, 396, 1052, 716)).resize((256, 128), Image.Resampling.LANCZOS)
         return view, info
 
-    # Standard fighting camera sits near the lower-middle of the 1200x900 world.
-    if slot == 77:
-        # Artificial Eden (Re-ACT): frame pyramid roof, skyscrapers, and platform cleanly.
-        info = scene.crop((216, 360, 984, 744)).resize((256, 128), Image.Resampling.LANCZOS)
-        view = scene.crop((216, 408, 984, 696)).resize((256, 96), Image.Resampling.LANCZOS)
-        return view, info
-    if slot == 81:
-        # Witch on the Holy night (Re-ACT): frame moonlit sky, tree line, and grassy hill.
-        info = scene.crop((216, 380, 984, 764)).resize((256, 128), Image.Resampling.LANCZOS)
-        view = scene.crop((216, 428, 984, 716)).resize((256, 96), Image.Resampling.LANCZOS)
-        return view, info
-
-    info = scene.crop((216, 400, 984, 784)).resize((256, 128), Image.Resampling.LANCZOS)
-    view = scene.crop((216, 448, 984, 736)).resize((256, 96), Image.Resampling.LANCZOS)
+    # Standard fighting camera sits near the lower-middle of the 1200x900 world
+    # (slot 77 frames the pyramid roof/skyscrapers; slot 81 frames the moonlit hill).
+    y_info = _VARIANT_CROP_Y.get(slot, 400)
+    info = scene.crop((216, y_info, 984, y_info + 384)).resize((256, 128), Image.Resampling.LANCZOS)
+    view = scene.crop((216, y_info + 48, 984, y_info + 336)).resize((256, 96), Image.Resampling.LANCZOS)
     return view, info
+
+
+# --- Title & Roundcall Texture Rendering ---
 
 
 def title_sprite(text, size, font_name, points, top, inset, *, edge=0):
@@ -427,12 +442,25 @@ def roundcall_titles(stock):
         yield f"grp/roundcall_aa/round/rd_stage/rd_st{stage:02}.bmp", roundcall_stage_bmp(template, text)
 
 
+# --- Batch Builder & CLI ---
+
+
 def build(game, output, *, only_variants=False, preview_sheet=None, stock=None, pack_dir=None):
     if pack_dir is None:
         pack_dir = MOD / json.loads((MOD / "coverage.json").read_bytes())["pack_directory"]
     pack = FilePac(pack_dir / "0003.p")
     stock = stock or FilePac(game / "0003.p")
     stages = FilePac(game / "0000.p")
+    with stock.batch() as gfx, pack.batch() as translated, stages.batch() as maps:
+        _build_titles(output, only_variants, preview_sheet, gfx, translated, maps)
+
+
+def _build_titles(output, only_variants, preview_sheet, stock, pack, stages):
+    def write_asset(rel, data):
+        target = output / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
     select_model = opening(stock.read("grp/bgselect/stsel_jp/chr_stsel_jp48.dds"))
     preview_alpha = opening(stock.read("grp/bgselect/stsel_view/chr_stsel_view54.dds")).getchannel("A")
     card_model = opening(pack.read("grp/nextstage_aa/bg_name/map_bg0048.dds"))
@@ -447,17 +475,14 @@ def build(game, output, *, only_variants=False, preview_sheet=None, stock=None, 
         info_key = f"grp/nextstage_aa/info_bg/map_infobg{stage:02}.dds"
         if stage in VARIANT_STAGES:
             preview, info = variant_previews(stages, stage)
-            info_path = output / info_key
-            info_path.parent.mkdir(parents=True, exist_ok=True)
-            info_path.write_bytes(encoded(info, "DDS"))
+            write_asset(info_key, encoded(info, "DDS"))
         else:
             preview = opening((MOD / "extra" / preview_key).read_bytes())
             # Slots 55 and 58 use Steam's info plate and have no extra copy.
             info = opening(stock.read(info_key) if info_key in stock.entries
                            else (MOD / "extra" / info_key).read_bytes())
         preview.putalpha(preview_alpha)
-        (output / preview_key).parent.mkdir(parents=True, exist_ok=True)
-        (output / preview_key).write_bytes(encoded(preview, "DDS"))
+        write_asset(preview_key, encoded(preview, "DDS"))
         card_zh = card_model.copy()
         reletter(card_zh, (0, 0, *card_zh.size), STAGES[stage], align="right", serif=True,
                  weight=650, slant=0.12, edge=1.25)
@@ -466,17 +491,13 @@ def build(game, output, *, only_variants=False, preview_sheet=None, stock=None, 
         titles[jp_key] = title_bytes(jp_key, zh)
         titles[card_key] = title_bytes(card_key, card_zh)
         for key, data in titles.items():
-            target = output / key
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
+            write_asset(key, data)
         if preview_sheet is not None:
             en = opening(titles[f"grp/bgselect/stsel_en/chr_stsel_en{stage:02}.dds"])
             sheet_rows.append((stage, preview.copy(), info.copy(), zh.copy(), en.copy()))
 
     for key, data in roundcall_titles(stock):
-        rd_key = output / key
-        rd_key.parent.mkdir(parents=True, exist_ok=True)
-        rd_key.write_bytes(data)
+        write_asset(key, data)
 
     if preview_sheet is not None and sheet_rows:
         row_h = 132

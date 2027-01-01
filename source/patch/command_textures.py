@@ -2,7 +2,6 @@
 
 import re
 import struct
-from collections import Counter
 from functools import lru_cache
 
 import cv2
@@ -43,32 +42,24 @@ APM_DUO_CONDITIONS = {
     1: {1: "翡翠", 2: "琥珀", 3: "翡翠", 4: "琥珀"},
     2: {0: "翡翠", 1: "琥珀", 3: "翡翠", 4: "琥珀"},
 }
-SMALL_CONDITIONS = (
-    (32, (32, 112, 192, 272, 352, 432), ("命中时", "抓取中", "设置后", "着地时", "BE蓄满时")),
-    (48, (32, 112, 224), ("防御中", "后撤中")),
-)
-BADGES = (
-    (0, (0, 48, 112, 176, 272, 368, 432, 496),
-     ("空中可", "可按住", "可追加输入", "消耗100%魔力", "消耗150%魔力", "转入A", "转入B")),
-    (24, (0, 48, 128, 256, 320, 432), ("在空中", "防御中", "后撤中", "近身时", "空中近身时")),
-    # The half-moon condition is a second stock UV (48,48,64,24) inside the 112px label.
-    # Keep both parts independent so sampling the suffix cannot include the preceding 或.
-    (48, (0, 48, 112, 240, 448), ("MAX或", "HEAT时", "BLOOD HEAT时", "MAX、HEAT或BLOOD HEAT时")),
-    (72, (0, 256, 512), ("BLOOD HEAT时地面EX盾防成功", "BLOOD HEAT时空中EX盾防成功")),
-    (120, (0, 96, 208), ("靠近匕首时", "可空中受身时")),
-)
+_KERNEL_3 = np.ones((3, 3), dtype=np.uint8)
+_KERNEL_5 = np.ones((5, 5), dtype=np.uint8)
 
 
 def open_bmp(raw, width, height, mode):
+    pixel_mode = {"RGB": "BGR", "RGBA": "BGRA"}.get(mode)
+    if pixel_mode is None:
+        raise ValueError(f"unsupported command BMP mode {mode!r}")
     channels = len(mode)
+    if len(raw) < 34 or raw[:2] != b"BM":
+        raise ValueError("unsupported command BMP header")
     offset = struct.unpack_from("<I", raw, 10)[0]
     size = width * height * channels
     layout = struct.unpack_from("<iiHHI", raw, 18)
-    if raw[:2] != b"BM" or layout != (width, height, 1, channels * 8, 0) or len(raw) < offset + size:
+    if layout != (width, height, 1, channels * 8, 0) or offset > len(raw) or len(raw) - offset < size:
         raise ValueError(f"unsupported command BMP layout {layout}")
     if width * channels % 4:
         raise ValueError("unexpected padded command BMP rows")
-    pixel_mode = {"RGB": "BGR", "RGBA": "BGRA"}[mode]
     return Image.frombytes(mode, (width, height), raw[offset:offset + size], "raw", pixel_mode, 0, -1), offset
 
 
@@ -111,22 +102,21 @@ def letter_apm(image, bounds, lines, fonts, *, right=False, red=False, donors=()
     is_name = bounds[1] == 342
     is_pair = len(lines) == 2
     edge = 2 if is_name or red else 1
-    kernel = np.ones((5, 5), dtype=np.uint8)
     erase_threshold = 108 if is_name else 72
-    mask = cv2.dilate(apm_ink(pixels, red, threshold=erase_threshold).astype(np.uint8), kernel)
+    mask = cv2.dilate(apm_ink(pixels, red, threshold=erase_threshold).astype(np.uint8), _KERNEL_5)
     cleared = pixels.copy()
     if donors:
         first, second = (np.asarray(donor.crop(bounds)) for donor in donors)
         clean = (np.all(first == second, axis=2) &
-                 ~cv2.dilate(apm_ink(first, red, threshold=95).astype(np.uint8), kernel).astype(bool))
+                 ~cv2.dilate(apm_ink(first, red, threshold=95).astype(np.uint8), _KERNEL_5).astype(bool))
         # Recover matched violet artwork exactly wherever both stock moon cards show it.
         restore = clean & mask.astype(bool) & (first[:, :, 2] > first[:, :, 1])
         cleared[restore] = first[restore]
         mask[restore] = 0
     cleared = Image.fromarray(cv2.inpaint(cleared, mask, 2, cv2.INPAINT_NS)).convert("RGBA")
     if backing is not None:
-        box, pixels = backing
-        cleared.paste(Image.fromarray(pixels), (box[0] - bounds[0], box[1] - bounds[1]))
+        box, backing_pixels = backing
+        cleared.paste(Image.fromarray(backing_pixels), (box[0] - bounds[0], box[1] - bounds[1]))
 
     weight = 560 if is_name else 500 if is_pair else 430
     line_boxes = [(x0, y0, x1, y1)]
@@ -199,14 +189,14 @@ def letter_apm_name(image, character, player, moon, donors, card, fonts, referen
         style: card(f"apm_com/eng/apm_com_{character:02}_{player}p_{style}.bmp")[1]
         for style in {moon, APM_HALF_MOON}
     }
-    exposed = np.array([card.crop(APM_MOON_MATTE) for card in
+    exposed = np.array([img.crop(APM_MOON_MATTE) for img in
                         (japanese[APM_HALF_MOON], english[APM_HALF_MOON])])
     # Name strokes are neutral, while the portrait matte carries color.
     chroma = exposed.max(axis=-1) - exposed.min(axis=-1)
     y, x = np.indices(chroma.shape[1:])
     matte = exposed[chroma.argmax(axis=0), y, x]
     covered = (chroma.max(axis=0) <= 2).astype(np.uint8)
-    covered = cv2.dilate(covered, np.ones((3, 3), dtype=np.uint8))
+    covered = cv2.dilate(covered, _KERNEL_3)
     matte = cv2.inpaint(matte, covered, 2, cv2.INPAINT_NS)
     left, top, right, bottom = APM_MOON_TOP
     matte_left, matte_top = APM_MOON_MATTE[:2]
@@ -214,7 +204,7 @@ def letter_apm_name(image, character, player, moon, donors, card, fonts, referen
     restored = np.rint(base * transmission[moon, :, :, None] + foreground[moon])
     restored = np.clip(restored, 0, 255).astype(np.uint8)
     # Keep stock pixels whenever either language has an unobstructed copy.
-    colors = np.array([card.crop(APM_MOON_TOP) for card in (image, english[moon])],
+    colors = np.array([img.crop(APM_MOON_TOP) for img in (image, english[moon])],
                       dtype=np.int16)
     y, x = np.indices(restored.shape[:2])
     distance = np.max(abs(colors - restored), axis=-1)
@@ -231,6 +221,11 @@ def letter_apm_name(image, character, player, moon, donors, card, fonts, referen
 def build_apm_cards(pack, translations, rows, *, characters=None, fonts=None):
     if fonts is None:
         fonts = command_fonts()
+    with pack.batch() as batch:
+        return _apm_cards(batch, translations, rows, characters, fonts)
+
+
+def _apm_cards(pack, translations, rows, characters, fonts):
     # Neighbouring cards share the three Japanese and three English phase originals.
     @lru_cache(maxsize=12)
     def card(path):
@@ -276,65 +271,4 @@ def build_apm_cards(pack, translations, rows, *, characters=None, fonts=None):
     expected = (len(characters) if characters is not None else len(APM_FINISHERS)) * 6
     if len(changes) != expected:
         raise ValueError("APM cards are missing from the stock archive")
-    return changes
-
-
-def letter_condition(image, box, label, fonts, matte, *, boxed=False, target_h=None):
-    x0, y0, x1, y1 = box
-    stock = np.array(image.crop(box))
-    alpha = stock[:, :, 3]
-    distance = np.max(abs(stock[:, :, :3].astype(np.int16) - matte), axis=2)
-    core = (alpha >= 125) & (distance >= 65)
-    left, top, right, bottom = apm_glyph_box(core)
-    tint = (255, 255, 255)
-    if boxed:
-        inks = Counter(map(tuple, stock[:, :, :3][(alpha == 255) & core]))
-        tint = inks.most_common(1)[0][0]
-    height = target_h if target_h is not None else (bottom - top)
-    fill, edge = glyph_masks(label, fonts[430 if boxed else 560], x1 - x0,
-                             height, 0 if boxed else 0.75, slant=0.24)
-    # The stock atlas stores feathered alpha separately from the RGB ink/matte blend.
-    coverage = np.asarray(fill).astype(np.float32)[:, :, None] / 255
-    rgb = np.rint(np.asarray(matte) + coverage * (np.asarray(tint, dtype=int) - matte)).astype(np.uint8)
-    glyph = Image.fromarray(np.dstack((rgb, np.asarray(edge))))
-    x = min(max(0, (left + right - glyph.width) // 2), x1 - x0 - glyph.width)
-    y = max(0, min((y1 - y0) - glyph.height, (top + bottom - glyph.height) // 2))
-    layer = Image.new("RGBA", (x1 - x0, y1 - y0), (*matte, 0))
-    layer.paste(glyph, (x, y))
-    # Trim to the sprite's own text area and keep its frame and UV gutters byte-for-byte.
-    active = (distance > 0) | (alpha > 0)
-    rendered = np.array(layer)
-    mask = active | (rendered[:, :, 3] > 0)
-    stock[mask] = rendered[mask]
-    image.paste(Image.fromarray(stock), (x0, y0))
-
-
-def build_command_conditions(pack, *, fonts=None):
-    changes = {}
-    if fonts is None:
-        fonts = command_fonts()
-    for page, rows in ((0, SMALL_CONDITIONS), (2, BADGES)):
-        path = f"grp/command/sys_com0{page}.bmp"
-        raw = pack.read(path)
-        image, offset = open_bmp(raw, 512, 256, "RGBA")
-        for y, edges, labels in rows:
-            for left, right, label in zip(edges[:-1], edges[1:], labels, strict=True):
-                if page == 0:
-                    box = (left, y, right, y + 16)
-                    matte = (33, 34, 49)
-                    target_h = 14
-                elif y == 0:
-                    box = (left + 3, y + 4, right - 3, y + 19)
-                    matte = image.getpixel((left + 1, y + 2))[:3]
-                    target_h = 12
-                else:
-                    # HEAT starts at x49 in the shared stock glyph strip. Its
-                    # left side is ink, not a gutter between two badges.
-                    inset = 0 if y == 48 and left == 48 else 2
-                    box = (left + inset, y + 3, right - 2, y + 21)
-                    matte = (31, 65, 210)
-                    target_h = 15
-                letter_condition(image, box, label, fonts, matte,
-                                 boxed=page == 2 and y == 0, target_h=target_h)
-        changes[path] = save_bmp(raw, offset, image)
     return changes

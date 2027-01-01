@@ -1,15 +1,14 @@
-"""Render and verify Korean/Russian Re-ACT VN cards and the original 80-slot roll.
+"""Render and verify Korean/Russian/French/Spanish Re-ACT VN cards and the original 80-slot roll.
 
 Run with python -B. The only target is .build/work/i18n_5lang_art/vn.
-Optional source/content/{kor,rus}/vn/vn_{ko,ru}.json supplies ui and credits.
-Use bg_cards there or in vn_{ko,ru}_bg_cards.json, keyed by BG number.
+Optional source/content/{kor,rus,fra,spa}/vn/vn_{ko,ru,fr,es}.json supplies ui and credits.
+Use bg_cards there or in vn_{ko,ru,fr,es}_bg_cards.json, keyed by BG number.
 Values are strings or arrays of lines. BG90 uses ○○ as a drawing instruction.
 The last layer wins. Missing translations come from the Japanese-based copy below.
 """
 
 import argparse
 from functools import lru_cache
-from hashlib import sha256
 from io import BytesIO
 import json
 import os
@@ -22,167 +21,66 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "source/patch"))
+from asset_io import require, require_file_set, sha256_bytes as digest, sha256_file
 PACKAGE = ROOT / "vn_ingame/packages/react-story-opening"
 V2 = ROOT / ".build/work/vn_v2"
 OUT = ROOT / ".build/work/i18n_5lang_art/vn"
-FONTS = Path(os.environ["WINDIR"]) / "Fonts"
+FONTS = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
 sys.path.insert(0, str(ROOT / "vn_ingame"))
 import background_text as bg
 
-LANGS = {"kor": "ko", "rus": "ru"}
+LANGS = {"kor": "ko", "rus": "ru", "fra": "fr", "spa": "es"}
 HEADINGS = {0, 17, 28, 44, 50}
 IDS = sorted(i for i in range(124) if bg.regions(i))
+IDS_SET = frozenset(IDS)
 TITLES = {i: "chapter.mb" + key for i, key in zip(bg.CHAPTER, bg.TITLE_KEYS, strict=True)}
+TITLE_TO_ID = {key: i for i, key in TITLES.items()}
 LOGO_SHA = "d67d562d3888701080fbc098a5064e3ba2fabffee8d7cc7fdcfb12a54880b217"
 BLACK, WHITE, RED = bg.BLACK_SHADOW, bg.WHITE, bg.RED
 
-# Japanese UI titles follow TITLE_KEYS, not the insertion order of the UI table.
-# Sion's calculations alternate panels. 61 and 62 show the same words.
-KO = {
-    120: "월희", 121: "이것이 광기의 꿈이라면", 122: "환영의 여름, 피로 물든 거짓의 밤",
-    123: "제6 프로그램 이상",
-    77: "해후와 재림", 78: "아틀라스의 딸", 79: "아틀라스의 연금술사",
-    80: "무더위, 곳에 따라 거짓말.", 81: "노래하라, 그대들 파리처럼",
-    82: "출진하는 아가씨들", 83: "이거 난감한데", 84: "머나먼 이별",
-    85: "그리워하는 것조차 죄", 86: "밤에 그 이름을 부르면",
-    87: "자칭 카오스", 88: "자칭 나나야", 89: "그림자극의 거리에서",
-    90: "싸워라, 우리들의 ○○히스이", 91: "환영의 여름, 거짓의 왕",
-    92: "거짓의 왕", 93: "동이 트면", 94: "환영의 여름", 95: "타타리의 밤",
-    96: "월희 여담", 97: "최강의 적", 98: "진정한 최강의 적",
-    33: "공원", 34: "고층 빌딩 ‘슈라인’ 앞", 39: "고층 빌딩 ‘슈라인’ 옥상",
-    54: "토오노 가문의 지하 왕국", 55: "뒷골목", 56: "토오노 저택 대홀",
-    57: "그림자극의 거리", 58: "토오노 저택 본관 앞",
-    61: ("경도로는 잴 수 없고 시간에도 규칙성이 없다.\n"
-         "그래도 예측한 구간 안에 나타난다.\n"
-         "무에서 생겨나는 게 아니다. 우연에 기대지 마라.\n"
-         "우연처럼 보이는 게 필연이다. 말은 다 모였다.\n"
-         "수가 정해지면 미래를 계산하기는 쉽다."),
-    63: ("나는 왜 자원했을까?\n사건은 서유럽의 한 산골 마을에서 일어났다.\n"
-         "연금술사가 필요하다면 프라하에서 고르면 된다.\n"
-         "그런데도 교회는 우리 아틀라스원에 도움을 청했다."),
-    64: ("먼저 조건을 한정한다. 지형, 문화, 인구에\n"
-         "세계 정세의 시뮬레이션을 더한다.\n"
-         "우연히 두각을 나타낼 인재도 고려한다.\n"
-         "모형은 이천 개면 충분하다. 수치가 모이면 시작.\n"
-         "모든 가능성을 따질 필요는 없다."),
-    65: ("내가 먼저 손을 들었다. 계산이 필요하다고\n"
-         "하기에 내가 계산하면 되겠다고 생각했다.\n"
-         "그래, 우리는 계산해야 한다.\n그것이 아틀라스 연금술사의 근본이자 전부다."),
-    66: ("후보를 추린다. 지구상에서 조건에 맞는 구간은\n"
-         "모두 102,500곳. 그만큼 많은 곳에 나타날 수 있다.\n"
-         "기압을 재면 태풍이 언제 어디서 발생할지\n"
-         "알 수 있듯이, 그것이 나타날 순서도\n어느 정도 예측할 수 있다."),
-    67: ("마술회로가 부족한 우리는 마력으로 신비를\n"
-         "행사할 수 없다. 그래서 유일하게 자유로이\n"
-         "다룰 수 있는 두뇌로 신비를 실현한다.\n"
-         "별을 읽고, 바람을 읽고, 사람의 마음을 읽고,\n세계를 읽는다."),
-    68: ("문제는, 문제는, 문제는…… 그래.\n"
-         "무엇을 첫째 조건으로 삼았는지 추론해야 한다.\n"
-         "무엇이 이 현상을 낳았지? 그것은 무엇을 원했지?\n"
-         "영원? 설마. 왜 그런 발상을 할 필요가 있지?"),
-    69: ("정보를 모아 현상의 계통수를 만든다.\n"
-         "라플라스의 악마는 늘 우리 뇌에 깃들어 있다.\n"
-         "무한에 가까운 확률에 간섭해 유한한 전개식을\n"
-         "세우고, 거기서 ‘미래’를 ‘읽는다’."),
-    70: ("영원히 사는 데 의미가 있을까? 정말로?\n불가능을 가능하게 만들고 싶어서?\n"
-         "아아, 우리는 왜 그토록 인간이기를 고집할까."),
-    71: "멈춰. 멈춰. 멈춰. 멈춰.", 72: "그만둬. 그만둬. 그만둬. 그만둬.",
-    73: "3번 정지.", 74: "7번 정지.", 75: "2번 정지.", 76: "6번 정지.",
+_SKIP_CARD_KEYS = frozenset(("meta", "schema", "language", "credits", "ui"))
+_GROUP_CARD_KEYS = frozenset((
+    "opening", "openings", "chapter", "chapters", "locations", "calculations",
+    "panels", "stops", "cards_71_72", "status", "cards", "bg_cards",
+))
+_CARD_KEY_RE = re.compile(r"(?:.*[\\/])?(?:BG[_-]?)?(\d+)(?:\.png)?", re.I)
+_UI_PREFIX_RE = re.compile(r"^[A-O]\s*[·•:—–.\-/]\s*")
+_BG90_OO_RE = re.compile(r"\bOO\b")
+_CJK_RE = re.compile(r"[\u3041-\u3096\u30a1-\u30fa\u3400-\u9fff]")
+_SCRIPT_RE = {
+    "kor": re.compile(r"[가-힣]"),
+    "rus": re.compile(r"[А-Яа-яЁё]"),
+    "fra": re.compile(r"[A-Za-zÀ-ÿŒœŸ]"),
+    "spa": re.compile(r"[A-Za-zÀ-ÿŒœŸ]"),
 }
+_NOBREAK_RE = re.compile(
+    r"(?<=\d) (?=\d{3}\b)|(?<=№) (?=\d)|(?<=[Nn]°) (?=\d)|(?<=[Nn]\.º) (?=\d)| (?=[!?:;»])|(?<=[«¡¿]) "
+)
+_WRAP_LINKS = frozenset({
+    "и", "а", "но", "в", "с", "к", "на", "от", "из", "же", "о", "у", "по", "я", "не", "за", "для", "№",
+    "le", "la", "les", "de", "du", "des", "un", "une", "à", "au", "aux", "en", "et", "ou", "ce", "se", "ne",
+    "el", "lo", "los", "las", "y", "o", "a", "por", "con", "sin", "del", "al", "que", "su", "n°", "n.º",
+})
+_BG_FILE_RE = re.compile(r"(?:prologue/)?backgrounds/BG(\d+)\.png")
+_STAR_SPLIT_RE = re.compile("(★)")
+_DIM_BAND_LUT_RGB = [max(1, round(v * .216)) for v in range(256)] * 3
+_RING_BIN_LUT = [0] * 71 + [255] * 185
 
-RU = {
-    120: "Цукихимэ", 121: "Если это безумный сон", 122: "Лето иллюзий, ночь кровавой лжи",
-    123: "Сбой программы № 6",
-    77: "Встреча и возвращение", 78: "Дочь Атласа", 79: "Алхимик Атласа",
-    80: "Зной, местами ложь.", 81: "Пойте же, словно мухи",
-    82: "Барышни идут в бой", 83: "Вот так беда", 84: "Далёкое прощание",
-    85: "Тосковать о прошлом уже грех", 86: "Если ночью позвать по имени",
-    87: "Самозваный Хаос", 88: "Самозваный Наная", 89: "В городе теней",
-    90: "В бой, наша ○○Хисуи!", 91: "Лето иллюзий, король лжи",
-    92: "Король лжи", 93: "Когда рассветёт", 94: "Лето иллюзий", 95: "Ночь ТАТАРИ",
-    96: "Интерлюдия «Цукихимэ»", 97: "Сильнейший враг", 98: "Истинно сильнейший враг",
-    33: "Парк", 34: "У небоскрёба «Шрайн»", 39: "На крыше небоскрёба «Шрайн»",
-    54: "Подземное царство Тоно", 55: "Переулок", 56: "Холл особняка Тоно",
-    57: "Город теней", 58: "Перед особняком Тоно",
-    61: ("Долгота не даёт ответа. Во времени нет порядка. "
-         "Но оно явится в расчётных пределах. Из ничего оно не родится. "
-         "Не верь в случай. За ним стоит судьба. Все фигуры на месте. "
-         "Зная ходы, легко вычислить будущее."),
-    63: ("Зачем я вызвалась? Всё случилось в горной деревне на западе Европы. "
-         "Если нужен алхимик, в Праге их немало. И всё же Церковь обратилась за помощью "
-         "к нам, в {atlas_institute}."),
-    64: ("Задам условия. Местность, культура, население. Смоделирую обстановку в мире. "
-         "Учту и тех, чей дар раскроется случайно. Двух тысяч моделей хватит. "
-         "Будут данные — начну. Перебирать все варианты незачем."),
-    65: ("Я сама подняла руку. Они сказали, что нужны расчёты. Я подумала, что возьму их на себя. "
-         "Да, мы должны вычислять. Для алхимиков Атласа в этом основа всего. В этом вся наша суть."),
-    66: ("Сузим круг поисков. На Земле подходят 102 500 участков. Оно может явиться на любом из них. "
-         "По давлению воздуха можно узнать, где и когда зародится тайфун. Так же можно "
-         "прикинуть очерёдность его появлений."),
-    67: ("У нас мало магических цепей. Нам не сотворить таинства силой магии. "
-         "Но в нашей власти остался разум. Им мы и творим таинства. "
-         "Мы читаем по звёздам и ветру, читаем в сердцах людей и в самом мире."),
-    68: ("Вопрос, вопрос, вопрос... Да. Что для него важнее всего? Надо это выяснить. "
-         "Что породило это явление? К чему оно стремилось? К вечности? "
-         "Быть не может. Зачем вообще так думать?"),
-    69: ("Соберу сведения и составлю родословное древо явлений. Демон Лапласа вечно живёт в нашем уме. "
-         "Мы влияем на почти бесконечное число вероятностей, строим конечный ряд "
-         "и «читаем» в нём «будущее»."),
-    70: ("Есть ли смысл жить вечно? Правда ли есть? Чтобы сделать невозможное возможным? "
-         "Ах, почему мы так упорно цепляемся за право оставаться людьми?"),
-    71: "Стой. Стой. Стой. Стой.", 72: "Хватит. Хватит. Хватит. Хватит.",
-    73: "№ 3 стоп.", 74: "№ 7 стоп.", 75: "№ 2 стоп.", 76: "№ 6 стоп.",
-}
 
 # Right-only credits keep their original slots and professional aliases.
-STAFF = {
-    0: ("MELTY BLOOD　제작진", "Создатели MELTY BLOOD"),
-    3: ("제작　와타나베 제작소 / TYPE-MOON", "Производство　Watanabe Seisakusho / TYPE-MOON"),
-    6: ("주범　나리타 노부야", "Главный зачинщик　Нобуя Нарита"),
-    9: ("캐릭터 디자인 / 원화　타케우치 타카시", "Дизайн персонажей и рисунки　Такаси Такэути"),
-    10: ("시나리오　나스 키노코", "Сценарий　Киноко Насу"),
-    13: ("프로그래밍　노하라~", "Программирование　Нохара~"),
-    17: ("노벨 파트 제작진", "Визуальная новелла"),
-    18: ("시나리오 스크립트　나스 키노코", "Скрипты сценария　Киноко Насу"),
-    19: ("스크립트 지원　OKSG", "Помощь со скриптами　OKSG"),
-    20: ("음악　KATE", "Музыка　KATE"),
-    21: ("James Harris", "James Harris"), 22: ("NUMBER201", "NUMBER201"),
-    23: ("효과음　KATE", "Звуковые эффекты　KATE"),
-    24: ("배경　GHQ", "Фоны　GHQ"),
-    28: ("액션 파트 제작진", "Боевая часть"),
-    29: ("캐릭터 도트　가조인", "Спрайты персонажей　Гадзёин"),
-    30: ("와가츠마 타케히코", "Такэхико Вагацума"),
-    31: ("요시하라 호노카", "Хонока Ёсихара"),
-    32: ("man die", "man die"), 33: ("후밋치", "Фумитти"),
-    36: ("음악 / 효과음　라이토", "Музыка и звуковые эффекты　Райто"),
-    38: ("배경 / 채색　GHQ", "Фоны и работа с цветом　GHQ"),
-    42: ("오프닝 영상 구성 / 편집　칸즈키 야시로", "Постановка и монтаж заставки　Ясиро Кандзуки"),
-    44: ("오프닝 테마", "Заглавная песня"),
-    45: ("작사　호도 쿄", "Слова　Кё Ходо"), 46: ("작곡　라이토", "Музыка　Райто"),
-    50: ("특별히 감사드리는 분들 (경칭 생략)", "Особая благодарность (без титулов)"),
-    51: ("세이베에", "Сэйбэй"), 52: ("코야마 히로카즈", "Хирокадзу Кояма"),
-    53: ("BLACK", "BLACK"), 55: ("F자키 카렌", "F-дзаки Карэн"),
-    56: ("와타나베 타이키", "Тайки Ватанабэ"), 58: ("쿠로가네 긴", "Гин Куроганэ"),
-    59: ("히이라기 ★ 타쿠미", "Такуми ★ Хиираги"),
-    60: ("토미야마 키사라", "Кисара Томияма"), 62: ("에노모토 사토루", "Сатору Эномото"),
-    63: ("마츠누마 히로유키", "Хироюки Мацунума"), 64: ("타카미야 히로오미", "Хирооми Такамия"),
-    70: ("1999 - 2001　TYPE-MOON", "1999 - 2001　TYPE-MOON"),
-    71: ("2002　와타나베 제작소", "2002　Watanabe Seisakusho"),
-    78: ("끝", "КОНЕЦ"),
-}
+STAFF_SLOTS = (
+    0, 3, 6, 9, 10, 13, 17, 18, 19, 20, 21, 22, 23, 24, 28, 29, 30, 31, 32, 33, 36,
+    38, 42, 44, 45, 46, 50, 51, 52, 53, 55, 56, 58, 59, 60, 62, 63, 64, 70, 71, 78,
+)
+STAFF_KEYS = frozenset(f"staff_{n:02}" for n in STAFF_SLOTS)
 
 
-def require(ok, detail):
-    if not ok:
-        raise ValueError(detail)
+# --- Source loading & text helpers ---
 
 
 def relative(path):
     return path.relative_to(ROOT).as_posix()
-
-
-def digest(raw):
-    return sha256(raw).hexdigest()
 
 
 def read(path, inputs):
@@ -194,19 +92,15 @@ def read(path, inputs):
 def card_values(table):
     """Allow a flat mapping, or named groups containing the same mapping."""
     for key, value in table.items():
-        if key.lower() in ("meta", "schema", "language", "credits", "ui"):
+        key_lower = key.lower()
+        if key_lower in _SKIP_CARD_KEYS:
             continue
-        if isinstance(value, dict) and key.lower() in (
-                "opening", "openings", "chapter", "chapters", "locations", "calculations",
-                "panels", "stops", "cards_71_72", "status", "cards", "bg_cards"):
+        if isinstance(value, dict) and key_lower in _GROUP_CARD_KEYS:
             yield from card_values(value)
             continue
-        match = re.fullmatch(r"(?:.*[\\/])?(?:BG[_-]?)?(\d+)(?:\.png)?", key, re.I)
-        if match:
-            i = int(match[1])
-        else:
-            i = next((n for n, k in TITLES.items() if k == key), None)
-        require(i in IDS, f"Unknown VN card {key}")
+        match = _CARD_KEY_RE.fullmatch(key)
+        i = int(match[1]) if match else TITLE_TO_ID.get(key)
+        require(i in IDS_SET, f"Unknown VN card {key}")
         if isinstance(value, dict):
             value = next((value[k] for k in ("text", "lines", "rows", "title", "label") if k in value), None)
         if isinstance(value, list):
@@ -223,10 +117,10 @@ def translations(lang, inputs):
     short = LANGS[lang]
     stem = ROOT / f"source/content/{lang}/vn/vn_{short}"
     glossary = read(ROOT / "source/data/glossary_5lang.json", inputs)
-    texts = dict(KO if lang == "kor" else RU)
-    credits = {f"staff_{n:02}": pair[lang == "rus"] for n, pair in STAFF.items()}
-    sources = {i: "builtin" for i in IDS}
-    credit_sources = dict.fromkeys(credits, "builtin")
+    texts = {}
+    credits = {}
+    sources = {}
+    credit_sources = {}
     for suffix in (".json", "_ui.json", "_bg_cards.json"):
         path = stem.with_name(stem.name + suffix)
         if not path.is_file():
@@ -236,15 +130,16 @@ def translations(lang, inputs):
         ui = doc.get("ui", doc if suffix == "_ui.json" else {})
         for i, key in TITLES.items():
             if key in ui:
-                title = re.sub(r"^[A-O]\s*[·•:—–.\-/]\s*", "", ui[key].strip())
+                title = _UI_PREFIX_RE.sub("", ui[key].strip())
                 require(title, key)
                 texts[i], sources[i] = title, name + "#" + key
         for key, line in doc.get("credits", {}).items():
-            require(key in credits and isinstance(line, str) and line.strip(), key)
+            require(key in STAFF_KEYS and isinstance(line, str) and line.strip(), key)
             credits[key], credit_sources[key] = line.strip(), name
         layer = doc.get("bg_cards", doc if suffix == "_bg_cards.json" else {})
         for i, value in card_values(layer):
             texts[i], sources[i] = value, name + f"#BG{i}"
+    require(credits.keys() == STAFF_KEYS, f"{lang} missing staff credit keys")
     if lang == "rus":
         # BG63 ends in the nominative institution name. Limit this spelling
         # correction to the caption, without replacing inflected prose.
@@ -252,13 +147,18 @@ def translations(lang, inputs):
         texts[63] = texts[63].replace("{atlas_institute}", atlas)
         if texts[63].endswith("Институт Атлас."):
             texts[63] = texts[63].removesuffix("Институт Атлас.") + atlas + "."
+    if lang in ("fra", "spa"):
+        texts[90] = _BG90_OO_RE.sub("○○", texts[90])
     if 62 not in texts:
         texts[62], sources[62] = texts[61], sources[61]
     require(sorted(texts) == IDS and texts[61] == texts[62], f"{lang} BG61/62 mismatch")
     require(texts[90].count("○○") == 1, f"{lang} BG90 must contain the ○○ pair")
-    require("★" in credits["staff_59"], f"{lang} missing Hiiragi mark")
+    marks = "★*" if lang in ("fra", "spa") else "★"
+    require(sum(credits["staff_59"].count(mark) for mark in marks) == 1,
+            f"{lang} expected one Hiiragi mark")
+    script_re = _SCRIPT_RE[lang]
     for i, value in texts.items():
-        require(re.search("[가-힣]" if lang == "kor" else "[А-Яа-яЁё]", value),
+        require(script_re.search(value) and not _CJK_RE.search(value),
                 f"{lang} BG{i} lacks localized text")
     return texts, sources, credits, credit_sources
 
@@ -279,9 +179,13 @@ def font(name, size):
 
 
 def face(name, size, text):
-    missing = {c for c in text if c != "\n" and ord(c) not in cmap(name)}
+    glyph_cmap = cmap(name)
+    missing = {c for c in text if c != "\n" and ord(c) not in glyph_cmap}
     require(not missing, (name, "missing glyphs", missing))
     return font(name, size)
+
+
+# --- Card renderers ---
 
 
 def ink(text, f, stroke=0):
@@ -337,7 +241,7 @@ def location(image, i, lang, text, donor):
     dim = i in (33, 34)
     clean = (donor.filter(ImageFilter.GaussianBlur(3)) if dim else donor).crop(rect)
     band = clean.crop((0, 416-t, r-l, b-t))
-    band = (band.point(lambda v: max(1, round(v * .216))) if dim else Image.new("RGB", band.size, BLACK))
+    band = (band.point(_DIM_BAND_LUT_RGB) if dim else Image.new("RGB", band.size, BLACK))
     clean.paste(band, (0, 416-t))
     blend = Image.new("L", clean.size)
     ImageDraw.Draw(blend).rectangle((4, 4, r-l-5, b-t-5), fill=255)
@@ -382,13 +286,15 @@ def wrap(text, f, preserve_lines=False):
         l, _, r, _ = f.getbbox(line)
         return max(f.getlength(line), r-l) <= 404
 
-    if 1 < len(rows) <= 5 and all(s.strip() and fits(s) for s in rows):
+    if (1 < len(rows) <= 5 and all(s.strip() and fits(s) for s in rows)
+            and not any(s.lstrip()[0] in "!?:;»" for s in rows[1:])
+            and not any(s.rstrip()[-1] in "«¡¿" for s in rows[:-1])):
         return rows
     if preserve_lines:
         return []
-    # Do not split a figure such as 102 500 or leave the sign № on its own.
-    text = re.sub(r"(?<=\d) (?=\d{3}\b)|(?<=№) (?=\d)", "\N{NO-BREAK SPACE}", text)
-    words = re.split(r"[ \t\r\n]+", text)
+    # Do not split a figure such as 102 500, leave №/N°/N.º on its own, or orphan French punctuation.
+    text = _NOBREAK_RE.sub("\N{NO-BREAK SPACE}", " ".join(text.split()))
+    words = [word.replace("\xa0", " ") for word in text.split(" ")]
     # Work backwards, minimizing ragged edges and avoiding isolated last words.
     best = {len(words): (0, [])}
     for a in reversed(range(len(words))):
@@ -402,8 +308,7 @@ def wrap(text, f, preserve_lines=False):
             tail_cost, tail = best[end]
             gap = 404-length
             cost = tail_cost + gap*gap*(.45 if not tail else 1)
-            if tail and words[end-1].lower() in {"и", "а", "но", "в", "с", "к", "на", "от", "из",
-                                                "же", "о", "у", "по", "я", "не", "за", "для", "№"}:
+            if tail and words[end-1].lower() in _WRAP_LINKS:
                 cost += 4500
             if tail and line.endswith((".", "?", "!")):
                 cost -= 650
@@ -419,26 +324,43 @@ def panel(image, i, lang, text, picture):
     image.paste(picture(donor).crop(rect), rect)
     name = "malgunbd.ttf" if lang == "kor" else "georgia.ttf"
     # Prefer the translator's line breaks at a readable size before reflowing.
+    chosen = None
     for preserve in ((True, False) if "\n" in text else (False,)):
         for size in range(18, 13, -1):
             f = face(name, size, text)
             rows = wrap(text, f, preserve)
-            if rows:
+            if not rows:
+                continue
+            rendered = []
+            fits = True
+            for n, line in enumerate(rows):
+                mask, top, _ = bg._render_title_mask(line, f)
+                line_w = f.getlength(line)
+                x, y0 = 155, y+21+22*n+round(size*.33)+top
+                if max(mask.width, line_w) > 404:
+                    fits = False
+                    break
+                bottom = y0 + mask.height + 1
+                if rendered and rendered[-1][3] + 2 > y0:
+                    fits = False
+                    break
+                rendered.append((mask, x, y0, bottom, line_w))
+            if fits:
+                chosen = (size, rows, rendered)
                 break
-        if rows:
+        if chosen:
             break
-    require(rows, ("More than five lines", i, lang))
+    require(chosen is not None, ("Panel fit failed", i, lang))
+    size, rows, rendered = chosen
     require("".join(text.split()) == "".join("".join(rows).split()), ("Dropped text", i))
     boxes = []
     # A common baseline avoids jumps between lines with and without descenders.
-    for n, line in enumerate(rows):
-        mask, top, _ = bg._render_title_mask(line, f)
-        x, y0 = 155, y+21+22*n+round(size*.33)+top
-        require(max(mask.width, f.getlength(line)) <= 404, ("Panel overflow", i, line))
+    for (mask, x, y0, _, line_w), line in zip(rendered, rows, strict=True):
+        require(max(mask.width, line_w) <= 404, ("Panel overflow", i, line))
         require(not boxes or boxes[-1][3]+2 <= y0, ("Panel collision", i, line))
         boxes.append(shadow(image, mask, (x, y0), rect))
     return {"font": name, "font_size": size, "rows": rows, "ink": boxes,
-            "widths": [round(f.getlength(s), 2) for s in rows]}
+            "widths": [round(item[4], 2) for item in rendered]}
 
 
 def alerts(image, i, lang, texts, picture):
@@ -506,9 +428,9 @@ def fighting(text, lang, width):
     masks = [slant(ink(s, f, 3 if lang == "kor" else 2), .21) for s in (lead, tail)]
     # Reserve the untouched pair of tall, slanted rings even for a long translation.
     ring = bg.fighting_chapter_ring((22, 33))
-    scale = min(33/max(m.height for m in masks), (width-62)/sum(m.width for m in masks))
-    parts = [fit(m, round(33*m.height/max(p.height for p in masks)), round(m.width*scale))
-             for m in masks]
+    max_h = max(m.height for m in masks)
+    scale = min(33/max_h, (width-62)/sum(m.width for m in masks))
+    parts = [fit(m, round(33*m.height/max_h), round(m.width*scale)) for m in masks]
     w = sum(p.width for p in parts)+62
     require(w <= width and 2*ring.width+2+16 == 62, "BG90 ring spacing")
     out = Image.new("L", (w, 33))
@@ -516,7 +438,7 @@ def fighting(text, lang, width):
     for x in (parts[0].width+8, parts[0].width+32):
         out.paste(ring, (x, 0))
         # The hole must be enclosed after rasterization, with no solid disc or gap.
-        test = out.crop((x, 0, x+22, 33)).point(lambda v: 255 if v > 70 else 0)
+        test = out.crop((x, 0, x+22, 33)).point(_RING_BIN_LUT)
         require(test.getpixel((11, 16)) == 0 and test.getbbox(), "Solid BG90 ring")
         ImageDraw.floodfill(test, (11, 16), 128)
         require(all(test.getpixel(p) != 128 for p in ((0, 0), (21, 32))), "Open BG90 ring")
@@ -537,7 +459,7 @@ def chapter_mask(i, lang, text, width):
     name = {83: "segoesc.ttf", 98: "timesbd.ttf"}.get(i, "georgia.ttf")
     f = face(name, 144, text)
     glyphs, top, _ = bg._render_title_mask(text, f)
-    cap = ink("Н", f).height
+    cap = ink("H" if lang in ("fra", "spa") else "Н", f).height
     h = min(37, round(glyphs.height * (28 if i == 98 else 27) / cap))
     y = max(211, min(249-h, 244+round(top*h/glyphs.height)))
     return name, fit(glyphs, h, width), y
@@ -604,9 +526,17 @@ def chapter(image, source, i, lang, text):
             "frame": [left, right, new_leg] if frame else None}
 
 
+# --- Credits roll & verification ---
+
+
 def staff_spans(text, name, size, draw):
+    if not text:
+        return []
+    if "★" not in text:
+        f = face(name, size, text)
+        return [(text, f, draw.textlength(text, f), name)]
     runs = []
-    for part in re.split("(★)", text):
+    for part in _STAR_SPLIT_RE.split(text):
         if part:
             selected = "seguisym.ttf" if part == "★" and ord(part) not in cmap(name) else name
             f = face(selected, size, part)
@@ -626,11 +556,15 @@ def staff(lang, credits, sources, slots):
         slot = int(key[-2:])
         name = (("malgunbd.ttf" if slot in HEADINGS else "malgun.ttf") if lang == "kor" else
                 ("segoeuib.ttf" if slot in HEADINGS else "segoeui.ttf"))
-        left, sep, right = line.partition("　")
+        # Retain the source tokens in layout["text"] for the release input check.
+        rendered = line.replace("　", "  ")
+        if key == "staff_59" and lang in ("fra", "spa"):
+            rendered = rendered.replace("*", "★")
+        left, sep, right = rendered.partition("  ")
         if slot in HEADINGS:
-            left, right = line.replace("　", "  "), ""
+            left, right = rendered, ""
         elif not sep:
-            left, right = "", line
+            left, right = "", rendered
         for size in range(20, 12, -1):
             sides = [staff_spans(s, name, size, draw) for s in (left, right)]
             widths = [sum(run[2] for run in runs) for runs in sides]
@@ -641,7 +575,7 @@ def staff(lang, credits, sources, slots):
         region = (0, slot*60, 512, slot*60+40)
         boxes = []
         for runs, x in zip(sides, (32, 480-widths[1]), strict=True):
-            for part, f, advance, selected in runs:
+            for part, f, advance, _ in runs:
                 box = draw.textbbox((x, y), part, font=f, anchor="lm")
                 require(inside(box, region), ("Credit outside slot", key, box))
                 draw.text((x, y), part, font=f, fill=WHITE, anchor="lm")
@@ -686,14 +620,15 @@ def check_card(result, source, layout):
         paper = source.getpixel(rect[:2])
         current = bg._chapter_frame(result, rect, paper)
         require(current and current[:2] == (left, right), ("Subtitle frame drift", current))
+        px = result.load()
         for y in (251, 268):
-            require(all(abs(result.getpixel((x, y))[0]-paper[0]) > 90
+            require(all(abs(px[x, y][0]-paper[0]) > 90
                         for x in range(left+5, right-3)), ("Broken frame", frame, y))
         if leg is not None:
             old = bg._chapter_frame(source, rect, paper)[2]
             require(source.crop((old-2, 261, old+3, 369)).tobytes() ==
                     result.crop((leg-2, 261, leg+3, 369)).tobytes(), ("Rule edge changed", frame))
-            require(all(any(abs(result.getpixel((x, y))[0]-paper[0]) > 90 for y in (369, 370, 371))
+            require(all(any(abs(px[x, y][0]-paper[0]) > 90 for y in (369, 370, 371))
                         for x in range(leg, 640)), ("Broken lower rule", frame))
 
 
@@ -713,6 +648,9 @@ def render(i, source, lang, texts, picture):
     info.setdefault("regions", rects)
     info.update(id=i, text=texts[i])
     return image, info
+
+
+# --- Contact sheets & build ---
 
 
 def review_sheet(size, title, label):
@@ -738,17 +676,19 @@ def bg_contact(lang, cards):
 
 
 def credit_contact(staffs, logo, slots):
-    sheet = review_sheet((1120, 210+40*len(slots)), "MELTY BLOOD   /   Re-ACT", "STAFF    /    SOURCE SLOTS")
+    sheet = review_sheet((80 + len(staffs) * 532, 210 + 40 * len(slots)),
+                         "MELTY BLOOD   /   Re-ACT", "STAFF    /    SOURCE SLOTS")
     draw = ImageDraw.Draw(sheet)
+    for row, slot in enumerate(slots):
+        y = 190 + row * 40
+        draw.text((48, y + 20), f"{slot:02}", anchor="mm", font=font("segoeui.ttf", 14), fill="#a5d8ff")
     for n, (lang, image) in enumerate(staffs.items()):
-        x = (20, 588)[n]
-        draw.text((x+8, 70), lang.upper(), font=font("segoeuib.ttf", 18), fill="#a5d8ff")
+        x = 80 + n * 532
+        draw.text((x + 8, 70), lang.upper(), font=font("segoeuib.ttf", 18), fill="#a5d8ff")
         sheet.paste(logo, (x, 100), logo)
         for row, slot in enumerate(slots):
-            y = 190+row*40
-            sheet.paste(image.crop((0, slot*60, 512, slot*60+40)), (x, y))
-            draw.text((560, y+20), f"{slot:02}", anchor="mm", font=font("segoeui.ttf", 14),
-                      fill="#a5d8ff")
+            y = 190 + row * 40
+            sheet.paste(image.crop((0, slot * 60, 512, slot * 60 + 40)), (x, y))
     return sheet
 
 
@@ -759,7 +699,7 @@ def extra_58(package, inputs):
     from unpack_mb2002 import decode_llif
 
     path = Path(os.environ.get("MB2002_DATA02", ROOT / ".build/mb2002_iso/MeltyBlood/data02.p"))
-    inputs["archive:data02.p"] = digest(path.read_bytes())
+    inputs["archive:data02.p"] = sha256_file(path)
     require(inputs["archive:data02.p"] == package["source_archives"]["data02.p"]["sha256"],
             "Unexpected data02.p")
     archive = Pack(path)
@@ -770,39 +710,50 @@ def extra_58(package, inputs):
 
 
 def build(verify):
-    inputs = {relative(p): digest(p.read_bytes()) for p in (Path(__file__).resolve(), Path(bg.__file__))}
+    inputs = {relative(p): sha256_file(p) for p in (Path(__file__).resolve(), Path(bg.__file__))}
     package = read(PACKAGE / "manifest.json", inputs)
     v2 = read(V2 / "vn_v2_manifest.json", inputs)
     require(v2["checks"]["jpn_backgrounds"] == "stock", "Expected stock Japanese art")
     jp = read(ROOT / "source/content/jpn/vn/vn_jp.json", inputs)
     require(set(jp["ui"]) >= set(TITLES.values()), "Japanese chapter IDs changed")
     paths = {k: int(m[1]) for k in package["files"]
-             if (m := re.fullmatch(r"(?:prologue/)?backgrounds/BG(\d+)\.png", k)) and bg.regions(int(m[1]))}
+             if (m := _BG_FILE_RE.fullmatch(k)) and bg.regions(int(m[1]))}
     require(len(paths) == 50 and sum(p.startswith("prologue/") for p in paths) == 6
-            and set(IDS)-set(paths.values()) == {58} and list(paths.values()).count(34) == 2,
+            and IDS_SET - set(paths.values()) == {58} and list(paths.values()).count(34) == 2,
             "Unexpected runtime background inventory")
     files, summaries, staffs = {}, {}, {}
 
     def stock(base, name):
         raw = (base / name).read_bytes()
         table = v2 if base == V2 else package
-        require(digest(raw) == table["files"][name]["sha256"], ("Stale input", name))
-        inputs[relative(base / name)] = digest(raw)
+        checksum = digest(raw)
+        require(checksum == table["files"][name]["sha256"], ("Stale input", name))
+        inputs[relative(base / name)] = checksum
         return raw
 
     @lru_cache(None)
     def picture(i):
         return checked_image(stock(PACKAGE, f"backgrounds/BG{i:02}.png"))
 
+    @lru_cache(None)
+    def jpn_card(path):
+        return checked_image(stock(V2, "jpn/vn/" + path))
+
+    out_root = OUT.resolve()
+
     def output(name, raw):
         path = OUT / name
-        require(path.resolve().is_relative_to(OUT.resolve()), "Invalid output name")
+        require(path.resolve().is_relative_to(out_root), "Invalid output name")
         if not verify:
             path.parent.mkdir(parents=True, exist_ok=True)
             if not path.exists() or path.read_bytes() != raw:
                 tmp = path.with_suffix(path.suffix+".tmp")
-                tmp.write_bytes(raw)
-                tmp.replace(path)
+                try:
+                    tmp.write_bytes(raw)
+                    tmp.replace(path)
+                except BaseException:
+                    tmp.unlink(missing_ok=True)
+                    raise
         require(path.is_file() and path.read_bytes() == raw, ("Missing or stale output", name))
 
     def emit(name, image, raw=None, **details):
@@ -819,10 +770,13 @@ def build(verify):
     logo_raw = stock(PACKAGE, "ui/title_logo.png")
     logo = checked_image(logo_raw, "RGBA", (512, 75))
     require(digest(logo_raw) == LOGO_SHA and jp["ui"]["title"] == "MELTY BLOOD", "Logo needs review")
-    for src in ("jpn", "eng", "zh"):
-        require(stock(V2, src+"/vn/ui/title_logo.png") == logo_raw, ("Unshared logo", src))
+    if "common/vn/ui/title_logo.png" in v2["files"]:
+        require(stock(V2, "common/vn/ui/title_logo.png") == logo_raw, "Unshared logo")
+    else:
+        for src in ("jpn", "eng", "zh"):
+            require(stock(V2, src+"/vn/ui/title_logo.png") == logo_raw, ("Unshared logo", src))
     slots = occupied(checked_image(stock(PACKAGE, "credits/staff.png"), "RGB", (512, 4800)))
-    require(slots == sorted(STAFF) == sorted(int(k[-2:]) for k in jp["credits"]) and len(slots) == 41,
+    require(slots == list(STAFF_SLOTS) == sorted(int(k[-2:]) for k in jp["credits"]) and len(slots) == 41,
             "Staff source slot mismatch")
     extra = extra_58(package, inputs)
     for lang in LANGS:
@@ -830,7 +784,7 @@ def build(verify):
         base = lang+"/vn/"
         cards = {}
         for path, i in sorted(paths.items()):
-            original = checked_image(stock(V2, "jpn/vn/"+path))
+            original = jpn_card(path)
             result, layout = render(i, original, lang, texts, picture)
             cards[path] = emit(base+path, result, source=sources[i], **layout)
             check_card(cards[path], original, layout)
@@ -852,11 +806,11 @@ def build(verify):
             "max_panel_width": max(max(files[base+p]["widths"]) for p, i in paths.items() if i in bg.CALCULATIONS),
             "blank_cards": 0, "overflow": 0, "clipped": 0, "outside_region_changes": 0,
         }
-        actual = {p.relative_to(OUT).as_posix() for p in (OUT/lang).rglob("*") if p.is_file()}
-        require(actual == {k for k in files if k.startswith(base)}, ("Unexpected runtime files", lang))
-    emit("review_vn_credits_kor_rus.png", credit_contact(staffs, logo, slots))
+        require_file_set(OUT, {k for k in files if k.startswith(base)},
+                         ("Unexpected runtime files", lang), lang)
+    emit("review_vn_credits_4lang.png", credit_contact(staffs, logo, slots))
     manifest = {"schema": "vn-art-5lang-v1", "languages": list(LANGS), "inputs": inputs,
-                "fonts": {name: digest((FONTS/name).read_bytes()) for name in sorted(used_fonts)},
+                "fonts": {name: sha256_file(FONTS / name) for name in sorted(used_fonts)},
                 "title_logo": {"text": "MELTY BLOOD", "shared": True, "sha256": LOGO_SHA},
                 "checks": summaries, "files": files}
     output("manifest.json", (json.dumps(manifest, ensure_ascii=False, indent=2)+"\n").encode("utf-8"))
@@ -871,4 +825,3 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify-only", action="store_true", help="Regenerate in memory and compare to disk")
     build(parser.parse_args().verify_only)
-

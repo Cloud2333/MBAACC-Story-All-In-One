@@ -295,6 +295,12 @@
       ],
       "rus": [
         "G-Акиха"
+      ],
+      "fra": [
+        "G-Akiha"
+      ],
+      "spa": [
+        "G-Akiha"
       ]
     },
     "st_name00_16.dds": "st_name00_03.dds",
@@ -303,7 +309,9 @@
       "eng": "steam/eng",
       "zh": "localized/jpn",
       "kor": "i18n_5lang_art/apm_vs_eboss_legacy/kor",
-      "rus": "i18n_5lang_art/apm_vs_eboss_legacy/rus"
+      "rus": "i18n_5lang_art/apm_vs_eboss_legacy/rus",
+      "fra": "i18n_5lang_art/apm_vs_eboss_legacy/fra",
+      "spa": "i18n_5lang_art/apm_vs_eboss_legacy/spa"
     }
   },
   "menu": {
@@ -327,6 +335,14 @@
     "rus": {
       "label": "AA БОСС-РАШ",
       "hint": "Пройдите «Босс-раш» из PS2-версии Actress Again (8 боёв и тайный соперник)."
+    },
+    "fra": {
+      "label": "BOSS RUSH AA",
+      "hint": "Jouez au Boss Rush d'Actress Again sur PS2 (8 combats + un adversaire secret)."
+    },
+    "spa": {
+      "label": "BOSS RUSH AA",
+      "hint": "Supera el Boss Rush de Actress Again para PS2 (8 combates + un rival secreto)."
     }
   },
   "audio": {

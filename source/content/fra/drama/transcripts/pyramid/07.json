@@ -1,0 +1,606 @@
+{
+  "id": "pyramid/07",
+  "locale": "fra",
+  "cues": [
+    {
+      "start_ms": 1665,
+      "end_ms": 4540,
+      "speaker": "akiha",
+      "fra": "On dirait que nous voici au terminus."
+    },
+    {
+      "start_ms": 4810,
+      "end_ms": 10605,
+      "speaker": "ries",
+      "fra": "Hum. Pour une salle de boss, elle a un petit côté... inachevé."
+    },
+    {
+      "start_ms": 10685,
+      "end_ms": 12915,
+      "speaker": "satsuki",
+      "fra": "On dirait un chantier."
+    },
+    {
+      "start_ms": 12995,
+      "end_ms": 14925,
+      "speaker": "kohaku",
+      "fra": "Ah, la voilà, la voilà !"
+    },
+    {
+      "start_ms": 15005,
+      "end_ms": 16695,
+      "speaker": "kohaku",
+      "fra": "Hé, Ozzie !"
+    },
+    {
+      "start_ms": 17290,
+      "end_ms": 18890,
+      "speaker": "sion",
+      "fra": "Ozzie ?"
+    },
+    {
+      "start_ms": 20080,
+      "end_ms": 22320,
+      "speaker": "osiris",
+      "fra": "Yo, mate un peu ça, Kohakky !"
+    },
+    {
+      "start_ms": 22490,
+      "end_ms": 25530,
+      "speaker": "osiris",
+      "fra": "Mais ici, c'est la chambre funéraire, trône de la mort."
+    },
+    {
+      "start_ms": 25915,
+      "end_ms": 29050,
+      "speaker": "osiris",
+      "fra": "Même inachevée, même provisoire,"
+    },
+    {
+      "start_ms": 29180,
+      "end_ms": 31895,
+      "speaker": "osiris",
+      "fra": "elle est interdite aux vivants."
+    },
+    {
+      "start_ms": 32445,
+      "end_ms": 35225,
+      "speaker": "osiris",
+      "fra": "Partez sur-le-champ. Ou mourez."
+    },
+    {
+      "start_ms": 35675,
+      "end_ms": 38290,
+      "speaker": "ries",
+      "fra": "Oh, elle est minuscule..."
+    },
+    {
+      "start_ms": 38370,
+      "end_ms": 42125,
+      "speaker": "ries",
+      "fra": "Avec ces couleurs, on dirait un champignon vénéneux."
+    },
+    {
+      "start_ms": 42205,
+      "end_ms": 43830,
+      "speaker": "satsuki",
+      "fra": "Trop mignonne !"
+    },
+    {
+      "start_ms": 43910,
+      "end_ms": 51265,
+      "speaker": "sion",
+      "fra": "Assez, Osiris Mk. II. J'exerce mes droits de créatrice. Annulez l'ordre non autorisé en cours."
+    },
+    {
+      "start_ms": 51345,
+      "end_ms": 53750,
+      "speaker": "sion",
+      "fra": "Retour au début de la commande initiale !"
+    },
+    {
+      "start_ms": 54195,
+      "end_ms": 55145,
+      "speaker": "osiris",
+      "fra": "Refusé."
+    },
+    {
+      "start_ms": 55225,
+      "end_ms": 56825,
+      "speaker": "sion",
+      "fra": "Quoi... ?!"
+    },
+    {
+      "start_ms": 57555,
+      "end_ms": 59595,
+      "speaker": "akiha",
+      "fra": "Voilà un refus d'obéir sans détour."
+    },
+    {
+      "start_ms": 59675,
+      "end_ms": 63450,
+      "speaker": "sion",
+      "fra": "Tant pis. Osiris Mk. II, arrêt forcé de toutes les fonctions !"
+    },
+    {
+      "start_ms": 63550,
+      "end_ms": 64270,
+      "speaker": "osiris",
+      "fra": "Et je refuse !"
+    },
+    {
+      "start_ms": 64350,
+      "end_ms": 65915,
+      "speaker": "sion",
+      "fra": "Comment ?!"
+    },
+    {
+      "start_ms": 65995,
+      "end_ms": 73860,
+      "speaker": "osiris",
+      "fra": "Votre ligne est hors service. Veuillez vérifier votre code et rappeler."
+    },
+    {
+      "start_ms": 73940,
+      "end_ms": 76445,
+      "speaker": "satsuki",
+      "fra": "Oh, ça ressemble presque à un dialogue !"
+    },
+    {
+      "start_ms": 76525,
+      "end_ms": 79130,
+      "speaker": "akiha",
+      "fra": "Elle ne vous obéit pas le moins du monde."
+    },
+    {
+      "start_ms": 79350,
+      "end_ms": 80490,
+      "speaker": "sion",
+      "fra": "C'est..."
+    },
+    {
+      "start_ms": 80570,
+      "end_ms": 85370,
+      "speaker": "sion",
+      "fra": "Le code de télécommande est incorrect. Communication refusée."
+    },
+    {
+      "start_ms": 85665,
+      "end_ms": 88165,
+      "speaker": "ries",
+      "fra": "Je m'y connais peu en mécanique,"
+    },
+    {
+      "start_ms": 88245,
+      "end_ms": 91970,
+      "speaker": "ries",
+      "fra": "mais un bon coup à 45 degrés, ça ne la remettrait pas d'aplomb ?"
+    },
+    {
+      "start_ms": 92170,
+      "end_ms": 96565,
+      "speaker": "satsuki",
+      "fra": "Ries, c'est comme ça qu'on réparait les vieilles télés."
+    },
+    {
+      "start_ms": 96645,
+      "end_ms": 101155,
+      "speaker": "sion",
+      "fra": "Je pourrai piloter Osiris Mk. II en reliant l'Etherlite à son cœur !"
+    },
+    {
+      "start_ms": 101235,
+      "end_ms": 104310,
+      "speaker": "osiris",
+      "fra": "Or, je suis votre passé."
+    },
+    {
+      "start_ms": 104435,
+      "end_ms": 107450,
+      "speaker": "osiris",
+      "fra": "Vos moindres gestes ont donc déjà été anticipés."
+    },
+    {
+      "start_ms": 107685,
+      "end_ms": 111705,
+      "speaker": "osiris",
+      "fra": "Etherlite et armes à feu sont interdits dans cette chambre funéraire."
+    },
+    {
+      "start_ms": 111815,
+      "end_ms": 112485,
+      "speaker": "sion",
+      "fra": "Hein ?!"
+    },
+    {
+      "start_ms": 112565,
+      "end_ms": 120370,
+      "speaker": "satsuki",
+      "fra": "Euh... Je crois que tu devrais renoncer à changer toute la Terre en tombeau. C'est pas bien."
+    },
+    {
+      "start_ms": 120580,
+      "end_ms": 121930,
+      "speaker": "osiris",
+      "fra": "Satsuki."
+    },
+    {
+      "start_ms": 122010,
+      "end_ms": 126950,
+      "speaker": "osiris",
+      "fra": "Dois-je déployer ici mon ultime technique, « La lettre d'amour jamais envoyée » ?"
+    },
+    {
+      "start_ms": 126950,
+      "end_ms": 127600,
+      "speaker": "satsuki",
+      "fra": "Ah... !"
+    },
+    {
+      "start_ms": 127680,
+      "end_ms": 130330,
+      "speaker": "ries",
+      "fra": "Ouh là, Satsuki est figée."
+    },
+    {
+      "start_ms": 130555,
+      "end_ms": 133150,
+      "speaker": "ries",
+      "fra": "Je crois que c'est à moi d'intervenir."
+    },
+    {
+      "start_ms": 133230,
+      "end_ms": 134420,
+      "speaker": "osiris",
+      "fra": "Une salle d'écoute."
+    },
+    {
+      "start_ms": 134500,
+      "end_ms": 135530,
+      "speaker": "ries",
+      "fra": "Hein ?"
+    },
+    {
+      "start_ms": 135610,
+      "end_ms": 137585,
+      "speaker": "osiris",
+      "fra": "Un café manga privé."
+    },
+    {
+      "start_ms": 137665,
+      "end_ms": 138755,
+      "speaker": "ries",
+      "fra": "Oh..."
+    },
+    {
+      "start_ms": 138835,
+      "end_ms": 140880,
+      "speaker": "osiris",
+      "fra": "Un studio d'enregistrement."
+    },
+    {
+      "start_ms": 141075,
+      "end_ms": 142435,
+      "speaker": "ries",
+      "fra": "C-c'est..."
+    },
+    {
+      "start_ms": 142515,
+      "end_ms": 143780,
+      "speaker": "sion",
+      "fra": "Ries ?"
+    },
+    {
+      "start_ms": 143860,
+      "end_ms": 145460,
+      "speaker": "ries",
+      "fra": "Pardonne-moi, Sion !"
+    },
+    {
+      "start_ms": 145540,
+      "end_ms": 148625,
+      "speaker": "ries",
+      "fra": "Après avoir vu cette salle de concert, comment dire non ?"
+    },
+    {
+      "start_ms": 148625,
+      "end_ms": 150070,
+      "speaker": "ries",
+      "fra": "J'en suis incapable !"
+    },
+    {
+      "start_ms": 150070,
+      "end_ms": 153815,
+      "speaker": "sion",
+      "fra": "Ah, vraiment ! Vous ne résistez à aucune tentation !"
+    },
+    {
+      "start_ms": 154080,
+      "end_ms": 156360,
+      "speaker": "sion",
+      "fra": "Pas le choix. Repli immédiat !"
+    },
+    {
+      "start_ms": 156440,
+      "end_ms": 157695,
+      "speaker": "sion",
+      "fra": "Satsuki ! Ries !"
+    },
+    {
+      "start_ms": 157775,
+      "end_ms": 158425,
+      "speaker": "satsuki",
+      "fra": "Hein ?!"
+    },
+    {
+      "start_ms": 158220,
+      "end_ms": 159820,
+      "speaker": "ries",
+      "fra": "Ouh là..."
+    },
+    {
+      "start_ms": 162015,
+      "end_ms": 163575,
+      "speaker": "akiha",
+      "fra": "Mademoiselle Ferraille ?"
+    },
+    {
+      "start_ms": 163655,
+      "end_ms": 165495,
+      "speaker": "akiha",
+      "fra": "Et moi, que me réservez-vous ?"
+    },
+    {
+      "start_ms": 165565,
+      "end_ms": 166605,
+      "speaker": "kohaku",
+      "fra": "Hyaaa !"
+    },
+    {
+      "start_ms": 166475,
+      "end_ms": 168970,
+      "speaker": "akiha",
+      "fra": "Ah, mais... K-Kohaku ?!"
+    },
+    {
+      "start_ms": 169050,
+      "end_ms": 171145,
+      "speaker": "akiha",
+      "fra": "Serais-tu sous son emprise ?!"
+    },
+    {
+      "start_ms": 171225,
+      "end_ms": 172160,
+      "speaker": "kohaku",
+      "fra": "Oh, non !"
+    },
+    {
+      "start_ms": 172240,
+      "end_ms": 173730,
+      "speaker": "kohaku",
+      "fra": "Le club que préside Ozzie,"
+    },
+    {
+      "start_ms": 174055,
+      "end_ms": 176745,
+      "speaker": "kohaku",
+      "fra": "« Nullité et ambition font briller la Terre »,"
+    },
+    {
+      "start_ms": 176825,
+      "end_ms": 178670,
+      "speaker": "kohaku",
+      "fra": "j'en approuve pleinement le but !"
+    },
+    {
+      "start_ms": 179005,
+      "end_ms": 180585,
+      "speaker": "akiha",
+      "fra": "N-nullité et ambition ?!"
+    },
+    {
+      "start_ms": 180665,
+      "end_ms": 181800,
+      "speaker": "akiha",
+      "fra": "Pas rêve et espoir ?!"
+    },
+    {
+      "start_ms": 181880,
+      "end_ms": 182660,
+      "speaker": "kohaku",
+      "fra": "Oui !"
+    },
+    {
+      "start_ms": 182740,
+      "end_ms": 184140,
+      "speaker": "kohaku",
+      "fra": "Un cœur qui brûle du feu"
+    },
+    {
+      "start_ms": 184395,
+      "end_ms": 186080,
+      "speaker": "kohaku",
+      "fra": "noir d'une ambition démesurée,"
+    },
+    {
+      "start_ms": 186440,
+      "end_ms": 187620,
+      "speaker": "kohaku",
+      "fra": "et le cristal"
+    },
+    {
+      "start_ms": 187675,
+      "end_ms": 190285,
+      "speaker": "kohaku",
+      "fra": "d'une âme de raté fermée au monde extérieur,"
+    },
+    {
+      "start_ms": 190365,
+      "end_ms": 191880,
+      "speaker": "kohaku",
+      "fra": "et la Terre scintillera"
+    },
+    {
+      "start_ms": 191965,
+      "end_ms": 193855,
+      "speaker": "kohaku",
+      "fra": "comme une boule à facettes !"
+    },
+    {
+      "start_ms": 193935,
+      "end_ms": 196615,
+      "speaker": "kohaku",
+      "fra": "Une société secrète délicieusement défaitiste !"
+    },
+    {
+      "start_ms": 196695,
+      "end_ms": 197975,
+      "speaker": "osiris",
+      "fra": "Très bien."
+    },
+    {
+      "start_ms": 198055,
+      "end_ms": 201110,
+      "speaker": "osiris",
+      "fra": "Un tampon « Pierre philosophale »."
+    },
+    {
+      "start_ms": 201810,
+      "end_ms": 205105,
+      "speaker": "kohaku",
+      "fra": "Merci, Ozzie ! Et comme c'est une boule à facettes,"
+    },
+    {
+      "start_ms": 205305,
+      "end_ms": 208485,
+      "speaker": "kohaku",
+      "fra": "même pour briller, on s'en remet aux autres !"
+    },
+    {
+      "start_ms": 208565,
+      "end_ms": 211545,
+      "speaker": "akiha",
+      "fra": "Là n'est pas la question ! Ça suffit !"
+    },
+    {
+      "start_ms": 211850,
+      "end_ms": 214535,
+      "speaker": "kohaku",
+      "fra": "Hiii ! Du niveau olympique,"
+    },
+    {
+      "start_ms": 214535,
+      "end_ms": 216750,
+      "speaker": "kohaku",
+      "fra": "cette projection d'épaule à un bras !"
+    },
+    {
+      "start_ms": 218975,
+      "end_ms": 220025,
+      "speaker": "kohaku",
+      "fra": "Couic..."
+    },
+    {
+      "start_ms": 220565,
+      "end_ms": 221615,
+      "speaker": "akiha",
+      "fra": "Bien..."
+    },
+    {
+      "start_ms": 222340,
+      "end_ms": 225150,
+      "speaker": "akiha",
+      "fra": "Ma chère et insupportable domestique..."
+    },
+    {
+      "start_ms": 225175,
+      "end_ms": 227535,
+      "speaker": "akiha",
+      "fra": "Comment avez-vous osé la duper ?"
+    },
+    {
+      "start_ms": 227655,
+      "end_ms": 229660,
+      "speaker": "osiris",
+      "fra": "Elle m'a dérangée en plein travail :"
+    },
+    {
+      "start_ms": 229740,
+      "end_ms": 232140,
+      "speaker": "osiris",
+      "fra": "« Avec cette pièce, rendement fois 300 ! »"
+    },
+    {
+      "start_ms": 232140,
+      "end_ms": 234035,
+      "speaker": "osiris",
+      "fra": "C'est moi qu'on a dupée."
+    },
+    {
+      "start_ms": 234370,
+      "end_ms": 234690,
+      "speaker": "akiha",
+      "fra": "Ah ?"
+    },
+    {
+      "start_ms": 234770,
+      "end_ms": 235900,
+      "speaker": "kohaku",
+      "fra": "Hmm..."
+    },
+    {
+      "start_ms": 235980,
+      "end_ms": 237740,
+      "speaker": "kohaku",
+      "fra": "Mmm... Mmm..."
+    },
+    {
+      "start_ms": 237820,
+      "end_ms": 240695,
+      "speaker": "kohaku",
+      "fra": "Trois cents fois..."
+    },
+    {
+      "start_ms": 240775,
+      "end_ms": 242255,
+      "speaker": "osiris",
+      "fra": "Plus qu'une duperie..."
+    },
+    {
+      "start_ms": 242335,
+      "end_ms": 244130,
+      "speaker": "osiris",
+      "fra": "Sans achat, elle ne partait pas."
+    },
+    {
+      "start_ms": 244210,
+      "end_ms": 247545,
+      "speaker": "osiris",
+      "fra": "Et si je peux aujourd'hui désobéir à ma créatrice,"
+    },
+    {
+      "start_ms": 247625,
+      "end_ms": 249230,
+      "speaker": "osiris",
+      "fra": "c'est la faute de Kohakky."
+    },
+    {
+      "start_ms": 249310,
+      "end_ms": 250820,
+      "speaker": "kohaku",
+      "fra": "Achetez-en une,"
+    },
+    {
+      "start_ms": 250900,
+      "end_ms": 253910,
+      "speaker": "kohaku",
+      "fra": "et je m'en vais tout de suite... Rrron..."
+    },
+    {
+      "start_ms": 262615,
+      "end_ms": 265815,
+      "speaker": "akiha",
+      "fra": "De grâce, pas un mot à Sion et aux autres..."
+    }
+  ]
+}

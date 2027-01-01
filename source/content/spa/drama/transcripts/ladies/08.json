@@ -1,0 +1,408 @@
+{
+  "source_sha256": "29d676b2834f90e9fd97e35711c695ceef84f455ce7ece9c80b02335b9a75f3a",
+  "duration_ms": 208827,
+  "cues": [
+    {
+      "start_ms": 2045,
+      "end_ms": 6600,
+      "speaker": "satsuki",
+      "spa": "¡Uaaaa! ¡Ja, ja, ja, ja!"
+    },
+    {
+      "start_ms": 7560,
+      "end_ms": 11510,
+      "speaker": "sion",
+      "spa": "No sabía que se pudiera reservar la piscina entera por la noche."
+    },
+    {
+      "start_ms": 11720,
+      "end_ms": 13065,
+      "speaker": "sion",
+      "spa": "Por todo lo de hoy..."
+    },
+    {
+      "start_ms": 13145,
+      "end_ms": 16915,
+      "speaker": "arc",
+      "spa": "Sí, con todo lo que me hiciste pasar..."
+    },
+    {
+      "start_ms": 16995,
+      "end_ms": 22365,
+      "speaker": "arc",
+      "spa": "Jamás pensé que llegaría el día en que me bronceara."
+    },
+    {
+      "start_ms": 22445,
+      "end_ms": 27990,
+      "speaker": "sion",
+      "spa": "Lo siento. Fue una decisión de último momento. No sé cómo disculparme con usted..."
+    },
+    {
+      "start_ms": 28070,
+      "end_ms": 31225,
+      "speaker": "arc",
+      "spa": "Mmm... Bueno, da igual."
+    },
+    {
+      "start_ms": 31485,
+      "end_ms": 36065,
+      "speaker": "arc",
+      "spa": "La verdad, tenía curiosidad por ver qué tal me quedaba el bronceado."
+    },
+    {
+      "start_ms": 36145,
+      "end_ms": 40275,
+      "speaker": "arc",
+      "spa": "Si me quedo así un tiempo, ¿no crees que Shiki se llevará una sorpresa?"
+    },
+    {
+      "start_ms": 40355,
+      "end_ms": 44610,
+      "speaker": "sion",
+      "spa": "Bueno... Sí, ya me imagino la cara que pondrá Shiki..."
+    },
+    {
+      "start_ms": 44690,
+      "end_ms": 49090,
+      "speaker": "arc",
+      "spa": "Además, si quieres dar las gracias, ¿por qué no se las das a quien hizo todo?"
+    },
+    {
+      "start_ms": 49170,
+      "end_ms": 53000,
+      "speaker": "arc",
+      "spa": "Yo no hice absolutamente nada. ¿Verdad, hermanita?"
+    },
+    {
+      "start_ms": 53080,
+      "end_ms": 58425,
+      "speaker": "akiha",
+      "spa": "Hum. Tampoco es que interviniera por gusto."
+    },
+    {
+      "start_ms": 58750,
+      "end_ms": 60835,
+      "speaker": "akiha",
+      "spa": "Fue una mera transacción."
+    },
+    {
+      "start_ms": 60915,
+      "end_ms": 64250,
+      "speaker": "sion",
+      "spa": "Es cierto. Gracias, Akiha."
+    },
+    {
+      "start_ms": 64405,
+      "end_ms": 66525,
+      "speaker": "sion",
+      "spa": "Hiciste tanto por nosotras..."
+    },
+    {
+      "start_ms": 66605,
+      "end_ms": 68810,
+      "speaker": "akiha",
+      "spa": "No tienes por qué preocuparte."
+    },
+    {
+      "start_ms": 68890,
+      "end_ms": 70995,
+      "speaker": "akiha",
+      "spa": "Por lo que me contaron,"
+    },
+    {
+      "start_ms": 71075,
+      "end_ms": 74360,
+      "speaker": "akiha",
+      "spa": "la idea de ir al mar fue de la señorita Arcueid, ¿verdad?"
+    },
+    {
+      "start_ms": 74620,
+      "end_ms": 77055,
+      "speaker": "akiha",
+      "spa": "Y fue allí donde se metieron en problemas."
+    },
+    {
+      "start_ms": 77135,
+      "end_ms": 79470,
+      "speaker": "akiha",
+      "spa": "En todo caso, ustedes son las víctimas."
+    },
+    {
+      "start_ms": 79815,
+      "end_ms": 81645,
+      "speaker": "akiha",
+      "spa": "Al enterarme de algo así,"
+    },
+    {
+      "start_ms": 81725,
+      "end_ms": 84615,
+      "speaker": "akiha",
+      "spa": "quise compensarlas de alguna manera."
+    },
+    {
+      "start_ms": 84695,
+      "end_ms": 86295,
+      "speaker": "akiha",
+      "spa": "Para eso somos amigas, ¿no?"
+    },
+    {
+      "start_ms": 86535,
+      "end_ms": 87995,
+      "speaker": "arc",
+      "spa": "¡Esa es mi hermanita!"
+    },
+    {
+      "start_ms": 88075,
+      "end_ms": 89985,
+      "speaker": "arc",
+      "spa": "¡Así se gobierna!"
+    },
+    {
+      "start_ms": 90065,
+      "end_ms": 92065,
+      "speaker": "arc",
+      "spa": "¡Viva la presidenta!"
+    },
+    {
+      "start_ms": 92145,
+      "end_ms": 93980,
+      "speaker": "arc",
+      "spa": "Sueles ser una avara sin alma,"
+    },
+    {
+      "start_ms": 94350,
+      "end_ms": 96685,
+      "speaker": "arc",
+      "spa": "¡pero para recompensar eres muy generosa!"
+    },
+    {
+      "start_ms": 96800,
+      "end_ms": 98110,
+      "speaker": "arc",
+      "spa": "De pecho, no tanto..."
+    },
+    {
+      "start_ms": 98710,
+      "end_ms": 101465,
+      "speaker": "akiha",
+      "spa": "¡No tengo por qué aceptar sus halagos!"
+    },
+    {
+      "start_ms": 101545,
+      "end_ms": 103210,
+      "speaker": "akiha",
+      "spa": "¡Y eso último sobraba!"
+    },
+    {
+      "start_ms": 103600,
+      "end_ms": 105420,
+      "speaker": "arc",
+      "spa": "¿Eh? ¿Ya te vas?"
+    },
+    {
+      "start_ms": 105500,
+      "end_ms": 106700,
+      "speaker": "arc",
+      "spa": "Ya que viniste,"
+    },
+    {
+      "start_ms": 106960,
+      "end_ms": 108210,
+      "speaker": "arc",
+      "spa": "¿por qué no nadas?"
+    },
+    {
+      "start_ms": 108300,
+      "end_ms": 109570,
+      "speaker": "akiha",
+      "spa": "No, gracias."
+    },
+    {
+      "start_ms": 109650,
+      "end_ms": 112045,
+      "speaker": "akiha",
+      "spa": "Me surgió un pequeño asunto."
+    },
+    {
+      "start_ms": 112595,
+      "end_ms": 115085,
+      "speaker": "akiha",
+      "spa": "Con permiso. Buenas noches."
+    },
+    {
+      "start_ms": 115405,
+      "end_ms": 117540,
+      "speaker": "satsuki",
+      "spa": "¡Siooon! ¡Rieees!"
+    },
+    {
+      "start_ms": 118540,
+      "end_ms": 121590,
+      "speaker": "akiha",
+      "spa": "Miren, su amiga las está llamando."
+    },
+    {
+      "start_ms": 122020,
+      "end_ms": 125590,
+      "speaker": "akiha",
+      "spa": "Sion, relájate un poco de vez en cuando."
+    },
+    {
+      "start_ms": 126430,
+      "end_ms": 130885,
+      "speaker": "akiha",
+      "spa": "¿Ries, verdad? Usted también, por favor, disfrute sin reservas."
+    },
+    {
+      "start_ms": 130965,
+      "end_ms": 134265,
+      "speaker": "ries",
+      "spa": "Ah, no, yo... mejor paso."
+    },
+    {
+      "start_ms": 134490,
+      "end_ms": 138710,
+      "speaker": "sion",
+      "spa": "Ries, desde que llegamos te noto muy inquieta."
+    },
+    {
+      "start_ms": 139130,
+      "end_ms": 142530,
+      "speaker": "sion",
+      "spa": "¿Acaso te lastimaste en el accidente de esta tarde?"
+    },
+    {
+      "start_ms": 142610,
+      "end_ms": 149560,
+      "speaker": "ries",
+      "spa": "No, no es eso. Ahora que lo pienso, rara vez llevo tan poca ropa en público."
+    },
+    {
+      "start_ms": 149720,
+      "end_ms": 151430,
+      "speaker": "ries",
+      "spa": "Me da un poco de vergüenza."
+    },
+    {
+      "start_ms": 151510,
+      "end_ms": 152970,
+      "speaker": "sion",
+      "spa": "Mmm..."
+    },
+    {
+      "start_ms": 153050,
+      "end_ms": 157495,
+      "speaker": "sion",
+      "spa": "Nunca te había visto con un atuendo que dejara tan claro que eres mujer, Ries."
+    },
+    {
+      "start_ms": 157640,
+      "end_ms": 158910,
+      "speaker": "sion",
+      "spa": "Ya veo."
+    },
+    {
+      "start_ms": 158990,
+      "end_ms": 162490,
+      "speaker": "ries",
+      "spa": "Ah, eso... Por favor, no me mires así."
+    },
+    {
+      "start_ms": 162600,
+      "end_ms": 164340,
+      "speaker": "ries",
+      "spa": "Me pondré mi ropa de siempre."
+    },
+    {
+      "start_ms": 164405,
+      "end_ms": 166270,
+      "speaker": "arc",
+      "spa": "¿Eeeh? ¿Por qué?"
+    },
+    {
+      "start_ms": 166590,
+      "end_ms": 167940,
+      "speaker": "arc",
+      "spa": "¡Con ese cuerpazo!"
+    },
+    {
+      "start_ms": 168305,
+      "end_ms": 169580,
+      "speaker": "arc",
+      "spa": "¡Qué desperdicio!"
+    },
+    {
+      "start_ms": 169600,
+      "end_ms": 172300,
+      "speaker": "ries",
+      "spa": "¡Ah, no me agarres! ¡Se resbala! ¡Se me cae!"
+    },
+    {
+      "start_ms": 172300,
+      "end_ms": 175205,
+      "speaker": "satsuki",
+      "spa": "¿Mmm? ¿Qué hacen ustedes dos?"
+    },
+    {
+      "start_ms": 175220,
+      "end_ms": 176580,
+      "speaker": "satsuki",
+      "spa": "Je, je... ¡Arriba!"
+    },
+    {
+      "start_ms": 176660,
+      "end_ms": 177600,
+      "speaker": "sion",
+      "spa": "¡S-Satsuki!"
+    },
+    {
+      "start_ms": 177600,
+      "end_ms": 180610,
+      "speaker": "ries",
+      "spa": "¡S-Satsuki, no me cargues como una almohada...!"
+    },
+    {
+      "start_ms": 180765,
+      "end_ms": 181395,
+      "speaker": "satsuki",
+      "spa": "¡Allá van!"
+    },
+    {
+      "start_ms": 181435,
+      "end_ms": 183020,
+      "speaker": "sion",
+      "spa": "¡Aaaaaah!"
+    },
+    {
+      "start_ms": 181695,
+      "end_ms": 182970,
+      "speaker": "ries",
+      "spa": "¡Aaaaaah!"
+    },
+    {
+      "start_ms": 184480,
+      "end_ms": 187290,
+      "speaker": "arc",
+      "spa": "Ah, ¡la juventud!"
+    },
+    {
+      "start_ms": 187500,
+      "end_ms": 190320,
+      "speaker": "arc",
+      "spa": "Nosotras en una piscina... Qué raro suena, ¿no?"
+    },
+    {
+      "start_ms": 190800,
+      "end_ms": 193015,
+      "speaker": "arc",
+      "spa": "Bueno, ¡me gusta, me gusta!"
+    },
+    {
+      "start_ms": 193095,
+      "end_ms": 198295,
+      "speaker": "arc",
+      "spa": "¡De vez en cuando también está bien una historia de vampiros como esta!"
+    }
+  ]
+}

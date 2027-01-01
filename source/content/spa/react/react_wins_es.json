@@ -1,0 +1,2158 @@
+{
+  "akaakiha": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_01",
+      "Ay, qué descuido. En este estado me cuesta contenerme. Disculpe si le hice daño."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_02",
+      "Mmm, qué bien me siento. Decididamente, no hay nada como la sangre natural."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_03",
+      "...Oiga, yo no suelo ser así. Hoy perdí el control por casualidad. No se lleve una impresión equivocada, ¿sí?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_04",
+      "Vaya, ¿le sorprende seguir con vida? Descuide, no se la quitaré. Tampoco soy tan cruel."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_05",
+      "Usted tiene que mover las manos. A mí me basta una mirada. Como ve, ni en elegancia me supera."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_06",
+      "¿Sabe cómo acaba lo que cae en mis hilos? De esta Prisión de Cabellos rojos no escapa nadie."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_07",
+      "Hasta la temeridad tiene un límite. La próxima vez, fíjese bien en con quién se mete."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_08",
+      "Gracias por la comida. Ese último dolor estaba en su punto."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw13_09",
+      "...Me detesto. No me alegra ganarle así a mi hermano. Seguro que volverá a llamarme hermanita demoníaca... Uf."
+    ],
+    [
+      15,
+      0,
+      0,
+      "mbac_rw13_10",
+      "Je, je... Ya tenemos ganadora, ¿verdad, Hermano? ¿Qué tal si ahora me cobro lo de aquella vez?"
+    ],
+    [
+      1,
+      0,
+      0,
+      "mbac_rw13_11",
+      "Como Sangre Mixta, ni siquiera tú me superas. Y si a mi hermano no le importa que lo sea, ¡no pienso quedarme de brazos cruzados!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_12",
+      "Qué pocas agallas. ¿Me habría bastado con mi estado habitual?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_13",
+      "¿Que si no voy a beber su sangre? Claro que no. ¿Cree que la jefa de los Tohno probaría un plato tan mal hecho?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_14",
+      "Bueno, será mejor darme prisa. Así estoy de lo más cómoda, pero si me ve alguien, vaya lío."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw13_15",
+      "¿Quiere seguir? Por mí, encantada. Pero ¿no sería mejor otro día? Si seguimos, no va a quedar de usted ni el polvo."
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw13_16",
+      "Caer presa de un mal occidental... Qué plebeya. Podría contratarla como sirvienta de la mansión, ¿qué dice, Srta. Yumizuka?"
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw13_17",
+      "Y bien, Yumizuka... ¿A qué sabrá la sangre de una auténtica vampira?"
+    ],
+    [
+      11,
+      0,
+      0,
+      "mbac_rw13_18",
+      "¡Reacciona, Sion! ¡Tu misión es curar el vampirismo! ¿Cómo vas a dejar que la enfermedad venza a la médica?"
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw13_19",
+      "...Eh... No me parece una desconocida, pero aprenda la lección y no se acerque a la mansión. ¡Y mucho menos al cuarto de mi hermano!"
+    ]
+  ],
+  "akiha": [
+    [
+      255,
+      0,
+      1,
+      "mbac_rw03_01",
+      "Qué aburrimiento. Ya está claro quién es superior. No hace falta continuar."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw03_02",
+      "¿Seguimos? Si gusta, puedo seguirle el juego todo lo que haga falta, hasta que se convenza y yo quede conforme."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_03",
+      "Me he divertido. Si hay otra ocasión, le daré prioridad."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_04",
+      "Vaya, se me da bastante bien pelear. Parece que ni siquiera necesito recurrir a la Inversión."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw03_05",
+      "El combate está decidido. La salida es por allí. Váyase mientras siga con vida."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_06",
+      "Por esa cara, no le convence. ¿Quiere probar de nuevo? Aunque el resultado no cambiará jamás."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_07",
+      "Con esto basta. Je, je... ¿Habré sido un poco indecorosa?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_08",
+      "Se vence con técnica e ingenio, por encima de la fuerza. Parece que la lección le ha calado hasta los huesos."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw03_09",
+      "¿Ves, Hermano? Si me lo propongo, yo también puedo. La próxima vez consúltame a mí también."
+    ],
+    [
+      4,
+      0,
+      1,
+      "mbac_rw03_10",
+      "Supongo que sobra decirlo. Las dos cuentan, como mínimo, con una rebaja de sueldo, ¿verdad?"
+    ],
+    [
+      6,
+      0,
+      1,
+      "mbac_rw03_11",
+      "¡Se acabaron tus desmanes, Kohaku! ¡Retira ahora mismo las cámaras de vigilancia y tira todas esas pócimas sospechosas!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw03_12",
+      "...Qué ridícula soy. De nada me sirve demostrar que soy superior. Así no conseguiré nada de lo que deseo."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_13",
+      "Gracias, me hacía falta distraerme. ¿Qué le parecería repetir esto una vez por semana?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_14",
+      "¿Qué le ha parecido? Acabo de empezar las clases de baile, pero no lo hago nada mal, ¿verdad?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_15",
+      "Vaya herida. Descuide, llamaré a una enfermera enseguida. Ah, y cuide que no le dé demasiados fármacos sospechosos."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw03_16",
+      "Ha sido un rato muy provechoso. Con su permiso, me despido."
+    ],
+    [
+      7,
+      0,
+      1,
+      "mbac_rw03_17",
+      "¡Hermano, otra vez saliste de la mansión sin permiso! Esta vez no te lo perdono. ¡Vas a reflexionar un tiempo en una isla remota!"
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw03_18",
+      "¿Convencida, Srta. Yumizuka? Le llevo años de ventaja amándolo y siendo Sangre Mixta. Si le duele, entrene diez años más."
+    ],
+    [
+      0,
+      0,
+      1,
+      "mbac_rw03_19",
+      "...Adiós, Sion. Al menos me aseguraré de que al final no sufras."
+    ],
+    [
+      0,
+      0,
+      0,
+      "mbac_rw03_20",
+      "Hoy tuve la ventaja, Sion. Aún no domino el Etherlite, pero en combate real no me quedo atrás."
+    ]
+  ],
+  "arc": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw01_01",
+      "¡Y se acabó! Vamos, ¿quién sigue?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw01_02",
+      "¡Facilísimo! ¡V de victoria, miau!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_03",
+      "Lo siento, no tienes la menor posibilidad. Si quieres hacerme frente, vuelve a nacer e inténtalo de nuevo."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_04",
+      "Qué mal sabes perder. Esta vez gané yo. Eso quiere decir que perdiste tú. ¿Quedó claro?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_05",
+      "¿Que si no voy a beber tu sangre? ¡Qué chiste! ¿Podrías no confundirme con esos vampiros de tercera?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_06",
+      "No está mal. Me hiciste ponerme un poquito seria. Espero mucho de ti si volvemos a vernos."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_07",
+      "...¿Será que tomé demasiado sol? Si a esto se le puede llamar «combate», debo de estar perdiendo facultades."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_08",
+      "Vaya, ¿ya se acabó? No eres tanto como aparentabas."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw01_09",
+      "Je, je, ¡victoria! Shiki, ¿ahora me ves con otros ojos? ¡Ya no voy a perder ni aunque vayas en serio!"
+    ],
+    [
+      10,
+      0,
+      1,
+      "mbac_rw01_10",
+      "Adiós. Aquí, en el Lejano Oriente, acaban tus mil años de vida."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw01_11",
+      "¿Eh? ¿Ya está? Je, je. Si tienes ganas, ¡yo puedo seguir!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw01_12",
+      "¡Ah, qué gusto! Como devolver un misil de un batazo bajo el cielo azul... ¡Clang! Aunque nunca lo he hecho."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw01_13",
+      "¿Seguimos? Me divertí tanto que podría darte otra paliza, si quieres."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_14",
+      "...A veces no los entiendo. Saben que no pueden ganar. ¿Por qué vienen a entregarme la vida por voluntad propia?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw01_15",
+      "Duerme. Todo se te da tan mal que serás más feliz si aquí se agotan tus fuerzas."
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw01_16",
+      "¡Tu primera derrota! Qué divertido, Blue. La próxima vez vamos las dos con todo, ¿sí?"
+    ],
+    [
+      2,
+      0,
+      0,
+      "mbac_rw01_17",
+      "Oye, Ciel, tengo hambre. Como hoy gané yo, ¡invítame a comer algo!"
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw01_18",
+      "La hermanita es cada día más perspicaz. A Shiki le preocupa, pero a mí me alegra tener una compañera de juegos más."
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw01_19",
+      "¡Muy bien, Len! Me impresionaste... ¿Cómo? ¿Solo me imitabas? Qué raro, ¡si yo nunca he armado semejante alboroto!"
+    ],
+    [
+      19,
+      0,
+      0,
+      "mbac_rw01_20",
+      "¿Eh? ¿Ya acabaste, Ciel? Ajá... De tanto curry subiste unos kilos de más, ¿verdad? ¡Se lo voy a contar a Shiki!"
+    ]
+  ],
+  "ciel": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_01",
+      "¿Lo ve? Por resistirse acaba lastimándose. Espero que aprenda la lección y se comporte un poco mejor."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_02",
+      "Bien, hasta aquí. Nadie quiere morir, ¿verdad? Por esta vez lo pasaré por alto. Procure enmendarse."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_03",
+      "Esta es la diferencia de nivel entre usted y yo. ¿Entiende ya por qué ocupo el séptimo puesto en la Agencia de Sepultura?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_04",
+      "Santa es la voluntad del Señor que ejecuto en su nombre. ¡Misión cumplida! Y con el hambre que tengo, ¡directa al Messiaen!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_05",
+      "Hasta aquí la disputa. Dediquemos el tiempo que queda a su confesión."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_06",
+      "Vaya, ¿ya terminó? Para tanto que presumía, se rinde con facilidad."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_07",
+      "...Uf. Merece un elogio. Ha sido un rival formidable."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_08",
+      "...Otra vez rompí el hábito. Ay, ya van siete este mes... Seven, te encargo la costura."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw02_09",
+      "¡Los ciudadanos honrados y de bien no andan por ahí de noche! ...Ahora que aprendiste la lección, ¿pasas por mi casa, Tohno?"
+    ],
+    [
+      1,
+      0,
+      0,
+      "mbac_rw02_10",
+      "¿Ya terminó? Qué falta de disciplina. ¡Eso le pasa por dejar que Tohno la mime demasiado!"
+    ],
+    [
+      3,
+      0,
+      1,
+      "mbac_rw02_11",
+      "...Asombroso. Plantarme cara sin entrenamiento alguno... Akiha, si descuida ese poder, acabará costándole la vida."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_12",
+      "Aún le falta cocción. Las prisas no hacen maestros. ¿Por qué no deja la lección de hoy a fuego lento un par de días?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_13",
+      "Vaya, al fin se rindió. Espero que la próxima vez podamos resolverlo de forma algo más pacífica."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw02_14",
+      "Qué ligero está el hábito... ¿Habré usado demasiadas Llaves Negras? Seven, ¿ya agotamos el presupuesto del mes?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_15",
+      "Que un demonio posea al ser humano es una prueba del cielo. Desaparezca, alma caída. Ha caído de esa balanza."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw02_16",
+      "Aunque mi cuerpo ya no tenga aquel don sobrenatural, sigo siendo la séptima de la Agencia de Sepultura. Usted no puede matarme."
+    ],
+    [
+      1,
+      0,
+      1,
+      "mbac_rw02_17",
+      "¿Otra vez sin desenlace? ...Sí. Si pudiera elegir, me gustaría que siguiéramos peleadas hasta el final."
+    ],
+    [
+      17,
+      0,
+      1,
+      "mbac_rw02_18",
+      "Esta vez la dejo ir, Yumizuka. La próxima, no. Si le queda algo pendiente, evite cruzarse conmigo hasta cumplirlo."
+    ]
+  ],
+  "hisui_and_kohaku": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_01",
+      "¡Vamos, Hisui, levanta los dedos! / Ah... sí, ¿así, hermana? / ¡A la de tres: V de victoria!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_02",
+      "¡Ganamos! ¡Triunfa el lazo entre hermanas! ¡Quien quiere, puede... acabar con cualquiera! / ...Hermana, te pasaste."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_03",
+      "¡Hisui, unas palabras de la vencedora! / ...V de victoria."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_04",
+      "...¿Ganamos? / ¡Claro que ganamos, Hisui! ¡Fue una victoria aplastante! / ...Sí. Me da un poco de vergüenza."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_05",
+      "¡Misión cumplida! ¡Así van a dar a la cárcel los demonios que infestan la ciudad! / ...Sí. Tú también deberías tener cuidado, hermana."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_06",
+      "Uf... ¿Te hiciste daño, hermana? / Estoy bien, pero esta vez estuvo cerca. / ...Sí. Buen trabajo, hermana."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw04_07",
+      "¿Qué tal nuestra combinación, Sr. Shiki? ¡De impacto! ¡Y el impacto se lo llevó usted! / ...Disculpe, señorito Shiki."
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw04_08",
+      "Perdónenos, señorita Akiha. Estamos en campaña de huelga y recurrimos a la fuerza. / Ay... Hisui, no tuviste piedad..."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_09",
+      "Trabajo terminado. Perdone mi atrevimiento. / ¡Genial, Hisui! ¡Me encanta que por trabajo puedas barrer con cualquiera!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_10",
+      "Uf, ¡qué trabajo! ¿Te lastimaste, Hisui? / No, hermana. Pero el cinturón de tu kimono... / ¡Uy, por poco! ¿Me pongo un vestido como el tuyo la próxima vez?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw04_11",
+      "Uf, qué cansancio. Hisui, ¿descansamos? / Dentro de media hora, hermana. ¿Le aviso a la señorita Akiha que estás descuidando tus deberes? / Ay, Hisui, ¿ya te dio por delatarme?"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw04_12",
+      "¡La atrapé! Vamos, Srta. Len, ya es hora de bañarse. Nada de protestas. / ...Señorita Len, la entiendo, pero tenga un poco de paciencia."
+    ]
+  ],
+  "hisui": [
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_01",
+      "Disculpe, ¿no se habrá hecho daño...?"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_02",
+      "...L-lo siento mucho. Es que me cuesta soportar que me toquen y, sin querer..."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_03",
+      "Me dijeron que era un duelo en serio, así que me esforcé cuanto pude."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_04",
+      "¿H-he ganado yo...? ¡Lo logré, señorito Shiki, lo logré!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_05",
+      "...Uf. Con su permiso, volveré a la limpieza de la mansión."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_06",
+      "...Lo siento mucho. Fue todo tan violento que me defendí con desesperación."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_07",
+      "...Ay, qué miedo. Por favor, no vuelva a hacer nada parecido."
+    ],
+    [
+      255,
+      3,
+      0,
+      "mbac_rw05_08",
+      "...No te vayas a enamorar de mí, baby..."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw05_09",
+      "...Perdóneme, señorito Shiki. Sé que me he extralimitado, pero no veía otra forma de llevarlo de vuelta a su habitación..."
+    ],
+    [
+      6,
+      0,
+      0,
+      "mbac_rw05_10",
+      "...Perdón, hermana. Sentí un instinto asesino tan desagradable que contraataqué con todas mis fuerzas."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_11",
+      "¿Así estará bien...? Me temo que la violencia no es lo mío."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw05_12",
+      "Le falta serenidad. Por su propio bien, le aconsejo corregir esos modales."
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw05_13",
+      "Dijo que era un duelo en serio y di todo de mí. ¿Está satisfecha, señorita Akiha?"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw05_14",
+      "Señorita Len, es hora del baño. Sé que le disgusta, pero tendrá que soportarlo."
+    ],
+    [
+      1,
+      0,
+      0,
+      "mbac_rw05_15",
+      "Ah, por poco... ¿Por qué será que percibí algo tan peligroso en la señorita Arcueid?"
+    ]
+  ],
+  "kohaku": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_01",
+      "Listo, limpieza terminada. Por mucha energía que tenga, nada de travesuras, ¿eh?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_02",
+      "¡Lo logré! ¡Victoria aplastante para mí! ¡Muy bien, aunque no esté Hisui, no pienso perder!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_03",
+      "Hay que divertirse y llevarse bien, nada de peleas. Le tendré té listo cuando despierte. Ahora duerma un ratito."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_04",
+      "Ay, qué peligro. Vamos a tirar esa cosa tan peligrosa. ¡A la basura!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_05",
+      "Por favor, la próxima vez entre por la puerta principal. Le daré la mejor de las bienvenidas."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_06",
+      "¿Le sorprendí? Cualquier doncella al servicio de los Tohno domina al menos estos pequeños refinamientos."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_07",
+      "¿Le ha gustado? Je, je. La próxima vez le recetaré algo más fuerte."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw06_08",
+      "Perdón por la brusquedad, Sr. Shiki. Para compensarlo le serviré un banquete. Venga al comedor."
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw06_09",
+      "Je, je, gané, señorita Akiha. Tal como prometió, ¡permítame instalar más cámaras y subir el gasto en medicinas del Sr. Shiki!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_10",
+      "Dicen que el buen remedio amarga la boca y la lección duele en el alma. Aprenda de esta y pórtese bien, ¿sí?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_11",
+      "¡Qué destreza! Yo también debo entrenar más para adueñarme de la mans... ¡D-digo, para proteger a la señorita Akiha y al Sr. Shiki!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw06_12",
+      "Ya le curé las heridas. Vuelva a jugar en cuanto se recupere."
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw06_13",
+      "¡F-fantástica, Srta. Yumizuka! ¡Con esos reflejos de cíborg, la quiero reclutar para el Reino subterráneo Tohno!"
+    ],
+    [
+      5,
+      0,
+      0,
+      "mbac_rw06_14",
+      "Gané, Hisui. Ahora, tal como prometiste, ¡déjame a mí la limpieza de la mansión!"
+    ],
+    [
+      14,
+      0,
+      0,
+      "mbac_rw06_15",
+      "Mmm, le falta algo. ¿Será mejor instalarle una función de combinación?"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw06_16",
+      "Je, je, la partida está decidida, Srta. Len. ¡Nos repartiremos a medias el pastel de fresas que esconde el Sr. Shiki!"
+    ]
+  ],
+  "len": [
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "............"
+    ]
+  ],
+  "miyako": [
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_01",
+      "¡Uuuuuu... daaaaa!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_02",
+      "¡Ya! ¡Ja! ¡Sííí! ¿Qué tal? ¿Te rindes? ¡Al Bajiquan le basta un golpe!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_03",
+      "¡Sí, gané! ¡Seguro que ahora Hermano me felicita!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_04",
+      "¡Voy bien, voy genial, voy de maravilla! ¡Todo gracias a practicar kung fu a diario!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_05",
+      "¡No me subestimes por ser niña! Ahora soy chiquita, ¡pero creceré enseguida!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_06",
+      "¡Hermano no tiene la culpa!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_07",
+      "¡Basta de peros! ¡De to-dos mo-dos, Hermano es MI hermano!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_08",
+      "Ay, ay... De tanto dar puñetazos se me durmió la mano. Uf... Me falta kung fu..."
+    ],
+    [
+      15,
+      0,
+      0,
+      "mbac_rw08_09",
+      "¿Eh...? No entiendo muy bien, pero... ¿esta es la versión salvaje de Hermano?"
+    ],
+    [
+      8,
+      0,
+      0,
+      "mbac_rw08_10",
+      "¡N-no te tengo envidia! ¿Por qué tienes el pelo tan bonito si eres una impostora? ¡Bah!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_11",
+      "¡Lo duro vence a lo blando! ¡Beee! ¡Esos golpecitos flojos ni me hacen cosquillas!"
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_12",
+      "Por hoy se acabó el entrenamiento. Solo me falta ir a vigilar la mansión de los Tohno."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_13",
+      "Uf, cuánto sudé... Sí, hoy estoy cansada. A dormir, a dormir."
+    ],
+    [
+      255,
+      10,
+      0,
+      "mbac_rw08_14",
+      "Uy, mal, mal. Abusar de los débiles no es nada genial. Será mejor buscar a esa gatita negra."
+    ],
+    [
+      255,
+      1,
+      0,
+      "mbac_rw08_15",
+      "¡Ey, ey, eeeey! ¿Qué tal? ¿Te rindes? ¡Al Bajiquan le basta un golpe!"
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw08_16",
+      "¡Hermano capturado! Je, je. ¡Cuando lleguemos a casa me va a ayudar con la tarea!"
+    ]
+  ],
+  "m_hisui": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_01",
+      "Procedo a la ejecución."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_02",
+      "Suelte el arma."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_03",
+      "Motor principal detenido. Activando motor auxiliar de banda elástica."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_04",
+      "Objetivo silenciado. Inicio de la segunda fase."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_05",
+      "Doctora, potencia de fuego estándar insuficiente. Solicito armas adicionales de rango A en la próxima revisión."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_06",
+      "Misión cumplida. Regreso a la base."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw14_07",
+      "Recopilación de datos completa. Transmitiendo al cuartel general. Bip, bip."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw14_08",
+      "...Lo siento, señorito Shiki. Propondré a la doctora un sistema de captura más seguro."
+    ],
+    [
+      5,
+      0,
+      0,
+      "mbac_rw14_09",
+      "Error de ejecución. Prioridad a la autoconservación. Borrando memoria del objetivo y de esta unidad."
+    ],
+    [
+      6,
+      0,
+      0,
+      "mbac_rw14_10",
+      "Programa en ejecución sin anomalías. Doctora, ¿se encuentra bien?"
+    ]
+  ],
+  "nanaya": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_01",
+      "Patético. Vuelve a intentarlo en tu próxima vida."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_02",
+      "En fin, así es la cosa. Si algún día vas a morir, ¿qué más da que sea aquí?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_03",
+      "¿Lo entiendes? Esto es lo que significa matar algo."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_04",
+      "Soy la araña que teje su red con hilos de espejismos. Te doy la bienvenida a este espléndido recinto de la masacre."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_05",
+      "¿Ya sabes adónde vas? Si caes al infierno, saluda a Enma de mi parte."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_06",
+      "Te condeno a la decapitación. De nada te servirán esas seis monedas para el barquero."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_07",
+      "Que tu alma estalle en mil colores. Si el brillo es lo bastante chillón, al menos atraerá a las polillas."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_08",
+      "Demasiado fácil. En fin, me esfumaré hasta la próxima noche."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw15_09",
+      "Quien parte sin vacilar, pronto parte al otro mundo. Desaparece tranquilo, Shiki. Yo ocuparé tu lugar."
+    ],
+    [
+      10,
+      0,
+      0,
+      "mbac_rw15_10",
+      "Siempre quise medirme contigo a solas. Ya sé el resultado y no me queda nada pendiente. Así que solo falta una cosa, ¿no?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_11",
+      "Salgo del abismo, cruzo montes y ríos y juzgo en la gran vía. Según el registro de Yama, tu muerte está sellada."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_12",
+      "Qué suerte la tuya. Sacar el peor de los augurios es un privilegio de los elegidos."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_13",
+      "¿Y si el problema es tu forma? Para competir conmigo, hará falta valor para hacerte crecer un brazo más... o dos."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw15_14",
+      "Siempre fuiste frágil. Hazte jirones y desaparece en la nieve de verano."
+    ]
+  ],
+  "nero": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_01",
+      "El hambre es el yo hambriento, sin fisuras ni fin. Al borde de la muerte, hasta tu hambre de vivir se encadena a la mía."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_02",
+      "¿Que bebo como un buey y devoro como un caballo? Necio. No hace falta ser un dios para comprender qué nos une. El fuerte devora al débil."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_03",
+      "Los miembros se entumecen, la mente se nubla. Ya me he convertido en ti y ahora te devoro. Roe tus propios pies. Bebe tus propios sesos."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_04",
+      "Mi cuerpo es un paraíso cerrado. ¿Un cadáver en el yermo o parte de la manada en el paraíso? Respetaré tu voluntad."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_05",
+      "Es tu adiós a esta vida. Contempla bien el mundo en que viviste, el mundo donde dejas tantos anhelos sin cumplir."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_06",
+      "Has luchado bien. Semejante gallardía merece formar parte de mi cuerpo..."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_07",
+      "Te salvaste. No tengo apetito. Aunque con esas heridas no sobrevivirás... Celebra la vida el tiempo que te quede."
+    ],
+    [
+      1,
+      0,
+      0,
+      "mbac_rw10_08",
+      "Has decaído, princesa de los Ancestros Verdaderos. Aunque sea por mera cortesía, permíteme vengar a mi aliado."
+    ],
+    [
+      6,
+      0,
+      0,
+      "mbac_rw10_09",
+      "Hasta la bestia hambrienta cede ante el calor. Retírate, hija de los hombres. No sé por qué, pero estas bestias te rehúyen."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_10",
+      "La salida es un vacío. La nada mueve el mundo. El fruto se pudre, el cuerpo se mutila, la vida cesa. Hasta tu muerte inútil mueve los engranajes."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_11",
+      "Mmm... Te creí un buen pedazo de carne. Me equivoqué. Sin cabida en el caos, sirve de sustento a la tierra."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw10_12",
+      "Mmm. ¿Había algo ahí?"
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw10_13",
+      "...Se escapó. En fin, esa cosa destruye el orden. Nada ganaría con incorporarla a mi caos."
+    ],
+    [
+      20,
+      0,
+      0,
+      "mbac_rw10_14",
+      "¡¿U-una especie tan rara?! ¡Espera, no huyas! ¡Maldición, necesito al menos una huella...!"
+    ]
+  ],
+  "satsuki": [
+    [
+      255,
+      0,
+      2,
+      "mbac_rw17_01",
+      "¡P-perdón! Contraataqué por impulso... ¿Al menos sigue con vida...?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw17_02",
+      "Uf, salí del apuro. Ay... Ya me estoy acostumbrando a estas peleas."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw17_03",
+      "E-eh... ¿Qué diría una vampira en mi lugar? «T-te perdono la vida, así que guarda mi secreto, por favor»... ¿Algo así?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw17_04",
+      "¡¿En serio gané yo?! Ah, eh... ¡Perdón, no lo vuelvo a hacer!"
+    ],
+    [
+      255,
+      0,
+      2,
+      "mbac_rw17_05",
+      "Qué sed... Aguanta, aguanta. Si bebo más, se muere. Solo puedo beber sangre una vez por semana. Tendré que esconderme otra vez."
+    ],
+    [
+      255,
+      0,
+      2,
+      "mbac_rw17_06",
+      "...Me estoy volviendo más fuerte. Si sigo así, ¿acabaré siendo una vampira de verdad...?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw17_07",
+      "¡Estoy bien, de maravilla! Pase lo que pase, ¡Yumizuka Satsuki siempre mira hacia adelante!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw17_08",
+      "No me subestimes. Aunque no lo parezca, entre los míos dicen que solo nace alguien con mi talento cada muchos años."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw17_09",
+      "¿Qué miras? ¿Tan raro te parece ver a una vampira?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw17_10",
+      "Qué mala suerte encontrarte conmigo justo cuando estoy de mal humor. Casi tan mala como la que tenía yo antes."
+    ],
+    [
+      7,
+      0,
+      1,
+      "mbac_rw17_11",
+      "¡¿E-estás bien, Tohno?! Uf, solo está inconsciente... N-no hay nadie cerca. Un sorbito nada más... C-con permiso..."
+    ],
+    [
+      2,
+      0,
+      2,
+      "mbac_rw17_12",
+      "Uf, logré escapar. Ciel se pone más dura cada día... ¿Será que pronto va a acabar conmigo?"
+    ],
+    [
+      0,
+      0,
+      1,
+      "mbac_rw17_13",
+      "Sion, ¿estás bien? Tienes mala cara. ¿Quieres que te lleve a casa?"
+    ],
+    [
+      18,
+      0,
+      1,
+      "mbac_rw17_14",
+      "Aún te falta mucho para pelear bien, gatita negra. Si te sirvo de compañera, entrenamos cuando quieras."
+    ],
+    [
+      15,
+      0,
+      0,
+      "mbac_rw17_15",
+      "Je, je. ¿Qué tal, señor asesino? ¿Ya sentiste en carne propia cuánto me he acercado a ti?"
+    ],
+    [
+      13,
+      0,
+      0,
+      "mbac_rw17_16",
+      "Para tener tanto poder, eres débil, Akiha. Me quedaré con tu sangre y con Tohno. Si aceptas ser mi criada, quizá te deje vivir, ¿eh?"
+    ],
+    [
+      11,
+      0,
+      0,
+      "mbac_rw17_17",
+      "Je, je, ¿qué te pasa, Sion? Ahora que por fin somos amigas... Si sigues así, voy a acabar comiéndote."
+    ]
+  ],
+  "shiki": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_01",
+      "¿Otra vez? Por mí no hay problema, pero ¿no te convendría dejarlo aquí?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_02",
+      "Perdona, tampoco podía dejar que me vencieras. Me contuve todo lo que pude, así que digamos que estamos en paz."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_03",
+      "¿Lo entiendes? Eso es lo que significa matar algo."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_04",
+      "Si me muevo demasiado, me da un ataque de anemia. Lo dejo aquí, con permiso."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_05",
+      "Déjalo ya. A partir de aquí, el camino es de ida y no hay vuelta atrás."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_06",
+      "Lo siento, me voy. Te llamaré una ambulancia. Piensa en lo que hiciste desde la cama del hospital."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_07",
+      "Gatos negros, cuervos, carrozas fúnebres... Ah, y pasar bajo un sauce, creo. Los dos tenemos la misma mala suerte."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw07_08",
+      "Hazlo mejor la próxima vez. Ya sabes con qué tener cuidado y a quién evitar, ¿verdad?"
+    ],
+    [
+      1,
+      0,
+      0,
+      "mbac_rw07_09",
+      "¡Uf, por poco! A ver, Arcueid, contigo no puedo contenerme. ¡Deja de provocarme solo por diversión!"
+    ],
+    [
+      2,
+      0,
+      0,
+      "mbac_rw07_10",
+      "Gracias, Ciel. Digas lo que digas, al final siempre te contienes conmigo."
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw07_11",
+      "Por poco... ¿No estará Akiha entrenando a escondidas?"
+    ],
+    [
+      4,
+      0,
+      0,
+      "mbac_rw07_12",
+      "¡Perdón, chicas! Volveré a la mansión en cuanto acabe con esto. ¡Entonces se lo compensaré!"
+    ],
+    [
+      5,
+      0,
+      0,
+      "mbac_rw07_13",
+      "Maldición, ¿qué pasa? ¿Cómo que hasta Hisui me ataca? Perdóname, Hisui. Aunque seas una copia, siento haberte golpeado."
+    ],
+    [
+      6,
+      0,
+      0,
+      "mbac_rw07_14",
+      "Kohaku... Es usted una copia, ¿verdad? Pues... Me disculparé con la de verdad cuando la vea. ¿Me perdona por esta vez?"
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw07_15",
+      "Esa chica se parecía a Yumizuka... Salió corriendo como si nada. ¿Qué habrá sido eso?"
+    ],
+    [
+      0,
+      0,
+      0,
+      "mbac_rw07_16",
+      "Por cierto, Sion. Me alegra que te lleves bien con Akiha y las demás, pero... ¿no es mala idea hacer experimentos en el sótano?"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw07_17",
+      "¿Ya te convenciste, Len? Sé cuidarme solo. Gracias por preocuparte, pero no te esfuerces demasiado."
+    ]
+  ],
+  "sion": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_01",
+      "Fin del combate. Ningún impedimento para continuar. ...Bah. Un obstáculo que ni siquiera merecía mi esfuerzo."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_02",
+      "Aceleración del pensamiento detenida. Paso a estado de alerta. Buen combate. Le aseguro que aprovecharé la experiencia."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_03",
+      "¿Que ganar es cuestión de suerte? No hay situación que no pueda calcularse. Ha perdido por pura inercia."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_04",
+      "Mi victoria era inevitable. Los alquimistas de Atlas calculamos el futuro. Conocía todos sus movimientos de antemano."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_05",
+      "No se desanime. Aproveche esta ocasión para examinarse a fondo."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_06",
+      "¿Eso es todo? Debería poder luchar unos segundos más... Parece que su voluntad cedió primero."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_07",
+      "No me haga perder el tiempo, por favor. Por mucho que desee experiencia de combate, también tengo otras cosas que hacer."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_08",
+      "¿Se le durmió el cuerpo? El Etherlite también actúa como anestésico. Puede perder el conocimiento, si gusta."
+    ],
+    [
+      9,
+      0,
+      0,
+      "mbac_rw00_09",
+      "Desaparezca, TATARI. No hay lugar para usted en este mundo."
+    ],
+    [
+      3,
+      0,
+      0,
+      "mbac_rw00_10",
+      "No me complique las cosas, Akiha. Si es posible, me gustaría que siguiéramos siendo aliadas."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_11",
+      "Inaceptable. Recomiendo mejorar sus capacidades básicas."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_12",
+      "Para predecir la conducta, deducimos patrones a partir de datos previos. Quizá perdió por no atreverse a explorar lo desconocido."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_13",
+      "Nadie nos iguala en velocidad. Ni los dioses nórdicos pudieron superar a Hugi, el pensamiento del rey de los gigantes."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw00_14",
+      "...El combate cuerpo a cuerpo tiene su mérito. Cuando regrese a mi país, incluiré simulacros en el plan de estudios."
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw00_15",
+      "¿Ni a mí me ganas, Satsuki? Con tus dotes, verte tan estancada como vampira... Como amiga, no sé si regañarte o respirar aliviada."
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw00_16",
+      "Hasta aquí. No puedo derrotarla del todo. Me retiraré del campo de batalla antes de que la usuaria de Magia se lo tome en serio."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw00_17",
+      "Prefiero no luchar con usted, Shiki. A veces altera mis cálculos... Hablo de usted, no de sus Ojos Místicos de Percepción de la Muerte."
+    ]
+  ],
+  "v_sion": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_01",
+      "Increíble... Así es el cuerpo de una vampira..."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_02",
+      "Qué sangre tan mala. Escaso valor nutritivo y nada de sabor. Francamente, es usted mercancía barata."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_03",
+      "Alégrese. Su saber será mi memoria y su cuerpo, mi sangre. Con su muerte ocupará el último lugar entre los Eltnam."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_04",
+      "Ah, siento que van a estallarme los brazos y las piernas... La fiera que ruge dentro de mí está a punto de salir..."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_05",
+      "¡¿Por qué se presenta ante mí teniendo una vida que perder...?!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_06",
+      "¡Ah, ah, ah...! ¡Sangre, no me deje ver sangre...!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw11_07",
+      "Mientras albergue dudas, no podrá vencerme. Soy TATARI, rey de los Apóstoles Muertos que suplanta sus temores y su futuro."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw11_08",
+      "Ah... ¿Qué he hecho...? Shiki, ¿dónde está? Me mareo, no veo nada... ¿Dónde está usted, Shiki...?"
+    ],
+    [
+      9,
+      0,
+      0,
+      "mbac_rw11_09",
+      "¡Ja, ja, ja, ja! ¡Desaparece de una vez, Zepia! ¡El título de TATARI me corresponde a mí!"
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw11_10",
+      "En mi país vemos lo divino en los gatos. Sueño y mentira, pesadilla y temor, divinidad y maldad... Quizá nos odiemos por ser tan parecidas."
+    ],
+    [
+      17,
+      0,
+      0,
+      "mbac_rw11_11",
+      "Satsuki... Aún no he perdido. Te devolveré tu cuerpo original, te lo devolveré... ¡¿Y después qué?!"
+    ]
+  ],
+  "warakia": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_01",
+      "Disculpe. Al parecer, me excedí un poco con usted."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_02",
+      "¿Ya terminó? Y eso que creí haber tenido cierta consideración."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_03",
+      "Qué fragilidad. Si pretende bailar conmigo, empiece por trascender la condición humana."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_04",
+      "Escenario, grandes actores, carne y sangre. Solo falta el libreto... Prefiero la emoción viva. ¡Nada como el drama de una matanza sin guion!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_05",
+      "Telón. No hay otro papel para el actor que cae al foso. Aguarde en la oscuridad la reposición que jamás llegará."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_06",
+      "No habrá bis. Tenga la decencia de desaparecer."
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw09_07",
+      "¡Ji... ji, ji, ji, ji, ji! ¡Qué tedio, qué tedio, qué tedio de humanidad! ¡Destrúyanse, destrúyanse! ¡Si tanto aburren, destrúyanse!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw09_08",
+      "¡Mil años de mentes brutas reformadas entre aplausos! ¡Mil más de aprender, devorar, dar vida, matar y alabar! ¡Qué belleza! ¡El veneno inunda sus miembros! ¡Evolucionen, evolucionen, evolucionen a bestias!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "mbac_rw09_09",
+      "¡La flor del alma se abre y se marchita! ¡El néctar de la copa canta a la madurez y la podredumbre! ¡Se reparte entre todos, sin excepción! ¡Ah, nada de esto tiene valor!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_10",
+      "Le concedo un entreacto. Aproveche para despedirse antes de que empiece el segundo acto."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_11",
+      "Buen guion. No desprecien este cuento infantil. Ingenio, locura y un ridículo insuperable. Ideal para quien sucumbe bajo sus propios sueños."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_12",
+      "Silencio durante la función, por favor. Tan torpes ademanes arruinan el encanto de la escena."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw09_13",
+      "Ah, no se esfuerce. Solo queda usted en la platea. Descanse sin reparos. Yo apagaré las luces de la sala."
+    ],
+    [
+      0,
+      0,
+      0,
+      "mbac_rw09_14",
+      "Aún te falta fuerza para heredar a TATARI, Sion. Vuelve a mezclarte con los humanos. ¡Que te arrastre el torbellino de las seis pasiones!"
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw09_15",
+      "Mmm, ¿quién era? Se parecía tanto a alguien a quien amé con pasión como a un temible rival que quisiera olvidar. En fin..."
+    ],
+    [
+      10,
+      0,
+      0,
+      "mbac_rw09_16",
+      "¡Siglos sin ver a un Ancestro! Y el engendro del Mar Errante... Hablaría hasta el alba, mas somos viejos para entendernos. Me voy."
+    ]
+  ],
+  "warc": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_01",
+      "¿Eso es todo? Entonces aquí acaba también tu vida."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_02",
+      "No estuviste mal. Es tu último instante. Al menos muere con un poco de espectáculo."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_03",
+      "¿Cómo te remato? ¿A tajos, bajo las ruedas, por aplastamiento, explosión o muerte súbita? Da igual, voy a descuartizarte."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_04",
+      "Qué poco duraste. Los seres vivos son tan delicados... ¿No habrá alguno un poco más resistente?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_05",
+      "¿No te diste cuenta? Este lugar ya era el infierno en cuanto te cruzaste conmigo."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_06",
+      "Ve tú primero. Con el tiempo, llevaré allí a todos los demás."
+    ],
+    [
+      2,
+      0,
+      0,
+      "mbac_rw12_07",
+      "¿Ya acabaste, Ciel? Tu única gracia era que no morías ni aunque te matara. Ya me aburres. Muérete."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw12_08",
+      "¡Ja, ja, ja, ja, ja! ¡Ahora te toca a ti, Shiki! ¡A ver cómo revives hecho pedazos, tal como hice yo!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_09",
+      "Qué pena. Basta con cortarte en pedazos para que no puedas ni gritar. Quería saber cómo son los seres vivos, pero al tocarte ni siquiera te oí gemir de dolor."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_10",
+      "¿Aún sientes dolor? ¿La médula sigue viva? ¿Los sesos en su sitio? Muy bien. Recorre con desesperación el vacío hasta tu último aliento."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw12_11",
+      "¡Ja, en tiras, en tiras! ¿Pero qué te pasa? ¡Apenas te acaricio y te deshilachas como calamar seco! ¡¿Quién te crees que eres?!"
+    ],
+    [
+      9,
+      0,
+      0,
+      "mbac_rw12_12",
+      "Estás despedido, chupasangre. No recuerdo haber contratado a un bufón. Lárgate de mi castillo."
+    ],
+    [
+      22,
+      0,
+      0,
+      "mbac_rw12_13",
+      "¡Malditos perros del orden! ¡No hace falta esperar a la Sexta Magia! ¡Yo misma los borraré a todos, hasta el último!"
+    ]
+  ],
+  "aoko": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_01",
+      "¡Hasta luego! Aunque no lo parezca, estoy ocupada. Si el destino quiere, volveremos a vernos."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_02",
+      "Gracias, me vino bien el ejercicio. Volveré cuando tenga tiempo libre. Entonces cuento contigo."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_03",
+      "¿Mi nombre? Ah, lo siento, es secreto. Si volvemos a encontrarnos, te lo diré."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_04",
+      "Mañana será otro día, dicen. Viajo sola y a mi antojo, con una maleta. Nunca he tenido un destino fijo."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_05",
+      "Si ves a una mujer con lentes, cigarrillo y aspecto de madre estricta, dale un golpe por mí. ¡Que no saque dinero de la Asociación a mi nombre!"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_06",
+      "Nunca aprenden. Han venido tantas veces que pasé de la irritación al cariño. Como con esas cintas de casete ya estiradas, ¿saben?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_07",
+      "Yo me adelanto. Si aún no aprendiste la lección, sígueme sin miedo."
+    ],
+    [
+      7,
+      0,
+      0,
+      "mbac_rw22_08",
+      "Aún te falta un poco para convertirte en un chico encantador. Adiós, Shiki. Espero verte algún día en un rincón del campo."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw22_09",
+      "No es que vaya a blandir una justicia de manual, pero somos habitantes del lado oculto. ¿No es mejor no salir tanto a la luz?"
+    ]
+  ],
+  "wlen": [
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_01",
+      "Adiós a ti, que vivías. Te doy la bienvenida, huésped sin vida."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_02",
+      "¿Nos divertimos? Este es el país del espejo, un paraíso donde nunca envejecerás. El conejo del tiempo ya no te perseguirá."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_03",
+      "¿Aún no lo entiendes? Esta llanura nevada es mi mundo. Aquí nada puede escapar a mi voluntad."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_04",
+      "Ven a mi lado. Te daré pan caliente, té negro, una cápsula donde dormir para siempre y el amor más exquisito."
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_05",
+      "Eres una oveja. La oveja que guarda esta llanura nevada. Tu nombre... A ver, ¿qué te parece Dolly?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "mbac_rw23_06",
+      "Me despido, damas y caballeros. El próximo baile se celebrará después de una breve siesta."
+    ],
+    [
+      18,
+      0,
+      0,
+      "mbac_rw23_07",
+      "Je, je, se acabó, Len. Ahora te toca a ti dormir dentro de mí."
+    ],
+    [
+      20,
+      0,
+      0,
+      "mbac_rw23_08",
+      "Uf, uf, uf... ¡No sabía que existieran cosas así! ...Quizá deba pensármelo dos veces antes de salir..."
+    ],
+    [
+      20,
+      0,
+      0,
+      "mbac_rw23_09",
+      "Uf, uf, uf... ¡No sabía que existieran cosas así! ...Quizá deba pensármelo dos veces antes de salir..."
+    ]
+  ],
+  "p_ciel": [
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "¿Lo ve? Por resistirse acaba lastimándose. Espero que aprenda la lección y se comporte un poco mejor."
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "Bien, hasta aquí. Nadie quiere morir, ¿verdad? Por esta vez lo pasaré por alto. Procure enmendarse."
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "Esta es la diferencia de nivel entre usted y yo. ¿Entiende ya por qué ocupo el séptimo puesto en la Agencia de Sepultura?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "Santa es la voluntad del Señor que ejecuto en su nombre. ¡Misión cumplida! Y con el hambre que tengo, ¡directa al Messiaen!"
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "Hasta aquí la disputa. Dediquemos el tiempo que queda a su confesión."
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "Vaya, ¿ya terminó? Para tanto que presumía, se rinde con facilidad."
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "...Uf. Merece un elogio. Ha sido un rival formidable."
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "...Otra vez rompí el hábito. Ay, ya van siete este mes... Seven, te encargo la costura."
+    ],
+    [
+      7,
+      0,
+      0,
+      "silent",
+      "¡Los ciudadanos honrados y de bien no andan por ahí de noche! ...Ahora que aprendiste la lección, ¿pasas por mi casa, Tohno?"
+    ],
+    [
+      1,
+      0,
+      0,
+      "silent",
+      "¿Ya terminó? Qué falta de disciplina. ¡Eso le pasa por dejar que Tohno la mime demasiado!"
+    ],
+    [
+      3,
+      0,
+      1,
+      "silent",
+      "...Asombroso. Plantarme cara sin entrenamiento alguno... Akiha, si descuida ese poder, acabará costándole la vida."
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "Aún le falta cocción. Las prisas no hacen maestros. ¿Por qué no deja la lección de hoy a fuego lento un par de días?"
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "Vaya, al fin se rindió. Espero que la próxima vez podamos resolverlo de forma algo más pacífica."
+    ],
+    [
+      255,
+      0,
+      0,
+      "silent",
+      "Qué ligero está el hábito... ¿Habré usado demasiadas Llaves Negras? Seven, ¿ya agotamos el presupuesto del mes?"
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "Que un demonio posea al ser humano es una prueba del cielo. Desaparezca, alma caída. Ha caído de esa balanza."
+    ],
+    [
+      255,
+      0,
+      1,
+      "silent",
+      "Aunque mi cuerpo ya no tenga aquel don sobrenatural, sigo siendo la séptima de la Agencia de Sepultura. Usted no puede matarme."
+    ],
+    [
+      1,
+      0,
+      1,
+      "silent",
+      "¿Otra vez sin desenlace? ...Sí. Si pudiera elegir, me gustaría que siguiéramos peleadas hasta el final."
+    ],
+    [
+      17,
+      0,
+      1,
+      "silent",
+      "Esta vez la dejo ir, Yumizuka. La próxima, no. Si le queda algo pendiente, evite cruzarse conmigo hasta cumplirlo."
+    ]
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "pyramid/03",
+  "locale": "spa",
+  "cues": [
+    {
+      "start_ms": 9850,
+      "end_ms": 13815,
+      "speaker": "sion",
+      "spa": "V-vaya... qué lujo más extravagante."
+    },
+    {
+      "start_ms": 13905,
+      "end_ms": 16695,
+      "speaker": "ries",
+      "spa": "Es como estar dentro de la Torre de Babel."
+    },
+    {
+      "start_ms": 17020,
+      "end_ms": 20920,
+      "speaker": "ries",
+      "spa": "En la oscuridad, una escalera de caracol que llega hasta el cielo."
+    },
+    {
+      "start_ms": 21025,
+      "end_ms": 22810,
+      "speaker": "satsuki",
+      "spa": "S-sí..."
+    },
+    {
+      "start_ms": 23170,
+      "end_ms": 26135,
+      "speaker": "satsuki",
+      "spa": "Por cierto, ¿qué es esta música?"
+    },
+    {
+      "start_ms": 26215,
+      "end_ms": 30565,
+      "speaker": "sion",
+      "spa": "No lo sé. No recuerdo haber programado nada parecido."
+    },
+    {
+      "start_ms": 30645,
+      "end_ms": 35160,
+      "speaker": "akiha",
+      "spa": "¿Unas ruinas construidas con tecnología y materiales de vanguardia?"
+    },
+    {
+      "start_ms": 35575,
+      "end_ms": 37900,
+      "speaker": "akiha",
+      "spa": "Aun así, esta música está fuera de lugar."
+    },
+    {
+      "start_ms": 38095,
+      "end_ms": 42980,
+      "speaker": "kohaku",
+      "spa": "Sí, con esa música de pitidos, si bastara pisar mal un escalón para morir al instante..."
+    },
+    {
+      "start_ms": 43365,
+      "end_ms": 46905,
+      "speaker": "kohaku",
+      "spa": "¿no sería divertidísima una regla así?"
+    },
+    {
+      "start_ms": 49490,
+      "end_ms": 51155,
+      "speaker": "satsuki",
+      "spa": "¿Ese sonido...?"
+    },
+    {
+      "start_ms": 51235,
+      "end_ms": 54070,
+      "speaker": "ries",
+      "spa": "¿Eso significa que acertó?"
+    },
+    {
+      "start_ms": 55280,
+      "end_ms": 60920,
+      "speaker": "akiha",
+      "spa": "Qué fastidio. Con lo que está en juego, tampoco podemos comprobarlo..."
+    },
+    {
+      "start_ms": 61035,
+      "end_ms": 64375,
+      "speaker": "sion",
+      "spa": "Toda la pared está cubierta con una especie de sensores,"
+    },
+    {
+      "start_ms": 64660,
+      "end_ms": 67640,
+      "speaker": "sion",
+      "spa": "pero aún no logro determinar su función."
+    },
+    {
+      "start_ms": 67885,
+      "end_ms": 71750,
+      "speaker": "ries",
+      "spa": "Oh, ¿así que esos dibujos de ojos eran sensores?"
+    },
+    {
+      "start_ms": 72195,
+      "end_ms": 73995,
+      "speaker": "ries",
+      "spa": "Creí que dispararían rayos."
+    },
+    {
+      "start_ms": 73795,
+      "end_ms": 76700,
+      "speaker": "satsuki",
+      "spa": "¡Deja de imaginar cosas tan aterradoras!"
+    },
+    {
+      "start_ms": 76780,
+      "end_ms": 81825,
+      "speaker": "satsuki",
+      "spa": "No parece tan larga la escalera. ¡Subamos con cuidado!"
+    },
+    {
+      "start_ms": 81905,
+      "end_ms": 85560,
+      "speaker": "akiha",
+      "spa": "En todo caso, está claro que este lugar no es para humanos."
+    },
+    {
+      "start_ms": 85765,
+      "end_ms": 88790,
+      "speaker": "akiha",
+      "spa": "Kohaku, vuelve afuera."
+    },
+    {
+      "start_ms": 89105,
+      "end_ms": 92425,
+      "speaker": "akiha",
+      "spa": "La señorita Yumizuka y yo nos defendemos; tú no, ¿verdad?"
+    },
+    {
+      "start_ms": 92425,
+      "end_ms": 93130,
+      "speaker": "kohaku",
+      "spa": "¿Eh?"
+    },
+    {
+      "start_ms": 93210,
+      "end_ms": 97140,
+      "speaker": "kohaku",
+      "spa": "Es demasiado peligroso dejarla ir sola, señorita Akiha."
+    },
+    {
+      "start_ms": 97285,
+      "end_ms": 103575,
+      "speaker": "ries",
+      "spa": "No, ella tiene razón. Carácter aparte, tú también eres una joven delicada."
+    },
+    {
+      "start_ms": 103655,
+      "end_ms": 109325,
+      "speaker": "ries",
+      "spa": "No puedo dejar que corras peligro. Como guardaespaldas, te escoltaré hasta la salida."
+    },
+    {
+      "start_ms": 109405,
+      "end_ms": 114170,
+      "speaker": "kohaku",
+      "spa": "¿De veras? Entonces se lo encargo."
+    },
+    {
+      "start_ms": 115920,
+      "end_ms": 120740,
+      "speaker": "akiha",
+      "spa": "No se te ocurra tramar nada raro solo porque no te esté vigilando."
+    },
+    {
+      "start_ms": 120740,
+      "end_ms": 126135,
+      "speaker": "kohaku",
+      "spa": "¡Jamás se me ocurriría! Más bien tenga muchísimo cuidado usted, señorita Akiha."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "language": "spa",
+    "schema": "vn-bg-cards-1",
+    "total_cards": 50,
+    "notes": "Textos en español para las tarjetas de fondo de Melty Blood (2002) y Re-ACT. En la tarjeta 90, «OO» reserva el lugar para los dos anillos huecos inclinados."
+  },
+  "opening": {
+    "120": "Tsukihime",
+    "121": "Si esto es un sueño de locura",
+    "122": "Verano ilusorio, noche de mentiras de sangre",
+    "123": "Anomalía en el sexto programa"
+  },
+  "chapter": {
+    "77": "Encuentro y regreso",
+    "78": "La hija de Atlas",
+    "79": "La alquimista de Atlas",
+    "80": "Ola de calor con mentiras aisladas.",
+    "81": "Canten como moscas",
+    "82": "Las señoritas van a la guerra",
+    "83": "¡Vaya lío!",
+    "84": "Un adiós lejano",
+    "85": "La nostalgia ya es pecado",
+    "86": "Si de noche invocas su nombre",
+    "87": "El que se hace llamar Caos",
+    "88": "El que se hace llamar Nanaya",
+    "89": "En la ciudad de siluetas",
+    "90": "¡Lucha, nuestra OO Hisui!",
+    "91": "Verano ilusorio, Rey de la Mentira",
+    "92": "El Rey de la Mentira",
+    "93": "Cuando llegue el alba",
+    "94": "Verano ilusorio",
+    "95": "La noche de TATARI",
+    "96": "Interludio de Tsukihime",
+    "97": "El enemigo más fuerte",
+    "98": "El enemigo más fuerte, ahora sí"
+  },
+  "locations": {
+    "33": "Parque",
+    "34": "Ante la Torre del Santuario",
+    "39": "Azotea de la Torre del Santuario",
+    "54": "Reino subterráneo Tohno",
+    "55": "Callejón",
+    "56": "Gran salón de los Tohno",
+    "57": "Ciudad de siluetas",
+    "58": "Ante la Mansión de los Tohno"
+  },
+  "calculations": {
+    "61": [
+      "No se rige por la longitud ni por ciclos fijos.",
+      "Aun así, aparece dentro de los límites previstos.",
+      "Nada nace de la nada. No cuentes con el azar.",
+      "Parece azar. Es destino. Las piezas están listas.",
+      "Fijadas las jugadas, calcular el futuro es fácil."
+    ],
+    "62": [
+      "No se rige por la longitud ni por ciclos fijos.",
+      "Aun así, aparece dentro de los límites previstos.",
+      "Nada nace de la nada. No cuentes con el azar.",
+      "Parece azar. Es destino. Las piezas están listas.",
+      "Fijadas las jugadas, calcular el futuro es fácil."
+    ],
+    "63": [
+      "¿Por qué me ofrecí voluntaria? El caso ocurrió",
+      "en una aldea montañosa de Europa occidental.",
+      "Bastaba elegir alquimistas en Praga. Aun así,",
+      "la Iglesia pidió ayuda a nuestro Instituto Atlas."
+    ],
+    "64": [
+      "Acoto las variables: región, cultura, población",
+      "y simulo la situación mundial. También",
+      "considero a los genios que surgen por azar.",
+      "Bastan dos mil modelos. Con los datos, empiezo.",
+      "No hace falta agotar todas las posibilidades."
+    ],
+    "65": [
+      "Yo misma levanté la mano. Necesitaban cálculos,",
+      "así que me dije: «Los haré yo».",
+      "Sí, calcular es nuestro deber. Es la razón de ser",
+      "de los alquimistas de Atlas. Lo es todo."
+    ],
+    "66": [
+      "Acoto la búsqueda. En la Tierra, 102 500 zonas",
+      "cumplen los requisitos. Puedo estimar el orden",
+      "en que aparecerá, como se prevé por la presión",
+      "cuándo y dónde se formará un tifón."
+    ],
+    "67": [
+      "Sin apenas Circuitos mágicos, no podemos obrar",
+      "Misterios con energía mágica. Solo nos queda",
+      "la mente. Leemos los astros, leemos el viento,",
+      "leemos el corazón humano, leemos el mundo."
+    ],
+    "68": [
+      "El problema, el problema, el problema... Exacto.",
+      "Debo deducir qué condición antepone a las demás.",
+      "¿Qué originó este fenómeno? ¿Qué persigue?",
+      "¿La eternidad? Imposible. ¿A qué viene esa idea?"
+    ],
+    "69": [
+      "Reúno los datos y trazo el árbol de fenómenos.",
+      "El demonio de Laplace habita en nuestra mente.",
+      "Intervenimos en probabilidades casi infinitas,",
+      "escribimos una serie finita y «leemos» el «futuro»."
+    ],
+    "70": [
+      "¿Tiene sentido vivir para siempre? ¿De verdad?",
+      "¿Hacer posible lo imposible?",
+      "Ah, ¿por qué nos aferramos a ser humanos?"
+    ]
+  },
+  "cards_71_72": {
+    "71": [
+      "Alto. Alto. Alto. Alto."
+    ],
+    "72": [
+      "Alto. Alto. Alto. Alto.",
+      "Basta. Basta. Basta. Basta."
+    ]
+  },
+  "status": {
+    "73": "N.º 3: alto.",
+    "74": "N.º 7: alto.",
+    "75": "N.º 2: alto.",
+    "76": "N.º 6: alto."
+  }
+}

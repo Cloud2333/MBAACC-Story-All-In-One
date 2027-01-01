@@ -1,0 +1,168 @@
+{
+  "source_sha256": "32e30f51950fd6d0d81b5fe560a5f657aa4956291835d7b19621105ed3e58d06",
+  "duration_ms": 121267,
+  "cues": [
+    {
+      "start_ms": 9090,
+      "end_ms": 16150,
+      "speaker": "ries",
+      "spa": "Ya bajamos por la alcantarilla... ¿Esto es una cloaca? Está demasiado limpia."
+    },
+    {
+      "start_ms": 16230,
+      "end_ms": 22140,
+      "speaker": "sion",
+      "spa": "Caminaremos a oscuras un rato. ¿Todas se las arreglan sin luz?"
+    },
+    {
+      "start_ms": 22220,
+      "end_ms": 27030,
+      "speaker": "arc",
+      "spa": "Ah, aquí... Ahora entiendo."
+    },
+    {
+      "start_ms": 27140,
+      "end_ms": 32115,
+      "speaker": "satsuki",
+      "spa": "¡Vaya! ¡No sabía que había un túnel así bajo la ciudad!"
+    },
+    {
+      "start_ms": 32195,
+      "end_ms": 41050,
+      "speaker": "sion",
+      "spa": "Lo hallé al inspeccionar la ciudad. Parece una cloaca, sin registro de uso."
+    },
+    {
+      "start_ms": 41130,
+      "end_ms": 42630,
+      "speaker": "sion",
+      "spa": "No sale en mapas oficiales."
+    },
+    {
+      "start_ms": 43030,
+      "end_ms": 44625,
+      "speaker": "arc",
+      "spa": "Me lo imaginaba."
+    },
+    {
+      "start_ms": 44705,
+      "end_ms": 49305,
+      "speaker": "sion",
+      "spa": "Para empezar, su diseño es de lo más ilógico para una cloaca."
+    },
+    {
+      "start_ms": 49395,
+      "end_ms": 50980,
+      "speaker": "ries",
+      "spa": "¿Por qué?"
+    },
+    {
+      "start_ms": 51060,
+      "end_ms": 57095,
+      "speaker": "sion",
+      "spa": "Por varias razones. Una cloaca suele tener muchas entradas y una sola salida."
+    },
+    {
+      "start_ms": 57175,
+      "end_ms": 61675,
+      "speaker": "sion",
+      "spa": "Este túnel, en cambio, tiene una sola entrada y muchas salidas."
+    },
+    {
+      "start_ms": 61755,
+      "end_ms": 65745,
+      "speaker": "arc",
+      "spa": "Y miren, ¿no está demasiado seco para ser una cloaca?"
+    },
+    {
+      "start_ms": 65825,
+      "end_ms": 67710,
+      "speaker": "arc",
+      "spa": "No corre ni una gota de agua."
+    },
+    {
+      "start_ms": 67790,
+      "end_ms": 70775,
+      "speaker": "ries",
+      "spa": "Además, está insonorizado."
+    },
+    {
+      "start_ms": 71225,
+      "end_ms": 73615,
+      "speaker": "ries",
+      "spa": "Un pasadizo secreto de lo más obvio."
+    },
+    {
+      "start_ms": 74945,
+      "end_ms": 77390,
+      "speaker": "ries",
+      "spa": "¿Una reliquia de la guerra, quizá?"
+    },
+    {
+      "start_ms": 77470,
+      "end_ms": 79630,
+      "speaker": "arc",
+      "spa": "Una reliquia, ¿eh?"
+    },
+    {
+      "start_ms": 79710,
+      "end_ms": 84615,
+      "speaker": "arc",
+      "spa": "Ojalá bastara con decir que es cosa del pasado. Sí."
+    },
+    {
+      "start_ms": 87460,
+      "end_ms": 91575,
+      "speaker": "sion",
+      "spa": "Por favor, síganme sin apartarse del camino que yo tome."
+    },
+    {
+      "start_ms": 92015,
+      "end_ms": 94670,
+      "speaker": "sion",
+      "spa": "Los túneles laterales están llenos de trampas."
+    },
+    {
+      "start_ms": 94750,
+      "end_ms": 96600,
+      "speaker": "satsuki",
+      "spa": "Me da escalofríos..."
+    },
+    {
+      "start_ms": 97290,
+      "end_ms": 98420,
+      "speaker": "arc",
+      "spa": "¿Ah, sí?"
+    },
+    {
+      "start_ms": 98500,
+      "end_ms": 102645,
+      "speaker": "arc",
+      "spa": "Te guste o no, es un lugar perfecto para una emboscada."
+    },
+    {
+      "start_ms": 102725,
+      "end_ms": 105390,
+      "speaker": "arc",
+      "spa": "Ya es hora de que te acostumbres, Sacchin."
+    },
+    {
+      "start_ms": 105525,
+      "end_ms": 107480,
+      "speaker": "arc",
+      "spa": "¡A lugares así!"
+    },
+    {
+      "start_ms": 107560,
+      "end_ms": 110090,
+      "speaker": "satsuki",
+      "spa": "Ah, ja, ja, ja..."
+    },
+    {
+      "start_ms": 110550,
+      "end_ms": 115760,
+      "speaker": "satsuki",
+      "spa": "Ay... ¡No quiero tomarme tan en serio eso de ser vampira!"
+    }
+  ]
+}

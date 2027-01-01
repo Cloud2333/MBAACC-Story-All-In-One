@@ -1,0 +1,595 @@
+{
+  "title": "Satsuki de la Ruelle : Les Douze Palais des Héroïnes",
+  "subtitle": "Satsuki de la Ruelle - Le Sanctuaire des héroïnes",
+  "top_prologue": [
+    "An 20XX de notre ère. Le monde du divertissement était en plein chaos.",
+    "Les œuvres se succédaient sans répit. L'industrie du moe s'étendait sans limite.",
+    "Les actions du moe s'affolaient. En ville, les héroïnes au même profil se disputaient le terrain ; les sœurs se haïssaient.",
+    "« Ça ne va plus ! Même en regardant des animes tous les jours, je n'arrive plus à suivre les nouveautés ! Les lois de l'espace-temps se détraquent ! »",
+    "C'était déjà le cas depuis belle lurette. Mais l'humanité, consciente de son erreur, instaura un nouveau régime.",
+    "Une règle destinée à enrayer la prolifération des héroïnes et à remettre de l'ordre dans le monde.",
+    "Le Système du Saint Graal, autrement dit le Système des vedettes attitrées.",
+    "",
+    "Héroïnes d'or : des idoles au sommet à qui le rôle principal est garanti.",
+    "Héroïnes d'argent : celles qui peuvent parfois prendre la place d'une Héroïne d'or.",
+    "Héroïnes de bronze : si peu présentes à l'écran qu'elles n'apparaissent même pas au générique de début.",
+    "Grâce à ce système, la paix régna sur le monde.",
+    "Pourtant, par nature, toutes les héroïnes se valent.",
+    "Aucune héroïne n'est supérieure à une autre. Nulle ne doit empiéter sur les droits de ses consœurs.",
+    "Cinq Héroïnes de bronze se lèvent aujourd'hui pour lancer la révolution dans une industrie figée par les clichés !"
+  ],
+  "palaces": [
+    {
+      "id": 1,
+      "hash": "97d94c94e49e864d7bc0ee5a757a54c6",
+      "zodiac": "Rat",
+      "name": "Palais 1 - Rat",
+      "boss": "Sajyou Ayaka",
+      "ep_title": "Épisode 1",
+      "ep_sub": "La toute première et la petite dernière !\nTon heure de gloire viendra-t-elle vraiment ?!",
+      "battle": true,
+      "x": 451,
+      "y": 57
+    },
+    {
+      "id": 2,
+      "hash": "360e9b6dec33dcf6a1346cf09a276423",
+      "zodiac": "Bœuf",
+      "name": "Palais 2 - Bœuf",
+      "boss": "Gorgone armée",
+      "ep_title": "Épisode 2",
+      "ep_sub": "Triste sort pour une Cinderella Girl !\nMerci pour tous ces souvenirs, Meisou Mind !",
+      "battle": false,
+      "x": 618,
+      "y": 71
+    },
+    {
+      "id": 3,
+      "hash": "14f0d205f5c5de9258e218841ea06b1b",
+      "zodiac": "Tigre",
+      "name": "Palais 3 - Tigre",
+      "boss": "Saber rouge",
+      "ep_title": "Épisode 3",
+      "ep_sub": "Imperator... ?\nAlors, rouge ou blanche ? Il faudrait savoir !",
+      "battle": true,
+      "x": 723,
+      "y": 159
+    },
+    {
+      "id": 4,
+      "hash": "9537e91ac541975f5f3617870cb899da",
+      "zodiac": "Lapin",
+      "name": "Palais 4 - Lapin",
+      "boss": "Ryougi Shiki",
+      "ep_title": "Épisode 4",
+      "ep_sub": "Une vraie Héroïne d'or !\nUne lame sans égale ! Gare au coup critique !",
+      "battle": true,
+      "x": 787,
+      "y": 314
+    },
+    {
+      "id": 5,
+      "hash": "6ee4002a94c71e9b358caee91cf66f90",
+      "zodiac": "Dragon",
+      "name": "Palais 5 - Dragon",
+      "boss": "Lancer rouge",
+      "ep_title": "Épisode 5",
+      "ep_sub": "La tueuse venue de CCC !\nCri supersonique, bain de sang mortel !",
+      "battle": false,
+      "x": 730,
+      "y": 472
+    },
+    {
+      "id": 6,
+      "hash": "4e67bec2ca1e1f48943ea4f63a60c06b",
+      "zodiac": "Serpent",
+      "name": "Palais 6 - Serpent",
+      "boss": "Ishizue Kanata",
+      "ep_title": "Épisode 6",
+      "ep_sub": "Sept ans d'absence !\nDangereux XXX : attente infinie avant le retour !",
+      "battle": false,
+      "x": 622,
+      "y": 591
+    },
+    {
+      "id": 7,
+      "hash": "d22524a232cb7f1170a67b15885a2d3b",
+      "zodiac": "Cheval",
+      "name": "Palais 7 - Cheval",
+      "boss": "Aozaki Aoko",
+      "ep_title": "Épisode 7",
+      "ep_sub": "Tu prends les rayons ? Ou les poings ?",
+      "battle": true,
+      "x": 455,
+      "y": 656
+    },
+    {
+      "id": 8,
+      "hash": "5003e2e8b093e8ee5273b12ebecebe21",
+      "zodiac": "Mouton",
+      "name": "Palais 8 - Mouton",
+      "boss": "Doudoucueid",
+      "ep_title": "Épisode 8",
+      "ep_sub": "Carnage du Ciel, du Néant et du Sang",
+      "battle": false,
+      "x": 303,
+      "y": 599
+    },
+    {
+      "id": 9,
+      "hash": "10c56caaa9050a725a90df4b06a05f2f",
+      "zodiac": "Singe",
+      "name": "Palais 9 - Singe",
+      "boss": "Hinooka Homura",
+      "ep_title": "Épisode 9",
+      "ep_sub": "La lycéenne qui règne sur les flammes !\nCe n'était pas « Brasier », mais « Atomnium » !",
+      "battle": false,
+      "x": 206,
+      "y": 489
+    },
+    {
+      "id": 10,
+      "hash": "c7c9df5329b111f49d2f996cc9849575",
+      "zodiac": "Coq",
+      "name": "Palais 10 - Coq",
+      "boss": "Megabayashi Sakurako",
+      "ep_title": "Épisode 10",
+      "ep_sub": "Merci.\nJe n'ai même pas pu dire ce simple mot",
+      "battle": true,
+      "x": 190,
+      "y": 334
+    },
+    {
+      "id": 11,
+      "hash": "fd81576e055f92adaf7f77d8e12e90e8",
+      "zodiac": "Chien",
+      "name": "Palais 11 - Chien",
+      "boss": "Jeanne",
+      "ep_title": "Épisode 11",
+      "ep_sub": "DOG IS GOD !\nLe secret caché dans l'Apocalypse !",
+      "battle": false,
+      "x": 200,
+      "y": 168
+    },
+    {
+      "id": 12,
+      "hash": "fa3f634cf9824be32b3a345a6df22fce",
+      "zodiac": "Sanglier",
+      "name": "Palais 12 - Sanglier",
+      "boss": "Tohno Akiha",
+      "ep_title": "Épisode 12",
+      "ep_sub": "Permis de tuer !\nLa dictature des diplômes achève Satsuki !",
+      "battle": true,
+      "x": 294,
+      "y": 71
+    },
+    {
+      "id": 13,
+      "hash": "db63b7e51abcf05f33deaad6a6440acd",
+      "zodiac": "Graal",
+      "name": "Sommet - Salle du Grand Graal",
+      "boss": "Satsuki ultime",
+      "ep_title": "Épisode 13",
+      "ep_sub": "Adieu, Satsuki... !\nGloire éternelle au Bronze !",
+      "battle": true,
+      "x": 426,
+      "y": 296
+    }
+  ],
+  "story_paragraphs": [
+    {
+      "style": "bold",
+      "text": "« Chez TYPE-MOON, ils ont perdu la tête. Il y a vraiment quelque chose qui cloche. »"
+    },
+    {
+      "style": "normal",
+      "text": "Ainsi parla l'homme qui apparut devant Satsuki et ses amies dans la ruelle où elles vivaient.\nIl s'appelait Emiya Shirou. Il était l'un des deux producteurs qui décidaient des nominations chez TYPE-MOON.\nDoutant du bien-fondé du système des héroïnes en vigueur, il avait proposé d'instaurer un roulement « pour que tout le monde soit un peu plus heureux ». Les grandes idoles, qui avaient discrètement pris le pouvoir, avaient alors manœuvré pour le faire renvoyer.\nChez Satsuki, simple Héroïne de bronze, il avait décelé l'étoffe d'une héroïne principale. Il lui proposa de se battre à ses côtés.\nSatsuki n'était guère emballée. Pourtant, d'après lui, il suffirait d'escorter le producteur Shirou jusqu'au cœur du monde de la télévision pour réformer le système.\nEntre les beaux discours de Sion et les supplications de Shirou, Satsuki se laissa entraîner dans la rébellion."
+    },
+    {
+      "style": "bold",
+      "text": "« Pour toutes les héroïnes privées de temps d'antenne... ! »"
+    },
+    {
+      "style": "normal",
+      "text": "C'est sous cette bannière que trois Héroïnes de bronze, Satsuki, Sion et Ries, quittèrent la ruelle.\nLeur destination ? Un sanctuaire lointain, les Douze Palais de Télé-Lune.\nAprès avoir repoussé les assauts des Héroïnes noires et des Héroïnes d'argent\net enchaîné les petits boulots pour payer leur voyage, elles parvinrent enfin aux portes des Douze Palais."
+    },
+    {
+      "style": "satsuki",
+      "text": "« Youpi, on est arrivées ! Notre voyage s'arrête là, pas vrai ?\nMaintenant, Shirou va nous régler tout ça en une nuit, en bon héros qu'il est !\nÀ force de répéter “allié de la justice, allié de la justice” pendant tout le trajet, il nous a cassé les oreilles ! »"
+    },
+    {
+      "style": "normal",
+      "text": "Avec son insouciance habituelle, Satsuki s'imaginait qu'une fois le producteur Shirou à bon port, tout rentrerait dans l'ordre.\nMais à l'entrée des Douze Palais, une mystérieuse Assassin (Hasako) l'assassina.\n« Mais pourquoi ?! » Ce furent ses derniers mots. Le producteur Shirou s'effondra, tout simplement."
+    },
+    {
+      "style": "satsuki",
+      "text": "« Oups. Shirou vient de se faire tuer... Bah, tant pis alors. »"
+    },
+    {
+      "style": "normal",
+      "text": "« Ce n'était pas pour cette fois », conclurent les filles d'un air léger, déjà prêtes à rentrer chez elles.\nMais l'Assassin Hasako leur barra la route."
+    },
+    {
+      "style": "hasako",
+      "text": "« Pas si vite, bande de rebelles ! Vous comptiez profiter de ce jour où l'on peut réécrire le destin ? Je ne vous laisserai pas mettre un pied dans les Douze Palais ! »"
+    },
+    {
+      "style": "normal",
+      "text": "Personne ne lui avait demandé de dévoiler des informations confidentielles, mais Hasako vendit tout de même la mèche.\nPrise dans son élan, elle exposa toutes les règles :\ntoute héroïne qui traverse les Douze Palais et atteint le dernier étage durant la journée du 1er avril devient Héroïne d'or.\n(Remarque : à chaque nouvelle Héroïne d'or promue, une ancienne est rétrogradée au hasard.)\nSion et Ries s'enflammèrent aussitôt, tandis que Satsuki, terrifiée par le combat, chercha à se défiler."
+    },
+    {
+      "style": "satsuki",
+      "text": "« Laissons tomber ces trucs dangereux et rentrons sagement dans notre ruelle, d'accord ? »"
+    },
+    {
+      "style": "normal",
+      "text": "Satsuki tenta de convaincre Sion en levant vers elle des yeux suppliants.\nTrop tard. Riesbyfe, la chevalière au poing de fer, venait de tuer Hasako d'un coup de poing."
+    },
+    {
+      "style": "satsuki",
+      "text": "« Kyaaaah ! Quel carnage ! C'est indigne d'une héroïne !\nMême pour une diffusion à minuit, c'est à la limite du montrable !\nRies, pourquoi tu es si impitoyable avec tes ennemis ?! »"
+    },
+    {
+      "style": "ries",
+      "text": "« Rassure-toi, la vie d'un Assassin ne compte pas comme une vie humaine. Regarde plutôt ceci, Satsuki. »"
+    },
+    {
+      "style": "normal",
+      "text": "Riesbyfe lança l'enregistrement dérobé à Hasako.\nL'hologramme montrait le Grand Graal, cœur de la chaîne de télévision,\nau sommet des Douze Palais.\nEt devinez qui on avait jeté dedans en guise de combustible... L'autre grand producteur, Shiki !"
+    },
+    {
+      "style": "satsuki",
+      "text": "« A-allons-y, tout le monde... ! J'ai peur, mais je dois absolument sauver Tohno ! »"
+    },
+    {
+      "style": "sion",
+      "text": "« Gagner une place aux heures de grande écoute et, du même coup, gagner le cœur de son bien-aimé... Bien joué, Satsuki. Voilà une vraie héroïne. »"
+    },
+    {
+      "style": "ries",
+      "text": "« Hum, je ne peux pas cautionner ce dernier objectif, mais je suis ravie de te voir aussi motivée, Satsuki. »"
+    },
+    {
+      "style": "ciel",
+      "text": "« Oui, oui, hâtons-nous de toutes les massacrer ! Des idoles de premier plan, mon œil. »"
+    },
+    {
+      "style": "heroinex",
+      "text": "« Les héroïnes sont en surnombre. Il faut faire le tri. La purge des héroïnes de type Saber est de mon ressort. »"
+    },
+    {
+      "style": "normal",
+      "text": "Sans qu'on s'en aperçoive, de nouvelles alliées de poids s'étaient jointes au groupe.\n« Tiens, c'est qui, ces filles ? » Satsuki et ses amies se mirent à courir, la tête penchée d'un air perplexe.\nEn route pour le dernier étage, la salle du Grand Graal !\nBattez-vous pour le titre d'Héroïne d'or, idoles de la Ruelle !"
+    }
+  ],
+  "emb_display_names": {
+    "satsuki": "Satsuki",
+    "sion": "Sion",
+    "ries": "Ries",
+    "ciel": "Ciel",
+    "heroine_x": "Héroïne X",
+    "hermes": "Hermès",
+    "ayaka": "Ayaka",
+    "red_saber": "Saber rouge",
+    "shiki": "Shiki",
+    "aoko": "Aoko",
+    "giant_sakura": "Méga-Sakura",
+    "akiha": "Akiha",
+    "satsukigami": "Sacchin la déesse",
+    "infinity": "Infini",
+    "missing_button": "Erreur : image de bouton manquante"
+  },
+  "yokoku_subtitles": {
+    "YOKOKU01": [
+      {
+        "t": 2750,
+        "zh": "À peine l'aventure commencée, on s'éloigne déjà du Sanctuaire !\nMais alors, on est dans quoi ? B't X ? Silent Knight Sho ?"
+      },
+      {
+        "t": 9200,
+        "zh": "Non, Satsuki ! Cette pente mène droit aux Enfers !"
+      },
+      {
+        "t": 12100,
+        "zh": "À suivre dans Satsuki de la Ruelle : Les Douze Palais des Héroïnes !\n« Bleu éternel... le teint ! » Minute, c'est déjà un cadavre, non ?!"
+      }
+    ],
+    "YOKOKU02": [
+      {
+        "t": 2750,
+        "zh": "Rien à voir, mais vous avez déjà acheté EXTRA CCC ?\nQuoi ? Elle est devenue Saber blanche au lieu de Saber rouge ?"
+      },
+      {
+        "t": 8900,
+        "zh": "M-mais Mme Tange l'a dit aussi ! C'est Saber en mariée !"
+      },
+      {
+        "t": 12100,
+        "zh": "Prochain épisode : « Les compliments me font grandir ».\nEt si j'étais un personnage caché du jeu... Je peux toujours rêver !"
+      }
+    ],
+    "YOKOKU03": [
+      {
+        "t": 2750,
+        "zh": "On gagnait sans débourser un sou, jusqu'à cette ennemie innommable !\nSion, Ries, Ciel et même la Mystérieuse Héroïne X passent à la caisse, une à une !"
+      },
+      {
+        "t": 13100,
+        "zh": "Prochain épisode : « Coupez ! Ce n'est qu'une tête qui saute ! »\nHein, ça nous vaut une classification D ?!"
+      }
+    ],
+    "YOKOKU04": [
+      {
+        "t": 2750,
+        "zh": "Un dragon rugit dans le cinquième palais ! Les bâtons lumineux valsent, la glace pilée s'arrache !\nLes otakus tombent dans les pommes, anémiés ! On se croirait au Budokan !"
+      },
+      {
+        "t": 11900,
+        "zh": "Pourtant, le public a l'air drôlement crispé."
+      },
+      {
+        "t": 14450,
+        "zh": "Prochain épisode : « Ce n'est pas ce genre de dragon ! »\nLes lois de l'univers des idoles partent en vrille !"
+      }
+    ],
+    "YOKOKU05": [
+      {
+        "t": 2750,
+        "zh": "Les repas après 22 h sont l'ennemi des filles ! Mais comment résister au mille-feuille mis de côté ?\nTant pis, je brûlerai les calories en faisant du sport !"
+      },
+      {
+        "t": 11000,
+        "zh": "Prochain épisode : « Douceurs de la ruelle ! Sans blague, du konjac au caramel ?! »\nCela dit, veiller jusqu'à 3 heures du matin, côté beauté, c'est déjà fichu."
+      }
+    ],
+    "YOKOKU06": [
+      {
+        "t": 2750,
+        "zh": "Quelle héroïne devenue idole n'a jamais rêvé de briller sous un projecteur ?\nSauf que celui-là, il chauffe pour de vrai ! Danger !"
+      },
+      {
+        "t": 10100,
+        "zh": "Kyaah, Sion ! Ton dos ! Ça brûle, ça brûle !"
+      },
+      {
+        "t": 13100,
+        "zh": "Prochain épisode : « Tu prends les rayons ? Ou les poings ? »\nLa natalité chute et la population vieillit de plus belle !"
+      }
+    ],
+    "YOKOKU07": [
+      {
+        "t": 2750,
+        "zh": "Vous avez un rêve, vous ? Moi, je suis en plein dedans.\nQue se passe-t-il dehors ? J'ai trop peur pour ouvrir les yeux !"
+      },
+      {
+        "t": 10800,
+        "zh": "Prochain épisode : « Carnage du Ciel, du Néant et du Sang ».\nLe sang d'héroïne que boit la princesse est sucré et épicé."
+      }
+    ],
+    "YOKOKU08": [
+      {
+        "t": 2750,
+        "zh": "Face à l'écrasante puissance d'Arcueid, les Héroïnes de bronze ont perdu deux camarades.\nAdieu, mes amies ! On surmontera notre chagrin et on enjambera vos cadavres !"
+      },
+      {
+        "t": 12100,
+        "zh": "Prochain épisode : « On dit que Makidera quitte le club ».\nAs-tu déjà dormi dans une ruelle ?"
+      }
+    ],
+    "YOKOKU09": [
+      {
+        "t": 2750,
+        "zh": "On a tout de suite sympathisé avec Homura et rejoint ensemble les pionniers de Nu-Terra !\nNon, Ries ! La culture sur brûlis, ça ne consiste pas à brûler les semences !"
+      },
+      {
+        "t": 10500,
+        "zh": "Prochain épisode : « Ces graines sont l'espoir de demain... Demain compte plus qu'aujourd'hui ! »\nQuelle Fire Girl !"
+      }
+    ],
+    "YOKOKU10": [
+      {
+        "t": 2750,
+        "zh": "Plus que deux Héroïnes d'or ! La suivante mise tout sur ses cuisses et son décolleté !\nCe qui la distingue de Saber ? Sa sensualité ! Qui est-ce ?!"
+      },
+      {
+        "t": 10000,
+        "zh": "Quelle adversaire redoutable et mystérieuse ! On a une chance de gagner ? Pas question de perdre !"
+      },
+      {
+        "t": 14600,
+        "zh": "Prochain épisode : « Satsuki tombe au combat ! » À ne pas manquer !\n... Attendez, je tombe au combat ?!"
+      }
+    ],
+    "YOKOKU11": [
+      {
+        "t": 2750,
+        "zh": "Enfin le dernier palais ! Vu l'original, on devrait tomber sur un personnage assez fade.\n« Ça va aller », me dis-je pour me donner du courage."
+      },
+      {
+        "t": 10400,
+        "zh": "Qui est donc la toute dernière Héroïne d'or ?!"
+      },
+      {
+        "t": 13100,
+        "zh": "Prochain épisode : « Ma petite sœur ne peut pas être aussi rouge !! »\nRavie de faire connaissance avec la famille !"
+      }
+    ],
+    "YOKOKU12": [
+      {
+        "t": 2750,
+        "zh": "Merci à tous pour votre soutien ! Ce projet n'était qu'une suite de défis absurdes, mais nous voilà au bout !\nDe toute façon, le boss final sera sûrement Kohaku : on l'expédie et l'affaire est pliée !"
+      },
+      {
+        "t": 11300,
+        "zh": "Prochain épisode : « Nouvelle saison ! Coup de théâtre ! On remplace toute l'Alliance de la Ruelle ! »\nÀ bientôt ! ... Hé, c'est n'importe quoi !"
+      }
+    ]
+  },
+  "player_ui": {
+    "prologue": "Prologue",
+    "close": "× Fermer",
+    "back": "< Retour",
+    "story": "Histoire",
+    "characters": "Personnages",
+    "battle": "Combat  ",
+    "cleared": "* Terminé  ",
+    "fast_forward": "Avance rapide >>",
+    "auto": "Auto",
+    "history": "Historique",
+    "history_help": "Haut/Bas ou molette pour défiler. Annuler pour fermer.",
+    "pause": "Pause - Épisode %d",
+    "resume": "Reprendre",
+    "auto_on": "Auto : OUI",
+    "auto_off": "Auto : NON",
+    "open_history": "Voir l'historique",
+    "hide_text": "Masquer le texte",
+    "skip_wait": "Passer l'attente",
+    "return_clock": "Horloge des Douze Palais",
+    "return_story": "Menu Histoire",
+    "controls": "Gauche : Auto   Haut : Historique   Maintenir Droite ou Ctrl pour accélérer",
+    "confirm_clock": "Quitter cet épisode et revenir à l'horloge des Douze Palais ?",
+    "confirm_story": "Quitter cet épisode et revenir au menu Histoire ?",
+    "ok": "Valider",
+    "cancel": "Annuler"
+  },
+  "image_text": {
+    "0007a20d3413d99dcefca466fc9b4072.jpg": "Mois / Jour / De service",
+    "02e77ff35281e5c3f176dfc27ed3463d.jpg": "Épisode 8\nCarnage du Ciel, du Néant et du Sang\nMon rêve d'héroïne me reste en travers de la gorge",
+    "064136ce7044f39324904da11dda1176.jpg": "Idole Rouge et Blanc Megabayashi Sakurako",
+    "0679fb7a66f6eefe53b1cba47c1f10ae.jpg": "Trame et supervision : Kinoko Nasu\nScénario et combats : Kinoko Nasu\nHéroïne d'or\nSatsuki ultime\nConception et dessin\nTakashi Takeuchi\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nCombat - Mise en scène et script : Azanashi\nModélisation : Otoyuki Sunatori\nEffets de combat : Hirokazu Koyama",
+    "088071cb9016c36238a831cc5449cab6.jpg": "Épisode 12\nMa petite sœur ne peut pas être aussi rouge !!",
+    "0c84cd4f18c51fe9532c6eb6dd5bff63.jpg": "La Rouge m'agace",
+    "0df0ec7227f9e54e909566067134d5fe.jpg": "Mon rêve d'héroïne me reste en travers de la gorge",
+    "10576e0674889d5ab89afd4aa7574e8e.jpg": "Trame et supervision : Kinoko Nasu\nScénario : ACPI\nCombat : Kinoko Nasu\nHéroïne d'or\nLapine décapiteuse Ryougi Shiki\nConception et dessin\nTomonori Sudo\nCouleurs : Mika Matsuoka, Mikako Senzaki / Composition : Yuichi Terao, Sae Yoshikawa\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nCombat - Mise en scène et script : Azanashi\nGraphismes de combat : Keikenchi, Takao Aotsuki\nEffets de combat : Hirokazu Koyama",
+    "11526e5d9a8ef8b3197eabf62fd68c1e.jpg": "La Rouge m'agace",
+    "139be52e548518d449d21c157875940a.jpg": "Épisode 6\nSept ans d'absence !\nDangereux XXX : attente infinie avant le retour !",
+    "154712c22bb3ff7768a8dcc05aa041af.jpg": "CCC48 Lancer rouge",
+    "1588b8410f5881ed8205f488169de23a.jpg": "Recruteuse Akiha",
+    "15c9c42a88fe19e534d6efd247185a89.jpg": "Prochaine mise à jour : 1er avril à 2 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nGorgone armée\nIllustration : Shimokoshi\nÀ bientôt !",
+    "1730d503e06a25c252ca8928f7f7ad38.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nRemerciements spéciaux : French-Bread\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON\nLa Rouge m'agace",
+    "197a416cda5f8458979155e291761bed.png": "Faux seins",
+    "1c8b96af825447319b1a10d30a368fbe.jpg": "Satsuki de la Ruelle : Les Douze Palais des Héroïnes\nSatsuki ultime\nIllustration : Takashi Takeuchi\nModélisation : Otoyuki Sunatori\nMerci d'avoir suivi nos aventures !",
+    "241a21a06f0fcaa2a3c34c28e3401d3e.png": "Faux seins",
+    "2680bdb31daaaa81bc40ebec530b3461.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nRemerciements spéciaux : ufotable\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON",
+    "2cbe2dd6c9119fe600a750a164e245ce.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON\nLa Rouge m'agace",
+    "330b554ea80589dd79bd45b2fd284a46.jpg": "Prochaine mise à jour : 1er avril à 1 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nIdole Sourisney AYAKA\nIllustration : Nakahara\nÀ bientôt !",
+    "3481c166a5cdf54721d9cc16c98579fa.png": "Choix héroïne N° 4",
+    "357db298bbfc5b7e6c4a755c43026804.jpg": "Trame et supervision : Kinoko Nasu\nScénario : Yuichiro Higashide\nHéroïne d'or\nJeune magicienne kamikaze Jeanne\nConception et dessin\nOtotsugu Konoe\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi",
+    "391d0422c61111b2fde39e96feb134e5.jpg": "Épisode 13\nNouvelle saison !\nCoup de théâtre ! On remplace toute l'Alliance de la Ruelle !",
+    "40a2758dc085bcbcf97690871a2777d8.jpg": "Épisode 6\nDouceurs de la ruelle ! Sans blague, du konjac au caramel ?!",
+    "42ead76435982121789645b49afaa537.png": "Ne jamais céder",
+    "47bcf90c674cd0aede5d561fcee1b83c.jpg": "La Rouge m'agace",
+    "4af24d9c2ac45a9271e19616e5862d66.jpg": "Petite sœur maladive, idole en quarantaine Ishizue Kanata",
+    "516841617e13f4c56bb36d73f70bff9c.jpg": "Trame et supervision : Kinoko Nasu\nScénario : Kinoko Nasu\nHéroïne d'or\nPetite sœur maladive, idole en quarantaine Ishizue Kanata\nConception et dessin\nHirokazu Koyama\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi",
+    "52e5287ac24a03957ad807e6effec3b7.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nRemerciements spéciaux : French-Bread\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON\nLa Rouge m'agace",
+    "53729e5cf0a91d996b72c60c1ce5df10.jpg": "Satsuki tombe au combat !",
+    "54a167ab3b105c7f344c1d174f217b76.jpg": "Trame et supervision : Kinoko Nasu\nScénario : Eiichiro Mashin\nCombat : Kinoko Nasu\nHéroïne d'or\nIdole Rouge et Blanc Megabayashi Sakurako\nConception et dessin\nTakao Aotsuki\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nCombat - Mise en scène et script : Azanashi\nGraphismes de combat : Keikenchi, Takao Aotsuki\nEffets de combat : Hirokazu Koyama",
+    "55fdc2e0789b8ab18c7e6603620469b3.jpg": "Lapine décapiteuse Ryougi Shiki",
+    "5b41da62da6bd04fd4b664810d0fdb83.png": "Envoyer Ries",
+    "63e53fb298367172efdd79602c23ef4e.png": "Choix héroïne N° 5",
+    "6454590913362d5691cd7040670b1a18.png": "Faux seins",
+    "645a855726c8ae67b25603a8b838d207.jpg": "Prochaine mise à jour : 1er avril à 8 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nEmpereur-idole Saber rouge\nIllustration : Robina\nÀ bientôt !",
+    "6fcacf9c8516d599037318ce68ab97c6.png": "Réessayer",
+    "701da75d00deeae8fbf2f711b4c769d1.jpg": "Trame et supervision : Kinoko Nasu\nScénario : Eiichiro Mashin\nHéroïne d'or\nGorgone armée\nConception et dessin\nShimokoshi\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi",
+    "70b862801c7463c4d72d3196f94146cc.jpg": "Prochaine mise à jour : 1er avril à 20 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nJeune magicienne kamikaze Jeanne\nIllustration : Ototsugu Konoe\nÀ bientôt !",
+    "763e17fe628afc9c27fc2955ab63e74c.jpg": "Idole lycéenne Hinooka Homura",
+    "783f057bc098d3946815b6d3564136cb.jpg": "Trame et supervision : Kinoko Nasu\nScénario : ACPI\nCombat : Kinoko Nasu\nHéroïne d'or\nIdole volante non identifiée Aozaki Aoko\nConception et dessin\nShizuki Morii\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nCombat - Mise en scène et script : Azanashi\nGraphismes de combat : Keikenchi, Takao Aotsuki\nEffets de combat : Hirokazu Koyama",
+    "78b9271af33bee7b3941f8ff2eb7c299.png": "Vous voulez bien aller jouer dehors ?",
+    "7931b2f6ccbe32a3f7235046fbe75a11.jpg": "Épisode 9\nLa lycéenne qui règne sur les flammes !\nCe n'était pas « Brasier », mais « Atomnium » !",
+    "7cb14c192133c082b10471aefb5b328e.jpg": "Amène-toi !! / Boum ! Boum ! Boum ! / FROUF ! / BOÏÏÏNG !",
+    "7df56e8de8caa8614196a28df1ab2130.jpg": "Idole Sourisney AYAKA",
+    "7dff8787b5c612ca722944f1e98690b3.jpg": "Épisode 3\nImperator... ?\nAlors, rouge ou blanche ? Il faudrait savoir !",
+    "7ee00819ec545ee67f5887df30a68c9b.png": "Faux seins",
+    "7f2afb6454b068eb06b6f9ee803165b5.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON",
+    "8550bf42f1facf086a1d9878a0fe95b2.png": "Envoyer Satsuki",
+    "85e612c6e35f169900acb757b01096f9.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nRemerciements spéciaux : Marvelous AQL\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON",
+    "8682f0c321d5c0148d494e7ad355a609.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON",
+    "86f42a9a6479883b317b0261d30eb987.jpg": "GAME OVER / Gamé-obéra !",
+    "8a89421f8d52041551978ef63e11861d.jpg": "La Rouge m'agace",
+    "8a963c48ce21988500489d84d5beed91.jpg": "Trame et supervision : Kinoko Nasu\nScénario : Keikenchi\nCombat : Kinoko Nasu\nHéroïne d'or\nEmpereur-idole Saber rouge\nConception et dessin\nRobina\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nCombat - Mise en scène et script : Azanashi\nGraphismes de combat : Keikenchi, Takao Aotsuki\nEffets de combat : Hirokazu Koyama",
+    "8ddced72a0a6576242a80d0a0f68ba00.jpg": "Satsuki de la Ruelle : Les Douze Palais des Héroïnes\nProchain épisode",
+    "8e80f390545224adcb444b348649b37d.jpg": "Épisode 4\nCoupez ! Ce n'est qu'une tête qui saute !",
+    "8e995a399240f296a45ecdf4337bbb51.png": "Choix héroïne N° 2",
+    "8f2b11e596921c09a63b6c9d1ac225a9.jpg": "Trame et supervision : Kinoko Nasu\nScénario : Meteo Hoshizora\nHéroïne d'or\nIdole lycéenne Hinooka Homura\nConception et dessin\nBUNBUN\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi",
+    "92a9311d60484021657e7851a61989fc.jpg": "Épisode 12\nPermis de tuer !\nLa dictature des diplômes achève Satsuki !",
+    "94244bd77ff702300d32974ea1055a26.png": "Envoyer Ciel",
+    "95247846cf7e91341d02c8a2c06b2ebb.jpg": "Ciel se couvre les yeux. PAF ! Ciel : « Mes yeux ! Mes yeux ! Aah ! Mes yeux ! Argh ! Mes yeux ! »",
+    "989ef2a0922c87f6697e462074ab20c0.jpg": "Prochaine mise à jour : 1er avril à 15 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nIdole toute douce Doudoucueid\nIllustration : B-suke\nÀ bientôt !",
+    "9c10738b870f0272adb1684a445f2746.jpg": "Épisode 13\nAdieu, Satsuki... !\nGloire éternelle au Bronze !",
+    "9c6b50f755e3209b0f0a10fa4342794a.jpg": "Je commence tout juste à gravir cette interminable pente des héroïnes...",
+    "9d3fa79d272ae290b4b9e6188062db7b.jpg": "Trame et supervision : Kinoko Nasu\nScénario : Kinoko Nasu\nHéroïne d'or\nCCC48 Lancer rouge (centre)\nConception et dessin\nArco Wada\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nCombat - Mise en scène et script : Azanashi\nGraphismes de combat : Keikenchi, Takao Aotsuki\nEffets de combat : Hirokazu Koyama",
+    "9eab79c9e2977fa051814e4f60aaa0f0.jpg": "Épisode 4\nUne vraie Héroïne d'or !\nUne lame sans égale ! Gare au coup critique !",
+    "a0f589b6230ca14f6967689230041cec.png": "Faux seins",
+    "a1163278fe95b063a2d175ace62bff96.jpg": "Épisode 8\nCarnage du Ciel, du Néant et du Sang",
+    "a1f8474bf65fcfce88059b728ac89590.png": "Bien fait pour vous ! / MDR",
+    "a221b7ccbb28da4c0446a57f4895a0b2.png": "Crève donc ! x3",
+    "a5d5287c481586e8ebfe2343885e3dbb.jpg": "Idole toute douce Doudoucueid",
+    "a62ddba556118bf1685f77d9e66ec891.jpg": "Épisode 10\nCes graines sont l'espoir de demain... Demain compte plus qu'aujourd'hui !",
+    "a76b0e1c7878f9e2698bb35202e47779.jpg": "Prochaine mise à jour : 1er avril à 13 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nPetite sœur maladive, idole en quarantaine Ishizue Kanata\nIllustration : Hirokazu Koyama\nÀ bientôt !",
+    "a789c809a14fe28b9d03d3b5ade7402c.png": "Commencer",
+    "ab26e035bb9677dfd033be220025e774.jpg": "Jeune magicienne kamikaze Jeanne",
+    "adb555683957535c344544fe8e391c44.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nRemerciements spéciaux : Lerche\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON",
+    "ae484e31db84d0c33ca46b8e257a5ce1.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nRemerciements spéciaux : Marvelous AQL\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON",
+    "b38ed9dbb69f9e9e12914e901705b5ba.jpg": "Satsuki ultime",
+    "b55c8de70992c5f04f944422ff7a60d1.png": "Envoyer Héroïne X",
+    "b74b525f24636542aba10e408a61ce21.jpg": "Un repas, c'est des calories !",
+    "b89f3a2870eb99765c6b1ef9cb6b531f.jpg": "Trame et supervision : Kinoko Nasu\nScénario : Keikenchi\nHéroïne d'or\nRecruteuse Akiha\nConception et dessin\nBLACK\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nCombat - Mise en scène et script : Azanashi\nGraphismes de combat : Keikenchi, Takao Aotsuki\nEffets de combat : Hirokazu Koyama",
+    "b99a40307737de5dad49dc52b661baec.jpg": "Épisode 5\nLa tueuse venue de CCC !\nCri supersonique, bain de sang mortel !",
+    "bb862e5a007f187053d11da30016e7eb.jpg": "Épisode 2\nBleu éternel... le teint !",
+    "bbe0c4f7a1dfd690e1b1452105ef2ba8.jpg": "Prochaine mise à jour : 1er avril à 10 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nCCC48 Lancer rouge\nIllustration : Arco Wada\nÀ bientôt !",
+    "c1b279dc12fe1084f58aec574c3c719c.jpg": "Trame et supervision : Kinoko Nasu\nScénario : ACPI\nHéroïne d'or\nIdole toute douce Doudoucueid\nConception et dessin\nB-suke\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi",
+    "c5243d2245ee9c8e57f8e8b04766119c.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON\nLa Rouge m'agace",
+    "c552d734f691f2e76c64f9459b1011a8.jpg": "Épisode 7\nTu prends les rayons ? Ou les poings ?",
+    "c7664dfd66adae525ffd67d60d19a6f9.jpg": "Tac ! Fch ! Tac ! Clic ! Tac ! Clic ! Fch ! Clac ! / Clic ! Tac ! Clic ! Tac ! Fch ! / ...",
+    "c767707195967f3096302a6c9bb77760.jpg": "Prochaine mise à jour : 1er avril à 18 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nIdole lycéenne Hinooka Homura\nIllustration : BUNBUN\nÀ bientôt !",
+    "c89296b501df010fe0e7e8d664514dd1.png": "Choix héroïne N° 3",
+    "c9e25c164e0db749b55a0afedde5844b.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON",
+    "cd63edffdc66b45636f08378173e49cc.jpg": "Prochaine mise à jour : 1er avril à 14 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nIdole volante non identifiée Aozaki Aoko\nIllustration : Shizuki Morii\nÀ bientôt !",
+    "cdf21d3d360dd9532274417dd011f382.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON",
+    "ced8b4053508e655508c35e32eba8380.png": "Continuer",
+    "cffb858007fc3776d6fe9799e9275f33.jpg": "Mois / Jour / De service",
+    "d002fc8bf54c29f9369610198ad0d230.jpg": "Empereur-idole Saber rouge",
+    "d10b4d2ab8d5438a33cd4a5d6cdaa7b3.jpg": "Trame et supervision : Kinoko Nasu\nScénario : Eiichiro Mashin\nCombat : Kinoko Nasu\nHéroïne d'or\nIdole Sourisney AYAKA\nConception et dessin\nNakahara\nAventure - Mise en scène et script : Seibee / Graphismes : Takashi Takeuchi, Hirokazu Koyama, BLACK, Takao Aotsuki, Shimokoshi\nCombat - Mise en scène et script : Azanashi\nGraphismes de combat : Keikenchi, Takao Aotsuki\nEffets de combat : Hirokazu Koyama",
+    "e104c15b046527d09912eea4c62c688f.png": "Choix héroïne N° 1",
+    "e111be291ada21ef0f6adf072d867348.jpg": "Satsuki de la Ruelle : Les Douze Palais des Héroïnes",
+    "e285d49a532d183037318211a751fa68.jpg": "La Rouge m'agace",
+    "e4466dfdfd9a32fa2e845a876de303c0.jpg": "Idole volante non identifiée Aozaki Aoko",
+    "e5678fb636e96270afd5711e81a478d3.jpg": "Salle d'entretien",
+    "e5bff6381f2e8dfc6aa47e6d067c1559.jpg": "La grande différence avec Saber ? La sensualité ?",
+    "ec4214596279839df50e9563998ffbf2.png": "Envoyer Sion",
+    "ed7066a385646453250d46c76bca9774.jpg": "Épisode 5\nCe n'est pas ce genre de dragon !",
+    "f122f1bd368e5d7cd9870b1b47a0de3d.jpg": "Épisode 9\nOn dit que Makidera quitte le club",
+    "f2b20213fabb34ceb4c121502a0cd250.jpg": "Épisode 11\nDOG IS GOD !\nLe secret caché dans l'Apocalypse !",
+    "f44d5283be042cc5c4b77536a1ff282b.jpg": "Épisode 7\nTu prends les rayons ? Ou les poings ?",
+    "f4b0cc3080c6e0274813404ab20bc69d.jpg": "Mois / Jour / De service",
+    "f532334cf955b5e4bdab0ed692f33af3.jpg": "Épisode 1\nLa toute première et la petite dernière !\nTon heure de gloire viendra-t-elle vraiment ?!",
+    "f55ee0d02e0db377b3e3e44a90dbf9a5.jpg": "Musique et bruitages : KATE\nMoteur de script : O2 Engine (NovelSphere)\nAssistance technique : Sho Kasai, b123400\nVoix des bandes-annonces : Omi Minami\nWebradio « Yumizuka Radio ! » : Omi Minami, Eri Sendai, Yoko Honda, Studio NOIX, Frontier Works\nSite mobile officiel : Nokitsu (Satsukiste), OKSG\nBandes-annonces : Shizuki Morii\nRP : Tokuro Sasatani\nGraphisme : WINFANWORKS\nRemerciements spéciaux : Inconnu\nProducteur : Takashi Takeuchi / Réalisateur : Kinoko Nasu / Conception et production : TYPE-MOON\nLa Rouge m'agace",
+    "f62d2ae3b9cc28c1d00bb4a67b3c3859.jpg": "Prochaine mise à jour : 1er avril à 9 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nLapine décapiteuse Ryougi Shiki\nIllustration : ufotable\nCroquis de Ryougi Shiki / Haori sur les épaules / Ceinture obi / Détails des mains / Queue de lapin / Jupe façon hakama / Blason du haori (Lapin décapiteur) / Fourrure de lapin aux poignets et chevilles / Geta compensées\nÀ bientôt !",
+    "f6664abf461f2000807d6cd425e3a163.png": "Ah, ces gens qui ont une vie... x2",
+    "f7aa4a88c01b588875923d3b9d063956.png": "Je t'adore, Sacchin !",
+    "f80acdab2083a12e097c15f61cc76a3d.jpg": "Épisode 3\nLes compliments me font grandir",
+    "f922738253852b60a6ca2e87004a60e6.jpg": "Épisode 2\nTriste sort pour une Cinderella Girl !\nMerci pour tous ces souvenirs, Meisou Mind !",
+    "fb67ba831e7091f6b4277741a8ae0ee6.jpg": "Prochaine mise à jour : 1er avril à 21 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nRecruteuse Akiha\nIllustration : BLACK\nÀ bientôt !",
+    "fc23a9fc71dc85bdf9ccfad0bf755f48.jpg": "Prochaine mise à jour : 1er avril à 19 h\nSatsuki de la Ruelle : Les Douze Palais des Héroïnes\nIdole Rouge et Blanc Megabayashi Sakurako\nIllustration : Takao Aotsuki\nÀ bientôt !",
+    "fe122ac48c04e3799f22b25f749a336c.jpg": "Épisode 10\nMerci.\nJe n'ai même pas pu dire ce simple mot",
+    "ff1d7a6079940848a3502bb0ecd5ed68.jpg": "Gorgone armée",
+    "bg_story.jpg": "Satsuki de la Ruelle : Les Douze Palais des Héroïnes\nHistoire",
+    "btn_back_off.png": "Retour",
+    "btn_back_on.png": "Retour",
+    "img_chara01.jpg": "Yumizuka Satsuki - Héroïne de bronze montée à Tokyo dans l'espoir de devenir, sinon une grande idole, du moins une héroïne ordinaire avec un rôle ordinaire et une fin ordinaire. Frappée de plein fouet par le gel du recrutement des héroïnes, elle se produit en indépendante dans la ruelle.",
+    "img_chara02.jpg": "Sion Eltnam Atlasia - Amie de Satsuki, ancienne Héroïne d'or. Elle devrait être Héroïne d'argent, mais par amitié pour Satsuki, elle se contente de la vie d'Héroïne de bronze dans la ruelle. Ou plutôt, elle en profite pleinement.",
+    "img_chara03.jpg": "Riesbyfe Stridberg - Amie de Satsuki, inscrite malgré elle au registre des héroïnes. Ne vous fiez pas à son air détaché ni à son sang-froid. C'est la reine des flemmardes. Elle se moque bien de devenir Héroïne d'or, mais soutient Satsuki et Sion de toutes ses forces.",
+    "img_chara04.jpg": "Ciel - Mystérieuse héroïne qui s'est jointe au groupe comme si de rien n'était. La plus motivée de toutes. Sa phrase fétiche : « Massacrons-les toutes ! »",
+    "img_chara05.jpg": "Héroïne X - Mystérieuse héroïne masquée. Son visage étant caché, personne ne connaît son identité. Elle porte une épée sacrée. « Laissez-moi les héroïnes de type Saber ! » Elle brûle d'en découdre.",
+    "img_chara06.jpg": "Les Héroïnes d'or - Ces grandes idoles incarnent les douze signes du zodiaque chinois. Chacune arbore une « Robe étincelante » inspirée de son animal. Toutes barrent la route à Satsuki et à sa bande de rebelles. Les unes estiment qu'il est de leur devoir de former la relève à la dure. D'autres veulent faire régner la justice en éliminant les petites frappes qui sèment la pagaille dans le métier. D'autres encore savent que le système est truqué, mais comptent bien en profiter. Les dernières n'y comprennent pas grand-chose, mais ça les amuse. Chacune a sa propre idée de la justice. Impossible de s'entendre. Que le combat commence !",
+    "img_logo02.png": "Satsuki de la Ruelle : Les Douze Palais des Héroïnes",
+    "img_logo03.png": "Satsuki de la Ruelle : Les Douze Palais des Héroïnes",
+    "nav_challenge_off.png": "Défi",
+    "nav_challenge_on.png": "Défi",
+    "nav_character_off.png": "Personnages",
+    "nav_character_on.png": "Personnages",
+    "nav_story_off.png": "Histoire",
+    "nav_story_on.png": "Histoire",
+    "top.jpg": "Satsuki de la Ruelle : Les Douze Palais des Héroïnes\nAn 20XX de notre ère. Le monde du divertissement était en plein chaos.\nLes œuvres se succédaient sans répit. L'industrie du moe s'étendait sans limite.\nLes actions du moe s'affolaient. En ville, les héroïnes au même profil se disputaient le terrain ; les sœurs se haïssaient.\n« Ça ne va plus ! Même en regardant des animes tous les jours, je n'arrive plus à suivre les nouveautés ! Les lois de l'espace-temps se détraquent ! »\nC'était déjà le cas depuis belle lurette. Mais l'humanité, consciente de son erreur, instaura un nouveau régime.\nUne règle destinée à enrayer la prolifération des héroïnes et à remettre de l'ordre dans le monde.\nLe Système du Saint Graal, autrement dit le Système des vedettes attitrées.\n\nHéroïnes d'or : des idoles au sommet à qui le rôle principal est garanti.\nHéroïnes d'argent : celles qui peuvent parfois prendre la place d'une Héroïne d'or.\nHéroïnes de bronze : si peu présentes à l'écran qu'elles n'apparaissent même pas au générique de début.\nGrâce à ce système, la paix régna sur le monde.\nPourtant, par nature, toutes les héroïnes se valent.\nAucune héroïne n'est supérieure à une autre. Nulle ne doit empiéter sur les droits de ses consœurs.\nCinq Héroïnes de bronze se lèvent aujourd'hui pour lancer la révolution dans une industrie figée par les clichés !"
+  }
+}

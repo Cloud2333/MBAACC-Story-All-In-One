@@ -1,3 +1,6 @@
+// Shared D3D9/GDI+/UTF-8/atomic-file utilities for in-game overlay players
+// (VN, Drama, Heroine12). Uses two-stage include guards so decodeVorbisFile()
+// unlocks automatically when re-included after stb_vorbis.c.
 #ifndef MBAACC_PLAYER_COMMON_CORE_H
 #define MBAACC_PLAYER_COMMON_CORE_H
 
@@ -20,6 +23,19 @@
 
 namespace player_common {
 
+inline bool isSupportedLocale(std::string_view code) noexcept {
+    return code == "jpn" || code == "eng" || code == "zh" || code == "kor" ||
+           code == "rus" || code == "fra" || code == "spa";
+}
+
+inline bool isGuillemetLocale(std::string_view code) noexcept {
+    return code == "rus" || code == "fra" || code == "spa";
+}
+
+inline bool isWesternLocale(std::string_view code) noexcept {
+    return code == "eng" || isGuillemetLocale(code);
+}
+
 inline std::wstring utf8ToWide(std::string_view raw) {
     if (raw.empty() || raw.size() > static_cast<size_t>((std::numeric_limits<int>::max)())) return {};
     const int bytes = static_cast<int>(raw.size());
@@ -32,6 +48,7 @@ inline std::wstring utf8ToWide(std::string_view raw) {
 
 template<typename WriteFn>
 inline bool writeAtomicFile(const std::filesystem::path& path, WriteFn&& write) {
+    if (path.empty()) return false;
     std::error_code ec;
     const auto parent = path.parent_path();
     if (!parent.empty()) {
@@ -40,15 +57,29 @@ inline bool writeAtomicFile(const std::filesystem::path& path, WriteFn&& write) 
     }
     auto pending = path;
     pending += L"." + std::to_wstring(GetCurrentProcessId()) + L".tmp";
-    std::ofstream out(pending, std::ios::binary | std::ios::trunc);
-    if (!out) return false;
-    write(out);
-    out.close();
-    const bool replaced = static_cast<bool>(out) &&
-                          MoveFileExW(pending.c_str(), path.c_str(),
-                                      MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
-    if (!replaced) std::filesystem::remove(pending, ec);
-    return replaced;
+    struct PendingCleanup {
+        const std::filesystem::path* file = nullptr;
+        ~PendingCleanup() {
+            if (file) {
+                std::error_code ignore;
+                std::filesystem::remove(*file, ignore);
+            }
+        }
+    } cleanup;
+    bool ok = false;
+    {
+        std::ofstream out(pending, std::ios::binary | std::ios::trunc);
+        if (!out) return false;
+        cleanup.file = &pending;
+        write(out);
+        out.close();
+        ok = static_cast<bool>(out);
+    }
+    if (!ok || !MoveFileExW(pending.c_str(), path.c_str(),
+                            MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
+        return false;
+    cleanup.file = nullptr;
+    return true;
 }
 
 inline bool setAlphaAttributes(Gdiplus::ImageAttributes& attributes, float opacity) {
@@ -140,7 +171,10 @@ inline bool drawTexturedQuad(IDirect3DDevice9* device, float left, float top, fl
 template<typename ReleaseFn>
 inline bool uploadBitmapToTexture(Gdiplus::Bitmap& bitmap, IDirect3DTexture9* texture,
                                   int width, int height, ReleaseFn&& onUnlockFailure) {
-    if (!texture || width <= 0 || height <= 0) return false;
+    if (!texture || width <= 0 || height <= 0 ||
+        static_cast<unsigned>(width) >
+            static_cast<unsigned>((std::numeric_limits<int>::max)()) / sizeof(DWORD))
+        return false;
     const Gdiplus::Rect area(0, 0, width, height);
     Gdiplus::BitmapData src{};
     if (bitmap.LockBits(&area, Gdiplus::ImageLockModeRead, PixelFormat32bppARGB, &src) != Gdiplus::Ok)
@@ -148,20 +182,39 @@ inline bool uploadBitmapToTexture(Gdiplus::Bitmap& bitmap, IDirect3DTexture9* te
     D3DLOCKED_RECT dst{};
     HRESULT unlockHr = E_FAIL;
     bool lockedTexture = false;
+    bool copied = false;
     if (SUCCEEDED(texture->LockRect(0, &dst, nullptr, 0))) {
         lockedTexture = true;
-        const auto* sp = static_cast<const BYTE*>(src.Scan0);
-        auto* dp = static_cast<BYTE*>(dst.pBits);
         const size_t rowBytes = static_cast<size_t>(width) * sizeof(DWORD);
-        for (int y = 0; y < height; ++y) {
-            std::memcpy(dp + static_cast<ptrdiff_t>(y) * dst.Pitch,
-                        sp + static_cast<ptrdiff_t>(y) * src.Stride, rowBytes);
+        const std::uint64_t absSrcStride =
+            src.Stride < 0 ? static_cast<std::uint64_t>(-static_cast<std::int64_t>(src.Stride))
+                           : static_cast<std::uint64_t>(src.Stride);
+        const bool validLayout =
+            src.Scan0 && dst.pBits && dst.Pitch >= 0 &&
+            static_cast<size_t>(dst.Pitch) >= rowBytes &&
+            static_cast<std::uint64_t>(dst.Pitch) * static_cast<std::uint64_t>(height) <=
+                static_cast<std::uint64_t>(PTRDIFF_MAX) &&
+            absSrcStride >= rowBytes &&
+            absSrcStride * static_cast<std::uint64_t>(height) <=
+                static_cast<std::uint64_t>(PTRDIFF_MAX);
+        if (validLayout) {
+            const auto* sp = static_cast<const BYTE*>(src.Scan0);
+            auto* dp = static_cast<BYTE*>(dst.pBits);
+            if (src.Stride == dst.Pitch && static_cast<size_t>(dst.Pitch) == rowBytes) {
+                std::memcpy(dp, sp, rowBytes * static_cast<size_t>(height));
+            } else {
+                for (int y = 0; y < height; ++y) {
+                    std::memcpy(dp + static_cast<ptrdiff_t>(y) * dst.Pitch,
+                                sp + static_cast<ptrdiff_t>(y) * src.Stride, rowBytes);
+                }
+            }
+            copied = true;
         }
         unlockHr = texture->UnlockRect(0);
     }
     const auto bitmapStatus = bitmap.UnlockBits(&src);
     if (lockedTexture && FAILED(unlockHr)) onUnlockFailure();
-    return SUCCEEDED(unlockHr) && bitmapStatus == Gdiplus::Ok;
+    return copied && SUCCEEDED(unlockHr) && bitmapStatus == Gdiplus::Ok;
 }
 
 } // namespace player_common

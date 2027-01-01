@@ -1,0 +1,2127 @@
+{
+  "10": {
+    "id": "ch01_0010",
+    "append_r": false,
+    "text": "¡Echamos a correr para cruzar los Doce Palacios, cambiar las reglas de la industria y salvar a Tohno!",
+    "cuts": []
+  },
+  "12": {
+    "id": "ch01_0016",
+    "append_r": true,
+    "text": "Nos esperaban doce Heroínas de oro, deslumbrantes con sus Vestidos resplandecientes...",
+    "cuts": []
+  },
+  "15": {
+    "id": "ch01_0022",
+    "append_r": false,
+    "text": "¿Podrás ganar, Satsuki? No... ¡Tengo que ganar!",
+    "cuts": [
+      [
+        18,
+        26
+      ],
+      [
+        19,
+        28
+      ]
+    ]
+  },
+  "20": {
+    "id": "ch01_0029",
+    "append_r": false,
+    "text": "¡El destino nos espera en el Primer Palacio! ¡Por muy majestuoso que sea, no pienso dejarme vencer!",
+    "cuts": []
+  },
+  "29": {
+    "id": "ch01_0042",
+    "append_r": false,
+    "text": "Hubo un tiempo en que yo también pensaba así. Bueno, sí... Un palacio... Por llamarlo de alguna forma...",
+    "cuts": []
+  },
+  "37": {
+    "id": "ch01_0054",
+    "append_r": false,
+    "text": "¡Esto es un jardín botánico abandonado, se mire por donde se mire!",
+    "cuts": []
+  },
+  "40": {
+    "id": "ch01_0057",
+    "append_r": false,
+    "text": "¡Muchas gracias por su atención!",
+    "cuts": []
+  },
+  "43": {
+    "id": "ch01_0060",
+    "append_r": false,
+    "text": "¿A qué viene eso?",
+    "cuts": []
+  },
+  "46": {
+    "id": "ch01_0063",
+    "append_r": false,
+    "text": "¡Así que ESTA es la CASA de ESA mujer!",
+    "cuts": []
+  },
+  "51": {
+    "id": "ch01_0068",
+    "append_r": false,
+    "text": "¿Qué mujer?",
+    "cuts": []
+  },
+  "53": {
+    "id": "ch01_0070",
+    "append_r": false,
+    "text": "Hasta tiene placa. «Puerta del experto»... ¿Cómo se lee eso?",
+    "cuts": []
+  },
+  "55": {
+    "id": "ch01_0074",
+    "append_r": false,
+    "text": "De {profesional|PRO} tomamos el principio y de {experto|TO}, el final. «Puerta Proto». Pero... ¿estas ruinas sin vida? ¡Y a esto lo llaman «palacio»!",
+    "cuts": []
+  },
+  "57": {
+    "id": "ch01_0083",
+    "append_r": false,
+    "text": "A ver... Si es el primer signo del zodiaco, la Heroína de oro de aquí será la idol de la {Rata|ratón}, ¿no?",
+    "cuts": []
+  },
+  "59": {
+    "id": "ch01_0090",
+    "append_r": false,
+    "text": "Solo por cómo suena, parece más débil que nosotras...",
+    "cuts": []
+  },
+  "62": {
+    "id": "ch01_0095",
+    "append_r": false,
+    "text": "¡¿Qué disparates está diciendo, Yumizuka?! ¡¿Una idol ratón?! ¡Solo por dibujar su imagen hay que pagar una fortuna en derechos de autor!",
+    "cuts": []
+  },
+  "64": {
+    "id": "ch01_0101",
+    "append_r": false,
+    "text": "¡Un descuido al dibujarla y llegan los MIB! ¡Una risita aguda y el departamento legal la deja fuera! ¡Oh, terrible!",
+    "cuts": [
+      [
+        66,
+        103
+      ]
+    ]
+  },
+  "68": {
+    "id": "ch01_0109",
+    "append_r": false,
+    "text": "¡Jo, jo! ¡Yi, ja! ¡Here we go! ¡Oh, mamma mia!",
+    "cuts": []
+  },
+  "73": {
+    "id": "ch01_0116",
+    "append_r": false,
+    "text": "...No. Ese es el que, siendo un simple plomero, salvó un reino, una isla tropical y hasta una galaxia.",
+    "cuts": []
+  },
+  "80": {
+    "id": "ch01_0127",
+    "append_r": false,
+    "text": "¡Oigan! ¿Quién lleva rato diciendo cosas que nos van a meter en líos en Estados Unidos y en Kioto?",
+    "cuts": []
+  },
+  "83": {
+    "id": "ch01_0134",
+    "append_r": false,
+    "text": "¡Ustedes son las intrusas de los Doce Palacios de las que me avisaron! ¡Alto! Sin cita previa no entra nadie.",
+    "cuts": []
+  },
+  "85": {
+    "id": "ch01_0140",
+    "append_r": false,
+    "text": "¿Sin cita ni entrada? ¡Ni invitadas ni fans! ¡Son unas gatas callejeras robahombres! ¿Quieren morir de un maleficio?",
+    "cuts": []
+  },
+  "87": {
+    "id": "ch01_0146",
+    "append_r": false,
+    "text": "¡¿...?!",
+    "cuts": []
+  },
+  "89": {
+    "id": "ch01_0148",
+    "append_r": false,
+    "text": "...¿Eh? Esa silueta de ahí... Es la Heroína de oro del Primer Palacio, ¿verdad?",
+    "cuts": []
+  },
+  "92": {
+    "id": "ch01_0155",
+    "append_r": false,
+    "text": "¿Eh...? ¿Qué es ese {aire regio|aura} tan desganado? Le veo potencial, pero apenas se percibe...",
+    "cuts": []
+  },
+  "94": {
+    "id": "ch01_0165",
+    "append_r": false,
+    "text": "...¿Será que es débil?",
+    "cuts": [
+      [
+        96,
+        18
+      ]
+    ]
+  },
+  "99": {
+    "id": "ch01_0171",
+    "append_r": false,
+    "text": "Imposible.",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch01_0173",
+    "append_r": false,
+    "text": "Como Heroína de oro, debería llevar un Vestido resplandeciente que nos dejara ciegas... O eso... creía...",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch01_0180",
+    "append_r": false,
+    "text": "Mmm... No destaca mucho. A mí me encantaría verla en un Love Live, pero para ser de oro, ¡qué pocos quilates!",
+    "cuts": []
+  },
+  "106": {
+    "id": "ch01_0186",
+    "append_r": false,
+    "text": "Viste de brujita de cuento, pero tiene algo siniestro. Ese violeta me recuerda a cierta villana de elf.",
+    "cuts": []
+  },
+  "108": {
+    "id": "ch01_0192",
+    "append_r": false,
+    "text": "Más que la {Cenicienta|protagonista}, parece la {bruja de la calabaza|secundaria}...",
+    "cuts": []
+  },
+  "110": {
+    "id": "ch01_0206",
+    "append_r": false,
+    "text": "Mmm... Qué lástima. Si fuera desnuda bajo la capa, como en Tokimeki Tonight, yo habría muerto al instante.",
+    "cuts": []
+  },
+  "112": {
+    "id": "ch01_0212",
+    "append_r": false,
+    "text": "¡En eso de ir desnudas bajo la capa, las Ejecutoras tampoco nos quedamos atrás!",
+    "cuts": []
+  },
+  "114": {
+    "id": "ch01_0214",
+    "append_r": true,
+    "text": "Ja, ja, ja.",
+    "cuts": []
+  },
+  "119": {
+    "id": "ch01_0220",
+    "append_r": false,
+    "text": "M u é r a n s e.",
+    "cuts": []
+  },
+  "121": {
+    "id": "ch01_0222",
+    "append_r": false,
+    "text": "¡Ah! ¿Y si es la Sajyou de Himuro no Tenchi? ¡Seguro que viene de un manga de humor!",
+    "cuts": []
+  },
+  "124": {
+    "id": "ch01_0229",
+    "append_r": false,
+    "text": "¡Con razón! Qué alivio... ¿Creen que se unirá a nuestro grupo así, sin más?",
+    "cuts": []
+  },
+  "129": {
+    "id": "ch01_0238",
+    "append_r": false,
+    "text": "¡K K U M M!\n(Kya Kya Ufufú Mucho Mucho. O sea, risitas y muuuuchos mimos).",
+    "cuts": []
+  },
+  "145": {
+    "id": "ch01_0256",
+    "append_r": false,
+    "text": "¡Me callo un momento y ya se pasan! ¡Las voy a demandar al estilo de Ratóney! ¡Aunque matarlas de un maleficio sería más rápido!",
+    "cuts": []
+  },
+  "148": {
+    "id": "ch01_0261",
+    "append_r": false,
+    "text": "Uf... Sale menos que Satsuki y aun así pega tan fuerte... Por muy venida a menos que esté, una Heroína de oro sigue siendo de oro.",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch01_0268",
+    "append_r": false,
+    "text": "¡Ni estoy venida a menos ni me faltan escenas! ¡Elijan de una vez! ¡O se largan a casa o las mato de un maleficio!",
+    "cuts": []
+  },
+  "153": {
+    "id": "ch01_0274",
+    "append_r": false,
+    "text": "¿Elegir...? ¡No podemos volver! ¡De ningún modo podemos regresar!",
+    "cuts": [
+      [
+        155,
+        13
+      ]
+    ]
+  },
+  "157": {
+    "id": "ch01_0281",
+    "append_r": false,
+    "text": "Bien dicho, Satsuki. Buena réplica.",
+    "cuts": []
+  },
+  "159": {
+    "id": "ch01_0283",
+    "append_r": false,
+    "text": "Sajyou Ayaka. El sistema que rige hoy esta industria es despiadado.",
+    "cuts": []
+  },
+  "161": {
+    "id": "ch01_0289",
+    "append_r": false,
+    "text": "Como heroína de TM que es, ¿acaso no se da cuenta de lo mal que van las cosas?",
+    "cuts": []
+  },
+  "163": {
+    "id": "ch01_0295",
+    "append_r": false,
+    "text": "...Sí. La verdad es que el sistema de heroínas actual está mal.",
+    "cuts": []
+  },
+  "165": {
+    "id": "ch01_0299",
+    "append_r": false,
+    "text": "¿Eh?",
+    "cuts": []
+  },
+  "167": {
+    "id": "ch01_0301",
+    "append_r": false,
+    "text": "Soy una de las doce. Lo veo desde dentro y me consta. Vaya si me consta.",
+    "cuts": []
+  },
+  "169": {
+    "id": "ch01_0305",
+    "append_r": false,
+    "text": "Es un sistema absurdo. Para empezar, ¿en qué se basan para clasificar a las heroínas? Es un misterio.",
+    "cuts": []
+  },
+  "171": {
+    "id": "ch01_0311",
+    "append_r": false,
+    "text": "Miren a Ciel y a Sa... la señorita X. Con ese talento, ¿no deberían ser de oro? No me explico por qué son de bronce...",
+    "cuts": []
+  },
+  "174": {
+    "id": "ch01_0318",
+    "append_r": false,
+    "text": "Ah, ahí se equivoca. Yo elegí estar aquí.",
+    "cuts": []
+  },
+  "178": {
+    "id": "ch01_0324",
+    "append_r": false,
+    "text": "¿Cómo?",
+    "cuts": []
+  },
+  "180": {
+    "id": "ch01_0326",
+    "append_r": false,
+    "text": "Eso de darme aires de grandeza como Heroína de oro no va conmigo.",
+    "cuts": []
+  },
+  "182": {
+    "id": "ch01_0330",
+    "append_r": false,
+    "text": "¡Antes que oprimir a la gente, prefiero luchar al lado de Yumizuka! Dicho con la dulzura propia de una heroína... ¡Matémoslas a todas!",
+    "cuts": []
+  },
+  "184": {
+    "id": "ch01_0336",
+    "append_r": false,
+    "text": "¡Ciel...!",
+    "cuts": []
+  },
+  "187": {
+    "id": "ch01_0339",
+    "append_r": false,
+    "text": "Bueno, mi verdadero objetivo es rebajar hasta la categoría de acero a esa rubia descerebrada que se pasea muy ufana como la «protagonista de las protagonistas».",
+    "cuts": []
+  },
+  "189": {
+    "id": "ch01_0345",
+    "append_r": false,
+    "text": "Yo oí que aquí podía eliminar por la vía legal a esas heroínas tipo Saber que se multiplican sin parar. No pude resistirme. Vine corriendo.",
+    "cuts": []
+  },
+  "193": {
+    "id": "ch01_0353",
+    "append_r": false,
+    "text": "Sí. Matémoslas a todas. A todas. Ya lo escribió el célebre matemático Pitágoras en su libro: ¡{18782|Una pesada} + {18782|otra pesada} = {37564|exterminio total}!",
+    "cuts": []
+  },
+  "196": {
+    "id": "ch01_0389",
+    "append_r": false,
+    "text": "¡¿Eh?! ¡¿A este paso me van a eliminar?! ¡¿De verdad?! ¡¿Debí maldecirlas hasta la muerte con muñecos de paja antes de encontrarme con ellas?!",
+    "cuts": []
+  },
+  "199": {
+    "id": "ch01_0396",
+    "append_r": false,
+    "text": "...Se nota que lo suyo es la brujería. Qué retorcida es en el fondo.",
+    "cuts": []
+  },
+  "201": {
+    "id": "ch01_0400",
+    "append_r": false,
+    "text": "¡P-Pero me da la impresión de que si hablamos con ella, lo entenderá! ¿Verdad que sí, Sajyou?",
+    "cuts": []
+  },
+  "203": {
+    "id": "ch01_0406",
+    "append_r": false,
+    "text": "...Sí. Como ya dije, también creo que el sistema actual está mal.",
+    "cuts": []
+  },
+  "205": {
+    "id": "ch01_0412",
+    "append_r": false,
+    "text": "Y entiendo que, lejos de ser rebeldes, son heroínas que luchan por la justicia.",
+    "cuts": []
+  },
+  "207": {
+    "id": "ch01_0416",
+    "append_r": false,
+    "text": "¡Entonces...!",
+    "cuts": []
+  },
+  "210": {
+    "id": "ch01_0419",
+    "append_r": true,
+    "text": "¡Pero una cosa es una cosa y otra cosa es otra!",
+    "cuts": []
+  },
+  "212": {
+    "id": "ch01_0422",
+    "append_r": false,
+    "text": "¡Entiendo sus motivos, pero mi posición como heroína es un asunto aparte!",
+    "cuts": []
+  },
+  "214": {
+    "id": "ch01_0426",
+    "append_r": false,
+    "text": "Es cierto que soy discreta. Aunque soy el origen, sigo siendo una novata. Aún no puedo vencer a las heroínas que están por encima de mí.",
+    "cuts": [
+      [
+        216,
+        74
+      ]
+    ]
+  },
+  "217": {
+    "id": "ch01_0433",
+    "append_r": false,
+    "text": "¡Pero no pienso tolerar que las que están POR DEBAJO me pasen de largo, y mucho menos que me ganen!",
+    "cuts": []
+  },
+  "219": {
+    "id": "ch01_0437",
+    "append_r": false,
+    "text": "¡Porque mi ficha de personaje dice que soy «buena de corazón, propensa a hacer pucheros y pésima perdedora»!",
+    "cuts": []
+  },
+  "223": {
+    "id": "ch01_0444",
+    "append_r": false,
+    "text": "¡Qué complicada!",
+    "cuts": []
+  },
+  "225": {
+    "id": "ch01_0446",
+    "append_r": false,
+    "text": "Han publicado muchos menos datos sobre ella que sobre nosotras. Por eso va de justiciera a siniestra y viceversa.",
+    "cuts": []
+  },
+  "228": {
+    "id": "ch01_0453",
+    "append_r": false,
+    "text": "De momento, démosle una paliza y desahoguémonos un poco.",
+    "cuts": []
+  },
+  "230": {
+    "id": "ch01_0457",
+    "append_r": false,
+    "text": "¡No! ¡No puedo pelear con alguien tan buena como ella!",
+    "cuts": []
+  },
+  "232": {
+    "id": "ch01_0461",
+    "append_r": false,
+    "text": "¡Hablemos! ¡Las heroínas podemos entendernos así! ¡Hasta Setsuna lo dice!",
+    "cuts": []
+  },
+  "234": {
+    "id": "ch01_0467",
+    "append_r": false,
+    "text": "...Pero ¿sabía que esta Sajyou Ayaka termina con tres hombres guapísimos a sus órdenes en un harén inverso? Toda una triunfadora.",
+    "cuts": []
+  },
+  "238": {
+    "id": "ch01_0475",
+    "append_r": false,
+    "text": "¡V a m o s  p o r  e l l a! (Sed de sangre).",
+    "cuts": []
+  },
+  "247": {
+    "id": "ch01_0484",
+    "append_r": false,
+    "text": "¡Guaj!",
+    "cuts": []
+  },
+  "251": {
+    "id": "ch01_0488",
+    "append_r": false,
+    "text": "Ni siquiera fue una pelea. Un simple tutorial.",
+    "cuts": []
+  },
+  "253": {
+    "id": "ch01_0492",
+    "append_r": false,
+    "text": "Sí. Con una rata, tenía que ser un {ratutorial|cui, cui}.",
+    "cuts": []
+  },
+  "259": {
+    "id": "ch01_0500",
+    "append_r": false,
+    "text": "...Sí... Bueno, ya me lo imaginaba. Seré la heroína y la protagonista, pero solo tengo quince minutos de metraje.",
+    "cuts": []
+  },
+  "261": {
+    "id": "ch01_0506",
+    "append_r": false,
+    "text": "Ni un punto extra por fama. Salgo en un manga derivado, sí, pero esa es otra yo.",
+    "cuts": []
+  },
+  "264": {
+    "id": "ch01_0513",
+    "append_r": false,
+    "text": "Aunque también descubrí algo. Ustedes pueden. Pueden acabar con este sistema.",
+    "cuts": []
+  },
+  "266": {
+    "id": "ch01_0519",
+    "append_r": false,
+    "text": "...Los golpes me dolieron de verdad y tengo unas cuantas cosas que decirle a Yumizuka, pero en el fondo yo también soy una heroína de la justicia.",
+    "cuts": []
+  },
+  "268": {
+    "id": "ch01_0525",
+    "append_r": false,
+    "text": "Les regalo esto. Más que nada para que se active el «Objeto obtenido» de rigor al final de cada combate de un RPG.",
+    "cuts": [
+      [
+        270,
+        17
+      ]
+    ]
+  },
+  "271": {
+    "id": "ch01_0532",
+    "append_r": false,
+    "text": "¿Qué es esto...?",
+    "cuts": []
+  },
+  "273": {
+    "id": "ch01_0534",
+    "append_r": false,
+    "text": "De aquí en adelante solo encontrarán rivales temibles. Cuando estén en un apuro de verdad, pero de verdad, ábranlo.",
+    "cuts": []
+  },
+  "276": {
+    "id": "ch01_0541",
+    "append_r": false,
+    "text": "¡G-Gracias, Sajyou! ¡Le daremos buen uso y cruzaremos los Doce Palacios!",
+    "cuts": [
+      [
+        278,
+        21
+      ]
+    ]
+  },
+  "298": {
+    "id": "ch01_0565",
+    "append_r": false,
+    "text": "...Bueno, yo nunca dije que fuera a servirles de algo.",
+    "cuts": []
+  },
+  "302": {
+    "id": "ch01_0571",
+    "append_r": false,
+    "text": "Sajyou Ayaka. Una heroína novata con gran sentido de la justicia y un lado retorcido.",
+    "cuts": []
+  },
+  "304": {
+    "id": "ch01_0577",
+    "append_r": false,
+    "text": "¿Llegará algún día a demostrar de qué es capaz su personaje? Esa es una historia que ni los dioses conocen.",
+    "cuts": []
+  },
+  "329": {
+    "id": "ch01_0606",
+    "append_r": false,
+    "text": "Ayaka: «¡Les mostraré el poder de una Heroína de oro!»",
+    "cuts": []
+  },
+  "339": {
+    "id": "ch01_0616",
+    "append_r": false,
+    "text": "Heroína X: «Me aburro. Miraré desde aquí».",
+    "cuts": []
+  },
+  "352": {
+    "id": "ch01_0629",
+    "append_r": false,
+    "text": "Satsuki: «¡Aquí va todo mi poder... al máximo!»",
+    "cuts": []
+  },
+  "355": {
+    "id": "ch01_0632",
+    "append_r": false,
+    "text": "¡Daño mínimo garantizado!",
+    "cuts": []
+  },
+  "358": {
+    "id": "ch01_0635",
+    "append_r": false,
+    "text": "Ayaka: «¡Haidaraaa!»",
+    "cuts": []
+  },
+  "360": {
+    "id": "ch01_0637",
+    "append_r": false,
+    "text": "Satsuki: «¡Aaaay!»",
+    "cuts": []
+  },
+  "364": {
+    "id": "ch01_0641",
+    "append_r": false,
+    "text": "Satsuki: «Un momento... Ayaka, ¿será que eres débil?»",
+    "cuts": []
+  },
+  "366": {
+    "id": "ch01_0645",
+    "append_r": false,
+    "text": "Satsuki ni lo siente.",
+    "cuts": []
+  },
+  "373": {
+    "id": "ch01_0652",
+    "append_r": false,
+    "text": "Sion: «Tal como calculé».",
+    "cuts": []
+  },
+  "376": {
+    "id": "ch01_0655",
+    "append_r": false,
+    "text": "¡Ayaka lo esquiva por un pelo!",
+    "cuts": []
+  },
+  "379": {
+    "id": "ch01_0658",
+    "append_r": false,
+    "text": "Pero fue un error.",
+    "cuts": []
+  },
+  "381": {
+    "id": "ch01_0660",
+    "append_r": false,
+    "text": "Su imprudencia le pasa factura.",
+    "cuts": []
+  },
+  "383": {
+    "id": "ch01_0662",
+    "append_r": false,
+    "text": "¡Ayaka tropieza con el Etherlite y se cae!",
+    "cuts": []
+  },
+  "390": {
+    "id": "ch01_0669",
+    "append_r": false,
+    "text": "Ries: «¡Bien! ¡Ahora sí que le doy!»",
+    "cuts": []
+  },
+  "394": {
+    "id": "ch01_0675",
+    "append_r": false,
+    "text": "Ayaka: «¡Te digo que duele un montón, idiota!»",
+    "cuts": []
+  },
+  "397": {
+    "id": "ch01_0678",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "405": {
+    "id": "ch01_0686",
+    "append_r": false,
+    "text": "Ciel: «¡No pienso desaprovechar esa abertura!»",
+    "cuts": []
+  },
+  "407": {
+    "id": "ch01_0688",
+    "append_r": false,
+    "text": "¡Ciel va con todo, sin pizca de madurez!",
+    "cuts": []
+  },
+  "411": {
+    "id": "ch01_0692",
+    "append_r": false,
+    "text": "Ayaka: «¡Por eso odio a la gente de la Iglesia!»",
+    "cuts": []
+  },
+  "414": {
+    "id": "ch01_0695",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "422": {
+    "id": "ch01_0703",
+    "append_r": false,
+    "text": "Ayaka: «¡Parece que soy más rápida!»",
+    "cuts": []
+  },
+  "424": {
+    "id": "ch01_0705",
+    "append_r": false,
+    "text": "¡Qué cara de triunfo pone Ayaka! ¡Está feliz de verdad!",
+    "cuts": []
+  },
+  "428": {
+    "id": "ch01_0709",
+    "append_r": false,
+    "text": "Ries: «Lo siento... Cero de daño...»",
+    "cuts": []
+  },
+  "430": {
+    "id": "ch01_0711",
+    "append_r": false,
+    "text": "Ries se siente muy apenada.",
+    "cuts": []
+  },
+  "433": {
+    "id": "ch01_0714",
+    "append_r": false,
+    "text": "Ries: «Bueno, en fin... ¡Allá voy!»",
+    "cuts": []
+  },
+  "437": {
+    "id": "ch01_0718",
+    "append_r": false,
+    "text": "¡Pero toma tanto impulso que falla!",
+    "cuts": []
+  },
+  "439": {
+    "id": "ch01_0720",
+    "append_r": false,
+    "text": "Ayaka: «¡Hasta yo puedo esquivar eso!»",
+    "cuts": []
+  },
+  "446": {
+    "id": "ch01_0727",
+    "append_r": false,
+    "text": "Sion: «De verdad... ¿Qué voy a hacer contigo?»",
+    "cuts": []
+  },
+  "449": {
+    "id": "ch01_0730",
+    "append_r": false,
+    "text": "¡Patada del Territorio Absoluto!\n¡No se puede bloquear agachada!",
+    "cuts": []
+  },
+  "452": {
+    "id": "ch01_0733",
+    "append_r": false,
+    "text": "Ayaka: «¡¿Ayy?!»",
+    "cuts": []
+  },
+  "454": {
+    "id": "ch01_0735",
+    "append_r": false,
+    "text": "¡Guardia rota! ¡Ayaka no se puede mover!",
+    "cuts": []
+  },
+  "459": {
+    "id": "ch01_0740",
+    "append_r": false,
+    "text": "Ciel: «Aunque los lentes no tienen la culpa...»",
+    "cuts": []
+  },
+  "462": {
+    "id": "ch01_0743",
+    "append_r": false,
+    "text": "¡Ayaka no puede moverse!",
+    "cuts": []
+  },
+  "465": {
+    "id": "ch01_0746",
+    "append_r": false,
+    "text": "Ayaka: «¡Nooo! ¡No puede ser!»",
+    "cuts": []
+  },
+  "467": {
+    "id": "ch01_0748",
+    "append_r": false,
+    "text": "¡Ciel se ensaña con una crueldad atroz!",
+    "cuts": []
+  },
+  "474": {
+    "id": "ch01_0755",
+    "append_r": false,
+    "text": "Ciel: «Los caballeros de la Iglesia atacan sin cuidado».",
+    "cuts": []
+  },
+  "477": {
+    "id": "ch01_0758",
+    "append_r": false,
+    "text": "¡Un proyectil de lo más fiable!",
+    "cuts": []
+  },
+  "480": {
+    "id": "ch01_0761",
+    "append_r": false,
+    "text": "Ayaka: «¡Qué sucia! ¡Típico del clero! ¡Qué sucia!»",
+    "cuts": []
+  },
+  "483": {
+    "id": "ch01_0764",
+    "append_r": false,
+    "text": "Pero Ciel lo esquiva con elegancia.",
+    "cuts": []
+  },
+  "490": {
+    "id": "ch01_0770",
+    "append_r": false,
+    "text": "Sion: «Yo me encargo del resto».",
+    "cuts": []
+  },
+  "493": {
+    "id": "ch01_0773",
+    "append_r": false,
+    "text": "¡Un proyectil tras otro!",
+    "cuts": []
+  },
+  "496": {
+    "id": "ch01_0776",
+    "append_r": false,
+    "text": "Ayaka: «¿Aquí todos tienen armas, como en EE. UU.?»",
+    "cuts": []
+  },
+  "498": {
+    "id": "ch01_0778",
+    "append_r": false,
+    "text": "¡Ayaka levanta las manos!",
+    "cuts": []
+  },
+  "500": {
+    "id": "ch01_0780",
+    "append_r": false,
+    "text": "¡Pero Sion la ignora por completo!",
+    "cuts": []
+  },
+  "507": {
+    "id": "ch01_0787",
+    "append_r": false,
+    "text": "Ayaka: «¡Aunque sea mi senpai, no le tendré piedad!»",
+    "cuts": []
+  },
+  "510": {
+    "id": "ch01_0790",
+    "append_r": false,
+    "text": "Ciel lo esquiva con elegancia.",
+    "cuts": []
+  },
+  "514": {
+    "id": "ch01_0794",
+    "append_r": false,
+    "text": "Se clava en la parte de Ayaka que no es de oro.",
+    "cuts": []
+  },
+  "516": {
+    "id": "ch01_0796",
+    "append_r": false,
+    "text": "Ayaka palidece.",
+    "cuts": []
+  },
+  "523": {
+    "id": "ch01_0803",
+    "append_r": false,
+    "text": "Ayaka grita «¡Tiempo! ¡Tiempo fuera!».",
+    "cuts": []
+  },
+  "526": {
+    "id": "ch01_0806",
+    "append_r": false,
+    "text": "El grito de «tiempo fuera» resuena en vano alrededor.",
+    "cuts": []
+  },
+  "529": {
+    "id": "ch01_0809",
+    "append_r": false,
+    "text": "Ayaka: «¡Pero si pedí tiempo fueraaaa!»",
+    "cuts": []
+  },
+  "532": {
+    "id": "ch01_0812",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "540": {
+    "id": "ch01_0820",
+    "append_r": false,
+    "text": "Ayaka nos mira con ojos suplicantes.",
+    "cuts": []
+  },
+  "542": {
+    "id": "ch01_0822",
+    "append_r": false,
+    "text": "Sion le dedica una dulce sonrisa.",
+    "cuts": []
+  },
+  "546": {
+    "id": "ch01_0826",
+    "append_r": false,
+    "text": "Sion: «Si puedes rematar al rival, hazlo. Es ley de guerra».",
+    "cuts": []
+  },
+  "548": {
+    "id": "ch01_0828",
+    "append_r": false,
+    "text": "Ayaka: «Quizá ella... sea la más... diabólica...»",
+    "cuts": []
+  },
+  "550": {
+    "id": "ch01_0830",
+    "append_r": false,
+    "text": "Ayaka se desploma sin fuerzas.",
+    "cuts": []
+  },
+  "554": {
+    "id": "ch01_0834",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "562": {
+    "id": "ch01_0842",
+    "append_r": false,
+    "text": "Sion conserva la calma.",
+    "cuts": []
+  },
+  "565": {
+    "id": "ch01_0845",
+    "append_r": false,
+    "text": "Ayaka se enreda en el Etherlite.",
+    "cuts": []
+  },
+  "568": {
+    "id": "ch01_0848",
+    "append_r": false,
+    "text": "Ayaka queda inmovilizada.",
+    "cuts": []
+  },
+  "575": {
+    "id": "ch01_0855",
+    "append_r": false,
+    "text": "Ayaka queda inmóvil en una pose indecorosa.",
+    "cuts": []
+  },
+  "578": {
+    "id": "ch01_0858",
+    "append_r": false,
+    "text": "Satsuki: «¡Es mi oportunidad! ¡Bien hecho, Sion!»",
+    "cuts": []
+  },
+  "582": {
+    "id": "ch01_0862",
+    "append_r": false,
+    "text": "Satsuki: «¿E-Eh?»",
+    "cuts": []
+  },
+  "584": {
+    "id": "ch01_0864",
+    "append_r": false,
+    "text": "¡Peor puntería que nunca! ¿Cómo pudo fallar?",
+    "cuts": []
+  },
+  "586": {
+    "id": "ch01_0866",
+    "append_r": false,
+    "text": "Satsuki: «¡Ay, ay, perdón! ¡La siguiente, por favor!»",
+    "cuts": []
+  },
+  "593": {
+    "id": "ch01_0873",
+    "append_r": false,
+    "text": "Ayaka queda inmóvil en una pose indecorosa.",
+    "cuts": []
+  },
+  "595": {
+    "id": "ch01_0875",
+    "append_r": false,
+    "text": "Ries arde de entusiasmo.",
+    "cuts": []
+  },
+  "598": {
+    "id": "ch01_0878",
+    "append_r": false,
+    "text": "Ries: «Bien. Para empezar, me le monto encima».",
+    "cuts": []
+  },
+  "601": {
+    "id": "ch01_0881",
+    "append_r": false,
+    "text": "Ayaka: «Espe... ¡Grc!»",
+    "cuts": []
+  },
+  "609": {
+    "id": "ch01_0889",
+    "append_r": false,
+    "text": "¡Remate excesivo sobre Ayaka!",
+    "cuts": []
+  },
+  "611": {
+    "id": "ch01_0891",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "619": {
+    "id": "ch01_0899",
+    "append_r": false,
+    "text": "Ayaka queda inmóvil en una pose indecorosa.",
+    "cuts": []
+  },
+  "621": {
+    "id": "ch01_0901",
+    "append_r": false,
+    "text": "Ayaka: «¡Hermana! De chica con lentes\na chica con lentes, ¿me perdona la vida?»",
+    "cuts": []
+  },
+  "624": {
+    "id": "ch01_0906",
+    "append_r": false,
+    "text": "¡Ciel finge no oírla!",
+    "cuts": []
+  },
+  "626": {
+    "id": "ch01_0908",
+    "append_r": false,
+    "text": "Ciel: «Es que tengo pocos amigos». (Sonríe).",
+    "cuts": []
+  },
+  "630": {
+    "id": "ch01_0912",
+    "append_r": false,
+    "text": "Ayaka: «¡¿Desperado?!»",
+    "cuts": []
+  },
+  "633": {
+    "id": "ch01_0915",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "641": {
+    "id": "ch01_0923",
+    "append_r": false,
+    "text": "Ayaka se libera del Etherlite.",
+    "cuts": []
+  },
+  "644": {
+    "id": "ch01_0926",
+    "append_r": false,
+    "text": "Ries desvía el golpe de derecha a izquierda.",
+    "cuts": []
+  },
+  "648": {
+    "id": "ch01_0930",
+    "append_r": false,
+    "text": "¡Golpe crítico en pleno plexo solar!",
+    "cuts": []
+  },
+  "650": {
+    "id": "ch01_0932",
+    "append_r": false,
+    "text": "A Ayaka se le llenan los ojos de lágrimas.",
+    "cuts": []
+  },
+  "657": {
+    "id": "ch01_0939",
+    "append_r": false,
+    "text": "Ayaka reúne sus últimas fuerzas.",
+    "cuts": []
+  },
+  "660": {
+    "id": "ch01_0942",
+    "append_r": false,
+    "text": "Le da a Satsuki en plena frente.",
+    "cuts": []
+  },
+  "663": {
+    "id": "ch01_0945",
+    "append_r": false,
+    "text": "Satsuki monta en cólera.",
+    "cuts": []
+  },
+  "666": {
+    "id": "ch01_0948",
+    "append_r": false,
+    "text": "Ayaka sale volando de espaldas,\narqueada como un camarón.",
+    "cuts": []
+  },
+  "669": {
+    "id": "ch01_0951",
+    "append_r": false,
+    "text": "Ayaka: «Que conste que no perdí contra TI... ¡Uf!»",
+    "cuts": []
+  },
+  "672": {
+    "id": "ch01_0954",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "680": {
+    "id": "ch01_0962",
+    "append_r": false,
+    "text": "Ayaka se retuerce de dolor.",
+    "cuts": []
+  },
+  "683": {
+    "id": "ch01_0965",
+    "append_r": false,
+    "text": "Ayaka recibe el golpe de gracia.",
+    "cuts": []
+  },
+  "686": {
+    "id": "ch01_0968",
+    "append_r": false,
+    "text": "Ayaka: «En el estómago... eso es falta...»",
+    "cuts": []
+  },
+  "689": {
+    "id": "ch01_0971",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "697": {
+    "id": "ch01_0979",
+    "append_r": false,
+    "text": "Ciel se pone en guardia.",
+    "cuts": []
+  },
+  "700": {
+    "id": "ch01_0982",
+    "append_r": false,
+    "text": "Se rompe el Etherlite que ataba a Ayaka.",
+    "cuts": []
+  },
+  "703": {
+    "id": "ch01_0985",
+    "append_r": false,
+    "text": "A Ayaka le preocupa una mancha en la ropa.",
+    "cuts": []
+  },
+  "706": {
+    "id": "ch01_0988",
+    "append_r": false,
+    "text": "Ciel se queda sin palabras.",
+    "cuts": []
+  },
+  "713": {
+    "id": "ch01_0995",
+    "append_r": false,
+    "text": "Satsuki se impacienta.",
+    "cuts": []
+  },
+  "716": {
+    "id": "ch01_0998",
+    "append_r": false,
+    "text": "Da en la parte de oro. Es poco eficaz.",
+    "cuts": []
+  },
+  "719": {
+    "id": "ch01_1001",
+    "append_r": false,
+    "text": "¡Ayaka recupera el equilibrio!",
+    "cuts": []
+  },
+  "722": {
+    "id": "ch01_1004",
+    "append_r": false,
+    "text": "Satsuki bosteza.",
+    "cuts": []
+  },
+  "729": {
+    "id": "ch01_1011",
+    "append_r": false,
+    "text": "Ries está en las nubes.",
+    "cuts": []
+  },
+  "732": {
+    "id": "ch01_1014",
+    "append_r": false,
+    "text": "Ries se despierta.",
+    "cuts": []
+  },
+  "735": {
+    "id": "ch01_1017",
+    "append_r": false,
+    "text": "Ries: «¡No dormía! ¡De verdad que no!»",
+    "cuts": []
+  },
+  "738": {
+    "id": "ch01_1020",
+    "append_r": false,
+    "text": "Ayaka se tambalea.",
+    "cuts": []
+  },
+  "742": {
+    "id": "ch01_1024",
+    "append_r": false,
+    "text": "Heroína X: «Ahora me toca a mí».",
+    "cuts": []
+  },
+  "748": {
+    "id": "ch01_1030",
+    "append_r": false,
+    "text": "Heroína X está emocionadísima.",
+    "cuts": []
+  },
+  "751": {
+    "id": "ch01_1033",
+    "append_r": false,
+    "text": "Ayaka sale volando.",
+    "cuts": []
+  },
+  "754": {
+    "id": "ch01_1036",
+    "append_r": false,
+    "text": "Ayaka: «Ni con todas mis fuerzas pude ganar...»",
+    "cuts": []
+  },
+  "757": {
+    "id": "ch01_1039",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "763": {
+    "id": "ch01_1045",
+    "append_r": false,
+    "text": "Ries acumula energía.",
+    "cuts": []
+  },
+  "766": {
+    "id": "ch01_1048",
+    "append_r": false,
+    "text": "Ayaka rueda por el suelo y se llena de lodo.",
+    "cuts": []
+  },
+  "769": {
+    "id": "ch01_1051",
+    "append_r": false,
+    "text": "Ayaka: «Ahora llevo una Armadura de Lodo...»",
+    "cuts": []
+  },
+  "772": {
+    "id": "ch01_1054",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "780": {
+    "id": "ch01_1062",
+    "append_r": false,
+    "text": "Ries aprieta el puño con fuerza.",
+    "cuts": []
+  },
+  "782": {
+    "id": "ch01_1064",
+    "append_r": false,
+    "text": "Ries: «¡A la una, a las dos...!»",
+    "cuts": []
+  },
+  "786": {
+    "id": "ch01_1068",
+    "append_r": false,
+    "text": "Ayaka salta hacia atrás con todas sus fuerzas.",
+    "cuts": []
+  },
+  "788": {
+    "id": "ch01_1070",
+    "append_r": false,
+    "text": "Ayaka: «¡Jamás me darías con un ataque tan obvio!»",
+    "cuts": []
+  },
+  "790": {
+    "id": "ch01_1072",
+    "append_r": false,
+    "text": "Ries: «¡Qué chasco...!»",
+    "cuts": []
+  },
+  "797": {
+    "id": "ch01_1079",
+    "append_r": false,
+    "text": "Ayaka: «¡Ay, ay, ay! ¡Pues sí que duele!»",
+    "cuts": []
+  },
+  "799": {
+    "id": "ch01_1081",
+    "append_r": false,
+    "text": "Satsuki pone cara de suficiencia.",
+    "cuts": []
+  },
+  "802": {
+    "id": "ch01_1084",
+    "append_r": false,
+    "text": "Ayaka: «¡Lo que me faltaba! ¡Que TÚ me tengas lástima!»",
+    "cuts": []
+  },
+  "805": {
+    "id": "ch01_1087",
+    "append_r": false,
+    "text": "La cara de suficiencia de Satsuki ya es insoportable.",
+    "cuts": []
+  },
+  "812": {
+    "id": "ch01_1094",
+    "append_r": false,
+    "text": "Ayaka tiembla de rabia.",
+    "cuts": []
+  },
+  "815": {
+    "id": "ch01_1097",
+    "append_r": false,
+    "text": "Sion lo esquiva sin esfuerzo.",
+    "cuts": []
+  },
+  "819": {
+    "id": "ch01_1101",
+    "append_r": false,
+    "text": "Conexión establecida con el cerebrito de Ayaka.",
+    "cuts": []
+  },
+  "821": {
+    "id": "ch01_1103",
+    "append_r": false,
+    "text": "Los ojos de Ayaka pierden su brillo.",
+    "cuts": []
+  },
+  "824": {
+    "id": "ch01_1106",
+    "append_r": false,
+    "text": "Ayaka: «¡¿M-Me robó los ojos?!»",
+    "cuts": []
+  },
+  "826": {
+    "id": "ch01_1108",
+    "append_r": false,
+    "text": "Sion: «Digamos que celebramos el lanzamiento de CCC».",
+    "cuts": []
+  },
+  "828": {
+    "id": "ch01_1110",
+    "append_r": false,
+    "text": "Ayaka ha caído al más puro estilo ciberpunk.",
+    "cuts": []
+  },
+  "836": {
+    "id": "ch01_1118",
+    "append_r": false,
+    "text": "Ciel: «Mmm... Es demasiado sosa...»",
+    "cuts": []
+  },
+  "839": {
+    "id": "ch01_1121",
+    "append_r": false,
+    "text": "¡Ciel no tiene ganas!",
+    "cuts": []
+  },
+  "842": {
+    "id": "ch01_1124",
+    "append_r": false,
+    "text": "Ayaka: «¡Esa es mi frase!»",
+    "cuts": []
+  },
+  "845": {
+    "id": "ch01_1127",
+    "append_r": false,
+    "text": "¡Ciel ni siquiera tiene que esquivar!",
+    "cuts": []
+  },
+  "852": {
+    "id": "ch01_1134",
+    "append_r": false,
+    "text": "Ayaka: «¡Si aguanto contra ella, gano!»",
+    "cuts": []
+  },
+  "855": {
+    "id": "ch01_1137",
+    "append_r": false,
+    "text": "¡Sion no puede esquivar!",
+    "cuts": []
+  },
+  "858": {
+    "id": "ch01_1140",
+    "append_r": false,
+    "text": "Sion: «Este patrón no augura nada bueno».",
+    "cuts": []
+  },
+  "861": {
+    "id": "ch01_1143",
+    "append_r": false,
+    "text": "¡Ayaka bloquea de pie! Detiene todo el ataque.",
+    "cuts": []
+  },
+  "867": {
+    "id": "ch01_1149",
+    "append_r": false,
+    "text": "Ayaka: «¿E-Eh? ¿Regresó?»",
+    "cuts": []
+  },
+  "869": {
+    "id": "ch01_1151",
+    "append_r": false,
+    "text": "X: «Cambié de opinión».",
+    "cuts": []
+  },
+  "873": {
+    "id": "ch01_1155",
+    "append_r": false,
+    "text": "Ayaka: «¡Hasta la tiranía tiene sus límites!»",
+    "cuts": []
+  },
+  "875": {
+    "id": "ch01_1157",
+    "append_r": false,
+    "text": "Ayaka sale volando.",
+    "cuts": []
+  },
+  "878": {
+    "id": "ch01_1160",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "884": {
+    "id": "ch01_1165",
+    "append_r": false,
+    "text": "Sion: «Ya había previsto que Riesbyfe me decepcionaría».",
+    "cuts": []
+  },
+  "888": {
+    "id": "ch01_1169",
+    "append_r": false,
+    "text": "Ayaka: «¿Proyectiles? ¡Yo también tengo!»",
+    "cuts": []
+  },
+  "891": {
+    "id": "ch01_1172",
+    "append_r": false,
+    "text": "¡Ayaka asesta el crítico de su vida!",
+    "cuts": []
+  },
+  "894": {
+    "id": "ch01_1175",
+    "append_r": false,
+    "text": "Sion: «¡Uf...! ¡Ya ven, a veces los dados marcan 00!»",
+    "cuts": []
+  },
+  "900": {
+    "id": "ch01_1181",
+    "append_r": false,
+    "text": "Satsuki: «¡Vamos allá, Sion!»",
+    "cuts": []
+  },
+  "903": {
+    "id": "ch01_1184",
+    "append_r": false,
+    "text": "Ayaka: «¡¿Qué clase de atrocidad es esta?!»",
+    "cuts": []
+  },
+  "906": {
+    "id": "ch01_1187",
+    "append_r": false,
+    "text": "Ayaka: «¡Parece débil, pero por dentro es una víbora!»",
+    "cuts": []
+  },
+  "909": {
+    "id": "ch01_1190",
+    "append_r": false,
+    "text": "Satsuki: «¡Esto en TM es de lo más normal!»",
+    "cuts": []
+  },
+  "916": {
+    "id": "ch01_1197",
+    "append_r": false,
+    "text": "Ayaka: «¡Aaah! ¡No te acerques! ¡No te acerques!»",
+    "cuts": []
+  },
+  "919": {
+    "id": "ch01_1200",
+    "append_r": false,
+    "text": "Ciel: «¿Mmm? ¿Hizo algo?»",
+    "cuts": []
+  },
+  "922": {
+    "id": "ch01_1203",
+    "append_r": false,
+    "text": "Ciel: «¡Y uno, y dos!»",
+    "cuts": []
+  },
+  "925": {
+    "id": "ch01_1206",
+    "append_r": false,
+    "text": "Ayaka: «¿Qué es esto? ¡Duele una barbaridad!»",
+    "cuts": []
+  },
+  "928": {
+    "id": "ch01_1209",
+    "append_r": false,
+    "text": "¡Qué diferencia tan brutal en los atributos básicos!",
+    "cuts": []
+  },
+  "930": {
+    "id": "ch01_1211",
+    "append_r": false,
+    "text": "Ayaka sale volando.",
+    "cuts": []
+  },
+  "933": {
+    "id": "ch01_1214",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "939": {
+    "id": "ch01_1220",
+    "append_r": false,
+    "text": "Ciel: «Vaya, Sion también deja mucho que desear...»",
+    "cuts": []
+  },
+  "942": {
+    "id": "ch01_1223",
+    "append_r": false,
+    "text": "¡Ciel se relaja por completo!",
+    "cuts": []
+  },
+  "945": {
+    "id": "ch01_1226",
+    "append_r": false,
+    "text": "Ayaka: «¿Eh? ¿Será que aún puedo ganar...?»",
+    "cuts": []
+  },
+  "948": {
+    "id": "ch01_1229",
+    "append_r": false,
+    "text": "¡La rata acorralada muerde al gato!\n¡A Ciel le da donde más le duele!",
+    "cuts": []
+  },
+  "951": {
+    "id": "ch01_1232",
+    "append_r": false,
+    "text": "Ciel: «¡¿Pasta?!»",
+    "cuts": []
+  },
+  "953": {
+    "id": "ch01_1234",
+    "append_r": false,
+    "text": "¡Ciel revive su trauma!",
+    "cuts": []
+  },
+  "955": {
+    "id": "ch01_1236",
+    "append_r": false,
+    "text": "Ayaka: «¡Te lo mereces! Jajajajaja».",
+    "cuts": []
+  },
+  "961": {
+    "id": "ch01_1242",
+    "append_r": false,
+    "text": "Ayaka: «¡Gané! ¡Satsuki no puede hacerme\ntanto daño como para vencerme!»",
+    "cuts": []
+  },
+  "965": {
+    "id": "ch01_1248",
+    "append_r": false,
+    "text": "Satsuki: «¡Eso está por verse!",
+    "cuts": []
+  },
+  "967": {
+    "id": "ch01_1250",
+    "append_r": false,
+    "text": "¡Allá voy! ¡A la una, a las dos...!»",
+    "cuts": []
+  },
+  "971": {
+    "id": "ch01_1254",
+    "append_r": false,
+    "text": "Ayaka: «¡Oye, espera!»",
+    "cuts": []
+  },
+  "973": {
+    "id": "ch01_1256",
+    "append_r": false,
+    "text": "Satsuki: «¡Carguen el siguiente proyectil!»",
+    "cuts": []
+  },
+  "977": {
+    "id": "ch01_1260",
+    "append_r": false,
+    "text": "¡Doble Lanzamiento de Cadáveres de Satsuki!",
+    "cuts": []
+  },
+  "979": {
+    "id": "ch01_1262",
+    "append_r": false,
+    "text": "¡El daño equivale a los PV máximos de Sion y Ciel!",
+    "cuts": []
+  },
+  "981": {
+    "id": "ch01_1264",
+    "append_r": false,
+    "text": "Ayaka: «¡Guaaj! ¡¿Por qué pesa tanto el daño de Ciel?!»",
+    "cuts": []
+  },
+  "984": {
+    "id": "ch01_1267",
+    "append_r": false,
+    "text": "¡El trasero descomunal de Ciel aplasta a Ayaka!",
+    "cuts": []
+  },
+  "987": {
+    "id": "ch01_1270",
+    "append_r": false,
+    "text": "Ayaka ha caído.",
+    "cuts": []
+  },
+  "993": {
+    "id": "ch01_1276",
+    "append_r": false,
+    "text": "Ciel: «Sí, sí... ¡Y va!»",
+    "cuts": []
+  },
+  "996": {
+    "id": "ch01_1279",
+    "append_r": false,
+    "text": "¡Qué rápida es Ciel, a diferencia de Ries!",
+    "cuts": []
+  },
+  "999": {
+    "id": "ch01_1282",
+    "append_r": false,
+    "text": "Ayaka: «¡Ay! ¿Por qué tanta diferencia de atributos?»",
+    "cuts": []
+  },
+  "1002": {
+    "id": "ch01_1285",
+    "append_r": false,
+    "text": "¡Ciel ni siquiera tiene que esquivar!",
+    "cuts": []
+  },
+  "1009": {
+    "id": "ch01_1292",
+    "append_r": false,
+    "text": "Satsuki: «¡Bien! ¡Voy a acabar con esto de un golpe!»",
+    "cuts": []
+  },
+  "1012": {
+    "id": "ch01_1295",
+    "append_r": false,
+    "text": "¡Daño mínimo, como siempre!",
+    "cuts": []
+  },
+  "1015": {
+    "id": "ch01_1298",
+    "append_r": false,
+    "text": "Ayaka: «Ah, no. Así no. No aguanto más.",
+    "cuts": []
+  },
+  "1017": {
+    "id": "ch01_1300",
+    "append_r": false,
+    "text": "Me rindo».",
+    "cuts": []
+  },
+  "1019": {
+    "id": "ch01_1302",
+    "append_r": false,
+    "text": "Satsuki: «¿Eh?»",
+    "cuts": []
+  },
+  "1022": {
+    "id": "ch01_1305",
+    "append_r": false,
+    "text": "Ayaka: «Ahora le toca a Sion, ¿verdad?\nSeguro que me destroza, así que me rindo».",
+    "cuts": []
+  },
+  "1024": {
+    "id": "ch01_1309",
+    "append_r": false,
+    "text": "¡Ayaka abandona el combate sin más!",
+    "cuts": []
+  },
+  "1033": {
+    "id": "ch01_1318",
+    "append_r": false,
+    "text": "Sion: «¡Alto!»",
+    "cuts": []
+  },
+  "1036": {
+    "id": "ch01_1321",
+    "append_r": false,
+    "text": "¡Sion lanza un disparo de advertencia!",
+    "cuts": []
+  },
+  "1039": {
+    "id": "ch01_1324",
+    "append_r": false,
+    "text": "Ayaka: «¡Eso no es de advertencia! ¡De advertencia nada!»",
+    "cuts": []
+  },
+  "1042": {
+    "id": "ch01_1327",
+    "append_r": false,
+    "text": "Sion lo esquiva sin esfuerzo.",
+    "cuts": []
+  },
+  "1049": {
+    "id": "ch01_1334",
+    "append_r": false,
+    "text": "Satsuki: «¡Bien! ¡Voy a acabar con esto de un golpe!»",
+    "cuts": []
+  },
+  "1052": {
+    "id": "ch01_1337",
+    "append_r": false,
+    "text": "¡Daño mínimo, como siempre!",
+    "cuts": []
+  },
+  "1055": {
+    "id": "ch01_1340",
+    "append_r": false,
+    "text": "Ayaka: «Ah, no. Así no.\nNo aguanto más. Me rindo».",
+    "cuts": []
+  },
+  "1057": {
+    "id": "ch01_1344",
+    "append_r": false,
+    "text": "Satsuki: «¿Eh?»",
+    "cuts": []
+  },
+  "1060": {
+    "id": "ch01_1347",
+    "append_r": false,
+    "text": "Ayaka: «Me dejaron como un colador.\nEstoy agotada. Ya no puedo más.\nDemos por hecho que perdí, ¿sí?»",
+    "cuts": []
+  },
+  "1063": {
+    "id": "ch01_1354",
+    "append_r": false,
+    "text": "¡Ayaka abandona el combate sin más!",
+    "cuts": []
+  },
+  "1065": {
+    "id": "ch01_1356",
+    "append_r": false,
+    "text": "¡Pocas heroínas tienen tan poco aguante!",
+    "cuts": []
+  },
+  "1072": {
+    "id": "ch01_1363",
+    "append_r": false,
+    "text": "Ayaka: «¡Les mostraré el poder del oro!»",
+    "cuts": []
+  },
+  "1075": {
+    "id": "ch01_1366",
+    "append_r": false,
+    "text": "¡Ciel ni siquiera tiene que esquivar!",
+    "cuts": []
+  },
+  "1078": {
+    "id": "ch01_1369",
+    "append_r": false,
+    "text": "Ciel: «Gracias por esa brisa tan suave.\nPermítame devolverle el favor.\nY ahora... ¡Bum!»",
+    "cuts": []
+  },
+  "1082": {
+    "id": "ch01_1377",
+    "append_r": false,
+    "text": "¡Ciel usa sin pizca de madurez su rito Finality!",
+    "cuts": []
+  },
+  "1084": {
+    "id": "ch01_1379",
+    "append_r": false,
+    "text": "¡Nanako es una explosión!",
+    "cuts": []
+  },
+  "1087": {
+    "id": "ch01_1382",
+    "append_r": false,
+    "text": "Ayaka: «¡¿No tienen sangre ni lágrimas?! (Llora)»",
+    "cuts": []
+  },
+  "1089": {
+    "id": "ch01_1384",
+    "append_r": false,
+    "text": "Ciel: «Lo lamento mucho. Se nos agotaron».",
+    "cuts": []
+  },
+  "1127": {
+    "id": "ch01_1422",
+    "append_r": false,
+    "text": "X: «No tengo nada contra usted,\npero me espera una agenda muy apretada».",
+    "cuts": []
+  },
+  "1130": {
+    "id": "ch01_1427",
+    "append_r": false,
+    "text": "¡Heroína X desenvaina con un movimiento fluido!",
+    "cuts": []
+  },
+  "1132": {
+    "id": "ch01_1429",
+    "append_r": false,
+    "text": "Ayaka: «¡No puede ser...! Esa onda de energía mágica...\n¡¿El Noble Phantasm de Saber?!»",
+    "cuts": []
+  },
+  "1135": {
+    "id": "ch01_1434",
+    "append_r": false,
+    "text": "X: «¡Al menos salga volando con todo el brillo\nde una estrella en la noche!»",
+    "cuts": []
+  },
+  "1139": {
+    "id": "ch01_1440",
+    "append_r": false,
+    "text": "¡La espada sagrada de Heroína X desciende lentamente...!",
+    "cuts": []
+  },
+  "1141": {
+    "id": "ch01_1442",
+    "append_r": false,
+    "text": "Ayaka: «¡No...! ¡Ayúdame, Saber!»",
+    "cuts": []
+  },
+  "1144": {
+    "id": "ch01_1445",
+    "append_r": false,
+    "text": "¡El grito de Ayaka obra un milagro!",
+    "cuts": []
+  },
+  "1147": {
+    "id": "ch01_1448",
+    "append_r": false,
+    "text": "¡Proto Saber responde a la invocación!",
+    "cuts": []
+  },
+  "1150": {
+    "id": "ch01_1451",
+    "append_r": false,
+    "text": "X: «...¡¿Qué?!»",
+    "cuts": []
+  },
+  "1152": {
+    "id": "ch01_1453",
+    "append_r": false,
+    "text": "Voz misteriosa: «¡Haaaa!»",
+    "cuts": []
+  },
+  "1156": {
+    "id": "ch01_1457",
+    "append_r": false,
+    "text": "¡Chocan las dos espadas sagradas!",
+    "cuts": []
+  },
+  "1158": {
+    "id": "ch01_1459",
+    "append_r": false,
+    "text": "¡Rugen el cielo y la tierra! ¡Se hacen añicos las estrellas!",
+    "cuts": []
+  },
+  "1161": {
+    "id": "ch01_1462",
+    "append_r": false,
+    "text": "Voz misteriosa: «Llegué justo a tiempo.\nBueno, aquí me despido. ¡Ánimo, Ayaka!»",
+    "cuts": []
+  },
+  "1163": {
+    "id": "ch01_1466",
+    "append_r": false,
+    "text": "¡El caballero rubio se marcha como el viento!",
+    "cuts": []
+  },
+  "1167": {
+    "id": "ch01_1470",
+    "append_r": false,
+    "text": "X: «...Un caballero capaz de igualarme...\nQué adversario tan temible».",
+    "cuts": []
+  },
+  "1169": {
+    "id": "ch01_1474",
+    "append_r": false,
+    "text": "¡Heroína X se retira con estilo!",
+    "cuts": []
+  },
+  "1828": {
+    "id": "ch01_2133",
+    "append_r": false,
+    "text": "¡Puño Meteoro del Callejón de Satsuki!",
+    "cuts": []
+  },
+  "1905": {
+    "id": "ch01_2210",
+    "append_r": false,
+    "text": "¡Puño Meteoro del Callejón de Satsuki!",
+    "cuts": []
+  },
+  "1989": {
+    "id": "ch01_2294",
+    "append_r": false,
+    "text": "¡Lanzamiento de Cadáveres de Satsuki!",
+    "cuts": []
+  },
+  "2011": {
+    "id": "ch01_2316",
+    "append_r": false,
+    "text": "¡Lanzamiento de Cadáveres de Satsuki!",
+    "cuts": []
+  },
+  "2042": {
+    "id": "ch01_2347",
+    "append_r": false,
+    "text": "¡Succión de Sangre de Satsuki!",
+    "cuts": []
+  },
+  "2101": {
+    "id": "ch01_2406",
+    "append_r": false,
+    "text": "¡Etherlite de Sion!",
+    "cuts": []
+  },
+  "2115": {
+    "id": "ch01_2420",
+    "append_r": false,
+    "text": "¡Golpe alto de Sion!",
+    "cuts": []
+  },
+  "2133": {
+    "id": "ch01_2438",
+    "append_r": false,
+    "text": "¡Sigma Riser de Sion!",
+    "cuts": []
+  },
+  "2154": {
+    "id": "ch01_2459",
+    "append_r": false,
+    "text": "¡Barrel Replica de Sion!",
+    "cuts": []
+  },
+  "2192": {
+    "id": "ch01_2497",
+    "append_r": false,
+    "text": "Hermes acumula energía.",
+    "cuts": []
+  },
+  "2216": {
+    "id": "ch01_2521",
+    "append_r": false,
+    "text": "¡El Polvo de Osiris usa Tri-Hermes Black Land!",
+    "cuts": []
+  },
+  "2317": {
+    "id": "ch01_2622",
+    "append_r": false,
+    "text": "¡Puño de Hierro de Ries!",
+    "cuts": []
+  },
+  "2335": {
+    "id": "ch01_2640",
+    "append_r": false,
+    "text": "¡Melodía Sanadora de Ries!",
+    "cuts": []
+  },
+  "2349": {
+    "id": "ch01_2654",
+    "append_r": false,
+    "text": "¡Melodía Protectora de Ries!",
+    "cuts": []
+  },
+  "2384": {
+    "id": "ch01_2689",
+    "append_r": false,
+    "text": "¡Llave Negra de Ciel!",
+    "cuts": []
+  },
+  "2399": {
+    "id": "ch01_2704",
+    "append_r": false,
+    "text": "¡Ráfaga de Llaves Negras de Ciel!",
+    "cuts": []
+  },
+  "2433": {
+    "id": "ch01_2738",
+    "append_r": false,
+    "text": "¡Séptima Escritura de Ciel!",
+    "cuts": []
+  },
+  "2479": {
+    "id": "ch01_2784",
+    "append_r": false,
+    "text": "¡Tajo Descendente de Heroína X!",
+    "cuts": []
+  },
+  "2493": {
+    "id": "ch01_2798",
+    "append_r": false,
+    "text": "¡Excalibur de Heroína X!",
+    "cuts": []
+  },
+  "2526": {
+    "id": "ch01_2831",
+    "append_r": true,
+    "text": "¡Excalibur de Heroína X!",
+    "cuts": [
+      [
+        2545,
+        26
+      ]
+    ]
+  },
+  "2547": {
+    "id": "ch01_2853",
+    "append_r": true,
+    "text": "¡Protocalibur de Ayaka!",
+    "cuts": [
+      [
+        2555,
+        24
+      ]
+    ]
+  },
+  "2602": {
+    "id": "ch01_2909",
+    "append_r": false,
+    "text": "¡Brujería de Ayaka!",
+    "cuts": []
+  },
+  "2638": {
+    "id": "ch01_2945",
+    "append_r": false,
+    "text": "¡Protocalibur de Ayaka!",
+    "cuts": []
+  },
+  "2682": {
+    "id": "ch01_2989",
+    "append_r": false,
+    "text": "¡Saber roja usa «Escuchen mi canto»!",
+    "cuts": []
+  },
+  "2704": {
+    "id": "ch01_3011",
+    "append_r": false,
+    "text": "¡Resurrección de Saber roja!",
+    "cuts": []
+  },
+  "2735": {
+    "id": "ch01_3042",
+    "append_r": false,
+    "text": "¡Sin Compás, Un Compás de Ryougi!",
+    "cuts": []
+  },
+  "2787": {
+    "id": "ch01_3094",
+    "append_r": false,
+    "text": "¡Golpe Mágico de Aoko!",
+    "cuts": []
+  },
+  "2803": {
+    "id": "ch01_3110",
+    "append_r": false,
+    "text": "¡Desvío de Aoko!",
+    "cuts": []
+  },
+  "2816": {
+    "id": "ch01_3123",
+    "append_r": false,
+    "text": "¡Disparo Deslizante de Aoko!",
+    "cuts": []
+  },
+  "2881": {
+    "id": "ch01_3188",
+    "append_r": false,
+    "text": "¡Disparo Deslizante de Aoko!",
+    "cuts": []
+  },
+  "2883": {
+    "id": "ch01_3190",
+    "append_r": false,
+    "text": "¡Ries despliega a Gamaliel al máximo!",
+    "cuts": []
+  },
+  "2976": {
+    "id": "ch01_3283",
+    "append_r": false,
+    "text": "¡Megamanotazo de Mega-Sakura!",
+    "cuts": []
+  },
+  "2992": {
+    "id": "ch01_3299",
+    "append_r": false,
+    "text": "¡Megabofetada de Mega-Sakura!",
+    "cuts": []
+  },
+  "3008": {
+    "id": "ch01_3315",
+    "append_r": false,
+    "text": "¡Doble Megabofetada de Mega-Sakura!",
+    "cuts": []
+  },
+  "3033": {
+    "id": "ch01_3340",
+    "append_r": false,
+    "text": "¡Megapinza de Mega-Sakura!",
+    "cuts": []
+  },
+  "3087": {
+    "id": "ch01_3394",
+    "append_r": false,
+    "text": "¡Sacchin la diosa irradia pesimismo!",
+    "cuts": []
+  },
+  "3118": {
+    "id": "ch01_3425",
+    "append_r": false,
+    "text": "¡Sacchin la diosa te pone por los suelos!",
+    "cuts": []
+  },
+  "3149": {
+    "id": "ch01_3456",
+    "append_r": false,
+    "text": "¡Sacchin la diosa te bloquea!",
+    "cuts": []
+  }
+}

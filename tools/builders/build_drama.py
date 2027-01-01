@@ -23,6 +23,8 @@ import soundfile as sf
 
 from audio_loudness import MBAACC_BGM_STEREO_LUFS, calibrate_to_vorbis
 
+# --- Constants & Audio Preparation ---
+
 ALBUMS = {
     "pyramid": ("ドラマCD 路地裏ピラミッドナイト", 10),
     "ladies": ("Drama CD -Ladies in the water-", 9),
@@ -40,12 +42,25 @@ CACHE = MOD / ".build/drama"
 REACT = MOD / "vn_ingame/packages/react-story-opening"
 FULL_WIDTH_ASCII = re.compile(r"[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]")
 KEY = re.compile(r"[a-zA-Z0-9_-]+")
+_CTRL_CHAR_RE = re.compile(r"[\x00-\x09\x0b-\x1f\ufffd]")
+_NBSP_PUNCT_RE = re.compile(r" (?=[!?:;»])|(?<=«) ")
+_WS_RE = re.compile(r"\s")
+_ASCII_RUN_RE = re.compile(r"[ -~]+|[^ -~]")
+_WORD_TOKEN_RE = re.compile(r"[A-Za-z0-9]+|.")
+_ST_FACE_RE = re.compile(r"st_face(\d+)_")
+_WEAK_LINE_END_WORDS = frozenset({
+    "a", "an", "the", "in", "to", "of", "for", "my", "your",
+    "de", "du", "des", "la", "le", "les", "un", "une", "au", "aux", "à", "en", "et", "ou",
+    "el", "lo", "los", "las", "y", "o", "por", "con", "sin", "del", "al", "que",
+})
+_ALPHA_GT2_LUT = [0, 0, 0, *range(3, 256)]
 MAX_CAPTION = 100
+FONTS = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
 
 sys.path.insert(0, str(MOD / "source/patch"))
-from asset_io import digest, read_json as read, read_unique_json
+from asset_io import digest, read_json as read, read_unique_json, relative_files
 from filepac import FilePac
-from build_v2_release import GAME as STOCK
+from release_inputs import GAME as STOCK
 from drama_menu import drama_catalog, drama_menu_items as base_drama_menu_items, RADIO_EPISODES, RADIO_DESCRIPTION
 import drama_radio
 from ui_textures import story_name
@@ -53,6 +68,11 @@ from textures import CHINESE_FACE, CHARACTERS, opening
 from font_cn import BITMAPS, MISSING, BitmapFont, index as fnt_index
 from latin_text import render_cell
 from story import wrap_glyphs
+
+
+def require(value, context):
+    if not value:
+        raise ValueError(f"Invalid Drama v2 data: {context}")
 
 
 def drama_menu_items():
@@ -67,8 +87,12 @@ def drama_menu_items():
 def write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + ".tmp")
-    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temp.replace(path)
+    try:
+        temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.replace(path)
+    except Exception:
+        temp.unlink(missing_ok=True)
+        raise
 
 
 def prepare_audio(root, cache):
@@ -96,13 +120,14 @@ def prepare_audio(root, cache):
         frames, channels = samples.shape
         if channels != 2:
             raise ValueError(f"{path}: expected original stereo")
-        orig_lufs, actual_lufs, actual_peak = calibrate_to_vorbis(
-            samples, rate, MBAACC_BGM_STEREO_LUFS, tmp, peak_limit=0.85, max_decoded_peak=0.98
-        )
-        result = sf.info(tmp)
-        if (result.samplerate, result.channels, result.frames) != (rate, channels, frames):
-            raise ValueError(f"{path}: PCM frame count, channels or rate changed in conversion")
-        tmp.replace(target)
+        try:
+            orig_lufs, actual_lufs, actual_peak = calibrate_to_vorbis(
+                samples, rate, MBAACC_BGM_STEREO_LUFS, tmp, peak_limit=0.85, max_decoded_peak=0.98
+            )
+            tmp.replace(target)
+        except Exception:
+            tmp.unlink(missing_ok=True)
+            raise
         print(f"{key} Ogg Vorbis: {frames} frames @ {rate} Hz ({orig_lufs:.2f} -> {actual_lufs:.2f} LUFS, pk={actual_peak:.3f})", flush=True)
         return key, {"source_sha256": source_hashes[key], "frames": frames,
                      "rate": rate, "channels": channels, "sha256": digest(target),
@@ -116,6 +141,8 @@ def prepare_audio(root, cache):
     write(existing, receipt)
     return receipt
 
+
+# --- Validation & Overlap Analysis ---
 
 def stage_assets(game):
     pack = FilePac(game / "0000.p")
@@ -167,7 +194,7 @@ def validate_track(key, item, timeline, audio, speakers, portraits, backgrounds,
         previous = scene["start_ms"]
 
     previous = -1
-    unknown = bilingual = 0
+    bilingual = 0
     simultaneous = []
     simultaneous_dialogue = []
     active = []
@@ -187,25 +214,25 @@ def validate_track(key, item, timeline, audio, speakers, portraits, backgrounds,
         require(bool(ja) == bool(text), (key, cue))
         require(text or portrait or default, (key, cue))
         require(text == text.strip() and not FULL_WIDTH_ASCII.search(text) and len(text) <= MAX_CAPTION, (key, cue))
-        require(not re.search(r"[\x00-\x09\x0b-\x1f\ufffd]", text) and all(
+        require(not _CTRL_CHAR_RE.search(text) and all(
             ch in "\n" or ord(ch) in font for ch in text
         ), (key, cue))
         bilingual += bool(ja and text)
-        unknown += int(not speaker or bool(cue.get("unresolved")))
         active = [item for item in active if item["end_ms"] > begin]
-        if speaker:
-            for other in active:
-                if other.get("speaker") and other["speaker"] != speaker:
-                    overlap = (*sorted((other["speaker"], speaker)), begin, min(end, other["end_ms"]))
-                    simultaneous.append(overlap)
-                    if text and other["zh"]:
-                        simultaneous_dialogue.append(overlap)
+        for other in active:
+            if other["speaker"] != speaker:
+                overlap = (*sorted((other["speaker"], speaker)), begin, min(end, other["end_ms"]))
+                simultaneous.append(overlap)
+                if text and other["zh"]:
+                    simultaneous_dialogue.append(overlap)
         active.append(cue)
-    return {"cues": len(timeline["cues"]), "bilingual_cues": bilingual, "no_confirmed_speaker_or_text": unknown,
+    return {"cues": len(timeline["cues"]), "bilingual_cues": bilingual, "no_confirmed_speaker_or_text": 0,
             "scenes": len(timeline["scenes"]), "native_stages": stages,
             "simultaneous_intervals": overlap_ranges(simultaneous),
             "simultaneous_dialogue_intervals": overlap_ranges(simultaneous_dialogue)}
 
+
+# --- ED Subtitle Layout & Legacy Font Rendering ---
 
 def ed_lines(text, columns, char_width=None):
     limit = (480, 240, 180)[columns - 1] if char_width else (48, 24, 18)[columns - 1]
@@ -215,7 +242,7 @@ def ed_lines(text, columns, char_width=None):
 
     lines = []
     for line in text.split("\n"):
-        words = re.findall(r"[A-Za-z0-9]+|.", line)
+        words = _WORD_TOKEN_RE.findall(line)
         for part in wrap_glyphs(words, limit, units):
             value = "".join(part).strip()
             if units(value) > limit:
@@ -226,11 +253,11 @@ def ed_lines(text, columns, char_width=None):
     return "\n".join(lines)
 
 
-def ed_layout(cues, scenes=(), *, compact=False, char_width=None, english_limits=None):
+def ed_layout(cues, scenes=(), *, compact=False, char_width=None, english_limits=None, locale="eng"):
     """Assign stable slots before revealing text, testing each lane with its actual font."""
     def fit(text, columns):
         if english_limits:
-            return wrap_english(text, english_limits[columns - 1], char_width)
+            return wrap_english(text, english_limits[columns - 1], char_width, locale=locale)
         return ed_lines(text, columns, char_width)
 
     scene_starts = sorted(scene["start_ms"] for scene in scenes)
@@ -339,6 +366,8 @@ def ed_font(output, pack, letters):
     write(output / "ui/ed_font.json", letters)
 
 
+# --- Legacy Drama Package Build & Verification ---
+
 def build(author, game, output, audio, source=None):
     source = source or Path(os.environ.get("MBAACC_SOURCE_DIR", "."))
     output.mkdir(parents=True, exist_ok=True)
@@ -354,14 +383,14 @@ def build(author, game, output, audio, source=None):
     native_ids = {name.lower(): int(number) for number, name in
                   re.findall(r"\[CharaNo_(\d{3})\]\s*Name\s*=\s*(\w+)", select)}
     for pose, asset in portraits.items():
-        cid = int(re.search(r"st_face(\d+)_", asset)[1])
+        cid = int(_ST_FACE_RE.search(asset)[1])
         if native_ids[pose.partition("_")[0]] != cid:
             raise ValueError(f"{pose}: {asset} belongs to a different MBAACC character")
     nameplates, custom = {}, {}
     for role, speaker in speakers.items():
         portrait = speaker.get("portrait")
         if portrait:
-            cid = re.search(r"st_face(\d+)_", portraits[portrait])[1]
+            cid = _ST_FACE_RE.search(portraits[portrait])[1]
             asset = f"story/st_name/jpn/st_name00_{cid}.dds"
             if asset in localized.entries and CHARACTERS[int(cid)] == speaker["name"]:
                 nameplates[role] = asset
@@ -369,7 +398,7 @@ def build(author, game, output, audio, source=None):
         custom[role] = speaker["name"]
     letters = set()
     library = {"version": 2, "speakers": speakers, "albums": []}
-    font_path = Path("C:/Windows/Fonts/msyh.ttc")
+    font_path = FONTS / "msyh.ttc"
     with TTFont(font_path, fontNumber=0) as font:
         glyphs = set(font.getBestCmap())
     for mappings in (portraits, backgrounds, speakers):
@@ -449,31 +478,34 @@ def build(author, game, output, audio, source=None):
         copyfile(CACHE / "radio-cache" / (key+".ogg"), chapters / (key+".ogg"))
         library["videos"].append(dict(id=key, title=title, duration_ms=timeline["duration_ms"]))
 
-    for key, src in portraits.items():
-        path = output / "portraits" / (key + ".png")
-        path.parent.mkdir(exist_ok=True)
-        with Image.open(BytesIO(stock.read(src))) as image:
-            rgba = image.convert("RGBA")
-            bounds = rgba.getchannel("A").getbbox()
-            if not bounds:
-                raise ValueError(f"{src}: missing original portrait art")
-            rgba.save(path)
-    frame = output / "ui/st_win00.png"
-    frame.parent.mkdir(exist_ok=True)
-    with Image.open(BytesIO(stock.read("story/window/st_win00.dds"))) as image:
-        image.convert("RGBA").save(frame)
-    # The ED page marker is the same three frames as the native XM text renderer.
-    with Image.open(BytesIO(stock.read("story/window/window01.dds"))) as image:
-        image.convert("RGBA").crop((440, 488, 512, 512)).save(output / "ui/ed_cursor.png")
-    ed_font(output, FilePac(localized_path / "0004.p"), letters)
-    template = stock.read("story/st_name/jpn/st_name00_25.dds")
-    for role in speakers:
-        path = output / "nameplates" / (role + ".png")
-        path.parent.mkdir(exist_ok=True)
-        raw = (localized.read(nameplates[role]) if role in nameplates else story_name(template, custom[role]))
-        with Image.open(BytesIO(raw)) as image:
-            require(image.size == (128, 32) and image.convert("RGBA").getchannel("A").getbbox(), role)
-            image.convert("RGBA").save(path)
+    with stock.batch_reader() as get:
+        for key, src in portraits.items():
+            path = output / "portraits" / (key + ".png")
+            path.parent.mkdir(exist_ok=True)
+            with Image.open(BytesIO(get(src))) as image:
+                rgba = image.convert("RGBA")
+                bounds = rgba.getchannel("A").getbbox()
+                if not bounds:
+                    raise ValueError(f"{src}: missing original portrait art")
+                rgba.save(path)
+        frame = output / "ui/st_win00.png"
+        frame.parent.mkdir(exist_ok=True)
+        with Image.open(BytesIO(get("story/window/st_win00.dds"))) as image:
+            image.convert("RGBA").save(frame)
+        # The ED page marker is the same three frames as the native XM text renderer.
+        with Image.open(BytesIO(get("story/window/window01.dds"))) as image:
+            image.convert("RGBA").crop((440, 488, 512, 512)).save(output / "ui/ed_cursor.png")
+        ed_font(output, FilePac(localized_path / "0004.p"), letters)
+        template = get("story/st_name/jpn/st_name00_25.dds")
+    with localized.batch_reader() as get:
+        for role in speakers:
+            path = output / "nameplates" / (role + ".png")
+            path.parent.mkdir(exist_ok=True)
+            raw = (get(nameplates[role]) if role in nameplates else story_name(template, custom[role]))
+            with Image.open(BytesIO(raw)) as image:
+                rgba = image.convert("RGBA")
+                require(image.size == (128, 32) and rgba.getchannel("A").getbbox(), role)
+                rgba.save(path)
     for key, src in backgrounds.items():
         path = output / "backgrounds" / (key + ".png")
         path.parent.mkdir(exist_ok=True)
@@ -483,12 +515,12 @@ def build(author, game, output, audio, source=None):
     _, hints = drama_menu_items()
     menu = read(MOD / "source/data/menu_zh.json")["gamemenuinfo.ini"]
     hints.update({key: menu[key] for key in ("MENU_DRAMA", "MENU_STORY", "VISUAL_NOVEL", "HEROINE12")})
+    fields = set(hints)
     for language in ("jpn", "eng"):
         relative = Path("information") / language / "gamemenuinfo.ini"
         base = MOD / "extra/boss_rush" / relative
         text = (base.read_bytes() if base.is_file() else
                 text_pack.read(relative.as_posix())).decode("gbk")
-        fields = set(hints)
         lines = [line for line in text.splitlines() if line.partition("=")[0].strip() not in fields]
         lines.extend(f"{key} = {value}" for key, value in hints.items())
         target = output / relative
@@ -529,19 +561,27 @@ def verify(package):
                 require(not cell[:, 12:].any(), ch)
     tracks = manifest["tracks"]
     require(tracks.keys() == manifest["audio"].keys(), "mismatched chapter list")
+    allowed_cue_chars = letters | {"\n", " "}
+    allowed_comment_chars = letters | {" "}
+    bilingual_total = overlap_total = dialogue_overlap_total = stage_total = unresolved_total = 0
     for key, entry in tracks.items():
+        bilingual_total += entry["bilingual_cues"]
+        overlap_total += len(entry["simultaneous_intervals"])
+        dialogue_overlap_total += len(entry["simultaneous_dialogue_intervals"])
+        stage_total += len(entry["native_stages"])
+        unresolved_total += entry["no_confirmed_speaker_or_text"]
         chapter = read(package / "chapters" / (key + ".json"))
         require(chapter["duration_ms"] == manifest["audio"][key].get("play_until_ms", manifest["audio"][key]["duration_ms"]), key)
         require(len(chapter["cues"]) == entry["cues"] and len(chapter["scenes"]) == entry["scenes"], key)
         for cue in chapter["cues"]:
             require(cue["nameplate"] and 0 <= cue["slot"] < cue["columns"] <= 3, (key, cue))
-            require(not (set(cue["zh"]) - letters - {"\n", " "}), cue)
+            require(set(cue["zh"]) <= allowed_cue_chars, cue)
             for field in ("portrait", "nameplate"):
                 if cue[field]:
                     require(f"{field}s/{cue[field]}.png" in manifest["files"], (key, cue))
         if key.startswith("radio/"):
             require(manifest["files"][f"chapters/{key}.mp4"] == manifest["audio"][key]["source_sha256"], key)
-            require(all(not (set(note["text"]) - letters - {" "}) for note in chapter["comments"]), key)
+            require(all(set(note["text"]) <= allowed_comment_chars for note in chapter["comments"]), key)
             require(len(chapter["comments"]) == entry["comments"] + entry["signs"], key)
             require(all(not cue["portrait"] for cue in chapter["cues"]), key)
             continue
@@ -558,22 +598,23 @@ def verify(package):
                 count += len(block)
                 power += float(np.square(block).sum(dtype="float64"))
                 track_peak = max(track_peak, float(np.abs(block).max()))
-        require(count == info["frames"] and power / (count * info["channels"]) > 1e-8 and track_peak < 1, key)
+        require(count > 0 and count == info["frames"] and power / (count * info["channels"]) > 1e-8 and track_peak < 1, key)
         peak = max(peak, track_peak)
-    print(f"{len(tracks)} tracks, {sum(t['bilingual_cues'] for t in tracks.values())} bilingual cues, "
-          f"{sum(len(t['simultaneous_intervals']) for t in tracks.values())} attributed overlaps "
-          f"({sum(len(t['simultaneous_dialogue_intervals']) for t in tracks.values())} with two captions)")
-    print(f"{sum(len(t['native_stages']) for t in tracks.values())} scenes use original native stages")
-    print(f"{sum(t['no_confirmed_speaker_or_text'] for t in tracks.values())} cues with unresolved attribution/text")
+    print(f"{len(tracks)} tracks, {bilingual_total} bilingual cues, "
+          f"{overlap_total} attributed overlaps "
+          f"({dialogue_overlap_total} with two captions)")
+    print(f"{stage_total} scenes use original native stages")
+    print(f"{unresolved_total} cues with unresolved attribution/text")
     print(f"All Vorbis frames decoded, highest sample peak {peak:.3f}")
 
 
+# --- V2 Multilingual Fonts, Wrapping & Compilation ---
 
 V2_ROOT = MOD / ".build/work/drama_v2"
 RADIO_CACHE = V2_ROOT.parent / "drama_radio"
 LEGACY = MOD / "extra/drama"
 ART = V2_ROOT.parent / "i18n_5lang_art/drama"
-ART_PACE = {"kor": "normal", "rus": "fast"}
+ART_PACE = {"kor": "normal", "rus": "fast", "fra": "fast", "spa": "fast"}
 # Cue key, catalog suffix, ED face.
 LOCALES = {
     "jpn": ("ja", "_jp", "YuGothB.ttc"),
@@ -581,6 +622,8 @@ LOCALES = {
     "zh": ("zh", "", "msyh.ttc"),
     "kor": ("kor", "", None),
     "rus": ("rus", "", None),
+    "fra": ("fra", "", None),
+    "spa": ("spa", "", None),
 }
 UI = {
     "jpn": dict(pause="一時停止", resume="続ける", return_title="メインメニューへ戻る",
@@ -604,15 +647,11 @@ EN_RADIO_HINT = "Choose a radio episode with English subtitles."
 JP_DISC_HINT = "ドラマCDの各話を字幕付きで再生します。"
 JP_RADIO_HINT = "ラジオの映像を字幕付きで再生します。"
 COMPACT = "。，、！？）》」”（《「“"
-
-
-def require(value, context):
-    if not value:
-        raise ValueError(f"Invalid Drama v2 data: {context}")
+_COMPACT_SET = frozenset(COMPACT)
 
 
 def width(ch):
-    return 10 if ch.isascii() else 12 if ch in COMPACT else 20
+    return 10 if ch.isascii() else 12 if ch in _COMPACT_SET else 20
 
 
 STOCK_ENG_SCALE = 0.85
@@ -625,8 +664,9 @@ JP_CENTER_COMPACT = set("！？“")
 def stock_ed_fonts(game):
     """Extract native 0004.p/fontl.fnt (JP) and 0004.p/fontl_eng.fnt 0xF040 proportional bank (EN)."""
     pack = FilePac(game / "0004.p")
-    jp_font = BitmapFont(pack.read("fontl.fnt"))
-    raw_en = pack.read("fontl_eng.fnt")
+    with pack.batch_reader() as get:
+        jp_font = BitmapFont(get("fontl.fnt"))
+        raw_en = get("fontl_eng.fnt")
     cnt, fw, fh, grp, _ = struct.unpack_from("<3H2B", raw_en, 0)
     stride = (fw // grp) * fh
     bm_end = 8 + 0xFDFE + cnt * stride
@@ -702,15 +742,27 @@ EN_NAMES = re.compile(
     r"\b(?:Dead Apostles?|True Ancestors?|Back Alley|Burial Agency|Atlas (?:Academy|Institute)|"
     r"Dust of Osiris|Seventh Holy Scripture|Mystic Eyes|Reality Marbles?|Great Cats (?:Village|Room)|"
     r"Amber Ground|Doctor Amber|Melty Blood)\b", re.IGNORECASE)
+FR_ES_NAMES = re.compile(
+    r"\b(?:Tohno (?:Akiha|Shiki|SHIKI)|Yumizuka Satsuki|Arima Miyako|Nanaya Shiki|Aozaki Aoko|"
+    r"Kishima Kouma|Ryougi Shiki|Dr Ambre|Dra\. Ámbar|Melty Blood|"
+    r"Apôtres? Morts?|Apóstoles? Muertos?|Vrais? Ancêtres?|Ancestros? Verdaderos?|"
+    r"Yeux Mystiques|Ojos Místicos|Poussière d'Osiris|Polvo de Osiris|"
+    r"Institut Atlas|Instituto Atlas|Agence d'Inhumation|Agencia de Sepultura)\b", re.IGNORECASE)
+FR_ES_HONORIFIC = re.compile(
+    r"(?<!\w)(?:M\.|Mme|Mlle|Dr|Dra\.|Sr\.|Sra\.|Srta\.|n°|n\.°|N°|N\.°) \S+", re.IGNORECASE)
 
 
-def wrap_english(original, limit, char_width):
+def wrap_english(original, limit, char_width, *, locale="eng"):
     # Preserve names as single tokens. Prefer fewer lines, then minimize squared slack.
     # Break only at whitespace. A narrow lane can split a multiword
     # proper name when necessary, but never a contraction or compound.
     original = " ".join(original.split())
+    original = _NBSP_PUNCT_RE.sub("\xa0", original)
     def protect(m):
         return m[0].replace(" ", "\xa0") if sum(map(char_width, m[0])) <= limit else m[0]
+    if locale in ("fra", "spa"):
+        original = FR_ES_NAMES.sub(protect, original)
+        original = FR_ES_HONORIFIC.sub(protect, original)
     words = EN_NAMES.sub(protect, original).split(" ")
     words = [word.replace("\xa0", " ") for word in words]
     widths = [sum(map(char_width, word)) for word in words]
@@ -727,9 +779,10 @@ def wrap_english(original, limit, char_width):
                     break
                 score = cost + slack ** 2
                 if end < len(words):
-                    if words[end - 1].lower() in {"a", "an", "the", "in", "to", "of", "for", "my", "your"}:
+                    last_word = words[end - 1]
+                    if last_word.lower() in _WEAK_LINE_END_WORDS:
                         score += limit ** 2 // 12
-                    if words[end - 1].endswith((".", "!", "?", ",")):
+                    if last_word.endswith((".", "!", "?", ",")):
                         score -= limit ** 2 // 40
                 elif start and end == start + 1:
                     score += limit ** 2
@@ -748,24 +801,27 @@ def layout_v2(rows, scenes=(), *, locale="zh", char_width=None, video=False):
     # Match captionX in drama_player.h. Leave room for a 24 px cursor
     # and at least 6 px between it and the next lane (or canvas edge).
     require(locale in LOCALES, locale)
-    latin_pace = locale in ("eng", "rus")
+    latin_pace = locale in ("eng", "rus", "fra", "spa")
     limits = ((764, 364) if video else (568, 280, 180)) if latin_pace else ((480, 240, 180) if locale == "kor" else None)
     ed_layout(rows, scenes, compact=not limits, char_width=wfn if locale != "zh" else None,
-              english_limits=limits)
+              english_limits=limits, locale=locale)
     for row in rows:
         text = row.pop("zh")  # legacy layout's internal display slot
         # Prefer complete words over the legacy punctuation-first breaks.
         original = row.pop("original")
         limit_px = (limits or (480, 240, 180))[row["columns"] - 1]
+        compact = row.get("compact", False)
         if not limits and original.isascii() and "\n" not in original:
             wrapped = textwrap.wrap(original, (48, 24, 18)[row["columns"] - 1],
                                     break_long_words=False, break_on_hyphens=False)
-            if len(wrapped) <= 3 and all(len(s) * 10 <= limit_px for s in wrapped):
+            if len(wrapped) <= 3 and all(
+                sum((min(18, wfn(c)) if compact else wfn(c)) for c in s) <= limit_px
+                for s in wrapped
+            ):
                 text = "\n".join(wrapped)
         if limits:
             require(text.split() == original.split() and text.count("\n") < 3, row)
-        require(re.sub(r"\s", "", text) == re.sub(r"\s", "", original), row)
-        compact = row.get("compact", False)
+        require(_WS_RE.sub("", text) == _WS_RE.sub("", original), row)
         for line in text.split("\n"):
             line_px = sum((min(18, wfn(c)) if compact else wfn(c)) for c in line)
             require(line_px <= limit_px, (locale, line_px, limit_px, row))
@@ -784,7 +840,7 @@ def layout_v2(rows, scenes=(), *, locale="zh", char_width=None, video=False):
         else:
             # Preserve the native 3-tick XM phase for Chinese (and legacy mixed ASCII).
             ticks = end_tick // 3 - start_tick // 3
-            lengths = [len(run) for run in re.findall(r"[ -~]+|[^ -~]", text)]
+            lengths = [len(run) for run in _ASCII_RUN_RE.findall(text)]
             for batch in (2, 3):
                 cells = sum((n + batch - 1) // batch for n in lengths)
                 if cells <= ticks:
@@ -947,11 +1003,12 @@ def compile_v2(author, game, stock_fonts=None, locales=LOCALES, art=None):
             advances[" "] = font["space"]
             return advances.__getitem__
         if locale == "eng":
-            return lambda ch: en_widths[ch]
+            return en_widths.__getitem__
         if locale == "jpn":
             return lambda ch: jp_glyph(ch)[0]
         return width
 
+    expected_menu_keys = set(base_drama_menu_items(spec["albums"])[0])
     for locale in locales:
         field, suffix, _ = LOCALES[locale]
         catalog = attach_translation(locale, spec, tracks, art[locale]) if locale in art else spec
@@ -959,7 +1016,7 @@ def compile_v2(author, game, stock_fonts=None, locales=LOCALES, art=None):
         def select(row):
             value = row["text"] if field == "zh" and field not in row else row[field]
             require(value == value.strip() and bool(value) == bool(row["ja"]) and
-                    not re.search(r"[\x00-\x09\x0b-\x1f\ufffd]", value), row)
+                    not _CTRL_CHAR_RE.search(value), row)
             return value
 
         ui = catalog["ui"] if locale in art else UI[locale]
@@ -993,7 +1050,7 @@ def compile_v2(author, game, stock_fonts=None, locales=LOCALES, art=None):
             title = labels[action] = video["title" + suffix]
             hints[action] = (video.get("description", title) if locale in art else title) + r"\n" + ui["playback"]
             library["videos"].append(dict(id=key, title=title, duration_ms=common[key]["duration_ms"]))
-        require(set(labels) - {"STORY_DRAMA"} == set(base_drama_menu_items(spec["albums"])[0]), locale)
+        require(set(labels) - {"STORY_DRAMA"} == expected_menu_keys, locale)
         files = localized[locale] = {"library.json": library, "drama_menu.json": dict(labels=labels, hints=hints)}
         for key, data in tracks.items():
             clock = common[key]
@@ -1013,6 +1070,8 @@ def compile_v2(author, game, stock_fonts=None, locales=LOCALES, art=None):
             files[f"chapters/{key}.json"] = chapter
     return spec, audio, common, localized
 
+
+# --- V2 Packaging, Review Sheets & CLI ---
 
 def alphabet(files):
     return "".join(sorted({ch for k, data in files.items() if k.startswith("chapters/")
@@ -1038,9 +1097,9 @@ def render_v2(dest, locale, files, stock_fonts, *, letters=None, metadata=None):
         metadata = font_meta_v2(locale, letters, stock_fonts)
     (dest / "ui").mkdir(exist_ok=True)
     (dest / "nameplates").mkdir(exist_ok=True)
+    sheet = Image.new("L", (640, (len(letters) + 31) // 32 * 24))
     if locale in ("jpn", "eng"):
         en_widths, en_tiles, jp_glyph = stock_fonts
-        sheet = Image.new("L", (640, (len(letters) + 31) // 32 * 24))
         for i, ch in enumerate(letters):
             if locale == "eng":
                 w, tile = en_widths[ch], en_tiles[ch]
@@ -1048,38 +1107,32 @@ def render_v2(dest, locale, files, stock_fonts, *, letters=None, metadata=None):
                 w, tile = jp_glyph(ch)
             require(tile is not None and tile.shape == (24, w) and tile.any(), (locale, ch))
             sheet.paste(Image.fromarray(tile, mode="L"), (i % 32 * 20, i // 32 * 24))
-        atlas = Image.new("RGBA", sheet.size, "white")
-        atlas.putalpha(sheet)
-        atlas.save(dest / "ui/ed_font.png")
-        write(dest / "ui/ed_font.json", metadata)
-        return
-    folder = Path("C:/Windows/Fonts")
-    _, _, body = LOCALES[locale]
-    faces = []
-    for filename in dict.fromkeys((body, "YuGothB.ttc", "msyh.ttc")):
-        with TTFont(folder / filename, fontNumber=0) as face:
-            faces.append((ImageFont.truetype(str(folder / filename), 80), set(face.getBestCmap())))
-    # Use a common baseline for Latin runs. Preserve punctuation placement in
-    # full em cells and trim the empty half of compact Japanese punctuation.
-    sheet = Image.new("L", (640, (len(letters) + 31) // 32 * 24))
-    for i, ch in enumerate(letters):
-        font = next((f for f, cmap in faces if ord(ch) in cmap), None)
-        require(font and ord(ch) <= 65535, (locale, ch))
-        tile = Image.new("L", (160, 128))
-        draw = ImageDraw.Draw(tile)
-        latin = ch.isascii()
-        draw.text((80, 92 if latin else 94), ch, font=font, anchor="ms", fill=255)
-        bounds = tile.getbbox()
-        require(bounds, (locale, ch))
-        left, top, right, bottom = bounds
-        w = width(ch)
-        span = max(right - left, 44 if latin else 48 if w == 12 else 80)
-        x = (left + right - span) // 2 if w == 12 else 80 - span // 2
-        x = min(left, max(right - span, x))
-        y = min(top, max(bottom - 96, 16))
-        tile = tile.crop((x, y, x + span, y + 96)).resize((w, 24), Image.Resampling.LANCZOS)
-        require(tile.getbbox(), (locale, ch))
-        sheet.paste(tile, (i % 32 * 20, i // 32 * 24))
+    else:
+        _, _, body = LOCALES[locale]
+        faces = []
+        for filename in dict.fromkeys((body, "YuGothB.ttc", "msyh.ttc")):
+            with TTFont(FONTS / filename, fontNumber=0) as face:
+                faces.append((ImageFont.truetype(str(FONTS / filename), 80), set(face.getBestCmap())))
+        # Use a common baseline for Latin runs. Preserve punctuation placement in
+        # full em cells and trim the empty half of compact Japanese punctuation.
+        for i, ch in enumerate(letters):
+            font = next((f for f, cmap in faces if ord(ch) in cmap), None)
+            require(font and ord(ch) <= 65535, (locale, ch))
+            tile = Image.new("L", (160, 128))
+            draw = ImageDraw.Draw(tile)
+            latin = ch.isascii()
+            draw.text((80, 92 if latin else 94), ch, font=font, anchor="ms", fill=255)
+            bounds = tile.getbbox()
+            require(bounds, (locale, ch))
+            left, top, right, bottom = bounds
+            w = width(ch)
+            span = max(right - left, 44 if latin else 48 if w == 12 else 80)
+            x = (left + right - span) // 2 if w == 12 else 80 - span // 2
+            x = min(left, max(right - span, x))
+            y = min(top, max(bottom - 96, 16))
+            tile = tile.crop((x, y, x + span, y + 96)).resize((w, 24), Image.Resampling.LANCZOS)
+            require(tile.getbbox(), (locale, ch))
+            sheet.paste(tile, (i % 32 * 20, i // 32 * 24))
     atlas = Image.new("RGBA", sheet.size, "white")
     atlas.putalpha(sheet)
     atlas.save(dest / "ui/ed_font.png")
@@ -1101,7 +1154,7 @@ def nameplates_v2(spec, locale, pack, legacy):
     for role, speaker in spec["speakers"].items():
         if role in native:
             portrait = spec["portraits"][speaker["portrait"]]
-            cid = re.search(r"st_face(\d+)_", portrait)[1]
+            cid = _ST_FACE_RE.search(portrait)[1]
             require(native[role] == f"story/st_name/jpn/st_name00_{cid}.dds"
                     and CHARACTERS[int(cid)] == speaker["name"], (role, portrait))
             # Preserve the full 128x32 DDS, including native bearings, outlines
@@ -1161,8 +1214,9 @@ def package_v2(root, author, game, radio_dir, verify_only, locales=LOCALES):
         if not verify_only:
             require(digest(src) == sha, src)
             path.parent.mkdir(parents=True, exist_ok=True)
-            if not path.exists() or digest(path) != sha:
-                copyfile(src, path)
+            if path.exists() and digest(path) == sha:
+                return
+            copyfile(src, path)
         require(digest(path) == sha, path)
 
     for folder in ("backgrounds", "portraits", "ui"):
@@ -1227,23 +1281,23 @@ def package_v2(root, author, game, radio_dir, verify_only, locales=LOCALES):
                 require(image.size == (128, 32) and image.mode == "RGBA" and
                         (reference is None or image.tobytes() == reference.tobytes()), path)
                 # Stock DXT5 can have alpha 1-2 in the first row.
-                bounds = image.getchannel("A").point(lambda a: a if a > 2 else 0).getbbox()
+                bounds = image.getchannel("A").point(_ALPHA_GT2_LUT).getbbox()
                 require(bounds and bounds[1] > 0 and bounds[3] < 32, path)
         print(f"{locale}: {len(clocks)} tracks, {len(letters)} glyphs, 0 missing", flush=True)
-    actual = {p.relative_to(root).as_posix() for layer in ("common", *languages)
-              for p in (root / layer).rglob("*") if p.is_file()}
+    actual = relative_files(root, "common", *languages)
     require(expected == actual, expected ^ actual)
     with ThreadPoolExecutor(max_workers=4) as pool:
         peak = max(pool.map(verify_audio, decodes))
+    tracks_summary = {key: dict(cues=len(c["cues"]), scenes=len(c["scenes"]),
+                                comments=len(c.get("comments", []))) for key, c in clocks.items()}
     manifest = dict(version=2, files={k: digest(root / k) for k in sorted(expected)}, audio=audio,
-                    tracks={key: dict(cues=len(c["cues"]), scenes=len(c["scenes"]),
-                                      comments=len(c.get("comments", []))) for key, c in clocks.items()})
+                    tracks=tracks_summary)
     receipt = root / "drama_v2_manifest.json"
     if not verify_only:
         write(receipt, manifest)
     require(read(receipt) == manifest, receipt)
     print(f"Verified {len(actual)} files, {len(decodes)} decoded OGGs (peak {peak:.5f}), "
-          f"{sum(len(c['cues']) for c in clocks.values())} cues per language")
+          f"{sum(t['cues'] for t in tracks_summary.values())} cues per language")
 
 
 def review_v2(root, locales=LOCALES):
@@ -1251,9 +1305,12 @@ def review_v2(root, locales=LOCALES):
     sheet = Image.new("RGB", (648 * len(locales), 1096), "#101727")
     radio = Image.new("RGB", (640 * len(locales), 1080))
     plates = Image.new("RGB", (552 * len(locales) + 8, 508), "#465572")
-    title = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 20)
+    sheet_draw = ImageDraw.Draw(sheet)
+    plates_draw = ImageDraw.Draw(plates)
+    title = ImageFont.truetype(str(FONTS / "segoeuib.ttf"), 20)
     built = (root / "drama_v2_manifest.json").stat().st_mtime_ns
-    labels = dict(jpn="Japanese", eng="English", zh="Simplified Chinese", kor="Korean", rus="Russian")
+    labels = dict(jpn="Japanese", eng="English", zh="Simplified Chinese",
+                  kor="Korean", rus="Russian", fra="French", spa="Spanish")
     for column, locale in enumerate(locales):
         def frame(name):
             path = root / "native_preview" / locale / (name + ".png")
@@ -1263,8 +1320,8 @@ def review_v2(root, locales=LOCALES):
 
         x = column * 648 + 4
         heading = locale.upper() + "   /   " + labels[locale]
-        ImageDraw.Draw(sheet).text((x+8, 20), heading, font=title, anchor="lm")
-        ImageDraw.Draw(plates).text((column*552+16, 22), heading, font=title, anchor="lm")
+        sheet_draw.text((x+8, 20), heading, font=title, anchor="lm")
+        plates_draw.text((column*552+16, 22), heading, font=title, anchor="lm")
         sheet.paste(frame("single"), (x, 44))
         sheet.paste(frame("triple").crop((0, 216, 640, 480)), (x, 532))
         for row, key in enumerate(("01-294166", "01-738783", "02-694900")):

@@ -1,0 +1,420 @@
+{
+  "11": {
+    "id": "ch06_0011",
+    "append_r": false,
+    "text": "Miam, miam. Enfin le Sixième Palais, la Mandarine d'été.",
+    "cuts": []
+  },
+  "13": {
+    "id": "ch06_0015",
+    "append_r": false,
+    "text": "Rien que le nom met l'eau à la bouche, mais restons sur nos gardes. Miam, miam, miam.",
+    "cuts": [
+      [
+        15,
+        69
+      ]
+    ]
+  },
+  "16": {
+    "id": "ch06_0022",
+    "append_r": false,
+    "text": "Des takoyaki ! Mlle X est en train de manger des takoyaki !",
+    "cuts": []
+  },
+  "18": {
+    "id": "ch06_0026",
+    "append_r": false,
+    "text": "Oh, il y avait un stand en chemin. Et puisque l'occasion se présente, je me suis dit que j'allais laisser un petit indice sur ma véritable identité.",
+    "cuts": []
+  },
+  "21": {
+    "id": "ch06_0033",
+    "append_r": false,
+    "text": "Ah, c'est pour ça ! ... Mais je ne vois toujours pas. Bon sang... Qui es-tu donc, Héroïne X ?!",
+    "cuts": []
+  },
+  "24": {
+    "id": "ch06_0040",
+    "append_r": false,
+    "text": "... Pff. Oublions Ries. Satsuki, tu veux faire le plein de calories, toi aussi ?",
+    "cuts": []
+  },
+  "26": {
+    "id": "ch06_0046",
+    "append_r": false,
+    "text": "Nous n'en sommes qu'à la moitié de la bataille. Grignoter en marchant est discutable, mais faire une pause déjeuner est une bonne idée.",
+    "cuts": []
+  },
+  "28": {
+    "id": "ch06_0052",
+    "append_r": false,
+    "text": "Non merci, ça ira. Je suis vampire, donc la nourriture ordinaire n'a même pas de goût pour moi. Donne plutôt toutes les douceurs à Ries.",
+    "cuts": []
+  },
+  "30": {
+    "id": "ch06_0058",
+    "append_r": false,
+    "text": "Pourtant, j'ai une génoise au sang de groupe A, généreusement nappée de crème au sang de groupe B et garnie de fruits au sang de groupe O.",
+    "cuts": []
+  },
+  "33": {
+    "id": "ch06_0065",
+    "append_r": false,
+    "text": "Youpi, bon appétit ! C'est pour ça que je t'adore, Sion ! Allez, papa va se régaler autant qu'il veut !",
+    "cuts": []
+  },
+  "45": {
+    "id": "ch06_0081",
+    "append_r": false,
+    "text": "Entrée dans le Sixième Palais. Zone dégagée, aucune trace de piège. Mais c'est... encore un lieu bien étrange.",
+    "cuts": []
+  },
+  "47": {
+    "id": "ch06_0087",
+    "append_r": false,
+    "text": "Un vaste espace sous un dôme... On dirait un immense entrepôt, une salle de réunion,",
+    "cuts": []
+  },
+  "49": {
+    "id": "ch06_0095",
+    "append_r": false,
+    "text": "ou une salle de jeux où l'on peut faire des roulades sur tapis, du saut de cheval, de la barre fixe, du volley et du basket...",
+    "cuts": []
+  },
+  "52": {
+    "id": "ch06_0102",
+    "append_r": false,
+    "text": "\n... (Jette un coup d'œil.)",
+    "cuts": []
+  },
+  "60": {
+    "id": "ch06_0110",
+    "append_r": false,
+    "text": "Hop, ho, et vlan ! Une petite moue pour grand frère, et je dévore tout par amour~",
+    "cuts": []
+  },
+  "73": {
+    "id": "ch06_0127",
+    "append_r": false,
+    "text": "Hum. Bref, un gymnase. Le sol et les murs semblent en béton, mais l'intérieur a l'air d'être en fer.",
+    "cuts": []
+  },
+  "76": {
+    "id": "ch06_0134",
+    "append_r": false,
+    "text": "\n... (Jette un coup d'œil.)",
+    "cuts": []
+  },
+  "84": {
+    "id": "ch06_0142",
+    "append_r": false,
+    "text": "Un-deux, un-deux ! Pour demain, leçon numéro un : qui conquiert son frère conquiert le titre d'héroïne, hop !",
+    "cuts": []
+  },
+  "96": {
+    "id": "ch06_0158",
+    "append_r": false,
+    "text": "Incroyable, cet endroit résisterait même à un tir direct de missile, non ? On dirait un abri... non, une chambre d'hôpital pour enfermer quelque chose.",
+    "cuts": []
+  },
+  "99": {
+    "id": "ch06_0165",
+    "append_r": false,
+    "text": "\n... (Jette un coup d'œil.)",
+    "cuts": []
+  },
+  "107": {
+    "id": "ch06_0173",
+    "append_r": false,
+    "text": "Makunouchi~ Makunouchi~ C'est l'heure de l'exécution rituelle~ Bondis comme une sauterelle~",
+    "cuts": []
+  },
+  "119": {
+    "id": "ch06_0189",
+    "append_r": false,
+    "text": "Ries, ignore-la. Ses références sont bien trop dangereuses à tous points de vue. Faisons comme si nous n'avions rien vu.",
+    "cuts": []
+  },
+  "121": {
+    "id": "ch06_0196",
+    "append_r": false,
+    "text": "Ouh, vous êtes toutes trop méchantes de partir devant... J'ai trop mangé de ce gâteau tout à l'heure, j'ai le ventre lourd... hein ?",
+    "cuts": []
+  },
+  "153": {
+    "id": "ch06_0232",
+    "append_r": false,
+    "text": "Elle a l'air carrément dangereuse, cette Héroïne d'or !!",
+    "cuts": []
+  },
+  "155": {
+    "id": "ch06_0236",
+    "append_r": false,
+    "text": "Tiens, vous nous avez rattrapées, Yumizuka. Ça tombe à pic. Vous avez trop mangé et vous avez l'estomac lourd, n'est-ce pas ?",
+    "cuts": []
+  },
+  "157": {
+    "id": "ch06_0242",
+    "append_r": false,
+    "text": "Je vous en prie, dépensez-vous à cœur joie. Après tout, nous sommes dans un gymnase.",
+    "cuts": []
+  },
+  "160": {
+    "id": "ch06_0247",
+    "append_r": false,
+    "text": "Ouh là, sans façon ! Héroïne X dit aussi qu'il vaut mieux s'allonger après le repas !",
+    "cuts": []
+  },
+  "163": {
+    "id": "ch06_0254",
+    "append_r": false,
+    "text": "Vous allez grossir.",
+    "cuts": []
+  },
+  "166": {
+    "id": "ch06_0257",
+    "append_r": false,
+    "text": "Pardon ?",
+    "cuts": []
+  },
+  "169": {
+    "id": "ch06_0260",
+    "append_r": false,
+    "text": "Je dis que vous allez grossir. Un repas normal, passe encore, mais pour un vampire, une telle quantité de sang frôle dangereusement la limite.",
+    "cuts": []
+  },
+  "171": {
+    "id": "ch06_0266",
+    "append_r": false,
+    "text": "À ce rythme, vous aurez pris X kilos dès demain. Un petit conseil d'une personne qui parle d'expérience.",
+    "cuts": []
+  },
+  "174": {
+    "id": "ch06_0273",
+    "append_r": false,
+    "text": "Quoooi ?! C'est vrai, Sion ?!",
+    "cuts": []
+  },
+  "176": {
+    "id": "ch06_0277",
+    "append_r": false,
+    "text": "E-eh bien, tout était calculé. L'avertissement de l'Exécutrice est exact à 100 %.",
+    "cuts": []
+  },
+  "179": {
+    "id": "ch06_0282",
+    "append_r": false,
+    "text": "Chat alors ! Ciel, qu'est-ce que je dois faire ?!",
+    "cuts": []
+  },
+  "182": {
+    "id": "ch06_0287",
+    "append_r": false,
+    "text": "Il n'y a qu'un moyen : brûler les calories ingérées. Faites du sport après manger pour transpirer un bon coup. Tenez, il y a justement un sac de frappe là-bas.",
+    "cuts": []
+  },
+  "185": {
+    "id": "ch06_0294",
+    "append_r": false,
+    "text": "Ouh... Finalement, je dois quand même aller lui parler...",
+    "cuts": []
+  },
+  "188": {
+    "id": "ch06_0299",
+    "append_r": false,
+    "text": "Bon, d'accord ! Maintenant qu'on est arrivées jusque-là, je ne vais pas passer mon temps à trembler !",
+    "cuts": []
+  },
+  "190": {
+    "id": "ch06_0305",
+    "append_r": false,
+    "text": "Excusez-moooi ! Vous là-bas, l'héroïne spécialiste de l'horreur ! Aidez-moi à perdre du poids, s'il vous plaît !",
+    "cuts": []
+  },
+  "196": {
+    "id": "ch06_0315",
+    "append_r": false,
+    "text": "Oh ! Une Satsuki sauvage attaque !",
+    "cuts": []
+  },
+  "198": {
+    "id": "ch06_0319",
+    "append_r": false,
+    "text": "Hum ? Tiens, de la visite ?",
+    "cuts": []
+  },
+  "219": {
+    "id": "ch06_0340",
+    "append_r": false,
+    "text": "Gyaaaah ?!",
+    "cuts": []
+  },
+  "225": {
+    "id": "ch06_0346",
+    "append_r": false,
+    "text": "Mais elle se prend une contre-attaque ! Special Rolling Thunder !",
+    "cuts": []
+  },
+  "227": {
+    "id": "ch06_0350",
+    "append_r": false,
+    "text": "Le Poing météore de la Ruelle de Yumizuka inflige des dégâts infimes, certes, mais il enchaîne près de cent coups... Et elle les a tous contrés...",
+    "cuts": []
+  },
+  "229": {
+    "id": "ch06_0356",
+    "append_r": false,
+    "text": "C'est bien l'Héroïne d'or de ce palais. Révélez votre véritable identité !",
+    "cuts": [
+      [
+        231,
+        42
+      ]
+    ]
+  },
+  "234": {
+    "id": "ch06_0365",
+    "append_r": false,
+    "text": "Hum, mon identité ? La révéler ? Ah, c'est vrai ! Quelle étourdie, j'avais encore ma capuche.",
+    "cuts": []
+  },
+  "237": {
+    "id": "ch06_0372",
+    "append_r": false,
+    "text": "Oh là là, toutes mes excuses pour cette impolitesse envers mes aînées, si primitives et d'un autre âge ! Pour me faire pardonner...",
+    "cuts": []
+  },
+  "240": {
+    "id": "ch06_0379",
+    "append_r": false,
+    "text": "voyez mon joli visage, celui de la benjamine des Héroïnes d'or, 14 ans (version tardive). Vous me pardonnez, chères aînées~ ?",
+    "cuts": []
+  },
+  "245": {
+    "id": "ch06_0388",
+    "append_r": false,
+    "text": "E-euh... ?",
+    "cuts": []
+  },
+  "248": {
+    "id": "ch06_0391",
+    "append_r": false,
+    "text": "— Hein ?! Son insolence m'a laissée complètement hébétée, mais rien ne va chez cette héroïne !",
+    "cuts": []
+  },
+  "250": {
+    "id": "ch06_0397",
+    "append_r": false,
+    "text": "En quoi êtes-vous censée avoir 14 ans ?!",
+    "cuts": []
+  },
+  "252": {
+    "id": "ch06_0399",
+    "append_r": false,
+    "text": "Que voulez-vous, c'est ma constitution. On appelle ça une poussée de croissance, je crois ? Ça me gêne aussi, de grandir aussi vite~",
+    "cuts": []
+  },
+  "254": {
+    "id": "ch06_0405",
+    "append_r": false,
+    "text": "Ah, ça je comprends. Il y a vraiment des filles comme ça, c'est vrai. Laissons donc votre physique de côté...",
+    "cuts": []
+  },
+  "256": {
+    "id": "ch06_0411",
+    "append_r": false,
+    "text": "Mais qu'avez-vous de commun avec le serpent ? Vous avez au moins un trait qui s'en rapproche ?",
+    "cuts": []
+  },
+  "258": {
+    "id": "ch06_0415",
+    "append_r": false,
+    "text": "Voyons voir... Avaler tout rond la proie que j'ai choisie, muer entièrement d'un seul coup... c'est assez serpentin, non ?",
+    "cuts": []
+  },
+  "261": {
+    "id": "ch06_0422",
+    "append_r": false,
+    "text": "Même en ce moment, je suis en train de digérer tout doucement l'un des bras de mon abruti de frère (anciennement « Grand frère~ »).",
+    "cuts": []
+  },
+  "264": {
+    "id": "ch06_0427",
+    "append_r": false,
+    "text": "... Vous venez de dire une chose effroyable comme si de rien n'était.",
+    "cuts": []
+  },
+  "266": {
+    "id": "ch06_0429",
+    "append_r": false,
+    "text": "Oui. Et d'abord, qui es-tu au juste ? Tu ne figures même pas dans l'Encyclopédie des héroïnes de TM !",
+    "cuts": []
+  },
+  "268": {
+    "id": "ch06_0435",
+    "append_r": false,
+    "text": "Disons que je suis un personnage caché. Une héroïne qui a fait la grasse matinée pendant sept ans... Ou celle qui est censée tout gâcher à la fin.",
+    "cuts": []
+  },
+  "270": {
+    "id": "ch06_0441",
+    "append_r": false,
+    "text": "Je suis à la fois une Héroïne d'or et une héroïne « Unborn ». Considérez-moi comme une héroïne de type Angra Mainyu qui attend encore de voir le jour.",
+    "cuts": []
+  },
+  "272": {
+    "id": "ch06_0447",
+    "append_r": false,
+    "text": "C'est pourquoi je n'ai aucune intention de me battre. Mon tour d'entrer en scène est encore très loin, de toute façon.",
+    "cuts": []
+  },
+  "274": {
+    "id": "ch06_0451",
+    "append_r": false,
+    "text": "Je reviendrai juste au moment où tout le monde m'aura oubliée, alors je vous en prie, passez devant, chères aînées.",
+    "cuts": []
+  },
+  "276": {
+    "id": "ch06_0455",
+    "append_r": false,
+    "text": "Sur ce, portez-vous bien. En bon serpent, je retourne hiberner.",
+    "cuts": []
+  },
+  "285": {
+    "id": "ch06_0466",
+    "append_r": false,
+    "text": "Aïe, j'ai pris cher... J'ai foncé sur elle et, sans même comprendre comment, je me suis retrouvée projetée contre le mur...",
+    "cuts": []
+  },
+  "288": {
+    "id": "ch06_0473",
+    "append_r": false,
+    "text": "Hein ? Où est passée l'Héroïne d'or ? Pourquoi vous restez toutes plantées là, la bouche ouverte ?",
+    "cuts": []
+  },
+  "290": {
+    "id": "ch06_0477",
+    "append_r": false,
+    "text": "Disons qu'on a un peu perdu le fil... S'il fallait le dire en vers : « Ne crois pas que les fans et les nouveaux tomes t'attendront toujours. »",
+    "cuts": []
+  },
+  "292": {
+    "id": "ch06_0483",
+    "append_r": false,
+    "text": "Cette héroïne n'a même pas eu droit au rôle d'ennemie. Peut-être faisons-nous encore partie des chanceuses.",
+    "cuts": []
+  },
+  "294": {
+    "id": "ch06_0487",
+    "append_r": false,
+    "text": "Il y a pire au monde que de jouer les seconds rôles... Elle n'était pas vraiment d'or. Disons plutôt... d'un « gris presque transparent »...",
+    "cuts": []
+  },
+  "297": {
+    "id": "ch06_0494",
+    "append_r": false,
+    "text": "Mais pourquoi ça se termine sur une note aussi déprimante ?!",
+    "cuts": []
+  }
+}

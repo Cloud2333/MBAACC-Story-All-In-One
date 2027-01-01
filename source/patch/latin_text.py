@@ -1,15 +1,15 @@
 """Display translated Latin and digits at half width in both text renderers."""
 
-import re
-import json
 from collections.abc import Mapping
 from functools import cache, lru_cache
-from hashlib import sha256
+import json
 from math import ceil
+import re
 from types import MappingProxyType
 
 from PIL import Image, ImageDraw, ImageFont
 
+from asset_io import sha256_bytes
 from catalog import canonical, require
 from font_cn import (BITMAPS, CARRIER_SLOTS, DIALOGUE_WEIGHT, MISSING,
                      BitmapFont, available_carriers, pack_pixels)
@@ -23,6 +23,19 @@ LATIN_PUNCT = ".+-/%_&@#:'"
 INNER_PUNCT = re.compile(r'(?<=[A-Za-z0-9])[．＋－／％＿＆＠＃](?=[A-Za-z0-9])')
 SPEAKER_MARKERS = tuple(c.encode("cp932") for c in "①②③④⑤")
 MOVE = re.compile(rb"^[ \t]*Name[ \t]*=[ \t]*(.+)$", re.I)
+_PHRASE_RE = re.compile(r'[A-Za-z0-9]+(?:[ \u3000]+[A-Za-z0-9]+)+')
+_WIN_BREAK = "■".encode("cp932")
+_LINE_LIMITS = {'MD': 23, 'XM': 24, 'WIN': 18}
+_ALNUM = {
+    **{chr(ord(char) + 0xFEE0).encode('cp932'): char for char in LETTERS},
+    **{char.encode('ascii'): char for char in LETTERS},
+}
+_PUNCTUATION = {
+    **{chr(ord(char) + 0xFEE0).encode('cp932'): char for char in LATIN_PUNCT},
+    **{char.encode('ascii'): char for char in LATIN_PUNCT},
+    b' ': ' ',
+    b'\x81\x40': ' ',
+}
 
 
 def narrow_latin(text):
@@ -46,11 +59,10 @@ WORD_FILES = ("mbac_zh", "react_zh", "react_wins", "react_ending_zh", "story_cor
 def _word_spaces(paths, versions):
     """Share the immutable dictionary only while all source versions match."""
     phrases = {}
-    phrase_pattern = re.compile(r'[A-Za-z0-9]+(?:[ \u3000]+[A-Za-z0-9]+)+')
 
     def collect(value):
         if isinstance(value, str):
-            for phrase in phrase_pattern.findall(narrow_latin(value)):
+            for phrase in _PHRASE_RE.findall(narrow_latin(value)):
                 words = ' '.join(phrase.split())
                 if any(c.isalpha() for c in words):
                     phrases.setdefault(words.replace(' ', ''), set()).add(words)
@@ -64,7 +76,9 @@ def _word_spaces(paths, versions):
         collect(json.loads(path.read_bytes()))
     for line in paths[-1].read_text(encoding='utf8').splitlines():
         if line.strip():
-            collect(json.loads(line)['zh'])
+            row = json.loads(line)
+            if 'zh' in row:
+                collect(row['zh'])
     return MappingProxyType({key: next(iter(values)) for key, values in phrases.items() if len(values) == 1})
 
 
@@ -75,7 +89,7 @@ LATIN_CARRIERS_SHA256 = "661c14845f7a014afa2019d358dc2fe5f61f872857920588395ded2
 def verify_carriers(cells, runs):
     require(isinstance(cells, Mapping) and isinstance(runs, Mapping), "Invalid Latin carrier dictionaries")
     mappings = {"compact_latin_codes": dict(cells), "latin_runs": dict(runs)}
-    require(sha256(canonical(mappings)).hexdigest() == LATIN_CARRIERS_SHA256,
+    require(sha256_bytes(canonical(mappings)) == LATIN_CARRIERS_SHA256,
             "Unapproved Latin carrier mapping")
 
 
@@ -88,11 +102,8 @@ class DialogueLatin:
         self.unpack = {bytes.fromhex(code): cell.encode('ascii')
                        for cell, code in (previous or {}).items()}
         self.free = available_carriers(self.fonts.values())
-        self.alnum = {chr(ord(char) + 0xFEE0).encode('cp932'): char for char in LETTERS}
-        self.alnum.update({char.encode('ascii'): char for char in LETTERS})
-        self.punctuation = {chr(ord(char) + 0xFEE0).encode('cp932'): char for char in LATIN_PUNCT}
-        self.punctuation.update({char.encode('ascii'): char for char in LATIN_PUNCT})
-        self.punctuation.update({b' ': ' ', b'\x81\x40': ' '})
+        self.alnum = dict(_ALNUM)
+        self.punctuation = dict(_PUNCTUATION)
         self.face = ImageFont.truetype(str(face_path), 100)
         self.face.set_variation_by_axes([DIALOGUE_WEIGHT])
         self.runs = {text: bytes.fromhex(raw) for text, raw in runs.items()}
@@ -106,23 +117,33 @@ class DialogueLatin:
     def encode(self, raw):
         # Old reflows can leave an odd letter between two packed pairs. Expand before
         # pairing again or its unused half cell will remain in the middle of the word.
-        units = list(encoded_units(b''.join(self.unpack.get(unit, unit) for unit in encoded_units(raw))))
+        raw_units = list(encoded_units(raw))
+        unpack = self.unpack
+        if any(unit in unpack for unit in raw_units):
+            units = list(encoded_units(b''.join(unpack.get(unit, unit) for unit in raw_units)))
+        else:
+            units = raw_units
+        alnum = self.alnum
+        if not any(unit in alnum for unit in units):
+            return raw if units is raw_units else b''.join(units)
+        punctuation = self.punctuation
         result = bytearray()
         current = 0
-        while current < len(units):
-            if units[current] not in self.alnum:
+        n = len(units)
+        while current < n:
+            if units[current] not in alnum:
                 result.extend(units[current])
                 current += 1
                 continue
             end = current + 1
-            while end < len(units):
-                if units[end] in self.alnum:
+            while end < n:
+                if units[end] in alnum:
                     end += 1
-                elif (units[end] in self.punctuation and end + 1 < len(units) and units[end + 1] in self.alnum):
+                elif (units[end] in punctuation and end + 1 < n and units[end + 1] in alnum):
                     end += 2
                 else:
                     break
-            text = ''.join(self.alnum.get(code) or self.punctuation[code] for code in units[current:end])
+            text = ''.join(alnum.get(code) or punctuation[code] for code in units[current:end])
             result.extend(self.pack_text(text))
             current = end
         return bytes(result)
@@ -179,65 +200,69 @@ class DialogueLatin:
             for line in raw.splitlines(keepends=True)
         )
 
+    def _reflow_group(self, group, limit):
+        units = list(encoded_units(self.encode(group)))
+        tokens, sizes, values = [], {}, []
+        i = 0
+        while i < len(units):
+            cell = units[i]
+            spelled = self.unpack.get(cell)
+            token = spelled.decode('ascii') if spelled else None
+            if token and self.runs.get(token, b'').startswith(cell):
+                data = self.runs[token]
+                step = len(data) // 2
+                require(b''.join(units[i:i + step]) == data,
+                        f"Latin run mismatch at cell {i}: {token!r}")
+                i += step
+                if len(data) > 2 * limit:
+                    # A single serial number can be longer than the box.
+                    # Start the next line on a character boundary.
+                    start = 0
+                    while start < len(token):
+                        end = start + 1
+                        while end < len(token) and self.face.getlength(token[start:end + 1]) + 3 <= limit * 96:
+                            end += 1
+                        part = token[start:end]
+                        encoded = self.pack_text(part)
+                        values.append(encoded)
+                        sizes[part] = len(encoded)
+                        tokens.append(part)
+                        start = end
+                    continue
+            else:
+                token = self.wrap_chars.get(cell) or cell.decode('cp932', errors='surrogateescape')
+                data = cell
+                i += 1
+            # Use original bytes for glyphs with multiple CP932 encodings.
+            tokens.append(token)
+            sizes[token] = len(data)
+            values.append(data)
+        lines = wrap_glyphs(tokens, limit * 2, sizes.__getitem__)
+        reflowed = []
+        start = 0
+        for line in lines:
+            reflowed.append(b''.join(values[start:start + len(line)]))
+            start += len(line)
+        return reflowed
+
     def script(self, name, raw):
         changes = []
         for item in scan(name, raw):
-            sep = '■'.encode('cp932') if item.kind == 'WIN' else b'\r\n'
+            sep = _WIN_BREAK if item.kind == 'WIN' else b'\r\n'
             body = raw[item.begin:item.end]
             original = body.split(sep)
             rows = [self.encode(row) for row in original]
             if rows == original:
                 continue
-            limit = {'MD': 23, 'XM': 24, 'WIN': 18}[item.kind]
-            joined = b''.join(rows)
+            limit = _LINE_LIMITS[item.kind]
             if any(len(row) > 2 * limit for row in rows):
                 # A split tile has no independent meaning. Wrap whole English runs
                 # and keep native speaker changes on their authored lines.
+                joined = b''.join(rows)
                 groups = rows if any(marker in joined for marker in SPEAKER_MARKERS) else [joined]
                 if self.wrap_chars is None:
                     self.wrap_chars = self.wrap_characters()
-                rows = []
-                for group in groups:
-                    units = list(encoded_units(self.encode(group)))
-                    tokens, sizes, values = [], {}, []
-                    i = 0
-                    while i < len(units):
-                        cell = units[i]
-                        spelled = self.unpack.get(cell)
-                        if spelled and self.runs.get(spelled.decode('ascii'), b'').startswith(cell):
-                            token = spelled.decode('ascii')
-                            data = self.runs[token]
-                            require(b''.join(units[i:i+len(data)//2]) == data,
-                                    f"Latin run mismatch at cell {i}: {token!r}")
-                            i += len(data)//2
-                            if len(data) > 2 * limit:
-                                # A single serial number can be longer than the box.
-                                # Start the next line on a character boundary.
-                                start = 0
-                                while start < len(token):
-                                    end = start + 1
-                                    while end < len(token) and self.face.getlength(token[start:end+1]) + 3 <= limit * 96:
-                                        end += 1
-                                    part = token[start:end]
-                                    encoded = self.pack_text(part)
-                                    values.append(encoded)
-                                    sizes[part] = len(encoded)
-                                    tokens.append(part)
-                                    start = end
-                                continue
-                        else:
-                            token = self.wrap_chars.get(cell) or cell.decode('cp932', errors='surrogateescape')
-                            data = cell
-                            i += 1
-                        # Use original bytes for glyphs with multiple CP932 encodings.
-                        tokens.append(token)
-                        sizes[token] = len(data)
-                        values.append(data)
-                    lines = wrap_glyphs(tokens, limit * 2, sizes.__getitem__)
-                    start = 0
-                    for line in lines:
-                        rows.append(b''.join(values[start:start + len(line)]))
-                        start += len(line)
+                rows = [line for group in groups for line in self._reflow_group(group, limit)]
             updated = sep.join(rows)
             if updated != body:
                 changes.append((item.begin, item.end, updated))
@@ -274,7 +299,10 @@ def _small_glyph(char):
     if char in 'gpqy':
         for x in ([0] if char == 'p' else [2] if char == 'q' else [0, 1]):
             glyph.putpixel((x, 6), 255)
-    left, _, right, _ = glyph.getbbox()
+    bbox = glyph.getbbox()
+    if bbox is None:
+        return glyph
+    left, _, right, _ = bbox
     return glyph.crop((left, 0, right, 8))
 
 
@@ -319,5 +347,5 @@ def render_cell(letters, font, face, cap_top, cap_height):
         mask = mask.resize((min(half, mask.width), glyph_height), Image.Resampling.LANCZOS)
         top = max(0, min(height - mask.height, top))
         cell.paste(mask, (pos * half + (half - mask.width) // 2, top))
-    pixels = list(cell.resize((font.width, font.height), Image.Resampling.LANCZOS).getdata())
+    pixels = cell.resize((font.width, font.height), Image.Resampling.LANCZOS).tobytes()
     return pack_pixels(pixels, font.group)

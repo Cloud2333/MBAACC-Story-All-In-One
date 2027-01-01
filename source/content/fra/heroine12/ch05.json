@@ -1,0 +1,442 @@
+{
+  "11": {
+    "id": "ch05_0011",
+    "append_r": false,
+    "text": "Ouf, quelle épreuve ! Voilà donc ce que vaut une vraie héroïne principale, une idole qui porte à elle seule un film sur ses épaules.",
+    "cuts": []
+  },
+  "13": {
+    "id": "ch05_0017",
+    "append_r": false,
+    "text": "Elle n'a même pas à rivaliser avec d'autres héroïnes... C'est sans doute la fierté d'être la seule et unique héroïne. À vrai dire, je l'envie un peu.",
+    "cuts": []
+  },
+  "16": {
+    "id": "ch05_0028",
+    "append_r": false,
+    "text": "Moi, j'appelle ça « ne laisser aucune place au jeu ». La belle vie, dans {Kara no Kyoukai|Rakkyo} ! Pas d'autres héroïnes avec qui se partager l'affiche.",
+    "cuts": []
+  },
+  "19": {
+    "id": "ch05_0035",
+    "append_r": false,
+    "text": "Certes, elle a une rivale, Kokutou Azaka. Mais une petite sœur est vouée à perdre. Elle ne fait pas le poids. Quelle chance a Shiki ! Même pas de contrefaçon.",
+    "cuts": []
+  },
+  "22": {
+    "id": "ch05_0046",
+    "append_r": false,
+    "text": "Mais Ryougi ressemblait un peu à Ries, quand même ! Ce côté franc et trop classe !",
+    "cuts": []
+  },
+  "25": {
+    "id": "ch05_0053",
+    "append_r": false,
+    "text": "V-vraiment ? Cette fille n'est pas vraiment mon genre, mais dit comme ça, ça me gêne un peu...",
+    "cuts": []
+  },
+  "28": {
+    "id": "ch05_0060",
+    "append_r": false,
+    "text": "Toutes les deux, cette discussion s'arrête là. On aperçoit déjà le Cinquième Palais, la Geôle de la Princesse Dragon... !",
+    "cuts": []
+  },
+  "34": {
+    "id": "ch05_0074",
+    "append_r": false,
+    "text": "Dragon, comme un vrai dragon, pas vrai ? Alors la prochaine Héroïne d'or, c'est...",
+    "cuts": []
+  },
+  "37": {
+    "id": "ch05_0079",
+    "append_r": false,
+    "text": "Oui. Chez TYPE-MOON, qui dit dragon dit forcément... le Dragon rouge de Bretagne, la poule aux œufs d'or de TM qui a même eu droit à son film ! J'ai nommé...",
+    "cuts": []
+  },
+  "40": {
+    "id": "ch05_0086",
+    "append_r": false,
+    "text": "Mon idole, Saber, le Roi des Chevaliers ! Moi qui suis chevalière aussi, j'ai toujours rêvé de la rencontrer ! J'ai hâte !",
+    "cuts": []
+  },
+  "43": {
+    "id": "ch05_0093",
+    "append_r": false,
+    "text": "La fameuse Saber de Fate/Zero ! J'ai l'impression qu'entre toutes, c'est bien avec Saber que je pourrais m'entendre !",
+    "cuts": []
+  },
+  "45": {
+    "id": "ch05_0099",
+    "append_r": false,
+    "text": "Euh... Pardon ? Je suis juste là, vous savez... Une autre héroïne aurait l'attribut Dragon... ?",
+    "cuts": [
+      [
+        47,
+        7
+      ]
+    ]
+  },
+  "54": {
+    "id": "ch05_0113",
+    "append_r": false,
+    "text": "Vous pensiez que « dragon » voulait forcément dire Saber ? Qui dit dragon dit {moi|votre diva} ! Voici l'idole cruelle n° 1, la grande Lancer !",
+    "cuts": [
+      [
+        56,
+        81
+      ]
+    ]
+  },
+  "59": {
+    "id": "ch05_0124",
+    "append_r": false,
+    "text": "À genoux, petits cochonnets et petits écureuils ! Les garçons, je vous autorise à faire « gruik, gruik » ! Les filles, « miou, miou » !",
+    "cuts": []
+  },
+  "62": {
+    "id": "ch05_0131",
+    "append_r": false,
+    "text": "Vous avez assez de bâtons lumineux ? Au stand, vous avez acheté le T-shirt et le kit de correspondance conçus par {moi|votre diva} ? Et mon poulpe mariné maison ?",
+    "cuts": []
+  },
+  "65": {
+    "id": "ch05_0140",
+    "append_r": false,
+    "text": "Ah, mais n'allez pas vous faire d'illusions ! Pour {moi|votre diva}, vous autres les fans, vous n'êtes rien de plus que des portefeuilles sur pattes !",
+    "cuts": []
+  },
+  "69": {
+    "id": "ch05_0149",
+    "append_r": false,
+    "text": "Ouaaaaais ! Éli-chaaaaan !",
+    "cuts": []
+  },
+  "72": {
+    "id": "ch05_0154",
+    "append_r": false,
+    "text": "Ha ha, t'es encore bêtement mignonne aujourd'hui ! Enfin, par « bêtement mignonne », je veux pas dire « super mignonne » ! Je veux dire que t'es si BÊTE que c'en est mignon !",
+    "cuts": []
+  },
+  "75": {
+    "id": "ch05_0161",
+    "append_r": false,
+    "text": "Youhou ! Enrichissez-vous tant que vous voudrez à nos frais ! Enfin, pour ce qui est de la poitrine, vous pouvez rester pauvrement dotée.",
+    "cuts": []
+  },
+  "77": {
+    "id": "ch05_0167",
+    "append_r": true,
+    "text": "E-euh, enfin...",
+    "cuts": []
+  },
+  "80": {
+    "id": "ch05_0171",
+    "append_r": false,
+    "text": "Avec ce vacarme, j'entends mal, mais c'est bien {moi|votre diva} qu'ils complimentent, hein ?",
+    "cuts": []
+  },
+  "83": {
+    "id": "ch05_0178",
+    "append_r": false,
+    "text": "Oui, quels délicieux couinements, bande de cochons stupides ! Je vais vous essorer encore plus !",
+    "cuts": []
+  },
+  "87": {
+    "id": "ch05_0186",
+    "append_r": false,
+    "text": "... Je vois. Cette fois, c'est l'héroïne gênante. Au moins, ils arrivent à éviter la routine.",
+    "cuts": []
+  },
+  "89": {
+    "id": "ch05_0192",
+    "append_r": false,
+    "text": "Voilà, tout est prêt ! La salle est bien chaude. Je vais vous liquider vite fait, bien fait.",
+    "cuts": []
+  },
+  "92": {
+    "id": "ch05_0199",
+    "append_r": false,
+    "text": "En garde, Saber ! Je me fiche bien des autres Héroïnes de bronze, mais toi et moi, on a un compte à régler !",
+    "cuts": []
+  },
+  "95": {
+    "id": "ch05_0206",
+    "append_r": false,
+    "text": "... Euh. Qui êtes-vous au juste ? Vous ne vous seriez pas trompée de studio de jeu ?",
+    "cuts": []
+  },
+  "98": {
+    "id": "ch05_0213",
+    "append_r": false,
+    "text": "Comment ça ?! {Moi|Votre diva}, je suis pourtant une Servant tout ce qu'il y a de plus respectable ?!",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch05_0221",
+    "append_r": false,
+    "text": "Écoute bien ! Les dragons classiques ? Totalement out ! Les planches à pain ? Back to the poubelle, no thank you !",
+    "cuts": []
+  },
+  "104": {
+    "id": "ch05_0228",
+    "append_r": false,
+    "text": "Aujourd'hui, le top du top, c'est easy & noisy ! Un family restaurant, c'est bien mieux qu'un resto chic, non ?",
+    "cuts": []
+  },
+  "107": {
+    "id": "ch05_0233",
+    "append_r": false,
+    "text": "Bref, pour les gens du peuple, les {dragons bâtards|demi-dragons}, c'est le {festin suprême|steak haché} ! Avec ce {slogan|texte de pub}, c'est {moi|votre diva} qui vais conquérir le monde !",
+    "cuts": []
+  },
+  "110": {
+    "id": "ch05_0261",
+    "append_r": false,
+    "text": ".........",
+    "cuts": []
+  },
+  "112": {
+    "id": "ch05_0263",
+    "append_r": false,
+    "text": ".........",
+    "cuts": []
+  },
+  "114": {
+    "id": "ch05_0265",
+    "append_r": false,
+    "text": "......... Lou Oshiba ?",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch05_0268",
+    "append_r": false,
+    "text": "Hé... C'est quoi, cette réaction ? {Moi|Votre diva}, je suis une Héroïne d'or, figurez-vous !",
+    "cuts": []
+  },
+  "120": {
+    "id": "ch05_0274",
+    "append_r": false,
+    "text": "Faites-moi des « Impossiiible ! », des « Q-qui es-tu ?! », des « Pitié, laissez-moi la vie sauuuve ! » —",
+    "cuts": []
+  },
+  "123": {
+    "id": "ch05_0281",
+    "append_r": false,
+    "text": "Vous pourriez au moins me faire ce plaisir ! Pourquoi vous me regardez comme si j'étais une petite bête trempée par la pluie ?!",
+    "cuts": []
+  },
+  "125": {
+    "id": "ch05_0287",
+    "append_r": false,
+    "text": "C'est exactement l'impression que vous donnez. À ce stade, vous ne faites même plus honte, vous faites pitié.",
+    "cuts": []
+  },
+  "128": {
+    "id": "ch05_0292",
+    "append_r": false,
+    "text": "... C'est vrai, ça. Découvrir que ce n'est pas Saber, quelle déception...",
+    "cuts": []
+  },
+  "131": {
+    "id": "ch05_0297",
+    "append_r": false,
+    "text": "Tout à fait. Nous n'avons pas de temps à perdre avec une héroïne sortie de nulle part. Ignorons-la complètement et filons.",
+    "cuts": []
+  },
+  "134": {
+    "id": "ch05_0304",
+    "append_r": false,
+    "text": "Elle ne brille pas par son {intelligence|cervelle} non plus. C'est le même genre d'héroïne que Rin.",
+    "cuts": []
+  },
+  "138": {
+    "id": "ch05_0313",
+    "append_r": false,
+    "text": "Hein... ? Moi, j'aurais bien voulu regarder encore un peu...",
+    "cuts": []
+  },
+  "142": {
+    "id": "ch05_0319",
+    "append_r": false,
+    "text": "Le caractère mis à part, cette fille a une bouille plutôt mignonne.",
+    "cuts": []
+  },
+  "146": {
+    "id": "ch05_0323",
+    "append_r": false,
+    "text": "Qu-quoi ?! C'est quoi, ça ?! Je suis venue exprès pour jouer avec vous ! Vous n'avez donc pas une once de gentillesse ?!",
+    "cuts": []
+  },
+  "149": {
+    "id": "ch05_0330",
+    "append_r": false,
+    "text": "{Moi|Votre diva}, je suis la véritable héroïne de CCC, le boss qui barre encore et encore la route du protagoniste ?! Je ne mérite pas un peu plus d'égards ?!",
+    "cuts": []
+  },
+  "151": {
+    "id": "ch05_0337",
+    "append_r": false,
+    "text": "Euh... Mais Lancer, vous vous faites battre {×|bip} fois dans CCC... On dirait moins un boss qu'une simple étape du scénario, non ?",
+    "cuts": []
+  },
+  "153": {
+    "id": "ch05_0345",
+    "append_r": false,
+    "text": "Pff. Un boss qui se fait battre {×|bip} fois dans un seul jeu (rires).",
+    "cuts": [
+      [
+        155,
+        5
+      ]
+    ]
+  },
+  "156": {
+    "id": "ch05_0352",
+    "append_r": false,
+    "text": "À la fin, même le protagoniste finit par la plaindre.",
+    "cuts": []
+  },
+  "159": {
+    "id": "ch05_0355",
+    "append_r": false,
+    "text": "S-sales petits écureuils, vous avez déjà fini le jeu en douce ?! Alors qu'il n'est sorti que depuis quatre jours ?!",
+    "cuts": []
+  },
+  "163": {
+    "id": "ch05_0363",
+    "append_r": false,
+    "text": "Eh bien, nous l'avons eu avant la sortie officielle. C'est le seul avantage de la vie clandestine dans la ruelle. Tout était calculé.",
+    "cuts": []
+  },
+  "165": {
+    "id": "ch05_0369",
+    "append_r": false,
+    "text": "J'ai fini le jeu quatre fois, je peux donc l'affirmer. Lancer rouge, vous êtes au mieux une Héroïne d'argent. Vous vous dites Héroïne d'or ? Quelle farce !",
+    "cuts": []
+  },
+  "168": {
+    "id": "ch05_0376",
+    "append_r": false,
+    "text": "Vous n'êtes qu'une pauvre victime qu'on sacrifie juste pour la voir perdre. Je vous accueillerais plutôt volontiers dans l'Alliance de la Ruelle. Vous vous entendriez bien avec Len blanche.",
+    "cuts": []
+  },
+  "171": {
+    "id": "ch05_0383",
+    "append_r": false,
+    "text": "Grrr... ! Jamais ! Plutôt mourir que de vous rejoindre !",
+    "cuts": []
+  },
+  "173": {
+    "id": "ch05_0387",
+    "append_r": false,
+    "text": "Dans ce cas, duel de chant ! Lumières ! Musique ! Je laisse {le public|les cochons} décider !",
+    "cuts": []
+  },
+  "175": {
+    "id": "ch05_0397",
+    "append_r": false,
+    "text": "En ouverture, cette chanson, bien sûr ! Incroyable, elle est à des lieues du hit-parade de SE.RA.PH ! Je vais vous envoyer au ciel avec « Démone de sang » !",
+    "cuts": []
+  },
+  "177": {
+    "id": "ch05_0403",
+    "append_r": false,
+    "text": "D'habitude, c'est là qu'on est censée dire « fièrement numéro un »...",
+    "cuts": []
+  },
+  "297": {
+    "id": "ch05_0523",
+    "append_r": false,
+    "text": "Cinq manches, {carton plein|cinq victoires de suite}.",
+    "cuts": []
+  },
+  "300": {
+    "id": "ch05_0530",
+    "append_r": false,
+    "text": "Hmph. C'était couru d'avance. Il vous manque encore cent ans de pratique pour me défier au chant.",
+    "cuts": []
+  },
+  "303": {
+    "id": "ch05_0535",
+    "append_r": false,
+    "text": "Quel gâchis, avec une si belle voix ! Tu chantes si faux... Comment as-tu pu devenir Héroïne d'or ?",
+    "cuts": []
+  },
+  "306": {
+    "id": "ch05_0540",
+    "append_r": false,
+    "text": "Parce que j'ai couvert les juges d'or ! Forcément, pour une Héroïne d'or !",
+    "cuts": []
+  },
+  "308": {
+    "id": "ch05_0544",
+    "append_r": false,
+    "text": "Dire qu'il existe une chanteuse pire que Saber rouge... Que se passe-t-il donc dans {votre monde|EXTRA} ?",
+    "cuts": []
+  },
+  "310": {
+    "id": "ch05_0557",
+    "append_r": false,
+    "text": "Ce qui se passe ? Un véritable enfer rempli de cochons sans aucun goût !!",
+    "cuts": []
+  },
+  "312": {
+    "id": "ch05_0561",
+    "append_r": false,
+    "text": "Je le savais : il n'y a que ce cochon blanc pour fondre devant {moi|votre diva} quand je chante !",
+    "cuts": []
+  },
+  "315": {
+    "id": "ch05_0568",
+    "append_r": false,
+    "text": "Monsieur le cochon blanc ?",
+    "cuts": []
+  },
+  "318": {
+    "id": "ch05_0571",
+    "append_r": false,
+    "text": "Ça suffit, en plus le curry était trop épicé, je rentre chez moi ! Ce projet stupide ne m'a jamais intéressée de toute façon !",
+    "cuts": []
+  },
+  "320": {
+    "id": "ch05_0577",
+    "append_r": false,
+    "text": "Faites donc les yeux doux au public ! De toute façon, la huitième Héroïne d'or, vous ne la battrez jaaaamais !",
+    "cuts": [
+      [
+        322,
+        84
+      ]
+    ]
+  },
+  "326": {
+    "id": "ch05_0587",
+    "append_r": false,
+    "text": "Tiens, tout est devenu noir d'un coup ? Et tous les fans qui étaient là ont disparu aussi... ?",
+    "cuts": []
+  },
+  "328": {
+    "id": "ch05_0591",
+    "append_r": true,
+    "text": "Le public devait être fourni de série avec elle.",
+    "cuts": []
+  },
+  "331": {
+    "id": "ch05_0595",
+    "append_r": false,
+    "text": "Bref, encore une victoire pour nous, Satsuki.",
+    "cuts": []
+  },
+  "334": {
+    "id": "ch05_0598",
+    "append_r": false,
+    "text": "Oui, chouette niveau bonus. Bon, on passe au palais suivant ?",
+    "cuts": []
+  },
+  "336": {
+    "id": "ch05_0602",
+    "append_r": false,
+    "text": "...... (C'est rassurant de les voir toutes aussi confiantes, mais... cette huitième Héroïne d'or impossible à battre... c'est forcément elle, pas vrai... ?)",
+    "cuts": []
+  }
+}

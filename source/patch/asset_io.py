@@ -38,25 +38,24 @@ def default_game_dir():
     default_steam = Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "Steam"
     steam_roots.append(default_steam)
     seen = set()
-    for root in steam_roots:
-        for base in [root]:
-            vdf = base / "steamapps/libraryfolders.vdf"
-            libs = [base]
-            if vdf.is_file():
-                try:
-                    text = vdf.read_text(encoding="utf-8", errors="ignore")
-                    for m in re.finditer(r'"path"\s+"([^"]+)"', text):
-                        libs.append(Path(m.group(1).replace("\\\\", "\\")))
-                except OSError:
-                    pass
-            for lib in libs:
-                cand = lib / _GAME_LEAF
-                key = str(cand).lower()
-                if key in seen:
-                    continue
-                seen.add(key)
-                if (cand / "MBAA.exe").is_file():
-                    return cand
+    for base in dict.fromkeys(steam_roots):
+        vdf = base / "steamapps/libraryfolders.vdf"
+        libs = [base]
+        if vdf.is_file():
+            try:
+                text = vdf.read_text(encoding="utf-8", errors="ignore")
+                for m in re.finditer(r'"path"\s+"([^"]+)"', text):
+                    libs.append(Path(m.group(1).replace("\\\\", "\\")))
+            except OSError:
+                pass
+        for lib in libs:
+            cand = lib / _GAME_LEAF
+            key = str(cand).lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            if (cand / "MBAA.exe").is_file():
+                return cand
     return default_steam / _GAME_LEAF
 
 
@@ -102,15 +101,42 @@ def sha256_file(path):
 digest = sha256_file
 
 
-def starts_with(path, signature):
-    with path.open("rb") as stream:
-        return stream.read(len(signature)) == signature
+def iter_relative_files(root: Path, *folders: str):
+    """Yield POSIX paths relative to root, optionally only under the named subtrees."""
+    root = Path(root)
+    for folder in folders or (".",):
+        start = root / folder
+        rel_base = start.relative_to(root).as_posix()
+        prefix = "" if rel_base == "." else rel_base + "/"
+        stack = [(start, prefix)]
+        while stack:
+            current, cur_prefix = stack.pop()
+            try:
+                with os.scandir(current) as entries:
+                    for entry in entries:
+                        if entry.is_dir(follow_symlinks=False):
+                            stack.append((entry.path, cur_prefix + entry.name + "/"))
+                        elif entry.is_file(follow_symlinks=True):
+                            yield cur_prefix + entry.name
+            except (FileNotFoundError, NotADirectoryError):
+                continue
+
+
+def relative_files(root: Path, *folders: str) -> set[str]:
+    return set(iter_relative_files(root, *folders))
+
+
+def require_file_set(root: Path, expected, message, *folders: str) -> None:
+    """Check an exact inventory after publishing, including missing and unlisted files."""
+    require(relative_files(root, *folders) == expected, message)
 
 
 def load_translations(paths):
     entries = {}
     for file in paths:
         for line in file.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
             row = json.loads(line)
             if "zh" in row:
                 entries[row["key"]] = row

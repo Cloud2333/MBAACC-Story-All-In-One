@@ -1,0 +1,611 @@
+{
+  "10": {
+    "id": "ch09_0010",
+    "append_r": false,
+    "text": "Héroïne X... Et maintenant Ciel aussi...",
+    "cuts": []
+  },
+  "12": {
+    "id": "ch09_0014",
+    "append_r": false,
+    "text": "Deux vies en moins d'un seul coup... On affrontait peut-être la plus forte de toutes, mais c'était presque un accident, non ?",
+    "cuts": []
+  },
+  "14": {
+    "id": "ch09_0020",
+    "append_r": false,
+    "text": "Pas le temps de pleurer, Satsuki. Face à un Vrai Ancêtre, estimons-nous heureuses de ne pas avoir été expédiées dans la préfecture de Gunma ou le désert de Tottori.",
+    "cuts": []
+  },
+  "16": {
+    "id": "ch09_0026",
+    "append_r": false,
+    "text": "J-je ne pleure pas ! Et arrête de parler des endroits où les gens vivent comme s'ils étaient au fin fond de l'au-delà !",
+    "cuts": []
+  },
+  "18": {
+    "id": "ch09_0032",
+    "append_r": false,
+    "text": "En vrai, je suis tellement morte de peur et tendue que ça finit par me faire rire... Ah ha ha ha...",
+    "cuts": []
+  },
+  "21": {
+    "id": "ch09_0039",
+    "append_r": false,
+    "text": " Haa...",
+    "cuts": []
+  },
+  "24": {
+    "id": "ch09_0042",
+    "append_r": false,
+    "text": "Pas besoin de faire la forte, Satsuki. Tu as le droit d'avoir peur.",
+    "cuts": []
+  },
+  "26": {
+    "id": "ch09_0046",
+    "append_r": false,
+    "text": "Allez, comme d'habitude. Par pur hasard, on a reformé le trio d'origine au grand complet.",
+    "cuts": []
+  },
+  "28": {
+    "id": "ch09_0052",
+    "append_r": false,
+    "text": "Ah, maintenant que tu le dis, c'est vrai ! Bref, il ne reste plus que quatre palais... ! ... Hum ?",
+    "cuts": []
+  },
+  "33": {
+    "id": "ch09_0061",
+    "append_r": false,
+    "text": "J'entends quelque chose. Ça vient de devant... Est-ce... le son d'une cloche ?",
+    "cuts": []
+  },
+  "35": {
+    "id": "ch09_0065",
+    "append_r": false,
+    "text": "Un signal ? Le délai du 1er avril ne serait donc pas notre seule contrainte de temps ?",
+    "cuts": []
+  },
+  "38": {
+    "id": "ch09_0070",
+    "append_r": false,
+    "text": "Non, attends... c'est la sonnerie de l'école !!",
+    "cuts": [
+      [
+        40,
+        16
+      ]
+    ]
+  },
+  "49": {
+    "id": "ch09_0082",
+    "append_r": false,
+    "text": "Nous voilà donc arrivées au Neuvième Palais, l'Étoile du Singe Creux. Que d'agitation... Attendez, ce sont... ?!",
+    "cuts": []
+  },
+  "51": {
+    "id": "ch09_0088",
+    "append_r": false,
+    "text": "Kiii !",
+    "cuts": []
+  },
+  "53": {
+    "id": "ch09_0090",
+    "append_r": false,
+    "text": "Oukiii !",
+    "cuts": []
+  },
+  "55": {
+    "id": "ch09_0092",
+    "append_r": false,
+    "text": "Moukya.",
+    "cuts": []
+  },
+  "57": {
+    "id": "ch09_0094",
+    "append_r": true,
+    "text": "D-des singes ?!",
+    "cuts": []
+  },
+  "60": {
+    "id": "ch09_0098",
+    "append_r": false,
+    "text": "A-attendez ! Kyaaa, ne me grimpez pas dessus !",
+    "cuts": []
+  },
+  "62": {
+    "id": "ch09_0100",
+    "append_r": false,
+    "text": "Oukya ? Moukyakya ?",
+    "cuts": []
+  },
+  "65": {
+    "id": "ch09_0103",
+    "append_r": false,
+    "text": "Moukya, mouuukya ! Hohi-hohi-hohi !",
+    "cuts": []
+  },
+  "68": {
+    "id": "ch09_0108",
+    "append_r": false,
+    "text": "Ries, ce n'est pas le moment de te fondre dans la masse ! Ils ont l'air inoffensifs pour l'instant... Mais alors, qui est le boss de ce palais ?",
+    "cuts": []
+  },
+  "74": {
+    "id": "ch09_0118",
+    "append_r": false,
+    "text": "Ouf, quel soulagement ! Je tombe enfin sur des gens normaux !",
+    "cuts": []
+  },
+  "77": {
+    "id": "ch09_0123",
+    "append_r": false,
+    "text": "Euh, vous ne voudriez pas rejoindre le club d'exploration ? S'il vous plaît ! Je vous en supplie !",
+    "cuts": [
+      [
+        79,
+        79
+      ]
+    ]
+  },
+  "81": {
+    "id": "ch09_0130",
+    "append_r": false,
+    "text": "Tu recrutes dès ton arrivée ?! Le club d'exploration... ? Attends, tu n'es pas une Héroïne d'or ?!",
+    "cuts": []
+  },
+  "84": {
+    "id": "ch09_0137",
+    "append_r": true,
+    "text": "D'or... ? Qu'est-ce que c'est ?",
+    "cuts": []
+  },
+  "87": {
+    "id": "ch09_0141",
+    "append_r": false,
+    "text": "Je ne suis qu'une lycéenne tout ce qu'il y a de plus ordinaire. Je n'ai vraiment rien d'une héroïne.",
+    "cuts": []
+  },
+  "89": {
+    "id": "ch09_0145",
+    "append_r": false,
+    "text": "... Hum, j'ai déjà entendu parler d'elle. C'est l'Éclair de Trucmuche Online... mmmph !!",
+    "cuts": [
+      [
+        91,
+        83
+      ]
+    ]
+  },
+  "93": {
+    "id": "ch09_0152",
+    "append_r": false,
+    "text": "Ça suffit, imprudente Stridberg ! Même un 1er avril, il y a des blagues qui font rire et d'autres qui attirent de gros ennuis !",
+    "cuts": []
+  },
+  "95": {
+    "id": "ch09_0158",
+    "append_r": false,
+    "text": "Elle semble être une nouvelle venue chez TYPE-MOON. Même les lois qui s'appliquent à elle diffèrent radicalement des nôtres : une anomalie, ou plutôt...",
+    "cuts": []
+  },
+  "97": {
+    "id": "ch09_0164",
+    "append_r": false,
+    "text": "Serait-il possible que vous ignoriez tout de cet événement organisé à l'improviste... ?",
+    "cuts": []
+  },
+  "99": {
+    "id": "ch09_0172",
+    "append_r": false,
+    "text": "Ça a un rapport avec cette tenue de recrutement ? Ma méchante belle-mère — enfin, la conseillère du club — m'a dit que je n'avais pas le droit de l'enlever ni de rentrer avant d'avoir recruté un nouveau membre.",
+    "cuts": []
+  },
+  "101": {
+    "id": "ch09_0182",
+    "append_r": false,
+    "text": "Alors tu t'es retrouvée embarquée là-dedans comme moi ? Je suis désolée... Euh, c'est bien Hinooka Homura ?",
+    "cuts": [
+      [
+        103,
+        59
+      ]
+    ]
+  },
+  "104": {
+    "id": "ch09_0189",
+    "append_r": false,
+    "text": "Oh, aucun souci ! Je me débrouille plutôt bien dans ce genre de situations, ne vous en faites pas, Satsuki.",
+    "cuts": []
+  },
+  "106": {
+    "id": "ch09_0195",
+    "append_r": false,
+    "text": "Ouinnn... Désolée pour tout ce dérangement.",
+    "cuts": []
+  },
+  "109": {
+    "id": "ch09_0198",
+    "append_r": false,
+    "text": "Les Héroïnes d'or que vous cherchez, c'est un genre à la mode ? Comme les filles accros aux douceurs, les croqueuses d'hommes ou les filles des forêts ?",
+    "cuts": []
+  },
+  "111": {
+    "id": "ch09_0204",
+    "append_r": false,
+    "text": "Non, chez TYPE-MOON, ce serait un plat bien plus corsé. Une bonne dose de violence, supplément poison, portion double ?",
+    "cuts": []
+  },
+  "113": {
+    "id": "ch09_0208",
+    "append_r": false,
+    "text": "Ghh, pourquoi tu nous classes comme ça ? Je ne veux vraiment pas l'admettre, mais j'ai du mal à te contredire... Va savoir pourquoi.",
+    "cuts": []
+  },
+  "115": {
+    "id": "ch09_0214",
+    "append_r": false,
+    "text": "Alors oublie Miss Forêt et Miss Montagne ! « Le pays s'effondre, mais monts et rivières demeurent »... Voici Miss en ruines !",
+    "cuts": []
+  },
+  "117": {
+    "id": "ch09_0222",
+    "append_r": false,
+    "text": "Un démon fauché qui se raccroche au moindre brin de paille ? Miss Érable ! Un hortensia aussi beau que toxique ? Miss à mort !",
+    "cuts": []
+  },
+  "120": {
+    "id": "ch09_0235",
+    "append_r": false,
+    "text": "Awawawa...",
+    "cuts": []
+  },
+  "122": {
+    "id": "ch09_0237",
+    "append_r": false,
+    "text": "La poisse avec les hommes, pas la moindre issue ? Miss en échec ! Si peu de relief ? Miss à plat ! Qui veut des ramen au poulet ? Miss à table...",
+    "cuts": []
+  },
+  "125": {
+    "id": "ch09_0248",
+    "append_r": false,
+    "text": "Ça suffit ! Je suis prête à frapper, Miss en garde ! Comme dans l'original, le Neuvième Palais devrait être une zone sûre, mais gare à un {tir embusqué|Gandr} venu de loin !",
+    "cuts": []
+  },
+  "127": {
+    "id": "ch09_0258",
+    "append_r": false,
+    "text": "Je vois... Vous avez la vie dure, mes aînées. Se battre pour désigner la gagnante ? Oh non, non, je ne pourrais jamais faire une chose pareille !",
+    "cuts": []
+  },
+  "129": {
+    "id": "ch09_0268",
+    "append_r": false,
+    "text": "Il suffirait qu'une seule d'entre vous accepte de rester ici, et ce serait parfait... oui !",
+    "cuts": [
+      [
+        131,
+        86
+      ]
+    ]
+  },
+  "133": {
+    "id": "ch09_0275",
+    "append_r": false,
+    "text": "... Hein... ?",
+    "cuts": []
+  },
+  "135": {
+    "id": "ch09_0277",
+    "append_r": false,
+    "text": "... Non, c'est hors de question. Côté force de frappe, on ne peut plus se permettre de perdre un seul membre.",
+    "cuts": []
+  },
+  "138": {
+    "id": "ch09_0284",
+    "append_r": false,
+    "text": "O-oui... Désolée, Hinooka, mais Ries a raison.",
+    "cuts": []
+  },
+  "140": {
+    "id": "ch09_0290",
+    "append_r": false,
+    "text": "Comme je le pensais... Ce palais non plus ne se laissera pas traverser facilement.",
+    "cuts": []
+  },
+  "142": {
+    "id": "ch09_0294",
+    "append_r": false,
+    "text": "Vraiment...",
+    "cuts": []
+  },
+  "144": {
+    "id": "ch09_0296",
+    "append_r": false,
+    "text": "... Je comprends, mais je n'ai pas envie de rejoindre les singes d'ici et d'errer pour l'éternité dans cet enfer simiesque...",
+    "cuts": []
+  },
+  "147": {
+    "id": "ch09_0307",
+    "append_r": false,
+    "text": "C'était aussi grave que ça ?!",
+    "cuts": []
+  },
+  "149": {
+    "id": "ch09_0309",
+    "append_r": false,
+    "text": "Alors, toutes mes excuses ! (S'incline.) Je vais devoir employer la force !",
+    "cuts": [
+      [
+        151,
+        28
+      ],
+      [
+        152,
+        41
+      ]
+    ]
+  },
+  "156": {
+    "id": "ch09_0319",
+    "append_r": false,
+    "text": "Hum... Les lois de TYPE-MOON se dérèglent !",
+    "cuts": []
+  },
+  "158": {
+    "id": "ch09_0323",
+    "append_r": false,
+    "text": "Pourquoi crie-t-on toujours le nom de ses coups spéciaux ? Parce que ça fait du bien, peut-être ? Alors voilà...",
+    "cuts": []
+  },
+  "161": {
+    "id": "ch09_0328",
+    "append_r": false,
+    "text": "« Attention, ça brûle si ça touche... Boule de feu ? »",
+    "cuts": []
+  },
+  "167": {
+    "id": "ch09_0334",
+    "append_r": false,
+    "text": "Elle y va vraiment sans prévenir ! AAAAAH !!",
+    "cuts": []
+  },
+  "169": {
+    "id": "ch09_0336",
+    "append_r": false,
+    "text": "Recule, Satsuki !! — Gwaaaaah !!!",
+    "cuts": [
+      [
+        175,
+        19
+      ]
+    ]
+  },
+  "177": {
+    "id": "ch09_0346",
+    "append_r": false,
+    "text": "Ries m'a protégée et s'est fait éjecter ! Elle s'est écrasée tête la première ! On m'avait dit que c'était une zone sûre ! Riiies !",
+    "cuts": []
+  },
+  "179": {
+    "id": "ch09_0354",
+    "append_r": true,
+    "text": "Je ne suis pas très douée pour les trucs compliqués comme retenir mes coups, alors merci de vous rendre sans condition au plus vite !",
+    "cuts": []
+  },
+  "182": {
+    "id": "ch09_0360",
+    "append_r": false,
+    "text": "Ah, et rejoignez le club.",
+    "cuts": []
+  },
+  "184": {
+    "id": "ch09_0362",
+    "append_r": false,
+    "text": "A-attends, Hinooka ! Si on meurt, comment veux-tu qu'on rejoigne le club...",
+    "cuts": []
+  },
+  "186": {
+    "id": "ch09_0366",
+    "append_r": false,
+    "text": "Euh... « Attention, ça fait mal si ça touche... Boule de feu Charming ? »",
+    "cuts": []
+  },
+  "200": {
+    "id": "ch09_0384",
+    "append_r": false,
+    "text": "Quelle quantité colossale de mana... Un déploiement de sorts quasi illimité ! Plus que de la thaumaturgie, c'est déjà...",
+    "cuts": []
+  },
+  "202": {
+    "id": "ch09_0390",
+    "append_r": false,
+    "text": "Sion, ce n'est pas le moment de l'analyser avec autant de curiosité ! Si on n'esquive pas cette boule de feu monstrueuse, c'en est fini de l'Alliance de la Ruelle ?!",
+    "cuts": []
+  },
+  "204": {
+    "id": "ch09_0396",
+    "append_r": false,
+    "text": "Mmmh ! Je commence à prendre le rythme ! Ça va partir en rafale, PON PON !",
+    "cuts": []
+  },
+  "207": {
+    "id": "ch09_0403",
+    "append_r": false,
+    "text": "« Attention, si ça touche, vous le regretterez... Boule de feu al dente ? »",
+    "cuts": []
+  },
+  "209": {
+    "id": "ch09_0407",
+    "append_r": false,
+    "text": "Je le craignais... L'érosion a déjà commencé ! Une interférence de la {TOE|loi tacite} extérieure à notre univers partagé... Aussi vicieuse que le TATARI !",
+    "cuts": []
+  },
+  "211": {
+    "id": "ch09_0423",
+    "append_r": true,
+    "text": "Elle ne semble pas s'en rendre compte, mais Hinooka Homura est une « protagoniste » avant même d'être une « héroïne » !",
+    "cuts": []
+  },
+  "213": {
+    "id": "ch09_0430",
+    "append_r": false,
+    "text": "Le bon sens ne s'applique pas aux protagonistes ! Et dans un monde de Meteo, les vies humaines se perdent assez vite, sans la moindre pitié !",
+    "cuts": []
+  },
+  "215": {
+    "id": "ch09_0436",
+    "append_r": false,
+    "text": "Parce que c'est ça, la vraie survie !",
+    "cuts": []
+  },
+  "218": {
+    "id": "ch09_0441",
+    "append_r": false,
+    "text": "C'est maintenant que tu me le dis ?! Je croyais enfin me faire une amie, et c'est une protagoniste ?!",
+    "cuts": []
+  },
+  "221": {
+    "id": "ch09_0448",
+    "append_r": false,
+    "text": "À ce rythme, même cet événement du {1er avril|Poisson d'avril} risque d'être entièrement {réécrit|Rewrite}. Pas le choix, tentons au moins de résister.",
+    "cuts": []
+  },
+  "223": {
+    "id": "ch09_0472",
+    "append_r": false,
+    "text": "Laisse-moi ici et va de l'avant, Satsuki ! À vrai dire... une partie de moi brûle d'étudier son pouvoir latent.",
+    "cuts": []
+  },
+  "225": {
+    "id": "ch09_0478",
+    "append_r": false,
+    "text": "Je suis un peu sous le choc moi-même, mais cela aussi entrait dans mes calculs.",
+    "cuts": []
+  },
+  "228": {
+    "id": "ch09_0481",
+    "append_r": false,
+    "text": "Tu brilles de mille feux, Sion, mais tes genoux claquent comme pas possible !",
+    "cuts": []
+  },
+  "230": {
+    "id": "ch09_0485",
+    "append_r": false,
+    "text": "Non, Satsuki ! C'est à toi d'y aller !",
+    "cuts": []
+  },
+  "233": {
+    "id": "ch09_0488",
+    "append_r": false,
+    "text": "Tu n'as rien, Ries ?!",
+    "cuts": []
+  },
+  "237": {
+    "id": "ch09_0491",
+    "append_r": false,
+    "text": "Oui, tant bien que mal. Mon cou a juste fait un petit « crac », c'est tout.",
+    "cuts": []
+  },
+  "239": {
+    "id": "ch09_0495",
+    "append_r": false,
+    "text": "Va te battre, Satsuki ! Ma conviction est aussi ferme que la cheville de la première corde de mon cher instrument. Tu peux gagner !",
+    "cuts": []
+  },
+  "242": {
+    "id": "ch09_0502",
+    "append_r": false,
+    "text": "D-d'accord ! Je vais essayer !",
+    "cuts": []
+  },
+  "245": {
+    "id": "ch09_0505",
+    "append_r": false,
+    "text": "... Ne se plaignait-elle pas justement que cette corde se détendait tout le temps... ?",
+    "cuts": []
+  },
+  "248": {
+    "id": "ch09_0510",
+    "append_r": false,
+    "text": "Yumizuka Satsuki... Deux lycéennes comme nous... On aurait pu devenir de bonnes amies...",
+    "cuts": []
+  },
+  "251": {
+    "id": "ch09_0517",
+    "append_r": false,
+    "text": "\nQuel dommage... !",
+    "cuts": []
+  },
+  "259": {
+    "id": "ch09_0525",
+    "append_r": false,
+    "text": "P-pardooon... Je me suis un peu emballée !",
+    "cuts": []
+  },
+  "261": {
+    "id": "ch09_0529",
+    "append_r": false,
+    "text": "J'ai gagné... J'ai un peu l'impression d'avoir triché, mais quoi qu'il en soit, j'ai gagné !",
+    "cuts": []
+  },
+  "263": {
+    "id": "ch09_0535",
+    "append_r": false,
+    "text": "Dire que le duel s'est joué sur un simple coup de poing pendant qu'elle cherchait encore un nom digne de son attaque ultime...",
+    "cuts": []
+  },
+  "265": {
+    "id": "ch09_0541",
+    "append_r": false,
+    "text": "L'enfer simiesque aussi, c'était un poisson d'avril... Il suffit que je tienne jusqu'à ce soir... Moukya.",
+    "cuts": []
+  },
+  "267": {
+    "id": "ch09_0545",
+    "append_r": false,
+    "text": "J'aurais bien aimé garder cette tenue un peu plus longtemps... Oukikiii...",
+    "cuts": []
+  },
+  "278": {
+    "id": "ch09_0558",
+    "append_r": false,
+    "text": "Nous avons donc franchi le Neuvième Palais, l'Étoile du Singe Creux.",
+    "cuts": []
+  },
+  "280": {
+    "id": "ch09_0560",
+    "append_r": false,
+    "text": "... Dis, Ries ? Pourquoi pensais-tu que je pouvais gagner ?",
+    "cuts": []
+  },
+  "282": {
+    "id": "ch09_0564",
+    "append_r": false,
+    "text": "Oh, ça ? Eh bien...",
+    "cuts": []
+  },
+  "284": {
+    "id": "ch09_0568",
+    "append_r": false,
+    "text": "À ton avis, Tohno Shiki pourrait te refuser quelque chose, Satsuki ?",
+    "cuts": []
+  },
+  "287": {
+    "id": "ch09_0571",
+    "append_r": false,
+    "text": "Hein... ? T-Tohno ? P-pourquoi tu parles de lui tout à coup ?",
+    "cuts": []
+  },
+  "289": {
+    "id": "ch09_0575",
+    "append_r": false,
+    "text": "Face à une vraie héroïne — face à une jeune fille amoureuse — aucun protagoniste ne fait le poids.",
+    "cuts": []
+  },
+  "291": {
+    "id": "ch09_0581",
+    "append_r": false,
+    "text": "...... Ghh......",
+    "cuts": []
+  }
+}

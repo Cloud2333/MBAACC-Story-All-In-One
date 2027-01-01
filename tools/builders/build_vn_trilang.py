@@ -1,6 +1,7 @@
 """Compile the Re-ACT VN with shared media and PC-identical localized instruction streams."""
 import argparse
 from collections import Counter
+from functools import lru_cache
 from io import BytesIO
 import json
 import os
@@ -8,29 +9,33 @@ from pathlib import Path
 import re
 import sys
 
-import numpy as np
 from fontTools.ttLib import TTFont
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.dont_write_bytecode = True
-from import_vn_trilang import (ROOT, FILES, EN_PATH, PACKAGE, LS, digest, encode,
-                               read, require, editorial_tables, STAFF_ZH, AUDIT_SHA256)
-
+from import_vn_trilang import (
+    AUDIT_SHA256, EN_PATH, FILES, LS, PACKAGE, ROOT, STAFF_ZH,
+    Pack, decode_llif, digest, editorial_tables, encode, read, require,
+)
+from asset_io import iter_relative_files, sha256_file
 from background_text import letter_card, regions
 import prepare_prebattle_intros as prebattle
 from story_audio import read as read_audio
-from import_vn_trilang import Pack, decode_llif
-from functools import lru_cache
 
 DEFAULT = ROOT / ".build/work/vn_v2"
 ART = ROOT / ".build/work/i18n_5lang_art/vn"
-EXTRA = {"kor": "ko", "rus": "ru"}
+EXTRA = {"kor": "ko", "rus": "ru", "fra": "fr", "spa": "es"}
 LANGS = ("jpn", "eng", "zh", *EXTRA)
 FONTS = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
 STAFF_FACES = {"eng": "segoeui.ttf", "zh": "msyh.ttc"}
-HEADINGS = (0, 17, 28, 44, 50)
+HEADINGS = frozenset((0, 17, 28, 44, 50))
 LOCAL = {"story.json", "text.json", "prologue/story.json", "credits/staff.png"}
 EXCLUDED = LOCAL | {"ui/story-font.ttf"}  # Old private SC font is only used by single-root playback.
+_ZH_KANA_RE = re.compile(r"[ぁ-ヿ]")
+_RUBY_RE = re.compile(r"<([^,<>]+),([^<>]+)>")
+_CTRL_RE = re.compile(r"[\x00-\x1f\ufffd]")
+_BG_RE = re.compile(r"(?:prologue/)?backgrounds/BG(\d+)(?:_(\d+)_fade\d+_\d+)?\.png")
 
 
 def png(image):
@@ -57,7 +62,7 @@ def render_staff(lang, credits):
         elif not sep:
             left, right = "", line
         if lang == "zh":
-            require(not re.search(r"[ぁ-ヿ]", left), ("Japanese role", name, left))
+            require(not _ZH_KANA_RE.search(left), ("Japanese role", name, left))
         # Segoe UI lacks the solid star in the Hiiragi credit.
         candidates = fonts
         if lang == "eng" and "★" in line:
@@ -99,7 +104,7 @@ def contact(art, slots, logo_bytes):
 def display(value):
     # Same inline reading convention as local_opening.entries. Raw ruby and
     # explicit hard breaks remain recoverable from the canonical message file.
-    return re.sub(r"<([^,<>]+),([^<>]+)>", r"\1（\2）", value).replace("|", LS)
+    return _RUBY_RE.sub(r"\1（\2）", value).replace("|", LS)
 
 
 def compile_rows(rows, section, table, pages):
@@ -110,10 +115,11 @@ def compile_rows(rows, section, table, pages):
         if op == "page":
             require(key not in used, key)
             used.add(key)
-            speaker = pages.get(key, {}).get("speaker")
+            page = pages.get(key, {})
+            speaker = page.get("speaker")
             row[3] = table["speakers"][speaker] if speaker else ""
             value = table[section][key]
-            if pages.get(key, {}).get("op") == "MS":
+            if page.get("op") == "MS":
                 row[4] = value.split("|")[0]
                 options[key] = 0
             else:
@@ -161,7 +167,7 @@ def read_translation(lang, jp, artwork, hashes):
     for section in jp.keys() - {"meta"}:
         require(table[section].keys() == jp[section].keys(), (lang, section, "keys"))
         for key, text in table[section].items():
-            require(isinstance(text, str) and text.strip() and not re.search(r"[\x00-\x1f\ufffd]", text)
+            require(isinstance(text, str) and text.strip() and not _CTRL_RE.search(text)
                     and text.count("|") == jp[section][key].count("|"), (lang, section, key))
     read(cards, hashes)
     for path in (source, cards):
@@ -219,7 +225,7 @@ def build(output, verify, locales=LANGS):
     stock = Path(os.environ.get("MB2002_DATA02", ROOT / ".build/mb2002_iso/MeltyBlood/data02.p"))
     archive = None
     if "jpn" in locales and (stock.is_file() or "MB2002_DATA02" in os.environ):
-        require(digest(stock.read_bytes()) == manifest["source_archives"]["data02.p"]["sha256"], stock)
+        require(sha256_file(stock) == manifest["source_archives"]["data02.p"]["sha256"], stock)
         archive = Pack(stock)
     if "jpn" in locales:
         checks["jpn_backgrounds"] = "stock" if archive else "reconstructed"
@@ -243,7 +249,7 @@ def build(output, verify, locales=LANGS):
     for name, record in manifest["files"].items():
         raw = logo if name == "ui/title_logo.png" else (PACKAGE / name).read_bytes()
         require(digest(raw) == record["sha256"] and len(raw) == record["bytes"], name)
-        match = re.fullmatch(r"(?:prologue/)?backgrounds/BG(\d+)(?:_(\d+)_fade\d+_\d+)?\.png", name)
+        match = _BG_RE.fullmatch(name)
         if match and match[2]:
             require(not any(regions(int(n)) for n in match.groups()), f"Lettered fade needs recomposition: {name}")
         if match and regions(int(match[1])):
@@ -302,9 +308,10 @@ def build(output, verify, locales=LANGS):
               ROOT / "vn_ingame/runtime/overlay.h", ROOT / "vn_ingame/runtime/story.h",
               Path(__file__).resolve(), Path(__file__).with_name("import_vn_trilang.py").resolve(),
               Path(prebattle.__file__).resolve()]
-    inputs.extend(p for p in hashes if p not in inputs)
+    seen_inputs = set(inputs)
+    inputs.extend(p for p in hashes if p not in seen_inputs)
     result = dict(schema="vn-v2", languages=locales, chapters=manifest["chapters"], checks=checks,
-                  inputs={p.relative_to(ROOT).as_posix(): hashes[p] if p in hashes else digest(p.read_bytes())
+                  inputs={p.relative_to(ROOT).as_posix(): hashes[p] if p in hashes else sha256_file(p)
                           for p in inputs}, files=files)
     # Only retire known v1 copies after every replacement has been written and read back.
     if not verify:
@@ -317,12 +324,19 @@ def build(output, verify, locales=LANGS):
             stale = output / "common/vn" / name
             if stale.exists():
                 require(stale.resolve().is_relative_to(output) and
-                        digest(stale.read_bytes()) == manifest["files"][name]["sha256"], stale)
+                        sha256_file(stale) == manifest["files"][name]["sha256"], stale)
                 stale.unlink()
-    actual = {p.relative_to(output).as_posix() for lang in ("common", *locales)
-              for p in (output / lang).rglob("*") if p.is_file()}
+    layers = {"common", *locales}
+    actual = set()
+    has_wav = False
+    for name in iter_relative_files(output):
+        layer, slash, _ = name.partition("/")
+        if slash and layer in layers:
+            actual.add(name)
+        if name.lower().endswith(".wav"):
+            has_wav = True
     require(actual == files.keys() - {"review_credits_ui.png"}, "Unexpected layer files")
-    require(not any(p.is_file() for p in output.rglob("*.wav")), "Stale VN WAV output")
+    require(not has_wav, "Stale VN WAV output")
     emit(output / "vn_v2_manifest.json", encode(result))
     print("Verified" if verify else "Built", output, Counter(p.split("/")[0] for p in actual), checks)
 

@@ -1,0 +1,234 @@
+{
+  "source_sha256": "48ac8c210cef15d9c06f421e15f42000202368de4be9c2d4bb7752a5526273c6",
+  "duration_ms": 137840,
+  "cues": [
+    {
+      "start_ms": 8100,
+      "end_ms": 9220,
+      "speaker": "arc",
+      "spa": "¡Holaaa!"
+    },
+    {
+      "start_ms": 9625,
+      "end_ms": 12370,
+      "speaker": "arc",
+      "spa": "¿Siguen vivas, chicas?"
+    },
+    {
+      "start_ms": 12925,
+      "end_ms": 17705,
+      "speaker": "ries",
+      "spa": "Sí... Me retumban en la cabeza las campanas de vísperas..."
+    },
+    {
+      "start_ms": 17785,
+      "end_ms": 19875,
+      "speaker": "sion",
+      "spa": "Sin daños graves."
+    },
+    {
+      "start_ms": 19955,
+      "end_ms": 23660,
+      "speaker": "satsuki",
+      "spa": "Uf... Más o menos bien..."
+    },
+    {
+      "start_ms": 23740,
+      "end_ms": 26265,
+      "speaker": "arc",
+      "spa": "Sí, son tan resistentes como pensaba."
+    },
+    {
+      "start_ms": 26460,
+      "end_ms": 28580,
+      "speaker": "arc",
+      "spa": "Bueno, ¿nadamos un rato?"
+    },
+    {
+      "start_ms": 28660,
+      "end_ms": 30620,
+      "speaker": "sion",
+      "spa": "Sería más prudente abstenernos."
+    },
+    {
+      "start_ms": 30700,
+      "end_ms": 34190,
+      "speaker": "sion",
+      "spa": "La arena del fondo se levantó y el mar es puro lodo."
+    },
+    {
+      "start_ms": 34270,
+      "end_ms": 37860,
+      "speaker": "sion",
+      "spa": "Me preocupa qué contiene ese líquido tan rojo que suelta el robot."
+    },
+    {
+      "start_ms": 38115,
+      "end_ms": 40740,
+      "speaker": "satsuki",
+      "spa": "Ay, mejor paso..."
+    },
+    {
+      "start_ms": 40820,
+      "end_ms": 44055,
+      "speaker": "ries",
+      "spa": "Chicas, tengo otra mala noticia."
+    },
+    {
+      "start_ms": 44135,
+      "end_ms": 46285,
+      "speaker": "sion",
+      "spa": "¿Qué ocurre, Ries?"
+    },
+    {
+      "start_ms": 46470,
+      "end_ms": 52020,
+      "speaker": "ries",
+      "spa": "Parece que el frasco de removedor del sellador impermeable recibió un buen golpe."
+    },
+    {
+      "start_ms": 52100,
+      "end_ms": 54955,
+      "speaker": "arc",
+      "spa": "¿Mmm? ¿Y qué pasa?"
+    },
+    {
+      "start_ms": 55035,
+      "end_ms": 57440,
+      "speaker": "arc",
+      "spa": "Si el líquido está bien, no importa, ¿no?"
+    },
+    {
+      "start_ms": 57520,
+      "end_ms": 65260,
+      "speaker": "satsuki",
+      "spa": "Ah, eh... ¿Sion? ¿Qué probabilidad hay de que salgamos ilesas?"
+    },
+    {
+      "start_ms": 65340,
+      "end_ms": 66590,
+      "speaker": "sion",
+      "spa": "Un 10 % como máximo."
+    },
+    {
+      "start_ms": 66670,
+      "end_ms": 68965,
+      "speaker": "sion",
+      "spa": "A un Ancestro Verdadero quizá le dé tiempo,"
+    },
+    {
+      "start_ms": 69045,
+      "end_ms": 72825,
+      "speaker": "sion",
+      "spa": "pero a nuestra velocidad es casi imposible escapar de la explosión."
+    },
+    {
+      "start_ms": 72950,
+      "end_ms": 74065,
+      "speaker": "sion",
+      "spa": "Por tanto..."
+    },
+    {
+      "start_ms": 74145,
+      "end_ms": 76700,
+      "speaker": "ries",
+      "spa": "Cierto. ¡A ver...! Listo."
+    },
+    {
+      "start_ms": 76800,
+      "end_ms": 78500,
+      "speaker": "arc",
+      "spa": "¿Eh? ¿Un apretón de manos?"
+    },
+    {
+      "start_ms": 78600,
+      "end_ms": 80450,
+      "speaker": "arc",
+      "spa": "Bueno, pero ¿a qué viene eso?"
+    },
+    {
+      "start_ms": 80560,
+      "end_ms": 83450,
+      "speaker": "arc",
+      "spa": "¿Eh? ¿También tú, Sion? ¿Y tú, Sacchin?"
+    },
+    {
+      "start_ms": 83675,
+      "end_ms": 85060,
+      "speaker": "arc",
+      "spa": "Ay, vamos..."
+    },
+    {
+      "start_ms": 85365,
+      "end_ms": 87640,
+      "speaker": "arc",
+      "spa": "¡Me hacen sonrojar!"
+    },
+    {
+      "start_ms": 87720,
+      "end_ms": 95020,
+      "speaker": "arc",
+      "spa": "Oigan... ¡¿Por qué sale plasma de la bolsa del removedooor?!"
+    },
+    {
+      "start_ms": 95100,
+      "end_ms": 97000,
+      "speaker": "satsuki",
+      "spa": "¡Contamos contigo, Arcueid!"
+    },
+    {
+      "start_ms": 97245,
+      "end_ms": 100625,
+      "speaker": "sion",
+      "spa": "Una pequeña explosión no debería afectarle."
+    },
+    {
+      "start_ms": 100705,
+      "end_ms": 105910,
+      "speaker": "sion",
+      "spa": "Y no me malinterprete. Apenas le doy importancia a que huyera sola hace un rato."
+    },
+    {
+      "start_ms": 105990,
+      "end_ms": 109320,
+      "speaker": "sion",
+      "spa": "Mi decisión se basa en un criterio puramente racional."
+    },
+    {
+      "start_ms": 109400,
+      "end_ms": 110515,
+      "speaker": "arc",
+      "spa": "¡¿Quééé?!"
+    },
+    {
+      "start_ms": 110595,
+      "end_ms": 112560,
+      "speaker": "arc",
+      "spa": "¡No, que con eso no puedo!"
+    },
+    {
+      "start_ms": 112640,
+      "end_ms": 115275,
+      "speaker": "arc",
+      "spa": "¡No resisto explosiones que dañen el ambiente!"
+    },
+    {
+      "start_ms": 115355,
+      "end_ms": 116840,
+      "speaker": "arc",
+      "spa": "¡Oigan, suéltenme!"
+    },
+    {
+      "start_ms": 116840,
+      "end_ms": 119920,
+      "speaker": "arc",
+      "spa": "¡De pronto me vuelven recuerdos muy dolorosos!"
+    },
+    {
+      "start_ms": 120000,
+      "end_ms": 121990,
+      "speaker": "arc",
+      "spa": "¡Aaaaaah!"
+    }
+  ]
+}

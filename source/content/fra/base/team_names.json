@@ -1,0 +1,2482 @@
+[
+  {
+    "index": 0,
+    "pair": "00+00",
+    "fra": "Alchimistes d'Atlas"
+  },
+  {
+    "index": 1,
+    "pair": "00+01",
+    "fra": "Vraie Ancêtre et alchimiste"
+  },
+  {
+    "index": 2,
+    "pair": "00+02",
+    "fra": "Ni vie ni sang"
+  },
+  {
+    "index": 3,
+    "pair": "00+03",
+    "fra": "Demoiselle et alchimiste"
+  },
+  {
+    "index": 4,
+    "pair": "00+05",
+    "fra": "Nos deux personnages se ressemblent."
+  },
+  {
+    "index": 5,
+    "pair": "00+06",
+    "fra": "Les deux grandes savantes du sous-sol des Tohno"
+  },
+  {
+    "index": 6,
+    "pair": "00+07",
+    "fra": "Le Songe d'une nuit d'été"
+  },
+  {
+    "index": 7,
+    "pair": "00+08",
+    "fra": "Coup de pied sino-égyptien"
+  },
+  {
+    "index": 8,
+    "pair": "00+09",
+    "fra": "Code : Ouroboros"
+  },
+  {
+    "index": 9,
+    "pair": "00+10",
+    "fra": "Avidité et gloutonnerie"
+  },
+  {
+    "index": 10,
+    "pair": "00+11",
+    "fra": "La nuit de TATARI"
+  },
+  {
+    "index": 11,
+    "pair": "00+12",
+    "fra": "Virus et patiente"
+  },
+  {
+    "index": 12,
+    "pair": "00+13",
+    "fra": "Demoiselle au caractère bien trempé et alchimiste"
+  },
+  {
+    "index": 13,
+    "pair": "00+14",
+    "fra": "Scientifiquement impossible"
+  },
+  {
+    "index": 14,
+    "pair": "00+15",
+    "fra": "Assassin et alchimiste"
+  },
+  {
+    "index": 15,
+    "pair": "00+16",
+    "fra": "Alchimie et gigantisme : une erreur de taille"
+  },
+  {
+    "index": 16,
+    "pair": "00+17",
+    "fra": "L'Alliance de la Ruelle originelle"
+  },
+  {
+    "index": 17,
+    "pair": "00+18",
+    "fra": "Succube et alchimiste"
+  },
+  {
+    "index": 18,
+    "pair": "00+19",
+    "fra": "Pistolet d'Atlas et Écriture"
+  },
+  {
+    "index": 19,
+    "pair": "00+20",
+    "fra": "Biologiquement impossible"
+  },
+  {
+    "index": 20,
+    "pair": "00+22",
+    "fra": "Klein Magis"
+  },
+  {
+    "index": 21,
+    "pair": "00+23",
+    "fra": "Deuxième Alliance de la Ruelle"
+  },
+  {
+    "index": 22,
+    "pair": "00+25",
+    "fra": "Là, c'est galactiquement impossible"
+  },
+  {
+    "index": 23,
+    "pair": "00+27",
+    "fra": "Le chat-robot noir surpasse les armes d'Atlas"
+  },
+  {
+    "index": 24,
+    "pair": "00+28",
+    "fra": "Alliés taciturnes"
+  },
+  {
+    "index": 25,
+    "pair": "00+29",
+    "fra": "Duel de cerveaux entre académies"
+  },
+  {
+    "index": 26,
+    "pair": "00+30",
+    "fra": "Alliance de la Ruelle"
+  },
+  {
+    "index": 27,
+    "pair": "00+31",
+    "fra": "Le serpent et l'équation"
+  },
+  {
+    "index": 28,
+    "pair": "00+32",
+    "fra": "Moi, au terme des calculs"
+  },
+  {
+    "index": 29,
+    "pair": "00+33",
+    "fra": "Etherlite et Perception de la Mort"
+  },
+  {
+    "index": 30,
+    "pair": "00+51",
+    "fra": "Atlas et l'âme de la Planète"
+  },
+  {
+    "index": 31,
+    "pair": "01+01",
+    "fra": "Princesse des Vrais Ancêtres"
+  },
+  {
+    "index": 32,
+    "pair": "01+02",
+    "fra": "Amitié féminine : coup de poing d'une mégatonne"
+  },
+  {
+    "index": 33,
+    "pair": "01+03",
+    "fra": "Demoiselle et princesse"
+  },
+  {
+    "index": 34,
+    "pair": "01+05",
+    "fra": "Servante et princesse"
+  },
+  {
+    "index": 35,
+    "pair": "01+06",
+    "fra": "Duo « Tout est permis tant qu'on s'amuse ! »"
+  },
+  {
+    "index": 36,
+    "pair": "01+07",
+    "fra": "Amants au clair de lune"
+  },
+  {
+    "index": 37,
+    "pair": "01+08",
+    "fra": "Mon maître est une vampire lunatique"
+  },
+  {
+    "index": 38,
+    "pair": "01+09",
+    "fra": "Mille ans de peine perdue"
+  },
+  {
+    "index": 39,
+    "pair": "01+10",
+    "fra": "Vraie Ancêtre et Chaos"
+  },
+  {
+    "index": 40,
+    "pair": "01+11",
+    "fra": "Vampires d'or et de pourpre"
+  },
+  {
+    "index": 41,
+    "pair": "01+12",
+    "fra": "Princesses du Château Millénaire"
+  },
+  {
+    "index": 42,
+    "pair": "01+13",
+    "fra": "Dame de sang et princesse vampire"
+  },
+  {
+    "index": 43,
+    "pair": "01+14",
+    "fra": "Mech-Hisui, le robot vampire"
+  },
+  {
+    "index": 44,
+    "pair": "01+15",
+    "fra": "Un mort qui marche"
+  },
+  {
+    "index": 45,
+    "pair": "01+16",
+    "fra": "Duel d'héroïnes taille XXL ?!"
+  },
+  {
+    "index": 46,
+    "pair": "01+17",
+    "fra": "La vraie équipe du chat et de la souris"
+  },
+  {
+    "index": 47,
+    "pair": "01+18",
+    "fra": "L'équipe originelle des minous"
+  },
+  {
+    "index": 48,
+    "pair": "01+19",
+    "fra": "Princesse et chasseuse de vampires"
+  },
+  {
+    "index": 49,
+    "pair": "01+20",
+    "fra": "Super Shingettan Tsukihime"
+  },
+  {
+    "index": 50,
+    "pair": "01+22",
+    "fra": "Duel au sommet"
+  },
+  {
+    "index": 51,
+    "pair": "01+23",
+    "fra": "L'équipe des minous qui se mordent entre eux"
+  },
+  {
+    "index": 52,
+    "pair": "01+25",
+    "fra": "Hé, le chat, arrête de fumer !"
+  },
+  {
+    "index": 53,
+    "pair": "01+27",
+    "fra": "Vraie Ancêtre et super chat-robot brise-galaxies"
+  },
+  {
+    "index": 54,
+    "pair": "01+28",
+    "fra": "20 010 000 de puissance"
+  },
+  {
+    "index": 55,
+    "pair": "01+29",
+    "fra": "La princesse visite l'école"
+  },
+  {
+    "index": 56,
+    "pair": "01+30",
+    "fra": "Princesse blanche et chevalier au bouclier"
+  },
+  {
+    "index": 57,
+    "pair": "01+31",
+    "fra": "Vraie Ancêtre et Apôtre Mort, destins liés"
+  },
+  {
+    "index": 58,
+    "pair": "01+32",
+    "fra": "Pierre philosophale de la ruine et princesse des Vrais Ancêtres"
+  },
+  {
+    "index": 59,
+    "pair": "01+33",
+    "fra": "Princesse et fille de la frontière"
+  },
+  {
+    "index": 60,
+    "pair": "01+51",
+    "fra": "Vraies Ancêtres blanche et rouge"
+  },
+  {
+    "index": 61,
+    "pair": "02+02",
+    "fra": "Exécuteurs de l'Agence d'Inhumation"
+  },
+  {
+    "index": 62,
+    "pair": "02+03",
+    "fra": "D'une grâce plus relevée que les cimes"
+  },
+  {
+    "index": 63,
+    "pair": "02+05",
+    "fra": "Tirez ! Tirez ! Tirez !"
+  },
+  {
+    "index": 64,
+    "pair": "02+06",
+    "fra": "La guerre du curry"
+  },
+  {
+    "index": 65,
+    "pair": "02+07",
+    "fra": "Lunettes assorties"
+  },
+  {
+    "index": 66,
+    "pair": "02+08",
+    "fra": "Pas encore de curry pour moi"
+  },
+  {
+    "index": 67,
+    "pair": "02+09",
+    "fra": "Croisade sur la route du sang"
+  },
+  {
+    "index": 68,
+    "pair": "02+10",
+    "fra": "Chaos et l'Exécuteur"
+  },
+  {
+    "index": 69,
+    "pair": "02+11",
+    "fra": "Reconquête de la route du sang"
+  },
+  {
+    "index": 70,
+    "pair": "02+12",
+    "fra": "Bourreaux en noir et blanc"
+  },
+  {
+    "index": 71,
+    "pair": "02+13",
+    "fra": "Comité de défense des nuits de Misaki"
+  },
+  {
+    "index": 72,
+    "pair": "02+14",
+    "fra": "Mécha et curry"
+  },
+  {
+    "index": 73,
+    "pair": "02+15",
+    "fra": "L'express de la nuit lunaire"
+  },
+  {
+    "index": 74,
+    "pair": "02+16",
+    "fra": "Demoiselle géante et senpai du curry"
+  },
+  {
+    "index": 75,
+    "pair": "02+17",
+    "fra": "L'aigle et la souris"
+  },
+  {
+    "index": 76,
+    "pair": "02+18",
+    "fra": "Tu ne tenteras point ton prochain"
+  },
+  {
+    "index": 77,
+    "pair": "02+19",
+    "fra": "Libération totale de la Septième Écriture"
+  },
+  {
+    "index": 78,
+    "pair": "02+20",
+    "fra": "Expliquez-moi, prof Chiel !"
+  },
+  {
+    "index": 79,
+    "pair": "02+22",
+    "fra": "Grandes sœurs, fines gâchettes"
+  },
+  {
+    "index": 80,
+    "pair": "02+23",
+    "fra": "Spectacle de rêve : le gâteau au curry"
+  },
+  {
+    "index": 81,
+    "pair": "02+25",
+    "fra": "Explique, prof Neco-Chaos !"
+  },
+  {
+    "index": 82,
+    "pair": "02+27",
+    "fra": "Agence d'Inhumation : récupérer la mystérieuse arme féline géante"
+  },
+  {
+    "index": 83,
+    "pair": "02+28",
+    "fra": "L'oni et l'arc"
+  },
+  {
+    "index": 84,
+    "pair": "02+29",
+    "fra": "Club du curry après les cours"
+  },
+  {
+    "index": 85,
+    "pair": "02+30",
+    "fra": "Exécuteur et chevalier au bouclier"
+  },
+  {
+    "index": 86,
+    "pair": "02+31",
+    "fra": "Le réincarné et l'Exécuteur"
+  },
+  {
+    "index": 87,
+    "pair": "02+32",
+    "fra": "Sainte Église : unité de scellement de la Pierre philosophale hérétique"
+  },
+  {
+    "index": 88,
+    "pair": "02+33",
+    "fra": "Clés Noires et lame nue"
+  },
+  {
+    "index": 89,
+    "pair": "02+51",
+    "fra": "Agence d'Inhumation et princesse de la Planète"
+  },
+  {
+    "index": 90,
+    "pair": "03+03",
+    "fra": "La cheffe des Tohno vous convient-elle ?"
+  },
+  {
+    "index": 91,
+    "pair": "03+05",
+    "fra": "Maîtresse et servante (hiérarchie respectée)"
+  },
+  {
+    "index": 92,
+    "pair": "03+06",
+    "fra": "Maîtresse et servante (hiérarchie délicate)"
+  },
+  {
+    "index": 93,
+    "pair": "03+07",
+    "fra": "Frère et sœur soudés malgré tout"
+  },
+  {
+    "index": 94,
+    "pair": "03+08",
+    "fra": "Sœurs rouges sous tension !"
+  },
+  {
+    "index": 95,
+    "pair": "03+09",
+    "fra": "Giselle de cauchemar"
+  },
+  {
+    "index": 96,
+    "pair": "03+10",
+    "fra": "Gloutonnerie et refoulement"
+  },
+  {
+    "index": 97,
+    "pair": "03+11",
+    "fra": "Demoiselles buveuses de sang"
+  },
+  {
+    "index": 98,
+    "pair": "03+12",
+    "fra": "Roi-démon et demoiselle"
+  },
+  {
+    "index": 99,
+    "pair": "03+13",
+    "fra": "Pulsion d'Inversion"
+  },
+  {
+    "index": 100,
+    "pair": "03+14",
+    "fra": "Chaos dans la chaîne de commandement"
+  },
+  {
+    "index": 101,
+    "pair": "03+15",
+    "fra": "... De temps en temps, ce n'est pas si mal."
+  },
+  {
+    "index": 102,
+    "pair": "03+16",
+    "fra": "Ce double que je ne voulais pas voir"
+  },
+  {
+    "index": 103,
+    "pair": "03+17",
+    "fra": "Soit, mais comme servante."
+  },
+  {
+    "index": 104,
+    "pair": "03+18",
+    "fra": "La matriarche et son chat"
+  },
+  {
+    "index": 105,
+    "pair": "03+19",
+    "fra": "Prison de Cheveux et Écriture"
+  },
+  {
+    "index": 106,
+    "pair": "03+20",
+    "fra": "Incompatibles"
+  },
+  {
+    "index": 107,
+    "pair": "03+22",
+    "fra": "Demoiselle et Magicienne"
+  },
+  {
+    "index": 108,
+    "pair": "03+23",
+    "fra": "Club des demoiselles, volet caractère"
+  },
+  {
+    "index": 109,
+    "pair": "03+25",
+    "fra": "Radicalement incompatibles"
+  },
+  {
+    "index": 110,
+    "pair": "03+27",
+    "fra": "La forteresse du chat maléfique laisse même la matriarche sans voix"
+  },
+  {
+    "index": 111,
+    "pair": "03+28",
+    "fra": "Descendants des oni"
+  },
+  {
+    "index": 112,
+    "pair": "03+29",
+    "fra": "Académie Asagami pour jeunes filles"
+  },
+  {
+    "index": 113,
+    "pair": "03+30",
+    "fra": "Un duel d'entraînement par semaine"
+  },
+  {
+    "index": 114,
+    "pair": "03+31",
+    "fra": "La fatalité des Tohno"
+  },
+  {
+    "index": 115,
+    "pair": "03+32",
+    "fra": "Rouge qui dérobe et sable qui accumule les souvenirs"
+  },
+  {
+    "index": 116,
+    "pair": "03+33",
+    "fra": "Héritières des Tohno et des Ryougi"
+  },
+  {
+    "index": 117,
+    "pair": "03+51",
+    "fra": "Dîner de la matriarche et de la princesse"
+  },
+  {
+    "index": 118,
+    "pair": "05+05",
+    "fra": "Servantes du manoir"
+  },
+  {
+    "index": 119,
+    "pair": "05+06",
+    "fra": "Hisui et Kohaku"
+  },
+  {
+    "index": 120,
+    "pair": "05+07",
+    "fra": "Vous êtes mon maître"
+  },
+  {
+    "index": 121,
+    "pair": "05+08",
+    "fra": "Fille aux poings de fer et rideau de fer"
+  },
+  {
+    "index": 122,
+    "pair": "05+09",
+    "fra": "Alice au pays de TATARI"
+  },
+  {
+    "index": 123,
+    "pair": "05+10",
+    "fra": "Le dandy et la servante"
+  },
+  {
+    "index": 124,
+    "pair": "05+11",
+    "fra": "Sion TATARI et le pays des servantes dures à cuire"
+  },
+  {
+    "index": 125,
+    "pair": "05+12",
+    "fra": "Alice au pays du Roi-démon"
+  },
+  {
+    "index": 126,
+    "pair": "05+13",
+    "fra": "Aventures autour de la matriarche espiègle"
+  },
+  {
+    "index": 127,
+    "pair": "05+14",
+    "fra": "Laquelle est la vraie ?"
+  },
+  {
+    "index": 128,
+    "pair": "05+15",
+    "fra": "Meurtre au Manoir des Tohno"
+  },
+  {
+    "index": 129,
+    "pair": "05+16",
+    "fra": "Mlle Akiha, le manoir s'écroule !"
+  },
+  {
+    "index": 130,
+    "pair": "05+17",
+    "fra": "Les grandes timides"
+  },
+  {
+    "index": 131,
+    "pair": "05+18",
+    "fra": "Colocataires taciturnes"
+  },
+  {
+    "index": 132,
+    "pair": "05+19",
+    "fra": "Ménage et purification"
+  },
+  {
+    "index": 133,
+    "pair": "05+20",
+    "fra": "Même pas peur, même pas peur"
+  },
+  {
+    "index": 134,
+    "pair": "05+22",
+    "fra": "Magiciennes du café Mailish"
+  },
+  {
+    "index": 135,
+    "pair": "05+23",
+    "fra": "Le gâteau aux prunes ? Impardonnable !"
+  },
+  {
+    "index": 136,
+    "pair": "05+25",
+    "fra": "Fumer nuit à votre santé."
+  },
+  {
+    "index": 137,
+    "pair": "05+27",
+    "fra": "Servante impassible et chat d'acier immortel"
+  },
+  {
+    "index": 138,
+    "pair": "05+28",
+    "fra": "Les taiseux"
+  },
+  {
+    "index": 139,
+    "pair": "05+29",
+    "fra": "Mademoiselle, je viens vous chercher."
+  },
+  {
+    "index": 140,
+    "pair": "05+30",
+    "fra": "Manoir sous bonne garde"
+  },
+  {
+    "index": 141,
+    "pair": "05+31",
+    "fra": "Serpents non admis"
+  },
+  {
+    "index": 142,
+    "pair": "05+32",
+    "fra": "Servante silencieuse et sablier éternel"
+  },
+  {
+    "index": 143,
+    "pair": "05+33",
+    "fra": "Confions la cuisine à Mlle Shiki"
+  },
+  {
+    "index": 144,
+    "pair": "05+51",
+    "fra": "Servante du Château Millénaire"
+  },
+  {
+    "index": 145,
+    "pair": "06+06",
+    "fra": "Le diable en tablier"
+  },
+  {
+    "index": 146,
+    "pair": "06+07",
+    "fra": "Pitié, pas de piqûre !"
+  },
+  {
+    "index": 147,
+    "pair": "06+08",
+    "fra": "Kohaku, elle est trop forte !"
+  },
+  {
+    "index": 148,
+    "pair": "06+09",
+    "fra": "Scénariste et réalisateur dans la lune"
+  },
+  {
+    "index": 149,
+    "pair": "06+10",
+    "fra": "La stratège et le Chaos"
+  },
+  {
+    "index": 150,
+    "pair": "06+11",
+    "fra": "Comité pour renverser le monde"
+  },
+  {
+    "index": 151,
+    "pair": "06+12",
+    "fra": "Kohakucchi, dompteuse de démons"
+  },
+  {
+    "index": 152,
+    "pair": "06+13",
+    "fra": "C'est sûr, on vous mène en bateau"
+  },
+  {
+    "index": 153,
+    "pair": "06+14",
+    "fra": "La technologie terrifiante de Kohaku"
+  },
+  {
+    "index": 154,
+    "pair": "06+15",
+    "fra": "Maître et servante (le jour où le diable perd)"
+  },
+  {
+    "index": 155,
+    "pair": "06+16",
+    "fra": "4e style : un coup de Kohaku"
+  },
+  {
+    "index": 156,
+    "pair": "06+17",
+    "fra": "Et un pion de plus pour moi !"
+  },
+  {
+    "index": 157,
+    "pair": "06+18",
+    "fra": "Complices en cuisine"
+  },
+  {
+    "index": 158,
+    "pair": "06+19",
+    "fra": "Sept outils et Septième Écriture"
+  },
+  {
+    "index": 159,
+    "pair": "06+20",
+    "fra": "Ce duo, c'est fini !"
+  },
+  {
+    "index": 160,
+    "pair": "06+22",
+    "fra": "Tireuses de ficelles au sourire diabolique"
+  },
+  {
+    "index": 161,
+    "pair": "06+23",
+    "fra": "Rivales en secret"
+  },
+  {
+    "index": 162,
+    "pair": "06+25",
+    "fra": "Hé, Tablier, allume ma clope !"
+  },
+  {
+    "index": 163,
+    "pair": "06+27",
+    "fra": "Mlle Kohaku, vous êtes allée trop loin dans les modifications !"
+  },
+  {
+    "index": 164,
+    "pair": "06+28",
+    "fra": "Le tournesol et le lion"
+  },
+  {
+    "index": 165,
+    "pair": "06+29",
+    "fra": "Bento expérimental"
+  },
+  {
+    "index": 166,
+    "pair": "06+30",
+    "fra": "Et si on modifiait votre bouclier ?"
+  },
+  {
+    "index": 167,
+    "pair": "06+31",
+    "fra": "Élixir de jeunesse et de vie éternelles"
+  },
+  {
+    "index": 168,
+    "pair": "06+32",
+    "fra": "Sourire d'apothicaire et sable d'or alchimique"
+  },
+  {
+    "index": 169,
+    "pair": "06+33",
+    "fra": "Balai de bambou et katana"
+  },
+  {
+    "index": 170,
+    "pair": "06+51",
+    "fra": "Opération grand ménage au Château Millénaire"
+  },
+  {
+    "index": 171,
+    "pair": "07+07",
+    "fra": "Transpercer la lune"
+  },
+  {
+    "index": 172,
+    "pair": "07+08",
+    "fra": "À l'assaut du paradis chinois !"
+  },
+  {
+    "index": 173,
+    "pair": "07+09",
+    "fra": "Meurtre dans les règles"
+  },
+  {
+    "index": 174,
+    "pair": "07+10",
+    "fra": "Celui qui dompte le Chaos"
+  },
+  {
+    "index": 175,
+    "pair": "07+11",
+    "fra": "Le festin est juste sous mes yeux"
+  },
+  {
+    "index": 176,
+    "pair": "07+12",
+    "fra": "Apoptose à plein régime"
+  },
+  {
+    "index": 177,
+    "pair": "07+13",
+    "fra": "Frère divin et sœur oni"
+  },
+  {
+    "index": 178,
+    "pair": "07+14",
+    "fra": "Foreuses et rayons, le rêve de tous"
+  },
+  {
+    "index": 179,
+    "pair": "07+15",
+    "fra": "La lune des sept nuits"
+  },
+  {
+    "index": 180,
+    "pair": "07+16",
+    "fra": "Tu es prêt, mon frère ?"
+  },
+  {
+    "index": 181,
+    "pair": "07+17",
+    "fra": "Amour à sens unique, toujours à distance zéro"
+  },
+  {
+    "index": 182,
+    "pair": "07+18",
+    "fra": "Un si beau rêve éveillé"
+  },
+  {
+    "index": 183,
+    "pair": "07+19",
+    "fra": "Senpai, ce n'est pas lourd ?"
+  },
+  {
+    "index": 184,
+    "pair": "07+20",
+    "fra": "Hé, binoclard ! Ouvre la boîte de pâtée au couteau !"
+  },
+  {
+    "index": 185,
+    "pair": "07+22",
+    "fra": "Justiciers S.A. (PDG et secrétaire)"
+  },
+  {
+    "index": 186,
+    "pair": "07+23",
+    "fra": "Cendrillon blanche comme neige"
+  },
+  {
+    "index": 187,
+    "pair": "07+25",
+    "fra": "Découpe en 666 morceaux"
+  },
+  {
+    "index": 188,
+    "pair": "07+27",
+    "fra": "Œil Mystique de Perception de la Mort contre 666 l'immortel"
+  },
+  {
+    "index": 189,
+    "pair": "07+28",
+    "fra": "Clair reflet de lune sur l'eau"
+  },
+  {
+    "index": 190,
+    "pair": "07+29",
+    "fra": "Pas de détour, mon frère."
+  },
+  {
+    "index": 191,
+    "pair": "07+30",
+    "fra": "Couteau et bouclier à cordes"
+  },
+  {
+    "index": 192,
+    "pair": "07+31",
+    "fra": "Perception de la Mort et réincarnation"
+  },
+  {
+    "index": 193,
+    "pair": "07+32",
+    "fra": "Lignes de Mort et sable qui calcule la fin du monde"
+  },
+  {
+    "index": 194,
+    "pair": "07+33",
+    "fra": "Double Perception de la Mort"
+  },
+  {
+    "index": 195,
+    "pair": "07+51",
+    "fra": "La princesse et le garçon qui a tué la lune"
+  },
+  {
+    "index": 196,
+    "pair": "08+08",
+    "fra": "Petite Chinoise à l'assaut !"
+  },
+  {
+    "index": 197,
+    "pair": "08+09",
+    "fra": "Monsieur le réalisateur, un film Ecole ensuite ?"
+  },
+  {
+    "index": 198,
+    "pair": "08+10",
+    "fra": "Un zoo sans panda géant"
+  },
+  {
+    "index": 199,
+    "pair": "08+11",
+    "fra": "Super-héroïne du quartier chinois"
+  },
+  {
+    "index": 200,
+    "pair": "08+12",
+    "fra": "Super Nana et grande dame"
+  },
+  {
+    "index": 201,
+    "pair": "08+13",
+    "fra": "Petite sœur oni et petite sœur à l'assaut"
+  },
+  {
+    "index": 202,
+    "pair": "08+14",
+    "fra": "Le poing du mannequin de bois de Miyako"
+  },
+  {
+    "index": 203,
+    "pair": "08+15",
+    "fra": "La longue route du panda"
+  },
+  {
+    "index": 204,
+    "pair": "08+16",
+    "fra": "Minuscule combattante et grande sœur géante"
+  },
+  {
+    "index": 205,
+    "pair": "08+17",
+    "fra": "La cousine et la camarade de classe"
+  },
+  {
+    "index": 206,
+    "pair": "08+18",
+    "fra": "La fillette et le chat noir"
+  },
+  {
+    "index": 207,
+    "pair": "08+19",
+    "fra": "Bajiquan et Septième Écriture"
+  },
+  {
+    "index": 208,
+    "pair": "08+20",
+    "fra": "Rivales prédestinées"
+  },
+  {
+    "index": 209,
+    "pair": "08+22",
+    "fra": "Duo inédit : thaumaturgie et kung-fu"
+  },
+  {
+    "index": 210,
+    "pair": "08+23",
+    "fra": "La fillette et le chat blanc"
+  },
+  {
+    "index": 211,
+    "pair": "08+25",
+    "fra": "Rivaux du Chaos"
+  },
+  {
+    "index": 212,
+    "pair": "08+27",
+    "fra": "Un coup de bajiquan pour le super chat-robot"
+  },
+  {
+    "index": 213,
+    "pair": "08+28",
+    "fra": "Shugendô, kung-fu et tout ça"
+  },
+  {
+    "index": 214,
+    "pair": "08+29",
+    "fra": "À qui le grand frère ? La revanche !"
+  },
+  {
+    "index": 215,
+    "pair": "08+30",
+    "fra": "Tu me prêtes ton bouclier, grande sœur ?"
+  },
+  {
+    "index": 216,
+    "pair": "08+31",
+    "fra": "Bajiquan contre foudre"
+  },
+  {
+    "index": 217,
+    "pair": "08+32",
+    "fra": "La petite combattante défie le géant de sable"
+  },
+  {
+    "index": 218,
+    "pair": "08+33",
+    "fra": "Même à mains nues, je suis forte !"
+  },
+  {
+    "index": 219,
+    "pair": "08+51",
+    "fra": "Princesse et jeune adepte du kung-fu"
+  },
+  {
+    "index": 220,
+    "pair": "09+09",
+    "fra": "Nuit du mensonge sanglant"
+  },
+  {
+    "index": 221,
+    "pair": "09+10",
+    "fra": "Le titre des Anciens"
+  },
+  {
+    "index": 222,
+    "pair": "09+11",
+    "fra": "Sable des enfers et roi des mensonges"
+  },
+  {
+    "index": 223,
+    "pair": "09+12",
+    "fra": "Dernier acte du Grand-Guignol"
+  },
+  {
+    "index": 224,
+    "pair": "09+13",
+    "fra": "Film noir et métasadisme"
+  },
+  {
+    "index": 225,
+    "pair": "09+14",
+    "fra": "Le spectacle d'horreur du robot tueur"
+  },
+  {
+    "index": 226,
+    "pair": "09+15",
+    "fra": "Théâtre d'ombres et catholicisme"
+  },
+  {
+    "index": 227,
+    "pair": "09+16",
+    "fra": "Le théâtre géant des cauchemars"
+  },
+  {
+    "index": 228,
+    "pair": "09+17",
+    "fra": "Le réalisateur et la débutante"
+  },
+  {
+    "index": 229,
+    "pair": "09+18",
+    "fra": "Cauchemar et Succube"
+  },
+  {
+    "index": 230,
+    "pair": "09+19",
+    "fra": "Le marteau sacré pourfend la rumeur"
+  },
+  {
+    "index": 231,
+    "pair": "09+20",
+    "fra": "Un vrai cauchemar"
+  },
+  {
+    "index": 232,
+    "pair": "09+22",
+    "fra": "Briseuse de jeu et croupier"
+  },
+  {
+    "index": 233,
+    "pair": "09+23",
+    "fra": "Vestiges de TATARI"
+  },
+  {
+    "index": 234,
+    "pair": "09+25",
+    "fra": "Un cauchemar encore pire"
+  },
+  {
+    "index": 235,
+    "pair": "09+27",
+    "fra": "L'arme comique la plus redoutable de TATARI"
+  },
+  {
+    "index": 236,
+    "pair": "09+28",
+    "fra": "Troupe du silence"
+  },
+  {
+    "index": 237,
+    "pair": "09+29",
+    "fra": "Les sept mystères de l'académie de jeunes filles"
+  },
+  {
+    "index": 238,
+    "pair": "09+30",
+    "fra": "Trois ans après, réglons nos comptes"
+  },
+  {
+    "index": 239,
+    "pair": "09+31",
+    "fra": "TATARI et le serpent des réincarnations"
+  },
+  {
+    "index": 240,
+    "pair": "09+32",
+    "fra": "Le sable d'or hérite du cauchemar"
+  },
+  {
+    "index": 241,
+    "pair": "09+33",
+    "fra": "Les yeux qui voient le rideau tomber"
+  },
+  {
+    "index": 242,
+    "pair": "09+51",
+    "fra": "Lune Pourpre, dernier acte"
+  },
+  {
+    "index": 243,
+    "pair": "10+10",
+    "fra": "Bêtes du Chaos"
+  },
+  {
+    "index": 244,
+    "pair": "10+11",
+    "fra": "TATARI et Chaos"
+  },
+  {
+    "index": 245,
+    "pair": "10+12",
+    "fra": "Roi-démon et ration de secours"
+  },
+  {
+    "index": 246,
+    "pair": "10+13",
+    "fra": "Accros au sang"
+  },
+  {
+    "index": 247,
+    "pair": "10+14",
+    "fra": "Un mécha ? Je n'y avais pas pensé !"
+  },
+  {
+    "index": 248,
+    "pair": "10+15",
+    "fra": "Le cirque du carnage"
+  },
+  {
+    "index": 249,
+    "pair": "10+16",
+    "fra": "666 bêtes et la matriarche géante"
+  },
+  {
+    "index": 250,
+    "pair": "10+17",
+    "fra": "Le vétéran et la novice"
+  },
+  {
+    "index": 251,
+    "pair": "10+18",
+    "fra": "Succube et Chaos"
+  },
+  {
+    "index": 252,
+    "pair": "10+19",
+    "fra": "Le 666 et la Septième"
+  },
+  {
+    "index": 253,
+    "pair": "10+20",
+    "fra": "Le 667e petit compagnon"
+  },
+  {
+    "index": 254,
+    "pair": "10+22",
+    "fra": "Cosmos et Chaos"
+  },
+  {
+    "index": 255,
+    "pair": "10+23",
+    "fra": "Monsieur et Lolita"
+  },
+  {
+    "index": 256,
+    "pair": "10+25",
+    "fra": "Je suis si fatigué, Necotrasche..."
+  },
+  {
+    "index": 257,
+    "pair": "10+27",
+    "fra": "Le Chaos originel et le 666 d'acier"
+  },
+  {
+    "index": 258,
+    "pair": "10+28",
+    "fra": "L'oni et la bête"
+  },
+  {
+    "index": 259,
+    "pair": "10+29",
+    "fra": "Le zoo s'invite à l'académie de jeunes filles"
+  },
+  {
+    "index": 260,
+    "pair": "10+30",
+    "fra": "La meute et le bouclier sacré"
+  },
+  {
+    "index": 261,
+    "pair": "10+31",
+    "fra": "Chaos et le Serpent d'Akasha"
+  },
+  {
+    "index": 262,
+    "pair": "10+32",
+    "fra": "Bêtes du Chaos et sable calculateur de l'Ordre"
+  },
+  {
+    "index": 263,
+    "pair": "10+33",
+    "fra": "666 Lignes de Mort"
+  },
+  {
+    "index": 264,
+    "pair": "10+51",
+    "fra": "Princesse de la Planète et bête du Chaos"
+  },
+  {
+    "index": 265,
+    "pair": "11+11",
+    "fra": "Héritières de TATARI"
+  },
+  {
+    "index": 266,
+    "pair": "11+12",
+    "fra": "Bruits du désert, monde perdu"
+  },
+  {
+    "index": 267,
+    "pair": "11+13",
+    "fra": "Le sang se déchaîne"
+  },
+  {
+    "index": 268,
+    "pair": "11+14",
+    "fra": "... Aucun rapport avec TATARI, si ?"
+  },
+  {
+    "index": 269,
+    "pair": "11+15",
+    "fra": "Le Noble Tueur et la vampire"
+  },
+  {
+    "index": 270,
+    "pair": "11+16",
+    "fra": "Pulsions rouges et noires en folie"
+  },
+  {
+    "index": 271,
+    "pair": "11+17",
+    "fra": "Vampirisation en cours"
+  },
+  {
+    "index": 272,
+    "pair": "11+18",
+    "fra": "Cauchemar de Klein"
+  },
+  {
+    "index": 273,
+    "pair": "11+19",
+    "fra": "Un pieu pour la vampire"
+  },
+  {
+    "index": 274,
+    "pair": "11+20",
+    "fra": "Un chat ? Non, ça s'appelle un Neco."
+  },
+  {
+    "index": 275,
+    "pair": "11+22",
+    "fra": "TATARI et la Magicienne"
+  },
+  {
+    "index": 276,
+    "pair": "11+23",
+    "fra": "Créatrices de micromondes"
+  },
+  {
+    "index": 277,
+    "pair": "11+25",
+    "fra": "... Va t'excuser auprès de Hitchc*ck."
+  },
+  {
+    "index": 278,
+    "pair": "11+27",
+    "fra": "Vampire et arme féline ultime de taille cosmique"
+  },
+  {
+    "index": 279,
+    "pair": "11+28",
+    "fra": "Oni et vampire"
+  },
+  {
+    "index": 280,
+    "pair": "11+29",
+    "fra": "Pas de sang sur l'uniforme !"
+  },
+  {
+    "index": 281,
+    "pair": "11+30",
+    "fra": "Malgré tout, je te protégerai"
+  },
+  {
+    "index": 282,
+    "pair": "11+31",
+    "fra": "Le serpent tapi dans le sang"
+  },
+  {
+    "index": 283,
+    "pair": "11+32",
+    "fra": "Soif de sang et terminus d'Hermès"
+  },
+  {
+    "index": 284,
+    "pair": "11+33",
+    "fra": "La fin de la soif"
+  },
+  {
+    "index": 285,
+    "pair": "11+51",
+    "fra": "Lune Pourpre et soif de sang"
+  },
+  {
+    "index": 286,
+    "pair": "12+12",
+    "fra": "Vraies Ancêtres déchues"
+  },
+  {
+    "index": 287,
+    "pair": "12+13",
+    "fra": "Deux impératrices fanatiques"
+  },
+  {
+    "index": 288,
+    "pair": "12+14",
+    "fra": "Mécanoïdes, nouvelle armée du Roi-démon"
+  },
+  {
+    "index": 289,
+    "pair": "12+15",
+    "fra": "Le jour du Jugement"
+  },
+  {
+    "index": 290,
+    "pair": "12+16",
+    "fra": "Deux tyrans qui ont renoncé à la raison"
+  },
+  {
+    "index": 291,
+    "pair": "12+17",
+    "fra": "V.V.V."
+  },
+  {
+    "index": 292,
+    "pair": "12+18",
+    "fra": "Roi-démon et Succube"
+  },
+  {
+    "index": 293,
+    "pair": "12+19",
+    "fra": "Ordre d'abattre la Vraie Ancêtre en furie"
+  },
+  {
+    "index": 294,
+    "pair": "12+20",
+    "fra": "Sans ses traits de chat, ce n'est plus un Neco"
+  },
+  {
+    "index": 295,
+    "pair": "12+22",
+    "fra": "Roi-démon et Magicienne"
+  },
+  {
+    "index": 296,
+    "pair": "12+23",
+    "fra": "Esprits déchus"
+  },
+  {
+    "index": 297,
+    "pair": "12+25",
+    "fra": "Premier sous-fifre de l'armée du Roi-démon !"
+  },
+  {
+    "index": 298,
+    "pair": "12+27",
+    "fra": "Lune Pourpre et 666 fins du monde"
+  },
+  {
+    "index": 299,
+    "pair": "12+28",
+    "fra": "Oni et Roi-démon"
+  },
+  {
+    "index": 300,
+    "pair": "12+29",
+    "fra": "La princesse vampire enfreint le règlement scolaire"
+  },
+  {
+    "index": 301,
+    "pair": "12+30",
+    "fra": "Le bouclier sacré pare les griffes"
+  },
+  {
+    "index": 302,
+    "pair": "12+31",
+    "fra": "Pacte de sang, malédiction millénaire"
+  },
+  {
+    "index": 303,
+    "pair": "12+32",
+    "fra": "Princesse folle et sable qui abrite l'humanité"
+  },
+  {
+    "index": 304,
+    "pair": "12+33",
+    "fra": "La lame qui tranche la fureur"
+  },
+  {
+    "index": 305,
+    "pair": "12+51",
+    "fra": "Les deux visages de la Lune Pourpre"
+  },
+  {
+    "index": 306,
+    "pair": "13+13",
+    "fra": "Incarnation de la Maîtresse écarlate"
+  },
+  {
+    "index": 307,
+    "pair": "13+14",
+    "fra": "... Combien ça peut bien coûter... ?"
+  },
+  {
+    "index": 308,
+    "pair": "13+15",
+    "fra": "Frère et sœur en pleine Inversion"
+  },
+  {
+    "index": 309,
+    "pair": "13+16",
+    "fra": "Vermillon Écarlate, taille XXL"
+  },
+  {
+    "index": 310,
+    "pair": "13+17",
+    "fra": "Sacchin se déclare rivale au péril de sa vie"
+  },
+  {
+    "index": 311,
+    "pair": "13+18",
+    "fra": "Entre chats démons ?"
+  },
+  {
+    "index": 312,
+    "pair": "13+19",
+    "fra": "Maîtresse écarlate et marteau sacré noir"
+  },
+  {
+    "index": 313,
+    "pair": "13+20",
+    "fra": "Vrais complices, vrais chats démons"
+  },
+  {
+    "index": 314,
+    "pair": "13+22",
+    "fra": "... On se ressemble un peu, non ?"
+  },
+  {
+    "index": 315,
+    "pair": "13+23",
+    "fra": "Club des demoiselles, volet tsundere"
+  },
+  {
+    "index": 316,
+    "pair": "13+25",
+    "fra": "Je t'ai dit d'arrêter de fumer !"
+  },
+  {
+    "index": 317,
+    "pair": "13+27",
+    "fra": "Cheveux de feu et coup de patte-fusée"
+  },
+  {
+    "index": 318,
+    "pair": "13+28",
+    "fra": "Vermillon Écarlate"
+  },
+  {
+    "index": 319,
+    "pair": "13+29",
+    "fra": "Le règlement interdit les cheveux rouges ?"
+  },
+  {
+    "index": 320,
+    "pair": "13+30",
+    "fra": "Cheveux rouges et bouclier à cordes"
+  },
+  {
+    "index": 321,
+    "pair": "13+31",
+    "fra": "Le double karma des Tohno"
+  },
+  {
+    "index": 322,
+    "pair": "13+32",
+    "fra": "Inversion écarlate et nuage de sable et de cendres"
+  },
+  {
+    "index": 323,
+    "pair": "13+33",
+    "fra": "Au bout de l'Inversion, au-delà de la frontière"
+  },
+  {
+    "index": 324,
+    "pair": "13+51",
+    "fra": "Vermillon Écarlate et Lune Pourpre"
+  },
+  {
+    "index": 325,
+    "pair": "14+14",
+    "fra": "M × M × M × M"
+  },
+  {
+    "index": 326,
+    "pair": "14+15",
+    "fra": "Analyse mécanique : même maître à servir"
+  },
+  {
+    "index": 327,
+    "pair": "14+16",
+    "fra": "Servante-robot contre les monstres géants !"
+  },
+  {
+    "index": 328,
+    "pair": "14+17",
+    "fra": "Lutteuses aux bras surpuissants"
+  },
+  {
+    "index": 329,
+    "pair": "14+18",
+    "fra": "Les longues répliques, ce n'est pas notre fort"
+  },
+  {
+    "index": 330,
+    "pair": "14+19",
+    "fra": "Projet Servante lourdement armée"
+  },
+  {
+    "index": 331,
+    "pair": "14+20",
+    "fra": "Neco et la servante mécanique"
+  },
+  {
+    "index": 332,
+    "pair": "14+22",
+    "fra": "Vierge de fer en postcombustion"
+  },
+  {
+    "index": 333,
+    "pair": "14+23",
+    "fra": "Les servantes électroniques rêvent-elles de chats blancs ?"
+  },
+  {
+    "index": 334,
+    "pair": "14+25",
+    "fra": "Plus personne n'y comprend rien"
+  },
+  {
+    "index": 335,
+    "pair": "14+27",
+    "fra": "Guerre des robots de rêve (avec chats)"
+  },
+  {
+    "index": 336,
+    "pair": "14+28",
+    "fra": "Les taiseux, le retour"
+  },
+  {
+    "index": 337,
+    "pair": "14+29",
+    "fra": "Mech-Hisui, modèle scolaire"
+  },
+  {
+    "index": 338,
+    "pair": "14+30",
+    "fra": "Blindage et bouclier sacré"
+  },
+  {
+    "index": 339,
+    "pair": "14+31",
+    "fra": "Rechargez-moi à la foudre, merci."
+  },
+  {
+    "index": 340,
+    "pair": "14+32",
+    "fra": "Duel de calcul électronique : Hermès contre Mécha"
+  },
+  {
+    "index": 341,
+    "pair": "14+33",
+    "fra": "Même les machines meurent"
+  },
+  {
+    "index": 342,
+    "pair": "14+51",
+    "fra": "Garantie mille ans comprise"
+  },
+  {
+    "index": 343,
+    "pair": "15+15",
+    "fra": "Le Noble Tueur"
+  },
+  {
+    "index": 344,
+    "pair": "15+16",
+    "fra": "Ma petite sœur géante, impossible à découper"
+  },
+  {
+    "index": 345,
+    "pair": "15+17",
+    "fra": "Drame aux multiples détours au clair de lune"
+  },
+  {
+    "index": 346,
+    "pair": "15+18",
+    "fra": "Succube et assassin"
+  },
+  {
+    "index": 347,
+    "pair": "15+19",
+    "fra": "Nanaya et la Septième Écriture"
+  },
+  {
+    "index": 348,
+    "pair": "15+20",
+    "fra": "Tiens, j'en ai fait dix-huit morceaux... ?"
+  },
+  {
+    "index": 349,
+    "pair": "15+22",
+    "fra": "Justiciers S.A. (PDG et homme de main)"
+  },
+  {
+    "index": 350,
+    "pair": "15+23",
+    "fra": "Déséquilibrés, en larmes, heureux ?"
+  },
+  {
+    "index": 351,
+    "pair": "15+25",
+    "fra": "... Chasse-moi cette odeur de tabac froid."
+  },
+  {
+    "index": 352,
+    "pair": "15+27",
+    "fra": "Blindage à l'épreuve de « Mort absolue : Nanaya »"
+  },
+  {
+    "index": 353,
+    "pair": "15+28",
+    "fra": "Le lion rouge"
+  },
+  {
+    "index": 354,
+    "pair": "15+29",
+    "fra": "Méfiez-vous de l'école la nuit"
+  },
+  {
+    "index": 355,
+    "pair": "15+30",
+    "fra": "Assassin et chevalier gardien"
+  },
+  {
+    "index": 356,
+    "pair": "15+31",
+    "fra": "L'araignée chasse le serpent"
+  },
+  {
+    "index": 357,
+    "pair": "15+32",
+    "fra": "Assassin des rêves et sable de la fin du monde"
+  },
+  {
+    "index": 358,
+    "pair": "15+33",
+    "fra": "Lames des Nanaya et des Ryougi"
+  },
+  {
+    "index": 359,
+    "pair": "15+51",
+    "fra": "Assassin et princesse au clair de lune"
+  },
+  {
+    "index": 360,
+    "pair": "16+16",
+    "fra": "Deux Akiha géantes, effondrement du Manoir des Tohno"
+  },
+  {
+    "index": 361,
+    "pair": "16+17",
+    "fra": "Sacchin lève les yeux vers l'ombre géante des Tohno"
+  },
+  {
+    "index": 362,
+    "pair": "16+18",
+    "fra": "Chat noir et demoiselle qui perce le plafond"
+  },
+  {
+    "index": 363,
+    "pair": "16+19",
+    "fra": "Septième Écriture anti-géants"
+  },
+  {
+    "index": 364,
+    "pair": "16+20",
+    "fra": "Victime géante du monde des gags"
+  },
+  {
+    "index": 365,
+    "pair": "16+22",
+    "fra": "Cinquième Magie et rayon géant de la matriarche"
+  },
+  {
+    "index": 366,
+    "pair": "16+23",
+    "fra": "La Succube se rit du drame du gigantisme"
+  },
+  {
+    "index": 367,
+    "pair": "16+25",
+    "fra": "Jury final du Boss Rush"
+  },
+  {
+    "index": 368,
+    "pair": "16+27",
+    "fra": "Duel de géants : demoiselle et chat-robot noir"
+  },
+  {
+    "index": 369,
+    "pair": "16+28",
+    "fra": "Tohno et Kishima, choc des titans"
+  },
+  {
+    "index": 370,
+    "pair": "16+29",
+    "fra": "Trop grande même pour l'uniforme XXL"
+  },
+  {
+    "index": 371,
+    "pair": "16+30",
+    "fra": "Même un bouclier ne peut parer cette gifle"
+  },
+  {
+    "index": 372,
+    "pair": "16+31",
+    "fra": "Le brasier géant surprend même le serpent des réincarnations"
+  },
+  {
+    "index": 373,
+    "pair": "16+32",
+    "fra": "Les deux géants d'AA : flammes et sable d'or"
+  },
+  {
+    "index": 374,
+    "pair": "16+33",
+    "fra": "Même les géants ont des Lignes de Mort"
+  },
+  {
+    "index": 375,
+    "pair": "16+51",
+    "fra": "Souveraine de la Planète et petite sœur qui détruit le manoir"
+  },
+  {
+    "index": 376,
+    "pair": "17+17",
+    "fra": "Jeunes vampires malchanceuses"
+  },
+  {
+    "index": 377,
+    "pair": "17+18",
+    "fra": "Course à deux dans la nuit"
+  },
+  {
+    "index": 378,
+    "pair": "17+19",
+    "fra": "Épargne-moi, Ciel-senpai !"
+  },
+  {
+    "index": 379,
+    "pair": "17+20",
+    "fra": "Geccha 2"
+  },
+  {
+    "index": 380,
+    "pair": "17+22",
+    "fra": "La vampire débutante se fait gronder"
+  },
+  {
+    "index": 381,
+    "pair": "17+23",
+    "fra": "Troisième Alliance de la Ruelle"
+  },
+  {
+    "index": 382,
+    "pair": "17+25",
+    "fra": "Un air de déjà-vu chaotique"
+  },
+  {
+    "index": 383,
+    "pair": "17+27",
+    "fra": "Alliance de la Ruelle : mystérieux renfort géant"
+  },
+  {
+    "index": 384,
+    "pair": "17+28",
+    "fra": "Un ennemi ? Aussitôt maîtrisé !"
+  },
+  {
+    "index": 385,
+    "pair": "17+29",
+    "fra": "Rivales en amour après les cours"
+  },
+  {
+    "index": 386,
+    "pair": "17+30",
+    "fra": "Croc et bouclier de la Ruelle"
+  },
+  {
+    "index": 387,
+    "pair": "17+31",
+    "fra": "Apôtres Morts, novice et vétéran"
+  },
+  {
+    "index": 388,
+    "pair": "17+32",
+    "fra": "Jardin de l'Épuisement et sable qui scelle l'espoir"
+  },
+  {
+    "index": 389,
+    "pair": "17+33",
+    "fra": "Jardin de l'Épuisement et frontière du vide"
+  },
+  {
+    "index": 390,
+    "pair": "17+51",
+    "fra": "De la Ruelle au Château Millénaire"
+  },
+  {
+    "index": 391,
+    "pair": "18+18",
+    "fra": "Succubes noires"
+  },
+  {
+    "index": 392,
+    "pair": "18+19",
+    "fra": "Le chat noir rêve de curry"
+  },
+  {
+    "index": 393,
+    "pair": "18+20",
+    "fra": "Chat noir et Neco ni noir ni blanc"
+  },
+  {
+    "index": 394,
+    "pair": "18+22",
+    "fra": "Succube et Magicienne"
+  },
+  {
+    "index": 395,
+    "pair": "18+23",
+    "fra": "Rondo en blanc et noir"
+  },
+  {
+    "index": 396,
+    "pair": "18+25",
+    "fra": "Cauchemar du ventre infernal"
+  },
+  {
+    "index": 397,
+    "pair": "18+27",
+    "fra": "Petit chat noir et gros chat-robot noir"
+  },
+  {
+    "index": 398,
+    "pair": "18+28",
+    "fra": "Dieu-démon et Succube"
+  },
+  {
+    "index": 399,
+    "pair": "18+29",
+    "fra": "Un chat noir caché dans le cartable"
+  },
+  {
+    "index": 400,
+    "pair": "18+30",
+    "fra": "Le son des cordes pour berceuse"
+  },
+  {
+    "index": 401,
+    "pair": "18+31",
+    "fra": "Le rêve du réincarné"
+  },
+  {
+    "index": 402,
+    "pair": "18+32",
+    "fra": "Familier des rêves et dunes de mémoire"
+  },
+  {
+    "index": 403,
+    "pair": "18+33",
+    "fra": "Frontière entre rêve et réalité"
+  },
+  {
+    "index": 404,
+    "pair": "18+51",
+    "fra": "La princesse et le Familier noir"
+  },
+  {
+    "index": 405,
+    "pair": "19+19",
+    "fra": "Artillerie lourde de l'Agence d'Inhumation"
+  },
+  {
+    "index": 406,
+    "pair": "19+20",
+    "fra": "Expliquez-moi, prof en armes !"
+  },
+  {
+    "index": 407,
+    "pair": "19+22",
+    "fra": "Balles magiques et Écriture"
+  },
+  {
+    "index": 408,
+    "pair": "19+23",
+    "fra": "Marteau sacré et stalactites de glace"
+  },
+  {
+    "index": 409,
+    "pair": "19+25",
+    "fra": "L'Écriture pour arrêter de fumer"
+  },
+  {
+    "index": 410,
+    "pair": "19+27",
+    "fra": "Armement complet contre chat-robot ultime"
+  },
+  {
+    "index": 411,
+    "pair": "19+28",
+    "fra": "Vajra et marteau sacré"
+  },
+  {
+    "index": 412,
+    "pair": "19+29",
+    "fra": "Armée jusqu'aux dents devant l'école"
+  },
+  {
+    "index": 413,
+    "pair": "19+30",
+    "fra": "Septième Écriture et Apocryphe Officiel"
+  },
+  {
+    "index": 414,
+    "pair": "19+31",
+    "fra": "Le pieu noir qui brise le cycle des réincarnations"
+  },
+  {
+    "index": 415,
+    "pair": "19+32",
+    "fra": "Inquisition : opération d'anéantissement d'Osiris"
+  },
+  {
+    "index": 416,
+    "pair": "19+33",
+    "fra": "Deux lames pour tuer l'immortalité"
+  },
+  {
+    "index": 417,
+    "pair": "19+51",
+    "fra": "Ce marteau sacré touchera-t-il la Planète ?"
+  },
+  {
+    "index": 418,
+    "pair": "20+20",
+    "fra": "Les sacs de frappe"
+  },
+  {
+    "index": 419,
+    "pair": "20+22",
+    "fra": "Crabe contre crevette"
+  },
+  {
+    "index": 420,
+    "pair": "20+23",
+    "fra": "Chat blanc et chat pixélisé"
+  },
+  {
+    "index": 421,
+    "pair": "20+25",
+    "fra": "Les Grands Anciens Necos"
+  },
+  {
+    "index": 422,
+    "pair": "20+27",
+    "fra": "Grands Chats, arme ultime activée !"
+  },
+  {
+    "index": 423,
+    "pair": "20+28",
+    "fra": "Né-Né-Né no Kishima"
+  },
+  {
+    "index": 424,
+    "pair": "20+29",
+    "fra": "Club Neco de l'Académie Asagami"
+  },
+  {
+    "index": 425,
+    "pair": "20+30",
+    "fra": "Les chevaliers renifleurs de chats"
+  },
+  {
+    "index": 426,
+    "pair": "20+31",
+    "fra": "Le chat a neuf vies. Et le serpent ?"
+  },
+  {
+    "index": 427,
+    "pair": "20+32",
+    "fra": "Ne faites pas de la Poussière d'Osiris une litière pour chat !"
+  },
+  {
+    "index": 428,
+    "pair": "20+33",
+    "fra": "La frontière des Necos"
+  },
+  {
+    "index": 429,
+    "pair": "20+51",
+    "fra": "Le Neco primordial"
+  },
+  {
+    "index": 430,
+    "pair": "22+22",
+    "fra": "Miss Blue, tireuse de balles magiques"
+  },
+  {
+    "index": 431,
+    "pair": "22+23",
+    "fra": "Évasion d'Agathion"
+  },
+  {
+    "index": 432,
+    "pair": "22+25",
+    "fra": "Tu veux bien arrêter de fumer ?"
+  },
+  {
+    "index": 433,
+    "pair": "22+27",
+    "fra": "Magicienne et bombe 666 de fin du monde"
+  },
+  {
+    "index": 434,
+    "pair": "22+28",
+    "fra": "Le moine et Benzaiten"
+  },
+  {
+    "index": 435,
+    "pair": "22+29",
+    "fra": "Cours de Magie après la classe"
+  },
+  {
+    "index": 436,
+    "pair": "22+30",
+    "fra": "Lueur bleue et bouclier d'argent"
+  },
+  {
+    "index": 437,
+    "pair": "22+31",
+    "fra": "Cinquième Magie et art de la réincarnation"
+  },
+  {
+    "index": 438,
+    "pair": "22+32",
+    "fra": "Magie du temps et sable qui calcule l'avenir"
+  },
+  {
+    "index": 439,
+    "pair": "22+33",
+    "fra": "La frontière et la Magie"
+  },
+  {
+    "index": 440,
+    "pair": "22+51",
+    "fra": "Voix de la Planète et Cinquième Magie"
+  },
+  {
+    "index": 441,
+    "pair": "23+23",
+    "fra": "Succubes blanches"
+  },
+  {
+    "index": 442,
+    "pair": "23+25",
+    "fra": "Chaos le dandy et Lolita la tsundere"
+  },
+  {
+    "index": 443,
+    "pair": "23+27",
+    "fra": "Succube blanche et G666 noir de jais"
+  },
+  {
+    "index": 444,
+    "pair": "23+28",
+    "fra": "Glace et flamme"
+  },
+  {
+    "index": 445,
+    "pair": "23+29",
+    "fra": "Demoiselles ravissantes en uniforme"
+  },
+  {
+    "index": 446,
+    "pair": "23+30",
+    "fra": "Chat blanc et chevalier à la sieste"
+  },
+  {
+    "index": 447,
+    "pair": "23+31",
+    "fra": "Concerto de glace et de foudre"
+  },
+  {
+    "index": 448,
+    "pair": "23+32",
+    "fra": "Souveraine des rêves et Pierre philosophale qui abrite les esprits"
+  },
+  {
+    "index": 449,
+    "pair": "23+33",
+    "fra": "Frontière d'une nuit de neige"
+  },
+  {
+    "index": 450,
+    "pair": "23+51",
+    "fra": "Rêve blanc, princesse blanche"
+  },
+  {
+    "index": 451,
+    "pair": "25+25",
+    "fra": "Les super sacs de frappe"
+  },
+  {
+    "index": 452,
+    "pair": "25+27",
+    "fra": "Duel du destin, après le double KO"
+  },
+  {
+    "index": 453,
+    "pair": "25+28",
+    "fra": "La picole, la clope, le jeu, j'adore !"
+  },
+  {
+    "index": 454,
+    "pair": "25+29",
+    "fra": "Défense de fumer à l'école !"
+  },
+  {
+    "index": 455,
+    "pair": "25+30",
+    "fra": "Ne fume pas derrière le bouclier !"
+  },
+  {
+    "index": 456,
+    "pair": "25+31",
+    "fra": "Neco du Chaos et serpent des réincarnations"
+  },
+  {
+    "index": 457,
+    "pair": "25+32",
+    "fra": "Neco-Chaos et l'ultime calcul d'Atlas"
+  },
+  {
+    "index": 458,
+    "pair": "25+33",
+    "fra": "Tu peux trancher cette fumée ?"
+  },
+  {
+    "index": 459,
+    "pair": "25+51",
+    "fra": "Interdit de fumer même au Château Millénaire ?!"
+  },
+  {
+    "index": 460,
+    "pair": "27+27",
+    "fra": "Double G666, 1 332 fins du monde"
+  },
+  {
+    "index": 461,
+    "pair": "27+28",
+    "fra": "Poing puissant de l'oni et chat à foreuse d'acier"
+  },
+  {
+    "index": 462,
+    "pair": "27+29",
+    "fra": "Un chat-robot géant attaque l'Académie Asagami"
+  },
+  {
+    "index": 463,
+    "pair": "27+30",
+    "fra": "Apocryphe Officiel contre chat en superalliage"
+  },
+  {
+    "index": 464,
+    "pair": "27+31",
+    "fra": "Serpent éternel et 666 immortel"
+  },
+  {
+    "index": 465,
+    "pair": "27+32",
+    "fra": "Superarme comique et arme de fin du monde très sérieuse"
+  },
+  {
+    "index": 466,
+    "pair": "27+33",
+    "fra": "Chat-robot ou pas, je le tuerai."
+  },
+  {
+    "index": 467,
+    "pair": "27+51",
+    "fra": "Organe sensoriel de la Planète et robot Chaos galactique"
+  },
+  {
+    "index": 468,
+    "pair": "28+28",
+    "fra": "Dieux-démons écarlates"
+  },
+  {
+    "index": 469,
+    "pair": "28+29",
+    "fra": "Uniforme et retraite en montagne"
+  },
+  {
+    "index": 470,
+    "pair": "28+30",
+    "fra": "Poing immuable, bouclier indomptable"
+  },
+  {
+    "index": 471,
+    "pair": "28+31",
+    "fra": "Dieu-démon et serpent des réincarnations"
+  },
+  {
+    "index": 472,
+    "pair": "28+32",
+    "fra": "Oni du feu infernal et Pierre philosophale du désert"
+  },
+  {
+    "index": 473,
+    "pair": "28+33",
+    "fra": "L'oni et la pourfendeuse d'oni"
+  },
+  {
+    "index": 474,
+    "pair": "28+51",
+    "fra": "Dieu-démon rouge et princesse de la lune"
+  },
+  {
+    "index": 475,
+    "pair": "29+29",
+    "fra": "Les deux piliers de l'Académie Asagami"
+  },
+  {
+    "index": 476,
+    "pair": "29+30",
+    "fra": "Garde provisoire de l'académie de jeunes filles"
+  },
+  {
+    "index": 477,
+    "pair": "29+31",
+    "fra": "Le serpent au visage de mon frère"
+  },
+  {
+    "index": 478,
+    "pair": "29+32",
+    "fra": "Élève modèle de bonne famille et calculateur de la fin du monde"
+  },
+  {
+    "index": 479,
+    "pair": "29+33",
+    "fra": "Uniforme et kimono"
+  },
+  {
+    "index": 480,
+    "pair": "29+51",
+    "fra": "Arrivée d'une princesse à l'académie de jeunes filles"
+  },
+  {
+    "index": 481,
+    "pair": "30+30",
+    "fra": "Duo pour Gamaliel"
+  },
+  {
+    "index": 482,
+    "pair": "30+31",
+    "fra": "La foudre frappe le bouclier sacré"
+  },
+  {
+    "index": 483,
+    "pair": "30+32",
+    "fra": "Le bouclier qui sauve son amie et l'amie métamorphosée"
+  },
+  {
+    "index": 484,
+    "pair": "30+33",
+    "fra": "Cordes qui vibrent, lame qui brille"
+  },
+  {
+    "index": 485,
+    "pair": "30+51",
+    "fra": "Le bouclier qui protège la princesse de la Planète"
+  },
+  {
+    "index": 486,
+    "pair": "31+31",
+    "fra": "Le serpent aux réincarnations infinies"
+  },
+  {
+    "index": 487,
+    "pair": "31+32",
+    "fra": "Serpent d'Akasha et fin d'Atlas"
+  },
+  {
+    "index": 488,
+    "pair": "31+33",
+    "fra": "La Perception de la Mort brise le cycle des vies"
+  },
+  {
+    "index": 489,
+    "pair": "31+51",
+    "fra": "Le serpent épris de la lune"
+  },
+  {
+    "index": 490,
+    "pair": "32+32",
+    "fra": "Hermès jumeaux, fin du double calcul"
+  },
+  {
+    "index": 491,
+    "pair": "32+33",
+    "fra": "Yeux reliés à la Racine et sable de l'histoire humaine"
+  },
+  {
+    "index": 492,
+    "pair": "32+51",
+    "fra": "Mémoire de la Planète et sable qui consigne l'histoire des hommes"
+  },
+  {
+    "index": 493,
+    "pair": "33+33",
+    "fra": "La frontière entre Shiki et SHIKI"
+  },
+  {
+    "index": 494,
+    "pair": "33+51",
+    "fra": "La Racine et la volonté de la Planète"
+  },
+  {
+    "index": 495,
+    "pair": "51+51",
+    "fra": "Archétype de la Planète"
+  }
+]

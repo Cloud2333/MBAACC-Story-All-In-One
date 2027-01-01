@@ -6,370 +6,44 @@ cuts use the native VM's [resume_pc, utf8_byte_offset] convention.
 """
 import argparse
 from collections import Counter
-from difflib import SequenceMatcher
-from hashlib import sha256, md5
-from itertools import groupby
+import copy
+from hashlib import md5
 import json
 from pathlib import Path
 import re
 import sys
 
-sys.dont_write_bytecode = True
-import build_heroine12 as b
-from asset_io import require
+from PIL import Image
 
-ROOT = b.ROOT
-SITE = b.SITE
-PKG = b.DEFAULT_OUT
+sys.dont_write_bytecode = True
+from heroine12_common import (
+    CHAPTER_HASHES, DEFAULT_OUT, HUB_FILES, ROOT, SITE, check_cuts, check_english_beats, extract,
+    load_site_chapter, read,
+)
+from asset_io import require, sha256_bytes, sha256_file
+
+
+# --- Constants & Transcribed Hub Text ---
+
+PKG = DEFAULT_OUT
 CONTENT = ROOT / "source/content"
 REPORT = ROOT / ".build/work/heroine12_trilang_audit.json"
 LANGS = ("jpn", "zh", "eng")
 
 
-def read(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
-
-
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    try:
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp.replace(path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 def path(lang, name):
     return CONTENT / lang / "heroine12" / (name + ".json")
-
-
-def runs(script):
-    # A leading standalone [r] is still a VM instruction. Two battle
-    # macros instead attach a final [r] to the preceding message.
-    for is_text, items in groupby(enumerate(script), lambda pair: pair[1]["name"].lower() in ("text", "ruby", "r")):
-        if not is_text:
-            continue
-        chunk = list(items)
-        if chunk[0][1]["name"] == "r" and (len(chunk) > 1 or script[chunk[0][0]-1]["name"] == "l"):
-            chunk.pop(0)
-        if chunk:
-            yield [{"idx": i, "kind": x["name"].lower(), "jp": "" if x["name"].lower() == "r" else x["vars"]["text"]["val"]}
-                   for i, x in chunk]
-
-
-def render(nodes):
-    out = ruby = ""
-    for node in nodes:
-        if node["kind"] == "ruby":
-            require(not ruby, "stacked ruby")
-            ruby = node["jp"]
-        elif node["kind"] == "r":
-            out += "\n"
-        else:
-            t = node["jp"]
-            out += ("{" + t[0] + "|" + ruby + "}" + t[1:]) if ruby else t
-            ruby = ""
-    require(not ruby, "unbound ruby")
-    return out
-
-
-# Reviewed v2 dialogue only. Keys are (chapter, native PC), values are
-# (exact frozen v1 text, replacement). All original ZH cue offsets still apply.
-ZH_CHAPTER_OVERRIDES = {
-    (1, 46): (
-        "这儿　就是那个女人的家　对吧！！",
-        "这里　就是那个女人的　House吧！！"),
-    (1, 55): (
-        "写作「{玄人|专业人士}门」，读作「Proto门」。\n可是……就这片死气沉沉的废墟，\n也好意思叫「宫殿」？",
-        "「玄人」就是{专业人士|Pro no hiTO}，取头尾拼成\n「Proto门」，对吧。可是……\n就这片死气沉沉的废墟，也好意思叫「宫殿」？"),
-    (1, 64): (
-        "随手一画，MIB立马上门！\n捏着嗓子笑一声，法务部立刻找上你！\n哦，太可怕了！！",
-        "随手一画，MIB立马上门！\n捏着嗓子笑一声，法务部就判你出局！\n哦，Terrible！！"),
-    (1, 73): (
-        "……不对，那位是个水管工。\n虽说他救过王国，救过南国，\n到头来连银河都给救了。",
-        "……不对，那位明明只是个水管工，\n却救过王国，救过南国，\n到头来连银河都救了。"),
-    (1, 80): (
-        "喂——！刚才是谁在这儿说个没完，\n非得把美国和京都那两家\n全得罪光了才甘心啊——！",
-        "喂——！刚才谁在那儿说个没完！\n非得让美国和京都那两家的法务部\n一起找上门才甘心吗——！"),
-    (1, 104): (
-        "……怎么说呢，真不起眼啊……\n我个人倒是又Love又Live的，\n可她这黄金女主角也太缺含金量了吧！！",
-        "……怎么说呢，真不起眼啊……\n我个人倒是很想看她来场Love Live！\n可她这黄金女主角也太缺含金量了吧！！"),
-    (1, 145): (
-        "我不吭声，你们还说上瘾了！？\n小心我学那只老鼠告你们哦！\n不，还是直接咒死你们来得快！！",
-        "我不吭声，你们还说上瘾了！？\n小心我祭出老鼠家的法务部告你们哦！\n不，还是直接咒死你们来得快！！"),
-    (1, 161): (
-        "你也是TM的女主角，\n应该早就看出问题在哪了吧？",
-        "你既然也是TM女主角之一，\n应该也明白现状是不对的吧？"),
-    (1, 268): (
-        "这个就送给你们吧。\n毕竟按RPG的规矩，打完一仗，\n总该触发个「获得道具」的事件嘛。",
-        "这个就送给你们吧。\n按RPG的规矩，打完一仗，\n总得立个「获得道具」的Flag嘛。"),
-    (1, 526): ("四周只剩「暂停」的回声。", "「暂停」的呼声在四周徒劳地回荡。"),
-    (1, 609): (
-        "绫香　挨这一下够死好几回了。",
-        "绫香　惨遭过量击杀！"),
-    (1, 953): (
-        "希耶尔　被勾起了惨痛的回忆！",
-        "希耶尔的　心理阴影发作了！"),
-    (1, 955): (
-        "绫香「活该，哈哈哈！」",
-        "绫香「活该哈哈哈哈哈」"),
-    (1, 1082): (
-        "希耶尔　孩子气的决胜术式（Finality）！",
-        "希耶尔　毫无风度的决胜术式（Finality）！"),
-    (1, 1087): ("绫香「你就没点人情味吗——（泪）！」", "绫香「你们就这么无情，连滴眼泪都没有吗——（泪）！」"),
-    (1, 1169): (
-        "女主角X潇洒地离去了！",
-        "女主角X　耍完酷就走了！"),
-    (1, 2133): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
-    (1, 2479): ("女主角X的　挥砍！", "女主角X的　下劈！"),
-    (2, 57): (
-        "（就算骨子里冷酷得像个恶魔，\n　也能把所有女孩都变成灰姑娘……\n　这才是偶像大师的风范啊！）",
-        "（哪怕骨子里冷酷得像个恶魔，\n　也能把所有女孩都捧成「灰姑娘女孩」……\n　这才是「偶像大师」啊！）"),
-    (2, 93): (
-        "……也就是年长又可靠的大姐姐属性。\n这么一来，魅力翻一倍，再翻一倍。\n嘿嘿嘿！按这个公式算……",
-        "……也就是年长又可靠的大姐姐属性。\n这么一来，魅力翻一倍，再翻一倍。\n哞嘻嘻！按这个公式算……"),
-    (2, 136): (
-        "眼镜力和我不相上下……不，等等，\n眼镜系数超过300……列为处决对象！\n请瞄准了再扣扳机！",
-        "眼镜力和我不相上下……不，等等，\n眼镜系数超过300，执行对象！\n请慎重瞄准，扣下扳机！"),
-    (2, 152): (
-        "怎么能这样……！切题倒是切题，\n可这一身重甲裹得严严实实，\n露肤度Zero，谁爱看啊！",
-        "怎么能这样……！切题倒是切题，\n可这一身重甲裹得严严实实，\n露肤/Zero，谁爱看啊！"),
-    (2, 184): ("巨型什么来着——！！", "Great……什么来着——！！"),
-    (3, 127): ("咦？这就唱完了吧……", "咦？不是已经唱完了吗……"),
-    (3, 196): (
-        "那是自然！CCC刚刚发售，\n余如今可是如日中天！\n某个过气的蓝色家里蹲岂是余的对手！！",
-        "那是自然！CCC刚刚发售，余如今可是如日中天！\n某个过气的蓝色尼特岂是余的对手！！"),
-    (3, 338): (
-        "红Saber　死抓着麦克风不放！\n全员受到伤害！五月一行　全灭了。",
-        "红Saber　死抓着麦克风不放！\n全员受到伤害！五月　全灭了。"),
-    (3, 405): (
-        "红Saber　唱得更来劲了！",
-        "红Saber的　兴奋度上升了！"),
-    (3, 559): (
-        "红Saber　唱得更来劲了！",
-        "红Saber的　兴奋度上升了！"),
-    (3, 787): (
-        "希耶尔「皇帝唱不了歌，就只剩招人烦了」",
-        "希耶尔「不会唱歌的皇帝，只是个烦人角色罢了」"),
-    (3, 1274): (
-        "红Saber　唱得更来劲了！",
-        "红Saber的　兴奋度上升了！"),
-    (3, 1504): (
-        "红Saber　唱得更来劲了！",
-        "红Saber的　兴奋度上升了！"),
-    (3, 1555): ("女主角X「你说谁是蓝色家里蹲！！", "女主角X「你说谁是蓝色尼特！！"),
-    (3, 2544): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
-    (3, 2891): ("女主角X的　挥砍！", "女主角X的　下劈！"),
-    (4, 11): (
-        "嗯，一切顺利！\n一开始还挺害怕的，\n现在倒是越来越像出来郊游了呢！",
-        "嗯，顺利顺利。一开始还挺害怕的，\n现在倒是越来越像出来郊游了呢！"),
-    (4, 274): ("式　看得见死线。", "式　看得见死之线。"),
-    (4, 300): ("式　看得见死线。", "式　看得见死之线。"),
-    (4, 326): ("式　看得见死线。", "式　看得见死之线。"),
-    (4, 350): ("式　看得见死线。", "式　看得见死之线。"),
-    (4, 388): ("式　看得见死线。", "式　看得见死之线。"),
-    (4, 306): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
-    (4, 362): (
-        "希耶尔「终结技！？」",
-        "希耶尔「Fatality！终结技！？」"),
-    (4, 1360): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
-    (4, 1706): ("女主角X的　挥砍！", "女主角X的　下劈！"),
-    (5, 16): (
-        "那叫「一点余地都没有」。\n《空之境界》可真好啊，\n又不用搞什么多女主角制。",
-        "那叫「一点余地都没有」。\n《空境》可真好啊，\n又不用搞什么多女主角制。"),
-    (5, 43): (
-        "就是《Zero》里那位Saber小姐吧！\n我总觉得，如果是Saber小姐，\n她一定能懂我的！",
-        "就是《Zero》里那位Saber小姐吧！\n我总觉得，唯独和Saber小姐，\n我一定能互相理解！"),
-    (5, 72): (
-        "哇，今天也傻可爱啊哈哈哈！\n啊，可不是说你可爱得要命，\n是说你傻得太可爱啦——！",
-        "哇，今天也可爱得要死啊哈哈哈！\n啊，不是说可爱得要死，\n是说蠢得要死，所以才可爱啦——！"),
-    (5, 75): (
-        "咻——！尽管掏空我们的钱包，\n让自己富起来吧——！\n啊，不过胸前就请继续一贫如洗。",
-        "咻——！尽管掏空我们的钱包，\n让自己富得流油吧——！\n啊，唯独胸围请继续保持赤贫。"),
-    (5, 120): (
-        "「不可能——！」「你是何方神圣——！？」\n还有「求求你饶我一命啊啊啊！」",
-        "多来点「不可能——！」「你是何方神圣——！？」\n还有「求求你饶我一命啊啊啊！」之类的，"),
-    (6, 33): (
-        "好耶，我开动啦！\n我就知道，还是紫苑最好啦！\n好——爸爸我今天要放开肚子吃喽！",
-        "好耶，我开动啦！所以说我最喜欢紫苑啦——！\n好——爸爸我今天要放开肚子吃喽！"),
-    (6, 169): (
-        "我说，会胖哦。普通饭菜也就罢了，\n刚才那么多血，就算按吸血鬼的标准算，\n也差不多超标了哦。",
-        "我说，会胖哦。普通饭菜倒也罢了，\n可你是吸血鬼，刚才那么多血，\n差一点就彻底超标了哦。"),
-    (6, 290): (
-        "没什么，她说的好些事我们都没跟上……\n真要说点什么，就送她这么一句吧——\n「新刊一拖再拖，别以为书迷会等一辈子。」",
-        "没什么，她说的好些事我们都没跟上……\n非要说的话，那就是——\n「莫道长久等，书迷与新刊。」"),
-    (7, 86): (
-        "我在《月姬格斗》里见过她无数次了，\n可这身打扮还是头一回见——\n苍崎青子小姐，女高中生版！",
-        "我在《月姬格斗》里见过她无数次了，\n可这位还是头一回见——\n苍崎青子小姐，女高中生版！"),
-    (7, 181): (
-        "啊，我懂了，这是彩排！\n什么嘛，这就说得通了。\n来，这回咱们正式开演吧！",
-        "啊，我懂了，这是彩排！\n什么嘛，原来如此，原来如此。\n来，这回咱们正式开演吧！"),
-    (7, 350): ("X一行　全灭了。", "五月一行　全灭了。"),
-    (7, 1708): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
-    (7, 2054): ("女主角X的　挥砍！", "女主角X的　下劈！"),
-    (8, 34): (
-        "不至于吧，她应该还是人。\n不过，黄金女主角有强化蘑菇，\n还有1UP蘑菇……",
-        "不至于吧，她应该还是人。\n还是人归还是人，黄金女主角可有强化蘑菇，\n还有1UP蘑菇……"),
-    (8, 263): (
-        "嗨嗨，大家好呀——乖眼镜娘的守护天使，\n眼镜使徒大姐姐来喽——☆\n坏坏的裸眼都在哪儿呀——？",
-        "嗨嗨，大家好呀——乖眼镜娘的守护天使，\n眼镜使徒大姐姐来喽——☆\n坏坏的{裸眼|RAGAN}都在哪儿呀——？"),
-    (8, 352): ("我再也不要泡黑泥啦——！咕噜咕噜。", "我再也不要泡黑泥啦——！咕噜咕噜咕噜。"),
-    (8, 365): (
-        "那可太好了！\n这下地球的能源问题，\n还有卫宫家的恩格尔系数问题都解决了！",
-        "那可太好了！这下地球的能源问题，\n还有卫宫家那个「饿格尔系数」问题，\n都解决了！"),
-    (8, 442): (
-        "好啦，其他人也顺道一起上路吧？\n真对不住呀，可裸眼必须死。\n来，念首辞世俳句吧。",
-        "好啦，其他人也顺道一起上路吧？\n真对不住呀。裸眼者，死！\n来，咏出你的辞世俳句吧！"),
-    (9, 109): (
-        "你们要找的黄金女主角，\n是甜食系啦、肉食系啦、森系女孩啦，\n那一类的吗？",
-        "你们要找的黄金女主角，是那种\n追潮流的「甜品妹」啦、肉食系啦、\n森系女孩啦，诸如此类的吗？"),
-    (9, 125): (
-        "打住！准备好挨揍了{没|妹}！？\n照原作推断，第九宫应该是安全区，\n可难保不会有人从远处{狙击|甘德}你！",
-        "打住！我这边可已经准备好揍人了，听见{没|妹}！？\n照原作推断，第九宫应该是安全区，\n可难保不会有人从远处{狙击|甘德}你！"),
-    (9, 204): (
-        "嗯哼——！\n好像找到感觉了！\n接下来要砰砰砰连发喽——！",
-        "嗯哼——！好像找到感觉了！\n接下来要PON PON地连发喽——！"),
-    (9, 221): (
-        "再这样下去，恐怕连整个愚人节企划\n都得让她改得面目全非。\n事已至此，总得抵抗一下才行。",
-        "再这样下去，整个{愚人节|April Fool}企划\n怕是都要被她大笔一挥，彻底{改写|Rewrite}了。\n事已至此，总得抵抗一下才行。"),
-    (10, 115): (
-        "而我就是最极端的例子。\n格斗游戏里演反派，动画里没我的线，\n到了《CCC》更是闹成那样！",
-        "我就是最惨的活样板！\n格斗游戏里演反派，动画里压根没我的线，\n到了《CCC》更是……你们也看见了！"),
-    (10, 134): (
-        "别看我这样，我可是黄金女主角哦！？\n动一根手指就能把你撂倒！\n啊，嗯，现在是字面意思。",
-        "别看我这样，我可是黄金女主角哦！？\n动一根手指就能把你撂倒！\n啊，嗯，现在是真的，物理意义上。"),
-    (10, 161): (
-        "什……这是……！？\n变成吸血鬼……不，还远不止如此……！？",
-        "什……这是……！？吸血鬼化……\n不，连吸血鬼化都算不上了吗……！？"),
-    (10, 174): (
-        "她不只是我的同伴。\n我的世界很小，很少有人愿意依靠我。\n她是我为数不多的挚友。",
-        "她不只是同伴。我的人生圈子很小，\n她是那寥寥几个愿意依靠我的人之一，\n是我的挚友。"),
-    (10, 182): (
-        "好啊，我就陪你玩玩，奥西里斯。\n这么个小不点儿机械人偶，\n看我把它捣成土豆泥！",
-        "好啊，我就陪你玩玩，奥西里斯！\n这么个小不点儿机械人偶，\n看我像煮土豆一样把它捏扁！"),
-    (10, 219): (
-        "　　　　既然要搬出巨型机器人，\n　　　　起码得有精神感应高达那么大吧！」",
-        "　　　　既然要搬出巨型机器人，\n　　　　起码也得有精神感应G那么大吧！」"),
-    (10, 224): (
-        "　　　　　……拟似灵子引擎，三台并联融合。\n　　　　　赫尔墨斯，以千年为单位记录时间」",
-        "　　　　　……疑似灵子引擎，三台并联融合。\n　　　　　赫尔墨斯，开始以千年为单位记录时间」"),
-    (10, 339): (
-        "　　　　居然引爆简并炉来攻击我，\n　　　　你当我是宇宙怪兽吗——！？（泪）」",
-        "　　　　居然引爆缩退炉来攻击我，\n　　　　你当我是宇宙怪兽吗——！？（泪）」"),
-    (10, 348): (
-        "奥西里斯「……一切尽在计算之中。\n　　　　　我这样的女主角，迟早有这一天……\n　　　　　这样……就……好了……」",
-        "奥西里斯「……正如……计算所示。\n　　　　　我是注定迎来这种未来的女主角……\n　　　　　这样……就好……了……」"),
-    (10, 1332): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
-    (10, 1678): ("女主角X的　挥砍！", "女主角X的　下劈！"),
-    (11, 76): (
-        "说白了，小说才出了第一卷，\n正经戏还好说，\n哪来得及连搞笑的路子也定下来呀——！",
-        "说白了，小说才出了一卷啊！\n正经戏还好说，连我该负责玩什么梗\n都还没定下来呢——！"),
-    (12, 65): (
-        "…………\n很抱歉，请先在这里等候。\n外籍人士另有安排。",
-        "…………\n很抱歉，请先在这里等候。\n外籍人士走的是单独招聘通道。"),
-    (12, 82): (
-        "不管怎么说，来面试还让家长陪同，\n未免有些不合规矩。\n很抱歉，家长就由我们「没收」了。",
-        "不管怎么说，面试还让家长陪同，未免有失常识。\n很抱歉，家长就由我们「没收」——\n送下去！"),
-    (12, 170): (
-        "我以远野家家主远野秋叶的名义宣布，\n没得到我亲口认可的人，\n一律休想见我哥哥！！",
-        "我以远野家家主远野秋叶的名义宣布，\n未经我亲口认可之人，想见我哥哥？\n绝不允许！！"),
-    (12, 308): (
-        "五月「啊，那个，那就……远野同学……\n　　　不……请、请把哥哥交给我吧！！」",
-        "五月「啊，那个，那就……远野同学……\n　　　不……请、请把你哥哥交给我吧！！」"),
-    (12, 1298): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
-    (12, 1644): ("女主角X的　挥砍！", "女主角X的　下劈！"),
-    (13, 15): (
-        "不对，不是这样的。\n我要砸了那个把整个业界弄得一团糟的圣杯，\n救出莫名其妙被扔进去当燃料的远野同学，",
-        "不对，不是这样的。\n我要砸了那个造就如今业界的圣杯，\n救出莫名其妙被投进去当燃料的远野同学，"),
-    (13, 73): (
-        "　除了那位月之女王（自称），\n　还能有谁呀，远坂同学——（笑））",
-        "　怎么看都是那位月之女王（自称），\n　远坂同学吧——（笑））"),
-    (13, 91): (
-        "我将这个心愿献给圣杯，\n化身为世间唯一的圣像。",
-        "我把那份心愿投入圣杯当作燃料，\n化身为世间唯一的圣像。"),
-    (13, 126): (
-        "好了，就说到这里。\n回来吧，《月姬格斗》里的我。",
-        "好了，就说到这里。\n该回归我体内了，《月姬格斗》里的我。"),
-    (13, 152): (
-        "这、这是什么离谱的结论啊——！\n为什么大家一当上神，\n就只知道走极端了啊——！？",
-        "这、这是什么离谱的结论啊——！\n为什么大家一当上神，\n就只剩下非此即彼的想法了啊——！？"),
-    (13, 307): (
-        "不能忘记那些形象一落千丈的正牌女主角，\n也不能忘记那些愿意陪我们\n一起胡闹的创作者们。",
-        "不能忘记那些股价一路狂跌的正牌女主角，\n也不能忘记那些愿意陪我们\n一起胡闹的创作者们。"),
-    (13, 392): (
-        "五月神「……到此为止了。\n　　　　想让配角当上第一女主角，\n　　　　这个愿望打从一开始就是错的」",
-        "五月神「……到此为止了。\n　　　　你想让次要女主角成为第一女主角，\n　　　　这个愿望打从一开始就是错的」"),
-    (13, 413): (
-        "五月神「就在这里消失吧。\n　　　　一切痛苦都将不复存在」",
-        "五月神「就在这里消失吧。\n　　　　一切痛苦，都已经不存在了」"),
-    (13, 464): (
-        "五月「呜啊啊啊啊——！\n　　　高涨吧，我的软萌力！」",
-        "五月「呜啊啊啊啊——！\n　　　燃烧吧，我的软萌力！」"),
-    (13, 1471): ("紫苑的　西格玛演算器！", "紫苑的　西格玛升跃！"),
-    (13, 1817): ("女主角X的　挥砍！", "女主角X的　下劈！"),
-}
-
-
-def extract(num, h, *, native=None, site_bytes=None):
-    data = b.load_site_chapter(h, site_bytes)
-    if native is None:
-        native = read(PKG / f"chapters/{num:02}.json")
-    cues = {c["pc"]: c for c in native["text_cues"]}
-    chunks = iter(runs(data["script"]))
-    units, translations, ja, zh = [], {}, {}, {}
-    for pc, op in enumerate(native["script"]):
-        if op["name"] != "text":
-            continue
-        cue = cues.get(pc, {"cuts": [], "append_r": False})
-        cn = op["vars"]["text"]["val"]
-        nodes = next(chunks)
-        uid = f"ch{num:02}_{nodes[0]['idx']:04}"
-        jp, cuts = render(nodes), []
-        byte_count = len(jp.encode()) if cue["cuts"] else 0
-        for resume, _ in cue["cuts"]:
-            cuts.append([resume, byte_count])
-            more = next(chunks)
-            require(more[0]["idx"] > nodes[-1]["idx"] + 1, uid)
-            nodes.extend(more)
-            continuation = render(more)
-            byte_count += len(continuation.encode())
-            jp += continuation
-        if cue["append_r"]:
-            require(jp.endswith("\n"), uid + " expected trailing [r]")
-            jp = jp[:-1]
-        meta = {"id": uid, "append_r": cue["append_r"]}
-        ja[str(pc)] = dict(meta, text=jp, cuts=cuts)
-        zh[str(pc)] = dict(meta, text=cn, cuts=cue["cuts"])
-        units.append({"id": uid, "nodes": nodes})
-        translations[uid] = cn
-    require(next(chunks, None) is None, f"ch{num} unconsumed runs")
-    rebuilt = b.inject_chapter_zh(num, data, translations, units)
-    a, c = ([x["name"] for x in q["script"]] for q in (rebuilt, native))
-    changes = SequenceMatcher(None,a,c,autojunk=False).get_opcodes() if a != c else [("equal",0,len(a),0,len(c))]
-    mapping = {}
-    for op, i, j, k, l in changes:
-        if op == "equal":
-            for idx in range(i,j):
-                mapping[idx] = k+idx-i
-        else:
-            require("text" not in a[i:j]+c[k:l], f"ch{num} text edit")
-    for i, x in enumerate(rebuilt["script"]):
-        if x["name"] == "text":
-            require(x==native["script"][mapping[i]], f"ch{num} text {i}")
-    for q in rebuilt["text_cues"]:
-        pc = mapping[q["pc"]]
-        cuts = [[mapping[r],v] for r,v in q["cuts"]]
-        # The shipped ch11 resumes after the added portrait shake.
-        if num == 11 and pc == 140 and cuts == [[142, 97]]:
-            require(native["script"][142]["name"] == "move", "ch11 shake")
-            cuts[0][0] += 1
-        require(cues[pc]==dict(q,pc=pc,cuts=cuts), f"ch{num} cue {pc} {cuts} {cues[pc]}")
-    # Complete the native script and cue checks above before applying v2 edits.
-    for (chapter, pc), (expected_v1_zh, reviewed_v2_zh) in ZH_CHAPTER_OVERRIDES.items():
-        if chapter != num:
-            continue
-        row = zh[str(pc)]
-        cn = row["text"]
-        require(cn == expected_v1_zh, f"ch{num} PC {pc} v1 ZH drift")
-        row["text"] = reviewed_v2_zh
-        check_cuts(row, row["id"])
-    return ja, zh
 
 
 # The site embeds these labels in art, not selectable HTML text.
@@ -413,8 +87,8 @@ JP_UI = """───────────────　前日譚　───
 ← 戻る
 ストーリー
 キャラクター
-バトル  
-★ クリア済み  
+バトル\x20\x20
+★ クリア済み\x20\x20
 早送り >>
 オート
 バックログ
@@ -433,6 +107,13 @@ JP_UI = """───────────────　前日譚　───
 この話を終了してストーリーメニューに戻りますか？
 決定
 キャンセル""".splitlines()
+
+
+# --- Hub & Art Copy Construction ---
+
+_ZODIAC = tuple("子丑寅卯辰巳午未申酉戌亥")
+_PALACE_NUMERALS = tuple("一 二 三 四 五 六 七 八 九 十 十一 十二".split())
+_PALACE_ANIMALS = tuple("鼠牛虎兎龍蛇馬羊猿鶏犬猪")
 
 
 def story_text():
@@ -458,7 +139,6 @@ V1_ZH_EPISODE_SUBS = {
 
 
 def hub_sources():
-    import copy
     manifest = read(PKG / "manifest.json")
     zh = {k: v for k, v in manifest.items() if k not in ("counts", "version")}
     # Guard each reviewed hub change against the frozen manifest.
@@ -495,8 +175,8 @@ def hub_sources():
     buttons = re.findall(r'left: (\d+)px; top: (\d+)px;[^>]*><a href="(\w+).html"', clock)
     for i, (row, (x, y, h)) in enumerate(zip(ja["palaces"], buttons, strict=True)):
         require((row["x"], row["y"], row["hash"]) == (int(x), int(y), h), "clock button")
-        row.update(zodiac=list("子丑寅卯辰巳午未申酉戌亥")[i] if i < 12 else "聖杯",
-                   name="第" + "一 二 三 四 五 六 七 八 九 十 十一 十二".split()[i] + "宮・" + "鼠牛虎兎龍蛇馬羊猿鶏犬猪"[i] + "宮" if i < 12 else "最上階・大聖杯の間",
+        row.update(zodiac=_ZODIAC[i] if i < 12 else "聖杯",
+                   name=f"第{_PALACE_NUMERALS[i]}宮・{_PALACE_ANIMALS[i]}宮" if i < 12 else "最上階・大聖杯の間",
                    boss=JP_BOSS[i], ep_title=f"第{i+1}話", ep_sub=JP_SUB[i].replace("/", "\n"))
     for rows, text in zip(ja["yokoku_subtitles"].values(), JP_VOICE, strict=True):
         for cue, t in zip(rows, text.split("|"), strict=True):
@@ -528,10 +208,10 @@ def graphics():
         changed = [(p, q) for p, q in pairs if p.read_bytes() != q.read_bytes()]
         require(len(changed) == expected, f"{dst} image count")
         if dst == "image":
-            signature = sha256("\n".join(p.name for p, _ in changed).encode()).hexdigest()
+            signature = sha256_bytes("\n".join(p.name for p, _ in changed).encode())
             require(signature == "f5b424e4c40b18198992a5999da0beb47b2116a79a74c1f9ec7d063e88ddb2d8", "changed chapter art inventory")
         else:
-            require([q.name for _, q in changed] == sorted(x for x in b.HUB_FILES if x.startswith(("btn_back", "img_chara", "img_logo", "nav_", "top.", "bg_story"))), "changed hub art inventory")
+            require([q.name for _, q in changed] == sorted(x for x in HUB_FILES if x.startswith(("btn_back", "img_chara", "img_logo", "nav_", "top.", "bg_story"))), "changed hub art inventory")
         result.extend(changed)
     return result
 
@@ -749,6 +429,8 @@ BLACK|BLACK|BLACK
 
 
 
+# --- GDI+ English Layout Metrics ---
+
 def boxes(d):
     breaks = set(d["speech_breaks"]) | set("p cm er ct position locate current call jump s return label macro endmacro if else elsif endif".split())
     pcs = []
@@ -768,6 +450,14 @@ def boxes(d):
 
 CJK = re.compile(r"[\u2e80-\u303f\u3040-\u30ff\u3100-\u31ff\u3400-\u9fff\uf900-\ufaff\uff01-\uffef\U00020000-\U000323af]")
 RUBY = re.compile(r"\{([^{}|\n]+)\|([^{}|\n]+)\}")
+_RUBY_SYNTAX_RE = re.compile(r"[{}|]")
+_NO_BREAK_AFTER = frozenset("「『（〈【《［〔“｛‘([{")
+_NO_BREAK_BEFORE = frozenset("。，、！？…」』）〉】》］〕”｝’：；—,.!?:;)]} \t")
+_LATIN_PUNCT = frozenset("’‘“”…‐")
+
+
+def _is_latin(ch):
+    return "!" <= ch <= "~" or "À" <= ch <= "ɏ" or "\u0300" <= ch <= "\u036f" or ch in _LATIN_PUNCT
 
 
 class Advances:
@@ -778,39 +468,72 @@ class Advances:
         ptr = c.c_void_p
         dll = c.WinDLL("gdiplus")
         token = ptr()
-        startup = (ptr * 4)(1, None, None, None)
+        started = False
+        bitmap = g = family = fmt = None
+        fonts = {}
+        closed = False
+
         def call(name, *args):
             require(getattr(dll, name)(*args) == 0, name)
+
         def create(name, *args):
             p = ptr()
             call(name, *args, c.byref(p))
             return p
-        call("GdiplusStartup", c.byref(token), startup, None)
-        bitmap = create("GdipCreateBitmapFromScan0", 16, 16, 0, 0x26200A, None)
-        g = create("GdipGetImageGraphicsContext", bitmap)
-        call("GdipSetTextRenderingHint", g, 3)
-        family = create("GdipCreateFontFamilyFromName", "Segoe UI", None)
-        fonts = {s: create("GdipCreateFont", family, c.c_float(s), 1, 2) for s in (12, *range(15, 27))}
-        fmt = create("GdipStringFormatGetGenericTypographic")
-        flags = c.c_int()
-        call("GdipGetStringFormatFlags", fmt, c.byref(flags))
-        call("GdipSetStringFormatFlags", fmt, flags.value | 0x800)
+
+        def close():
+            nonlocal closed
+            if closed:
+                return
+            closed = True
+            try:
+                for f in fonts.values():
+                    dll.GdipDeleteFont(f)
+                if family is not None:
+                    dll.GdipDeleteFontFamily(family)
+                if fmt is not None:
+                    dll.GdipDeleteStringFormat(fmt)
+                if g is not None:
+                    dll.GdipDeleteGraphics(g)
+                if bitmap is not None:
+                    dll.GdipDisposeImage(bitmap)
+            finally:
+                if started:
+                    dll.GdiplusShutdown(token)
+
+        self.close = close
+        try:
+            startup = (ptr * 4)(1, None, None, None)
+            call("GdiplusStartup", c.byref(token), startup, None)
+            started = True
+            bitmap = create("GdipCreateBitmapFromScan0", 16, 16, 0, 0x26200A, None)
+            g = create("GdipGetImageGraphicsContext", bitmap)
+            call("GdipSetTextRenderingHint", g, 3)
+            family = create("GdipCreateFontFamilyFromName", "Segoe UI", None)
+            for s in (12, *range(15, 27)):
+                fonts[s] = create("GdipCreateFont", family, c.c_float(s), 1, 2)
+            fmt = create("GdipStringFormatGetGenericTypographic")
+            flags = c.c_int()
+            call("GdipGetStringFormatFlags", fmt, c.byref(flags))
+            call("GdipSetStringFormatFlags", fmt, flags.value | 0x800)
+        except BaseException:
+            close()
+            raise
+
         rect = c.c_float * 4
+
         @lru_cache(None)
         def width(s, size=26):
             box = rect()
             call("GdipMeasureString", g, s, -1, fonts[size], rect(), fmt, box, None, None)
             return box[2] if box[2] >= 1 else size * 0.35
         self.width = width
-        def close():
-            for f in fonts.values():
-                call("GdipDeleteFont", f)
-            call("GdipDeleteFontFamily", family)
-            call("GdipDeleteStringFormat", fmt)
-            call("GdipDeleteGraphics", g)
-            call("GdipDisposeImage", bitmap)
-            dll.GdiplusShutdown(token)
-        self.close = close
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
 
     def cells(self, line, size):
         start = 0
@@ -825,13 +548,9 @@ class Advances:
 
 def legal_break(left, right):
     # heroine12_vm.h legalBreak, for English cells including attached ruby.
-    if left in "「『（〈【《［〔“｛‘([{" or right in "。，、！？…」』）〉】》］〕”｝’：；—,.!?:;)]} \t":
+    if left in _NO_BREAK_AFTER or right in _NO_BREAK_BEFORE:
         return False
-
-    def latin(ch):
-        return "!" <= ch <= "~" or "À" <= ch <= "ɏ" or "\u0300" <= ch <= "\u036f" or ch in "’‘“”…‐"
-
-    return left in "-‐" or not latin(left) or not latin(right)
+    return left in "-‐" or not _is_latin(left) or not _is_latin(right)
 
 
 def wrapped_widths(metric, lines, size, limit):
@@ -893,8 +612,9 @@ def fit_frame(metric, lines, battle, where):
     return rows
 
 
+# --- Chapter & Full Verification ---
+
 def inventory(hubs):
-    from PIL import Image
     pairs = graphics()
     copy = art_copy(hubs)
     catalog = []
@@ -908,14 +628,14 @@ def inventory(hubs):
             require(im.size == cn.size, key)
             catalog.append(dict(path=q.relative_to(PKG).as_posix(), size=list(im.size),
                                 original=p.relative_to(SITE).as_posix(),
-                                jp_sha256=sha256(p.read_bytes()).hexdigest(),
-                                zh_sha256=sha256(q.read_bytes()).hexdigest(),
+                                jp_sha256=sha256_file(p),
+                                zh_sha256=sha256_file(q),
                                 jpn="../../jpn/heroine12/ui_and_hub.json#/image_text/"+key,
                                 zh="../../zh/heroine12/ui_and_hub.json#/image_text/"+key,
                                 eng=copy[i][2]))
     src = {p.name for p in (SITE/"image").iterdir()}
     dst = {p.name for p in (PKG/"image").iterdir()}
-    refs = {Path(v).name for _,h in b.CHAPTER_HASHES for v in b.load_site_chapter(h)["imagelist"].values()}
+    refs = {Path(v).name for _,h in CHAPTER_HASHES for v in load_site_chapter(h)["imagelist"].values()}
     alias, actual = "bt_pagebreak .gif", "bt_pagebreak.gif"
     require(refs==dst and len(dst)==514 and src==dst|{alias}, "site image reconciliation")
     data = (SITE/"image"/alias).read_bytes()
@@ -923,8 +643,11 @@ def inventory(hubs):
     return dict(source_root=".build/tmfools2013/site", package_root="extra/heroine12",
                 note="JP and ZH are relative JSON Pointer references into the two source catalogs. Text is editorial copy. Retain unchanged lettering, dates and credit marks. Check handwritten notes and name readings against artwork before typesetting.",
                 reconciliation=dict(site=len(src), packaged=len(dst), referenced=len(refs), unreferenced_duplicate=alias,
-                                    identical_to=actual, sha256=sha256(data).hexdigest()),
+                                    identical_to=actual, sha256=sha256_bytes(data)),
                 counts={"image":120, "hub":18}, images=catalog)
+
+
+_FMT_TOKEN_RE = re.compile(r"%\w")
 
 
 def parity(template, translated, where):
@@ -939,121 +662,12 @@ def parity(template, translated, where):
             parity(v, t, f"{where}/{i}")
     elif isinstance(template, str):
         require(bool(template.strip()) == bool(translated.strip()), where + " empty value")
-        require(re.findall(r"%\w", template)==re.findall(r"%\w", translated), where + " format")
+        if "%" in template or "%" in translated:
+            require(_FMT_TOKEN_RE.findall(template)==_FMT_TOKEN_RE.findall(translated), where + " format")
     else:
         require(template == translated, where + " metadata")
 
 
-# Reviewed English phrase starts at the original scripted gestures.
-# Empty suffixes are the two battle attacks ending with a deferred [r].
-EN_RESUME = {'ch01_0022': ['No... ', '... I '],
- 'ch01_0101': ['Oh, ho'],
- 'ch01_0165': ['weak?'],
- 'ch01_0274': ['We can'],
- 'ch01_0426': ["I can'"],
- 'ch01_0525': ['Mainly'],
- 'ch01_0541': ["We'll "],
- 'ch01_2831': [''],
- 'ch01_2853': [''],
- 'ch02_0012': ['Two di'],
- 'ch02_0038': ['Wrong ', 'Pro wr'],
- 'ch02_0183': ['Moo-ho'],
- 'ch02_0199': ['AAAAAH'],
- 'ch02_0295': ['Care f'],
- 'ch02_0408': ['She co'],
- 'ch02_0428': ['A sudd'],
- 'ch02_0515': ['Enjoyi'],
- 'ch02_0588': ['Surely'],
- 'ch03_0034': ['Makide'],
- 'ch03_0057': ['Nasu?!'],
- 'ch03_0082': ['Before'],
- 'ch03_0122': [' is so', ' so ha', ' hard ', ' to be', ' bear!'],
- 'ch03_0256': [' S C A', ' C A P', ' A P E', ' P E!!', ' E!!', '!!'],
- 'ch03_0345': ['I see ', '(Thud.'],
- 'ch03_3288': [''],
- 'ch03_3310': [''],
- 'ch04_0022': ['it wou'],
- 'ch04_0053': ['And no'],
- 'ch04_0064': ['Hey, e'],
- 'ch04_0098': ['It doe'],
- 'ch04_0146': ['it jus'],
- 'ch04_0355': ['-PLETE', ' VIC-T', '-TO-RY', '-RY!', '!'],
- 'ch04_1917': [''],
- 'ch04_1939': [''],
- 'ch05_0099': ['Excuse'],
- 'ch05_0113': ['{me|yo'],
- 'ch05_0345': ['A boss'],
- 'ch05_0577': ["you'll"],
- 'ch06_0015': ['Munch,'],
- 'ch06_0356': ['Reveal'],
- 'ch07_0010': ['Munch,'],
- 'ch07_0127': ['Single'],
- 'ch07_0134': ['Oh, ri', 'Wait, '],
- 'ch07_0209': ['You on'],
- 'ch07_0291': ['All ri'],
- 'ch07_0367': ['AA, BB'],
- 'ch07_0697': ['Gamali'],
- 'ch07_0889': ['Gamali'],
- 'ch07_0947': ['Gamali'],
- 'ch07_2346': [''],
- 'ch07_2368': [''],
- 'ch08_0062': ['She wo'],
- 'ch08_0133': ['Mmm-hm'],
- 'ch08_0201': ['Thud! '],
- 'ch08_0239': ['which ', 'Now ch'],
- 'ch08_0272': ['Still,'],
- 'ch08_0287': ["I'm co"],
- 'ch08_0431': ['Wait! '],
- 'ch08_0500': ['That w'],
- 'ch08_0714': ['But if'],
- 'ch08_0786': ['Well t'],
- 'ch09_0070': ["That's"],
- 'ch09_0123': ["I'm be"],
- 'ch09_0145': ['mmmph!'],
- 'ch09_0182': ['Someho'],
- 'ch09_0268': ['yep!'],
- 'ch09_0309': ['(Bows.', 'From h'],
- 'ch09_0336': ['—Gwaaa'],
- 'ch10_0087': ['Munch,'],
- 'ch10_0100': ['Bring '],
- 'ch10_0236': ['Oh—yea'],
- 'ch10_0532': ['Giant '],
- 'ch10_1923': [''],
- 'ch10_1945': [''],
- 'ch11_0059': ['Woof!'],
- 'ch11_0083': ['...Woo'],
- 'ch11_0112': ['Endles'],
- 'ch11_0125': ['right '],
- 'ch11_0132': ['still '],
- 'ch11_0145': ['woof!'],
- 'ch11_0170': ['woof!'],
- 'ch11_0252': ['woof!'],
- 'ch11_0332': ['I must'],
- 'ch11_0339': ['Woof!'],
- 'ch11_0345': ['woof.'],
- 'ch11_0381': ['...Woo'],
- 'ch11_0528': ['Yes, I'],
- 'ch11_0544': ["Let's "],
- 'ch12_0021': ['why di'],
- 'ch12_0071': ['...Wai'],
- 'ch12_0085': ['Please'],
- 'ch12_0124': ['I am t'],
- 'ch12_0147': ['father'],
- 'ch12_0236': ['I shal'],
- 'ch12_0243': ['...Um,'],
- 'ch12_0264': ['you wo'],
- 'ch12_0294': ['{t|.}{', '{i|.}{', '{ll|.}', 'the To'],
- 'ch12_0323': ['to con'],
- 'ch12_0331': ['Absolu'],
- 'ch12_0374': ['(Thud.'],
- 'ch12_1901': [''],
- 'ch12_1923': [''],
- 'ch13_0058': ["that's"],
- 'ch13_0242': ['We did'],
- 'ch13_0335': ['The ha'],
- 'ch13_0834': ['The bu'],
- 'ch13_2216': [''],
- 'ch13_2238': ['']}
 
 
 # English readings can span several Japanese characters or omit a redundant
@@ -1074,29 +688,6 @@ EN_RUBY_COUNTS = {
 }
 
 
-def check_cuts(x, where, raw=None):
-    if raw is None:
-        raw = x["text"].encode()
-    last = 0
-    for resume, end in x["cuts"]:
-        require(type(resume) is int and type(end) is int and last<=end<=len(raw), where+" cut range")
-        prefix = raw[:end].decode()
-        require(prefix.count("{")==prefix.count("}"), where+" cut inside ruby")
-        last = end
-
-
-def check_english_beats(row, where):
-    raw = row["text"].encode()
-    starts = [raw[offset:].decode().replace("\n", " ")[:6] for _, offset in row["cuts"]]
-    uid = row["id"]
-    require(starts == EN_RESUME.get(uid, []), f"{where} English beat anchor")
-    # These six-character starts occur twice in the same utterance.
-    repeated = {"ch01_0274": (0, 15), "ch03_0256": (3, 62), "ch10_0532": (0, 45)}
-    if uid in repeated:
-        i, expected = repeated[uid]
-        require(row["cuts"][i][1] == expected, f"{where} ambiguous English beat anchor")
-
-
 def check_chapter(n, h, metric):
     name = f"ch{n:02}"
     ja, zh, en = [read(path(l, name)) for l in LANGS]
@@ -1108,16 +699,17 @@ def check_chapter(n, h, metric):
         where = f"{name} PC {k}"
         resume_pcs = [p for p, _ in jp["cuts"]]
         english = en[k]["text"].encode()
-        for row in (jp, zh[k], en[k]):
-            require(row.keys()==jp.keys() and row["id"]==jp["id"], where+" node schema")
-            require(row["append_r"] is jp["append_r"], where+" trailing break")
-            require([p for p,_ in row["cuts"]] == resume_pcs, where+" resume PCs")
+        check_cuts(jp, where)
+        for row in (zh[k], en[k]):
+            require(row.keys() == jp.keys() and row["id"] == jp["id"], where + " node schema")
+            require(row["append_r"] is jp["append_r"], where + " trailing break")
+            require([p for p, _ in row["cuts"]] == resume_pcs, where + " resume PCs")
             check_cuts(row, where, english if row is en[k] else None)
         t = en[k]["text"]
         check_english_beats(en[k], where)
         require(t.strip() and "\r" not in t and "~" not in t, where+" invalid text")
         tags = RUBY.findall(t)
-        require(not re.search(r"[{}|]", RUBY.sub("", t)) and
+        require(not _RUBY_SYNTAX_RE.search(RUBY.sub("", t)) and
                 all(s.strip() and s == s.strip() for tag in tags for s in tag),
                 where+" malformed ruby")
         if (n, int(k)) in ((1, 193), (8, 136)):
@@ -1183,12 +775,9 @@ def subtitle_sizes(metric, subtitles):
 def verify():
     hubs = [read(path(l,"ui_and_hub")) for l in LANGS]
     ja, zh, en = hubs
-    metric = Advances()
-    try:
-        chapters = {f"ch{n:02}":check_chapter(n,h,metric) for n,h in b.CHAPTER_HASHES}
+    with Advances() as metric:
+        chapters = {f"ch{n:02}":check_chapter(n,h,metric) for n,h in CHAPTER_HASHES}
         subtitle_fonts = subtitle_sizes(metric, en["yokoku_subtitles"])
-    finally:
-        metric.close()
     totals = {k:sum(ch[k] for ch in chapters.values()) for k in chapters["ch01"] if k!="max_px"}
     require(totals["nodes"]==2209, "incomplete chapters")
     expected = [*hub_sources(), dict(en)]
@@ -1208,7 +797,7 @@ def verify():
         raw = file.read_bytes()
         value = json.dumps(json.loads(raw.decode("utf-8-sig")), ensure_ascii=False)
         require(not CJK.search(value), f"CJK in {file}")
-        hashes[file.name] = sha256(raw).hexdigest()
+        hashes[file.name] = sha256_bytes(raw)
     require(len(hashes)==15, "English inventory")
     return dict(status="pass", chapters=chapters, totals=totals, subtitle_sizes=subtitle_fonts,
                 languages=list(LANGS), pc_parity_percent=100, cjk=0, beat_mismatches=0, box_overflows=0,
@@ -1234,7 +823,7 @@ def main():
         hubs = list(hub_sources())
         # The source snapshots can be regenerated before any English files exist.
         inventory([*hubs, dict(hubs[1])])
-        for n,h in b.CHAPTER_HASHES:
+        for n,h in CHAPTER_HASHES:
             for l,content in zip(LANGS[:2], extract(n,h)):
                 dst = path(l,f"ch{n:02}")
                 if not dst.exists() or read(dst)!=content:
@@ -1253,4 +842,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

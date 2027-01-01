@@ -3,13 +3,17 @@ from contextlib import contextmanager
 import re
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 if __package__:
+    from ..art_geometry import book_alpha
     from .h12_5lang_ui import fields, flat
 else:
+    from art_geometry import book_alpha
     from h12_5lang_ui import fields, flat
 
+
+# --- Constants & compiled patterns ---
 
 # Unpunctuated Korean credits include nested headings (각본 / 각본·전투 파트,
 # 차회 예고 / 차회 예고 내레이션). Only split at a complete role boundary.
@@ -22,12 +26,40 @@ KOREAN_ROLES = sorted((
     "스페셜 땡스", "제작 프로듀서", "감독", "기획·제작",
 ), key=len, reverse=True)
 
+_NAME_LEN = {2: 2, 11: 1, 26: 2, 31: 2, 39: 2, 70: 1, 74: 1, 95: 2, 100: 2}
+_NOTES_FALLBACK_RE = re.compile(r"\s*[|;；]\s*")
+_CCC48_RE = re.compile(r"CCC\s*48", re.I)
+_AYAKA_RE = re.compile(r"AYAKA", re.I)
+_PULSES_MULT_RE = re.compile(r"\s*[×xх]\s*3$")
+_PULSES_SPLIT_RE = re.compile(r",\s*|\s+(?![!?])")
+_HANGUL_SYL_RE = re.compile(r"[가-힣](?:[!?]+)?")
+_SE_PREFIX_RE = re.compile(r"^(?:S\.?\s*E\.?\s*:?|Звук\s*:|Bruitage\s*:|Son\s*:|Efecto\s*:|Sonido\s*:)\s*", re.I)
+_TAPS_SPLIT_RE = re.compile(r"[,/]|\s+(?![!?])")
+_COLON_SPLIT_RE = re.compile(r"\s*[:：]\s*")
+_SEMICOLON_ROLE_RE = re.compile(r";\s*(?=[^:]+:)")
+_TITLE_QUOTE_SPLIT_RE = re.compile(r"\s+(?=[「«])")
+_DASH_SPLIT_RE = re.compile(r"\s+—\s+")
+_STUDIO_CAST_RE = re.compile(r",\s+(?=Studio |Estudio |스튜디오 )")
+_STORYBOARD_RE = re.compile(r"(.+?[.。])\s*(.+?[!！])\s*(.+)")
+_STORYBOARD_CIEL_RE = re.compile(r"(.+?[.。])\s*(.+?)\s+((?:Сиэль|시엘|Ciel)\s*[:：«“\"].+)")
+_FR_NBSP_RE = re.compile(r" (?=[!?:;])")
+_QUESTION_SPLIT_RE = re.compile(r"(?<=[?？])\s+")
+
+
+# --- Scene helpers & props ---
+
 
 class Scenes:
     def __init__(self, layout, ui):
         self.l = l = layout
         self.s = s = l.s
         self.ui, self.ko, self.copy = ui, l.ko, l.copy
+        self._credits_ids = frozenset(s.CREDITS)
+        self._boss_ids = frozenset(s.BOSSES)
+        self._preview_ids = frozenset(s.PREVIEWS)
+        self._board_ids = frozenset(s.BOARDS)
+        self._podium_ids = frozenset(s.PODIUMS)
+        self._sign_ids = frozenset(s.SIGNS)
         self.board_plate, self.sign_plate = s.blackboard, s.complaint
         self.original_notes = s.shiki_notes
         self.original_seals = s.sakura_preview
@@ -55,13 +87,19 @@ class Scenes:
         face = l.font(" ".join(lines),face)
         font = l.u.font(face,128)
         masks = []
+        max_h = max_w = 0
         for text in lines:
             glyph = font.getmask(text,mode="L")
             mask = Image.frombytes("L",glyph.size,bytes(glyph))
-            masks.append(mask.crop(mask.getbbox()))
+            cropped = mask.crop(mask.getbbox())
+            masks.append(cropped)
+            if cropped.height > max_h:
+                max_h = cropped.height
+            if cropped.width > max_w:
+                max_w = cropped.width
         # Storyboard lines share both scale factors, including the lowercase continuation.
-        sy = height/max(m.height for m in masks)
-        sx = min(sy,(X-x)/max(m.width for m in masks))
+        sy = height/max_h
+        sx = min(sy,(X-x)/max_w)
         for j,(text,m) in enumerate(zip(lines,masks)):
             if shared:
                 w,h = round(m.width*sx),round(m.height*sy)
@@ -79,7 +117,7 @@ class Scenes:
         with self.clean():
             self.board_plate(im)
         l = self.l
-        text = self.copy[l.i if l.i in self.s.BOARDS else 0]
+        text = self.copy[l.i if l.i in self._board_ids else 0]
         parts = fields(text)
         if len(parts) < 3:
             parts = flat(text).split(maxsplit=2)
@@ -134,7 +172,7 @@ class Scenes:
         lines = self.copy[111].splitlines()
         captions = fields("\n".join(lines[4:-1]))
         if len(captions) != 9:
-            captions = [part.strip() for part in re.split(r"\s*[|;；]\s*"," ".join(lines[4:-1]))]
+            captions = [part.strip() for part in _NOTES_FALLBACK_RE.split(" ".join(lines[4:-1]))]
         if len(captions) != 9:
             raise ValueError(("Expected nine Shiki annotation labels",captions))
         if not self.ko:
@@ -166,9 +204,11 @@ class Scenes:
             size = (74*scale,38*scale)
             seals = self.s.gradient(size,((0,"#fff7d4"),(.24,"#ffdc75"),(.65,"#e7ab37"),(1,"#c67d21")))
             alpha = Image.new("L",size)
+            alpha_draw = ImageDraw.Draw(alpha)
+            seals_draw = ImageDraw.Draw(seals)
             for cx,fill in ((19,"#e60012"),(55,"white")):
-                ImageDraw.Draw(alpha).ellipse(((cx-19)*scale,0,(cx+19)*scale-1,38*scale-1),fill=255)
-                ImageDraw.Draw(seals).ellipse(((cx-17.75)*scale,1.25*scale,(cx+17.75)*scale,36.75*scale),fill=fill)
+                alpha_draw.ellipse(((cx-19)*scale,0,(cx+19)*scale-1,38*scale-1),fill=255)
+                seals_draw.ellipse(((cx-17.75)*scale,1.25*scale,(cx+17.75)*scale,36.75*scale),fill=fill)
             seals.putalpha(alpha)
             seals = seals.resize((74,38),Image.Resampling.LANCZOS)
             im.paste(seals,(113,467),seals)
@@ -194,29 +234,38 @@ class Scenes:
                                  10 if len(lines)>1 else 11)
             else:
                 self.l.rows(im,box,lines,self.l.display,color,
-                            gap=1 if mini else 6,height=11 if mini else 43,fit=True)
+                            gap=1 if mini else 6,height=11 if mini else 43,
+                            fit=True,optical=(not mini and self.l.lang in ("fra", "spa")))
+
+    # --- Challenger lockups & previews ---
 
     def signature(self, hero, value):
         """Separate epithets from stage names without translating any plan a second time."""
-        name_len = {2:2,11:1,26:2,31:2,39:2,70:1,74:1,95:2,100:2}
         self.seal_text = ("","")
         text = flat(value.replace(" / "," ")).strip()
         if hero == 10:
-            return "",re.sub(r"(?i)CCC\s*48","",text).strip(" —-:")
+            return "",_CCC48_RE.sub("",text).strip(" —-:")
         if hero == 44:
             # The raster AYAKA wordmark survives on both source photographs.
-            return "",re.sub("(?i)AYAKA","",text).strip(" —-:")
-        if hero not in name_len:
+            return "",_AYAKA_RE.sub("",text).strip(" ,—-:")
+        if hero not in _NAME_LEN:
             return "",text
+        # Spanish captions put the name first, except for Sakurako's two seals.
+        if self.l.lang == "spa" and ", " in text:
+            name, tag = text.split(", ", 1)
+            return tag, name
         words = text.split()
-        n = min(max(1,len(words)-1),name_len[hero])
+        n = min(max(1,len(words)-1),_NAME_LEN[hero])
         if hero == 74 and self.ko and text.endswith("잔 다르크") and len(words) >= 3:
             n = 2
         if len(words)<2:
             return "",text
-        tag,name = " ".join(words[:-n])," ".join(words[-n:])
+        tag,name = " ".join(words[:-n]).rstrip(" -")," ".join(words[-n:])
         if hero == 2:
-            seal = tag.rsplit(" ",1)
+            if self.l.lang == "fra" and " " in tag:
+                seal = tag.split(" ", 1)
+            else:
+                seal = tag.rsplit(" ",1)
             self.seal_text = (seal[0],seal[1] if len(seal)>1 else "")
         return tag,name
 
@@ -281,14 +330,15 @@ class Scenes:
                 draw(all_box,name,"arialbd","#ff7484",[(1.4,"#bd4855")],
                      (1,3,3,"#702c39",.81),shear=.042)
         elif i==70:
-            # Separate the two outlines symmetrically in the Russian preview.
-            gap = 1/h if l.lang == "rus" and l.i == 61 else 0
+            # Separate the two outlines symmetrically in non-Korean previews.
+            gap = 1/h if l.lang != "kor" and l.i == 61 else 0
             draw((.12,-gap,.88,.23-gap),tag,"comicbd","white",[(4,"#77451d")],angle=1.8)
             letters = name.upper().replace(" ","")
             lengths = [l.measure(c,"comicbd",48)+5 for c in letters]
+            total = sum(lengths)
             start = 0
             for j,(c,width) in enumerate(zip(letters,lengths)):
-                end = start + width/sum(lengths)
+                end = start + width/total
                 draw((start,.37-(j%3)*.026+gap,end - (.031 if mini else .023),.97+(j%2)*.03+gap),c,"comicbd",
                      "#ffb42c" if j%2==0 else "#ffdc04",[(4 if mini else 4.5,"#693b07")],
                      (0,2,1,s.DARK,.7),angle=(1.5,-1.5,1,-.5)[j%4],resample=Image.Resampling.BOX)
@@ -329,7 +379,12 @@ class Scenes:
 
     def preview_letter(self, im, box, text, *args, **kw):
         if text == "Tail slit":
-            text = "꼬리 구멍" if self.ko else "Для хвоста"
+            text = {
+                "kor": "꼬리 구멍",
+                "rus": "Для хвоста",
+                "fra": "Fente pour la queue",
+                "spa": "Abertura para la cola",
+            }[self.l.lang]
         return self.l.line(im,box,text,*args,**kw)
 
     def preview(self,i,im):
@@ -350,6 +405,8 @@ class Scenes:
         finally:
             s.letter = l.line
             s.ROWS[i] = self.rows[i]
+
+    # --- Comic pages & credits ---
 
     @contextmanager
     def balloon(self,im,box):
@@ -377,11 +434,18 @@ class Scenes:
                 if len(pieces)>=3:
                     parts = [" ".join(pieces[:-2]),*pieces[-2:]]
             if len(parts)==3:
-                parts.insert(1,"두근 두근 두근" if self.ko else "Тук Тук Тук")
+                parts.insert(1,{
+                    "kor": "두근 두근 두근",
+                    "rus": "Тук Тук Тук",
+                    "fra": "Boum Boum Boum",
+                    "spa": "Bum Bum Bum",
+                }[l.lang])
             if len(parts)!=4:
                 raise ValueError(("Comic effects",parts))
             call,beats,upper,lower = parts
-            pulses = re.split(r"[\s,]+",re.sub(r"\s*[×xх]\s*3$","",beats))
+            if l.lang == "spa" and call.count(",") == 2:
+                beats, call = call, beats
+            pulses = _PULSES_SPLIT_RE.split(_PULSES_MULT_RE.sub("",beats))
             if len(pulses)!=3:
                 pulses = [pulses[0] if len(pulses)==1 else beats]*3
             for rect,t in zip([(39,43,82,72),(58,82,93,112),(18,117,63,148)],pulses):
@@ -391,7 +455,7 @@ class Scenes:
             # Stack Hangul syllables and turn the Cyrillic phrase as a whole.
             with self.balloon(im,(4,180,56,322)):
                 if self.ko:
-                    words = re.findall(r"[가-힣](?:[!?]+)?",call)
+                    words = _HANGUL_SYL_RE.findall(call)
                     if "".join(words)!=call.replace(" ",""):
                         words = l.split(call,3)
                     l.rows(im,(9,190,49,319),words,"comicz","#0c090e",angle=5,gap=5,height=33)
@@ -404,15 +468,16 @@ class Scenes:
                    safe=(497,343,775,425))
         elif i==60:
             if len(parts)!=3:
-                m = re.match(r"(.+?[.。])\s*(.+?[!！])\s*(.+)",flat(text))
+                flattened = flat(text)
+                m = _STORYBOARD_RE.match(flattened)
                 if not m:
-                    m = re.match(r"(.+?[.。])\s*(.+?)\s+((?:Сиэль|시엘)\s*[:：«“\"].+)",flat(text))
+                    m = _STORYBOARD_CIEL_RE.match(flattened)
                 if not m:
                     raise ValueError((i,"Storyboard needs caption, effect and dialogue"))
                 parts = list(m.groups())
             caption,effect,voice = parts
             self.fitted_rows(im,(618,130,722,174),l.split(caption,2),l.display,"#242021",15,shared=True)
-            effect = re.sub(r"^(?:S\.?\s*E\.?|Звук\s*:)\s*","",effect,flags=re.I)
+            effect = _SE_PREFIX_RE.sub("",effect)
             l.rows(im,(734,68,798,119),["S.E.",effect],l.display,"#242021",
                    height=15,fit=True,align="left")
             l.rows(im,(730,217,793,425),l.wrap(voice,57,17,11,l.display),l.display,
@@ -424,37 +489,21 @@ class Scenes:
                 lines = l.wrap(part,166,32,5,"comicbd")
                 l.rows(im,box,lines,"comicbd","black",height=30,gap=6,fit=True,
                        optical=True,edges=[(.45,"black"),(2,"white")])
-        elif i==68:
-            import cv2
+        elif i == 68:
             if len(parts)!=2:
-                parts = flat(text).rsplit(" ",1)
+                parts = [p.replace("\xa0", " ") for p in _FR_NBSP_RE.sub("\xa0", flat(text)).rsplit(" ",1)]
             if len(parts)==1:
-                parts = [parts[0],"ㅋㅋㅋ" if self.ko else "Ха!"]
+                parts = [parts[0], {
+                    "kor": "ㅋㅋㅋ",
+                    "rus": "Ха!",
+                    "fra": "Haha !",
+                    "spa": "¡Ja!",
+                }[l.lang]]
             lines = l.split(parts[0],2)
             def warp_page(row_lines, pref_face, quad):
                 face_used = l.font(" ".join(row_lines), pref_face)
                 f = l.u.font(face_used, 140)
-                glyphs = []
-                for ln in row_lines:
-                    gm = f.getmask(ln, mode="L")
-                    mi = Image.frombytes("L", gm.size, bytes(gm))
-                    glyphs.append(mi.crop(mi.getbbox()))
-                gap = round(max(g.height for g in glyphs) * 0.24)
-                tw = max(g.width for g in glyphs)
-                th = sum(g.height for g in glyphs) + gap * (len(glyphs) - 1)
-                mx, my = round(tw * 0.12), round(th * 0.14)
-                src = np.zeros((th + 2 * my, tw + 2 * mx), np.uint8)
-                cy = my
-                for g in glyphs:
-                    cx = mx + (tw - g.width) // 2
-                    src[cy:cy + g.height, cx:cx + g.width] = np.asarray(g)
-                    cy += g.height + gap
-                sh, sw = src.shape
-                ss = 4
-                dst = np.float32(quad) * ss
-                M = cv2.getPerspectiveTransform(np.float32([(0, 0), (sw, 0), (sw, sh), (0, sh)]), dst)
-                warped = cv2.warpPerspective(src, M, (im.width * ss, im.height * ss), flags=cv2.INTER_CUBIC)
-                alpha = Image.fromarray(warped).resize(im.size, Image.Resampling.LANCZOS)
+                alpha = book_alpha(f, row_lines, quad, im.size, pad_x=0.12, pad_y=0.14)
                 bb = alpha.getbbox()
                 if not bb:
                     raise ValueError((i, "Empty warped book text", row_lines))
@@ -487,7 +536,10 @@ class Scenes:
                      (532,50,598,87),(662,20,726,52),(209,461,239,487),
                      (160,492,184,521),(189,509,214,537),(271,516,296,546),
                      (268,555,306,580)]
-            words = [w for w in re.split(r"[\s/,]+",text) if w and w.strip(".…")]
+            words = [w for w in _TAPS_SPLIT_RE.split(text) if w and w.strip(".…")]
+            if l.lang == "fra" and len(words)==9:
+                # The two French groups abbreviate repeated taps in the 8 + 5 cells.
+                words = words[:4] + words[2:4] + words[4:8] + words[6:]
             if len(words)==5:
                 words = [words[k] for k in (0,4,1,2,1,2,4,3,2,1,2,1,4)]
             if len(words)!=13:
@@ -515,14 +567,15 @@ class Scenes:
                 l.rows(im, (30, 290, 391, 396), tail_lines, "SongMyung-Regular", "black", height=68, fit=True, optical=True)
             else:
                 # Never strand an em-dash onto its own line (which stretches it into a full-width black bar).
-                if " — " in flat(text):
-                    lead, tail = flat(text).split(" — ", 1)
+                flattened = flat(text)
+                if " — " in flattened:
+                    lead, tail = flattened.split(" — ", 1)
                     top_lines = l.split(lead, 3)
                     top_lines[-1] = top_lines[-1] + " —"
                     tail_lines = l.wrap(tail, 360, 53, 2, l.pen)
                 else:
                     if len(parts)!=2:
-                        parts = re.split(r"(?<=[?？])\s+",flat(text),maxsplit=1)
+                        parts = _QUESTION_SPLIT_RE.split(flattened,maxsplit=1)
                     if len(parts)!=2:
                         parts = l.split(text,2,(2,1))
                     if len(parts)!=2:
@@ -550,7 +603,9 @@ class Scenes:
                    (1,1.5,1.4,"#490e24" if light else "#07162f",.92),fit=True,align="left")
 
         def pair(line):
-            parts = re.split(r"\s*[:：]\s*",line,maxsplit=1)
+            parts = _COLON_SPLIT_RE.split(line,maxsplit=1)
+            if len(parts)==1 and l.lang=="spa":
+                parts = line.split(" - ",1)
             if len(parts)>1:
                 if not self.ko:
                     parts[0] = parts[0][:1].upper() + parts[0][1:]
@@ -565,7 +620,7 @@ class Scenes:
             def roles(row):
                 # Some plans join two separately credited roles with a semicolon.
                 for part in fields(row):
-                    yield from re.split(r";\s*(?=[^:]+:)",part)
+                    yield from _SEMICOLON_ROLE_RE.split(part)
 
             def block(x,y,title,people):
                 if title:
@@ -614,14 +669,14 @@ class Scenes:
                 write(x,y,148+w,value,h=px)
                 return y+28
             # Keep the quoted show title intact, and the three cast names together.
-            headings = re.split(r"\s+(?=[「«])",title,maxsplit=1)
+            headings = _TITLE_QUOTE_SPLIT_RE.split(title,maxsplit=1)
             if len(headings)==1:
                 headings = l.wrap(title,137,px+1,2,l.face)
             for j,line in enumerate(headings):
                 write(x,y+21*j,137,line,True,px)
             parts = []
-            for part in re.split(r"\s+—\s+",value):
-                cast = re.split(r",\s+(?=Studio |스튜디오 )",part,maxsplit=1)
+            for part in _DASH_SPLIT_RE.split(value):
+                cast = _STUDIO_CAST_RE.split(part,maxsplit=1)
                 if len(cast)==2:
                     parts.extend(cast)
                 else:
@@ -636,11 +691,10 @@ class Scenes:
                 rows = l.wrap(heading,165,15,2,l.face) if i==47 else [heading]
                 for j,line in enumerate(rows):
                     write(x,y+21*j,165,line,True,14)
-            a = np.asarray(s.source(75).crop((515,519,589,580)))
-            alpha = Image.fromarray(np.clip((a[...,0].astype(float)-50)*1.32,0,255).astype("uint8"))
+            monogram, alpha, dilated_alpha = s._type_moon_monogram()
             if light:
-                im.paste(outline,(lx,ly,lx+74,ly+61),alpha.filter(ImageFilter.MaxFilter(5)))
-            im.paste(Image.fromarray(a),(lx,ly),alpha)
+                im.paste(outline,(lx,ly,lx+74,ly+61),dilated_alpha)
+            im.paste(monogram,(lx,ly),alpha)
         if i==47:
             for x,group in ((20,lines[:6]),(410,lines[6:]+tail[:2])):
                 y = 15
@@ -663,18 +717,18 @@ class Scenes:
 
     def render(self,i):
         s = self.s
-        if i in s.CREDITS:
+        if i in self._credits_ids:
             return self.credits(i)
         im = s.source(i)
-        if i in s.BOSSES:
+        if i in self._boss_ids:
             s.boss(i,im)
-        elif i in s.PREVIEWS:
+        elif i in self._preview_ids:
             self.preview(i,im)
-        elif i in s.BOARDS:
+        elif i in self._board_ids:
             self.board(im)
-        elif i in s.PODIUMS:
+        elif i in self._podium_ids:
             self.podium(i,im)
-        elif i in s.SIGNS:
+        elif i in self._sign_ids:
             self.sign(im)
         else:
             self.comic(i,im)

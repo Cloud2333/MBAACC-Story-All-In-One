@@ -1,0 +1,179 @@
+{
+  "locale": "spa",
+  "ui": {
+    "pause": "PAUSA",
+    "resume": "Continuar",
+    "return_title": "Volver al menú principal",
+    "confirm_return": "¿Volver al menú principal?",
+    "yes": "Sí",
+    "no": "No",
+    "chapter": "Cap. {}",
+    "radio": "Radio Callejón",
+    "menu": "AUDIODRAMAS Y RADIO",
+    "select": "Escucha los audiodramas y mira las emisiones de radio con subtítulos en español.",
+    "playback": "Pausa: menú. Arriba/Abajo: elegir, Izquierda: reiniciar.",
+    "disc_hint": "Elige un capítulo del audiodrama con subtítulos en español.",
+    "radio_hint": "Elige una emisión de radio con subtítulos en español."
+  },
+  "speakers": {
+    "sion": {
+      "name": "Sion"
+    },
+    "satsuki": {
+      "name": "Yumizuka Satsuki"
+    },
+    "ries": {
+      "name": "Riesbyfe"
+    },
+    "akiha": {
+      "name": "Tohno Akiha"
+    },
+    "kohaku": {
+      "name": "Kohaku"
+    },
+    "arc": {
+      "name": "Arcueid"
+    },
+    "neco": {
+      "name": "Neco-Arc"
+    },
+    "nechaos": {
+      "name": "Neco-Arc Chaos"
+    },
+    "hisui": {
+      "name": "Hisui"
+    },
+    "osiris": {
+      "name": "Osiris Mk. II"
+    },
+    "mask_voice": {
+      "name": "Voz de la máscara"
+    },
+    "amber": {
+      "name": "Dra. Ámbar"
+    }
+  },
+  "albums": [
+    {
+      "id": "pyramid",
+      "title": "Noche en la pirámide del Callejón",
+      "description": "Noche en la pirámide del Callejón\\nUn robot reforma el refugio del callejón y levanta una pirámide gigante.",
+      "chapters": [
+        {
+          "id": "01",
+          "title": "Un hogar en el callejón",
+          "description": "Sion les pregunta a Satsuki y Riesbyfe cómo sería su hogar ideal en el callejón."
+        },
+        {
+          "id": "02",
+          "title": "Aparece una pirámide",
+          "description": "Una pirámide se alza en el callejón. Akiha y Kohaku llegan a investigar."
+        },
+        {
+          "id": "03",
+          "title": "La escalera de caracol",
+          "description": "El grupo se adentra en la pirámide por una oscura escalera de caracol."
+        },
+        {
+          "id": "04",
+          "title": "El cuarto de Satsuki",
+          "description": "En una réplica del cuarto de Satsuki, Neco-Arc la reta usando su diario íntimo."
+        },
+        {
+          "id": "05",
+          "title": "La sala de conciertos",
+          "description": "En la sala de conciertos soñada por Riesbyfe, la Dra. Ámbar las reta al mahjong."
+        },
+        {
+          "id": "06",
+          "title": "Osiris Mk. II",
+          "description": "Sion revela el origen del robot constructor Osiris Mk. II. Akiha interroga a Kohaku."
+        },
+        {
+          "id": "07",
+          "title": "Hacia la cima",
+          "description": "En la cámara funeraria de la cima, el grupo se enfrenta a Osiris Mk. II."
+        },
+        {
+          "id": "08",
+          "title": "Reglas reescritas",
+          "description": "Osiris Mk. II cambia las reglas del combate. El grupo busca cómo cortarle la corriente."
+        },
+        {
+          "id": "09",
+          "title": "¡Corten los cables!",
+          "description": "Satsuki y Riesbyfe destruyen la zona de carga mientras Akiha pasa a la ofensiva."
+        },
+        {
+          "id": "10",
+          "title": "Epílogo",
+          "description": "Terminado el lío de la pirámide, el trío vuelve al callejón y sueña con el mañana."
+        }
+      ]
+    },
+    {
+      "id": "ladies",
+      "title": "Damas en el agua",
+      "description": "Damas en el agua\\nEn plena ola de calor, las vampiras desafían el sol para ir a nadar.",
+      "chapters": [
+        {
+          "id": "01",
+          "title": "Ganas de nadar",
+          "description": "Sofocada por el calor, Satsuki quiere nadar de día. El trío decide llamar a una experta."
+        },
+        {
+          "id": "02",
+          "title": "Llamemos a la experta",
+          "description": "Arcueid aparece entusiasmada y arrastra a todas para ir a nadar de inmediato."
+        },
+        {
+          "id": "03",
+          "title": "El túnel subterráneo",
+          "description": "Para evitar el sol, el grupo va por un túnel hasta la Mansión de los Tohno."
+        },
+        {
+          "id": "04",
+          "title": "El laboratorio subterráneo",
+          "description": "Arcueid espera afuera. En Ámbarground, la Dra. Ámbar presenta su protector solar."
+        },
+        {
+          "id": "05",
+          "title": "Partida a plena luz",
+          "description": "Cubiertas de protector solar, las cuatro parten en auto hacia la playa a plena luz."
+        },
+        {
+          "id": "06",
+          "title": "Bloqueo y maremoto",
+          "description": "Neco-Arc les corta el paso y Mega-Hisui cae al mar levantando una ola colosal."
+        },
+        {
+          "id": "07",
+          "title": "Resaca en la playa",
+          "description": "El agua está turbia y el removedor podría explotar. Deben atrapar rápido a Arcueid."
+        },
+        {
+          "id": "08",
+          "title": "La piscina nocturna",
+          "description": "Akiha alquila una piscina de noche. Satsuki levanta en brazos a la tímida Riesbyfe."
+        },
+        {
+          "id": "09",
+          "title": "Fuera de la piscina",
+          "description": "Kohaku evalúa la operación «Hisui de Troya». Akiha abre la puerta de una patada."
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "radio/01",
+      "title": "Radio Callejón - Episodio 1",
+      "description": "Sion y Satsuki preparan el primer programa, enseñan la caseta de cartón y reciben visita."
+    },
+    {
+      "id": "radio/02",
+      "title": "Radio Callejón - Episodio 2",
+      "description": "Sion le hace una broma a Satsuki y transmite en vivo lo que murmura dormida."
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "start_ms": 72300,
+      "end_ms": 77233,
+      "y": 9,
+      "spa": "¡Sí! ¡Qué linda carita pone Satsuki al dormir!"
+    },
+    {
+      "start_ms": 124033,
+      "end_ms": 128533,
+      "y": 70,
+      "spa": "¡La ropa interior, la ropa interior! ¡¿De qué color es?!"
+    },
+    {
+      "start_ms": 145167,
+      "end_ms": 148600,
+      "y": 9,
+      "spa": "¡Así se hace, Sion!"
+    },
+    {
+      "start_ms": 159800,
+      "end_ms": 163533,
+      "y": 77,
+      "spa": "¡Buuu! ¡Fuera, Atlas!"
+    },
+    {
+      "start_ms": 171500,
+      "end_ms": 175300,
+      "y": 9,
+      "spa": "¿En serio? ¡Los de Atlas son lo peor!"
+    },
+    {
+      "start_ms": 188300,
+      "end_ms": 193167,
+      "y": 9,
+      "spa": "Jajaja, ¿a quién quieres asustar? ¡Ni que pudieras hacerlo! Jajaja"
+    },
+    {
+      "start_ms": 305067,
+      "end_ms": 308900,
+      "y": 52,
+      "spa": "¡Satsukiii! ¡Soy yo! ¡Sal conmigo!"
+    },
+    {
+      "start_ms": 313833,
+      "end_ms": 316600,
+      "y": 9,
+      "spa": "¡Justo lo que esperaba!"
+    },
+    {
+      "start_ms": 340767,
+      "end_ms": 344333,
+      "y": 9,
+      "spa": "Lavando ropa en el parque... (T_T) ¡Buaaa!"
+    },
+    {
+      "start_ms": 400367,
+      "end_ms": 402833,
+      "y": 75,
+      "spa": "¡¿Q-QUÉ DICES?!"
+    },
+    {
+      "start_ms": 415900,
+      "end_ms": 419767,
+      "y": 9,
+      "spa": "¡Estoy llorando! ¡Satsuki, cásate conmigo!"
+    },
+    {
+      "start_ms": 455300,
+      "end_ms": 459067,
+      "y": 74,
+      "spa": "¡Eh, basta! ¡Qué cruel eres, Sion!"
+    },
+    {
+      "start_ms": 480367,
+      "end_ms": 483467,
+      "y": 9,
+      "spa": "¡Qué abuso! ¡Así nos exprimen con Melty Blood!"
+    },
+    {
+      "start_ms": 498533,
+      "end_ms": 504533,
+      "y": 74,
+      "spa": "¿Eh? ¡Si Atlas sale en Fate/EXTRA! ¡Rani, qué linda eres, Rani!"
+    },
+    {
+      "start_ms": 539633,
+      "end_ms": 544933,
+      "y": 9,
+      "spa": "¡Satsuki es muy joven para casarse! ¡Papá no lo permite!"
+    },
+    {
+      "start_ms": 567867,
+      "end_ms": 573233,
+      "y": 70,
+      "spa": "Jajaja, ¿a quién quieres asustar? ¡Ni en sueños, «superhacker» de Atlas! Jajaja"
+    },
+    {
+      "start_ms": 606567,
+      "end_ms": 610067,
+      "y": 9,
+      "spa": "¡No queda otra! ¡Hay que subirse a esa ola gigante!"
+    },
+    {
+      "start_ms": 660133,
+      "end_ms": 663833,
+      "y": 70,
+      "spa": "Jajaja, ¡qué fácil culpar a otra! ¡Bien merecido, Atlas!"
+    },
+    {
+      "start_ms": 714533,
+      "end_ms": 719367,
+      "y": 154,
+      "spa": "Ah, ya se acabó. Qué desastre de final."
+    },
+    {
+      "start_ms": 722000,
+      "end_ms": 726633,
+      "y": 100,
+      "spa": "Bueno, creo que ya es hora de que me retire yo también."
+    },
+    {
+      "start_ms": 729500,
+      "end_ms": 735933,
+      "y": 248,
+      "spa": "¿Mmm? ¿Quién lleva rato golpeando así la puerta? Qué brusquedad..."
+    },
+    {
+      "start_ms": 737133,
+      "end_ms": 744367,
+      "y": 248,
+      "spa": "¡Ah! ¿Qué es esto? ¡¿Una Llave Negra?! ¡¿Señorita Ciel?! ¡¿Qué hace aquí?!"
+    },
+    {
+      "start_ms": 746267,
+      "end_ms": 752433,
+      "y": 154,
+      "spa": "¡Espere! ¿Qué armas son esas? ¡Nunca las vi! ¡¿UN TRONCO?! ¡¿POR QUÉ UN TRONCO?!"
+    },
+    {
+      "start_ms": 753667,
+      "end_ms": 757667,
+      "y": 90,
+      "spa": "¡¿Y yo por qué sigo escribiendo comentarios?!"
+    },
+    {
+      "start_ms": 759967,
+      "end_ms": 765833,
+      "y": 154,
+      "spa": "¡Los dejo, tengo que vérmelas con la del curry! ¡Ya nos veremos!"
+    },
+    {
+      "start_ms": 767767,
+      "end_ms": 773167,
+      "y": 136,
+      "spa": "¡La próxima parada de la gira será Tohoku, creo! ¡Hasta pronto!"
+    }
+  ],
+  "play_until_ms": 774410,
+  "source_sha256": "daca8342289c34749b349600c88277d074a2824e09235077ed6d9a21e4363310",
+  "previous_source_sha256": "20a8cb4178d0ce598ea669e559836c204851084a08c720f434b749cb95417848"
+}

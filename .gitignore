@@ -33,6 +33,7 @@ __pycache__/
 *.exp
 *.pdb
 *.ilk
+*.res
 *.tmp
 
 # OS metadata

@@ -1,6 +1,5 @@
 """Package one verified v2 revision. The Steam source is always read-only."""
 from argparse import ArgumentParser
-from hashlib import sha256
 from pathlib import Path
 import shutil
 import struct
@@ -11,9 +10,26 @@ from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED, ZipInfo
 sys.dont_write_bytecode = True
 MOD = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MOD / "source/patch"))
-from build_v2_release import GAME, STAGE, verify_master
-from asset_io import read_unique_json
+from asset_io import read_unique_json, sha256_bytes
+from release_inputs import GAME, STAGE
+from release_assembler import verify_master
 from catalog import ABI, SCHEMA, ActivePointer, file_hash, require, verify_release_tree
+
+REQUIRED_PROXY_TOKENS = (
+    b"v2 catalog active",
+    b"Manifest revision mismatch",
+    b"grp/menu_atlas_jpn",
+    b"grp/menu_atlas_eng",
+    b"grp/menu_atlas_zh",
+    b"grp/menu_atlas_kor",
+    b"grp/menu_atlas_rus",
+    b"grp/menu_atlas_fra",
+    b"grp/menu_atlas_spa",
+)
+STORE_EXTENSIONS = (".mp4", ".ogg", ".jpg", ".png")
+
+
+# --- PE32 proxy verification ---
 
 
 def check_exports(raw, pe):
@@ -22,19 +38,22 @@ def check_exports(raw, pe):
     size = struct.unpack_from("<H", raw, pe + 20)[0]
     opt = pe + 24
     sections = opt + size
-    require(size >= 104 and 0 < count <= 96 and sections + count * 40 <= len(raw)
+    sections_end = sections + count * 40
+    require(size >= 104 and 0 < count <= 96 and sections_end <= len(raw)
             and struct.unpack_from("<I", raw, opt + 92)[0], "Invalid PE32 data directories")
+    section_rows = [
+        (*struct.unpack_from("<4I", raw, pos + 8), struct.unpack_from("<I", raw, pos + 36)[0])
+        for pos in range(sections, sections_end, 40)
+    ]
 
     def offset(rva, length, *, code=False):
-        for pos in range(sections, sections + count * 40, 40):
-            virtual, start, stored, address = struct.unpack_from("<4I", raw, pos + 8)
+        for virtual, start, stored, address, characteristics in section_rows:
             delta = rva - start
             if 0 <= delta and delta + length <= min(virtual or stored, stored):
-                require(address >= sections + count * 40 and address + stored <= len(raw),
+                require(address >= sections_end and address + stored <= len(raw),
                         "Truncated PE section")
                 if code:
-                    require(struct.unpack_from("<I", raw, pos + 36)[0] & 0x20000000,
-                            "Proxy export is not executable")
+                    require(characteristics & 0x20000000, "Proxy export is not executable")
                 return address + delta
         raise ValueError(f"Unmapped PE export RVA: {rva:#x}")
 
@@ -60,12 +79,12 @@ def proxy(path):
     require(64 <= pe <= len(raw) - 26 and raw[pe:pe+6] == b"PE\0\0\x4c\x01" and raw[pe+24:pe+26] == b"\x0b\x01"
             and struct.unpack_from("<H", raw, pe+22)[0] & 0x2000, "Expected x86 PE DLL")
     check_exports(raw, pe)
-    require((SCHEMA, ABI) == (2, 1) and all(token in raw for token in (
-        b"v2 catalog active", b"Manifest revision mismatch",
-        b"grp/menu_atlas_jpn", b"grp/menu_atlas_eng", b"grp/menu_atlas_zh",
-        b"grp/menu_atlas_kor", b"grp/menu_atlas_rus")),
-        "Missing v2 catalog or 5-language proxy support")
+    require((SCHEMA, ABI) == (2, 1) and all(token in raw for token in REQUIRED_PROXY_TOKENS),
+            "Missing v2 catalog or 7-language proxy support")
     return raw
+
+
+# --- Receipt & player files ---
 
 
 def check_receipt(root, catalog, dll, *, staged):
@@ -73,7 +92,7 @@ def check_receipt(root, catalog, dll, *, staged):
     require(active.rev == catalog.rev and file_hash(root / active.manifest) == active.manifest_sha256,
             "Active manifest changed since verification")
     path = root / "build_receipt.json"
-    digest = sha256(dll).hexdigest()
+    digest = sha256_bytes(dll)
     if not staged and not path.exists():
         # Player ZIPs deliberately omit the developer receipt.
         path = STAGE / "build_receipt.json"
@@ -82,6 +101,7 @@ def check_receipt(root, catalog, dll, *, staged):
     receipt = read_unique_json(path)
     require(receipt == dict(rev=catalog.rev, manifest_sha256=active.manifest_sha256, dll_sha256=digest),
             f"Build receipt does not match the active revision, manifest and DLL: {path}")
+    return digest
 
 
 def player_files(dll):
@@ -98,6 +118,9 @@ def player_files(dll):
     return files
 
 
+# --- Archive assembly & readback ---
+
+
 def output_path(target, root, game, dry_run=False):
     target = Path(target).resolve()
     root = Path(root).resolve()
@@ -106,9 +129,15 @@ def output_path(target, root, game, dry_run=False):
             "Expected a ZIP destination distinct from the protected v1.0 archive")
     require(not target.is_relative_to(root) and not target.is_relative_to(game),
             "Do not package into the source release or Steam")
+    require(not target.exists() or target.is_file(), f"Output path is not a file: {target}")
     if not dry_run and target.is_file():
         with ZipFile(target) as previous:
-            if "MBAACC_CN/active.json" not in previous.namelist():
+            try:
+                previous.getinfo("MBAACC_CN/active.json")
+                has_active = True
+            except KeyError:
+                has_active = False
+            if not has_active:
                 backup = target.with_name("MBAACC_CN_Steam_v1.0.zip")
                 require(backup.is_file() and file_hash(backup) == file_hash(target),
                         "Archive the previous player ZIP as MBAACC_CN_Steam_v1.0.zip first")
@@ -119,15 +148,15 @@ def package(root, game, hook, output, dry_run=False, *, staged=False):
     target = output_path(output, root, game, dry_run)
     catalog = verify_master(root, game)
     dll = proxy(hook)
-    check_receipt(root, catalog, dll, staged=staged or root.resolve() == STAGE.resolve())
+    digest = check_receipt(root, catalog, dll, staged=staged or root.resolve() == STAGE.resolve())
     extras = player_files(dll)
     prefix = f"releases/{catalog.rev}/"
     paths = ["active.json", prefix + "manifest.json", *(prefix + r.rel_path for r in catalog.files)]
     entries = {**extras, **{"MBAACC_CN/" + path: root / path for path in paths}}
     names = sorted(entries)
-    require(len(names) == len(set(k.casefold() for k in names)) == len(catalog.files) + len(extras) + 2,
+    require(len(names) == len({k.casefold() for k in names}) == len(catalog.files) + len(extras) + 2,
             "ZIP collision")
-    print(f"rev={catalog.rev} files={len(entries)} stock=11/11 DLL={sha256(extras['dinput8.dll']).hexdigest()}",
+    print(f"rev={catalog.rev} files={len(entries)} stock=11/11 DLL={digest}",
           flush=True)
     if dry_run:
         print("PASS dry-run (no ZIP written)")
@@ -142,7 +171,7 @@ def package(root, game, hook, output, dry_run=False, *, staged=False):
                 item = ZipInfo(name)  # fixed DOS timestamp, portable attributes
                 item.create_system = 0
                 item.external_attr = 0x20
-                item.compress_type = ZIP_STORED if name.endswith((".mp4", ".ogg", ".jpg", ".png")) else ZIP_DEFLATED
+                item.compress_type = ZIP_STORED if name.endswith(STORE_EXTENSIONS) else ZIP_DEFLATED
                 with archive.open(item, "w") as dest:
                     if isinstance(source, bytes):
                         dest.write(source)
@@ -159,8 +188,6 @@ def package(root, game, hook, output, dry_run=False, *, staged=False):
         require(file_hash(extracted / "MBAACC_CN" / f"releases/{check.rev}/manifest.json")
                 == file_hash(root / f"releases/{catalog.rev}/manifest.json"),
                 "Extracted manifest.json SHA-256 mismatch")
-        require(proxy(extracted / "dinput8.dll") == extras["dinput8.dll"],
-                "Extracted dinput8.dll failed PE32 verification or content readback")
         for name, data in extras.items():
             require((extracted / name).read_bytes() == data, f"ZIP content mismatch: {name}")
         require((root / "active.json").read_bytes() == (extracted / "MBAACC_CN/active.json").read_bytes()
@@ -168,6 +195,9 @@ def package(root, game, hook, output, dry_run=False, *, staged=False):
         digest = file_hash(pending)
         pending.replace(target)
     print(f"PASS ZIP CRC, SHA-256 and route readback: {target} ({target.stat().st_size} bytes, {digest})")
+
+
+# --- CLI ---
 
 
 def main():

@@ -83,9 +83,15 @@ def prepare(root, cache, titles, radio_dir=None):
             result[key] = val
             continue
         samples, val = _decode(file)
-        orig, actual, peak = calibrate_to_vorbis(
-            samples, val["rate"], target_stereo_lufs=MBAACC_BGM_STEREO_LUFS, out_path=path,
-            peak_limit=0.85, max_decoded_peak=0.98, compression_level=0.80)
+        tmp = path.with_suffix(".tmp")
+        try:
+            orig, actual, peak = calibrate_to_vorbis(
+                samples, val["rate"], target_stereo_lufs=MBAACC_BGM_STEREO_LUFS, out_path=tmp,
+                peak_limit=0.85, max_decoded_peak=0.98, compression_level=0.80)
+            tmp.replace(path)
+        except Exception:
+            tmp.unlink(missing_ok=True)
+            raise
         del samples
         val.update(source_file=filename, source_sha256=sha, sha256=digest(path),
                    calibration_version=VERSION, target_lufs=MBAACC_BGM_STEREO_LUFS,
@@ -93,7 +99,10 @@ def prepare(root, cache, titles, radio_dir=None):
         result[key] = val
         print(f"{key} Vorbis: {val['frames']} stereo frames @ 44100 Hz "
               f"({orig:.3f} -> {actual:.3f} LUFS, pk={peak:.5f})", flush=True)
-    receipt.write_text(json.dumps(result, indent=2) + "\n", "utf8")
+    merged = {**saved, **result}
+    receipt_tmp = receipt.with_suffix(".json.tmp")
+    receipt_tmp.write_text(json.dumps(merged, indent=2) + "\n", "utf8")
+    receipt_tmp.replace(receipt)
     return sources, result
 
 
@@ -106,7 +115,10 @@ def compile_episode(source, speakers, duration, layout, lang="zh"):
     for row in json.loads(source.read_bytes()):
         actor = row["speaker"]
         begin, end = row["start_ms"], row["end_ms"]
-        text = row.get(text_key, row.get("text", "") if lang == "zh" else "").strip()
+        raw_text = row.get(text_key)
+        if raw_text is None and lang == "zh":
+            raw_text = row.get("text")
+        text = (raw_text or "").strip()
         name = speakers[actor][name_key].strip()
         if (not row["ja"].strip() or not text or not name or not 0 <= begin < end <= duration
                 or (cues and begin < cues[-1]["start_ms"]) or begin < last_end.get(actor, 0)
