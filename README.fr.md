@@ -60,7 +60,7 @@ Ce qui n'était à l'origine qu'un patch chinois a largement dépassé son nom d
 #### Drama CD (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)
 ![](docs/images/story_drama.jpg)
 
-#### Radio Ruelle (`JP` / `EN` / `ZH` / `KO` / `RU`)
+#### Radio Ruelle (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)
 ![](docs/images/story_radio.jpg)
 
 #### Heroine12 : Satsuki de la Ruelle — Les Douze Palais des Héroïnes (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)

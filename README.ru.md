@@ -60,7 +60,7 @@
 #### Drama CD (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)
 ![](docs/images/story_drama.jpg)
 
-#### Back-Alley Radio (`JP` / `EN` / `ZH` / `KO` / `RU`)
+#### Back-Alley Radio (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)
 ![](docs/images/story_radio.jpg)
 
 #### Heroine12: Back Alley Satsuki — The Twelve Palaces of Heroines (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)

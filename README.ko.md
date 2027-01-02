@@ -60,7 +60,7 @@
 #### 드라마 CD (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)
 ![](docs/images/story_drama.jpg)
 
-#### 뒷골목 라디오 (`JP` / `EN` / `ZH` / `KO` / `RU`)
+#### 뒷골목 라디오 (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)
 ![](docs/images/story_radio.jpg)
 
 #### Heroine12: 뒷골목 사츠키 — 히로인 12궁편 (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)

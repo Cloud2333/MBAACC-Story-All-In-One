@@ -60,7 +60,7 @@ Lo que empezó como un parche al chino ha crecido mucho más allá de su nombre 
 #### Drama CD (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)
 ![](docs/images/story_drama.jpg)
 
-#### Radio Callejón (`JP` / `EN` / `ZH` / `KO` / `RU`)
+#### Radio Callejón (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)
 ![](docs/images/story_radio.jpg)
 
 #### Heroine12: Satsuki del Callejón — Los Doce Palacios de Heroínas (`JP` / `EN` / `ZH` / `KO` / `RU` / `FR` / `ES`)
