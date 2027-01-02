@@ -145,10 +145,10 @@ Lo que empezó como un parche al chino ha crecido mucho más allá de su nombre 
 
 ## Editor de localización independiente (`MBAACC_Localization_Tool.zip`)
 
-En [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) se ofrece por separado la aplicación nativa Win32 **`MBAACC_Localization_Tool.zip`** (código fuente en [`tools/text_editor/`](tools/text_editor/)) para corregir textos y reemplazar gráficos localizados sin editar JSON ni DDS a mano:
+En [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) se ofrece por separado la aplicación nativa Win32 **`MBAACC_Localization_Tool.zip`** (código fuente en [`tools/text_editor/`](tools/text_editor/)) para **editar textos e imágenes directamente en tu carpeta del juego de Steam con el mod (sin repositorio fuente ni Python)**:
 
-- **Interfaz en 7 idiomas** con detección automática del sistema; edición de texto lado a lado para los 7 modos con validación en tiempo real (saltos de línea, ancho, `|` / `\u2028` / `<ruby>` de la VN, `cuts` de Heroine12, límites de Drama) e importación/exportación masiva en CSV UTF-8 BOM.
-- **Reemplazo de imágenes localizadas**: vista previa paralela sobre fondo de transparencia, conversión automática `.dds` ↔ `.png` transparente, copia de seguridad para restaurar en un clic y firma automática de `manifest.json` y `active.json`.
+- **Sin repositorio fuente, interfaz en 7 idiomas y edición directa de los 11 modos**: detecta automáticamente la carpeta instalada (`MBAACC_CN`), ofrece edición lado a lado con validación en tiempo real (saltos de línea, VN, Heroine12, Drama), importación/exportación CSV UTF-8 BOM, parcheo automático de glifos nuevos en fuentes bitmap `.fnt`, copia de seguridad automática, re-firma de `manifest.json` / `active.json` (efecto inmediato al abrir el juego) y restauración en un clic.
+- **Reemplazo directo de imágenes localizadas**: vista previa paralela sobre fondo de transparencia, conversión automática `.dds` ↔ `.png` transparente, copia de seguridad para restaurar en un clic y firma automática de `manifest.json` y `active.json`.
 
 ---
 

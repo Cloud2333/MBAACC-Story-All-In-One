@@ -146,10 +146,10 @@
 
 ## 単体ローカライズ校正ツール（`MBAACC_Localization_Tool.zip`）
 
-テキスト翻訳の校正やローカライズ画像の差し替えを手軽に行えるネイティブ Win32 GUI ツール **`MBAACC_Localization_Tool.zip`** を [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) にて別途配布しています（ソース：[`tools/text_editor/`](tools/text_editor/)）：
+**ソースリポジトリや Python 環境なしに、Mod 導入済みの Steam ゲームフォルダをそのまま選んで全テキストとローカライズ画像を直接編集できる**ネイティブ Win32 GUI ツール **`MBAACC_Localization_Tool.zip`** を [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) にて別途配布しています（ソース：[`tools/text_editor/`](tools/text_editor/)）：
 
-- **7 言語 UI 対応**：OS の表示言語を自動判別し、いつでも切替可能。
-- **テキスト校正＆リアルタイム検証**：全 7 モードの原文／訳文並列編集、UTF-8 BOM CSV の一括出力／取込、改行幅・VN `|` / `\u2028` / `<ルビ>`・Heroine12 `cuts`・ドラマ 100 文字／60Hz 速度チェックに対応。
+- **ソース不要・ゲームフォルダ自動検出＆7 言語 UI**：Mod 導入済み Steam フォルダ（または `MBAACC_CN`）を自動検出し、OS 言語に合わせて 7 言語 UI を切り替え可能。
+- **全 11 モードのテキスト直接編集＆未収録文字の `.fnt` 自動パッチ**：全ストーリー・アーケード・技表・システム INI・Special カタログを並列編集でき、改行幅・VN `|` / `\u2028` / `<ルビ>`・Heroine12 `cuts`・ドラマ 60Hz 検証や UTF-8 BOM CSV 一括入出力に対応。未収録文字を入力しても `.fnt` ビットマップフォントへ自動追加し、保存時に自動バックアップ＆`manifest.json` / `active.json` 自動再署名（次回起動で即反映）・ワンクリック復元が可能です。
 - **ローカライズ画像差替＆自動再署名**：透過チェッカー付き並列プレビュー、`.dds`→透過 `.png` 自動変換出力、取込時の元形式再エンコード、`manifest.json` / `active.json` の自動再署名とワンクリック原本復元に対応。
 
 ---

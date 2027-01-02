@@ -134,10 +134,10 @@
 
 ## 독립 로컬라이징 편집 도구 (`MBAACC_Localization_Tool.zip`)
 
-번역 교정과 로컬라이즈 CG/텍스처 교체를 위한 독립 실행 Win32 GUI 도구 **`MBAACC_Localization_Tool.zip`** 이 [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases)에 별도 업로드됩니다(소스: [`tools/text_editor/`](tools/text_editor/)).
+**소스 저장소나 Python 없이 모드가 설치된 Steam 게임 폴더를 직접 선택해 모든 텍스트와 로컬라이즈 이미지를 바로 수정할 수 있는** 포터블 Win32 GUI 도구 **`MBAACC_Localization_Tool.zip`** 이 [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases)에 별도 업로드됩니다(소스: [`tools/text_editor/`](tools/text_editor/)).
 
-- **7개 언어 UI 지원** 및 실시간 텍스트 교정(7대 모드, 줄바꿈/폭/VN `|`·`\u2028`·`<루비>`/Heroine12 `cuts`/드라마 100자·60Hz 검증, UTF-8 BOM CSV 일괄 입출력).
-- **로컬라이즈 이미지 교체**: 투명 체커보드 병렬 미리보기, `.dds`→투명 `.png` 자동 내보내기 및 원형 재인코딩, `manifest.json`·`active.json` 자동 재서명과 원클릭 원본 복구 지원.
+- **소스 불필요 · 7개 언어 UI · 전체 11개 모드 텍스트 직접 편집**: 설치된 Steam 게임 폴더(`MBAACC_CN`)를 자동 인식하며, 실시간 줄바꿈·VN/Heroine12/드라마 검증, UTF-8 BOM CSV 일괄 입출력, 신규 입력 글자의 `.fnt` 비트맵 폰트 자동 패치, 자동 백업·`manifest.json`/`active.json` 자동 재서명(게임 재실행 즉시 적용) 및 원클릭 원본 복구를 지원합니다.
+- **로컬라이즈 이미지 직접 교체**: 투명 체커보드 병렬 미리보기, `.dds`→투명 `.png` 자동 내보내기 및 원형 재인코딩, 자동 백업·재서명과 원클릭 원본 복구 지원.
 
 ---
 

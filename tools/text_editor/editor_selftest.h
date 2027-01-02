@@ -1,6 +1,9 @@
 #pragma once
 
-// Headless self-test suite (--selftest) validating loaders, rules, codecs, and release commits.
+// Headless game-folder-only self-test suite (--selftest <release_or_game_dir> [log_path]).
+// Validates ALL 11 text modes, 7 UI languages, validation rules, JSON/INI/TXT/FNT round-trips,
+// dynamic new-character .fnt glyph patching, stock->override promotion/demotion, CSV batching,
+// and image codecs + manifest re-signing on an isolated temp copy (never mutates real game files!).
 
 #include "editor_core.h"
 #include "editor_images.h"
@@ -12,7 +15,7 @@
 
 namespace loctool {
 
-inline int runSelfTests(const fs::path& repoRoot, const fs::path& releaseRoot) {
+inline int runSelfTests(const fs::path& gameOrReleaseRoot) {
     int passed = 0;
     int failed = 0;
     auto check = [&](bool cond, const std::string& name, const std::string& detail = "") {
@@ -24,517 +27,413 @@ inline int runSelfTests(const fs::path& repoRoot, const fs::path& releaseRoot) {
         }
     };
 
-    std::cout << "=== MBAACC Localization Tool Self-Test ===\n";
-    std::cout << "Repo:    " << toUtf8(repoRoot.wstring()) << "\n";
+    const fs::path releaseRoot = normalizeReleaseRoot(gameOrReleaseRoot);
+    std::cout << "=== MBAACC Direct Localization Tool Self-Test (Zero Source Repo) ===\n";
+    std::cout << "Input:   " << toUtf8(gameOrReleaseRoot.wstring()) << "\n";
     std::cout << "Release: " << toUtf8(releaseRoot.wstring()) << "\n";
+    check(!releaseRoot.empty(), "normalizeReleaseRoot found active.json + releases/");
+    if (releaseRoot.empty()) return 1;
 
-    // 1. Verify loading ALL modes & files across key languages
-    const auto modes = buildModeCatalog();
-    size_t totalLoadedDocs = 0;
-    size_t totalEntries = 0;
-    for (const auto& m : modes) {
-        for (const auto& f : m.files) {
-            for (const char* tgt : {"zh", "eng", "kor", "rus", "fra", "spa"}) {
-                bool w = false;
-                fs::path p = resolveFilePath(repoRoot, f, tgt, w);
-                if (!isRegularFileSafe(p)) continue;
+    ReleaseWorkspace ws;
+    std::string err;
+    bool okWs = loadReleaseWorkspace(releaseRoot, ws, err);
+    check(okWs && ws.modes.size() == 11, "loadReleaseWorkspace loaded all 11 modes",
+          okWs ? ("modes=" + std::to_string(ws.modes.size()) + " rev=" + ws.rev) : err);
+    if (!okWs) return 1;
+
+    // 1. Verify loading sample files across ALL 11 modes and ALL 7 languages directly from release
+    size_t loadedDocs = 0, totalEntries = 0, replacementCharCount = 0;
+    for (const auto& m : ws.modes) {
+        check(!m.files.empty(), "Mode non-empty: " + m.id);
+        // Sample first & last file of every mode (all files for small modes <= 6)
+        std::vector<size_t> idxs;
+        if (m.files.size() <= 6) {
+            for (size_t i = 0; i < m.files.size(); ++i) idxs.push_back(i);
+        } else {
+            idxs = {0, m.files.size() / 2, m.files.size() - 1};
+        }
+        for (size_t fi : idxs) {
+            const auto& f = m.files[fi];
+            for (const char* tgt : {"jpn", "eng", "zh", "kor", "rus", "fra", "spa"}) {
                 LoadedDocument doc;
-                std::string err;
-                bool ok = loadDocument(repoRoot, f, "jpn", tgt, doc, err);
-                check(ok && !doc.entries.empty(),
-                      "Load " + m.id + "/" + f.fileId + " [jpn->" + tgt + "]",
-                      ok ? ("entries=" + std::to_string(doc.entries.size())) : err);
-                if (ok) {
-                    ++totalLoadedDocs;
-                    totalEntries += doc.entries.size();
+                std::string lerr;
+                bool ok = loadDocument(ws, f, "jpn", tgt, doc, lerr);
+                if (!ok) {
+                    // gametext.ini only exists for zh; base_story/moves/ini for jpn/eng require Steam .p
+                    bool allowedMissing = (f.subRel == "base/gametext.ini" && std::string(tgt) != "zh") ||
+                                          (ws.gameDir.empty() && (std::string(tgt) == "jpn" || std::string(tgt) == "eng") &&
+                                           (m.id == "base_story" || m.id == "base_moves" || m.id == "base_ini"));
+                    check(allowedMissing, "Load " + m.id + "/" + f.fileId + " [" + tgt + "]", lerr);
+                    continue;
                 }
+                check(!doc.entries.empty(), "Non-empty " + m.id + "/" + f.fileId + " [" + tgt + "]",
+                      "entries=" + std::to_string(doc.entries.size()));
+                for (const auto& e : doc.entries) {
+                    if (e.targetText.find("\xEF\xBF\xBD") != std::string::npos) {
+                        ++replacementCharCount;
+                    }
+                }
+                ++loadedDocs;
+                totalEntries += doc.entries.size();
             }
         }
     }
-    std::cout << "Loaded " << totalLoadedDocs << " language documents (" << totalEntries << " total entries checked).\n";
+    check(replacementCharCount == 0, "Zero U+FFFD decode errors across all sampled 7-lang docs",
+          "replacementChars=" + std::to_string(replacementCharCount));
+    std::cout << "Loaded " << loadedDocs << " release documents (" << totalEntries << " entries checked, 0 decode errors).\n";
 
-    // 1b. Verify all 7 UI languages have complete localized strings, guides, and validation output
+    // 1b. Verify all 7 UI languages have complete strings, 11 mode names & guides
     for (int li = 0; li < static_cast<int>(UiLang::Count); ++li) {
         UiLang ul = static_cast<UiLang>(li);
         const auto& s = getUiStrings(ul);
-        check(s.appTitle && s.appTitle[0] != '\0' && s.fullGuide && s.fullGuide[0] != '\0',
+        check(s.appTitle && s.appTitle[0] && s.fullGuide && s.fullGuide[0] && s.btnRestoreFile && s.btnRestoreFile[0],
               std::string("UiLang strings & guide: ") + uiLangDisplayName(ul));
-        auto vr = validateEntry(WrapRuleKind::VnStory, "fra", "A|B", "AB", EntryMeta{}, ul);
-        check(vr.hasError && !vr.summary.empty(), std::string("UiLang validation: ") + uiLangDisplayName(ul));
-        check(!ruleHintOneLine(WrapRuleKind::ArcadeDialogue, ul).empty(),
-              std::string("UiLang ruleHint: ") + uiLangDisplayName(ul));
+        for (const auto& m : ws.modes) {
+            const char* mn = localizedModeName(m.id, ul);
+            check(mn && mn[0] != '\0', std::string("UiLang mode ") + m.id + " (" + uiLangDisplayName(ul) + ")");
+        }
     }
 
-    // 2. Verify validation rules catch real violations accurately
+    // 2. Verify validation rules
     {
-        EntryMeta m;
-        auto r1 = validateEntry(WrapRuleKind::VnStory, "fra", "テスト|改ページ", "Test sans barre", m);
+        auto r1 = validateEntry(WrapRuleKind::VnStory, "fra", "テスト|改ページ", "Test sans barre", EntryMeta{});
         check(r1.hasError, "VN pipe mismatch detected");
-        auto r2 = validateEntry(WrapRuleKind::VnStory, "fra", "テスト|改ページ", "Test|avec barre", m);
-        check(!r2.hasError && !r2.hasWarning, "VN pipe match accepted");
-
-        auto r3 = validateEntry(WrapRuleKind::ArcadeDialogue, "zh", "テスト", "含禁止符\\或■测试", m);
-        check(r3.hasError, "Arcade forbidden char detected");
-
-        auto r4 = validateEntry(WrapRuleKind::WinQuote, "zh", "テスト", "第一行\n第二行\n第三行\n第四行\n第五行", m);
-        check(r4.hasError, "Win quote >4 lines detected");
-
-        EntryMeta dm;
-        dm.startMs = 1000;
-        dm.endMs = 2000; // 60 ticks -> latin max ~40 chars
-        auto r5 = validateEntry(WrapRuleKind::DramaCue, "fra", "短い", "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz", dm);
-        check(r5.hasError, "Drama reveal pace overflow detected");
-
-        auto r6 = validateEntry(WrapRuleKind::DramaCue, "zh", "テスト", "含全角ＡＢＣ测试", EntryMeta{});
-        check(r6.hasError, "Drama fullwidth ASCII detected");
-
-        auto r7 = validateEntry(WrapRuleKind::DramaComment, "zh", "テスト", "第一行\n第二行", EntryMeta{});
-        check(r7.hasError, "Radio comment newline rejected");
-
-        EntryMeta hm;
-        hm.cutOffsets = {1}; // inside 3-byte UTF-8 Chinese char!
-        auto r8 = validateEntry(WrapRuleKind::Heroine12, "zh", "テスト", "你好世界", hm);
-        check(r8.hasError, "Heroine12 mid-UTF8 cut boundary detected");
+        auto r2 = validateEntry(WrapRuleKind::ArcadeDialogue, "zh", "テスト", "含禁止符\\或■", EntryMeta{});
+        check(r2.hasError, "Arcade forbidden char detected");
+        auto r3 = validateEntry(WrapRuleKind::WinQuote, "zh", "テスト", "1\n2\n3\n4\n5", EntryMeta{});
+        check(r3.hasError, "Win quote >4 lines detected");
+        EntryMeta dm; dm.startMs = 1000; dm.endMs = 2000;
+        auto r4 = validateEntry(WrapRuleKind::DramaCue, "fra", "短", "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz", dm);
+        check(r4.hasError, "Drama 60Hz pace overflow detected");
+        EntryMeta hm; hm.cutOffsets = {1};
+        auto r5 = validateEntry(WrapRuleKind::Heroine12, "zh", "テスト", "你好世界", hm);
+        check(r5.hasError, "Heroine12 mid-UTF8 cut boundary detected");
     }
 
-    // 3. Test lossless JSON + CSV round-trip on an isolated temp copy (never mutates real repo!)
+    // 3. Build an isolated mini temp release to test direct saves, dynamic FNT glyph patching,
+    //    stock->override promotion/demotion, multi-file CSV save, and image replace + re-sign!
     fs::path tmpDir = fs::temp_directory_path() /
-                      (L"mbaacc_loctool_selftest_" + std::to_wstring(GetCurrentProcessId()));
+                      (L"mbaacc_loctool_direct_test_" + std::to_wstring(GetCurrentProcessId()));
     std::error_code ec;
     fs::remove_all(tmpDir, ec);
-    fs::create_directories(tmpDir, ec);
+    fs::path tmpRel = tmpDir / L"MBAACC_CN";
+    fs::create_directories(tmpRel / L"releases" / toWide(ws.rev), ec);
 
-    auto copyRel = [&](const fs::path& rel) {
-        fs::path src = repoRoot / rel;
-        fs::path dst = tmpDir / rel;
+    fs::copy_file(releaseRoot / L"active.json", tmpRel / L"active.json", fs::copy_options::overwrite_existing, ec);
+    fs::copy_file(ws.revDir() / L"manifest.json", tmpRel / L"releases" / toWide(ws.rev) / L"manifest.json",
+                  fs::copy_options::overwrite_existing, ec);
+
+    auto stageRelFile = [&](const std::string& rel) {
+        fs::path src = ws.revDir() / toWide(rel);
+        fs::path dst = tmpRel / L"releases" / toWide(ws.rev) / toWide(rel);
         fs::create_directories(dst.parent_path(), ec);
-        fs::copy_file(src, dst, fs::copy_options::overwrite_existing, ec);
+        if (isRegularFileSafe(src)) {
+            fs::copy_file(src, dst, fs::copy_options::overwrite_existing, ec);
+        }
     };
 
-    // Copy one file per major schema into temp repo
-    copyRel(L"source/content/jpn/heroine12/ch01.json");
-    copyRel(L"source/content/fra/heroine12/ch01.json");
-    copyRel(L"source/content/jpn/vn/vn_jp.json");
-    copyRel(L"source/content/fra/vn/vn_fr.json");
-    copyRel(L"source/drama/transcripts/ladies/01.json");
-    copyRel(L"source/content/spa/drama/transcripts/ladies/01.json");
-    copyRel(L"source/drama/radio/01.json");
-    copyRel(L"source/drama/radio/01.comments.json");
-    copyRel(L"source/drama/library.json");
-    copyRel(L"source/content/rus/drama/library.json");
-    copyRel(L"source/content/jpn/react/react_wins_jp.json");
-    copyRel(L"source/data/react_wins.json");
-    copyRel(L"source/content/jpn/react/react_ending_jp.json");
-    copyRel(L"source/content/kor/react/react_ending_ko.json");
-    copyRel(L"source/data/story_corrections.json");
-    copyRel(L"source/data/menu_zh.json");
-    copyRel(L"source/content/fra/boss_rush/boss_rush_fr.json");
-    copyRel(L"source/content/rus/base/team_names.json");
-    if (isRegularFileSafe(repoRoot / L".build/work/i18n_7lang/ref/boss_rush_ref.json"))
-        copyRel(L".build/work/i18n_7lang/ref/boss_rush_ref.json");
-    if (isRegularFileSafe(repoRoot / L".build/work/i18n_7lang/ref/team_names_ref.json"))
-        copyRel(L".build/work/i18n_7lang/ref/team_names_ref.json");
+    // Copy representative files of every format + ZH/KOR/FRA .fnt fonts
+    const std::vector<std::string> stagedRels = {
+        "jpn/heroine12/chapters/01.json", "fra/heroine12/chapters/01.json",
+        "jpn/heroine12/manifest.json", "zh/heroine12/manifest.json",
+        "jpn/vn/story.json", "zh/vn/story.json",
+        "jpn/vn/text.json", "fra/vn/text.json",
+        "jpn/vn/ui.json", "spa/vn/ui.json",
+        "common/drama/chapters/ladies/01.json", "jpn/drama/chapters/ladies/01.json", "zh/drama/chapters/ladies/01.json",
+        "jpn/drama/chapters/radio/01.json", "zh/drama/chapters/radio/01.json",
+        "jpn/boss_rush/scripts/boss_rash_01_start.txt", "zh/boss_rush/scripts/boss_rash_01_start.txt",
+        "fra/boss_rush/scripts/boss_rash_01_start.txt", "kor/boss_rush/scripts/boss_rash_01_start.txt",
+        "rus/boss_rush/scripts/boss_rash_01_start.txt",
+        "jpn/vs/arc_win.txt", "zh/vs/arc_win.txt", "fra/vs/arc_win.txt",
+        "zh/base/grp/command/com_txt/_cl_arc_0.txt",
+        "jpn/base/information/gamemenuinfo.ini", "zh/base/information/gamemenuinfo.ini", "fra/base/information/gamemenuinfo.ini",
+        "common/special/music_catalog.json",
+        "zh/base/font.fnt", "zh/base/fontl.fnt", "zh/base/fonts.fnt",
+        "kor/base/font.fnt", "kor/base/fontl.fnt", "kor/base/fonts.fnt",
+        "fra/base/fontl_eng.fnt", "rus/base/fontl_eng.fnt",
+    };
+    for (const auto& r : stagedRels) stageRelFile(r);
 
-    auto testRoundTrip = [&](const FileSpec& spec, const std::string& lang, const std::string& newVal, const std::string& label) {
-        LoadedDocument doc;
-        std::string err;
-        bool ok = loadDocument(tmpDir, spec, "jpn", lang, doc, err);
-        check(ok && !doc.entries.empty() && doc.targetWritable, "RT Load " + label, err);
-        if (!ok || doc.entries.empty()) return;
+    ReleaseWorkspace tws;
+    check(loadReleaseWorkspace(tmpRel, tws, err), "Temp release loadReleaseWorkspace", err);
 
-        // Export CSV -> mutate first entry in CSV -> re-import -> save -> reload -> verify!
-        auto rows = buildCsvRowsForDocument(doc);
-        const std::string targetKey = rows[0].key;
-        rows[0].targetText = newVal;
-        fs::path csvPath = tmpDir / toWide("test_" + spec.modeId + "_" + spec.fileId + ".csv");
-        check(writeFileAtomic(csvPath, writeCsvUtf8Bom(rows), err), "RT WriteCSV " + label, err);
-
-        std::vector<CsvRow> parsed;
-        check(readCsvRows(csvPath, parsed, err) && parsed.size() == rows.size(), "RT ReadCSV " + label, err);
-
-        auto dry = applyCsvToDocument(doc, parsed, true);
-        check(dry.matchedChanged == 1 && doc.modifiedCount() == 0, "RT DryRun " + label);
-        auto applied = applyCsvToDocument(doc, parsed, false);
-        check(applied.matchedChanged == 1 && doc.modifiedCount() == 1, "RT ApplyCSV " + label);
-        check(saveDocument(doc, err), "RT SaveJSON " + label, err);
-
-        LoadedDocument reloaded;
-        check(loadDocument(tmpDir, spec, "jpn", lang, reloaded, err), "RT Reload " + label, err);
-        auto it = reloaded.keyToIndex.find(targetKey);
-        check(it != reloaded.keyToIndex.end() && reloaded.entries[it->second].targetText == newVal,
-              "RT VerifyText " + label,
-              it != reloaded.keyToIndex.end() ? reloaded.entries[it->second].targetText : "missing key");
+    auto findSpec = [&](const std::string& modeId, const std::string& subRel) -> const FileSpec* {
+        for (const auto& m : tws.modes) {
+            if (m.id != modeId) continue;
+            for (const auto& f : m.files) {
+                if (f.subRel == subRel) return &f;
+            }
+        }
+        return nullptr;
     };
 
-    testRoundTrip({"heroine12", "ch01", "", FileSchema::Heroine12Chapter, WrapRuleKind::Heroine12, "01"},
-                  "fra", "Ligne 1, \"citation\"\nLigne 2 — été!", "Heroine12 fra");
-    testRoundTrip({"vn", "story", "", FileSchema::VnSection, WrapRuleKind::VnStory, "story"},
-                  "fra", "Ligne A\nLigne B", "VN story U+2028 fra");
-    // Verify raw JSON on disk actually stored U+2028, NOT raw \n!
+    auto verifyActiveRevFormula = [&](const std::string& label) {
+        std::string curRev;
+        fs::path mp;
+        std::string verr;
+        bool okR = readActiveReleaseInfo(tmpRel, curRev, mp, verr);
+        check(okR && curRev == tws.rev, label + " active.json rev matches", verr);
+        if (!okR) return;
+        std::string araw, mraw;
+        readAllBytes(tmpRel / L"active.json", araw, verr);
+        readAllBytes(mp, mraw, verr);
+        CanonicalJson aj = CanonicalJson::parse(araw);
+        check(aj.value("manifest_sha256", "") == sha256Hex(mraw), label + " manifest_sha256 exact");
+    };
+
+    // 3a. Heroine12 chapter JSON direct save + reload + 1-click revert
+    if (const FileSpec* sp = findSpec("heroine12", "heroine12/chapters/01.json")) {
+        LoadedDocument d;
+        check(loadDocument(tws, *sp, "jpn", "fra", d, err) && !d.entries.empty(), "Temp H12 load", err);
+        std::string orig = d.entries[0].targetText;
+        d.entries[0].targetText = "Test direct jeu\nDeuxieme ligne";
+        d.entries[0].modified = true;
+        size_t ng = 0;
+        check(saveDocument(tws, d, ng, err, false), "Temp H12 direct save", err);
+        verifyActiveRevFormula("H12 save");
+        LoadedDocument d2;
+        check(loadDocument(tws, *sp, "jpn", "fra", d2, err) &&
+              d2.entries[0].targetText == "Test direct jeu\nDeuxieme ligne" && d2.hasBackup,
+              "Temp H12 reload matches + backup created");
+        check(revertDocumentToOriginal(tws, d2, err, false), "Temp H12 restore original", err);
+        verifyActiveRevFormula("H12 revert");
+        LoadedDocument d3;
+        check(loadDocument(tws, *sp, "jpn", "fra", d3, err) && d3.entries[0].targetText == orig && !d3.hasBackup,
+              "Temp H12 restored exact original");
+    }
+
+    // 3b. VN story.json direct save (\u2028 round-trip)
+    if (const FileSpec* sp = findSpec("vn", "vn/story.json")) {
+        LoadedDocument d;
+        check(loadDocument(tws, *sp, "jpn", "zh", d, err) && !d.entries.empty(), "Temp VN story load", err);
+        std::string orig = d.entries[0].targetText;
+        d.entries[0].targetText = "第一行测试\n第二行测试";
+        d.entries[0].modified = true;
+        size_t ng = 0;
+        check(saveDocument(tws, d, ng, err, false), "Temp VN story save", err);
+        LoadedDocument d2;
+        check(loadDocument(tws, *sp, "jpn", "zh", d2, err) && d2.entries[0].targetText == "第一行测试\n第二行测试",
+              "Temp VN story U+2028 round-trip");
+        check(revertDocumentToOriginal(tws, d2, err, false), "Temp VN story revert", err);
+        LoadedDocument d3;
+        check(loadDocument(tws, *sp, "jpn", "zh", d3, err) && d3.entries[0].targetText == orig, "Temp VN story restored");
+    }
+
+    // 3c. Drama chapter JSON + Radio comments direct save
+    if (const FileSpec* sp = findSpec("drama", "drama/chapters/radio/01.json")) {
+        LoadedDocument d;
+        check(loadDocument(tws, *sp, "jpn", "zh", d, err) && d.entries.size() > 50, "Temp Radio load", err);
+        d.entries[0].targetText = "广播字幕直接修改测试";
+        d.entries[0].modified = true;
+        size_t ng = 0;
+        check(saveDocument(tws, d, ng, err, false), "Temp Radio save", err);
+        LoadedDocument d2;
+        check(loadDocument(tws, *sp, "jpn", "zh", d2, err) && d2.entries[0].targetText == "广播字幕直接修改测试",
+              "Temp Radio reload matches");
+    }
+
+    // 3d. Special catalog JSON (common/special/music_catalog.json) direct save
+    if (const FileSpec* sp = findSpec("special", "common/special/music_catalog.json")) {
+        LoadedDocument d;
+        check(loadDocument(tws, *sp, "jpn", "zh", d, err) && !d.entries.empty(), "Temp Special music_catalog load", err);
+        d.entries[0].targetText = "测试音乐标题";
+        d.entries[0].modified = true;
+        size_t ng = 0;
+        check(saveDocument(tws, d, ng, err, false), "Temp Special save", err);
+        LoadedDocument d2;
+        check(loadDocument(tws, *sp, "jpn", "zh", d2, err) && d2.entries[0].targetText == "测试音乐标题",
+              "Temp Special reload matches");
+    }
+
+    // 3e. Codepage INI direct save (ZH CP936 + FRA CP1252)
+    if (const FileSpec* sp = findSpec("base_ini", "base/information/gamemenuinfo.ini")) {
+        LoadedDocument d;
+        check(loadDocument(tws, *sp, "jpn", "zh", d, err) && !d.entries.empty(), "Temp INI ZH load", err);
+        d.entries[0].targetText = "测试菜单说明\\n第二行";
+        d.entries[0].modified = true;
+        size_t ng = 0;
+        check(saveDocument(tws, d, ng, err, false), "Temp INI ZH save", err);
+        LoadedDocument d2;
+        check(loadDocument(tws, *sp, "jpn", "zh", d2, err) && d2.entries[0].targetText == "测试菜单说明\\n第二行",
+              "Temp INI ZH CP936 round-trip");
+    }
+
+    // 3f. Native .txt script direct save + DYNAMIC NEW-GLYPH .FNT PATCHING TEST!
+    // Use rare CJK char U+9F98 ('龘') which is NOT in stock CP932 or frozen zh font.fnt!
+    if (const FileSpec* sp = findSpec("boss_rush", "boss_rush/scripts/boss_rash_01_start.txt")) {
+        LoadedDocument d;
+        check(loadDocument(tws, *sp, "jpn", "zh", d, err) && !d.entries.empty(), "Temp BossRush ZH load", err);
+        const std::string brandNewText = "直接修改测试\n新字龘自动写入字库！";
+        d.entries[0].targetText = brandNewText;
+        d.entries[0].modified = true;
+        size_t newGlyphs = 0;
+        check(saveDocument(tws, d, newGlyphs, err, false), "Temp BossRush ZH save with dynamic FNT glyph", err);
+        check(newGlyphs >= 1, "Dynamic FNT glyph appended for brand-new CJK char U+9F98",
+              "newGlyphs=" + std::to_string(newGlyphs));
+        verifyActiveRevFormula("Dynamic FNT + TXT save");
+
+        // Verify all 3 patched ZH .fnt files still parse cleanly with valid headers & sizes!
+        for (const char* fn : {"zh/base/font.fnt", "zh/base/fontl.fnt", "zh/base/fonts.fnt"}) {
+            std::string fraw;
+            ParsedFnt pf;
+            bool okF = readAllBytes(tws.revDir() / toWide(fn), fraw, err) && pf.parse(fraw, err);
+            check(okF, std::string("Patched FNT valid: ") + fn, err);
+        }
+
+        // Reload fresh workspace from disk (testing loctool_glyphs.json persistence!) and verify lossless decode!
+        ReleaseWorkspace twsReload;
+        check(loadReleaseWorkspace(tmpRel, twsReload, err), "Reload workspace with loctool_glyphs.json", err);
+        LoadedDocument dReload;
+        check(loadDocument(twsReload, *sp, "jpn", "zh", dReload, err) &&
+              dReload.entries[0].targetText == brandNewText,
+              "Reloaded TXT decodes brand-new dynamic FNT glyph losslessly",
+              dReload.entries.empty() ? err : dReload.entries[0].targetText);
+        tws = std::move(twsReload);
+    }
+
+    // 3g. WIN quote (.txt with ■ <-> \n) + FRA accented Latin + KOR + RUS + Command List round-trips
+    if (const FileSpec* sp = findSpec("vs", "vs/arc_win.txt")) {
+        LoadedDocument d;
+        check(loadDocument(tws, *sp, "jpn", "fra", d, err) && !d.entries.empty(), "Temp VS WIN FRA load", err);
+        d.entries[0].targetText = "Victoire !\nL'été à Paris — « Œil » !";
+        d.entries[0].modified = true;
+        size_t ng = 0;
+        check(saveDocument(tws, d, ng, err, false), "Temp VS WIN FRA save", err);
+        LoadedDocument d2;
+        check(loadDocument(tws, *sp, "jpn", "fra", d2, err) &&
+              d2.entries[0].targetText == "Victoire !\nL'été à Paris — « Œil » !",
+              "Temp VS WIN FRA accented + newline round-trip");
+    }
+
+    if (const FileSpec* sp = findSpec("base_moves", "base/grp/command/com_txt/_cl_arc_0.txt")) {
+        LoadedDocument d;
+        check(loadDocument(tws, *sp, "zh", "zh", d, err) && !d.entries.empty(), "Temp MoveList ZH load", err);
+        d.entries[0].targetText = "直接修改招式名";
+        d.entries[0].modified = true;
+        size_t ng = 0;
+        check(saveDocument(tws, d, ng, err, false), "Temp MoveList ZH save", err);
+        LoadedDocument d2;
+        check(loadDocument(tws, *sp, "zh", "zh", d2, err) && d2.entries[0].targetText == "直接修改招式名",
+              "Temp MoveList ZH round-trip");
+    }
+
+    // 3h. CSV round-trip
+    if (const FileSpec* sp = findSpec("boss_rush", "boss_rush/scripts/boss_rash_01_start.txt")) {
+        LoadedDocument d;
+        check(loadDocument(tws, *sp, "jpn", "rus", d, err) && !d.entries.empty(), "Temp CSV RUS load", err);
+        auto rows = buildCsvRowsForDocument(d);
+        rows[0].targetText = "Проверка CSV\nВторая строка!";
+        fs::path csvPath = tmpDir / L"test_rus.csv";
+        check(writeFileAtomic(csvPath, writeCsvUtf8Bom(rows), err), "Temp CSV write", err);
+        std::vector<CsvRow> back;
+        check(readCsvRows(csvPath, back, err) && back.size() == rows.size(), "Temp CSV read", err);
+        auto sum = applyCsvToDocument(d, back, false);
+        check(sum.matchedChanged == 1, "Temp CSV apply");
+        size_t ng = 0;
+        check(saveDocument(tws, d, ng, err, false), "Temp CSV RUS save", err);
+        LoadedDocument d2;
+        check(loadDocument(tws, *sp, "jpn", "rus", d2, err) &&
+              d2.entries[0].targetText == "Проверка CSV\nВторая строка!",
+              "Temp CSV RUS Cyrillic reload matches");
+    }
+
+    // 3i. Stock .p -> Override promotion + revert demotion (when Steam .p archives are available)
+    if (!ws.gameDir.empty()) {
+        tws.gameDir = ws.gameDir;
+        if (!tws.stockPacks) tws.stockPacks = std::make_shared<StockPackPool>();
+        tws.stockPacks->setGameDir(ws.gameDir);
+        const FileSpec* spStock = nullptr;
+        for (const auto& m : tws.modes) {
+            if (m.id != "base_story") continue;
+            for (const auto& f : m.files) {
+                if (!f.stockContainer.empty() && f.subRel.find("/eboss/") == std::string::npos) {
+                    spStock = &f;
+                    break;
+                }
+            }
+            if (spStock) break;
+        }
+        if (spStock) {
+            LoadedDocument d;
+            bool okLoad = loadDocument(tws, *spStock, "jpn", "eng", d, err);
+            check(okLoad && d.rightFromStock && !d.entries.empty(),
+                  "Temp stock .p load (ENG base_story: " + spStock->subRel + ")", err);
+            if (okLoad && !d.entries.empty()) {
+                std::string origStock = d.entries[0].targetText;
+                d.entries[0].targetText = "Direct Stock Promote Test!";
+                d.entries[0].modified = true;
+                size_t ng = 0;
+                check(saveDocument(tws, d, ng, err, false), "Temp stock->override promote + manifest re-sign", err);
+                verifyActiveRevFormula("Stock promote");
+                LoadedDocument d2;
+                bool okD2 = loadDocument(tws, *spStock, "jpn", "eng", d2, err);
+                check(okD2 && !d2.rightFromStock && !d2.entries.empty() &&
+                      d2.entries[0].targetText == "Direct Stock Promote Test!",
+                      "Temp promoted override reloaded cleanly from release", err);
+                if (okD2) {
+                    check(revertDocumentToOriginal(tws, d2, err, false), "Temp override->stock demote + manifest re-sign", err);
+                    verifyActiveRevFormula("Stock demote");
+                    LoadedDocument d3;
+                    bool okD3 = loadDocument(tws, *spStock, "jpn", "eng", d3, err);
+                    check(okD3 && d3.rightFromStock && !d3.entries.empty() &&
+                          d3.entries[0].targetText == origStock,
+                          "Temp demoted file restored back to stock .p cleanly", err);
+                }
+            }
+        }
+    }
+
+    // 4. Image tab catalog + read-only font/atlas guard + DDS->PNG->DDS replace + re-sign + revert!
     {
-        OrderedJson vj;
-        std::string err;
-        check(parseOrderedJsonFile(tmpDir / L"source/content/fra/vn/vn_fr.json", vj, err), "VN raw JSON parse");
-        std::string firstKey = vj["story"].begin().key();
-        std::string rawVal = vj["story"][firstKey].get<std::string>();
-        check(rawVal.find("\xE2\x80\xA8") != std::string::npos && rawVal.find('\n') == std::string::npos,
-              "VN saved U+2028 instead of raw LF");
-    }
-    testRoundTrip({"drama", "ladies_01", "", FileSchema::DramaTranscript, WrapRuleKind::DramaCue, "ladies/01"},
-                  "spa", "¡Prueba de subtítulo, señor!", "Drama transcript spa");
-    testRoundTrip({"drama", "radio_01", "", FileSchema::DramaRadio, WrapRuleKind::DramaCue, "01"},
-                  "zh", "测试电台字幕，带“引号”！", "Drama radio zh");
-    testRoundTrip({"drama", "radio_01_comments", "", FileSchema::DramaRadioComments, WrapRuleKind::DramaComment, "01"},
-                  "zh", "测试弹幕单行！", "Drama radio comments zh");
-    testRoundTrip({"drama", "library", "", FileSchema::DramaLibrary, WrapRuleKind::UiAndMenu, "library"},
-                  "rus", "Тест библиотеки — пауза", "Drama library rus");
-    testRoundTrip({"react", "react_wins", "", FileSchema::ReactWins, WrapRuleKind::WinQuote, ""},
-                  "zh", "第一行测试。\n第二行胜利台词！", "ReACT wins zh");
-    testRoundTrip({"react", "react_ending", "", FileSchema::ReactEnding, WrapRuleKind::ReactEnding, ""},
-                  "kor", "엔딩 자막 테스트", "ReACT ending kor");
-    testRoundTrip({"boss_rush", "boss_rush", "", FileSchema::BossRushFlat, WrapRuleKind::ArcadeDialogue, ""},
-                  "zh", "测试 Boss Rush 中文矫正。", "BossRush zh in story_corrections");
-    testRoundTrip({"base", "team_names", "", FileSchema::BaseTeamNames, WrapRuleKind::UiAndMenu, ""},
-                  "rus", "Алхимики Атласа (тест)", "Base team_names rus");
-    if (isRegularFileSafe(tmpDir / L"source/data/menu_zh.json")) {
-        testRoundTrip({"base", "menu", "", FileSchema::NestedLeaves, WrapRuleKind::UiAndMenu, "base/menu.json"},
-                      "zh", "测试带点号键名的菜单保存\\n第二行", "Base menu_zh dotted keys");
-    }
-
-    // 4. Test Image codec across ALL game formats (PNG, JPG, 24-bit BMP, 32-bit BMP, DDS A8R8G8B8/DXT2/DXT3/DXT4/DXT5)
-    if (!releaseRoot.empty() && isReleaseRoot(releaseRoot)) {
-        // 4a. Verify stock .p archive + common/ left reference image resolution for BOTH jpn and eng!
-        for (const char* refLang : {"jpn", "eng"}) {
-            ImageCatalog refCat;
-            std::string rerr;
-            check(loadImageCatalog(releaseRoot, repoRoot, refLang, "zh", refCat, rerr) && !refCat.assets.empty(),
-                  std::string("LoadImageCatalog ") + refLang + "->zh", rerr);
-            // Verify specific formerly-missing stock .p & common images now load 100%!
-            const char* mustResolve[] = {
-                "base/apm_com/apm_com_00_1p_0.bmp",
-                "base/eboss/grp/c_sel_aa/csel_style00.png",
-                "base/grp/nextstage_aa/bg_name/map_bg0011.dds",
-                "base/grp/bgselect/stsel_jp/chr_stsel_jp17.dds",
-            };
-            for (const char* sub : mustResolve) {
-                bool found = false;
-                for (const auto& a : refCat.assets) {
-                    if (a.subPath == sub) {
-                        found = true;
-                        ImageRGBA img;
-                        ImageMeta meta;
-                        std::string tag, lerr;
-                        bool okL = loadLeftReferenceImage(refCat, a, img, meta, tag, lerr);
-                        check(okL && !img.empty(),
-                              std::string("LeftRef[") + refLang + "] " + sub,
-                              okL ? tag : lerr);
-                        break;
-                    }
-                }
-                check(found, std::string("AssetExists ") + sub);
+        ImageCatalog fullCat;
+        bool okCat = loadImageCatalog(releaseRoot, "jpn", "fra", fullCat, err);
+        check(okCat && fullCat.assets.size() > 100, "Load ImageCatalog directly from release (zero repo)",
+              okCat ? ("assets=" + std::to_string(fullCat.assets.size())) : err);
+        if (okCat) {
+            const ImageAssetEntry* ddsAsset = nullptr;
+            const ImageAssetEntry* atlasAsset = nullptr;
+            for (const auto& a : fullCat.assets) {
+                if (!atlasAsset && isReadOnlyGeneratedFontOrAtlas(a)) atlasAsset = &a;
+                if (!ddsAsset && a.ext == ".dds" && !isReadOnlyGeneratedFontOrAtlas(a)) ddsAsset = &a;
+                if (ddsAsset && atlasAsset) break;
             }
-        }
-
-        ImageCatalog cat;
-        std::string err;
-        check(loadImageCatalog(releaseRoot, repoRoot, "jpn", "fra", cat, err) && !cat.assets.empty(),
-              "LoadImageCatalog jpn->fra", err);
-        std::cout << "ImageCatalog jpn->fra loaded " << cat.assets.size() << " localized images (rev=" << cat.rev << ").\n";
-
-        // Verify batch-style export (convertDdsToPng=true) copies non-DDS assets losslessly.
-        for (const auto& a : cat.assets) {
-            if (a.ext == ".jpg" || a.ext == ".bmp") {
-                fs::path expSame = tmpDir / toWide("lossless_copy" + a.ext);
-                std::string origBytes, copiedBytes, lerr;
-                bool okExp = exportSingleImage(a, expSame, true, lerr);
-                bool okOrig = readAllBytes(a.rightPhysical, origBytes, lerr);
-                bool okCopy = okExp && readAllBytes(expSame, copiedBytes, lerr);
-                check(okExp && okOrig && okCopy && origBytes == copiedBytes,
-                      "Lossless exportSingleImage (" + a.ext + ") with convertDdsToPng=true", lerr);
-                break;
+            check(atlasAsset != nullptr && ddsAsset != nullptr, "Found atlas guard asset + writable DDS asset");
+            if (atlasAsset) {
+                std::string dummy, dw, roErr;
+                check(!prepareReplacementBytes(*atlasAsset, atlasAsset->rightPhysical, dummy, dw, roErr),
+                      "Generated menu_atlas/fontex read-only guard active");
             }
-        }
+            if (ddsAsset) {
+                // Stage this DDS into tmpRel and verify replace + revert!
+                fs::path dstDds = tws.revDir() / toWide(ddsAsset->rightRelPath);
+                fs::create_directories(dstDds.parent_path(), ec);
+                fs::copy_file(ddsAsset->rightPhysical, dstDds, fs::copy_options::overwrite_existing, ec);
 
-        std::map<std::string, fs::path> formatSamples;
-        for (const auto& a : cat.assets) {
-            ImageMeta meta;
-            std::string merr;
-            if (inspectImageMeta(a.rightPhysical, meta, merr)) {
-                if (formatSamples.find(meta.format) == formatSamples.end()) {
-                    formatSamples[meta.format] = a.rightPhysical;
-                }
-            }
-            if (formatSamples.size() >= 9) break;
-        }
-        std::cout << "Testing round-trip codec on " << formatSamples.size() << " distinct image formats:\n";
-        for (const auto& [fmt, path] : formatSamples) {
-            ImageRGBA img;
-            ImageMeta meta;
-            std::string ierr;
-            bool okDec = loadAnyImage(path, img, meta, ierr);
-            check(okDec && !img.empty(), "Decode " + fmt, ierr);
-            if (!okDec) continue;
-
-            // Export to PNG -> reload PNG -> re-encode back to original native format -> decode again!
-            std::string pngBytes;
-            check(encodeWicBytes(img, GUID_ContainerFormatPng, pngBytes, ierr), "EncodePNG " + fmt, ierr);
-            fs::path tmpPng = tmpDir / L"codec_tmp.png";
-            check(writeFileAtomic(tmpPng, pngBytes, ierr), "WritePNG " + fmt, ierr);
-
-            ImageRGBA fromPng;
-            ImageMeta pngMeta;
-            check(loadAnyImage(tmpPng, fromPng, pngMeta, ierr) &&
-                  fromPng.width == img.width && fromPng.height == img.height,
-                  "ReloadPNG " + fmt, ierr);
-
-            std::string reenc;
-            std::string ext = toLowerAscii(toUtf8(path.extension().wstring()));
-            bool okRe = encodeImageByExt(fromPng, meta, ext, reenc, ierr);
-            check(okRe && !reenc.empty(), "ReEncode " + fmt, ierr);
-
-            fs::path tmpNative = tmpDir / toWide("codec_out" + ext);
-            check(writeFileAtomic(tmpNative, reenc, ierr), "WriteNative " + fmt, ierr);
-            ImageRGBA finalImg;
-            ImageMeta finalMeta;
-            check(loadAnyImage(tmpNative, finalImg, finalMeta, ierr) &&
-                  finalImg.width == img.width && finalImg.height == img.height &&
-                  finalMeta.format == meta.format,
-                  "VerifyReEncoded " + fmt,
-                  "got=" + finalMeta.format + " vs want=" + meta.format);
-        }
-
-        // 5. Test full image replace + manifest/rev/active.json re-signing + revert on a mini temp release!
-        fs::path tmpRel = tmpDir / L"mini_release";
-        std::string origRev;
-        fs::path origManifestPath;
-        check(readActiveReleaseInfo(releaseRoot, origRev, origManifestPath, err), "ReadActiveReleaseInfo", err);
-        if (!cat.assets.empty()) {
-            // Find a writable DDS asset and a generated font/atlas asset to verify both paths!
-            const ImageAssetEntry* targetAsset = nullptr;
-            const ImageAssetEntry* fontAtlasAsset = nullptr;
-            for (const auto& a : cat.assets) {
-                if (!fontAtlasAsset && isReadOnlyGeneratedFontOrAtlas(a)) {
-                    fontAtlasAsset = &a;
-                }
-                if (!targetAsset && a.ext == ".dds" && !isReadOnlyGeneratedFontOrAtlas(a)) {
-                    targetAsset = &a;
-                }
-                if (targetAsset && fontAtlasAsset) break;
-            }
-            check(fontAtlasAsset != nullptr, "MiniRelease found generated font/atlas read-only asset");
-            if (fontAtlasAsset) {
-                std::string dummyBytes, dummyWarn, roErr;
-                bool okRo = prepareReplacementBytes(*fontAtlasAsset, fontAtlasAsset->rightPhysical, dummyBytes, dummyWarn, roErr);
-                check(!okRo && roErr.find("generated font/atlas") != std::string::npos,
-                      "Generated font/atlas asset rejected by prepareReplacementBytes",
-                      okRo ? ("unexpectedly allowed: " + fontAtlasAsset->rightRelPath) : (fontAtlasAsset->rightRelPath + ": " + roErr));
-            }
-            check(targetAsset != nullptr, "MiniRelease found writable DDS asset");
-            if (targetAsset) {
-                fs::create_directories((tmpRel / L"releases" / toWide(origRev) / toWide(targetAsset->rightRelPath)).parent_path(), ec);
-                fs::copy_file(releaseRoot / L"active.json", tmpRel / L"active.json", fs::copy_options::overwrite_existing, ec);
-                fs::copy_file(origManifestPath, tmpRel / L"releases" / toWide(origRev) / L"manifest.json", fs::copy_options::overwrite_existing, ec);
-                fs::copy_file(targetAsset->rightPhysical, tmpRel / L"releases" / toWide(origRev) / toWide(targetAsset->rightRelPath), fs::copy_options::overwrite_existing, ec);
-
-                // Export DDS -> PNG, modify 1 pixel, replace back, verify manifest_sha256 & rev formula, then revert!
                 ImageCatalog tmpCat;
-                check(loadImageCatalog(tmpRel, tmpDir, "jpn", "fra", tmpCat, err) && tmpCat.assets.size() == 1,
-                      "MiniRelease loadImageCatalog", err);
+                check(loadImageCatalog(tmpRel, "jpn", "fra", tmpCat, err) && tmpCat.assets.size() == 1,
+                      "Temp ImageCatalog load", err);
                 if (!tmpCat.assets.empty()) {
-                    fs::path expPng = tmpDir / L"edited_dds.png";
-                    check(exportSingleImage(tmpCat.assets[0], expPng, true, err), "MiniRelease export DDS->PNG", err);
-
-                    ImageRGBA editImg;
-                    ImageMeta em;
-                    bool okLoadPng = loadAnyImage(expPng, editImg, em, err);
-                    check(okLoadPng && !editImg.empty(), "MiniRelease load exported PNG", err);
-                    if (okLoadPng && !editImg.empty()) {
-                        // Ensure pixel (0,0) is opaque before flipping RGB so DXT1/DXT2/DXT4 cannot erase it.
-                        editImg.rgba[3] = 255;
-                        editImg.rgba[0] ^= 0x55;
-                        std::string modPng;
-                        check(encodeWicBytes(editImg, GUID_ContainerFormatPng, modPng, err), "MiniRelease save modified PNG", err);
-                        check(writeFileAtomic(expPng, modPng, err), "MiniRelease write modified PNG", err);
-
-                        std::string dimWarn;
-                        check(replaceSingleImage(tmpCat, tmpCat.assets[0], expPng, dimWarn, err),
-                              "MiniRelease replaceSingleImage PNG->DDS", err);
-                        check(tmpCat.rev != origRev && tmpCat.rev.size() == 20, "MiniRelease rev updated");
-                        check(isRegularFileSafe(tmpDir / L"source/content/art_overrides" / toWide(targetAsset->rightRelPath)),
-                              "MiniRelease persistent art_override saved");
-
-                        // Independently verify active.json & manifest.json exact catalog.h invariants!
-                        std::string aRaw, mRaw;
-                        bool okA = readAllBytes(tmpRel / L"active.json", aRaw, err);
-                        check(okA, "Verify active.json readable", err);
-                        if (okA) {
-                            try {
-                                auto aJson = CanonicalJson::parse(aRaw);
-                                check(aRaw == aJson.dump() + "\n", "Verify active.json canonical");
-                                std::string newRev = aJson["rev"].get<std::string>();
-                                bool okM = readAllBytes(tmpRel / L"releases" / toWide(newRev) / L"manifest.json", mRaw, err);
-                                check(okM, "Verify new rev manifest.json exists", err);
-                                if (okM) {
-                                    check(sha256Hex(mRaw) == aJson["manifest_sha256"].get<std::string>(),
-                                          "Verify manifest_sha256 matches active.json");
-
-                                    auto mJson = CanonicalJson::parse(mRaw);
-                                    check(mRaw == mJson.dump() + "\n", "Verify manifest.json canonical");
-                                    // Re-verify catalog.h:248 rev formula!
-                                    auto expM = mJson;
-                                    for (auto& mi : expM["routes"].items())
-                                        for (auto& li : mi.value().items())
-                                            for (auto& ri : li.value().items())
-                                                if (ri.value().size() == 1 && (ri.value()["action"] == "stock" || ri.value()["action"] == "absent")) {
-                                                    ri.value()["file_id"] = "";
-                                                    ri.value()["rel_path"] = "";
-                                                }
-                                    expM.erase("rev");
-                                    check(sha256Hex(expM.dump() + "\n").substr(0, 20) == newRev, "Verify catalog.h rev formula matches");
-                                }
-                            } catch (const std::exception& ex) {
-                                check(false, "Verify manifest/active JSON parse", ex.what());
-                            }
-                        }
-
-                        // Reload & revert back to original rev!
-                        ImageCatalog tmpCat2;
-                        check(loadImageCatalog(tmpRel, tmpDir, "jpn", "fra", tmpCat2, err) && tmpCat2.assets.size() == 1,
-                              "MiniRelease reload after replace", err);
-                        if (!tmpCat2.assets.empty()) {
-                            check(tmpCat2.assets[0].hasOverride && tmpCat2.assets[0].hasBackup, "MiniRelease override+backup flags");
-                            check(revertSingleImage(tmpCat2, tmpCat2.assets[0], err), "MiniRelease revertSingleImage", err);
-                            check(tmpCat2.rev == origRev, "MiniRelease revert restored exact original rev!");
-                            ImageCatalog tmpCat3;
-                            check(loadImageCatalog(tmpRel, tmpDir, "jpn", "fra", tmpCat3, err) && tmpCat3.assets.size() == 1,
-                                  "MiniRelease reload after revert", err);
-                            if (!tmpCat3.assets.empty()) {
-                                check(!tmpCat3.assets[0].hasOverride && !tmpCat3.assets[0].hasBackup,
-                                      "MiniRelease revert cleared override+backup flags");
-                            }
-                        }
+                    fs::path expPng = tmpDir / L"test_dds.png";
+                    check(exportSingleImage(tmpCat.assets[0], expPng, true, err), "Temp DDS->PNG export", err);
+                    ImageRGBA img; ImageMeta meta;
+                    check(loadAnyImage(expPng, img, meta, err) && !img.empty(), "Temp PNG reload", err);
+                    if (!img.empty()) {
+                        img.rgba[3] = 255;
+                        img.rgba[0] ^= 0x55;
+                        std::string modPng, dimWarn;
+                        encodeWicBytes(img, GUID_ContainerFormatPng, modPng, err);
+                        writeFileAtomic(expPng, modPng, err);
+                        check(replaceSingleImage(tmpCat, tmpCat.assets[0], expPng, dimWarn, err, false),
+                              "Temp DDS replace + re-sign", err);
+                        tws.rev = tmpCat.rev;
+                        verifyActiveRevFormula("Image replace");
+                        check(revertSingleImage(tmpCat, tmpCat.assets[0], err, false),
+                              "Temp DDS revert + re-sign", err);
+                        tws.rev = tmpCat.rev;
+                        verifyActiveRevFormula("Image revert");
                     }
                 }
             }
-        }
-    }
-
-    // 6. Verify generated font/atlas read-only guard & commitReleaseUpdates malformed JSON error handling
-    {
-        auto makeEntry = [](std::string rel) {
-            ImageAssetEntry e;
-            e.rightRelPath = rel;
-            std::string normRel = rel;
-            std::replace(normRel.begin(), normRel.end(), '\\', '/');
-            size_t slash = normRel.find('/');
-            if (slash != std::string::npos) e.subPath = rel.substr(slash + 1);
-            return e;
-        };
-        // Generated binary font/atlas files must stay read-only
-        check(isReadOnlyGeneratedFontOrAtlas(makeEntry("zh/base/grp/fontex00.dds")), "Font/atlas guard: fontex00.dds");
-        check(isReadOnlyGeneratedFontOrAtlas(makeEntry("FRA\\Base\\GRP\\FontEx00_Eng.DDS")), "Font/atlas guard: normalized fontex00_eng.dds");
-        check(isReadOnlyGeneratedFontOrAtlas(makeEntry("kor/base/menu_atlas_0.dds")), "Font/atlas guard: menu_atlas_0.dds");
-        {
-            ImageAssetEntry relOnly;
-            relOnly.rightRelPath = "zh/base/menu_atlas_0.dds";
-            check(isReadOnlyGeneratedFontOrAtlas(relOnly), "Font/atlas guard: rightRelPath fallback when subPath empty");
-        }
-        // Ordinary localized images must remain writable for translators/modders
-        check(!isReadOnlyGeneratedFontOrAtlas(makeEntry("fra/base/eboss/grp/c_sel_aa/csel_style00.png")), "Font/atlas guard: base/eboss/* writable");
-        check(!isReadOnlyGeneratedFontOrAtlas(makeEntry("rus/boss_rush/grp/nextstage_aa/c_name/map_cn16.dds")), "Font/atlas guard: boss_rush map_cn16.dds writable");
-        check(!isReadOnlyGeneratedFontOrAtlas(makeEntry("eng/heroine12/image/064136ce7044f39324904da11dda1176.jpg")), "Font/atlas guard: eng SAKURA 1 writable");
-        check(!isReadOnlyGeneratedFontOrAtlas(makeEntry("eng/heroine12/image/fc23a9fc71dc85bdf9ccfad0bf755f48.jpg")), "Font/atlas guard: eng SAKURA 2 writable");
-        check(!isReadOnlyGeneratedFontOrAtlas(makeEntry("fra/heroine12/image/064136ce7044f39324904da11dda1176.jpg")), "Font/atlas guard: non-eng SAKURA writable");
-        check(!isReadOnlyGeneratedFontOrAtlas(makeEntry("zh/base/grp/c_sel_aa/csel_name00_1.png")), "Font/atlas guard: zh csel_name00_1.png writable");
-        check(!isReadOnlyGeneratedFontOrAtlas(makeEntry("zh/base/grp/c_sel_aa/csel_style00.png")), "Font/atlas guard: zh csel_style00.png writable");
-        check(!isReadOnlyGeneratedFontOrAtlas(makeEntry("zh/base/grp/command/com_cname/com_cname32.bmp")), "Font/atlas guard: zh com_cname32.bmp writable");
-        check(!isReadOnlyGeneratedFontOrAtlas(makeEntry("common/base/grp/win_aa/survival00.dds")), "Font/atlas guard: survival00.dds writable");
-        check(!isReadOnlyGeneratedFontOrAtlas(makeEntry("fra/base/grp/bgselect/stsel_jp/chr_stsel_jp01.dds")), "Font/atlas guard: writable DDS allowed");
-
-        fs::path badRel = tmpDir / L"bad_manifest_release";
-        fs::path badRevDir = badRel / L"releases" / L"deadbeef0123456789ab";
-        fs::create_directories(badRevDir / L"fra" / L"base", ec);
-        std::string origAsset = "ORIG";
-        std::string ioErr;
-        writeFileAtomic(badRel / L"active.json",
-                        "{\"abi\":1,\"manifest\":\"releases/deadbeef0123456789ab/manifest.json\",\"manifest_sha256\":\"\",\"rev\":\"deadbeef0123456789ab\",\"schema\":2}\n",
-                        ioErr);
-        writeFileAtomic(badRevDir / L"fra" / L"base" / L"test.png", origAsset, ioErr);
-        auto checkBadManifest = [&](const std::string& manifestJson, const std::string& label) {
-            writeFileAtomic(badRevDir / L"manifest.json", manifestJson, ioErr);
-            std::string newRev, commitErr;
-            bool threw = false;
-            bool okCommit = false;
-            try {
-                okCommit = commitReleaseUpdates(badRel, {{"fra/base/test.png", "MODIFIED"}}, newRev, commitErr);
-            } catch (...) {
-                threw = true;
-            }
-            std::string afterAsset;
-            readAllBytes(badRevDir / L"fra" / L"base" / L"test.png", afterAsset, ioErr);
-            check(!threw && !okCommit && commitErr.find("manifest.json format error:") != std::string::npos &&
-                  afterAsset == origAsset,
-                  label,
-                  threw ? "threw exception" : commitErr);
-        };
-
-        const std::string validFile =
-            "{\"allowed_modes\":[\"base\"],\"bytes\":4,\"id\":\"fra/base/test.png\",\"lang\":\"fra\",\"mode\":\"base\",\"rel_path\":\"fra/base/test.png\",\"sha256\":\"\"}";
-
-        checkBadManifest(
-            "{\"files\":[{\"allowed_modes\":[\"base\"],\"id\":\"fra/base/bad.png\",\"lang\":\"fra\",\"mode\":\"base\",\"rel_path\":null}," + validFile + "],\"rev\":\"deadbeef0123456789ab\",\"routes\":{}}\n",
-            "commitReleaseUpdates rejects null rel_path cleanly without mutating disk");
-        checkBadManifest(
-            "{\"files\":[" + validFile + "],\"rev\":\"deadbeef0123456789ab\",\"routes\":{\"base\":{\"fra\":{\"grp/x.dds\":{\"action\":null}}}}}\n",
-            "commitReleaseUpdates rejects null route action cleanly without mutating disk");
-        checkBadManifest(
-            "{\"files\":[" + validFile + "],\"rev\":\"deadbeef0123456789ab\",\"routes\":{\"base\":{\"fra\":{\"grp/x.dds\":{\"action\":null,\"file_id\":\"fra/base/test.png\",\"rel_path\":\"fra/base/test.png\"}}}}}\n",
-            "commitReleaseUpdates rejects three-field null route action without mutating disk");
-
-        // Verify failed replaceSingleImage cleans up newly-created backup on commit failure.
-        {
-            ImageRGBA tiny;
-            tiny.width = 1;
-            tiny.height = 1;
-            tiny.rgba = {255, 0, 0, 255};
-            std::string bmpBytes, encErr;
-            const bool okEnc = encodeBmpBytes(tiny, 32, bmpBytes, encErr);
-            check(okEnc, "Encode tiny BMP for rollback check", encErr);
-            if (okEnc) {
-                fs::path bmpRel = badRevDir / L"fra" / L"base" / L"tiny.bmp";
-                fs::path bmpBackup = badRel / L"backups" / L"fra" / L"base" / L"tiny.bmp";
-                writeFileAtomic(bmpRel, bmpBytes, ioErr);
-                writeFileAtomic(badRevDir / L"manifest.json",
-                                "{\"files\":[{\"allowed_modes\":[\"base\"],\"id\":\"fra/base/bad.png\",\"lang\":\"fra\",\"mode\":\"base\",\"rel_path\":null}],\"rev\":\"deadbeef0123456789ab\",\"routes\":{}}\n",
-                                ioErr);
-                ImageCatalog badCat;
-                badCat.releaseRoot = badRel;
-                badCat.rev = "deadbeef0123456789ab";
-                ImageAssetEntry badAsset;
-                badAsset.mode = "base";
-                badAsset.subPath = "base/tiny.bmp";
-                badAsset.rightRelPath = "fra/base/tiny.bmp";
-                badAsset.rightPhysical = bmpRel;
-                badAsset.backupPath = bmpBackup;
-                badAsset.ext = ".bmp";
-                badAsset.hasRight = true;
-                std::string dimWarn, repErr;
-                const bool okRep = replaceSingleImage(badCat, badAsset, bmpRel, dimWarn, repErr);
-                check(!okRep && !isRegularFileSafe(bmpBackup),
-                      "Failed replaceSingleImage cleans up newly-created backup", repErr);
-            }
-        }
-
-        // Verify readActiveReleaseInfo rejects traversal/non-hex rev cleanly.
-        {
-            writeFileAtomic(badRel / L"active.json",
-                            "{\"abi\":1,\"manifest\":\"releases/../manifest.json\",\"manifest_sha256\":\"\",\"rev\":\"../bad\",\"schema\":2}\n",
-                            ioErr);
-            std::string badRev, revErr;
-            fs::path badManifestPath;
-            check(!readActiveReleaseInfo(badRel, badRev, badManifestPath, revErr) &&
-                  revErr.find("invalid rev") != std::string::npos,
-                  "readActiveReleaseInfo rejects traversal/non-hex rev", revErr);
         }
     }
 

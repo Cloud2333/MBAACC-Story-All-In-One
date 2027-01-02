@@ -152,11 +152,11 @@ You do **not** need Python or Visual Studio to play.
 
 ## Standalone Localization Editor (`MBAACC_Localization_Tool.zip`)
 
-For translators, proofreaders, and modders who want to polish translations or replace localized CGs/textures without touching raw JSON or DDS codecs, a standalone native Win32 GUI editor is provided separately on the [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) page (`MBAACC_Localization_Tool.zip`, source in [`tools/text_editor/`](tools/text_editor/)):
+For translators, proofreaders, and players who want to polish translations or replace localized CGs/textures **directly inside a modded Steam game folder (no source repository or Python required)**, a portable native Win32 GUI editor is provided separately on the [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) page (`MBAACC_Localization_Tool.zip`, source in [`tools/text_editor/`](tools/text_editor/)):
 
-- **7-Language UI**: Automatically matches your OS language (`ZH` / `JP` / `EN` / `KO` / `RU` / `FR` / `ES`) and can be switched anytime.
-- **Text Proofreading & Validation**: Side-by-side reference vs. target text editing across all 7 story/arcade/UI modes with real-time line-wrap, byte/pixel width, VN `|` / `\u2028` / `<ruby>`, Heroine12 `cuts`, Drama 100-char/60Hz speed checks, and UTF-8 BOM CSV batch export/import.
-- **Localized Image Replacement**: Side-by-side reference vs. target preview with transparency checkerboard; automatically decodes `.dds` to transparent `.png` for editing, re-encodes back to native `.dds`/`.bmp` on import, saves persistent overrides, backs up originals for 1-click revert, and automatically re-signs `manifest.json` & `active.json` so changes take effect immediately in-game.
+- **Zero Source Repo Required & 7-Language UI**: Auto-detects your modded Steam MBAACC folder on startup (accepts `<Steam Game Folder>` or `<Steam Game Folder>\MBAACC_CN`) and matches your OS language (`ZH` / `JP` / `EN` / `KO` / `RU` / `FR` / `ES`).
+- **Direct Text Editing Across All 11 Modes + Auto `.fnt` Glyph Patching**: Side-by-side reference vs. target text editing across Heroine12, VN, Drama & Radio, Boss Rush, MBAC, Re-ACT, Merged VS Win Quotes, Base Arcade Scripts, Move Lists, System UI INIs, and Special Gallery catalogs—with real-time line-wrap/VN/Heroine12/Drama validation, UTF-8 BOM CSV batch export/import, automatic `.fnt` bitmap glyph patching for brand-new typed characters, automatic original backup, `manifest.json`/`active.json` re-signing (effective immediately on next game launch), and 1-click file restore.
+- **Direct Localized Image Replacement**: Side-by-side reference vs. target preview with transparency checkerboard; automatically decodes `.dds` to transparent `.png` for editing, re-encodes back to native `.dds`/`.bmp` on import, backs up originals for 1-click revert, and re-signs `manifest.json` & `active.json` automatically.
 
 ---
 

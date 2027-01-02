@@ -1,25 +1,35 @@
 #pragma once
 
-// Localization mode catalog, multi-schema JSON document loader/saver, and CSV bridge.
+// Modded-game-folder-direct localization engine: discovers all modes/files straight from
+// <Game>\MBAACC_CN\releases\<rev>\manifest.json (with stock .p fallback), loads/validates/saves
+// all 7 languages across JSON, native .txt scripts, move lists, codepage .ini, and Special catalogs,
+// automatically patches .fnt fonts for new characters, and atomically re-signs manifest.json & active.json.
 
 #include "editor_utf8.h"
 #include "editor_rules.h"
 #include "editor_csv.h"
+#include "editor_filepac.h"
+#include "editor_release.h"
+#include "editor_fnt.h"
+#include "editor_script_codec.h"
 
 #include "../../vn_ingame/third_party/json.hpp"
 
+#include <algorithm>
 #include <cstdio>
 #include <filesystem>
 #include <limits>
+#include <map>
+#include <memory>
+#include <set>
 #include <string>
 #include <string_view>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 namespace loctool {
-
-// --- Language & mode catalog ---
 
 using OrderedJson = nlohmann::ordered_json;
 
@@ -49,34 +59,58 @@ inline std::string langShortCode(const std::string& lang) {
 }
 
 enum class FileSchema {
-    Heroine12Chapter,
-    NestedLeaves,       // generic nested JSON string leaves (ui_and_hub, bg_cards, art_names, eboss, menu, ui_labels)
-    VnSection,          // vn_*.json -> section (story/overrides/prologue/ui/speakers/credits)
-    DramaTranscript,    // source/drama/transcripts/... (ja/en/zh) vs source/content/<lang>/drama/transcripts/... (<lang>)
-    DramaRadio,         // source/drama/radio/01.json (ja/en/text) vs source/content/<lang>/drama/radio/01.json (<lang>)
-    DramaRadioComments, // radio/01.comments.json (comments[] + sign)
-    DramaLibrary,       // source/drama/library.json vs source/content/<lang>/drama/library.json
-    BossRushFlat,       // boss_rush_ref (jpn/eng ro) / story_corrections (zh subset) / boss_rush_<short>.json (4-lang)
-    FlatDict,           // mbac_*.json, react_*.json, gametext*.json, staff_zh.json
-    ReactEnding,        // dict[id -> [[start,end,a,b,text], ...]]
-    ReactWins,          // dict[char -> [[a,b,c,qid,text], ...]]
-    BaseStory,          // story_ref (jpn/eng ro) / story_corrections (zh) / story_<short>.json (4-lang)
-    BaseMoves,          // moves_jp.json (jpn/eng/zh ref) vs moves.json (4-lang)
-    BaseTeamNames,      // team_names_ref.json (jpn/eng/zh ref) vs team_names.json (4-lang)
+    Heroine12Chapter,   // <lang>/heroine12/chapters/NN.json
+    Heroine12Manifest,  // <lang>/heroine12/manifest.json
+    VnStoryJson,        // <lang>/vn/story.json or <lang>/vn/prologue/story.json
+    VnTextJson,         // <lang>/vn/text.json
+    VnUiJson,           // <lang>/vn/ui.json
+    DramaMenuJson,      // <lang>/drama/drama_menu.json
+    DramaLibraryJson,   // <lang>/drama/library.json
+    DramaChapterJson,   // <lang>/drama/chapters/{ladies,pyramid,radio}/NN.json
+    NativeScriptTxt,    // <lang>/{boss_rush/scripts,mbac/scripts,react/scripts,vs,base/story/battle,base/eboss/story/battle}/*.txt
+    CommandListTxt,     // <lang>/base/{grp/command/com_txt,eboss/grp/command/com_txt}/*.txt
+    CodepageIni,        // <lang>/base/{information/*.ini,grp/training/training.ini,gametext.ini}
+    SpecialCatalogJson, // common/special/*.json (7-lang dicts inside one file)
 };
 
 struct FileSpec {
     std::string modeId;
     std::string fileId;
     std::string displayName;
-    FileSchema schema = FileSchema::FlatDict;
+    FileSchema schema = FileSchema::NativeScriptTxt;
     WrapRuleKind rule = WrapRuleKind::ArcadeDialogue;
-    std::string subArg; // chapter "01", vn section "story", drama track "ladies/01", etc.
+    std::string subRel;       // Path after "<lang>/", e.g. "base/story/battle/arc_start.txt" or "common/special/music_catalog.json"
+    bool isCommonFile = false;// true for common/special/*.json
+    std::string stockContainer;
+    std::string stockEntryJpn;
+    std::string stockEntryEng;
+    std::string routeMode;    // for stock->override promotion
+    std::string routeVPathJpn;
+    std::string routeVPathEng;
+    std::vector<std::string> allowedModes;
 };
 
 struct ModeSpec {
     std::string id;
     std::vector<FileSpec> files;
+};
+
+struct ReleaseWorkspace {
+    fs::path releaseRoot;
+    fs::path gameDir;
+    std::string rev;
+    std::unordered_set<std::string> manifestRelPaths;
+    std::unordered_map<std::string, std::string> fontSetByEncoding;
+    std::vector<ModeSpec> modes;
+    std::shared_ptr<StockPackPool> stockPacks = std::make_shared<StockPackPool>();
+    DynamicGlyphStore dynGlyphs;
+
+    fs::path revDir() const {
+        return releaseRoot / L"releases" / toWide(rev);
+    }
+    bool hasRelPath(const std::string& rel) const {
+        return manifestRelPaths.find(rel) != manifestRelPaths.end();
+    }
 };
 
 enum class TargetNoticeKind {
@@ -101,9 +135,12 @@ struct LoadedDocument {
     FileSpec spec;
     std::string leftLang;
     std::string rightLang;
-    fs::path leftPath;
-    fs::path rightPath;
+    std::string leftSourceLabel;
+    std::string rightRelPath;      // e.g. "zh/base/story/battle/arc_start.txt"
+    std::string rightRawBytes;     // exact loaded bytes of target file for lossless span patching
+    bool rightFromStock = false;   // true if right side was loaded from Steam .p and saving promotes stock->override
     bool targetWritable = false;
+    bool hasBackup = false;
     TargetNoticeKind targetNoticeKind = TargetNoticeKind::None;
     std::string targetNotice;
     std::vector<TextEntry> entries;
@@ -125,293 +162,10 @@ struct LoadedDocument {
     }
 };
 
-inline std::vector<ModeSpec> buildModeCatalog() {
-    std::vector<ModeSpec> modes;
-
-    // 1. Heroine 12 (十二宫模式)
-    {
-        ModeSpec m{"heroine12", {}};
-        for (int i = 1; i <= 13; ++i) {
-            char buf[8];
-            snprintf(buf, sizeof(buf), "%02d", i);
-            std::string num(buf);
-            m.files.push_back({"heroine12", "ch" + num, "第 " + num + " 章 (ch" + num + ".json)",
-                               FileSchema::Heroine12Chapter, WrapRuleKind::Heroine12, num});
-        }
-        m.files.push_back({"heroine12", "ui_and_hub", "界面与主菜单 (ui_and_hub.json)",
-                           FileSchema::NestedLeaves, WrapRuleKind::UiAndMenu, "heroine12/ui_and_hub.json"});
-        modes.push_back(std::move(m));
-    }
-
-    // 2. VN (视觉小说模式)
-    {
-        ModeSpec m{"vn", {}};
-        m.files.push_back({"vn", "story", "正篇剧情 (vn.story · 4663条)", FileSchema::VnSection, WrapRuleKind::VnStory, "story"});
-        m.files.push_back({"vn", "overrides", "剧情覆写 (vn.overrides · 249条)", FileSchema::VnSection, WrapRuleKind::VnStory, "overrides"});
-        m.files.push_back({"vn", "prologue", "序章剧情 (vn.prologue · 254条)", FileSchema::VnSection, WrapRuleKind::VnStory, "prologue"});
-        m.files.push_back({"vn", "ui", "界面文本 (vn.ui · 95条)", FileSchema::VnSection, WrapRuleKind::VnMeta, "ui"});
-        m.files.push_back({"vn", "speakers", "角色名 (vn.speakers · 13条)", FileSchema::VnSection, WrapRuleKind::VnMeta, "speakers"});
-        m.files.push_back({"vn", "credits", "职员表 (vn.credits · 41条)", FileSchema::VnSection, WrapRuleKind::VnMeta, "credits"});
-        m.files.push_back({"vn", "bg_cards", "背景卡片文本 (vn_bg_cards · 4语)", FileSchema::NestedLeaves, WrapRuleKind::VnMeta, "vn_bg_cards"});
-        modes.push_back(std::move(m));
-    }
-
-    // 3. Drama & Radio (广播剧与电台)
-    {
-        ModeSpec m{"drama", {}};
-        m.files.push_back({"drama", "library", "专辑/章节/角色/UI目录 (library.json)",
-                           FileSchema::DramaLibrary, WrapRuleKind::UiAndMenu, "library"});
-        for (int i = 1; i <= 9; ++i) {
-            char buf[8]; snprintf(buf, sizeof(buf), "%02d", i);
-            std::string num(buf);
-            m.files.push_back({"drama", "ladies_" + num, "Ladies in the water 第" + num + "轨",
-                               FileSchema::DramaTranscript, WrapRuleKind::DramaCue, "ladies/" + num});
-        }
-        for (int i = 1; i <= 10; ++i) {
-            char buf[8]; snprintf(buf, sizeof(buf), "%02d", i);
-            std::string num(buf);
-            m.files.push_back({"drama", "pyramid_" + num, "小巷子金字塔之夜 第" + num + "轨",
-                               FileSchema::DramaTranscript, WrapRuleKind::DramaCue, "pyramid/" + num});
-        }
-        for (int i = 1; i <= 2; ++i) {
-            char buf[8]; snprintf(buf, sizeof(buf), "%02d", i);
-            std::string num(buf);
-            m.files.push_back({"drama", "radio_" + num, "小巷子广播 第" + num + "回字幕",
-                               FileSchema::DramaRadio, WrapRuleKind::DramaCue, num});
-            m.files.push_back({"drama", "radio_" + num + "_comments", "小巷子广播 第" + num + "回弹幕与告示",
-                               FileSchema::DramaRadioComments, WrapRuleKind::DramaComment, num});
-        }
-        modes.push_back(std::move(m));
-    }
-
-    // 4. Boss Rush
-    {
-        ModeSpec m{"boss_rush", {}};
-        m.files.push_back({"boss_rush", "boss_rush", "Boss Rush 全剧情对话 (137条)",
-                           FileSchema::BossRushFlat, WrapRuleKind::ArcadeDialogue, ""});
-        modes.push_back(std::move(m));
-    }
-
-    // 5. MBAC Arcade
-    {
-        ModeSpec m{"mbac", {}};
-        m.files.push_back({"mbac", "mbac_story", "MBAC 街机剧情对话 (1020条)",
-                           FileSchema::FlatDict, WrapRuleKind::ArcadeDialogue, "mbac"});
-        m.files.push_back({"mbac", "art_names", "MBAC 贴图与场景名 (art_names · 4语)",
-                           FileSchema::NestedLeaves, WrapRuleKind::UiAndMenu, "mbac/art_names.json"});
-        modes.push_back(std::move(m));
-    }
-
-    // 6. Re-ACT Arcade / Endings / Wins
-    {
-        ModeSpec m{"react", {}};
-        m.files.push_back({"react", "react_story", "Re-ACT 街机剧情对话 (624条)",
-                           FileSchema::FlatDict, WrapRuleKind::ArcadeDialogue, "react"});
-        m.files.push_back({"react", "react_ending", "Re-ACT 结局视频字幕 (18结局)",
-                           FileSchema::ReactEnding, WrapRuleKind::ReactEnding, ""});
-        m.files.push_back({"react", "react_wins", "Re-ACT 胜利台词 (21角色)",
-                           FileSchema::ReactWins, WrapRuleKind::WinQuote, ""});
-        modes.push_back(std::move(m));
-    }
-
-    // 7. AACC Base Story / E-Boss / System UI
-    {
-        ModeSpec m{"base", {}};
-        m.files.push_back({"base", "story", "AACC 本体街机剧情 (3095条)",
-                           FileSchema::BaseStory, WrapRuleKind::ArcadeDialogue, ""});
-        m.files.push_back({"base", "eboss", "E-Boss 名称/出招表/胜利台词 (4语)",
-                           FileSchema::NestedLeaves, WrapRuleKind::UiAndMenu, "base/eboss.json"});
-        m.files.push_back({"base", "gametext", "战斗与训练场文本 (gametext)",
-                           FileSchema::FlatDict, WrapRuleKind::UiAndMenu, "gametext"});
-        m.files.push_back({"base", "menu", "主菜单与训练说明 (menu)",
-                           FileSchema::NestedLeaves, WrapRuleKind::UiAndMenu, "base/menu.json"});
-        m.files.push_back({"base", "moves", "招式表名称 (moves)",
-                           FileSchema::BaseMoves, WrapRuleKind::UiAndMenu, ""});
-        m.files.push_back({"base", "team_names", "组队队名 (496组)",
-                           FileSchema::BaseTeamNames, WrapRuleKind::UiAndMenu, ""});
-        m.files.push_back({"base", "ui_labels", "系统界面标签 (ui_labels · 4语)",
-                           FileSchema::NestedLeaves, WrapRuleKind::UiAndMenu, "base/ui_labels.json"});
-        modes.push_back(std::move(m));
-    }
-
-    return modes;
-}
-
-// --- JSON & text helpers ---
-
-inline std::string dramaTextField(const std::string& lang, const char* zhField) {
-    if (lang == "jpn") return "ja";
-    if (lang == "eng") return "en";
-    if (lang == "zh") return zhField;
-    return lang;
-}
-
-inline const OrderedJson* findJsonField(const OrderedJson& obj, std::string_view key) {
-    auto it = obj.find(key);
-    return (it != obj.end()) ? &it.value() : nullptr;
-}
-
-inline OrderedJson* findJsonField(OrderedJson& obj, std::string_view key) {
-    auto it = obj.find(key);
-    return (it != obj.end()) ? &it.value() : nullptr;
-}
-
-inline std::unordered_map<std::string_view, OrderedJson*> indexOrderedObject(OrderedJson& obj) {
-    std::unordered_map<std::string_view, OrderedJson*> idx;
-    idx.reserve(obj.size());
-    for (auto it = obj.begin(); it != obj.end(); ++it) {
-        idx.emplace(it.key(), &it.value());
-    }
-    return idx;
-}
-
-template <typename ValueFn>
-inline void saveFlatObjectEntries(OrderedJson& obj, const std::vector<TextEntry>& entries, ValueFn&& makeValue) {
-    std::vector<const TextEntry*> modified;
-    for (const auto& e : entries) {
-        if (e.modified) modified.push_back(&e);
-    }
-    if (modified.empty()) return;
-    if (modified.size() <= 4) {
-        for (const auto* e : modified) {
-            auto it = obj.find(e->key);
-            if (it != obj.end()) it.value() = makeValue(*e);
-            else obj[e->key] = makeValue(*e);
-        }
-        return;
-    }
-    auto index = indexOrderedObject(obj);
-    std::vector<const TextEntry*> missing;
-    for (const auto* e : modified) {
-        auto it = index.find(e->key);
-        if (it != index.end()) {
-            *it->second = makeValue(*e);
-        } else {
-            missing.push_back(e);
-        }
-    }
-    for (const auto* e : missing) {
-        obj[e->key] = makeValue(*e);
-    }
-}
-
-inline bool parseOrderedJsonFile(const fs::path& p, OrderedJson& out, std::string& err) {
-    std::string raw;
-    if (!readAllBytes(p, raw, err)) return false;
-    try {
-        std::string_view sv = stripUtf8BomView(raw);
-        out = OrderedJson::parse(sv.data(), sv.data() + sv.size());
-        return true;
-    } catch (const std::exception& ex) {
-        err = "解析 JSON 失败 (" + toUtf8(p.wstring()) + "): " + ex.what();
-        return false;
-    }
-}
-
-inline bool saveOrderedJsonFile(const fs::path& p, const OrderedJson& doc, std::string& err) {
-    try {
-        std::string text = doc.dump(2, ' ', false, nlohmann::json::error_handler_t::strict);
-        text.push_back('\n');
-        return writeFileAtomic(p, text, err);
-    } catch (const std::exception& ex) {
-        err = std::string("序列化 JSON 失败: ") + ex.what();
-        return false;
-    }
-}
-
-inline bool isBossRushKey(std::string_view key) {
-    return key.rfind("boss_rash_", 0) == 0 || key.rfind("shiki_boss_", 0) == 0;
-}
-
-// Nested JSON string leaf flatten / update (skips metadata keys like "meta.*")
-inline void flattenJsonStrings(const OrderedJson& node,
-                               const std::string& prefix,
-                               std::vector<std::pair<std::string, std::string>>& out,
-                               bool skipMetaRoot) {
-    if (node.is_object()) {
-        for (auto it = node.begin(); it != node.end(); ++it) {
-            if (prefix.empty() && skipMetaRoot && (it.key() == "meta" || it.key() == "locale" || it.key() == "source_sha256"))
-                continue;
-            std::string kp = prefix.empty() ? it.key() : (prefix + "." + it.key());
-            flattenJsonStrings(it.value(), kp, out, skipMetaRoot);
-        }
-    } else if (node.is_array()) {
-        for (size_t i = 0; i < node.size(); ++i) {
-            std::string kp = prefix + "[" + std::to_string(i) + "]";
-            flattenJsonStrings(node[i], kp, out, skipMetaRoot);
-        }
-    } else if (node.is_string()) {
-        out.emplace_back(prefix, normalizeLf(node.get_ref<const std::string&>()));
-    }
-}
-
-inline bool parseUnsignedIndex(std::string_view s, size_t& out) noexcept {
-    if (s.empty()) return false;
-    size_t v = 0;
-    const size_t maxVal = (std::numeric_limits<size_t>::max)();
-    for (char c : s) {
-        if (c < '0' || c > '9') return false;
-        size_t digit = static_cast<size_t>(c - '0');
-        if (v > (maxVal - digit) / 10) return false;
-        v = v * 10 + digit;
-    }
-    out = v;
-    return true;
-}
-
-// Recursive key-aware path updater: supports object keys containing '.' or '[' (e.g. "gamemenuinfo.ini", "*.jpg", "Num .").
-inline bool setNestedJsonString(OrderedJson& node, std::string_view path, const std::string& value) {
-    if (path.empty()) {
-        if (!node.is_string()) return false;
-        node = value;
-        return true;
-    }
-    if (node.is_object()) {
-        for (auto it = node.begin(); it != node.end(); ++it) {
-            const std::string& k = it.key();
-            if (path.size() == k.size() && path == k) {
-                if (it.value().is_string()) {
-                    it.value() = value;
-                    return true;
-                }
-            } else if (!k.empty() && path.size() > k.size() && path.compare(0, k.size(), k) == 0) {
-                if (path[k.size()] == '.') {
-                    if (setNestedJsonString(it.value(), path.substr(k.size() + 1), value)) return true;
-                } else if (path[k.size()] == '[') {
-                    if (setNestedJsonString(it.value(), path.substr(k.size()), value)) return true;
-                }
-            }
-        }
-        return false;
-    }
-    if (node.is_array()) {
-        if (path[0] != '[') return false;
-        size_t close = path.find(']', 1);
-        if (close == std::string_view::npos) return false;
-        size_t idx = 0;
-        if (!parseUnsignedIndex(path.substr(1, close - 1), idx) || idx >= node.size()) return false;
-        size_t nextPos = close + 1;
-        if (nextPos == path.size()) {
-            return setNestedJsonString(node[idx], {}, value);
-        }
-        if (path[nextPos] == '.') {
-            return setNestedJsonString(node[idx], path.substr(nextPos + 1), value);
-        }
-        if (path[nextPos] == '[') {
-            return setNestedJsonString(node[idx], path.substr(nextPos), value);
-        }
-        return false;
-    }
-    return false;
-}
-
-inline bool isFourLang(const std::string& lang) {
-    return lang == "kor" || lang == "rus" || lang == "fra" || lang == "spa";
-}
+// --- Small formatting & JSON helpers ---
 
 inline std::string vnToEditorText(std::string_view s, bool isStorySection) {
     if (!isStorySection) return normalizeLf(s);
-    // VN uses U+2028 (UTF-8: E2 80 A8) for explicit line breaks; show as real newlines in UI
     return replaceAll(normalizeLf(s), "\xE2\x80\xA8", "\n");
 }
 
@@ -452,1021 +206,1399 @@ inline std::string formatEntryMetaSummary(const EntryMeta& m) {
     return s;
 }
 
-// --- Path resolution ---
-
-inline fs::path resolveFilePath(const fs::path& repoRoot, const FileSpec& spec, const std::string& lang, bool& writable) {
-    writable = true;
-    const std::string sh = langShortCode(lang);
-    switch (spec.schema) {
-    case FileSchema::Heroine12Chapter:
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"heroine12" / toWide("ch" + spec.subArg + ".json");
-
-    case FileSchema::NestedLeaves:
-        if (spec.subArg == "vn_bg_cards") {
-            if (isFourLang(lang))
-                return repoRoot / L"source" / L"content" / toWide(lang) / L"vn" / toWide("vn_" + sh + "_bg_cards.json");
-            if (lang == "zh")
-                return repoRoot / L"source" / L"content" / L"zh" / L"vn" / L"staff_zh.json";
-            writable = false;
-            return {};
-        }
-        if (spec.subArg == "base/menu.json") {
-            if (lang == "zh") return repoRoot / L"source" / L"data" / L"menu_zh.json";
-            if (isFourLang(lang)) return repoRoot / L"source" / L"content" / toWide(lang) / L"base" / L"menu.json";
-            writable = false;
-            return {};
-        }
-        if (spec.subArg == "base/ui_labels.json") {
-            if (lang == "jpn" || lang == "eng" || lang == "zh") {
-                writable = false;
-                return repoRoot / L"source" / L"content" / L"jpn" / L"base" / L"base_ui_jp.json";
-            }
-            if (isFourLang(lang)) return repoRoot / L"source" / L"content" / toWide(lang) / L"base" / L"ui_labels.json";
-            writable = false;
-            return {};
-        }
-        if (spec.subArg == "heroine12/ui_and_hub.json") {
-            return repoRoot / L"source" / L"content" / toWide(lang) / L"heroine12" / L"ui_and_hub.json";
-        }
-        if (isFourLang(lang)) {
-            return repoRoot / L"source" / L"content" / toWide(lang) / toWide(spec.subArg);
-        }
-        writable = false;
-        return {};
-
-    case FileSchema::VnSection:
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"vn" / toWide("vn_" + sh + ".json");
-
-    case FileSchema::DramaTranscript:
-        if (lang == "jpn" || lang == "eng" || lang == "zh") {
-            return repoRoot / L"source" / L"drama" / L"transcripts" / toWide(spec.subArg + ".json");
-        }
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"drama" / L"transcripts" / toWide(spec.subArg + ".json");
-
-    case FileSchema::DramaRadio:
-        if (lang == "jpn" || lang == "eng" || lang == "zh") {
-            return repoRoot / L"source" / L"drama" / L"radio" / toWide(spec.subArg + ".json");
-        }
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"drama" / L"radio" / toWide(spec.subArg + ".json");
-
-    case FileSchema::DramaRadioComments:
-        if (lang == "jpn" || lang == "eng" || lang == "zh") {
-            return repoRoot / L"source" / L"drama" / L"radio" / toWide(spec.subArg + ".comments.json");
-        }
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"drama" / L"radio" / toWide(spec.subArg + ".comments.json");
-
-    case FileSchema::DramaLibrary:
-        if (lang == "jpn" || lang == "eng" || lang == "zh") {
-            return repoRoot / L"source" / L"drama" / L"library.json";
-        }
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"drama" / L"library.json";
-
-    case FileSchema::BossRushFlat:
-        if (lang == "jpn" || lang == "eng") {
-            writable = false;
-            fs::path ref = repoRoot / L".build" / L"work" / L"i18n_7lang" / L"ref" / L"boss_rush_ref.json";
-            if (isRegularFileSafe(ref)) return ref;
-            return repoRoot / L"source" / L"data" / L"boss_rush_subtitles.json";
-        }
-        if (lang == "zh") return repoRoot / L"source" / L"data" / L"story_corrections.json";
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"boss_rush" / toWide("boss_rush_" + sh + ".json");
-
-    case FileSchema::FlatDict:
-        if (spec.subArg == "mbac") {
-            if (lang == "zh") return repoRoot / L"source" / L"data" / L"mbac_zh.json";
-            return repoRoot / L"source" / L"content" / toWide(lang) / L"mbac" / toWide("mbac_" + sh + ".json");
-        }
-        if (spec.subArg == "react") {
-            if (lang == "zh") return repoRoot / L"source" / L"data" / L"react_zh.json";
-            return repoRoot / L"source" / L"content" / toWide(lang) / L"react" / toWide("react_" + sh + ".json");
-        }
-        if (spec.subArg == "gametext") {
-            if (lang == "zh") return repoRoot / L"source" / L"data" / L"gametext_zh.json";
-            if (isFourLang(lang)) return repoRoot / L"source" / L"content" / toWide(lang) / L"base" / L"gametext.json";
-            writable = false;
-            return {};
-        }
-        writable = false;
-        return {};
-
-    case FileSchema::ReactEnding:
-        if (lang == "zh") return repoRoot / L"source" / L"data" / L"react_ending_zh.json";
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"react" / toWide("react_ending_" + sh + ".json");
-
-    case FileSchema::ReactWins:
-        if (lang == "zh") return repoRoot / L"source" / L"data" / L"react_wins.json";
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"react" / toWide("react_wins_" + sh + ".json");
-
-    case FileSchema::BaseStory:
-        if (lang == "jpn" || lang == "eng") {
-            writable = false;
-            return repoRoot / L".build" / L"work" / L"i18n_7lang" / L"ref" / L"story_ref.json";
-        }
-        if (lang == "zh") return repoRoot / L"source" / L"data" / L"story_corrections.json";
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"base" / toWide("story_" + sh + ".json");
-
-    case FileSchema::BaseMoves:
-        if (lang == "jpn" || lang == "eng" || lang == "zh") {
-            writable = false;
-            return repoRoot / L"source" / L"content" / L"jpn" / L"base" / L"moves_jp.json";
-        }
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"base" / L"moves.json";
-
-    case FileSchema::BaseTeamNames:
-        if (lang == "jpn" || lang == "eng" || lang == "zh") {
-            writable = false;
-            return repoRoot / L".build" / L"work" / L"i18n_7lang" / L"ref" / L"team_names_ref.json";
-        }
-        return repoRoot / L"source" / L"content" / toWide(lang) / L"base" / L"team_names.json";
+inline bool parseOrderedJsonBytes(std::string_view raw, OrderedJson& out, std::string& err) {
+    try {
+        std::string_view sv = stripUtf8BomView(raw);
+        out = OrderedJson::parse(sv.data(), sv.data() + sv.size());
+        return true;
+    } catch (const std::exception& ex) {
+        err = std::string("JSON parse error: ") + ex.what();
+        return false;
     }
-    writable = false;
-    return {};
 }
 
-// --- Schema extraction & document loading ---
+inline std::string dumpOrderedJsonBytes(const OrderedJson& doc) {
+    std::string text = doc.dump(2, ' ', false, nlohmann::json::error_handler_t::strict);
+    text.push_back('\n');
+    return text;
+}
 
-struct ExtractedLangData {
-    std::vector<std::string> orderedKeys;
-    std::unordered_map<std::string, std::string> values;
-    std::unordered_map<std::string, EntryMeta> metas;
-};
+inline std::string encodingForNewOverride(const std::string& lang, FileSchema schema) {
+    if (schema == FileSchema::CodepageIni) {
+        if (lang == "zh") return "cp936-ui";
+        if (lang == "kor") return "cp949-ui";
+        if (lang == "rus") return "cp1251-ui";
+        if (lang == "fra" || lang == "spa") return "cp1252-ui";
+        return "cp932";
+    }
+    if (schema == FileSchema::NativeScriptTxt || schema == FileSchema::CommandListTxt) {
+        if (lang == "zh") return "bitmap-zh";
+        if (lang == "kor") return "bitmap-kor";
+        if (lang == "rus") return "bitmap-rus";
+        if (lang == "fra") return "bitmap-fra";
+        if (lang == "spa") return "bitmap-spa";
+        return "bitmap-stock";
+    }
+    return "utf8";
+}
 
-inline bool extractLanguageEntries(const fs::path& path,
-                                   const FileSpec& spec,
-                                   const std::string& lang,
-                                   ExtractedLangData& out,
-                                   std::string& err) {
-    out = ExtractedLangData{};
-    if (!isRegularFileSafe(path)) return false;
+// --- Release workspace loader & dynamic 11-mode catalog builder ---
 
-    OrderedJson j;
-    if (!parseOrderedJsonFile(path, j, err)) return false;
+inline bool loadReleaseWorkspace(const fs::path& releaseRootIn,
+                                 ReleaseWorkspace& out,
+                                 std::string& err) {
+    fs::path releaseRoot = normalizeReleaseRoot(releaseRootIn);
+    if (releaseRoot.empty()) {
+        err = "Invalid game/mod folder (missing MBAACC_CN/active.json & releases/)";
+        return false;
+    }
 
-    auto hasMeta = [](const EntryMeta& m) noexcept {
-        return !m.speaker.empty() || m.startMs >= 0 || m.endMs >= 0 || !m.cutOffsets.empty() || m.isEnding || m.isWin;
+    ReleaseWorkspace ws;
+    ws.stockPacks = out.stockPacks ? out.stockPacks : std::make_shared<StockPackPool>();
+    ws.releaseRoot = releaseRoot;
+    ws.gameDir = detectGameDirFromRelease(releaseRoot);
+    if (!ws.gameDir.empty()) {
+        ws.stockPacks->setGameDir(ws.gameDir);
+    }
+
+    fs::path manifestPath;
+    if (!readActiveReleaseInfo(releaseRoot, ws.rev, manifestPath, err)) return false;
+
+    std::string raw;
+    if (!readAllBytes(manifestPath, raw, err)) return false;
+
+    CanonicalJson m;
+    try {
+        m = CanonicalJson::parse(raw);
+    } catch (const std::exception& ex) {
+        err = std::string("manifest.json parse error: ") + ex.what();
+        return false;
+    }
+    if (!m.is_object() || !m.contains("files") || !m["files"].is_array()) {
+        err = "manifest.json missing files array";
+        return false;
+    }
+
+    struct SubInfo {
+        std::string subRel;
+        std::string container;
+        std::string origJpn;
+        std::string origEng;
+        std::vector<std::string> allowedModes;
     };
-    auto push = [&](const std::string& key, std::string val, EntryMeta meta = {}) {
-        auto [it, inserted] = out.values.try_emplace(key, std::move(val));
-        if (inserted) {
-            out.orderedKeys.push_back(key);
-        } else {
-            it->second = std::move(val);
-        }
-        if (hasMeta(meta)) {
-            out.metas[key] = std::move(meta);
-        } else if (!inserted) {
-            out.metas.erase(key);
-        }
-    };
-    auto extractCueArray = [&](const OrderedJson& cues, const std::string& field) {
-        out.orderedKeys.reserve(cues.size());
-        out.values.reserve(cues.size());
-        for (size_t i = 0; i < cues.size(); ++i) {
-            const auto& c = cues[i];
-            if (!c.is_object()) continue;
-            char kbuf[32];
-            snprintf(kbuf, sizeof(kbuf), "cue_%04zu", i + 1);
-            EntryMeta m;
-            if (const auto* sp = findJsonField(c, "speaker"); sp && sp->is_string()) m.speaker = sp->get_ref<const std::string&>();
-            if (const auto* st = findJsonField(c, "start_ms"); st && st->is_number_integer()) m.startMs = st->get<int>();
-            if (const auto* en = findJsonField(c, "end_ms"); en && en->is_number_integer()) m.endMs = en->get<int>();
-            const auto* tf = findJsonField(c, field);
-            std::string txt = (tf && tf->is_string()) ? normalizeLf(tf->get_ref<const std::string&>()) : std::string();
-            push(kbuf, std::move(txt), std::move(m));
-        }
-    };
 
-    switch (spec.schema) {
-    case FileSchema::Heroine12Chapter:
-        if (!j.is_object()) return false;
-        out.orderedKeys.reserve(j.size());
-        out.values.reserve(j.size());
-        for (auto it = j.begin(); it != j.end(); ++it) {
-            const auto& node = it.value();
-            if (!node.is_object()) continue;
-            const auto* txt = findJsonField(node, "text");
-            if (!txt || !txt->is_string()) continue;
-            EntryMeta m;
-            if (const auto* cuts = findJsonField(node, "cuts"); cuts && cuts->is_array()) {
-                for (const auto& c : *cuts) {
-                    if (c.is_array() && c.size() >= 2 && c[1].is_number_integer()) {
-                        m.cutOffsets.push_back(c[1].get<int>());
-                    }
-                }
+    auto collectSub = [&](std::map<std::string, SubInfo>& bucket,
+                          const std::string& subRel,
+                          const CanonicalJson& rec,
+                          const std::string& lang) {
+        auto& si = bucket[subRel];
+        si.subRel = subRel;
+        std::string cont = rec.value("container", "");
+        std::string orig = rec.value("original_entry", "");
+        if (si.container.empty() && !cont.empty()) si.container = cont;
+        if (!orig.empty()) {
+            if (lang == "jpn" || lang == "zh" || lang == "kor") {
+                if (si.origJpn.empty()) si.origJpn = orig;
+            } else {
+                if (si.origEng.empty()) si.origEng = orig;
             }
-            push(it.key(), normalizeLf(txt->get_ref<const std::string&>()), std::move(m));
         }
-        return true;
+        if (si.allowedModes.empty() && rec.contains("allowed_modes") && rec["allowed_modes"].is_array()) {
+            for (const auto& am : rec["allowed_modes"]) {
+                if (am.is_string()) si.allowedModes.push_back(am.get<std::string>());
+            }
+        }
+    };
 
-    case FileSchema::NestedLeaves: {
-        // Special mapping for base/ui_labels.json (and base_ui_jp.json for jpn/eng/zh reference).
-        if (spec.subArg == "base/ui_labels.json" && j.is_object()) {
-            auto pushTextSites = [&](const OrderedJson& rootObj, const std::string& field) {
-                if (const auto* sites = findJsonField(rootObj, "text_sites");
-                    sites && sites->is_array()) {
-                    for (const auto& row : *sites) {
-                        if (!row.is_object()) continue;
-                        const auto* op = findJsonField(row, "operand");
-                        if (!op || !op->is_string()) continue;
-                        const auto* txt = findJsonField(row, field);
-                        if (!txt || !txt->is_string()) continue;
-                        push("text_sites." + op->get_ref<const std::string&>(),
-                             normalizeLf(txt->get_ref<const std::string&>()));
-                    }
-                }
-            };
-            if (lang == "jpn" || lang == "eng" || lang == "zh") {
-                if (const auto* klabels = findJsonField(j, "klabels"); klabels && klabels->is_array()) {
-                    for (const auto& row : *klabels) {
-                        if (!row.is_object()) continue;
-                        const auto* op = findJsonField(row, "operand");
-                        const auto* st = findJsonField(row, "stock");
-                        if (op && op->is_string() && st && st->is_string()) {
-                            std::string k = "labels." + op->get_ref<const std::string&>();
-                            std::string v;
-                            if (lang == "zh") {
-                                const auto* zh = findJsonField(row, "zh");
-                                v = (zh && zh->is_string()) ? zh->get_ref<const std::string&>()
-                                                            : st->get_ref<const std::string&>();
-                            } else {
-                                v = st->get_ref<const std::string&>();
-                                if (lang == "jpn") {
-                                    if (const auto* zh = findJsonField(row, "zh"); zh && zh->is_string()) {
-                                        v += " / ";
-                                        v += zh->get_ref<const std::string&>();
-                                    }
-                                }
-                            }
-                            push(k, std::move(v));
-                        }
-                    }
-                }
-                for (const char* sec : {"settings_values", "binding_actions", "training_values"}) {
-                    const auto* secNode = findJsonField(j, sec);
-                    if (!secNode) continue;
-                    std::vector<std::pair<std::string, std::string>> leaves;
-                    flattenJsonStrings(*secNode, sec, leaves, false);
-                    for (auto& [k, v] : leaves) push(k, std::move(v));
-                }
-                pushTextSites(j, lang);
+    std::map<std::string, SubInfo> h12Ch, bossTxt, mbacTxt, reactTxt, vsTxt, baseStoryTxt, baseMoveTxt, baseIni;
+    std::set<std::string> specialJsons;
+    std::set<std::string> dramaLadies, dramaPyramid, dramaRadio;
+
+    for (const auto& f : m["files"]) {
+        if (!f.is_object()) continue;
+        std::string rel = f.value("rel_path", "");
+        std::string lang = f.value("lang", "");
+        std::string enc = f.value("encoding", "");
+        std::string fsid = f.value("font_set_id", "");
+        ws.manifestRelPaths.insert(rel);
+        if (!enc.empty() && !fsid.empty() && ws.fontSetByEncoding.find(enc) == ws.fontSetByEncoding.end()) {
+            ws.fontSetByEncoding[enc] = fsid;
+        }
+
+        if (lang == "common") {
+            if (rel.rfind("common/special/", 0) == 0 && rel.size() > 5 &&
+                rel.compare(rel.size() - 5, 5, ".json") == 0 &&
+                rel != "common/special/scenario_bindings.json") {
+                specialJsons.insert(rel);
+            }
+            continue;
+        }
+
+        size_t slash = rel.find('/');
+        if (slash == std::string::npos) continue;
+        std::string sub = rel.substr(slash + 1);
+
+        if (sub.rfind("heroine12/chapters/", 0) == 0 && sub.size() > 5 && sub.compare(sub.size() - 5, 5, ".json") == 0) {
+            collectSub(h12Ch, sub, f, lang);
+        } else if (sub.rfind("drama/chapters/ladies/", 0) == 0 && sub.compare(sub.size() - 5, 5, ".json") == 0) {
+            dramaLadies.insert(sub);
+        } else if (sub.rfind("drama/chapters/pyramid/", 0) == 0 && sub.compare(sub.size() - 5, 5, ".json") == 0) {
+            dramaPyramid.insert(sub);
+        } else if (sub.rfind("drama/chapters/radio/", 0) == 0 && sub.compare(sub.size() - 5, 5, ".json") == 0) {
+            dramaRadio.insert(sub);
+        } else if (sub.rfind("boss_rush/scripts/", 0) == 0 && sub.compare(sub.size() - 4, 4, ".txt") == 0) {
+            collectSub(bossTxt, sub, f, lang);
+        } else if (sub.rfind("mbac/scripts/", 0) == 0 && sub.compare(sub.size() - 4, 4, ".txt") == 0) {
+            collectSub(mbacTxt, sub, f, lang);
+        } else if (sub.rfind("react/scripts/", 0) == 0 && sub.compare(sub.size() - 4, 4, ".txt") == 0) {
+            collectSub(reactTxt, sub, f, lang);
+        } else if (sub.rfind("vs/", 0) == 0 && sub.compare(sub.size() - 4, 4, ".txt") == 0) {
+            collectSub(vsTxt, sub, f, lang);
+        } else if ((sub.rfind("base/story/battle/", 0) == 0 || sub.rfind("base/eboss/story/battle/", 0) == 0) &&
+                   sub.compare(sub.size() - 4, 4, ".txt") == 0) {
+            collectSub(baseStoryTxt, sub, f, lang);
+        } else if ((sub.rfind("base/grp/command/com_txt/", 0) == 0 || sub.rfind("base/eboss/grp/command/com_txt/", 0) == 0) &&
+                   sub.compare(sub.size() - 4, 4, ".txt") == 0) {
+            collectSub(baseMoveTxt, sub, f, lang);
+        } else if (sub.rfind("base/", 0) == 0 && sub.size() > 4 && sub.compare(sub.size() - 4, 4, ".ini") == 0) {
+            collectSub(baseIni, sub, f, lang);
+        }
+    }
+
+    auto baseName = [](const std::string& p) -> std::string {
+        size_t s = p.rfind('/');
+        return (s == std::string::npos) ? p : p.substr(s + 1);
+    };
+    auto makeLowerPath = [](std::string s) {
+        for (char& c : s) c = asciiLowerChar(c);
+        return s;
+    };
+
+    // 1. Heroine 12
+    {
+        ModeSpec mode{"heroine12", {}};
+        for (const auto& [sub, _] : h12Ch) {
+            std::string fn = baseName(sub);
+            std::string stem = fn.substr(0, fn.size() - 5);
+            mode.files.push_back({"heroine12", "ch" + stem, "ch" + stem + " (" + fn + ")",
+                                  FileSchema::Heroine12Chapter, WrapRuleKind::Heroine12, sub});
+        }
+        mode.files.push_back({"heroine12", "manifest", "manifest.json (UI / Hub / Previews)",
+                              FileSchema::Heroine12Manifest, WrapRuleKind::UiAndMenu, "heroine12/manifest.json"});
+        ws.modes.push_back(std::move(mode));
+    }
+
+    // 2. Visual Novel (VN)
+    {
+        ModeSpec mode{"vn", {}};
+        mode.files.push_back({"vn", "story", "story.json (Main Story / Choices / Titles)",
+                              FileSchema::VnStoryJson, WrapRuleKind::VnStory, "vn/story.json"});
+        mode.files.push_back({"vn", "text", "text.json (Story Overrides)",
+                              FileSchema::VnTextJson, WrapRuleKind::VnStory, "vn/text.json"});
+        mode.files.push_back({"vn", "prologue", "prologue/story.json (Prologue)",
+                              FileSchema::VnStoryJson, WrapRuleKind::VnStory, "vn/prologue/story.json"});
+        mode.files.push_back({"vn", "ui", "ui.json (UI / Speakers / Credits)",
+                              FileSchema::VnUiJson, WrapRuleKind::VnMeta, "vn/ui.json"});
+        ws.modes.push_back(std::move(mode));
+    }
+
+    // 3. Drama & Radio
+    {
+        ModeSpec mode{"drama", {}};
+        mode.files.push_back({"drama", "drama_menu", "drama_menu.json (Menu Labels & Hints)",
+                              FileSchema::DramaMenuJson, WrapRuleKind::UiAndMenu, "drama/drama_menu.json"});
+        mode.files.push_back({"drama", "library", "library.json (Albums / Speakers / UI)",
+                              FileSchema::DramaLibraryJson, WrapRuleKind::UiAndMenu, "drama/library.json"});
+        for (const auto& sub : dramaLadies) {
+            std::string stem = baseName(sub); stem = stem.substr(0, stem.size() - 5);
+            mode.files.push_back({"drama", "ladies_" + stem, "Ladies in the water — Track " + stem,
+                                  FileSchema::DramaChapterJson, WrapRuleKind::DramaCue, sub});
+        }
+        for (const auto& sub : dramaPyramid) {
+            std::string stem = baseName(sub); stem = stem.substr(0, stem.size() - 5);
+            mode.files.push_back({"drama", "pyramid_" + stem, "Back Alley Pyramid Night — Track " + stem,
+                                  FileSchema::DramaChapterJson, WrapRuleKind::DramaCue, sub});
+        }
+        for (const auto& sub : dramaRadio) {
+            std::string stem = baseName(sub); stem = stem.substr(0, stem.size() - 5);
+            mode.files.push_back({"drama", "radio_" + stem, "Back Alley Radio — Ep " + stem + " (Subtitles & Comments)",
+                                  FileSchema::DramaChapterJson, WrapRuleKind::DramaCue, sub});
+        }
+        ws.modes.push_back(std::move(mode));
+    }
+
+    auto pushTxtMode = [&](const std::string& modeId,
+                           const std::map<std::string, SubInfo>& bucket,
+                           FileSchema schema,
+                           WrapRuleKind defaultRule,
+                           const std::string& routeMode) {
+        ModeSpec mode{modeId, {}};
+        for (const auto& [sub, si] : bucket) {
+            std::string fn = baseName(sub);
+            std::string fid = sub;
+            std::replace(fid.begin(), fid.end(), '/', '_');
+            WrapRuleKind r = defaultRule;
+            if (schema == FileSchema::NativeScriptTxt && fn.size() >= 8 &&
+                toLowerAscii(fn.substr(fn.size() - 8)) == "_win.txt") {
+                r = WrapRuleKind::WinQuote;
+            }
+            FileSpec fsSpec{};
+            fsSpec.modeId = modeId;
+            fsSpec.fileId = fid;
+            fsSpec.displayName = (sub.find("/eboss/") != std::string::npos) ? ("[E-Boss] " + fn) : fn;
+            fsSpec.schema = schema;
+            fsSpec.rule = r;
+            fsSpec.subRel = sub;
+            fsSpec.stockContainer = si.container;
+            fsSpec.stockEntryJpn = si.origJpn;
+            fsSpec.stockEntryEng = si.origEng;
+            fsSpec.routeMode = routeMode;
+            fsSpec.routeVPathJpn = makeLowerPath(si.origJpn);
+            fsSpec.routeVPathEng = makeLowerPath(si.origEng);
+            fsSpec.allowedModes = si.allowedModes;
+            mode.files.push_back(std::move(fsSpec));
+        }
+        ws.modes.push_back(std::move(mode));
+    };
+
+    // 4. Boss Rush
+    pushTxtMode("boss_rush", bossTxt, FileSchema::NativeScriptTxt, WrapRuleKind::ArcadeDialogue, "boss_rush");
+    // 5. MBAC Arcade
+    pushTxtMode("mbac", mbacTxt, FileSchema::NativeScriptTxt, WrapRuleKind::ArcadeDialogue, "mbac");
+    // 6. Re-ACT Arcade / Endings / Wins
+    pushTxtMode("react", reactTxt, FileSchema::NativeScriptTxt, WrapRuleKind::ArcadeDialogue, "react");
+    // 7. Merged VS Win Quotes
+    pushTxtMode("vs", vsTxt, FileSchema::NativeScriptTxt, WrapRuleKind::WinQuote, "vs");
+    // 8. AACC Base Story & Battle Wins
+    pushTxtMode("base_story", baseStoryTxt, FileSchema::NativeScriptTxt, WrapRuleKind::ArcadeDialogue, "base");
+    // 9. Move Lists (Command Lists)
+    pushTxtMode("base_moves", baseMoveTxt, FileSchema::CommandListTxt, WrapRuleKind::UiAndMenu, "base");
+    // 10. System / Menu Info / Training INIs
+    pushTxtMode("base_ini", baseIni, FileSchema::CodepageIni, WrapRuleKind::UiAndMenu, "base");
+
+    // 11. Special & Gallery Catalogs
+    {
+        ModeSpec mode{"special", {}};
+        for (const auto& rel : specialJsons) {
+            std::string fn = baseName(rel);
+            FileSpec fsSpec{};
+            fsSpec.modeId = "special";
+            fsSpec.fileId = fn.substr(0, fn.size() - 5);
+            fsSpec.displayName = fn;
+            fsSpec.schema = FileSchema::SpecialCatalogJson;
+            fsSpec.rule = WrapRuleKind::UiAndMenu;
+            fsSpec.subRel = rel;
+            fsSpec.isCommonFile = true;
+            mode.files.push_back(std::move(fsSpec));
+        }
+        ws.modes.push_back(std::move(mode));
+    }
+
+    ws.dynGlyphs.load(releaseRoot);
+    out = std::move(ws);
+    return true;
+}
+
+// --- Read raw bytes for a FileSpec in a given language (release file OR Steam stock .p fallback) ---
+
+inline bool loadFileBytesForLang(const ReleaseWorkspace& ws,
+                                 const FileSpec& spec,
+                                 const std::string& lang,
+                                 std::string& outBytes,
+                                 std::string& outRelPath,
+                                 std::string& outSourceLabel,
+                                 bool& outFromStock,
+                                 std::string& err) {
+    outBytes.clear();
+    outFromStock = false;
+    if (spec.isCommonFile) {
+        outRelPath = spec.subRel;
+        fs::path p = ws.revDir() / toWide(outRelPath);
+        if (!isRegularFileSafe(p)) {
+            err = "Missing release file: " + outRelPath;
+            return false;
+        }
+        outSourceLabel = outRelPath;
+        return readAllBytes(p, outBytes, err);
+    }
+
+    outRelPath = lang + "/" + spec.subRel;
+    fs::path p = ws.revDir() / toWide(outRelPath);
+    if (ws.hasRelPath(outRelPath) && isRegularFileSafe(p)) {
+        outSourceLabel = outRelPath;
+        return readAllBytes(p, outBytes, err);
+    }
+
+    // Fallback to Steam stock .p archive for jpn / eng base files
+    if (ws.stockPacks && !ws.gameDir.empty() && (lang == "jpn" || lang == "eng")) {
+        std::vector<std::string> cands;
+        const std::string& primary = (lang == "eng") ? spec.stockEntryEng : spec.stockEntryJpn;
+        const std::string& secondary = (lang == "eng") ? spec.stockEntryJpn : spec.stockEntryEng;
+        if (!primary.empty()) cands.push_back(primary);
+        if (!secondary.empty()) {
+            std::string swapped = (lang == "eng")
+                ? replaceAll(secondary, "/jpn/", "/eng/")
+                : replaceAll(secondary, "/eng/", "/jpn/");
+            if (swapped != primary) cands.push_back(swapped);
+            if (secondary != primary && secondary != swapped) cands.push_back(secondary);
+        }
+        for (const auto& entry : cands) {
+            std::string usedCont = spec.stockContainer;
+            bool ok = !spec.stockContainer.empty()
+                ? ws.stockPacks->readFromContainer(spec.stockContainer, entry, outBytes)
+                : ws.stockPacks->findAndRead(entry, outBytes, usedCont);
+            if (!ok && !spec.stockContainer.empty()) {
+                ok = ws.stockPacks->findAndRead(entry, outBytes, usedCont);
+            }
+            if (ok && !outBytes.empty()) {
+                outFromStock = true;
+                outSourceLabel = usedCont + " : " + entry;
                 return true;
             }
-            std::vector<std::pair<std::string, std::string>> leaves;
-            for (auto it = j.begin(); it != j.end(); ++it) {
-                if (it.key() == "meta" || it.key() == "text_sites") continue;
-                flattenJsonStrings(it.value(), it.key(), leaves, false);
-            }
-            out.orderedKeys.reserve(leaves.size() + 64);
-            out.values.reserve(leaves.size() + 64);
-            for (auto& [k, v] : leaves) push(k, std::move(v));
-            pushTextSites(j, lang);
-            return true;
         }
-        std::vector<std::pair<std::string, std::string>> leaves;
-        flattenJsonStrings(j, "", leaves, true);
-        out.orderedKeys.reserve(leaves.size());
-        out.values.reserve(leaves.size());
-        for (auto& [k, v] : leaves) {
-            EntryMeta m;
-            if (k.rfind("g_akiha_win_quotes.", 0) == 0) m.isWin = true;
-            push(k, std::move(v), std::move(m));
-        }
-        return true;
     }
 
-    case FileSchema::VnSection: {
-        if (!j.is_object()) return false;
-        const auto* sec = findJsonField(j, spec.subArg);
-        if (!sec || !sec->is_object()) return false;
-        const bool isStory = (spec.subArg == "story" || spec.subArg == "overrides" || spec.subArg == "prologue");
-        out.orderedKeys.reserve(sec->size());
-        out.values.reserve(sec->size());
-        for (auto it = sec->begin(); it != sec->end(); ++it) {
-            if (!it.value().is_string()) continue;
-            push(it.key(), vnToEditorText(it.value().get_ref<const std::string&>(), isStory));
-        }
-        return true;
-    }
+    err = "File not present for language [" + lang + "]: " + outRelPath;
+    return false;
+}
 
-    case FileSchema::DramaTranscript: {
-        if (!j.is_object()) return false;
-        const auto* cues = findJsonField(j, "cues");
-        if (!cues || !cues->is_array()) return false;
-        extractCueArray(*cues, dramaTextField(lang, "zh"));
-        return true;
-    }
+// --- Schema extractors (returns ordered key -> (text, meta, rule)) ---
 
-    case FileSchema::DramaRadio: {
-        if (!j.is_array()) return false;
-        extractCueArray(j, dramaTextField(lang, "text"));
-        return true;
-    }
+struct ExtractedRow {
+    std::string key;
+    std::string text;
+    EntryMeta meta;
+    WrapRuleKind rule = WrapRuleKind::ArcadeDialogue;
+};
 
-    case FileSchema::DramaRadioComments: {
-        if (!j.is_object()) return false;
-        const std::string field = dramaTextField(lang, "text");
-        if (const auto* arr = findJsonField(j, "comments"); arr && arr->is_array()) {
-            for (size_t i = 0; i < arr->size(); ++i) {
-                const auto& c = (*arr)[i];
-                if (!c.is_object()) continue;
-                char kbuf[32];
-                snprintf(kbuf, sizeof(kbuf), "comment_%03zu", i + 1);
-                EntryMeta m;
-                if (const auto* st = findJsonField(c, "start_ms"); st && st->is_number_integer()) m.startMs = st->get<int>();
-                if (const auto* en = findJsonField(c, "end_ms"); en && en->is_number_integer()) m.endMs = en->get<int>();
-                const auto* tf = findJsonField(c, field);
-                std::string txt = (tf && tf->is_string()) ? normalizeLf(tf->get_ref<const std::string&>()) : std::string();
-                push(kbuf, std::move(txt), std::move(m));
+inline bool isAllSevenLangDict(const OrderedJson& obj) {
+    if (!obj.is_object() || obj.size() < 7) return false;
+    return obj.contains("jpn") && obj.contains("eng") && obj.contains("zh") &&
+           obj.contains("kor") && obj.contains("rus") && obj.contains("fra") && obj.contains("spa");
+}
+
+inline void collectSpecialLangEntries(const OrderedJson& node,
+                                      const std::string& path,
+                                      const std::string& leftLang,
+                                      const std::string& rightLang,
+                                      std::vector<std::tuple<std::string, std::string, std::string>>& out) {
+    if (isAllSevenLangDict(node)) {
+        const auto& lv = node.at(leftLang);
+        const auto& rv = node.at(rightLang);
+        if (lv.is_string() && rv.is_string()) {
+            out.emplace_back(path, normalizeLf(lv.get_ref<const std::string&>()),
+                             normalizeLf(rv.get_ref<const std::string&>()));
+        } else if (lv.is_array() && rv.is_array()) {
+            size_t n = (std::max)(lv.size(), rv.size());
+            for (size_t i = 0; i < n; ++i) {
+                std::string lt = (i < lv.size() && lv[i].is_string()) ? normalizeLf(lv[i].get_ref<const std::string&>()) : "";
+                std::string rt = (i < rv.size() && rv[i].is_string()) ? normalizeLf(rv[i].get_ref<const std::string&>()) : "";
+                out.emplace_back(path + "[" + std::to_string(i) + "]", std::move(lt), std::move(rt));
             }
         }
-        if (const auto* s = findJsonField(j, "sign"); s && s->is_object()) {
-            EntryMeta m;
-            m.speaker = "sign";
-            if (const auto* st = findJsonField(*s, "start_ms"); st && st->is_number_integer()) m.startMs = st->get<int>();
-            if (const auto* en = findJsonField(*s, "end_ms"); en && en->is_number_integer()) m.endMs = en->get<int>();
-            const auto* tf = findJsonField(*s, field);
-            std::string txt = (tf && tf->is_string()) ? normalizeLf(tf->get_ref<const std::string&>()) : std::string();
-            push("sign", std::move(txt), std::move(m));
-        }
-        return true;
+        return;
     }
+    if (node.is_object()) {
+        for (auto it = node.begin(); it != node.end(); ++it) {
+            std::string kp = path.empty() ? it.key() : (path + "." + it.key());
+            collectSpecialLangEntries(it.value(), kp, leftLang, rightLang, out);
+        }
+    } else if (node.is_array()) {
+        for (size_t i = 0; i < node.size(); ++i) {
+            std::string seg = "[" + std::to_string(i) + "]";
+            if (node[i].is_object() && node[i].contains("id") && node[i]["id"].is_string()) {
+                seg = "[" + node[i]["id"].get_ref<const std::string&>() + "]";
+            } else if (node[i].is_object() && node[i].contains("key") && node[i]["key"].is_string()) {
+                seg = "[" + node[i]["key"].get_ref<const std::string&>() + "]";
+            }
+            collectSpecialLangEntries(node[i], path + seg, leftLang, rightLang, out);
+        }
+    }
+}
 
-    case FileSchema::DramaLibrary: {
-        if (!j.is_object()) return false;
-        const bool isMaster = (lang == "jpn" || lang == "eng" || lang == "zh");
-        if (!isMaster) {
-            if (const auto* uiObj = findJsonField(j, "ui"); uiObj && uiObj->is_object()) {
-                for (auto it = uiObj->begin(); it != uiObj->end(); ++it) {
-                    if (it.value().is_string()) push("ui." + it.key(), normalizeLf(it.value().get_ref<const std::string&>()));
-                }
+inline void applySpecialLangEntries(OrderedJson& node,
+                                    const std::string& path,
+                                    const std::string& rightLang,
+                                    const std::unordered_map<std::string, std::string>& edits) {
+    if (isAllSevenLangDict(node)) {
+        auto& rv = node.at(rightLang);
+        if (rv.is_string()) {
+            auto it = edits.find(path);
+            if (it != edits.end()) rv = it->second;
+        } else if (rv.is_array()) {
+            for (size_t i = 0; i < rv.size(); ++i) {
+                auto it = edits.find(path + "[" + std::to_string(i) + "]");
+                if (it != edits.end() && rv[i].is_string()) rv[i] = it->second;
             }
         }
-        if (const auto* spObj = findJsonField(j, "speakers"); spObj && spObj->is_object()) {
-            const std::string fld = (lang == "jpn") ? "name_jp" : (lang == "eng" ? "name_en" : "name");
-            for (auto it = spObj->begin(); it != spObj->end(); ++it) {
-                if (!it.value().is_object()) continue;
-                if (const auto* nf = findJsonField(it.value(), fld); nf && nf->is_string()) {
-                    push("speakers." + it.key() + ".name", normalizeLf(nf->get_ref<const std::string&>()));
-                }
-            }
+        return;
+    }
+    if (node.is_object()) {
+        for (auto it = node.begin(); it != node.end(); ++it) {
+            std::string kp = path.empty() ? it.key() : (path + "." + it.key());
+            applySpecialLangEntries(it.value(), kp, rightLang, edits);
         }
-        const std::string tfld = (lang == "jpn") ? "title_jp" : (lang == "eng" ? "title_en" : "title");
-        if (const auto* albs = findJsonField(j, "albums"); albs && albs->is_array()) {
-            for (const auto& alb : *albs) {
-                if (!alb.is_object()) continue;
-                const auto* idF = findJsonField(alb, "id");
-                if (!idF || !idF->is_string()) continue;
-                const std::string& aid = idF->get_ref<const std::string&>();
-                if (const auto* t = findJsonField(alb, tfld); t && t->is_string())
-                    push("albums." + aid + ".title", normalizeLf(t->get_ref<const std::string&>()));
-                if (!isMaster || lang == "zh") {
-                    if (const auto* d = findJsonField(alb, "description"); d && d->is_string())
-                        push("albums." + aid + ".description", normalizeLf(d->get_ref<const std::string&>()));
-                }
-                if (const auto* chs = findJsonField(alb, "chapters"); chs && chs->is_array()) {
-                    for (size_t ci = 0; ci < chs->size(); ++ci) {
-                        const auto& ch = (*chs)[ci];
-                        if (!ch.is_object()) continue;
-                        char nbuf[8]; snprintf(nbuf, sizeof(nbuf), "%02zu", ci + 1);
-                        const auto* chIdF = findJsonField(ch, "id");
-                        std::string cid = (chIdF && chIdF->is_string()) ? chIdF->get_ref<const std::string&>() : std::string(nbuf);
-                        if (const auto* ct = findJsonField(ch, tfld); ct && ct->is_string())
-                            push("albums." + aid + ".chapters." + cid + ".title", normalizeLf(ct->get_ref<const std::string&>()));
-                        if (!isMaster || lang == "zh") {
-                            if (const auto* cd = findJsonField(ch, "description"); cd && cd->is_string())
-                                push("albums." + aid + ".chapters." + cid + ".description", normalizeLf(cd->get_ref<const std::string&>()));
+    } else if (node.is_array()) {
+        for (size_t i = 0; i < node.size(); ++i) {
+            std::string seg = "[" + std::to_string(i) + "]";
+            if (node[i].is_object() && node[i].contains("id") && node[i]["id"].is_string()) {
+                seg = "[" + node[i]["id"].get_ref<const std::string&>() + "]";
+            } else if (node[i].is_object() && node[i].contains("key") && node[i]["key"].is_string()) {
+                seg = "[" + node[i]["key"].get_ref<const std::string&>() + "]";
+            }
+            applySpecialLangEntries(node[i], path + seg, rightLang, edits);
+        }
+    }
+}
+
+inline bool extractRowsFromBytes(const ReleaseWorkspace& ws,
+                                 const FileSpec& spec,
+                                 const std::string& lang,
+                                 std::string_view rawBytes,
+                                 std::vector<ExtractedRow>& out,
+                                 std::string& err) {
+    out.clear();
+    switch (spec.schema) {
+    case FileSchema::Heroine12Chapter: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(rawBytes, j, err)) return false;
+        std::unordered_map<int, std::vector<int>> pcCuts;
+        if (j.contains("text_cues") && j["text_cues"].is_array()) {
+            for (const auto& cue : j["text_cues"]) {
+                if (cue.is_object() && cue.contains("pc") && cue["pc"].is_number_integer()) {
+                    int pc = cue["pc"].get<int>();
+                    if (cue.contains("cuts") && cue["cuts"].is_array()) {
+                        auto& vec = pcCuts[pc];
+                        for (const auto& c : cue["cuts"]) {
+                            if (c.is_array() && c.size() >= 2 && c[1].is_number_integer()) {
+                                vec.push_back(c[1].get<int>());
+                            } else if (c.is_number_integer()) {
+                                vec.push_back(c.get<int>());
+                            }
                         }
                     }
                 }
             }
         }
-        if (const auto* vids = findJsonField(j, "videos"); vids && vids->is_array()) {
-            for (const auto& vid : *vids) {
-                if (!vid.is_object()) continue;
-                const auto* idF = findJsonField(vid, "id");
-                if (!idF || !idF->is_string()) continue;
-                const std::string& vidId = idF->get_ref<const std::string&>();
-                if (const auto* vt = findJsonField(vid, tfld); vt && vt->is_string())
-                    push("videos." + vidId + ".title", normalizeLf(vt->get_ref<const std::string&>()));
-                if (!isMaster) {
-                    if (const auto* vd = findJsonField(vid, "description"); vd && vd->is_string())
-                        push("videos." + vidId + ".description", normalizeLf(vd->get_ref<const std::string&>()));
+        if (!j.contains("script") || !j["script"].is_array()) {
+            err = "Heroine12 chapter missing script array";
+            return false;
+        }
+        const auto& sc = j["script"];
+        for (size_t i = 0; i < sc.size(); ++i) {
+            const auto& item = sc[i];
+            if (!item.is_object() || item.value("name", "") != "text") continue;
+            if (!item.contains("vars") || !item["vars"].is_object()) continue;
+            const auto& vars = item["vars"];
+            if (!vars.contains("text") || !vars["text"].is_object()) continue;
+            const auto& tv = vars["text"];
+            if (!tv.contains("val") || !tv["val"].is_string()) continue;
+            EntryMeta m;
+            auto cit = pcCuts.find(static_cast<int>(i));
+            if (cit != pcCuts.end()) m.cutOffsets = cit->second;
+            out.push_back({"pc:" + std::to_string(i), normalizeLf(tv["val"].get_ref<const std::string&>()),
+                           std::move(m), WrapRuleKind::Heroine12});
+        }
+        return true;
+    }
+
+    case FileSchema::Heroine12Manifest: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(rawBytes, j, err)) return false;
+        auto pushStr = [&](const std::string& k, const OrderedJson& v) {
+            if (v.is_string()) out.push_back({k, normalizeLf(v.get_ref<const std::string&>()), EntryMeta{}, WrapRuleKind::UiAndMenu});
+        };
+        if (j.contains("title")) pushStr("title", j["title"]);
+        if (j.contains("subtitle")) pushStr("subtitle", j["subtitle"]);
+        if (j.contains("top_prologue") && j["top_prologue"].is_array()) {
+            for (size_t i = 0; i < j["top_prologue"].size(); ++i)
+                pushStr("top_prologue[" + std::to_string(i) + "]", j["top_prologue"][i]);
+        }
+        if (j.contains("palaces") && j["palaces"].is_array()) {
+            for (size_t i = 0; i < j["palaces"].size(); ++i) {
+                const auto& p = j["palaces"][i];
+                if (!p.is_object()) continue;
+                std::string pfx = "palaces[" + std::to_string(i) + "].";
+                for (const char* fld : {"zodiac", "name", "boss", "ep_title", "ep_sub"}) {
+                    if (p.contains(fld)) pushStr(pfx + fld, p[fld]);
+                }
+            }
+        }
+        if (j.contains("story_paragraphs") && j["story_paragraphs"].is_array()) {
+            for (size_t i = 0; i < j["story_paragraphs"].size(); ++i) {
+                if (j["story_paragraphs"][i].is_object() && j["story_paragraphs"][i].contains("text"))
+                    pushStr("story_paragraphs[" + std::to_string(i) + "].text", j["story_paragraphs"][i]["text"]);
+            }
+        }
+        if (j.contains("emb_display_names") && j["emb_display_names"].is_object()) {
+            for (auto it = j["emb_display_names"].begin(); it != j["emb_display_names"].end(); ++it)
+                pushStr("emb_display_names." + it.key(), it.value());
+        }
+        if (j.contains("yokoku_subtitles") && j["yokoku_subtitles"].is_object()) {
+            for (auto it = j["yokoku_subtitles"].begin(); it != j["yokoku_subtitles"].end(); ++it) {
+                if (!it.value().is_array()) continue;
+                for (size_t i = 0; i < it.value().size(); ++i) {
+                    const auto& cue = it.value()[i];
+                    if (!cue.is_object()) continue;
+                    for (auto cit = cue.begin(); cit != cue.end(); ++cit) {
+                        if (cit.key() != "t" && cit.value().is_string()) {
+                            pushStr("yokoku." + it.key() + "[" + std::to_string(i) + "]", cit.value());
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        if (j.contains("ui") && j["ui"].is_object()) {
+            for (auto it = j["ui"].begin(); it != j["ui"].end(); ++it)
+                pushStr("ui." + it.key(), it.value());
+        }
+        return true;
+    }
+
+    case FileSchema::VnStoryJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(rawBytes, j, err)) return false;
+        if (!j.contains("instructions") || !j["instructions"].is_array()) {
+            err = "VN story.json missing instructions";
+            return false;
+        }
+        const auto& ins = j["instructions"];
+        std::unordered_map<std::string, int> keySeen;
+        auto uniqueKey = [&](std::string k) {
+            int c = ++keySeen[k];
+            return (c == 1) ? k : (k + "#" + std::to_string(c));
+        };
+        for (size_t i = 0; i < ins.size(); ++i) {
+            const auto& row = ins[i];
+            if (!row.is_array() || row.empty() || !row[0].is_string()) continue;
+            const std::string& op = row[0].get_ref<const std::string&>();
+            if (op == "page" && row.size() >= 5 && row[1].is_string() && row[4].is_string()) {
+                std::string k = uniqueKey("page:" + row[1].get_ref<const std::string&>());
+                out.push_back({std::move(k), vnToEditorText(row[4].get_ref<const std::string&>(), true),
+                               EntryMeta{}, WrapRuleKind::VnStory});
+            } else if (op == "choice" && row.size() >= 4 && row[1].is_string() && row[2].is_string() && row[3].is_string()) {
+                std::string k = uniqueKey("choice:" + row[1].get_ref<const std::string&>() + ":" + row[2].get_ref<const std::string&>());
+                out.push_back({std::move(k), normalizeLf(row[3].get_ref<const std::string&>()),
+                               EntryMeta{}, WrapRuleKind::VnMeta});
+            } else if (op == "chapter-title" && row.size() >= 3 && row[1].is_string() && row[2].is_string()) {
+                std::string k = uniqueKey("chapter-title:" + row[1].get_ref<const std::string&>());
+                out.push_back({std::move(k), normalizeLf(row[2].get_ref<const std::string&>()),
+                               EntryMeta{}, WrapRuleKind::VnMeta});
+            } else if (op == "ending-title" && row.size() >= 3 && row[1].is_string() && row[2].is_string()) {
+                std::string id = row[1].get_ref<const std::string&>();
+                out.push_back({uniqueKey("ending-title:" + id), normalizeLf(row[2].get_ref<const std::string&>()),
+                               EntryMeta{}, WrapRuleKind::VnMeta});
+                if (row.size() >= 4 && row[3].is_string() && !row[3].get_ref<const std::string&>().empty()) {
+                    out.push_back({uniqueKey("ending-sub:" + id), normalizeLf(row[3].get_ref<const std::string&>()),
+                                   EntryMeta{}, WrapRuleKind::VnMeta});
                 }
             }
         }
         return true;
     }
 
-    case FileSchema::BossRushFlat:
-    case FileSchema::BaseStory: {
-        if (!j.is_object()) return false;
-        const bool bossOnly = (spec.schema == FileSchema::BossRushFlat);
-        if (!bossOnly) {
-            out.orderedKeys.reserve(j.size());
-            out.values.reserve(j.size());
-        }
+    case FileSchema::VnTextJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(rawBytes, j, err)) return false;
+        if (!j.is_object()) { err = "VN text.json not an object"; return false; }
         for (auto it = j.begin(); it != j.end(); ++it) {
-            if (bossOnly && !isBossRushKey(it.key())) continue;
-            EntryMeta m;
-            if (it.key().find(":WIN:") != std::string::npos) m.isWin = true;
-            if (it.key().find(":XM:") != std::string::npos) m.isEnding = true;
             if (it.value().is_string()) {
-                push(it.key(), normalizeLf(it.value().get_ref<const std::string&>()), std::move(m));
-            } else if (it.value().is_object()) {
-                if (const auto* vf = findJsonField(it.value(), "voice"); vf && vf->is_string())
-                    m.speaker = vf->get_ref<const std::string&>();
-                if (const auto* lf = findJsonField(it.value(), lang); lf && lf->is_string()) {
-                    push(it.key(), normalizeLf(lf->get_ref<const std::string&>()), std::move(m));
+                out.push_back({it.key(), vnToEditorText(it.value().get_ref<const std::string&>(), true),
+                               EntryMeta{}, WrapRuleKind::VnStory});
+            }
+        }
+        return true;
+    }
+
+    case FileSchema::VnUiJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(rawBytes, j, err)) return false;
+        for (const char* sec : {"ui", "speakers", "credits"}) {
+            if (j.contains(sec) && j[sec].is_object()) {
+                for (auto it = j[sec].begin(); it != j[sec].end(); ++it) {
+                    if (it.value().is_string()) {
+                        out.push_back({std::string(sec) + "." + it.key(),
+                                       normalizeLf(it.value().get_ref<const std::string&>()),
+                                       EntryMeta{}, WrapRuleKind::VnMeta});
+                    }
                 }
             }
         }
         return true;
     }
 
-    case FileSchema::FlatDict:
-        if (!j.is_object()) return false;
-        out.orderedKeys.reserve(j.size());
-        out.values.reserve(j.size());
-        for (auto it = j.begin(); it != j.end(); ++it) {
-            if (!it.value().is_string()) continue;
-            EntryMeta m;
-            if (it.key().find(":WIN:") != std::string::npos) m.isWin = true;
-            if (it.key().find(":XM:") != std::string::npos) m.isEnding = true;
-            push(it.key(), normalizeLf(it.value().get_ref<const std::string&>()), std::move(m));
-        }
-        return true;
-
-    case FileSchema::ReactEnding:
-        if (!j.is_object()) return false;
-        for (auto it = j.begin(); it != j.end(); ++it) {
-            if (!it.value().is_array()) continue;
-            const auto& arr = it.value();
-            for (size_t i = 0; i < arr.size(); ++i) {
-                const auto& row = arr[i];
-                if (!row.is_array() || row.size() < 5 || !row[4].is_string()) continue;
-                char kbuf[48];
-                snprintf(kbuf, sizeof(kbuf), "%s#%03zu", it.key().c_str(), i + 1);
-                EntryMeta m;
-                m.isEnding = true;
-                if (row[0].is_number_integer()) m.startMs = static_cast<int>(row[0].get<int64_t>() * 1000 / 60);
-                if (row[1].is_number_integer()) m.endMs = static_cast<int>(row[1].get<int64_t>() * 1000 / 60);
-                push(kbuf, normalizeLf(row[4].get_ref<const std::string&>()), std::move(m));
+    case FileSchema::DramaMenuJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(rawBytes, j, err)) return false;
+        for (const char* sec : {"labels", "hints"}) {
+            if (j.contains(sec) && j[sec].is_object()) {
+                for (auto it = j[sec].begin(); it != j[sec].end(); ++it) {
+                    if (it.value().is_string()) {
+                        out.push_back({std::string(sec) + "." + it.key(),
+                                       normalizeLf(it.value().get_ref<const std::string&>()),
+                                       EntryMeta{}, WrapRuleKind::UiAndMenu});
+                    }
+                }
             }
         }
         return true;
+    }
 
-    case FileSchema::ReactWins:
-        if (!j.is_object()) return false;
-        for (auto it = j.begin(); it != j.end(); ++it) {
-            if (!it.value().is_array()) continue;
-            const auto& arr = it.value();
-            for (size_t i = 0; i < arr.size(); ++i) {
-                const auto& row = arr[i];
-                if (!row.is_array() || row.size() < 5 || !row[4].is_string()) continue;
-                const char* qid = row[3].is_string() ? row[3].get_ref<const std::string&>().c_str() : "";
-                char kbuf[96];
-                snprintf(kbuf, sizeof(kbuf), "%s#%02zu:%s", it.key().c_str(), i + 1, qid);
-                EntryMeta m;
-                m.speaker = it.key();
-                m.isWin = true;
-                push(kbuf, normalizeLf(row[4].get_ref<const std::string&>()), std::move(m));
+    case FileSchema::DramaLibraryJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(rawBytes, j, err)) return false;
+        if (j.contains("speakers") && j["speakers"].is_object()) {
+            for (auto it = j["speakers"].begin(); it != j["speakers"].end(); ++it) {
+                if (it.value().is_object() && it.value().contains("name") && it.value()["name"].is_string()) {
+                    out.push_back({"speakers." + it.key(), normalizeLf(it.value()["name"].get_ref<const std::string&>()),
+                                   EntryMeta{}, WrapRuleKind::UiAndMenu});
+                }
             }
         }
-        return true;
-
-    case FileSchema::BaseMoves: {
-        if (!j.is_object()) return false;
-        if (lang == "jpn" || lang == "eng" || lang == "zh") {
-            const std::string sub = (lang == "eng") ? "eng_ref" : "zh_ref";
-            for (const char* sec : {"com_moves", "preview_only"}) {
-                const auto* secObj = findJsonField(j, sec);
-                if (!secObj || !secObj->is_object()) continue;
-                for (auto it = secObj->begin(); it != secObj->end(); ++it) {
-                    std::string k = std::string(sec) + "." + it.key();
-                    if (lang == "jpn") {
-                        push(k, it.key());
-                    } else if (it.value().is_object()) {
-                        if (const auto* sf = findJsonField(it.value(), sub); sf && sf->is_string()) {
-                            push(k, normalizeLf(sf->get_ref<const std::string&>()));
+        if (j.contains("ui") && j["ui"].is_object()) {
+            for (auto it = j["ui"].begin(); it != j["ui"].end(); ++it) {
+                if (it.value().is_string()) {
+                    out.push_back({"ui." + it.key(), normalizeLf(it.value().get_ref<const std::string&>()),
+                                   EntryMeta{}, WrapRuleKind::UiAndMenu});
+                }
+            }
+        }
+        if (j.contains("albums") && j["albums"].is_array()) {
+            for (size_t i = 0; i < j["albums"].size(); ++i) {
+                const auto& a = j["albums"][i];
+                if (!a.is_object()) continue;
+                std::string aid = a.value("id", std::to_string(i));
+                if (a.contains("title") && a["title"].is_string())
+                    out.push_back({"album." + aid + ".title", normalizeLf(a["title"].get_ref<const std::string&>()),
+                                   EntryMeta{}, WrapRuleKind::UiAndMenu});
+                if (a.contains("chapters") && a["chapters"].is_array()) {
+                    for (size_t c = 0; c < a["chapters"].size(); ++c) {
+                        const auto& ch = a["chapters"][c];
+                        if (ch.is_object() && ch.contains("title") && ch["title"].is_string()) {
+                            std::string cid = ch.value("id", std::to_string(c));
+                            out.push_back({"album." + aid + ".ch." + cid,
+                                           normalizeLf(ch["title"].get_ref<const std::string&>()),
+                                           EntryMeta{}, WrapRuleKind::UiAndMenu});
                         }
-                    } else if (lang == "zh" && it.value().is_string()) {
-                        push(k, normalizeLf(it.value().get_ref<const std::string&>()));
                     }
                 }
             }
-            static constexpr struct { const char* src; const char* prefix; } kSimpleSections[] = {
-                {"small_conditions_zh", "small_conditions"},
-                {"badges_zh", "badges"},
-            };
-            for (const auto& s : kSimpleSections) {
-                const auto* secNode = findJsonField(j, s.src);
-                if (!secNode) continue;
-                if (secNode->is_array()) {
-                    std::vector<std::pair<std::string, std::string>> leaves;
-                    flattenJsonStrings(*secNode, s.prefix, leaves, false);
-                    for (auto& [k, v] : leaves) push(k, std::move(v));
-                } else if (secNode->is_object()) {
-                    for (auto it = secNode->begin(); it != secNode->end(); ++it) {
-                        std::string k = std::string(s.prefix) + "." + it.key();
-                        push(k, (lang == "jpn") ? it.key()
-                                                : (it.value().is_string() ? it.value().get_ref<const std::string&>() : it.key()));
-                    }
-                }
-            }
-            return true;
         }
-        std::vector<std::pair<std::string, std::string>> leaves;
-        flattenJsonStrings(j, "", leaves, false);
-        out.orderedKeys.reserve(leaves.size());
-        out.values.reserve(leaves.size());
-        for (auto& [k, v] : leaves) push(k, std::move(v));
+        if (j.contains("videos") && j["videos"].is_array()) {
+            for (size_t i = 0; i < j["videos"].size(); ++i) {
+                const auto& v = j["videos"][i];
+                if (v.is_object() && v.contains("title") && v["title"].is_string()) {
+                    std::string vid = v.value("id", std::to_string(i));
+                    out.push_back({"video." + vid + ".title", normalizeLf(v["title"].get_ref<const std::string&>()),
+                                   EntryMeta{}, WrapRuleKind::UiAndMenu});
+                }
+            }
+        }
         return true;
     }
 
-    case FileSchema::BaseTeamNames:
-        if (!j.is_array()) return false;
-        out.orderedKeys.reserve(j.size());
-        out.values.reserve(j.size());
-        for (size_t i = 0; i < j.size(); ++i) {
-            const auto& row = j[i];
-            if (!row.is_object()) continue;
-            const auto* idxF = findJsonField(row, "index");
-            int idx = (idxF && idxF->is_number_integer()) ? idxF->get<int>() : static_cast<int>(i);
-            const auto* pairF = findJsonField(row, "pair");
-            const char* pair = (pairF && pairF->is_string()) ? pairF->get_ref<const std::string&>().c_str() : "";
-            char kbuf[48];
-            snprintf(kbuf, sizeof(kbuf), "%03d_%s", idx, pair);
-            if (const auto* lf = findJsonField(row, lang); lf && lf->is_string()) {
-                push(kbuf, normalizeLf(lf->get_ref<const std::string&>()));
+    case FileSchema::DramaChapterJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(rawBytes, j, err)) return false;
+        // Load shared timing/nameplate metadata from common/<subRel>
+        OrderedJson commonJ;
+        std::string commonRaw, cerr;
+        fs::path commonPath = ws.revDir() / toWide("common/" + spec.subRel);
+        if (isRegularFileSafe(commonPath) && readAllBytes(commonPath, commonRaw, cerr)) {
+            parseOrderedJsonBytes(commonRaw, commonJ, cerr);
+        }
+        if (j.contains("cues") && j["cues"].is_array()) {
+            const auto& cues = j["cues"];
+            const bool hasCommonCues = commonJ.is_object() && commonJ.contains("cues") && commonJ["cues"].is_array();
+            for (size_t i = 0; i < cues.size(); ++i) {
+                if (!cues[i].is_object() || !cues[i].contains("text") || !cues[i]["text"].is_string()) continue;
+                EntryMeta m;
+                if (hasCommonCues && i < commonJ["cues"].size() && commonJ["cues"][i].is_object()) {
+                    const auto& cc = commonJ["cues"][i];
+                    m.startMs = cc.value("start_ms", -1);
+                    m.endMs = cc.value("end_ms", -1);
+                    m.speaker = cc.value("nameplate", "");
+                }
+                char kbuf[32];
+                snprintf(kbuf, sizeof(kbuf), "cue:%04zu", i + 1);
+                out.push_back({kbuf, normalizeLf(cues[i]["text"].get_ref<const std::string&>()),
+                               std::move(m), WrapRuleKind::DramaCue});
             }
         }
+        if (j.contains("comments") && j["comments"].is_array()) {
+            const auto& comms = j["comments"];
+            for (size_t i = 0; i < comms.size(); ++i) {
+                if (!comms[i].is_object() || !comms[i].contains("text") || !comms[i]["text"].is_string()) continue;
+                char kbuf[32];
+                snprintf(kbuf, sizeof(kbuf), "comment:%03zu", i + 1);
+                out.push_back({kbuf, normalizeLf(comms[i]["text"].get_ref<const std::string&>()),
+                               EntryMeta{}, WrapRuleKind::DramaComment});
+            }
+        }
+        if (j.contains("sign") && j["sign"].is_string()) {
+            out.push_back({"sign", normalizeLf(j["sign"].get_ref<const std::string&>()),
+                           EntryMeta{}, WrapRuleKind::UiAndMenu});
+        }
         return true;
+    }
+
+    case FileSchema::NativeScriptTxt: {
+        auto spans = scanRawScriptSpans(spec.subRel, rawBytes);
+        for (const auto& sp : spans) {
+            const bool isWin = (sp.kind == "WIN");
+            const bool isXm = (sp.kind == "XM");
+            EntryMeta m;
+            m.speaker = sp.voice;
+            m.isWin = isWin;
+            m.isEnding = isXm;
+            WrapRuleKind r = isWin ? WrapRuleKind::WinQuote : (isXm ? WrapRuleKind::ReactEnding : WrapRuleKind::ArcadeDialogue);
+            std::string txt = decodeBitmapBytes(lang, rawBytes.substr(sp.begin, sp.end - sp.begin), &ws.dynGlyphs, isWin);
+            out.push_back({sp.key, std::move(txt), std::move(m), r});
+        }
+        return true;
+    }
+
+    case FileSchema::CommandListTxt: {
+        auto spans = scanCommandListSpans(rawBytes);
+        std::unordered_map<std::string, int> seen;
+        for (const auto& sp : spans) {
+            int c = ++seen[sp.key];
+            std::string k = (c == 1) ? sp.key : (sp.key + "#" + std::to_string(c));
+            std::string txt = decodeBitmapBytes(lang, rawBytes.substr(sp.begin, sp.end - sp.begin), &ws.dynGlyphs, false);
+            out.push_back({std::move(k), std::move(txt), EntryMeta{}, WrapRuleKind::UiAndMenu});
+        }
+        return true;
+    }
+
+    case FileSchema::CodepageIni: {
+        auto entries = parseCodepageIni(lang, rawBytes);
+        for (auto& e : entries) {
+            out.push_back({std::move(e.key), std::move(e.utf8Value), EntryMeta{}, WrapRuleKind::UiAndMenu});
+        }
+        return true;
+    }
+
+    case FileSchema::SpecialCatalogJson:
+        return true; // handled directly in loadDocument()
     }
     return false;
 }
 
-inline WrapRuleKind effectiveRuleForKey(const FileSpec& spec, const EntryMeta& meta, const std::string& key) {
-    if (meta.isWin || key.find(":WIN:") != std::string::npos) return WrapRuleKind::WinQuote;
-    if (spec.schema == FileSchema::DramaRadioComments && key == "sign") return WrapRuleKind::DramaCue;
-    return spec.rule;
-}
+// --- Load full side-by-side document from ReleaseWorkspace ---
 
-inline bool loadDocument(const fs::path& repoRoot,
+inline bool loadDocument(const ReleaseWorkspace& ws,
                          const FileSpec& spec,
                          const std::string& leftLang,
                          const std::string& rightLang,
-                         LoadedDocument& doc,
+                         LoadedDocument& out,
                          std::string& err,
                          UiLang ui = UiLang::Zh) {
-    const auto& tr = getUiStrings(ui);
-    doc = LoadedDocument{};
-    doc.spec = spec;
-    doc.leftLang = leftLang;
-    doc.rightLang = rightLang;
+    out = LoadedDocument{};
+    out.spec = spec;
+    out.leftLang = leftLang;
+    out.rightLang = rightLang;
 
-    bool leftWritable = false;
-    bool rightWritable = false;
-    doc.leftPath = resolveFilePath(repoRoot, spec, leftLang, leftWritable);
-    doc.rightPath = resolveFilePath(repoRoot, spec, rightLang, rightWritable);
-    doc.targetWritable = rightWritable && isRegularFileSafe(doc.rightPath);
+    if (spec.schema == FileSchema::SpecialCatalogJson) {
+        std::string raw, relPath, srcLbl;
+        bool fromStock = false;
+        if (!loadFileBytesForLang(ws, spec, rightLang, raw, relPath, srcLbl, fromStock, err)) return false;
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(raw, j, err)) return false;
+        std::vector<std::tuple<std::string, std::string, std::string>> pairs;
+        collectSpecialLangEntries(j, "", leftLang, rightLang, pairs);
+        out.leftSourceLabel = srcLbl + " [" + leftLang + "]";
+        out.rightRelPath = relPath;
+        out.rightRawBytes = std::move(raw);
+        out.targetWritable = true;
+        out.hasBackup = isRegularFileSafe(releaseBackupPath(ws.releaseRoot, relPath));
+        out.entries.reserve(pairs.size());
+        for (auto& [k, lt, rt] : pairs) {
+            TextEntry te;
+            te.key = std::move(k);
+            te.refText = std::move(lt);
+            te.origTarget = rt;
+            te.targetText = std::move(rt);
+            te.effectiveRule = WrapRuleKind::UiAndMenu;
+            te.validation = validateEntry(te.effectiveRule, rightLang, te.refText, te.targetText, te.meta, ui);
+            out.keyToIndex[te.key] = out.entries.size();
+            out.entries.push_back(std::move(te));
+        }
+        return true;
+    }
 
-    ExtractedLangData leftData, rightData;
-    std::string leftErr, rightErr;
-    bool hasLeft = extractLanguageEntries(doc.leftPath, spec, leftLang, leftData, leftErr);
-    bool hasRight = extractLanguageEntries(doc.rightPath, spec, rightLang, rightData, rightErr);
+    // Load left (reference) and right (target)
+    std::string leftRaw, leftRel, leftErr;
+    bool leftStock = false;
+    bool hasLeft = loadFileBytesForLang(ws, spec, leftLang, leftRaw, leftRel, out.leftSourceLabel, leftStock, leftErr);
 
-    if (!hasRight && !hasLeft) {
-        err = tr.msgFileMissingForLang;
+    std::string rightRaw, rightSrcLbl, rightErr;
+    bool hasRight = loadFileBytesForLang(ws, spec, rightLang, rightRaw, out.rightRelPath, rightSrcLbl, out.rightFromStock, rightErr);
+
+    if (!hasLeft && !hasRight) {
+        err = rightErr;
         return false;
     }
-    if (!hasRight) {
-        doc.targetWritable = false;
-        doc.targetNoticeKind = TargetNoticeKind::MissingForLang;
-        doc.targetNotice = tr.msgFileMissingForLang;
-    } else if (!rightWritable) {
-        doc.targetNoticeKind = TargetNoticeKind::ReadOnlyRefSource;
-        doc.targetNotice = tr.msgReadOnlyRefSource;
-    }
 
-    // Build unified key order: prefer rightLang's exact file order when available, append any missing left keys
-    std::vector<std::string> keys;
-    std::unordered_set<std::string> seen;
-    const auto& primaryKeys = hasRight ? rightData.orderedKeys : leftData.orderedKeys;
-    seen.reserve(primaryKeys.size());
-    keys.reserve(primaryKeys.size());
-    for (const auto& k : primaryKeys) {
-        if (seen.insert(k).second) keys.push_back(k);
-    }
-    if (hasLeft && hasRight) {
-        for (const auto& k : leftData.orderedKeys) {
-            if (seen.insert(k).second) keys.push_back(k);
+    std::vector<ExtractedRow> leftRows, rightRows;
+    if (hasLeft) {
+        std::string lerr;
+        if (!extractRowsFromBytes(ws, spec, leftLang, leftRaw, leftRows, lerr)) {
+            hasLeft = false;
         }
     }
-
-    // For BaseStory zh, prefill the ~150 keys not yet overridden in story_corrections.json from story_ref.json["zh"]
-    std::unordered_map<std::string, std::string> storyRefZhFallback;
-    if (spec.schema == FileSchema::BaseStory && rightLang == "zh") {
-        fs::path refP = repoRoot / L".build" / L"work" / L"i18n_7lang" / L"ref" / L"story_ref.json";
-        if (isRegularFileSafe(refP)) {
-            ExtractedLangData zhRef;
-            std::string tmpErr;
-            if (extractLanguageEntries(refP, spec, "zh", zhRef, tmpErr)) {
-                storyRefZhFallback = std::move(zhRef.values);
-                for (const auto& k : zhRef.orderedKeys) {
-                    if (seen.insert(k).second) keys.push_back(k);
-                }
-            }
+    if (hasRight) {
+        if (!extractRowsFromBytes(ws, spec, rightLang, rightRaw, rightRows, err)) {
+            return false;
         }
+        out.rightRawBytes = std::move(rightRaw);
+        out.targetWritable = true;
+        out.hasBackup = isRegularFileSafe(releaseBackupPath(ws.releaseRoot, out.rightRelPath));
+    } else {
+        out.targetWritable = false;
+        out.targetNoticeKind = TargetNoticeKind::MissingForLang;
+        out.targetNotice = getUiStrings(ui).msgFileMissingForLang;
     }
 
-    doc.entries.reserve(keys.size());
-    doc.keyToIndex.reserve(keys.size());
-    for (const auto& k : keys) {
-        TextEntry e;
-        e.key = k;
-        auto lit = leftData.values.find(k);
-        if (lit != leftData.values.end()) e.refText = std::move(lit->second);
-        auto rit = rightData.values.find(k);
-        if (rit != rightData.values.end()) {
-            e.origTarget = rit->second;
-            e.targetText = std::move(rit->second);
-            e.existsInTarget = true;
+    // Merge left & right rows by key preserving target order (or left order if target missing)
+    std::unordered_map<std::string, size_t> leftByKey, rightByKey;
+    leftByKey.reserve(leftRows.size());
+    for (size_t i = 0; i < leftRows.size(); ++i) leftByKey[leftRows[i].key] = i;
+    rightByKey.reserve(rightRows.size());
+    for (size_t i = 0; i < rightRows.size(); ++i) rightByKey[rightRows[i].key] = i;
+
+    const auto& primaryRows = hasRight ? rightRows : leftRows;
+    out.entries.reserve(primaryRows.size());
+    for (const auto& pr : primaryRows) {
+        TextEntry te;
+        te.key = pr.key;
+        auto lit = leftByKey.find(pr.key);
+        auto rit = rightByKey.find(pr.key);
+        if (lit != leftByKey.end()) te.refText = leftRows[lit->second].text;
+        if (rit != rightByKey.end()) {
+            te.origTarget = rightRows[rit->second].text;
+            te.targetText = te.origTarget;
+            te.meta = rightRows[rit->second].meta;
+            te.effectiveRule = rightRows[rit->second].rule;
+            te.existsInTarget = true;
         } else {
-            auto fbit = storyRefZhFallback.find(k);
-            if (fbit != storyRefZhFallback.end()) {
-                e.origTarget = fbit->second;
-                e.targetText = std::move(fbit->second);
-            }
-            e.existsInTarget = false;
+            te.meta = pr.meta;
+            te.effectiveRule = pr.rule;
+            te.existsInTarget = false;
         }
-        auto rmit = rightData.metas.find(k);
-        if (rmit != rightData.metas.end()) e.meta = std::move(rmit->second);
-        auto lmit = leftData.metas.find(k);
-        if (lmit != leftData.metas.end()) {
-            if (e.meta.speaker.empty()) e.meta.speaker = std::move(lmit->second.speaker);
-            if (e.meta.startMs < 0) e.meta.startMs = lmit->second.startMs;
-            if (e.meta.endMs < 0) e.meta.endMs = lmit->second.endMs;
-            if (!e.meta.isWin && lmit->second.isWin) e.meta.isWin = true;
-            if (!e.meta.isEnding && lmit->second.isEnding) e.meta.isEnding = true;
+        if (te.meta.speaker.empty() && lit != leftByKey.end()) te.meta.speaker = leftRows[lit->second].meta.speaker;
+        if (te.meta.startMs < 0 && lit != leftByKey.end()) {
+            te.meta.startMs = leftRows[lit->second].meta.startMs;
+            te.meta.endMs = leftRows[lit->second].meta.endMs;
         }
-        e.effectiveRule = effectiveRuleForKey(spec, e.meta, k);
-        e.validation = validateEntry(e.effectiveRule, rightLang, e.refText, e.targetText, e.meta, ui);
-        doc.keyToIndex.emplace(k, doc.entries.size());
-        doc.entries.push_back(std::move(e));
+        te.validation = validateEntry(te.effectiveRule, rightLang, te.refText, te.targetText, te.meta, ui);
+        out.keyToIndex[te.key] = out.entries.size();
+        out.entries.push_back(std::move(te));
     }
     return true;
 }
 
+// --- Serialize an edited LoadedDocument back to exact native bytes ---
+
+inline bool serializeEditedDocument(const LoadedDocument& doc,
+                                    FntPatchSession* fntSession,
+                                    std::string& outBytes,
+                                    std::string& err) {
+    std::unordered_map<std::string, std::string> modMap;
+    for (const auto& e : doc.entries) {
+        if (e.modified) modMap[e.key] = e.targetText;
+    }
+    if (modMap.empty()) {
+        outBytes = doc.rightRawBytes;
+        return true;
+    }
+
+    switch (doc.spec.schema) {
+    case FileSchema::Heroine12Chapter: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(doc.rightRawBytes, j, err)) return false;
+        auto& sc = j["script"];
+        for (size_t i = 0; i < sc.size(); ++i) {
+            auto it = modMap.find("pc:" + std::to_string(i));
+            if (it != modMap.end()) {
+                sc[i]["vars"]["text"]["val"] = normalizeLf(it->second);
+            }
+        }
+        outBytes = dumpOrderedJsonBytes(j);
+        return true;
+    }
+
+    case FileSchema::Heroine12Manifest: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(doc.rightRawBytes, j, err)) return false;
+        auto applyIf = [&](const std::string& k, OrderedJson& v) {
+            auto it = modMap.find(k);
+            if (it != modMap.end() && v.is_string()) v = normalizeLf(it->second);
+        };
+        if (j.contains("title")) applyIf("title", j["title"]);
+        if (j.contains("subtitle")) applyIf("subtitle", j["subtitle"]);
+        if (j.contains("top_prologue") && j["top_prologue"].is_array()) {
+            for (size_t i = 0; i < j["top_prologue"].size(); ++i)
+                applyIf("top_prologue[" + std::to_string(i) + "]", j["top_prologue"][i]);
+        }
+        if (j.contains("palaces") && j["palaces"].is_array()) {
+            for (size_t i = 0; i < j["palaces"].size(); ++i) {
+                auto& p = j["palaces"][i];
+                if (!p.is_object()) continue;
+                std::string pfx = "palaces[" + std::to_string(i) + "].";
+                for (const char* fld : {"zodiac", "name", "boss", "ep_title", "ep_sub"}) {
+                    if (p.contains(fld)) applyIf(pfx + fld, p[fld]);
+                }
+            }
+        }
+        if (j.contains("story_paragraphs") && j["story_paragraphs"].is_array()) {
+            for (size_t i = 0; i < j["story_paragraphs"].size(); ++i) {
+                if (j["story_paragraphs"][i].is_object() && j["story_paragraphs"][i].contains("text"))
+                    applyIf("story_paragraphs[" + std::to_string(i) + "].text", j["story_paragraphs"][i]["text"]);
+            }
+        }
+        if (j.contains("emb_display_names") && j["emb_display_names"].is_object()) {
+            for (auto it = j["emb_display_names"].begin(); it != j["emb_display_names"].end(); ++it)
+                applyIf("emb_display_names." + it.key(), it.value());
+        }
+        if (j.contains("yokoku_subtitles") && j["yokoku_subtitles"].is_object()) {
+            for (auto it = j["yokoku_subtitles"].begin(); it != j["yokoku_subtitles"].end(); ++it) {
+                if (!it.value().is_array()) continue;
+                for (size_t i = 0; i < it.value().size(); ++i) {
+                    auto& cue = it.value()[i];
+                    if (!cue.is_object()) continue;
+                    for (auto cit = cue.begin(); cit != cue.end(); ++cit) {
+                        if (cit.key() != "t" && cit.value().is_string()) {
+                            applyIf("yokoku." + it.key() + "[" + std::to_string(i) + "]", cit.value());
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        if (j.contains("ui") && j["ui"].is_object()) {
+            for (auto it = j["ui"].begin(); it != j["ui"].end(); ++it)
+                applyIf("ui." + it.key(), it.value());
+        }
+        outBytes = dumpOrderedJsonBytes(j);
+        return true;
+    }
+
+    case FileSchema::VnStoryJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(doc.rightRawBytes, j, err)) return false;
+        auto& ins = j["instructions"];
+        std::unordered_map<std::string, int> keySeen;
+        auto uniqueKey = [&](std::string k) {
+            int c = ++keySeen[k];
+            return (c == 1) ? k : (k + "#" + std::to_string(c));
+        };
+        for (size_t i = 0; i < ins.size(); ++i) {
+            auto& row = ins[i];
+            if (!row.is_array() || row.empty() || !row[0].is_string()) continue;
+            const std::string& op = row[0].get_ref<const std::string&>();
+            if (op == "page" && row.size() >= 5 && row[1].is_string() && row[4].is_string()) {
+                auto it = modMap.find(uniqueKey("page:" + row[1].get_ref<const std::string&>()));
+                if (it != modMap.end()) row[4] = editorToVnText(it->second, true);
+            } else if (op == "choice" && row.size() >= 4 && row[1].is_string() && row[2].is_string() && row[3].is_string()) {
+                auto it = modMap.find(uniqueKey("choice:" + row[1].get_ref<const std::string&>() + ":" + row[2].get_ref<const std::string&>()));
+                if (it != modMap.end()) row[3] = normalizeLf(it->second);
+            } else if (op == "chapter-title" && row.size() >= 3 && row[1].is_string() && row[2].is_string()) {
+                auto it = modMap.find(uniqueKey("chapter-title:" + row[1].get_ref<const std::string&>()));
+                if (it != modMap.end()) row[2] = normalizeLf(it->second);
+            } else if (op == "ending-title" && row.size() >= 3 && row[1].is_string() && row[2].is_string()) {
+                std::string id = row[1].get_ref<const std::string&>();
+                auto it1 = modMap.find(uniqueKey("ending-title:" + id));
+                if (it1 != modMap.end()) row[2] = normalizeLf(it1->second);
+                if (row.size() >= 4 && row[3].is_string() && !row[3].get_ref<const std::string&>().empty()) {
+                    auto it2 = modMap.find(uniqueKey("ending-sub:" + id));
+                    if (it2 != modMap.end()) row[3] = normalizeLf(it2->second);
+                }
+            }
+        }
+        outBytes = dumpOrderedJsonBytes(j);
+        return true;
+    }
+
+    case FileSchema::VnTextJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(doc.rightRawBytes, j, err)) return false;
+        for (const auto& [k, v] : modMap) {
+            j[k] = editorToVnText(v, true);
+        }
+        outBytes = dumpOrderedJsonBytes(j);
+        return true;
+    }
+
+    case FileSchema::VnUiJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(doc.rightRawBytes, j, err)) return false;
+        for (const char* sec : {"ui", "speakers", "credits"}) {
+            if (j.contains(sec) && j[sec].is_object()) {
+                for (auto it = j[sec].begin(); it != j[sec].end(); ++it) {
+                    auto mit = modMap.find(std::string(sec) + "." + it.key());
+                    if (mit != modMap.end()) it.value() = normalizeLf(mit->second);
+                }
+            }
+        }
+        outBytes = dumpOrderedJsonBytes(j);
+        return true;
+    }
+
+    case FileSchema::DramaMenuJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(doc.rightRawBytes, j, err)) return false;
+        for (const char* sec : {"labels", "hints"}) {
+            if (j.contains(sec) && j[sec].is_object()) {
+                for (auto it = j[sec].begin(); it != j[sec].end(); ++it) {
+                    auto mit = modMap.find(std::string(sec) + "." + it.key());
+                    if (mit != modMap.end()) it.value() = normalizeLf(mit->second);
+                }
+            }
+        }
+        outBytes = dumpOrderedJsonBytes(j);
+        return true;
+    }
+
+    case FileSchema::DramaLibraryJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(doc.rightRawBytes, j, err)) return false;
+        if (j.contains("speakers") && j["speakers"].is_object()) {
+            for (auto it = j["speakers"].begin(); it != j["speakers"].end(); ++it) {
+                auto mit = modMap.find("speakers." + it.key());
+                if (mit != modMap.end() && it.value().is_object()) it.value()["name"] = normalizeLf(mit->second);
+            }
+        }
+        if (j.contains("ui") && j["ui"].is_object()) {
+            for (auto it = j["ui"].begin(); it != j["ui"].end(); ++it) {
+                auto mit = modMap.find("ui." + it.key());
+                if (mit != modMap.end()) it.value() = normalizeLf(mit->second);
+            }
+        }
+        if (j.contains("albums") && j["albums"].is_array()) {
+            for (size_t i = 0; i < j["albums"].size(); ++i) {
+                auto& a = j["albums"][i];
+                if (!a.is_object()) continue;
+                std::string aid = a.value("id", std::to_string(i));
+                auto ait = modMap.find("album." + aid + ".title");
+                if (ait != modMap.end()) a["title"] = normalizeLf(ait->second);
+                if (a.contains("chapters") && a["chapters"].is_array()) {
+                    for (size_t c = 0; c < a["chapters"].size(); ++c) {
+                        auto& ch = a["chapters"][c];
+                        std::string cid = ch.value("id", std::to_string(c));
+                        auto cit = modMap.find("album." + aid + ".ch." + cid);
+                        if (cit != modMap.end()) ch["title"] = normalizeLf(cit->second);
+                    }
+                }
+            }
+        }
+        if (j.contains("videos") && j["videos"].is_array()) {
+            for (size_t i = 0; i < j["videos"].size(); ++i) {
+                auto& v = j["videos"][i];
+                std::string vid = v.value("id", std::to_string(i));
+                auto vit = modMap.find("video." + vid + ".title");
+                if (vit != modMap.end()) v["title"] = normalizeLf(vit->second);
+            }
+        }
+        outBytes = dumpOrderedJsonBytes(j);
+        return true;
+    }
+
+    case FileSchema::DramaChapterJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(doc.rightRawBytes, j, err)) return false;
+        if (j.contains("cues") && j["cues"].is_array()) {
+            for (size_t i = 0; i < j["cues"].size(); ++i) {
+                char kbuf[32];
+                snprintf(kbuf, sizeof(kbuf), "cue:%04zu", i + 1);
+                auto mit = modMap.find(kbuf);
+                if (mit != modMap.end() && j["cues"][i].is_object()) {
+                    j["cues"][i]["text"] = normalizeLf(mit->second);
+                }
+            }
+        }
+        if (j.contains("comments") && j["comments"].is_array()) {
+            for (size_t i = 0; i < j["comments"].size(); ++i) {
+                char kbuf[32];
+                snprintf(kbuf, sizeof(kbuf), "comment:%03zu", i + 1);
+                auto mit = modMap.find(kbuf);
+                if (mit != modMap.end() && j["comments"][i].is_object()) {
+                    j["comments"][i]["text"] = normalizeLf(mit->second);
+                }
+            }
+        }
+        auto sit = modMap.find("sign");
+        if (sit != modMap.end() && j.contains("sign")) {
+            j["sign"] = normalizeLf(sit->second);
+        }
+        outBytes = dumpOrderedJsonBytes(j);
+        return true;
+    }
+
+    case FileSchema::NativeScriptTxt: {
+        auto spans = scanRawScriptSpans(doc.spec.subRel, doc.rightRawBytes);
+        std::vector<std::tuple<size_t, size_t, std::string>> repls;
+        for (const auto& sp : spans) {
+            auto mit = modMap.find(sp.key);
+            if (mit == modMap.end()) continue;
+            std::string enc;
+            if (!encodeBitmapBytes(doc.rightLang, mit->second, sp.kind == "WIN", false, fntSession, enc, err)) {
+                err = sp.key + ": " + err;
+                return false;
+            }
+            repls.emplace_back(sp.begin, sp.end, std::move(enc));
+        }
+        return replaceRawSpans(doc.rightRawBytes, repls, outBytes, err);
+    }
+
+    case FileSchema::CommandListTxt: {
+        auto spans = scanCommandListSpans(doc.rightRawBytes);
+        std::unordered_map<std::string, int> seen;
+        std::vector<std::tuple<size_t, size_t, std::string>> repls;
+        for (const auto& sp : spans) {
+            int c = ++seen[sp.key];
+            std::string k = (c == 1) ? sp.key : (sp.key + "#" + std::to_string(c));
+            auto mit = modMap.find(k);
+            if (mit == modMap.end()) continue;
+            std::string enc;
+            if (!encodeBitmapBytes(doc.rightLang, mit->second, false, true, fntSession, enc, err)) {
+                err = k + ": " + err;
+                return false;
+            }
+            repls.emplace_back(sp.begin, sp.end, std::move(enc));
+        }
+        return replaceRawSpans(doc.rightRawBytes, repls, outBytes, err);
+    }
+
+    case FileSchema::CodepageIni: {
+        auto entries = parseCodepageIni(doc.rightLang, doc.rightRawBytes);
+        const UINT cp = iniCodepageForLang(doc.rightLang);
+        std::vector<std::tuple<size_t, size_t, std::string>> repls;
+        for (const auto& e : entries) {
+            auto mit = modMap.find(e.key);
+            if (mit == modMap.end()) continue;
+            std::string oneLine = replaceAll(normalizeLf(mit->second), "\n", "\\n");
+            std::string enc;
+            bool usedDef = false;
+            if (!utf8ToCodepage(cp, oneLine, enc, usedDef) || usedDef) {
+                err = e.key + ": contains characters not representable in codepage CP" + std::to_string(cp);
+                return false;
+            }
+            repls.emplace_back(e.valBegin, e.valEnd, std::move(enc));
+        }
+        return replaceRawSpans(doc.rightRawBytes, repls, outBytes, err);
+    }
+
+    case FileSchema::SpecialCatalogJson: {
+        OrderedJson j;
+        if (!parseOrderedJsonBytes(doc.rightRawBytes, j, err)) return false;
+        applySpecialLangEntries(j, "", doc.rightLang, modMap);
+        outBytes = dumpOrderedJsonBytes(j);
+        return true;
+    }
+    }
+    err = "Unknown file schema";
+    return false;
+}
+
+// --- Atomic save (single doc or batch) directly to <Game>\MBAACC_CN + re-sign manifest/active.json ---
+
+inline bool saveDocumentsBatch(ReleaseWorkspace& ws,
+                               std::vector<LoadedDocument*>& docs,
+                               size_t& outNewGlyphsAdded,
+                               std::string& err,
+                               bool checkGameRunning = true) {
+    outNewGlyphsAdded = 0;
+    if (docs.empty()) return true;
+
+    // One FntPatchSession per modified target language
+    std::map<std::string, FntPatchSession> fntSessions;
+    auto getFntSession = [&](const std::string& lang) -> FntPatchSession* {
+        auto it = fntSessions.find(lang);
+        if (it != fntSessions.end()) return &it->second;
+        FntPatchSession s;
+        s.releaseRoot = ws.releaseRoot;
+        s.revDir = ws.revDir();
+        s.lang = lang;
+        s.dynStore = &ws.dynGlyphs;
+        return &fntSessions.emplace(lang, std::move(s)).first->second;
+    };
+
+    std::vector<std::pair<std::string, std::string>> updates;
+    std::vector<ReleaseFilePromote> promotes;
+    std::vector<fs::path> createdBackups;
+    std::vector<std::string> serializedBytes;
+    serializedBytes.reserve(docs.size());
+
+    const auto prevDynMap = ws.dynGlyphs.byLang;
+    const bool prevDynDirty = ws.dynGlyphs.dirty;
+
+    for (LoadedDocument* d : docs) {
+        if (!d || !d->targetWritable || d->modifiedCount() == 0) {
+            serializedBytes.emplace_back();
+            continue;
+        }
+        FntPatchSession* fnt = (d->spec.schema == FileSchema::NativeScriptTxt ||
+                                d->spec.schema == FileSchema::CommandListTxt)
+                                   ? getFntSession(d->rightLang)
+                                   : nullptr;
+        std::string newBytes;
+        if (!serializeEditedDocument(*d, fnt, newBytes, err)) {
+            ws.dynGlyphs.byLang = prevDynMap;
+            ws.dynGlyphs.dirty = prevDynDirty;
+            return false;
+        }
+        serializedBytes.push_back(newBytes);
+
+        if (d->rightFromStock) {
+            ReleaseFilePromote pr;
+            pr.id = d->rightRelPath;
+            pr.mode = d->spec.routeMode.empty() ? "base" : d->spec.routeMode;
+            pr.lang = d->rightLang;
+            pr.relPath = d->rightRelPath;
+            pr.encoding = encodingForNewOverride(d->rightLang, d->spec.schema);
+            auto fsIt = ws.fontSetByEncoding.find(pr.encoding);
+            if (fsIt != ws.fontSetByEncoding.end()) pr.fontSetId = fsIt->second;
+            pr.container = d->spec.stockContainer;
+            pr.originalEntry = (d->rightLang == "eng" && !d->spec.stockEntryEng.empty())
+                                   ? d->spec.stockEntryEng
+                                   : d->spec.stockEntryJpn;
+            pr.allowedModes = d->spec.allowedModes.empty() ? std::vector<std::string>{pr.mode} : d->spec.allowedModes;
+            pr.routeMode = pr.mode;
+            pr.routeVPath = (d->rightLang == "eng" && !d->spec.routeVPathEng.empty())
+                                ? d->spec.routeVPathEng
+                                : d->spec.routeVPathJpn;
+            pr.bytes = std::move(newBytes);
+            promotes.push_back(std::move(pr));
+        } else {
+            bool created = false;
+            if (!backupReleaseFileIfNeeded(ws.releaseRoot, d->rightRelPath,
+                                           ws.revDir() / toWide(d->rightRelPath), err, &created)) {
+                std::error_code ec;
+                for (const auto& bp : createdBackups) fs::remove(bp, ec);
+                ws.dynGlyphs.byLang = prevDynMap;
+                ws.dynGlyphs.dirty = prevDynDirty;
+                return false;
+            }
+            if (created) createdBackups.push_back(releaseBackupPath(ws.releaseRoot, d->rightRelPath));
+            updates.emplace_back(d->rightRelPath, std::move(newBytes));
+        }
+    }
+
+    // Collect any dynamically patched .fnt files (backing up originals first!)
+    for (const auto& [lang, sess] : fntSessions) {
+        if (!sess.modified) continue;
+        for (const auto& [rel, f] : sess.fonts) {
+            bool created = false;
+            if (!backupReleaseFileIfNeeded(ws.releaseRoot, rel, ws.revDir() / toWide(rel), err, &created)) {
+                std::error_code ec;
+                for (const auto& bp : createdBackups) fs::remove(bp, ec);
+                ws.dynGlyphs.byLang = prevDynMap;
+                ws.dynGlyphs.dirty = prevDynDirty;
+                return false;
+            }
+            if (created) createdBackups.push_back(releaseBackupPath(ws.releaseRoot, rel));
+            updates.emplace_back(rel, f.serialize());
+        }
+    }
+
+    // Count newly added dynamic glyphs
+    size_t prevGlyphTotal = 0, newGlyphTotal = 0;
+    for (const auto& [_, m] : prevDynMap) prevGlyphTotal += m.size();
+    for (const auto& [_, m] : ws.dynGlyphs.byLang) newGlyphTotal += m.size();
+    outNewGlyphsAdded = (newGlyphTotal > prevGlyphTotal) ? (newGlyphTotal - prevGlyphTotal) : 0;
+
+    std::string newRev;
+    if (!commitReleaseChanges(ws.releaseRoot, updates, promotes, {}, newRev, err, checkGameRunning)) {
+        std::error_code ec;
+        for (const auto& bp : createdBackups) fs::remove(bp, ec);
+        ws.dynGlyphs.byLang = prevDynMap;
+        ws.dynGlyphs.dirty = prevDynDirty;
+        return false;
+    }
+
+    ws.rev = newRev;
+    for (const auto& p : promotes) ws.manifestRelPaths.insert(p.relPath);
+    if (!ws.dynGlyphs.saveIfDirty(ws.releaseRoot, err)) {
+        return false;
+    }
+
+    for (size_t i = 0; i < docs.size(); ++i) {
+        LoadedDocument* d = docs[i];
+        if (!d || serializedBytes[i].empty()) continue;
+        d->rightRawBytes = std::move(serializedBytes[i]);
+        d->rightFromStock = false;
+        d->hasBackup = isRegularFileSafe(releaseBackupPath(ws.releaseRoot, d->rightRelPath));
+        for (auto& e : d->entries) {
+            if (e.modified) {
+                e.origTarget = e.targetText;
+                e.modified = false;
+            }
+        }
+    }
+    return true;
+}
+
+inline bool saveDocument(ReleaseWorkspace& ws,
+                         LoadedDocument& doc,
+                         size_t& outNewGlyphsAdded,
+                         std::string& err,
+                         bool checkGameRunning = true) {
+    std::vector<LoadedDocument*> one = {&doc};
+    return saveDocumentsBatch(ws, one, outNewGlyphsAdded, err, checkGameRunning);
+}
+
+inline bool revertDocumentToOriginal(ReleaseWorkspace& ws,
+                                     LoadedDocument& doc,
+                                     std::string& err,
+                                     bool checkGameRunning = true) {
+    fs::path bp = releaseBackupPath(ws.releaseRoot, doc.rightRelPath);
+    if (isRegularFileSafe(bp)) {
+        std::string origBytes;
+        if (!readAllBytes(bp, origBytes, err)) return false;
+        std::string newRev;
+        if (!commitReleaseUpdates(ws.releaseRoot, {{doc.rightRelPath, origBytes}}, newRev, err, checkGameRunning)) {
+            return false;
+        }
+        ws.rev = newRev;
+        std::error_code ec;
+        fs::remove(bp, ec);
+        return true;
+    }
+    // If this was a promoted stock override (no backup existed because original is in Steam .p), demote back to stock!
+    if ((doc.rightLang == "jpn" || doc.rightLang == "eng") && !doc.spec.stockContainer.empty() &&
+        ws.hasRelPath(doc.rightRelPath)) {
+        ReleaseFileDemote dm;
+        dm.relPath = doc.rightRelPath;
+        dm.routeMode = doc.spec.routeMode.empty() ? "base" : doc.spec.routeMode;
+        dm.lang = doc.rightLang;
+        dm.routeVPath = (doc.rightLang == "eng" && !doc.spec.routeVPathEng.empty())
+                            ? doc.spec.routeVPathEng
+                            : doc.spec.routeVPathJpn;
+        std::string newRev;
+        if (!commitReleaseChanges(ws.releaseRoot, {}, {}, {dm}, newRev, err, checkGameRunning)) {
+            return false;
+        }
+        ws.rev = newRev;
+        ws.manifestRelPaths.erase(doc.rightRelPath);
+        return true;
+    }
+    err = "No backup available for this file";
+    return false;
+}
+
+// --- Re-validate & CSV bridge ---
+
 inline void revalidateDocument(LoadedDocument& doc, UiLang ui) {
-    const auto& tr = getUiStrings(ui);
     if (doc.targetNoticeKind == TargetNoticeKind::MissingForLang) {
-        doc.targetNotice = tr.msgFileMissingForLang;
+        doc.targetNotice = getUiStrings(ui).msgFileMissingForLang;
     } else if (doc.targetNoticeKind == TargetNoticeKind::ReadOnlyRefSource) {
-        doc.targetNotice = tr.msgReadOnlyRefSource;
-    } else {
-        doc.targetNotice.clear();
+        doc.targetNotice = getUiStrings(ui).msgReadOnlyRefSource;
     }
     for (auto& e : doc.entries) {
         e.validation = validateEntry(e.effectiveRule, doc.rightLang, e.refText, e.targetText, e.meta, ui);
     }
 }
-
-// --- Lossless JSON saving ---
-
-inline bool saveDocument(LoadedDocument& doc, std::string& err) {
-    if (!doc.targetWritable || doc.rightPath.empty()) {
-        err = "当前目标语言文件不可写（只读参考源或文件不存在）。";
-        return false;
-    }
-    OrderedJson j;
-    if (!parseOrderedJsonFile(doc.rightPath, j, err)) return false;
-
-    const std::string& lang = doc.rightLang;
-    const FileSpec& spec = doc.spec;
-    size_t failedWrites = 0;
-    std::string firstFailKey;
-    auto noteFailure = [&](const std::string& k) {
-        ++failedWrites;
-        if (firstFailKey.empty()) firstFailKey = k;
-    };
-
-    auto saveCueArray = [&](OrderedJson& cues, const std::string& field) {
-        for (const auto& e : doc.entries) {
-            if (!e.modified) continue;
-            size_t oneBased = 0;
-            if (e.key.rfind("cue_", 0) == 0 && parseUnsignedIndex(std::string_view(e.key).substr(4), oneBased) &&
-                oneBased >= 1 && oneBased - 1 < cues.size() && cues[oneBased - 1].is_object()) {
-                cues[oneBased - 1][field] = normalizeLf(e.targetText);
-            } else {
-                noteFailure(e.key);
-            }
-        }
-    };
-
-    switch (spec.schema) {
-    case FileSchema::Heroine12Chapter: {
-        if (!j.is_object()) { err = "JSON 根节点不是对象"; return false; }
-        std::vector<const TextEntry*> modified;
-        for (const auto& e : doc.entries) {
-            if (e.modified) modified.push_back(&e);
-        }
-        if (modified.size() <= 4) {
-            for (const auto* e : modified) {
-                if (auto* obj = findJsonField(j, e->key); obj && obj->is_object()) {
-                    (*obj)["text"] = normalizeLf(e->targetText);
-                } else {
-                    noteFailure(e->key);
-                }
-            }
-        } else {
-            auto index = indexOrderedObject(j);
-            for (const auto* e : modified) {
-                auto it = index.find(e->key);
-                if (it != index.end() && it->second->is_object()) {
-                    (*it->second)["text"] = normalizeLf(e->targetText);
-                } else {
-                    noteFailure(e->key);
-                }
-            }
-        }
-        break;
-    }
-
-    case FileSchema::NestedLeaves:
-    case FileSchema::BaseMoves:
-        for (const auto& e : doc.entries) {
-            if (!e.modified) continue;
-            if (spec.schema == FileSchema::NestedLeaves && spec.subArg == "base/ui_labels.json" &&
-                e.key.rfind("text_sites.", 0) == 0 && j.is_object()) {
-                bool written = false;
-                const std::string_view operand = std::string_view(e.key).substr(11);
-                if (auto* sites = findJsonField(j, "text_sites"); sites && sites->is_array()) {
-                    for (auto& row : *sites) {
-                        if (!row.is_object()) continue;
-                        const auto* op = findJsonField(row, "operand");
-                        if (op && op->is_string() && op->get_ref<const std::string&>() == operand) {
-                            row[lang] = normalizeLf(e.targetText);
-                            written = true;
-                            break;
-                        }
-                    }
-                }
-                if (!written) noteFailure(e.key);
-                continue;
-            }
-            if (!setNestedJsonString(j, e.key, normalizeLf(e.targetText))) {
-                noteFailure(e.key);
-            }
-        }
-        break;
-
-    case FileSchema::VnSection: {
-        const bool isStory = (spec.subArg == "story" || spec.subArg == "overrides" || spec.subArg == "prologue");
-        auto* sec = j.is_object() ? findJsonField(j, spec.subArg) : nullptr;
-        if (!sec || !sec->is_object()) {
-            err = "VN JSON 缺少节点: " + spec.subArg;
-            return false;
-        }
-        saveFlatObjectEntries(*sec, doc.entries, [&](const TextEntry& e) {
-            return editorToVnText(e.targetText, isStory);
-        });
-        break;
-    }
-
-    case FileSchema::DramaTranscript: {
-        auto* cues = j.is_object() ? findJsonField(j, "cues") : nullptr;
-        if (!cues || !cues->is_array()) {
-            err = "广播剧 JSON 缺少 cues 数组";
-            return false;
-        }
-        saveCueArray(*cues, dramaTextField(lang, "zh"));
-        break;
-    }
-
-    case FileSchema::DramaRadio: {
-        if (!j.is_array()) {
-            err = "电台字幕 JSON 根节点不是数组";
-            return false;
-        }
-        saveCueArray(j, dramaTextField(lang, "text"));
-        break;
-    }
-
-    case FileSchema::DramaRadioComments: {
-        if (!j.is_object()) {
-            err = "电台弹幕 JSON 根节点不是对象";
-            return false;
-        }
-        const std::string field = dramaTextField(lang, "text");
-        auto* signObj = findJsonField(j, "sign");
-        auto* commentsArr = findJsonField(j, "comments");
-        for (const auto& e : doc.entries) {
-            if (!e.modified) continue;
-            size_t oneBased = 0;
-            if (e.key == "sign" && signObj && signObj->is_object()) {
-                (*signObj)[field] = normalizeLf(e.targetText);
-            } else if (e.key.rfind("comment_", 0) == 0 &&
-                       parseUnsignedIndex(std::string_view(e.key).substr(8), oneBased) &&
-                       commentsArr && commentsArr->is_array() &&
-                       oneBased >= 1 && oneBased - 1 < commentsArr->size() &&
-                       (*commentsArr)[oneBased - 1].is_object()) {
-                (*commentsArr)[oneBased - 1][field] = normalizeLf(e.targetText);
-            } else {
-                noteFailure(e.key);
-            }
-        }
-        break;
-    }
-
-    case FileSchema::DramaLibrary: {
-        if (!j.is_object()) {
-            err = "library.json 根节点不是对象";
-            return false;
-        }
-        const bool isMaster = (lang == "jpn" || lang == "eng" || lang == "zh");
-        const std::string spFld = (lang == "jpn") ? "name_jp" : (lang == "eng" ? "name_en" : "name");
-        const std::string tFld = (lang == "jpn") ? "title_jp" : (lang == "eng" ? "title_en" : "title");
-        auto* uiObj = findJsonField(j, "ui");
-        auto* spObj = findJsonField(j, "speakers");
-        auto* albsArr = findJsonField(j, "albums");
-        auto* vidsArr = findJsonField(j, "videos");
-        for (const auto& e : doc.entries) {
-            if (!e.modified) continue;
-            bool written = false;
-            const std::string& k = e.key;
-            std::string val = normalizeLf(e.targetText);
-            if (k.rfind("ui.", 0) == 0 && !isMaster && uiObj && uiObj->is_object()) {
-                (*uiObj)[k.substr(3)] = std::move(val);
-                written = true;
-            } else if (k.rfind("speakers.", 0) == 0 && k.size() > 14 && k.compare(k.size() - 5, 5, ".name") == 0) {
-                std::string_view sid = std::string_view(k).substr(9, k.size() - 14);
-                if (spObj && spObj->is_object()) {
-                    if (auto* sp = findJsonField(*spObj, sid); sp && sp->is_object()) {
-                        (*sp)[spFld] = std::move(val);
-                        written = true;
-                    }
-                }
-            } else if (k.rfind("albums.", 0) == 0 && albsArr && albsArr->is_array()) {
-                std::string_view rest = std::string_view(k).substr(7);
-                size_t d1 = rest.find('.');
-                if (d1 != std::string_view::npos) {
-                    std::string_view aid = rest.substr(0, d1);
-                    std::string_view sub = rest.substr(d1 + 1);
-                    for (auto& alb : *albsArr) {
-                        if (!alb.is_object()) continue;
-                        const auto* idF = findJsonField(alb, "id");
-                        if (!idF || !idF->is_string() || idF->get_ref<const std::string&>() != aid) continue;
-                        if (sub == "title") { alb[tFld] = std::move(val); written = true; }
-                        else if (sub == "description" && (!isMaster || lang == "zh")) { alb["description"] = std::move(val); written = true; }
-                        else if (sub.rfind("chapters.", 0) == 0) {
-                            if (auto* chs = findJsonField(alb, "chapters"); chs && chs->is_array()) {
-                                std::string_view chRest = sub.substr(9);
-                                size_t d2 = chRest.find('.');
-                                if (d2 != std::string_view::npos) {
-                                    std::string_view cid = chRest.substr(0, d2);
-                                    std::string_view cfld = chRest.substr(d2 + 1);
-                                    for (size_t ci = 0; ci < chs->size(); ++ci) {
-                                        auto& ch = (*chs)[ci];
-                                        if (!ch.is_object()) continue;
-                                        char nbuf[8]; snprintf(nbuf, sizeof(nbuf), "%02zu", ci + 1);
-                                        const auto* chIdF = findJsonField(ch, "id");
-                                        std::string_view curId = (chIdF && chIdF->is_string())
-                                            ? std::string_view(chIdF->get_ref<const std::string&>())
-                                            : std::string_view(nbuf);
-                                        if (curId != cid) continue;
-                                        if (cfld == "title") { ch[tFld] = std::move(val); written = true; }
-                                        else if (cfld == "description" && (!isMaster || lang == "zh")) { ch["description"] = std::move(val); written = true; }
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                        break;
-                    }
-                }
-            } else if (k.rfind("videos.", 0) == 0 && vidsArr && vidsArr->is_array()) {
-                std::string_view rest = std::string_view(k).substr(7);
-                size_t lastDot = rest.rfind('.');
-                if (lastDot != std::string_view::npos) {
-                    std::string_view vidId = rest.substr(0, lastDot);
-                    std::string_view vfld = rest.substr(lastDot + 1);
-                    for (auto& vid : *vidsArr) {
-                        if (!vid.is_object()) continue;
-                        const auto* idF = findJsonField(vid, "id");
-                        if (!idF || !idF->is_string() || idF->get_ref<const std::string&>() != vidId) continue;
-                        if (vfld == "title") { vid[tFld] = std::move(val); written = true; }
-                        else if (vfld == "description" && !isMaster) { vid["description"] = std::move(val); written = true; }
-                        break;
-                    }
-                }
-            }
-            if (!written) noteFailure(e.key);
-        }
-        break;
-    }
-
-    case FileSchema::BossRushFlat:
-    case FileSchema::BaseStory:
-    case FileSchema::FlatDict:
-        if (!j.is_object()) { err = "JSON 根节点不是对象"; return false; }
-        saveFlatObjectEntries(j, doc.entries, [](const TextEntry& e) {
-            return normalizeLf(e.targetText);
-        });
-        break;
-
-    case FileSchema::ReactEnding:
-        if (!j.is_object()) { err = "JSON 根节点不是对象"; return false; }
-        for (const auto& e : doc.entries) {
-            if (!e.modified) continue;
-            size_t hash = e.key.find('#');
-            size_t oneBased = 0;
-            if (hash != std::string::npos &&
-                parseUnsignedIndex(std::string_view(e.key).substr(hash + 1), oneBased) && oneBased >= 1) {
-                std::string_view eid = std::string_view(e.key).substr(0, hash);
-                size_t idx = oneBased - 1;
-                if (auto* arr = findJsonField(j, eid); arr && arr->is_array() &&
-                    idx < arr->size() && (*arr)[idx].is_array() && (*arr)[idx].size() >= 5) {
-                    (*arr)[idx][4] = normalizeLf(e.targetText);
-                    continue;
-                }
-            }
-            noteFailure(e.key);
-        }
-        break;
-
-    case FileSchema::ReactWins:
-        if (!j.is_object()) { err = "JSON 根节点不是对象"; return false; }
-        for (const auto& e : doc.entries) {
-            if (!e.modified) continue;
-            size_t hash = e.key.find('#');
-            size_t colon = (hash == std::string::npos) ? std::string::npos : e.key.find(':', hash + 1);
-            size_t oneBased = 0;
-            if (hash != std::string::npos && colon != std::string::npos &&
-                parseUnsignedIndex(std::string_view(e.key).substr(hash + 1, colon - hash - 1), oneBased) && oneBased >= 1) {
-                std::string_view cid = std::string_view(e.key).substr(0, hash);
-                size_t idx = oneBased - 1;
-                if (auto* arr = findJsonField(j, cid); arr && arr->is_array() &&
-                    idx < arr->size() && (*arr)[idx].is_array() && (*arr)[idx].size() >= 5) {
-                    (*arr)[idx][4] = normalizeLf(e.targetText);
-                    continue;
-                }
-            }
-            noteFailure(e.key);
-        }
-        break;
-
-    case FileSchema::BaseTeamNames:
-        if (!j.is_array()) { err = "team_names.json 根节点不是数组"; return false; }
-        for (const auto& e : doc.entries) {
-            if (!e.modified) continue;
-            size_t us = e.key.find('_');
-            size_t idx = 0;
-            bool written = false;
-            if (us != std::string::npos && parseUnsignedIndex(std::string_view(e.key).substr(0, us), idx) &&
-                idx <= static_cast<size_t>((std::numeric_limits<int>::max)())) {
-                const int64_t targetIdx = static_cast<int64_t>(idx);
-                if (idx < j.size() && j[idx].is_object()) {
-                    const auto* idxF = findJsonField(j[idx], "index");
-                    if (!idxF || (idxF->is_number_integer() && idxF->get<int64_t>() == targetIdx)) {
-                        j[idx][lang] = normalizeLf(e.targetText);
-                        written = true;
-                    }
-                }
-                if (!written) {
-                    for (auto& row : j) {
-                        if (!row.is_object()) continue;
-                        const auto* idxF = findJsonField(row, "index");
-                        if (idxF && idxF->is_number_integer() && idxF->get<int64_t>() == targetIdx) {
-                            row[lang] = normalizeLf(e.targetText);
-                            written = true;
-                            break;
-                        }
-                    }
-                }
-            }
-            if (!written) noteFailure(e.key);
-        }
-        break;
-    }
-
-    if (failedWrites > 0) {
-        err = "无法定位并写入目标 JSON 条目 (" + std::to_string(failedWrites) + " 条失败，首条: " + firstFailKey + ")";
-        return false;
-    }
-
-    if (!saveOrderedJsonFile(doc.rightPath, j, err)) return false;
-
-    for (auto& e : doc.entries) {
-        if (e.modified) {
-            e.origTarget = e.targetText;
-            e.modified = false;
-            e.existsInTarget = true;
-        }
-    }
-    return true;
-}
-
-// --- CSV conversion & import ---
 
 inline std::vector<CsvRow> buildCsvRowsForDocument(const LoadedDocument& doc) {
     std::vector<CsvRow> rows;
@@ -1479,7 +1611,9 @@ inline std::vector<CsvRow> buildCsvRowsForDocument(const LoadedDocument& doc) {
         r.meta = formatEntryMetaSummary(e.meta);
         r.refText = e.refText;
         r.targetText = e.targetText;
-        r.warning = (e.validation.hasError || e.validation.hasWarning) ? e.validation.summary : "";
+        r.warning = e.validation.hasError
+            ? ("ERROR: " + e.validation.summary)
+            : (e.validation.hasWarning ? ("WARN: " + e.validation.summary) : "");
         rows.push_back(std::move(r));
     }
     return rows;
@@ -1497,32 +1631,32 @@ inline CsvImportSummary applyCsvToDocument(LoadedDocument& doc,
                                            const std::vector<CsvRow>& rows,
                                            bool dryRun,
                                            UiLang ui = UiLang::Zh) {
-    CsvImportSummary sum;
+    CsvImportSummary s;
     for (const auto& r : rows) {
         if (!r.mode.empty() && r.mode != doc.spec.modeId) continue;
         if (!r.file.empty() && r.file != doc.spec.fileId) continue;
         auto it = doc.keyToIndex.find(r.key);
         if (it == doc.keyToIndex.end()) {
-            ++sum.unmatchedKeys;
+            ++s.unmatchedKeys;
             continue;
         }
         auto& e = doc.entries[it->second];
         std::string incoming = normalizeLf(r.targetText);
         if (incoming == e.targetText) {
-            ++sum.matchedUnchanged;
+            ++s.matchedUnchanged;
             continue;
         }
-        ++sum.matchedChanged;
-        ValidationResult vr = validateEntry(e.effectiveRule, doc.rightLang, e.refText, incoming, e.meta, ui);
-        if (vr.hasError) ++sum.newErrors;
-        else if (vr.hasWarning) ++sum.newWarnings;
+        ++s.matchedChanged;
+        auto vr = validateEntry(e.effectiveRule, doc.rightLang, e.refText, incoming, e.meta, ui);
+        if (vr.hasError) ++s.newErrors;
+        else if (vr.hasWarning) ++s.newWarnings;
         if (!dryRun) {
             e.targetText = std::move(incoming);
             e.modified = (e.targetText != e.origTarget);
             e.validation = std::move(vr);
         }
     }
-    return sum;
+    return s;
 }
 
 } // namespace loctool

@@ -145,10 +145,10 @@ Vous n'avez besoin **ni** de Python **ni** de Visual Studio pour jouer.
 
 ## Éditeur de localisation autonome (`MBAACC_Localization_Tool.zip`)
 
-Un utilitaire graphique natif Win32 autonome (**`MBAACC_Localization_Tool.zip`**, sources dans [`tools/text_editor/`](tools/text_editor/)) est proposé séparément dans [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) pour réviser les traductions et remplacer les images localisées :
+Un utilitaire graphique natif Win32 autonome (**`MBAACC_Localization_Tool.zip`**, sources dans [`tools/text_editor/`](tools/text_editor/)) est proposé séparément dans [GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) pour **modifier directement les textes et images dans votre dossier de jeu Steam moddé (sans dépôt source ni Python)** :
 
-- **Interface en 7 langues** adaptée automatiquement au système ; édition texte côte à côte sur les 7 modes avec validation en temps réel (retours à la ligne, largeurs, `|` / `\u2028` / `<ruby>` du VN, `cuts` d'Heroine12, règles des Drama) et import/export CSV UTF-8 BOM.
-- **Remplacement d'images localisées** : aperçu côte à côte avec damier de transparence, conversion automatique `.dds` ↔ `.png` transparent, sauvegarde des originaux pour restauration en un clic et re-signature automatique de `manifest.json` et `active.json`.
+- **Sans dépôt source, interface en 7 langues & 11 modes de texte** : détection automatique du dossier du jeu moddé (`MBAACC_CN`), édition côte à côte avec validation temps réel (retours à la ligne, VN, Heroine12, Drama), import/export CSV UTF-8 BOM, ajout automatique des nouveaux glyphes dans les polices bitmap `.fnt`, sauvegarde automatique des originaux, re-signature de `manifest.json` / `active.json` (effet immédiat au lancement du jeu) et restauration en un clic.
+- **Remplacement direct d'images localisées** : aperçu côte à côte avec damier de transparence, conversion automatique `.dds` ↔ `.png` transparent, sauvegarde des originaux pour restauration en un clic et re-signature automatique de `manifest.json` et `active.json`.
 
 ---
 

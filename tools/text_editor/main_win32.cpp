@@ -1,4 +1,5 @@
-// Win32 GUI entry point for the MBAACC multilingual text and localized image proofreader.
+// Win32 GUI entry point for the standalone MBAACC Localization Tool (Direct Game Folder: Text + Images).
+// Edits an installed modded Steam game folder (MBAACC_CN) directly — zero source repo, Python, or build step required.
 
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -18,6 +19,10 @@
 #include "editor_i18n.h"
 #include "editor_dds.h"
 #include "editor_filepac.h"
+#include "editor_release.h"
+#include "editor_bitmap_tables.h"
+#include "editor_fnt.h"
+#include "editor_script_codec.h"
 #include "editor_rules.h"
 #include "editor_csv.h"
 #include "editor_core.h"
@@ -44,13 +49,15 @@
 
 namespace loctool {
 
-// --- Control IDs & canvas state ---
-
 enum ControlId : int {
     ID_TAB_MAIN = 100,
     ID_UI_LANG,
     ID_BTN_GUIDE,
-    ID_BTN_PICK_REPO,
+
+    // Shared Game / Mod Folder bar
+    ID_TOP_GAME_COMBO,
+    ID_TOP_BTN_PICK_GAME,
+    ID_TOP_BTN_RELOAD,
 
     // Text tab controls
     ID_TXT_MODE,
@@ -61,7 +68,8 @@ enum ControlId : int {
     ID_TXT_CHK_MODIFIED,
     ID_TXT_CHK_WARNINGS,
     ID_TXT_BTN_SAVE,
-    ID_TXT_BTN_REVERT,
+    ID_TXT_BTN_DISCARD,
+    ID_TXT_BTN_RESTORE_FILE,
     ID_TXT_BTN_EXPORT_CSV,
     ID_TXT_BTN_EXPORT_MODE_CSV,
     ID_TXT_BTN_IMPORT_CSV,
@@ -79,9 +87,6 @@ enum ControlId : int {
     ID_TXT_BTN_REVERT_ENTRY,
 
     // Image tab controls
-    ID_IMG_RELEASE_COMBO,
-    ID_IMG_BTN_PICK_RELEASE,
-    ID_IMG_BTN_RELOAD,
     ID_IMG_MODE,
     ID_IMG_LEFT_LANG,
     ID_IMG_RIGHT_LANG,
@@ -136,8 +141,6 @@ struct CanvasView {
     ~CanvasView() { clearBmp(); }
 };
 
-// --- Main window class & GDI/dialog helpers ---
-
 class MainApp {
 public:
     HINSTANCE hInst = nullptr;
@@ -157,12 +160,15 @@ public:
 
     UiLang uiLang = UiLang::Zh;
 
-    // Top common controls
+    // Top shared controls
     HWND hTab = nullptr;
     HWND hLblUiLang = nullptr;
     HWND hUiLangCombo = nullptr;
     HWND hBtnGuide = nullptr;
-    HWND hBtnPickRepo = nullptr;
+    HWND hTopLblGame = nullptr;
+    HWND hTopGameCombo = nullptr;
+    HWND hTopBtnPickGame = nullptr;
+    HWND hTopBtnReload = nullptr;
     HWND hStatus = nullptr;
 
     // Text tab controls
@@ -172,7 +178,7 @@ public:
     HWND hTxtLblRight = nullptr, hTxtRightLang = nullptr;
     HWND hTxtLblSearch = nullptr, hTxtSearch = nullptr;
     HWND hTxtChkMod = nullptr, hTxtChkWarn = nullptr;
-    HWND hTxtBtnSave = nullptr, hTxtBtnRevert = nullptr;
+    HWND hTxtBtnSave = nullptr, hTxtBtnDiscard = nullptr, hTxtBtnRestoreFile = nullptr;
     HWND hTxtBtnExpCsv = nullptr, hTxtBtnExpModeCsv = nullptr, hTxtBtnImpCsv = nullptr;
     HWND hTxtList = nullptr;
     HWND hTxtSplitter = nullptr;
@@ -182,7 +188,6 @@ public:
     HWND hTxtBtnNewline = nullptr, hTxtBtnCopyLeft = nullptr, hTxtBtnRevertEntry = nullptr;
 
     // Image tab controls
-    HWND hImgLblRel = nullptr, hImgRelCombo = nullptr, hImgBtnPickRel = nullptr, hImgBtnReload = nullptr;
     HWND hImgLblMode = nullptr, hImgMode = nullptr;
     HWND hImgLblLeft = nullptr, hImgLeftLang = nullptr;
     HWND hImgLblRight = nullptr, hImgRightLang = nullptr;
@@ -195,25 +200,24 @@ public:
     HWND hImgLeftLabel = nullptr, hImgRightLabel = nullptr;
     HWND hImgLeftCanvas = nullptr, hImgRightCanvas = nullptr;
 
-    // Layout ratios (adjustable by dragging splitters!)
-    double txtSplitRatio = 0.50;
-    double imgSplitRatio = 0.40; // Give image preview 60% height by default!
+    // Layout ratios
+    double txtSplitRatio = 0.48;
+    double imgSplitRatio = 0.38;
     bool draggingSplitter = false;
     int splitTopY = 0;
     int splitTotalH = 1;
 
     // Image shared zoom / pan / checkerboard state
-    double imgZoom = 0.0; // 0.0 = Fit, >0 = explicit scale (1.0 = 100%)
+    double imgZoom = 0.0;
     double imgPanX = 0.0;
     double imgPanY = 0.0;
     bool lightChecker = false;
 
-    // Data state
-    fs::path repoRoot;
+    // Data state (100% release-direct — zero repoRoot!)
     std::vector<fs::path> releaseRoots;
     fs::path activeReleaseRoot;
+    ReleaseWorkspace ws;
 
-    std::vector<ModeSpec> modes;
     LoadedDocument doc;
     std::vector<size_t> filteredTextIdx;
     int selectedTextRow = -1;
@@ -259,7 +263,6 @@ public:
         if (!brCanvasDark) brCanvasDark = CreateSolidBrush(RGB(32, 34, 38));
         if (!brBadgeBg) brBadgeBg = CreateSolidBrush(RGB(22, 24, 28));
 
-        // Rebind all existing child controls to the new fonts BEFORE deleting old HFONT handles.
         if (hwnd && (oldUi || oldBold || oldEdit)) {
             EnumChildWindows(hwnd, [](HWND child, LPARAM lp) -> BOOL {
                 auto* self = reinterpret_cast<MainApp*>(lp);
@@ -303,7 +306,10 @@ public:
 
     void updateTitleWithModCount(size_t mods) {
         std::wstring title = toWide(T().appTitle);
-        if (!repoRoot.empty()) title += L" — " + repoRoot.wstring();
+        if (!activeReleaseRoot.empty()) {
+            title += L" — " + activeReleaseRoot.wstring();
+            if (!ws.rev.empty()) title += L" [rev:" + toWide(ws.rev.substr(0, 8)) + L"]";
+        }
         if (mods > 0) {
             title += L" [" + toWide(T().unsavedTag) + L": " + std::to_wstring(mods) + L"]";
         }
@@ -427,13 +433,26 @@ public:
         ListView_SetColumn(lv, idx, &col);
     }
 
-    // --- UI localization & control creation ---
+    void populateModeCombo(int keepModeSel = 0, int keepFileSel = 0) {
+        SendMessageW(hTxtMode, CB_RESETCONTENT, 0, 0);
+        for (const auto& m : ws.modes) {
+            std::wstring w = toWide(localizedModeName(m.id, uiLang));
+            SendMessageW(hTxtMode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(w.c_str()));
+        }
+        if (!ws.modes.empty()) {
+            int clampedM = std::clamp(keepModeSel, 0, static_cast<int>(ws.modes.size()) - 1);
+            SendMessageW(hTxtMode, CB_SETCURSEL, clampedM, 0);
+            curTxtModeIdx = clampedM;
+            populateFilesForSelectedMode(keepFileSel);
+        } else {
+            SendMessageW(hTxtFile, CB_RESETCONTENT, 0, 0);
+        }
+    }
 
     void applyUiLanguage() {
         const auto& t = T();
         auto setW = [](HWND h, const char* s) { SetWindowTextW(h, toWide(s).c_str()); };
 
-        // Tabs
         auto setTab = [&](int idx, const char* s) {
             std::wstring w = toWide(s);
             TCITEMW ti{};
@@ -446,9 +465,11 @@ public:
 
         setW(hLblUiLang, t.lblUiLang);
         setW(hBtnGuide, t.btnGuide);
-        setW(hBtnPickRepo, t.btnPickRepo);
+        setW(hTopLblGame, t.lblGameDir);
+        setW(hTopBtnPickGame, t.btnPickGame);
+        setW(hTopBtnReload, t.btnReload);
 
-        // Text tab controls
+        // Text tab
         setW(hTxtLblMode, t.lblMode);
         setW(hTxtLblFile, t.lblFile);
         setW(hTxtLblLeft, t.lblLeftLang);
@@ -457,7 +478,8 @@ public:
         setW(hTxtChkMod, t.chkModified);
         setW(hTxtChkWarn, t.chkWarnings);
         setW(hTxtBtnSave, t.btnSave);
-        setW(hTxtBtnRevert, t.btnDiscardAll);
+        setW(hTxtBtnDiscard, t.btnDiscardAll);
+        setW(hTxtBtnRestoreFile, t.btnRestoreFile);
         setW(hTxtBtnExpCsv, t.btnExportCsv);
         setW(hTxtBtnExpModeCsv, t.btnExportModeCsv);
         setW(hTxtBtnImpCsv, t.btnImportCsv);
@@ -473,29 +495,16 @@ public:
         setListColTitle(hTxtList, 3, t.colRefText);
         setListColTitle(hTxtList, 4, t.colTargetText);
 
-        // Refresh mode & file combos keeping selection
         int mSel = static_cast<int>(SendMessageW(hTxtMode, CB_GETCURSEL, 0, 0));
         int fSel = static_cast<int>(SendMessageW(hTxtFile, CB_GETCURSEL, 0, 0));
-        if (mSel < 0) mSel = 0;
-        if (fSel < 0) fSel = 0;
-        SendMessageW(hTxtMode, CB_RESETCONTENT, 0, 0);
-        for (const auto& m : modes) {
-            std::wstring w = toWide(localizedModeName(m.id, uiLang));
-            SendMessageW(hTxtMode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(w.c_str()));
-        }
-        SendMessageW(hTxtMode, CB_SETCURSEL, mSel, 0);
-        populateFilesForSelectedMode(fSel);
+        populateModeCombo(std::max(0, mSel), std::max(0, fSel));
 
-        // Refresh language combos keeping selection
         populateLangCombo(hTxtLeftLang, static_cast<int>(SendMessageW(hTxtLeftLang, CB_GETCURSEL, 0, 0)));
         populateLangCombo(hTxtRightLang, static_cast<int>(SendMessageW(hTxtRightLang, CB_GETCURSEL, 0, 0)));
         populateLangCombo(hImgLeftLang, static_cast<int>(SendMessageW(hImgLeftLang, CB_GETCURSEL, 0, 0)));
         populateLangCombo(hImgRightLang, static_cast<int>(SendMessageW(hImgRightLang, CB_GETCURSEL, 0, 0)));
 
-        // Image tab controls
-        setW(hImgLblRel, t.lblRelease);
-        setW(hImgBtnPickRel, t.btnPickRelease);
-        setW(hImgBtnReload, t.btnReload);
+        // Image tab
         setW(hImgLblMode, t.lblImgMode);
         setW(hImgLblLeft, t.lblImgLeft);
         setW(hImgLblRight, t.lblImgRight);
@@ -517,7 +526,6 @@ public:
         setListColTitle(hImgList, 3, t.colImgExt);
         setListColTitle(hImgList, 4, t.colImgSize);
 
-        // Update "All Modes" item in Image mode combo
         int imSel = static_cast<int>(SendMessageW(hImgMode, CB_GETCURSEL, 0, 0));
         if (SendMessageW(hImgMode, CB_GETCOUNT, 0, 0) > 0) {
             SendMessageW(hImgMode, CB_DELETESTRING, 0, 0);
@@ -526,7 +534,6 @@ public:
             SendMessageW(hImgMode, CB_SETCURSEL, std::max(0, imSel), 0);
         }
 
-        // Re-validate text entries in the new UI language
         revalidateDocument(doc, uiLang);
         InvalidateRect(hTxtList, nullptr, FALSE);
         InvalidateRect(hImgList, nullptr, FALSE);
@@ -572,9 +579,13 @@ public:
             SendMessageW(hUiLangCombo, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(w.c_str()));
         }
         SendMessageW(hUiLangCombo, CB_SETCURSEL, static_cast<int>(uiLang), 0);
-
         hBtnGuide = makeCtrl(L"BUTTON", L"Guide (F1)", BS_PUSHBUTTON, ID_BTN_GUIDE, 0, boldFont);
-        hBtnPickRepo = makeCtrl(L"BUTTON", L"Source...", BS_PUSHBUTTON, ID_BTN_PICK_REPO);
+
+        // Shared Game / Mod Folder selector bar
+        hTopLblGame = makeCtrl(L"STATIC", L"", SS_CENTERIMAGE, 0, 0, boldFont);
+        hTopGameCombo = makeCtrl(L"COMBOBOX", L"", CBS_DROPDOWNLIST | WS_VSCROLL, ID_TOP_GAME_COMBO);
+        hTopBtnPickGame = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_TOP_BTN_PICK_GAME);
+        hTopBtnReload = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_TOP_BTN_RELOAD);
 
         // --- Text tab ---
         hTxtLblMode = makeCtrl(L"STATIC", L"", SS_CENTERIMAGE, 0);
@@ -592,7 +603,8 @@ public:
         hTxtChkWarn = makeCtrl(L"BUTTON", L"", BS_AUTOCHECKBOX, ID_TXT_CHK_WARNINGS);
 
         hTxtBtnSave = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_TXT_BTN_SAVE, 0, boldFont);
-        hTxtBtnRevert = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_TXT_BTN_REVERT);
+        hTxtBtnDiscard = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_TXT_BTN_DISCARD);
+        hTxtBtnRestoreFile = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_TXT_BTN_RESTORE_FILE);
         hTxtBtnExpCsv = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_TXT_BTN_EXPORT_CSV);
         hTxtBtnExpModeCsv = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_TXT_BTN_EXPORT_MODE_CSV);
         hTxtBtnImpCsv = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_TXT_BTN_IMPORT_CSV);
@@ -633,11 +645,6 @@ public:
         hTxtBtnRevertEntry = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_TXT_BTN_REVERT_ENTRY);
 
         // --- Image tab ---
-        hImgLblRel = makeCtrl(L"STATIC", L"", SS_CENTERIMAGE, 0);
-        hImgRelCombo = makeCtrl(L"COMBOBOX", L"", CBS_DROPDOWNLIST | WS_VSCROLL, ID_IMG_RELEASE_COMBO);
-        hImgBtnPickRel = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_IMG_BTN_PICK_RELEASE);
-        hImgBtnReload = makeCtrl(L"BUTTON", L"", BS_PUSHBUTTON, ID_IMG_BTN_RELOAD);
-
         hImgLblMode = makeCtrl(L"STATIC", L"", SS_CENTERIMAGE, 0);
         hImgMode = makeCtrl(L"COMBOBOX", L"", CBS_DROPDOWNLIST | WS_VSCROLL, ID_IMG_MODE);
         hImgLblLeft = makeCtrl(L"STATIC", L"", SS_CENTERIMAGE | SS_RIGHT, 0);
@@ -683,43 +690,64 @@ public:
                                   0, 0, 0, 0, hwnd, reinterpret_cast<HMENU>(static_cast<INT_PTR>(ID_STATUS_BAR)), hInst, nullptr);
         SendMessageW(hStatus, WM_SETFONT, reinterpret_cast<WPARAM>(uiFont), TRUE);
 
-        modes = buildModeCatalog();
         populateLangCombo(hTxtLeftLang, 0);  // jpn
         populateLangCombo(hTxtRightLang, 1); // zh
         populateLangCombo(hImgLeftLang, 0);  // jpn
         populateLangCombo(hImgRightLang, 1); // zh
 
-        applyUiLanguage();
         initDirectories();
+        applyUiLanguage();
         switchTab(0);
         if (!filteredTextIdx.empty()) ListView_EnsureVisible(hTxtList, 0, FALSE);
     }
 
     void initDirectories() {
         fs::path exeDir = getExeDirectory();
-        repoRoot = detectRepoRoot(exeDir);
-        releaseRoots = detectReleaseRoots(exeDir, repoRoot);
+        releaseRoots = detectReleaseRoots(exeDir);
 
-        std::stable_sort(releaseRoots.begin(), releaseRoots.end(), [](const fs::path& a, const fs::path& b) {
-            bool aSteam = containsInsensitive(toUtf8(a.wstring()), "steamapps");
-            bool bSteam = containsInsensitive(toUtf8(b.wstring()), "steamapps");
-            return aSteam && !bSteam;
-        });
-
-        SendMessageW(hImgRelCombo, CB_RESETCONTENT, 0, 0);
+        SendMessageW(hTopGameCombo, CB_RESETCONTENT, 0, 0);
         for (const auto& r : releaseRoots) {
-            SendMessageW(hImgRelCombo, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(r.c_str()));
+            SendMessageW(hTopGameCombo, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(r.c_str()));
         }
         if (!releaseRoots.empty()) {
-            SendMessageW(hImgRelCombo, CB_SETCURSEL, 0, 0);
+            SendMessageW(hTopGameCombo, CB_SETCURSEL, 0, 0);
             activeReleaseRoot = releaseRoots[0];
+            reloadActiveRelease(true);
+        } else {
+            setStatus(T().gameNotFound);
+            updateTitle();
         }
+    }
 
-        populateFilesForSelectedMode();
-        if (!repoRoot.empty()) reloadTextDocument();
-        else setStatus(T().repoNotFound);
-
-        if (!activeReleaseRoot.empty()) reloadImageCatalog();
+    void reloadActiveRelease(bool resetSelection) {
+        if (activeReleaseRoot.empty() || !isReleaseRoot(activeReleaseRoot)) {
+            ws = ReleaseWorkspace{};
+            doc = LoadedDocument{};
+            imgCat = ImageCatalog{};
+            filteredTextIdx.clear();
+            filteredImgIdx.clear();
+            selectedTextRow = -1;
+            selectedImgRow = -1;
+            ListView_SetItemCountEx(hTxtList, 0, 0);
+            ListView_SetItemCountEx(hImgList, 0, 0);
+            SendMessageW(hTxtMode, CB_RESETCONTENT, 0, 0);
+            SendMessageW(hTxtFile, CB_RESETCONTENT, 0, 0);
+            loadSelectedTextToEditors();
+            refreshImagePreviews(true);
+            setStatus(T().gameNotFound);
+            updateTitle();
+            return;
+        }
+        std::string err;
+        if (!loadReleaseWorkspace(activeReleaseRoot, ws, err)) {
+            MessageBoxW(hwnd, toWide(err).c_str(), toWide(T().dlgErr).c_str(), MB_OK | MB_ICONERROR);
+            return;
+        }
+        int keepM = resetSelection ? 0 : curTxtModeIdx;
+        int keepF = resetSelection ? 0 : curTxtFileIdx;
+        populateModeCombo(keepM, keepF);
+        reloadTextDocument();
+        reloadImageCatalog();
         updateTitle();
     }
 
@@ -730,12 +758,11 @@ public:
         HWND txtCtrls[] = {
             hTxtLblMode, hTxtMode, hTxtLblFile, hTxtFile, hTxtLblLeft, hTxtLeftLang,
             hTxtLblRight, hTxtRightLang, hTxtLblSearch, hTxtSearch, hTxtChkMod, hTxtChkWarn,
-            hTxtBtnSave, hTxtBtnRevert, hTxtBtnExpCsv, hTxtBtnExpModeCsv, hTxtBtnImpCsv,
+            hTxtBtnSave, hTxtBtnDiscard, hTxtBtnRestoreFile, hTxtBtnExpCsv, hTxtBtnExpModeCsv, hTxtBtnImpCsv,
             hTxtList, hTxtSplitter, hTxtLeftLabel, hTxtRightLabel, hTxtLeftEdit, hTxtRightEdit,
             hTxtBtnPrev, hTxtBtnNext, hTxtBtnNextWarn, hTxtBtnNewline, hTxtBtnCopyLeft, hTxtBtnRevertEntry
         };
         HWND imgCtrls[] = {
-            hImgLblRel, hImgRelCombo, hImgBtnPickRel, hImgBtnReload,
             hImgLblMode, hImgMode, hImgLblLeft, hImgLeftLang, hImgLblRight, hImgRightLang,
             hImgLblSearch, hImgSearch, hImgChkOverride,
             hImgBtnExpOne, hImgBtnExpBatch, hImgBtnImpOne, hImgBtnImpBatch, hImgBtnRevOne,
@@ -796,53 +823,61 @@ public:
         int tabH = S(30);
         int splitH = S(7);
 
-        // --- Header row: right-anchored UI Lang + Guide + PickRepo so NEVER clipped ---
-        int wRepo = S(104);
-        int wGuide = S(168);
-        int wUiCmb = S(92);
+        // --- Row 0: Tabs + right-anchored UI Lang + Guide ---
+        int wGuide = S(132);
+        int wUiCmb = S(96);
         int wUiLbl = S(64);
         int rx = W - pad;
-        rx -= wRepo;  MoveWindow(hBtnPickRepo, rx, pad + S(1), wRepo, rowH, TRUE); rx -= gap;
         rx -= wGuide; MoveWindow(hBtnGuide, rx, pad + S(1), wGuide, rowH, TRUE); rx -= gap;
         rx -= wUiCmb; MoveWindow(hUiLangCombo, rx, pad + S(2), wUiCmb, S(240), TRUE); rx -= S(4);
         rx -= wUiLbl; MoveWindow(hLblUiLang, rx, pad + S(1), wUiLbl, rowH, TRUE); rx -= gap;
         MoveWindow(hTab, pad, pad, std::max(S(160), rx - pad), tabH, TRUE);
 
-        int y0 = pad + tabH + gap;
+        // --- Row 1 (Shared): Modded Game / MBAACC_CN Folder Bar ---
+        int yGame = pad + tabH + gap;
+        int wGameLbl = S(84), wPick = S(86), wReload = S(66);
+        int gameW = std::max(S(180), W - pad * 2 - wGameLbl - S(2) - wPick - wReload - gap * 2);
+        int gx = pad;
+        MoveWindow(hTopLblGame, gx, yGame, wGameLbl, rowH, TRUE); gx += wGameLbl + S(2);
+        MoveWindow(hTopGameCombo, gx, yGame, gameW, S(240), TRUE); gx += gameW + gap;
+        MoveWindow(hTopBtnPickGame, gx, yGame, wPick, rowH, TRUE); gx += wPick + gap;
+        MoveWindow(hTopBtnReload, gx, yGame, std::max(S(48), W - pad - gx), rowH, TRUE);
+
+        int y0 = yGame + rowH + gap;
         int activeTab = TabCtrl_GetCurSel(hTab);
 
         if (activeTab == 0) {
-            // --- Text Tab Row 1: responsive scaling so NOTHING ever clips at any DPI ---
+            // --- Text Tab Row 1: Mode + File + Left/Right Lang ---
             int y = y0;
             int avail = W - pad * 2;
             double k = std::min(1.0, static_cast<double>(avail) / std::max(1, S(860)));
             auto K = [&](int px) { return std::max(S(32), static_cast<int>(std::lround(S(px) * k))); };
-            int wMLbl = K(48), wMCmb = K(182), wFLbl = K(42);
-            int wLLbl = K(66), wLCmb = K(116), wRLbl = K(66), wRCmb = K(116);
+            int wMLbl = K(46), wMCmb = K(196), wFLbl = K(42);
+            int wLLbl = K(64), wLCmb = K(116), wRLbl = K(64), wRCmb = K(116);
             int leftFixed = wMLbl + S(2) + wMCmb + gap + wFLbl + S(2);
             int rightCluster = wLLbl + S(2) + wLCmb + gap + wRLbl + S(2) + wRCmb;
             int fileW = std::max(S(90), avail - leftFixed - gap - rightCluster);
 
             int x = pad;
             MoveWindow(hTxtLblMode, x, y, wMLbl, rowH, TRUE); x += wMLbl + S(2);
-            MoveWindow(hTxtMode, x, y, wMCmb, S(260), TRUE); x += wMCmb + gap;
+            MoveWindow(hTxtMode, x, y, wMCmb, S(320), TRUE); x += wMCmb + gap;
             MoveWindow(hTxtLblFile, x, y, wFLbl, rowH, TRUE); x += wFLbl + S(2);
-            MoveWindow(hTxtFile, x, y, fileW, S(320), TRUE); x += fileW + gap;
+            MoveWindow(hTxtFile, x, y, fileW, S(360), TRUE); x += fileW + gap;
             MoveWindow(hTxtLblLeft, x, y, wLLbl, rowH, TRUE); x += wLLbl + S(2);
             MoveWindow(hTxtLeftLang, x, y, wLCmb, S(240), TRUE); x += wLCmb + gap;
             MoveWindow(hTxtLblRight, x, y, wRLbl, rowH, TRUE); x += wRLbl + S(2);
             MoveWindow(hTxtRightLang, x, y, std::max(S(60), W - pad - x), S(240), TRUE);
 
-            // --- Text Tab Row 2: search + filters on left, action buttons right-anchored ---
+            // --- Text Tab Row 2: Search + Filters + Action buttons ---
             y += rowH + gap;
-            int bSave = S(98), bRev = S(76), bExp1 = S(98), bExpM = S(98), bImp = S(88);
-            int cMod = S(72), cWarn = S(64), sLbl = S(42);
-            int actionsW = bSave + bRev + bExp1 + bExpM + bImp + gap * 4;
+            int bSave = S(114), bDisc = S(72), bRest = S(84), bExp1 = S(76), bExpM = S(82), bImp = S(76);
+            int cMod = S(66), cWarn = S(62), sLbl = S(42);
+            int actionsW = bSave + bDisc + bRest + bExp1 + bExpM + bImp + gap * 5;
             int filtersW = cMod + cWarn + gap * 2;
             int searchAvail = W - pad * 2 - sLbl - S(2) - filtersW - actionsW - gap * 2;
 
             int actX = 0;
-            if (searchAvail >= S(110)) {
+            if (searchAvail >= S(100)) {
                 x = pad;
                 MoveWindow(hTxtLblSearch, x, y, sLbl, rowH, TRUE); x += sLbl + S(2);
                 MoveWindow(hTxtSearch, x, y + S(1), searchAvail, rowH - S(2), TRUE); x += searchAvail + gap;
@@ -850,7 +885,6 @@ public:
                 MoveWindow(hTxtChkWarn, x, y, cWarn, rowH, TRUE);
                 actX = W - pad - actionsW;
             } else {
-                // Narrow window: wrap action buttons onto Row 3 so zero clipping ever occurs!
                 x = pad;
                 MoveWindow(hTxtLblSearch, x, y, sLbl, rowH, TRUE); x += sLbl + S(2);
                 int sw = std::max(S(100), W - pad - x - filtersW - gap);
@@ -861,12 +895,13 @@ public:
                 actX = pad;
             }
             MoveWindow(hTxtBtnSave, actX, y, bSave, rowH, TRUE); actX += bSave + gap;
-            MoveWindow(hTxtBtnRevert, actX, y, bRev, rowH, TRUE); actX += bRev + gap;
+            MoveWindow(hTxtBtnDiscard, actX, y, bDisc, rowH, TRUE); actX += bDisc + gap;
+            MoveWindow(hTxtBtnRestoreFile, actX, y, bRest, rowH, TRUE); actX += bRest + gap;
             MoveWindow(hTxtBtnExpCsv, actX, y, bExp1, rowH, TRUE); actX += bExp1 + gap;
             MoveWindow(hTxtBtnExpModeCsv, actX, y, bExpM, rowH, TRUE); actX += bExpM + gap;
             MoveWindow(hTxtBtnImpCsv, actX, y, bImp, rowH, TRUE);
 
-            // --- Middle ListView + Draggable Splitter + Side-by-Side Editors ---
+            // --- ListView + Splitter + Side-by-Side Editors ---
             y += rowH + gap;
             int totalH = H - statusH - y - pad;
             splitTopY = y;
@@ -903,18 +938,8 @@ public:
                 bx += btnW + btnGap;
             }
         } else {
-            // --- Image Tab Row 1: Release Path (full width, ZERO crowding!) ---
+            // --- Image Tab Row 1: Mode + Left/Right Lang + Filter + Replaced ---
             int y = y0;
-            int wRelLbl = S(62), wPick = S(78), wRel = S(58);
-            int relW = std::max(S(180), W - pad * 2 - wRelLbl - S(2) - wPick - wRel - gap * 2);
-            int x = pad;
-            MoveWindow(hImgLblRel, x, y, wRelLbl, rowH, TRUE); x += wRelLbl + S(2);
-            MoveWindow(hImgRelCombo, x, y, relW, S(240), TRUE); x += relW + gap;
-            MoveWindow(hImgBtnPickRel, x, y, wPick, rowH, TRUE); x += wPick + gap;
-            MoveWindow(hImgBtnReload, x, y, std::max(S(48), W - pad - x), rowH, TRUE);
-
-            // --- Image Tab Row 2: Mode + Left/Right Lang + Filter + Overridden (responsive!) ---
-            y += rowH + gap;
             int avail2 = W - pad * 2;
             double k2 = std::min(1.0, static_cast<double>(avail2) / std::max(1, S(820)));
             auto K2 = [&](int px) { return std::max(S(32), static_cast<int>(std::lround(S(px) * k2))); };
@@ -924,7 +949,7 @@ public:
             int fixedR2 = wMLbl + wMCmb + wLLbl + wLCmb + wRLbl + wRCmb + wSLbl + wChk + gap * 4 + S(8);
             int fW = std::max(S(70), avail2 - fixedR2);
 
-            x = pad;
+            int x = pad;
             MoveWindow(hImgLblMode, x, y, wMLbl, rowH, TRUE); x += wMLbl + S(2);
             MoveWindow(hImgMode, x, y, wMCmb, S(240), TRUE); x += wMCmb + gap;
             MoveWindow(hImgLblLeft, x, y, wLLbl, rowH, TRUE); x += wLLbl + S(2);
@@ -935,11 +960,11 @@ public:
             MoveWindow(hImgSearch, x, y + S(1), fW, rowH - S(2), TRUE); x += fW + gap;
             MoveWindow(hImgChkOverride, x, y, std::max(S(56), W - pad - x), rowH, TRUE);
 
-            // --- Image Tab Row 3: Export/Replace Actions on left, Zoom/BG controls anchored right ---
+            // --- Image Tab Row 2: Actions + Zoom/BG ---
             y += rowH + gap;
             double k3 = std::min(1.0, static_cast<double>(avail2) / std::max(1, S(860)));
             auto K3 = [&](int px) { return std::max(S(42), static_cast<int>(std::lround(S(px) * k3))); };
-            int b1 = K3(104), b2 = K3(122), b3 = K3(114), b4 = K3(122), b5 = K3(100);
+            int b1 = K3(104), b2 = K3(114), b3 = K3(110), b4 = K3(114), b5 = K3(96);
             x = pad;
             MoveWindow(hImgBtnExpOne, x, y, b1, rowH, TRUE); x += b1 + gap;
             MoveWindow(hImgBtnExpBatch, x, y, b2, rowH, TRUE); x += b2 + gap;
@@ -954,7 +979,7 @@ public:
             zx -= z100; MoveWindow(hImgBtnZoom100, zx, y, z100, rowH, TRUE); zx -= S(4);
             zx -= zFit; MoveWindow(hImgBtnZoomFit, zx, y, zFit, rowH, TRUE);
 
-            // --- ListView + Draggable Splitter + Large Side-by-Side Image Canvases ---
+            // --- Image ListView + Splitter + Canvases ---
             y += rowH + gap;
             int totalH = H - statusH - y - pad;
             splitTopY = y;
@@ -991,11 +1016,13 @@ public:
         int r = MessageBoxW(hwnd, msg.c_str(), toWide(T().dlgConfirm).c_str(), MB_YESNOCANCEL | MB_ICONQUESTION);
         if (r == IDCANCEL) return false;
         if (r == IDYES) {
+            size_t newGlyphs = 0;
             std::string err;
-            if (!saveDocument(doc, err)) {
+            if (!saveDocument(ws, doc, newGlyphs, err)) {
                 MessageBoxW(hwnd, toWide(err).c_str(), toWide(T().dlgErr).c_str(), MB_OK | MB_ICONERROR);
                 return false;
             }
+            reloadImageCatalog(); // keep image tab rev synced
             updateTitle();
         }
         return true;
@@ -1003,22 +1030,24 @@ public:
 
     void populateFilesForSelectedMode(int selectIndex = 0) {
         int mIdx = static_cast<int>(SendMessageW(hTxtMode, CB_GETCURSEL, 0, 0));
-        if (mIdx < 0 || static_cast<size_t>(mIdx) >= modes.size()) return;
+        if (mIdx < 0 || static_cast<size_t>(mIdx) >= ws.modes.size()) return;
         SendMessageW(hTxtFile, CB_RESETCONTENT, 0, 0);
-        for (const auto& f : modes[mIdx].files) {
+        for (const auto& f : ws.modes[mIdx].files) {
             std::wstring w = toWide(localizedFileName(f.modeId, f.fileId, f.displayName, uiLang));
             SendMessageW(hTxtFile, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(w.c_str()));
         }
-        int cnt = static_cast<int>(modes[mIdx].files.size());
-        SendMessageW(hTxtFile, CB_SETCURSEL, std::clamp(selectIndex, 0, std::max(0, cnt - 1)), 0);
+        int cnt = static_cast<int>(ws.modes[mIdx].files.size());
+        int clamped = std::clamp(selectIndex, 0, std::max(0, cnt - 1));
+        SendMessageW(hTxtFile, CB_SETCURSEL, clamped, 0);
+        curTxtFileIdx = clamped;
     }
 
     void reloadTextDocument() {
-        if (repoRoot.empty()) return;
+        if (activeReleaseRoot.empty() || ws.modes.empty()) return;
         int mIdx = static_cast<int>(SendMessageW(hTxtMode, CB_GETCURSEL, 0, 0));
         int fIdx = static_cast<int>(SendMessageW(hTxtFile, CB_GETCURSEL, 0, 0));
-        if (mIdx < 0 || static_cast<size_t>(mIdx) >= modes.size()) return;
-        const auto& m = modes[mIdx];
+        if (mIdx < 0 || static_cast<size_t>(mIdx) >= ws.modes.size()) return;
+        const auto& m = ws.modes[mIdx];
         if (fIdx < 0 || static_cast<size_t>(fIdx) >= m.files.size()) return;
 
         curTxtModeIdx = mIdx;
@@ -1029,7 +1058,7 @@ public:
         std::string leftLang = getComboLang(hTxtLeftLang);
         std::string rightLang = getComboLang(hTxtRightLang);
         std::string err;
-        if (!loadDocument(repoRoot, m.files[fIdx], leftLang, rightLang, doc, err, uiLang)) {
+        if (!loadDocument(ws, m.files[fIdx], leftLang, rightLang, doc, err, uiLang)) {
             doc = LoadedDocument{};
             doc.spec = m.files[fIdx];
             filteredTextIdx.clear();
@@ -1164,7 +1193,8 @@ public:
         doc.countStats(modCount, warnCount);
         std::string left;
         if (!doc.targetNotice.empty()) left = doc.targetNotice + "  |  ";
-        left += std::string(t.lblTotal) + " " + std::to_string(doc.entries.size()) + " | " +
+        left += "rev=" + ws.rev.substr(0, 8) + " | " +
+                std::string(t.lblTotal) + " " + std::to_string(doc.entries.size()) + " | " +
                 t.lblShown + " " + std::to_string(filteredTextIdx.size()) + " | " +
                 t.lblModified + " " + std::to_string(modCount) + " | " +
                 t.lblAlerts + " " + std::to_string(warnCount);
@@ -1183,16 +1213,42 @@ public:
             setStatus(t.msgNoChangesToSave, ruleHintOneLine(doc.spec.rule, uiLang));
             return;
         }
+        size_t newGlyphs = 0;
         std::string err;
-        if (!saveDocument(doc, err)) {
+        if (!saveDocument(ws, doc, newGlyphs, err)) {
             MessageBoxW(hwnd, toWide(err).c_str(), toWide(t.dlgErr).c_str(), MB_OK | MB_ICONERROR);
             return;
         }
+        reloadImageCatalog(); // keep image tab rev synchronized!
         InvalidateRect(hTxtList, nullptr, FALSE);
         loadSelectedTextToEditors();
         updateTitle();
-        setStatus(std::string(t.msgSavedNotice) + toUtf8(doc.rightPath.filename().wstring()) +
-                  " (" + std::to_string(mods) + ")", ruleHintOneLine(doc.spec.rule, uiLang));
+        std::string msg = std::string(t.msgSavedNotice) + doc.rightRelPath +
+                          " (" + std::to_string(mods) + ", rev=" + ws.rev.substr(0, 8) + ")";
+        if (newGlyphs > 0) msg += " [+" + std::to_string(newGlyphs) + " FNT glyphs]";
+        setStatus(msg, ruleHintOneLine(doc.spec.rule, uiLang));
+    }
+
+    void doRestoreTextFile() {
+        const auto& t = T();
+        if (doc.rightRelPath.empty()) return;
+        const bool canDemoteStock = (doc.rightLang == "jpn" || doc.rightLang == "eng") &&
+                                    !doc.spec.stockContainer.empty() && ws.hasRelPath(doc.rightRelPath);
+        if (!doc.hasBackup && !canDemoteStock) {
+            MessageBoxW(hwnd, toWide(t.msgNoBackup).c_str(), toWide(t.dlgInfo).c_str(), MB_OK | MB_ICONINFORMATION);
+            return;
+        }
+        if (MessageBoxW(hwnd, toWide(t.msgRestoreFileConfirm).c_str(), toWide(t.dlgConfirm).c_str(), MB_YESNO | MB_ICONQUESTION) != IDYES)
+            return;
+        std::string err;
+        if (!revertDocumentToOriginal(ws, doc, err)) {
+            MessageBoxW(hwnd, toWide(err).c_str(), toWide(t.dlgErr).c_str(), MB_OK | MB_ICONERROR);
+            return;
+        }
+        reloadTextDocument();
+        reloadImageCatalog();
+        MessageBoxW(hwnd, (toWide(t.msgRestoreFileDone) + L" (rev=" + toWide(ws.rev) + L")").c_str(),
+                    toWide(t.dlgInfo).c_str(), MB_OK | MB_ICONINFORMATION);
     }
 
     void doExportSingleCsv() {
@@ -1212,8 +1268,8 @@ public:
 
     void doExportModeCsv() {
         int mIdx = static_cast<int>(SendMessageW(hTxtMode, CB_GETCURSEL, 0, 0));
-        if (mIdx < 0 || static_cast<size_t>(mIdx) >= modes.size()) return;
-        const auto& m = modes[mIdx];
+        if (mIdx < 0 || static_cast<size_t>(mIdx) >= ws.modes.size()) return;
+        const auto& m = ws.modes[mIdx];
         std::string leftLang = getComboLang(hTxtLeftLang);
         std::string rightLang = getComboLang(hTxtRightLang);
         std::wstring defName = toWide(m.id + "_ALL_" + rightLang + ".csv");
@@ -1228,7 +1284,7 @@ public:
                 doc.leftLang == leftLang && doc.rightLang == rightLang && !doc.entries.empty()) {
                 auto r = buildCsvRowsForDocument(doc);
                 allRows.insert(allRows.end(), std::make_move_iterator(r.begin()), std::make_move_iterator(r.end()));
-            } else if (loadDocument(repoRoot, f, leftLang, rightLang, tmp, err, uiLang)) {
+            } else if (loadDocument(ws, f, leftLang, rightLang, tmp, err, uiLang)) {
                 auto r = buildCsvRowsForDocument(tmp);
                 allRows.insert(allRows.end(), std::make_move_iterator(r.begin()), std::make_move_iterator(r.end()));
             }
@@ -1265,13 +1321,13 @@ public:
             std::vector<LoadedDocument> docsToSave;
             for (const auto& [targetKey, rowIndices] : rowsByTarget) {
                 const auto& [mid, fid] = targetKey;
-                for (const auto& m : modes) {
+                for (const auto& m : ws.modes) {
                     if (m.id != mid) continue;
                     for (const auto& f : m.files) {
                         if (f.fileId != fid) continue;
                         LoadedDocument tmp;
                         std::string lerr;
-                        if (loadDocument(repoRoot, f, leftLang, rightLang, tmp, lerr, uiLang) && tmp.targetWritable) {
+                        if (loadDocument(ws, f, leftLang, rightLang, tmp, lerr, uiLang) && tmp.targetWritable) {
                             std::vector<CsvRow> targetRows;
                             targetRows.reserve(rowIndices.size());
                             for (size_t idx : rowIndices) targetRows.push_back(rows[idx]);
@@ -1295,24 +1351,22 @@ public:
                                L" | Changed: " + std::to_wstring(totalChanged) + L" | Errors: " + std::to_wstring(totalErrs);
             if (MessageBoxW(hwnd, ask.c_str(), toWide(T().dlgConfirm).c_str(), MB_YESNO | MB_ICONQUESTION) != IDYES) return;
             if (!confirmDiscardUnsaved()) return;
-            size_t failedFiles = 0;
-            std::string firstSaveErr;
-            for (auto& d : docsToSave) {
-                std::string serr;
-                if (!saveDocument(d, serr)) {
-                    ++failedFiles;
-                    if (firstSaveErr.empty()) firstSaveErr = serr;
-                }
+
+            std::vector<LoadedDocument*> ptrs;
+            ptrs.reserve(docsToSave.size());
+            for (auto& d : docsToSave) ptrs.push_back(&d);
+            size_t newGlyphs = 0;
+            std::string serr;
+            if (!saveDocumentsBatch(ws, ptrs, newGlyphs, serr)) {
+                MessageBoxW(hwnd, toWide(serr).c_str(), toWide(T().dlgErr).c_str(), MB_OK | MB_ICONERROR);
+                return;
             }
             reloadTextDocument();
-            if (failedFiles > 0) {
-                std::wstring msg = toWide(firstSaveErr) + L"\n(Failed files: " + std::to_wstring(failedFiles) +
-                                   L"/" + std::to_wstring(docsToSave.size()) + L")";
-                MessageBoxW(hwnd, msg.c_str(), toWide(T().dlgErr).c_str(), MB_OK | MB_ICONERROR);
-            } else {
-                MessageBoxW(hwnd, (toWide(T().msgBatchCsvDone) + L" (" + std::to_wstring(totalChanged) + L")").c_str(),
-                            toWide(T().dlgInfo).c_str(), MB_OK | MB_ICONINFORMATION);
-            }
+            reloadImageCatalog();
+            std::wstring doneMsg = toWide(T().msgBatchCsvDone) + L" (" + std::to_wstring(totalChanged) +
+                                   L", rev=" + toWide(ws.rev.substr(0, 8)) + L")";
+            if (newGlyphs > 0) doneMsg += L" [+" + std::to_wstring(newGlyphs) + L" FNT glyphs]";
+            MessageBoxW(hwnd, doneMsg.c_str(), toWide(T().dlgInfo).c_str(), MB_OK | MB_ICONINFORMATION);
             return;
         }
 
@@ -1347,13 +1401,12 @@ public:
             selectedImgRow = -1;
             ListView_SetItemCountEx(hImgList, 0, 0);
             refreshImagePreviews(true);
-            setStatus(T().releaseNotFound);
             return;
         }
         std::string leftLang = getComboLang(hImgLeftLang);
         std::string rightLang = getComboLang(hImgRightLang);
         std::string err;
-        if (!loadImageCatalog(activeReleaseRoot, repoRoot, leftLang, rightLang, imgCat, err)) {
+        if (!loadImageCatalog(activeReleaseRoot, leftLang, rightLang, imgCat, err)) {
             imgCat = ImageCatalog{};
             filteredImgIdx.clear();
             selectedImgRow = -1;
@@ -1391,7 +1444,7 @@ public:
         for (size_t i = 0; i < imgCat.assets.size(); ++i) {
             const auto& a = imgCat.assets[i];
             if (modeF != "all" && a.mode != modeF) continue;
-            if (onlyOv && !a.hasOverride && !a.hasBackup) continue;
+            if (onlyOv && !a.hasBackup) continue;
             if (!q.empty() && !containsInsensitive(a.subPath, q) && !containsInsensitive(a.mode, q)) continue;
             filteredImgIdx.push_back(i);
         }
@@ -1402,14 +1455,14 @@ public:
             ListView_SetItemState(hImgList, 0, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
         }
         refreshImagePreviews(true);
-        updateImageStatus();
+        if (TabCtrl_GetCurSel(hTab) == 1) updateImageStatus();
     }
 
     void updateImageStatus() {
         const auto& t = T();
         size_t ovCount = 0;
-        for (const auto& a : imgCat.assets) if (a.hasOverride || a.hasBackup) ++ovCount;
-        std::string left = "rev=" + imgCat.rev + " | " + t.lblTotal + " " + std::to_string(imgCat.assets.size()) +
+        for (const auto& a : imgCat.assets) if (a.hasBackup) ++ovCount;
+        std::string left = "rev=" + imgCat.rev.substr(0, 8) + " | " + t.lblTotal + " " + std::to_string(imgCat.assets.size()) +
                            " | " + t.lblShown + " " + std::to_string(filteredImgIdx.size()) +
                            " | " + t.stReplaced + " " + std::to_string(ovCount);
         setStatus(left, t.imgHintRight);
@@ -1464,7 +1517,6 @@ public:
 
         const auto& a = imgCat.assets[filteredImgIdx[selectedImgRow]];
 
-        // Left Reference Image (with stock .p archive & common/ fallback!)
         {
             ImageMeta meta;
             std::string srcTag, err;
@@ -1479,13 +1531,12 @@ public:
             }
         }
 
-        // Right Target Localized Image
         if (a.hasRight) {
             ImageMeta meta;
             std::string err;
             if (loadAnyImage(a.rightPhysical, rightCanvas.source, meta, err)) {
                 std::string lbl = std::string(t.lblRightPrefix) + " [" + imgCat.rightLang + "]";
-                if (a.hasOverride || a.hasBackup) lbl += std::string(" [") + t.stReplaced + "]";
+                if (a.hasBackup) lbl += std::string(" [") + t.stReplaced + "]";
                 lbl += "  " + std::to_string(meta.width) + "x" + std::to_string(meta.height) +
                        "  " + meta.format + "  |  " + a.rightRelPath;
                 SetWindowTextW(hImgRightLabel, toWide(lbl).c_str());
@@ -1495,6 +1546,11 @@ public:
             }
         }
         redrawImageCanvases();
+    }
+
+    void syncWorkspaceRevAfterImageChange() {
+        ws.rev = imgCat.rev;
+        updateTitle();
     }
 
     void doExportOneImage() {
@@ -1565,15 +1621,11 @@ public:
 
         std::string dimWarn, err;
         std::string keepSub = a.subPath;
-        const std::string prevRev = imgCat.rev;
         if (!replaceSingleImage(imgCat, a, inPath, dimWarn, err)) {
-            if (imgCat.rev != prevRev) {
-                reloadImageCatalog();
-                reselectImageBySubPath(keepSub);
-            }
             MessageBoxW(hwnd, toWide(err).c_str(), toWide(T().dlgErr).c_str(), MB_OK | MB_ICONERROR);
             return;
         }
+        syncWorkspaceRevAfterImageChange();
         reloadImageCatalog();
         reselectImageBySubPath(keepSub);
         std::wstring msg = toWide(T().msgReplaceDone) + L"\nrev=" + toWide(imgCat.rev);
@@ -1587,6 +1639,7 @@ public:
         if (!pickFolderDialog(toWide(T().msgPickImpDir), inDir)) return;
         std::string err;
         auto sum = batchImportImages(imgCat, getSelectedImageMode(), inDir, err);
+        syncWorkspaceRevAfterImageChange();
         reloadImageCatalog();
         std::wstring msg = toWide(T().msgBatchImpDone) + L"\n\nReplaced: " + std::to_wstring(sum.exportedOrImported) +
                            L" | Skipped: " + std::to_wstring(sum.skipped) +
@@ -1611,6 +1664,7 @@ public:
             MessageBoxW(hwnd, toWide(err).c_str(), toWide(T().dlgErr).c_str(), MB_OK | MB_ICONERROR);
             return;
         }
+        syncWorkspaceRevAfterImageChange();
         reloadImageCatalog();
         reselectImageBySubPath(keepSub);
         MessageBoxW(hwnd, (toWide(T().msgRevertDone) + L" (rev=" + toWide(imgCat.rev) + L")").c_str(),
@@ -1625,7 +1679,7 @@ public:
         hGuideWnd = CreateWindowExW(WS_EX_DLGMODALFRAME, L"MBAACC_GUIDE_WND",
                                     toWide(T().dlgGuideTitle).c_str(),
                                     WS_OVERLAPPEDWINDOW | WS_VISIBLE,
-                                    CW_USEDEFAULT, CW_USEDEFAULT, S(840), S(640),
+                                    CW_USEDEFAULT, CW_USEDEFAULT, S(840), S(600),
                                     hwnd, nullptr, hInst, this);
     }
 
@@ -1715,7 +1769,7 @@ public:
                 if ((di->item.mask & LVIF_TEXT) && di->item.pszText && di->item.cchTextMax > 0) {
                     switch (di->item.iSubItem) {
                     case 0:
-                        copyUtf8ToListView((a.hasOverride || a.hasBackup) ? t.stReplaced : t.stStock, di->item.pszText, di->item.cchTextMax);
+                        copyUtf8ToListView(a.hasBackup ? t.stReplaced : t.stStock, di->item.pszText, di->item.cchTextMax);
                         break;
                     case 1:
                         copyUtf8ToListView(a.mode, di->item.pszText, di->item.cchTextMax);
@@ -1751,7 +1805,7 @@ public:
                     size_t row = static_cast<size_t>(cd->nmcd.dwItemSpec);
                     if (row < filteredImgIdx.size()) {
                         const auto& a = imgCat.assets[filteredImgIdx[row]];
-                        if (a.hasOverride || a.hasBackup) cd->clrTextBk = RGB(228, 248, 233);
+                        if (a.hasBackup) cd->clrTextBk = RGB(228, 248, 233);
                     }
                     return CDRF_NEWFONT;
                 }
@@ -1786,25 +1840,62 @@ public:
         case ID_BTN_GUIDE:
             showGuideWindow();
             break;
-        case ID_BTN_PICK_REPO: {
+        case ID_TOP_GAME_COMBO:
+            if (code == CBN_SELCHANGE) {
+                int sel = static_cast<int>(SendMessageW(hTopGameCombo, CB_GETCURSEL, 0, 0));
+                if (sel >= 0 && static_cast<size_t>(sel) < releaseRoots.size()) {
+                    if (_wcsicmp(releaseRoots[sel].c_str(), activeReleaseRoot.c_str()) == 0) return;
+                    if (!confirmDiscardUnsaved()) {
+                        for (size_t i = 0; i < releaseRoots.size(); ++i) {
+                            if (_wcsicmp(releaseRoots[i].c_str(), activeReleaseRoot.c_str()) == 0) {
+                                SendMessageW(hTopGameCombo, CB_SETCURSEL, static_cast<WPARAM>(i), 0);
+                                break;
+                            }
+                        }
+                        return;
+                    }
+                    activeReleaseRoot = releaseRoots[sel];
+                    reloadActiveRelease(true);
+                }
+            }
+            break;
+        case ID_TOP_BTN_PICK_GAME: {
             fs::path picked;
-            if (pickFolderDialog(toWide(T().msgPickRepoTitle), picked)) {
-                if (!isRepoRoot(picked)) {
-                    MessageBoxW(hwnd, toWide(T().msgInvalidRepo).c_str(), toWide(T().dlgWarn).c_str(), MB_OK | MB_ICONWARNING);
+            if (pickFolderDialog(toWide(T().msgPickGameTitle), picked)) {
+                fs::path norm = normalizeReleaseRoot(picked);
+                if (norm.empty()) {
+                    MessageBoxW(hwnd, toWide(T().msgInvalidGame).c_str(), toWide(T().dlgWarn).c_str(), MB_OK | MB_ICONWARNING);
                     return;
                 }
                 if (!confirmDiscardUnsaved()) return;
-                repoRoot = picked;
-                reloadTextDocument();
-                if (!activeReleaseRoot.empty()) reloadImageCatalog();
-                updateTitle();
+                activeReleaseRoot = norm;
+                int existingIdx = -1;
+                for (size_t i = 0; i < releaseRoots.size(); ++i) {
+                    if (_wcsicmp(releaseRoots[i].c_str(), norm.c_str()) == 0) {
+                        existingIdx = static_cast<int>(i);
+                        break;
+                    }
+                }
+                if (existingIdx >= 0) {
+                    SendMessageW(hTopGameCombo, CB_SETCURSEL, existingIdx, 0);
+                } else {
+                    releaseRoots.insert(releaseRoots.begin(), norm);
+                    SendMessageW(hTopGameCombo, CB_INSERTSTRING, 0, reinterpret_cast<LPARAM>(norm.c_str()));
+                    SendMessageW(hTopGameCombo, CB_SETCURSEL, 0, 0);
+                }
+                reloadActiveRelease(true);
             }
             break;
         }
+        case ID_TOP_BTN_RELOAD:
+            if (!confirmDiscardUnsaved()) return;
+            reloadActiveRelease(false);
+            break;
+
+        // Text tab
         case ID_TXT_MODE:
             if (code == CBN_SELCHANGE && confirmComboSwitch(hTxtMode, curTxtModeIdx)) {
-                populateFilesForSelectedMode();
-                curTxtFileIdx = 0;
+                populateFilesForSelectedMode(0);
                 reloadTextDocument();
             }
             break;
@@ -1836,11 +1927,14 @@ public:
         case ID_TXT_BTN_SAVE:
             doSaveText();
             break;
-        case ID_TXT_BTN_REVERT:
+        case ID_TXT_BTN_DISCARD:
             if (doc.modifiedCount() > 0 &&
                 MessageBoxW(hwnd, toWide(T().msgDiscardAllPrompt).c_str(), toWide(T().dlgConfirm).c_str(), MB_YESNO | MB_ICONQUESTION) == IDYES) {
                 reloadTextDocument();
             }
+            break;
+        case ID_TXT_BTN_RESTORE_FILE:
+            doRestoreTextFile();
             break;
         case ID_TXT_BTN_EXPORT_CSV: doExportSingleCsv(); break;
         case ID_TXT_BTN_EXPORT_MODE_CSV: doExportModeCsv(); break;
@@ -1867,46 +1961,9 @@ public:
             break;
 
         // Image tab
-        case ID_IMG_RELEASE_COMBO:
-            if (code == CBN_SELCHANGE) {
-                int sel = static_cast<int>(SendMessageW(hImgRelCombo, CB_GETCURSEL, 0, 0));
-                if (sel >= 0 && static_cast<size_t>(sel) < releaseRoots.size()) {
-                    activeReleaseRoot = releaseRoots[sel];
-                    reloadImageCatalog();
-                }
-            }
-            break;
-        case ID_IMG_BTN_PICK_RELEASE: {
-            fs::path picked;
-            if (pickFolderDialog(toWide(T().msgPickRelTitle), picked)) {
-                if (!isReleaseRoot(picked) && isReleaseRoot(picked / L"MBAACC_CN")) picked = picked / L"MBAACC_CN";
-                if (!isReleaseRoot(picked)) {
-                    MessageBoxW(hwnd, toWide(T().msgInvalidRel).c_str(), toWide(T().dlgWarn).c_str(), MB_OK | MB_ICONWARNING);
-                    return;
-                }
-                activeReleaseRoot = picked;
-                int existingIdx = -1;
-                for (size_t i = 0; i < releaseRoots.size(); ++i) {
-                    if (_wcsicmp(releaseRoots[i].c_str(), picked.c_str()) == 0) {
-                        existingIdx = static_cast<int>(i);
-                        break;
-                    }
-                }
-                if (existingIdx >= 0) {
-                    SendMessageW(hImgRelCombo, CB_SETCURSEL, existingIdx, 0);
-                } else {
-                    releaseRoots.insert(releaseRoots.begin(), picked);
-                    SendMessageW(hImgRelCombo, CB_INSERTSTRING, 0, reinterpret_cast<LPARAM>(picked.c_str()));
-                    SendMessageW(hImgRelCombo, CB_SETCURSEL, 0, 0);
-                }
-                reloadImageCatalog();
-            }
-            break;
-        }
-        case ID_IMG_BTN_RELOAD:
         case ID_IMG_LEFT_LANG:
         case ID_IMG_RIGHT_LANG:
-            if (id == ID_IMG_BTN_RELOAD || code == CBN_SELCHANGE) reloadImageCatalog();
+            if (code == CBN_SELCHANGE) reloadImageCatalog();
             break;
         case ID_IMG_MODE:
             if (code == CBN_SELCHANGE) rebuildImageFilter();
@@ -1974,7 +2031,6 @@ public:
             RECT rc{};
             GetClientRect(h, &rc);
             FillRect(hdc, &rc, reinterpret_cast<HBRUSH>(COLOR_BTNFACE + 1));
-            // Subtle center grip bar
             int cx = (rc.left + rc.right) / 2;
             int cy = (rc.top + rc.bottom) / 2;
             RECT grip{cx - 28, cy - 1, cx + 28, cy + 2};
@@ -2052,7 +2108,6 @@ public:
             HBITMAP buf = mem ? CreateCompatibleBitmap(hdc, w, hgt) : nullptr;
             if (mem && buf) {
                 HGDIOBJ oldBuf = SelectObject(mem, buf);
-
                 bool light = (cv && cv->app && cv->app->lightChecker);
                 HBRUSH bg = (cv && cv->app)
                     ? (light ? cv->app->brCanvasLight : cv->app->brCanvasDark)
@@ -2067,8 +2122,6 @@ public:
                         SelectObject(bmpDc, oldBmp);
                         DeleteDC(bmpDc);
                     }
-
-                    // Draw crisp zoom badge in top-right corner
                     if (cv->app) {
                         int pct = static_cast<int>(std::lround(cv->effectiveZoom * 100.0));
                         wchar_t badge[64];
@@ -2159,8 +2212,8 @@ public:
         }
         case WM_GETMINMAXINFO: {
             auto* mmi = reinterpret_cast<MINMAXINFO*>(lp);
-            mmi->ptMinTrackSize.x = app->S(920);
-            mmi->ptMinTrackSize.y = app->S(620);
+            mmi->ptMinTrackSize.x = app->S(940);
+            mmi->ptMinTrackSize.y = app->S(640);
             return 0;
         }
         case WM_SIZE:
@@ -2240,16 +2293,14 @@ public:
 
 } // namespace loctool
 
-// --- Entry point & message loop ---
-
 int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdShow) {
     int argc = 0;
     LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
     if (argv && argc >= 2 && wcscmp(argv[1], L"--selftest") == 0) {
         FILE* fOut = nullptr;
         FILE* fErr = nullptr;
-        if (argc >= 5) {
-            _wfreopen_s(&fOut, argv[4], L"w", stdout);
+        if (argc >= 4) {
+            _wfreopen_s(&fOut, argv[3], L"w", stdout);
             std::cerr.rdbuf(std::cout.rdbuf());
         } else {
             AttachConsole(ATTACH_PARENT_PROCESS);
@@ -2258,15 +2309,14 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdShow) {
         }
         CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
         loctool::fs::path exeDir = loctool::getExeDirectory();
-        loctool::fs::path repo = (argc >= 3) ? loctool::fs::path(argv[2]) : loctool::detectRepoRoot(exeDir);
         loctool::fs::path rel;
-        if (argc >= 4) {
-            rel = loctool::fs::path(argv[3]);
+        if (argc >= 3) {
+            rel = loctool::fs::path(argv[2]);
         } else {
-            auto cands = loctool::detectReleaseRoots(exeDir, repo);
+            auto cands = loctool::detectReleaseRoots(exeDir);
             if (!cands.empty()) rel = cands[0];
         }
-        int rc = loctool::runSelfTests(repo, rel);
+        int rc = loctool::runSelfTests(rel);
         fflush(stdout);
         fflush(stderr);
         loctool::shutdownWicFactory();
@@ -2327,7 +2377,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdShow) {
     int initH = std::min(static_cast<int>(work.bottom - work.top) - 40, MulDiv(840, initDpi, 96));
     initW = std::max(initW, 960);
     initH = std::max(initH, 640);
-    HWND hwnd = CreateWindowExW(0, L"MBAACC_LOCTOOL_MAIN", L"MBAACC Localization Proofreader",
+    HWND hwnd = CreateWindowExW(0, L"MBAACC_LOCTOOL_MAIN", L"MBAACC Localization Tool",
                                 WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, initW, initH,
                                 nullptr, nullptr, hInst, &app);
     if (!hwnd) {
@@ -2344,7 +2394,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nCmdShow) {
             bool ctrl = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
             bool alt = (GetKeyState(VK_MENU) & 0x8000) != 0;
             bool shift = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
-            bool ctrlOnly = ctrl && !alt; // Avoid triggering shortcuts on European AltGr (Ctrl+Alt)
+            bool ctrlOnly = ctrl && !alt;
             bool altOnly = alt && !ctrl;
             HWND rootWnd = GetAncestor(msg.hwnd, GA_ROOT);
 

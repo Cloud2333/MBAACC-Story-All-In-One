@@ -11,6 +11,7 @@
 
 #include <windows.h>
 #include <bcrypt.h>
+#include <tlhelp32.h>
 
 #include <algorithm>
 #include <cstdint>
@@ -57,6 +58,53 @@ inline std::string toUtf8(std::wstring_view wide) {
     int written = WideCharToMultiByte(CP_UTF8, 0, wide.data(), static_cast<int>(wide.size()), out.data(), need, nullptr, nullptr);
     if (written <= 0) return {};
     return out;
+}
+
+inline void appendUtf8(std::string& out, uint32_t cp) {
+    if (cp < 0x80u) {
+        out.push_back(static_cast<char>(cp));
+    } else if (cp < 0x800u) {
+        out.push_back(static_cast<char>(0xC0u | (cp >> 6)));
+        out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+    } else if (cp < 0x10000u) {
+        out.push_back(static_cast<char>(0xE0u | (cp >> 12)));
+        out.push_back(static_cast<char>(0x80u | ((cp >> 6) & 0x3Fu)));
+        out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+    } else if (cp <= 0x10FFFFu) {
+        out.push_back(static_cast<char>(0xF0u | (cp >> 18)));
+        out.push_back(static_cast<char>(0x80u | ((cp >> 12) & 0x3Fu)));
+        out.push_back(static_cast<char>(0x80u | ((cp >> 6) & 0x3Fu)));
+        out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+    }
+}
+
+inline std::string codepageToUtf8(UINT cp, std::string_view raw) {
+    if (raw.empty() || raw.size() > static_cast<size_t>((std::numeric_limits<int>::max)())) return {};
+    int wneed = MultiByteToWideChar(cp, 0, raw.data(), static_cast<int>(raw.size()), nullptr, 0);
+    if (wneed <= 0) return {};
+    std::wstring w(static_cast<size_t>(wneed), L'\0');
+    if (MultiByteToWideChar(cp, 0, raw.data(), static_cast<int>(raw.size()), w.data(), wneed) <= 0) return {};
+    return toUtf8(w);
+}
+
+inline bool utf8ToCodepage(UINT cp, std::string_view utf8, std::string& out, bool& usedDefault) {
+    out.clear();
+    usedDefault = false;
+    if (utf8.empty()) return true;
+    std::wstring w = toWide(utf8);
+    if (w.empty() || w.size() > static_cast<size_t>((std::numeric_limits<int>::max)())) return false;
+    BOOL defUsed = FALSE;
+    DWORD flags = (cp == CP_UTF8 || cp == 54936) ? 0u : WC_NO_BEST_FIT_CHARS;
+    BOOL* pDef = (cp == CP_UTF8 || cp == 54936) ? nullptr : &defUsed;
+    int need = WideCharToMultiByte(cp, flags, w.data(), static_cast<int>(w.size()), nullptr, 0, nullptr, pDef);
+    if (need <= 0) return false;
+    out.resize(static_cast<size_t>(need));
+    if (WideCharToMultiByte(cp, flags, w.data(), static_cast<int>(w.size()), out.data(), need, nullptr, pDef) <= 0) {
+        out.clear();
+        return false;
+    }
+    usedDefault = (defUsed != FALSE);
+    return true;
 }
 
 // --- String & UTF-8 helpers ---
@@ -318,24 +366,35 @@ inline fs::path getExeDirectory() {
     return fs::path(std::wstring_view(buf, n)).parent_path();
 }
 
-inline bool isRepoRoot(const fs::path& dir) {
-    return isDirectorySafe(dir / L"source" / L"content") &&
-           isDirectorySafe(dir / L"source" / L"data");
-}
-
 inline bool isReleaseRoot(const fs::path& dir) {
     return isRegularFileSafe(dir / L"active.json") &&
            isDirectorySafe(dir / L"releases");
 }
 
-inline fs::path detectRepoRoot(const fs::path& startDir) {
-    fs::path cur = startDir;
-    for (int i = 0; i < 6; ++i) {
-        if (isRepoRoot(cur)) return cur;
-        if (!cur.has_parent_path() || cur.parent_path() == cur) break;
-        cur = cur.parent_path();
-    }
+// Accepts either <Steam Game Folder> (containing MBAACC_CN\active.json) or <...>\MBAACC_CN directly.
+inline fs::path normalizeReleaseRoot(const fs::path& dir) {
+    if (dir.empty()) return {};
+    if (isReleaseRoot(dir)) return dir;
+    if (isReleaseRoot(dir / L"MBAACC_CN")) return dir / L"MBAACC_CN";
     return {};
+}
+
+inline bool isMbaaProcessRunning() noexcept {
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (snap == INVALID_HANDLE_VALUE) return false;
+    PROCESSENTRY32W pe{};
+    pe.dwSize = sizeof(pe);
+    bool running = false;
+    if (Process32FirstW(snap, &pe)) {
+        do {
+            if (_wcsicmp(pe.szExeFile, L"MBAA.exe") == 0) {
+                running = true;
+                break;
+            }
+        } while (Process32NextW(snap, &pe));
+    }
+    CloseHandle(snap);
+    return running;
 }
 
 inline std::vector<fs::path> discoverSteamLibraries() {
@@ -376,11 +435,12 @@ inline std::vector<fs::path> discoverSteamLibraries() {
     return steamLibs;
 }
 
-inline std::vector<fs::path> detectReleaseRoots(const fs::path& exeDir, const fs::path& repoRoot) {
+inline std::vector<fs::path> detectReleaseRoots(const fs::path& exeDir) {
     std::vector<fs::path> out;
-    auto pushUnique = [&](const fs::path& p) {
+    auto pushUnique = [&](const fs::path& candidate) {
+        fs::path p = normalizeReleaseRoot(candidate);
+        if (p.empty()) return;
         std::error_code ec;
-        if (p.empty() || !isReleaseRoot(p)) return;
         fs::path norm = fs::weakly_canonical(p, ec);
         if (ec) norm = p;
         for (const auto& existing : out) {
@@ -389,20 +449,18 @@ inline std::vector<fs::path> detectReleaseRoots(const fs::path& exeDir, const fs
         out.push_back(norm);
     };
 
-    // 1. Direct MBAACC_CN next to exe or exe itself
-    pushUnique(exeDir);
-    pushUnique(exeDir / L"MBAACC_CN");
-    if (exeDir.has_parent_path()) pushUnique(exeDir.parent_path() / L"MBAACC_CN");
-
-    // 2. Repo staged release
-    if (!repoRoot.empty()) {
-        pushUnique(repoRoot / L".build" / L"stage" / L"v2_release");
-        pushUnique(repoRoot / L"MBAACC_CN");
+    // 1. Steam library discovery first so players' modded Steam folder is the default selection
+    for (const auto& lib : discoverSteamLibraries()) {
+        pushUnique(lib / L"steamapps" / L"common" / L"MELTY BLOOD Actress Again Current Code");
     }
 
-    // 3. Steam library discovery via registry + libraryfolders.vdf
-    for (const auto& lib : discoverSteamLibraries()) {
-        pushUnique(lib / L"steamapps" / L"common" / L"MELTY BLOOD Actress Again Current Code" / L"MBAACC_CN");
+    // 2. Exe folder and parent directories (portable placement inside or next to game folder)
+    fs::path cur = exeDir;
+    for (int i = 0; i < 4 && !cur.empty(); ++i) {
+        pushUnique(cur);
+        pushUnique(cur / L".build" / L"stage" / L"v2_release");
+        if (!cur.has_parent_path() || cur.parent_path() == cur) break;
+        cur = cur.parent_path();
     }
     return out;
 }

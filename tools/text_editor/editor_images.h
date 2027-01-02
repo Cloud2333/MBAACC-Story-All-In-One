@@ -1,12 +1,12 @@
 #pragma once
 
-// Localized image catalog, stock archive reference lookup, and atomic release manifest re-signing.
+// Localized image catalog, stock archive reference lookup, and direct release replacement
+// (100% standalone against a modded Steam game folder / MBAACC_CN release — no source repo needed).
 
 #include "editor_utf8.h"
 #include "editor_dds.h"
 #include "editor_filepac.h"
-
-#include "../../vn_ingame/third_party/json.hpp"
+#include "editor_release.h"
 
 #include <algorithm>
 #include <cstring>
@@ -20,10 +20,6 @@
 
 namespace loctool {
 
-// --- Catalog structures & loading ---
-
-using CanonicalJson = nlohmann::json; // sorted std::map keys -> canonical dump() matching catalog.h
-
 struct ImageAssetEntry {
     std::string mode;          // base / boss_rush / drama / heroine12 / mbac / vn
     std::string subPath;       // e.g. "heroine12/image/xxx.png" (without leading "<lang>/")
@@ -31,22 +27,19 @@ struct ImageAssetEntry {
     std::string rightRelPath;  // e.g. "fra/heroine12/image/xxx.png"
     fs::path leftPhysical;
     fs::path rightPhysical;
-    fs::path commonFallbackPhysical; // e.g. releases/<rev>/common/mbac/grp/nextstage_aa/bg_name/map_bg0011.dds
-    fs::path repoOverridePath;       // <repo>/source/content/art_overrides/<lang>/<subPath>
-    fs::path backupPath;             // <release>/backups/<lang>/<subPath>
-    std::string stockContainer;      // e.g. "0008.p"
-    std::string stockOriginalEntry;  // e.g. "apm_com/jpn/apm_com_00_1p_0.bmp"
-    std::string ext;                 // ".png", ".jpg", ".bmp", ".dds"
+    fs::path commonFallbackPhysical;
+    fs::path backupPath;       // <release>/backups/<lang>/<subPath>
+    std::string stockContainer;
+    std::string stockOriginalEntry;
+    std::string ext;           // ".png", ".jpg", ".bmp", ".dds"
     uint64_t rightBytes = 0;
     bool hasLeft = false;
     bool hasRight = false;
-    bool hasOverride = false;
     bool hasBackup = false;
 };
 
 struct ImageCatalog {
     fs::path releaseRoot;
-    fs::path repoRoot;
     fs::path gameDir;
     std::string rev;
     std::string leftLang = "jpn";
@@ -69,43 +62,7 @@ inline std::string lowerExtFromRelPath(std::string_view rel) {
     return toLowerAscii(base.substr(dot));
 }
 
-inline bool isValidRevId(std::string_view rev) noexcept {
-    return rev.size() == 20 && rev.find_first_not_of("0123456789abcdef") == std::string_view::npos;
-}
-
-inline bool readActiveReleaseInfo(const fs::path& releaseRoot,
-                                  std::string& outRev,
-                                  fs::path& outManifestPath,
-                                  std::string& err) {
-    std::string raw;
-    if (!readAllBytes(releaseRoot / L"active.json", raw, err)) return false;
-    try {
-        CanonicalJson a = CanonicalJson::parse(raw);
-        if (!a.contains("rev") || !a["rev"].is_string()) {
-            err = "active.json missing rev";
-            return false;
-        }
-        std::string rev = a["rev"].get<std::string>();
-        if (!isValidRevId(rev)) {
-            err = "active.json invalid rev";
-            return false;
-        }
-        fs::path manifestPath = releaseRoot / L"releases" / toWide(rev) / L"manifest.json";
-        if (!isRegularFileSafe(manifestPath)) {
-            err = "manifest.json not found: " + toUtf8(manifestPath.wstring());
-            return false;
-        }
-        outRev = std::move(rev);
-        outManifestPath = std::move(manifestPath);
-        return true;
-    } catch (const std::exception& ex) {
-        err = std::string("active.json parse error: ") + ex.what();
-        return false;
-    }
-}
-
 inline bool loadImageCatalog(const fs::path& releaseRoot,
-                             const fs::path& repoRoot,
                              const std::string& leftLang,
                              const std::string& rightLang,
                              ImageCatalog& out,
@@ -113,7 +70,6 @@ inline bool loadImageCatalog(const fs::path& releaseRoot,
     ImageCatalog loaded{};
     loaded.stockPacks = out.stockPacks ? out.stockPacks : std::make_shared<StockPackPool>();
     loaded.releaseRoot = releaseRoot;
-    loaded.repoRoot = repoRoot;
     loaded.leftLang = leftLang;
     loaded.rightLang = rightLang;
     loaded.gameDir = detectGameDirFromRelease(releaseRoot);
@@ -139,7 +95,6 @@ inline bool loadImageCatalog(const fs::path& releaseRoot,
             return false;
         }
 
-        // Single pass: index common/ fallback images by tail AND left/right localized images + stock metadata.
         for (const auto& f : m["files"]) {
             if (!f.is_object()) continue;
             std::string lang = f.value("lang", "");
@@ -165,7 +120,7 @@ inline bool loadImageCatalog(const fs::path& releaseRoot,
             std::string mode = f.value("mode", "");
             size_t slash = rel.find('/');
             if (slash == std::string::npos) continue;
-            std::string sub = rel.substr(slash + 1); // "<mode>/..."
+            std::string sub = rel.substr(slash + 1);
             std::string ext = lowerExtFromRelPath(sub);
             if (!isSupportedImageExt(ext)) continue;
 
@@ -194,10 +149,6 @@ inline bool loadImageCatalog(const fs::path& releaseRoot,
                 entry.rightPhysical = revDir / wRel;
                 entry.rightBytes = f.value("bytes", uint64_t{0});
                 entry.hasRight = isRegularFileSafe(entry.rightPhysical);
-                if (!repoRoot.empty()) {
-                    entry.repoOverridePath = repoRoot / L"source" / L"content" / L"art_overrides" / wRel;
-                    entry.hasOverride = isRegularFileSafe(entry.repoOverridePath);
-                }
                 entry.backupPath = releaseRoot / L"backups" / wRel;
                 entry.hasBackup = isRegularFileSafe(entry.backupPath);
             }
@@ -227,11 +178,6 @@ inline bool loadImageCatalog(const fs::path& releaseRoot,
 
 // --- Reference image resolution ---
 
-// Resolves & loads Left Reference Image from:
-// 1) release/<leftLang>/<subPath>
-// 2) Steam stock .p archive (manifest container/original_entry, with jpn<->eng substitution for eng)
-// 3) Steam stock .p archive search by virtual tail (including eboss/-stripped paths)
-// 4) release/common/<tail> fallback
 inline bool loadLeftReferenceImage(const ImageCatalog& cat,
                                    const ImageAssetEntry& asset,
                                    ImageRGBA& img,
@@ -273,7 +219,6 @@ inline bool loadLeftReferenceImage(const ImageCatalog& cat,
             candidates.emplace_back(asset.stockContainer, asset.stockOriginalEntry);
         }
 
-        // Virtual tail candidates (e.g. "grp/...", "eboss/grp/..." -> "grp/...", "story/...")
         size_t s = asset.subPath.find('/');
         std::string tail = (s != std::string::npos) ? asset.subPath.substr(s + 1) : asset.subPath;
         auto pushTail = [&](const std::string& t) {
@@ -318,196 +263,6 @@ inline bool loadLeftReferenceImage(const ImageCatalog& cat,
     return false;
 }
 
-// --- Atomic release manifest commit ---
-
-// Re-signs manifest.json, computes exact catalog.h rev, renames releases/<old> -> releases/<new>, updates active.json
-inline bool commitReleaseUpdates(const fs::path& releaseRoot,
-                                 const std::vector<std::pair<std::string, std::string>>& relPathToBytes,
-                                 std::string& outNewRev,
-                                 std::string& err) {
-    if (relPathToBytes.empty()) return true;
-    std::string oldRev;
-    fs::path manifestPath;
-    if (!readActiveReleaseInfo(releaseRoot, oldRev, manifestPath, err)) return false;
-
-    std::string mRaw;
-    if (!readAllBytes(manifestPath, mRaw, err)) return false;
-    CanonicalJson manifest;
-    try {
-        manifest = CanonicalJson::parse(mRaw);
-    } catch (const std::exception& ex) {
-        err = std::string("manifest.json parse error: ") + ex.what();
-        return false;
-    }
-    if (!manifest.is_object() ||
-        !manifest.contains("files") || !manifest["files"].is_array() ||
-        !manifest.contains("routes") || !manifest["routes"].is_object()) {
-        err = "manifest.json missing files or routes";
-        return false;
-    }
-
-    // Validate all hashes and manifest entries in memory BEFORE mutating anything on disk.
-    std::unordered_map<std::string, std::pair<uint64_t, std::string>> updates;
-    updates.reserve(relPathToBytes.size());
-    for (const auto& [relPath, bytes] : relPathToBytes) {
-        std::string sha = sha256Hex(bytes);
-        if (sha.size() != 64) {
-            err = "Failed to compute SHA-256 for " + relPath;
-            return false;
-        }
-        updates[relPath] = {static_cast<uint64_t>(bytes.size()), std::move(sha)};
-    }
-
-    std::string newRev;
-    std::string manifestCanon;
-    std::string activeCanon;
-    try {
-        size_t patchedCount = 0;
-        for (auto& f : manifest["files"]) {
-            if (!f.is_object()) {
-                err = "manifest.json format error: file entry is not an object";
-                return false;
-            }
-            const std::string& rel = f.at("rel_path").get_ref<const std::string&>();
-            auto it = updates.find(rel);
-            if (it != updates.end()) {
-                f["bytes"] = it->second.first;
-                f["sha256"] = it->second.second;
-                ++patchedCount;
-            }
-        }
-        if (patchedCount != updates.size()) {
-            err = "manifest missing replaced entries (" +
-                  std::to_string(patchedCount) + "/" + std::to_string(updates.size()) + ")";
-            return false;
-        }
-
-        // Exact rev calculation matching source/runtime/i18n/catalog.h:312-343
-        CanonicalJson expanded = manifest;
-        for (auto& modeItem : expanded["routes"].items()) {
-            if (!modeItem.value().is_object()) {
-                err = "manifest.json format error: route mode entry is not an object";
-                return false;
-            }
-            for (auto& langItem : modeItem.value().items()) {
-                if (!langItem.value().is_object()) {
-                    err = "manifest.json format error: route locale entry is not an object";
-                    return false;
-                }
-                for (auto& routeItem : langItem.value().items()) {
-                    auto& r = routeItem.value();
-                    if (!r.is_object()) {
-                        err = "manifest.json format error: route entry is not an object";
-                        return false;
-                    }
-                    const std::string& act = r.at("action").get_ref<const std::string&>();
-                    if (r.size() == 1 && (act == "stock" || act == "absent")) {
-                        r["file_id"] = "";
-                        r["rel_path"] = "";
-                    }
-                }
-            }
-        }
-        expanded.erase("rev");
-        const std::string expandedCanon = expanded.dump() + "\n";
-        newRev = sha256Hex(expandedCanon).substr(0, 20);
-        if (newRev.size() != 20) {
-            err = "Failed to compute new revision SHA-256";
-            return false;
-        }
-
-        manifest["rev"] = newRev;
-        manifestCanon = manifest.dump() + "\n";
-        const std::string manifestSha = sha256Hex(manifestCanon);
-        if (manifestSha.size() != 64) {
-            err = "Failed to compute manifest SHA-256";
-            return false;
-        }
-
-        CanonicalJson active;
-        active["abi"] = 1;
-        active["schema"] = 2;
-        active["rev"] = newRev;
-        active["manifest"] = "releases/" + newRev + "/manifest.json";
-        active["manifest_sha256"] = manifestSha;
-        activeCanon = active.dump() + "\n";
-    } catch (const std::exception& ex) {
-        err = std::string("manifest.json format error: ") + ex.what();
-        return false;
-    }
-
-    // Snapshot originals before writing so any mid-commit failure (e.g. MBAA.exe lock) rolls back cleanly.
-    const fs::path oldRevDir = releaseRoot / L"releases" / toWide(oldRev);
-    struct RollbackEntry {
-        fs::path dest;
-        bool existed = false;
-        std::string origBytes;
-    };
-    std::vector<RollbackEntry> writtenFiles;
-    writtenFiles.reserve(relPathToBytes.size());
-
-    auto rollbackDisk = [&](bool manifestWritten) {
-        std::string dummyErr;
-        if (manifestWritten) {
-            writeFileAtomic(manifestPath, mRaw, dummyErr);
-        }
-        for (auto it = writtenFiles.rbegin(); it != writtenFiles.rend(); ++it) {
-            if (it->existed) {
-                writeFileAtomic(it->dest, it->origBytes, dummyErr);
-            } else {
-                std::error_code ec;
-                fs::remove(it->dest, ec);
-            }
-        }
-    };
-
-    for (const auto& [relPath, bytes] : relPathToBytes) {
-        fs::path dest = oldRevDir / toWide(relPath);
-        RollbackEntry rb;
-        rb.dest = dest;
-        if (isRegularFileSafe(dest)) {
-            rb.existed = true;
-            if (!readAllBytes(dest, rb.origBytes, err)) {
-                rollbackDisk(false);
-                return false;
-            }
-        }
-        if (!writeFileAtomic(dest, bytes, err)) {
-            rollbackDisk(false);
-            return false;
-        }
-        writtenFiles.push_back(std::move(rb));
-    }
-
-    if (!writeFileAtomic(manifestPath, manifestCanon, err)) {
-        rollbackDisk(false);
-        return false;
-    }
-
-    const fs::path newRevDir = releaseRoot / L"releases" / toWide(newRev);
-    if (newRev != oldRev) {
-        std::error_code ec;
-        if (fs::exists(newRevDir, ec)) {
-            fs::remove_all(newRevDir, ec);
-        }
-        if (!MoveFileExW(oldRevDir.c_str(), newRevDir.c_str(), MOVEFILE_WRITE_THROUGH)) {
-            rollbackDisk(true);
-            err = "Failed to rename release dir (" + oldRev + " -> " + newRev + ") — close MBAA.exe first";
-            return false;
-        }
-    }
-
-    if (!writeFileAtomic(releaseRoot / L"active.json", activeCanon, err)) {
-        if (newRev == oldRev || MoveFileExW(newRevDir.c_str(), oldRevDir.c_str(), MOVEFILE_WRITE_THROUGH)) {
-            rollbackDisk(true);
-        }
-        return false;
-    }
-
-    outNewRev = newRev;
-    return true;
-}
-
 // --- Single & batch export / replace / revert ---
 
 inline bool exportSingleImage(const ImageAssetEntry& asset,
@@ -550,8 +305,6 @@ inline bool isReadOnlyGeneratedFontOrAtlas(const ImageAssetEntry& asset) {
         if (slash != std::string::npos) sub = rel.substr(slash + 1);
     }
 
-    // Structural generated binary font pages & compiled glyph atlases whose headers or
-    // baked glyph coordinates break on PNG round-trip.
     return sub == "base/grp/fontex00.dds" ||
            sub == "base/grp/fontex00_eng.dds" ||
            sub == "base/menu_atlas_0.dds";
@@ -618,29 +371,20 @@ inline bool prepareReplacementBytes(const ImageAssetEntry& asset,
     return encodeImageByExt(img, origMeta, targetExt, outBytes, err);
 }
 
-inline bool backupOriginalIfNeeded(const ImageAssetEntry& asset, std::string& err, bool* outCreated = nullptr) {
-    if (outCreated) *outCreated = false;
-    if (asset.backupPath.empty() || isRegularFileSafe(asset.backupPath)) return true;
-    std::string raw;
-    if (!readAllBytes(asset.rightPhysical, raw, err)) return false;
-    if (!writeFileAtomic(asset.backupPath, raw, err)) return false;
-    if (outCreated) *outCreated = true;
-    return true;
-}
-
 inline bool replaceSingleImage(ImageCatalog& cat,
                                const ImageAssetEntry& asset,
                                const fs::path& importPath,
                                std::string& outDimWarning,
-                               std::string& err) {
+                               std::string& err,
+                               bool checkGameRunning = true) {
     std::string encoded;
     if (!prepareReplacementBytes(asset, importPath, encoded, outDimWarning, err)) return false;
     bool createdBackup = false;
-    if (!backupOriginalIfNeeded(asset, err, &createdBackup)) return false;
+    if (!backupReleaseFileIfNeeded(cat.releaseRoot, asset.rightRelPath, asset.rightPhysical, err, &createdBackup)) return false;
 
     std::string newRev;
     std::vector<std::pair<std::string, std::string>> batch = {{asset.rightRelPath, encoded}};
-    if (!commitReleaseUpdates(cat.releaseRoot, batch, newRev, err)) {
+    if (!commitReleaseUpdates(cat.releaseRoot, batch, newRev, err, checkGameRunning)) {
         if (createdBackup) {
             std::error_code ec;
             fs::remove(asset.backupPath, ec);
@@ -648,16 +392,13 @@ inline bool replaceSingleImage(ImageCatalog& cat,
         return false;
     }
     cat.rev = newRev;
-
-    if (!asset.repoOverridePath.empty()) {
-        if (!writeFileAtomic(asset.repoOverridePath, encoded, err)) return false;
-    }
     return true;
 }
 
 inline bool revertSingleImage(ImageCatalog& cat,
                               const ImageAssetEntry& asset,
-                              std::string& err) {
+                              std::string& err,
+                              bool checkGameRunning = true) {
     if (!isRegularFileSafe(asset.backupPath)) {
         err = "Backup file not found";
         return false;
@@ -667,13 +408,10 @@ inline bool revertSingleImage(ImageCatalog& cat,
 
     std::string newRev;
     std::vector<std::pair<std::string, std::string>> batch = {{asset.rightRelPath, origBytes}};
-    if (!commitReleaseUpdates(cat.releaseRoot, batch, newRev, err)) return false;
+    if (!commitReleaseUpdates(cat.releaseRoot, batch, newRev, err, checkGameRunning)) return false;
     cat.rev = newRev;
 
     std::error_code ec;
-    if (!asset.repoOverridePath.empty() && isRegularFileSafe(asset.repoOverridePath)) {
-        fs::remove(asset.repoOverridePath, ec);
-    }
     if (!asset.backupPath.empty() && isRegularFileSafe(asset.backupPath)) {
         fs::remove(asset.backupPath, ec);
     }
@@ -726,10 +464,10 @@ inline ImageBatchSummary batchExportImages(const ImageCatalog& cat,
 inline ImageBatchSummary batchImportImages(ImageCatalog& cat,
                                            const std::string& modeFilter,
                                            const fs::path& inDir,
-                                           std::string& err) {
+                                           std::string& err,
+                                           bool checkGameRunning = true) {
     ImageBatchSummary sum;
     std::vector<std::pair<std::string, std::string>> releaseBatch;
-    std::vector<std::pair<fs::path, size_t>> repoBatch;
     std::vector<fs::path> createdBackups;
 
     fs::path searchRoot = inDir;
@@ -759,21 +497,19 @@ inline ImageBatchSummary batchImportImages(ImageCatalog& cat,
         }
         if (!dimWarn.empty()) ++sum.dimWarnings;
         bool createdBackup = false;
-        if (!backupOriginalIfNeeded(a, itemErr, &createdBackup)) {
+        if (!backupReleaseFileIfNeeded(cat.releaseRoot, a.rightRelPath, a.rightPhysical, itemErr, &createdBackup)) {
             ++sum.failed;
             if (sum.firstError.empty()) sum.firstError = a.subPath + ": " + itemErr;
             continue;
         }
         if (createdBackup) createdBackups.push_back(a.backupPath);
-        const size_t batchIdx = releaseBatch.size();
         releaseBatch.emplace_back(a.rightRelPath, std::move(encoded));
-        if (!a.repoOverridePath.empty()) repoBatch.emplace_back(a.repoOverridePath, batchIdx);
         ++sum.exportedOrImported;
     }
 
     if (!releaseBatch.empty()) {
         std::string newRev;
-        if (!commitReleaseUpdates(cat.releaseRoot, releaseBatch, newRev, err)) {
+        if (!commitReleaseUpdates(cat.releaseRoot, releaseBatch, newRev, err, checkGameRunning)) {
             std::error_code ec;
             for (const auto& bp : createdBackups) fs::remove(bp, ec);
             sum.failed += releaseBatch.size();
@@ -782,13 +518,6 @@ inline ImageBatchSummary batchImportImages(ImageCatalog& cat,
             return sum;
         }
         cat.rev = newRev;
-        for (const auto& [rp, batchIdx] : repoBatch) {
-            std::string rerr;
-            if (!writeFileAtomic(rp, releaseBatch[batchIdx].second, rerr)) {
-                ++sum.failed;
-                if (sum.firstError.empty()) sum.firstError = rerr;
-            }
-        }
     }
     return sum;
 }

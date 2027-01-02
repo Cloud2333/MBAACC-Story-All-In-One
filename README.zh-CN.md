@@ -146,11 +146,11 @@
 
 ## 独立本地化修改工具（`MBAACC_Localization_Tool.zip`）
 
-为了方便译者、校对者与玩家自行润色七语文本或替换本地化 CG/贴图，[GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) 同时单独提供免安装的原生 Win32 图形化工具 **`MBAACC_Localization_Tool.zip`**（源码位于 [`tools/text_editor/`](tools/text_editor/)）：
+为了方便译者、校对者与玩家**无需下载源码仓库或配置 Python，直接选择已打好 Mod 的 Steam 游戏目录即可修改全部文本与图片**，[GitHub Releases](https://github.com/Cloud2333/MBAACC-Story-All-In-One/releases) 同时单独提供免安装的原生 Win32 图形化工具 **`MBAACC_Localization_Tool.zip`**（源码位于 [`tools/text_editor/`](tools/text_editor/)）：
 
-- **七语界面自适应**：启动时自动匹配系统语言（简中 / 日 / 英 / 韩 / 俄 / 法 / 西）并可随时切换。
-- **文本校对与实时规则检查**：支持全部七大剧情/街机/UI 模式的双语对照编辑、UTF-8 BOM CSV 整模式导出/导回，以及实时换行宽度、VN 竖线 `|` / `\u2028` / `<注音>`、十二宫 `cuts` 字节偏移、广播剧 100 字与 60Hz 逐字速度校验。
-- **本地化图片导出与一键替换**：支持参考图/目标图双栏透明棋盘格对比；自动将 `.dds` 解码为带透明通道的 `.png` 导出修图，导回时自动按原图格式重编码并重签 `manifest.json` 与 `active.json`（进游戏即刻生效），同时自动备份原图并支持一键恢复。
+- **免源码直连游戏目录 & 七语界面**：启动时自动识别本机已安装本 Mod 的 Steam 游戏目录（支持直接选择游戏根目录或其中的 `MBAACC_CN`），并自动匹配系统语言（简中 / 日 / 英 / 韩 / 俄 / 法 / 西）。
+- **11 大模式文本直改 & 新字自动补全字库**：直接读写 Mod 内的全部剧情、街机、出招表、系统配置（`.ini`）与 Special 画廊目录，提供实时换行宽度、VN 竖线 `|` / `\u2028` / `<注音>`、十二宫 `cuts`、广播剧 100 字/60Hz 校验及 UTF-8 BOM CSV 整模式导出/导回；输入原字库未收录的新字时自动光栅化写入 `.fnt` 位图字库，按 `Ctrl+S` 自动备份原文件并重签 `manifest.json` 与 `active.json`（进游戏即刻生效），随时可一键恢复。
+- **本地化图片导出与一键替换**：支持参考图/目标图双栏透明棋盘格对比；自动将 `.dds` 解码为带透明通道的 `.png` 导出修图，导回时自动按原图格式重编码、备份原图并重签生效，同时支持一键恢复原图。
 
 ---
 
